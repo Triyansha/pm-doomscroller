@@ -126,4 +126,20 @@ describe('selectItems', () => {
     const later = makeRunCtx({ db, llm: fakeLlm({}), fetcher: fetch, runId: r!.id, now: NOW });
     expect(await selectItems(later, dec(3))).toHaveLength(1);
   });
+  it('replays after status advances, in the original order, selecting nothing new', async () => {
+    const a = await add(12); const b = await add(18); const c = await add(15);
+    const first = await selectItems(ctx, dec(3));
+    expect(first).toEqual([b, c, a]);
+    await db.update(items).set({ status: 'storied' }).where(eq(items.id, b));
+    await add(18);
+    expect(await selectItems(ctx, dec(3))).toEqual(first);
+    expect(await selectItems(ctx, dec(5))).toEqual(first);
+  });
+  it('an item already claimed by another run is not returned or overwritten', async () => {
+    const a = await add(18); const b = await add(17);
+    const [r] = await db.insert(runs).values({ runKey: 'r-other', trigger: 'manual', status: 'selecting', startedAt: NOW }).returning();
+    await db.update(items).set({ status: 'selected', selectedRunId: r!.id, selectedRank: 0 }).where(eq(items.id, a));
+    expect(await selectItems(ctx, dec(3))).toEqual([b]);
+    expect((await db.select().from(items).where(eq(items.id, a)))[0]!.selectedRunId).toBe(r!.id);
+  });
 });

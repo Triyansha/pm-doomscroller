@@ -10,8 +10,8 @@
 //     alone exceed `decision.stories`, all are taken and the overflow is logged.
 //  4. The rest by score, at most MAX_PER_SUBJECT per subject; an item uses one slot per subject it covers.
 //  5. Chosen items get status 'selected' and selected_run_id = this run. Unchosen items stay 'triaged'.
-//     A re-call for the same run returns the already-selected items instead of selecting more.
-import { and, eq, gt, inArray, isNotNull } from 'drizzle-orm';
+//     A re-call for the same run returns the items it claimed (by selected_run_id, any status), in the original order (selected_rank).
+import { and, asc, eq, gt, isNotNull, lte } from 'drizzle-orm';
 import { items, stories, submissions } from '../db/schema.js';
 import type { BudgetDecision } from '../budget.js';
 import type { RunCtx } from '../run.js';
@@ -28,16 +28,19 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision): Promis
   if (!decision.generate || decision.stories <= 0) return [];
   const { db } = ctx;
 
-  const mine = await db.select({ id: items.id, triage: items.triage }).from(items)
-    .where(and(eq(items.selectedRunId, ctx.runId), eq(items.status, 'selected')));
+  // Replay: anything this run already claimed, whatever its status is now (Task 17 advances it), in the original order.
+  const mine = await db.select({ id: items.id }).from(items)
+    .where(eq(items.selectedRunId, ctx.runId)).orderBy(asc(items.selectedRank), asc(items.id));
+  if (mine.length) return mine.map((r) => r.id);
+
   const rank = (a: { id: string; score: number; at: number }, b: { id: string; score: number; at: number }) =>
-    b.score - a.score || b.at - a.at || a.id.localeCompare(b.id);
+    b.score - a.score || b.at - a.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const tri = (raw: unknown): Triage | null => { const r = TriageSchema.safeParse(raw); return r.success ? r.data : null; };
 
   const since = new Date(ctx.now.getTime() - THIN_WINDOW_DAYS * 86_400_000);
   const covered = new Set(
     (await db.select({ c: stories.competencies }).from(stories)
-      .where(and(eq(stories.status, 'published'), isNotNull(stories.publishedAt), gt(stories.publishedAt, since))))
+      .where(and(eq(stories.status, 'published'), isNotNull(stories.publishedAt), gt(stories.publishedAt, since), lte(stories.publishedAt, ctx.now))))
       .flatMap((r) => r.c),
   );
   const subs = new Set(
@@ -54,12 +57,6 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision): Promis
       submission: subs.has(r.id), at: (r.publishedAt ?? r.fetchedAt).getTime(),
     };
   };
-
-  if (mine.length) {
-    const rows = await db.select({ id: items.id, triage: items.triage, publishedAt: items.publishedAt, fetchedAt: items.fetchedAt })
-      .from(items).where(and(eq(items.selectedRunId, ctx.runId), eq(items.status, 'selected')));
-    return rows.map(toCand).filter((c): c is Cand => !!c).sort(rank).map((c) => c.id);
-  }
 
   const rows = await db.select({ id: items.id, triage: items.triage, publishedAt: items.publishedAt, fetchedAt: items.fetchedAt })
     .from(items).where(eq(items.status, 'triaged'));
@@ -81,9 +78,12 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision): Promis
     picked.push(c); take(c);
   }
 
-  const ids = picked.map((c) => c.id);
-  if (ids.length) {
-    await db.update(items).set({ status: 'selected', selectedRunId: ctx.runId }).where(inArray(items.id, ids));
+  // Claim one by one; the status guard stops a concurrent run from taking or overwriting an item.
+  const ids: string[] = [];
+  for (const c of picked) {
+    const got = await db.update(items).set({ status: 'selected', selectedRunId: ctx.runId, selectedRank: ids.length })
+      .where(and(eq(items.id, c.id), eq(items.status, 'triaged'))).returning({ id: items.id });
+    if (got.length) ids.push(c.id);
   }
   await ctx.log(`select: ${ids.length} of ${decision.stories} (${must.length} submissions)`);
   return ids;

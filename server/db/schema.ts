@@ -67,6 +67,8 @@ export const items = pgTable(
     dupOf: uuid('dup_of'),
     /** Run that picked this item (Task 16 selection). Null until selected; makes selection idempotent per run. */
     selectedRunId: uuid('selected_run_id'),
+    /** Position within that run's selection (0 = first), so a replay returns the original order. */
+    selectedRank: integer('selected_rank'),
   },
   (t) => [
     index('items_content_hash_idx').on(t.contentHash),

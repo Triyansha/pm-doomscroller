@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { eq } from 'drizzle-orm';
 import { items, runs, sources, stories, submissions } from '../../server/db/schema';
 import { advanceRun, makeRunCtx, startRun, defaultSteps } from '../../server/run';
-import { writeBack } from '../../server/library/writeback';
+import { urlsIn, writeBack } from '../../server/library/writeback';
 import { parseCompanyFile, parsePublicationFile } from '../../server/library/parse';
 import { fakeLlm } from '../helpers/fake-llm';
 import { makeTestDb } from '../helpers/db';
@@ -241,20 +241,48 @@ describe('writeBack', () => {
 
   it('hostile names and URLs make one valid row that still parses', async () => {
     const path = 'library/publications/newsletters-and-essays.md';
-    const before = lib(path);
+    const header = '\n## User submissions\n\n| Link | Feed | Paywall | Embedding | Image reuse | Added |\n|---|---|---|---|---|---|\n| [Old](https://old.example.com) | n | none | external | unknown | 2026-01-01 |\n';
+    const before = lib(path) + header;
     const gh = fakeGithub({ [path]: before });
-    await pubSubmission({ slug: 'evil', home: 'https://evil.example.com/a|b(c)' });
+    await pubSubmission({ slug: 'evil', home: 'https://evil.example.com/a|b(c)\u00a0d' });
     await db.update(sources).set({ name: 'Ev|il <script>alert(1)</script> [x]' }).where(eq(sources.slug, 'evil'));
     await writeBack(ctx(gh.f), 'k', ENV, gh.f);
     const after = gh.store.get(path)!.text;
-    const row = after.split('\n').filter((l) => l.includes('evil.example.com')).join('\n');
-    expect(row.split('\n')).toHaveLength(1);
+    const rows = after.split('\n').filter((l) => l.includes('evil.example.com'));
+    expect(rows).toHaveLength(1);
+    const row = rows[0]!;
     expect(row).not.toContain('<script>');
-    expect(row).toContain('&lt;script&gt;');
-    expect(row).toContain('https://evil.example.com/a%7Cb%28c%29');
-    expect(splitCells(row)).toHaveLength(6); // pipes did not add columns
-    const warn = () => {};
-    expect(parsePublicationFile(after, 'n', { warn }).map((p) => p.homepage)).toEqual(parsePublicationFile(before, 'n', { warn }).map((p) => p.homepage));
+    expect(row).toContain('https://evil.example.com/a%7Cb%28c%29%C2%A0d');
+    const cells = splitCells(row);
+    expect(cells).toHaveLength(6); // pipes did not add columns
+    // read the row back the way a reader (or a later parse) would: name and decoded target
+    const m = cells[0]!.trim().match(/^\[(.*)\]\((.*)\)$/)!;
+    expect(m).toBeTruthy();
+    expect(m[1]).not.toMatch(/[|<>\[\]]/);
+    expect(m[1]).toContain('&lt;script&gt;');
+    expect(decodeURIComponent(m[2]!)).toBe('https://evil.example.com/a|b(c)\u00a0d');
+    // The section has no Field/Value "Homepage" row, so parsePublicationFile deliberately does not
+    // register it as a source (submissions are already registered at paste time); it must not
+    // break the sources before it, and the file must still parse cleanly.
+    const warns: string[] = [];
+    const homes = (t: string) => parsePublicationFile(t, 'n', { warn: (w) => warns.push(w) }).map((p) => p.homepage);
+    expect(homes(after)).toEqual(homes(before));
+    expect(homes(after).length).toBeGreaterThan(20);
+    expect(homes(after)).not.toContain('https://evil.example.com/a|b(c)\u00a0d');
+  });
+
+  it('urlsIn finds link targets and bare URLs, trimmed, decoded and normalised', () => {
+    const md = [
+      '| [A](https://a.example.com/x_(y)) | https://feed.example.com/rss. |',
+      '- [B](https://b.example.com/p%28q%29) (2026-01-01).',
+      'see https://c.example.com/z, and <https://d.example.com/>',
+    ].join('\n');
+    const got = urlsIn(md);
+    for (const u of ['https://a.example.com/x_(y)', 'https://feed.example.com/rss', 'https://b.example.com/p(q)', 'https://c.example.com/z'])
+      expect(got.has(keyOfTest(u)), u).toBe(true);
+    expect(got.has(keyOfTest('https://a.example.com/x_(y))'))).toBe(false); // untrimmed form not added
+    expect(got.has(keyOfTest('https://feed.example.com/rss.'))).toBe(false);
+    expect(got.has(keyOfTest('https://a.example.com'))).toBe(false); // a prefix is not a match
   });
 
   it('a prefix homepage is appended when a longer URL is present; an escaped URL already present is skipped', async () => {
@@ -283,3 +311,6 @@ describe('writeBack', () => {
 });
 
 const splitCells = (row: string) => row.trim().replace(/^\||\|$/g, '').split('|');
+
+import { normalizeUrl } from '../../shared/url-normalize';
+const keyOfTest = (u: string) => normalizeUrl(u) ?? u;

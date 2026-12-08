@@ -46,7 +46,8 @@ const cell = esc;
 const linkText = esc;
 /** Link target: percent-encode everything that could end the target, split the row or open HTML. */
 const linkUrl = (u: string) =>
-  u.replace(/[\s|()<>\[\]]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
+  // encodeURIComponent writes the UTF-8 bytes (a no-break space becomes %C2%A0); it leaves ( ) ! * ' alone, so those are done by hand
+  u.replace(/[\s|()<>\[\]]/gu, (c) => encodeURIComponent(c)).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'));
 const day = (d: Date) => d.toISOString().slice(0, 10);
 
 export interface PubRow { name: string; homepage: string; feed?: string | null; paywall: string; embed: string; imageReuse: string; added: string }
@@ -288,13 +289,12 @@ export function urlsIn(md: string): Set<string> {
   const out = new Set<string>();
   for (const m of md.matchAll(/https?:\/\/[^\s|<>\]]+/g)) {
     let t = m[0];
-    out.add(keyOf(t));
     // the closing paren of a [text](url) link, or trailing punctuation, is not part of the URL
     while (/[).,;:]$/.test(t)) {
       if (t.endsWith(')') && (t.match(/\(/g) ?? []).length >= (t.match(/\)/g) ?? []).length) break;
       t = t.slice(0, -1);
-      out.add(keyOf(t));
     }
+    out.add(keyOf(t));
   }
   return out;
 }

@@ -123,6 +123,15 @@ describe('intakePdf', () => {
     expect(r).toEqual({ rejected: 'file does not match its hash' });
   });
 
+  it('an inline file whose hash does not match never deletes the stored file at the claimed path', async () => {
+    const bytes = fixture('text.pdf');
+    const first = await send(bytes);
+    if (!('job' in first)) throw new Error('expected a job');
+    const r = await intakePdf(db, ctx(), { hash: sha(bytes), name: 'x.pdf', bytes: fixture('scanned.pdf') });
+    expect(r).toEqual({ rejected: 'file does not match its hash' });
+    expect(blob.files.has(blobPathFor(sha(bytes)))).toBe(true);
+  });
+
   it('same hash twice is duplicate', async () => {
     const bytes = fixture('text.pdf');
     const first = await send(bytes);

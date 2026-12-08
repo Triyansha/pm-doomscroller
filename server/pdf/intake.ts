@@ -142,6 +142,7 @@ export async function extractPdf(bytes: Uint8Array): Promise<Extracted> {
       return { ok: false, reason: name === 'PasswordException' ? REJECT.encrypted : REJECT.unreadable };
     }
     const pages = doc.numPages;
+    if (pages < 1) return { ok: false, reason: REJECT.unreadable };
     if (pages > PDF_MAX_PAGES) return { ok: false, reason: REJECT.tooManyPages };
 
     const pageTexts: string[] = [];
@@ -255,7 +256,8 @@ export async function intakePdf(db: Db, ctx: IntakeCtx, input: IntakeInput): Pro
   let hash = input.hash;
   if (input.bytes) {
     const actual = sha256Hex(input.bytes);
-    if (hash && hash !== actual) return reject(db, ctx, hash, REJECT.hashMismatch);
+    // nothing was stored for an inline file, so never delete the blob at the claimed path
+    if (hash && hash !== actual) return reject(db, ctx, hash, REJECT.hashMismatch, false);
     hash = actual;
     if (input.bytes.byteLength > PDF_MAX_BYTES) return reject(db, ctx, hash, REJECT.tooBig, false);
   }

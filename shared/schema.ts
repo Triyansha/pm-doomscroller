@@ -9,6 +9,10 @@ import { z } from 'zod';
 import { zodToJsonSchema } from 'zod-to-json-schema';
 import type { JSONSchema7 } from 'json-schema';
 
+// Every object is strict: an unknown key (e.g. a generator typo like `hok` for `hook`) is a shape
+// error, never silently dropped. JSON Schema output therefore has `additionalProperties: false`.
+const obj = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
+
 export const BasisSchema = z.enum(['reported', 'interpretation', 'test']);
 export type Basis = z.infer<typeof BasisSchema>;
 
@@ -31,9 +35,9 @@ export type Competency = z.infer<typeof CompetencySchema>;
 export const EmbedPolicySchema = z.enum(['iframe', 'reader', 'external']);
 export type EmbedPolicy = z.infer<typeof EmbedPolicySchema>;
 
-const LinkSchema = z.object({ label: z.string(), url: z.string() });
+const LinkSchema = obj({ label: z.string(), url: z.string() });
 
-export const SourceRefSchema = z.object({
+export const SourceRefSchema = obj({
   title: z.string(),
   url: z.string(),
   publisher: z.string(), // who wrote it (distinct from subject company)
@@ -63,26 +67,26 @@ const SlideBase = {
   cite: LinkSchema.optional(), // evidence pointer for this slide
 };
 
-const ValueLabel = z.object({ value: z.string(), label: z.string() });
+const ValueLabel = obj({ value: z.string(), label: z.string() });
 
-export const TextSlideSchema = z.object({
+export const TextSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('text'),
   big: z.string().optional(), // optional oversized figure, e.g. "25%"
   bigLabel: z.string().optional(),
   icon: CueIconSchema.optional(), // memory cue: the concept as a big icon
   hook: z.string().optional(), // memory cue: the one line to remember
-  quote: z.object({ text: z.string(), who: z.string() }).optional(), // pull quote, attributed
-  compare: z.object({ a: ValueLabel, b: ValueLabel }).optional(), // two numbers side by side
+  quote: obj({ text: z.string(), who: z.string() }).optional(), // pull quote, attributed
+  compare: obj({ a: ValueLabel, b: ValueLabel }).optional(), // two numbers side by side
 });
 export type TextSlide = z.infer<typeof TextSlideSchema>;
 
-export const MindMapSlideSchema = z.object({
+export const MindMapSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('mindmap'),
   center: z.string(), // the article's core idea as a short claim (not a topic word)
   branches: z.array(
-    z.object({
+    obj({
       label: z.string(),
       gist: z.string(), // what this part of the idea says; shown when tapped, before jumping
       type: z.enum(['decision', 'mechanism', 'tradeoff', 'evidence', 'customer', 'mission']),
@@ -93,11 +97,11 @@ export const MindMapSlideSchema = z.object({
 });
 export type MindMapSlide = z.infer<typeof MindMapSlideSchema>;
 
-export const TimelineSlideSchema = z.object({
+export const TimelineSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('timeline'),
   events: z.array(
-    z.object({
+    obj({
       date: z.string(),
       label: z.string(),
       detail: z.string(),
@@ -109,7 +113,7 @@ export const TimelineSlideSchema = z.object({
 });
 export type TimelineSlide = z.infer<typeof TimelineSlideSchema>;
 
-export const PathOptionSchema = z.object({
+export const PathOptionSchema = obj({
   title: z.string(),
   thesis: z.string(),
   benefits: z.array(z.string()), // who benefits
@@ -118,7 +122,7 @@ export const PathOptionSchema = z.object({
 });
 export type PathOption = z.infer<typeof PathOptionSchema>;
 
-export const PathsSlideSchema = z.object({
+export const PathsSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('paths'),
   question: z.string(),
@@ -130,7 +134,7 @@ export type PathsSlide = z.infer<typeof PathsSlideSchema>;
 
 const ToneSchema = z.enum(['accent', 'muted', 'warn']);
 
-export const FlowNodeSchema = z.object({
+export const FlowNodeSchema = obj({
   id: z.string(),
   label: z.string(),
   x: z.number(), // 0..100
@@ -139,12 +143,12 @@ export const FlowNodeSchema = z.object({
 });
 export type FlowNode = z.infer<typeof FlowNodeSchema>;
 
-export const FlowSlideSchema = z.object({
+export const FlowSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('flow'),
   nodes: z.array(FlowNodeSchema),
   edges: z.array(
-    z.object({
+    obj({
       from: z.string(),
       to: z.string(),
       label: z.string().optional(),
@@ -156,7 +160,7 @@ export const FlowSlideSchema = z.object({
 });
 export type FlowSlide = z.infer<typeof FlowSlideSchema>;
 
-export const ScreenshotSlideSchema = z.object({
+export const ScreenshotSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('screenshot'),
   img: z.string(),
@@ -165,26 +169,26 @@ export const ScreenshotSlideSchema = z.object({
   creditUrl: z.string(),
   reconstruction: z.boolean(), // true = illustrative rebuild, not a real capture
   beside: z.boolean().optional(), // true = annotations render in a gutter beside the image
-  annotations: z.array(z.object({ x: z.number(), y: z.number(), label: z.string(), detail: z.string() })),
+  annotations: z.array(obj({ x: z.number(), y: z.number(), label: z.string(), detail: z.string() })),
 });
 export type ScreenshotSlide = z.infer<typeof ScreenshotSlideSchema>;
 
-export const EvidenceSlideSchema = z.object({
+export const EvidenceSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('evidence'),
-  items: z.array(z.object({ basis: BasisSchema, text: z.string(), source: LinkSchema.optional() })),
+  items: z.array(obj({ basis: BasisSchema, text: z.string(), source: LinkSchema.optional() })),
 });
 export type EvidenceSlide = z.infer<typeof EvidenceSlideSchema>;
 
-export const CallItSlideSchema = z.object({
+export const CallItSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('callit'), // prediction / quiz: gamified retrieval practice
   prompt: z.string(),
-  options: z.array(z.object({ text: z.string(), correct: z.boolean(), why: z.string() })),
+  options: z.array(obj({ text: z.string(), correct: z.boolean(), why: z.string() })),
 });
 export type CallItSlide = z.infer<typeof CallItSlideSchema>;
 
-export const MetricSlideSchema = z.object({
+export const MetricSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('metric'),
   metric: z.string(),
@@ -194,7 +198,7 @@ export const MetricSlideSchema = z.object({
 });
 export type MetricSlide = z.infer<typeof MetricSlideSchema>;
 
-export const OpinionSlideSchema = z.object({
+export const OpinionSlideSchema = obj({
   ...SlideBase,
   kind: z.literal('opinion'),
   stance: z.string(), // the concrete PM opinion
@@ -217,7 +221,7 @@ export const SlideSchema = z.discriminatedUnion('kind', [
 ]);
 export type Slide = z.infer<typeof SlideSchema>;
 
-export const StorySchema = z.object({
+export const StorySchema = obj({
   id: z.string(),
   theme: z.string(), // Hallmark theme slug
   subjects: z.array(z.string()), // company slugs this story is about
@@ -232,7 +236,7 @@ export const StorySchema = z.object({
 });
 export type Story = z.infer<typeof StorySchema>;
 
-export const CompanySchema = z.object({
+export const CompanySchema = obj({
   slug: z.string(),
   name: z.string(),
   mission: z.string(),
@@ -242,7 +246,7 @@ export const CompanySchema = z.object({
   links: z.array(LinkSchema),
   events: z
     .array(
-      z.object({
+      obj({
         date: z.string(),
         title: z.string(),
         url: z.string(),

@@ -4,7 +4,6 @@ import { StoryView, type StoryNav } from './components/StoryView';
 import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, SubmitSheet } from './components/Sheets';
 import { Logo } from './components/Logo';
 import { CompanyPage } from './components/CompanyPage';
-import { STORIES } from './data/stories';
 import { fetchUserStories } from './api';
 import { companyBySlug } from './data/companies';
 import { COST_LEDGER, BUDGET } from './data/cost';
@@ -38,10 +37,10 @@ function rank(stories: Story[], s: ReturnType<typeof useStore>['s']): Story[] {
   return [...stories].map((st, i) => ({ st, v: score(st) - i * 0.01 })).sort((a, b) => b.v - a.v).map((x) => x.st);
 }
 
-export default function App() {
+export default function App({ stories, offline = false }: { stories: Story[]; offline?: boolean }) {
   const store = useStore();
   const { s, toasts } = store;
-  const [ordered] = useState(() => rank(STORIES, s));
+  const [ordered] = useState(() => rank(stories, s));
   // stories written from your PDFs (prototype: served by the Mac's dev server); newest first, at the top of the feed
   const [userStories, setUserStories] = useState<Story[]>([]);
   const seenUser = useRef<Set<string> | null>(null);
@@ -57,10 +56,10 @@ export default function App() {
     const t = setInterval(loadUser, 15000);
     return () => clearInterval(t);
   }, [loadUser]);
-  const allStories = useMemo(() => [...userStories, ...STORIES], [userStories]);
+  const allStories = useMemo(() => [...userStories, ...stories], [userStories, stories]);
   const [filter, setFilter] = useState<string | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
-  const [active, setActive] = useState<string>(() => s.position?.story && STORIES.some((x) => x.id === s.position!.story) ? s.position.story : ordered[0].id);
+  const [active, setActive] = useState<string>(() => s.position?.story && stories.some((x) => x.id === s.position!.story) ? s.position.story : ordered[0].id);
   const feed = useRef<HTMLDivElement>(null);
   const navs = useRef<Record<string, StoryNav | null>>({});
   const resumed = useRef(false);
@@ -154,6 +153,11 @@ export default function App() {
             <Logo slug={filter} size={14} />
             <X size={11} weight="bold" aria-hidden="true" />
           </button>
+        )}
+        {offline && (
+          <span className="chip offline-chip" title="Showing the stories saved in the app">
+            Offline
+          </span>
         )}
         <span className="bar-gap" />
         <button className="bar-stat" onClick={() => setOverlay({ k: 'cost' })} aria-label={`Spend this month: $${spend.toFixed(2)} of $${BUDGET}`}>

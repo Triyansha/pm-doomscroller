@@ -1,4 +1,6 @@
-// Talks to the prototype's PDF -> story pipeline (prototype/server/pdf-pipeline.ts) on the Mac's dev server.
+// Fetch helpers. /api/feed is served by the Vercel functions in api/ (owner cookie auth);
+// /api/pdf, /api/stories and /api/ledger by the prototype's PDF pipeline on the Mac's dev server
+// (prototype/server/pdf-pipeline.ts) until Task 24. Every call sends the same-origin cookie.
 import type { Story } from './types';
 
 export type JobState = 'queued' | 'reading' | 'writing' | 'checking' | 'ready' | 'failed';
@@ -17,10 +19,29 @@ export interface Job {
 export interface LedgerRow { cat: string; usd: number; run?: string; note: string; real?: boolean }
 
 async function j<T>(url: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(url, init);
+  const r = await fetch(url, { ...init, credentials: 'same-origin' });
   if (!r.ok) throw new Error(`${r.status}`);
   return r.json() as Promise<T>;
 }
+export type FeedResult =
+  | { kind: 'ok'; stories: Story[]; nextRun: string; stale?: string }
+  | { kind: 'locked' } // 401: no owner cookie on this browser
+  | { kind: 'offline' }; // network error, timeout, or no api/ behind this server (vite dev)
+
+/** GET /api/feed. Never throws; the caller falls back to the bundled stories unless locked. */
+export async function fetchFeed(timeoutMs = 5000): Promise<FeedResult> {
+  try {
+    const r = await fetch('/api/feed', { credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs) });
+    if (r.status === 401) return { kind: 'locked' };
+    if (!r.ok || !r.headers.get('content-type')?.includes('application/json')) return { kind: 'offline' };
+    const b = (await r.json()) as { stories?: Story[]; nextRun?: string; stale?: string };
+    if (!Array.isArray(b.stories) || !b.stories.length) return { kind: 'offline' };
+    return { kind: 'ok', stories: b.stories, nextRun: String(b.nextRun ?? ''), stale: b.stale };
+  } catch {
+    return { kind: 'offline' };
+  }
+}
+
 export const listJobs = () => j<{ jobs: Job[] }>('/api/pdf').then((r) => r.jobs.filter(Boolean));
 export const fetchUserStories = () => j<{ stories: Story[] }>('/api/stories').then((r) => r.stories).catch(() => [] as Story[]);
 export const fetchLedger = () => j<{ rows: LedgerRow[] }>('/api/ledger').then((r) => r.rows.map((x) => ({ ...x, real: true }))).catch(() => [] as LedgerRow[]);

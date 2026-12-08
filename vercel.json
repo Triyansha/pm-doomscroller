@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm ci --prefix prototype && npm --prefix prototype run build",
+  "outputDirectory": "prototype/dist",
+  "functions": {
+    "api/**/*.ts": { "maxDuration": 300 }
+  },
+  "crons": [
+    { "path": "/api/run", "schedule": "0 15 * * *" },
+    { "path": "/api/run", "schedule": "0 16 * * *" },
+    { "path": "/api/run", "schedule": "0 1 * * *" },
+    { "path": "/api/run", "schedule": "0 2 * * *" }
+  ],
+  "rewrites": [
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

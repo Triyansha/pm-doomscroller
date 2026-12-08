@@ -49,6 +49,12 @@ async function publish(competencies: string[], daysAgo: number) {
 const status = async (id: string) => (await db.select().from(items).where(eq(items.id, id)))[0]!.status;
 
 describe('selectItems', () => {
+  it('accepts the triage jsonb as triage stores it (with total)', async () => {
+    const a = await add(15);
+    const [row] = await db.select().from(items).where(eq(items.id, a));
+    await db.update(items).set({ triage: { ...(row!.triage as object), total: 15 } }).where(eq(items.id, a));
+    expect(await selectItems(ctx, dec(3))).toEqual([a]);
+  });
   it('three Netflix items at the top yield only two Netflix picks', async () => {
     const a = await add(18, { subjects: ['netflix'] });
     const b = await add(17, { subjects: ['netflix'] });

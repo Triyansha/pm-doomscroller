@@ -51,6 +51,12 @@ export const TriageSchema = z
   })
   .strict();
 export type Triage = z.infer<typeof TriageSchema>;
+/**
+ * The triage jsonb as triageOne stores it: the model's output plus `total` (and `skipReason` on
+ * skipped items). Readers of items.triage must parse with this, not the strict TriageSchema.
+ */
+export const StoredTriageSchema = TriageSchema.extend({ total: z.number().optional(), skipReason: z.string().optional() }).strict();
+export type StoredTriage = z.infer<typeof StoredTriageSchema>;
 
 export const totalScore = (t: Pick<Triage, 'scores'>) => Object.values(t.scores).reduce((a, b) => a + b, 0);
 
@@ -74,7 +80,8 @@ export const TRIAGE_TOOL = 'emit_triage';
 const MAX_ATTEMPTS = 2;
 
 let rubricCache: string | undefined;
-export const GUIDE_PATH = () => join(process.cwd(), 'guide', 'pm-case-study-guide.md');
+/** Path of the case-study guide under `root` (default: the working directory, the repo root on Vercel). */
+export const GUIDE_PATH = (root: string = process.cwd()) => join(root, 'guide', 'pm-case-study-guide.md');
 /** Guide §2 (from "## 2." up to "## 3."), read on first use. vercel.json ships the guide with api/**. */
 export function rubric(): string {
   if (rubricCache) return rubricCache;

@@ -15,7 +15,7 @@ import { and, asc, eq, gt, isNotNull, lte } from 'drizzle-orm';
 import { items, stories, submissions } from '../db/schema.js';
 import type { BudgetDecision } from '../budget.js';
 import type { RunCtx } from '../run.js';
-import { TriageSchema, totalScore, type Triage } from './triage.js';
+import { StoredTriageSchema, totalScore, type StoredTriage } from './triage.js';
 
 export const MAX_PER_SUBJECT = 2;
 export const THIN_BOOST = 2;
@@ -35,7 +35,7 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision): Promis
 
   const rank = (a: { id: string; score: number; at: number }, b: { id: string; score: number; at: number }) =>
     b.score - a.score || b.at - a.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-  const tri = (raw: unknown): Triage | null => { const r = TriageSchema.safeParse(raw); return r.success ? r.data : null; };
+  const tri = (raw: unknown): StoredTriage | null => { const r = StoredTriageSchema.safeParse(raw); return r.success ? r.data : null; };
 
   const since = new Date(ctx.now.getTime() - THIN_WINDOW_DAYS * 86_400_000);
   const covered = new Set(

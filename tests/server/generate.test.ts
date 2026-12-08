@@ -2,10 +2,10 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { costLedger, items, runs, sources, stories } from '../../server/db/schema';
 import type { Db } from '../../server/db/client';
-import { makeRunCtx, type RunCtx } from '../../server/run';
+import { advanceRun, makeRunCtx, type RunCtx } from '../../server/run';
 import type { BudgetDecision } from '../../server/budget';
 import {
-  estimateLevels, medianRunCost, relatedCandidates, remainingRuns, selectingStep, submitGeneration, STORY_TOOL,
+  estimateLevels, itemCost, medianRunCost, prefixChars, relatedCandidates, remainingRuns, selectingStep, submitGeneration, STORY_TOOL,
 } from '../../server/pipeline/generate';
 import { buildSystemPrompt } from '../../server/pipeline/prompt';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage } from '../../shared/pricing';
@@ -51,7 +51,7 @@ beforeEach(async () => {
 describe('submitGeneration', () => {
   it('system prompt is marked for caching', async () => {
     const id = await add(25);
-    const batchId = await submitGeneration(ctx, [id], dec());
+    const batchId = (await submitGeneration(ctx, [id], dec()))!;
     const [req] = llm.batches[batchId]!;
     expect(req!.params.system).toHaveLength(1);
     expect(req!.params.system[0]!.cache).toBe(true);
@@ -61,7 +61,7 @@ describe('submitGeneration', () => {
     const a = await add(50);
     const b = await add(10);
     const c = await add(25);
-    const batchId = await submitGeneration(ctx, [a, b, c], dec());
+    const batchId = (await submitGeneration(ctx, [a, b, c], dec()))!;
     const reqs = llm.batches[batchId]!;
     expect(reqs.map((r) => r.customId)).toEqual([a, b, c]);
     expect(reqs.map((r) => r.params.maxTokens)).toEqual([20000, 4000, 10000]);
@@ -74,12 +74,12 @@ describe('submitGeneration', () => {
   it('at level 2 only 10-slide cases use the Haiku model', async () => {
     const a = await add(10);
     const b = await add(25);
-    const batchId = await submitGeneration(ctx, [a, b], dec({ level: 2, stories: 3, tenSlideModel: MODEL_HAIKU }));
+    const batchId = (await submitGeneration(ctx, [a, b], dec({ level: 2, stories: 3, tenSlideModel: MODEL_HAIKU })))!;
     expect(llm.batches[batchId]!.map((r) => r.params.model)).toEqual([MODEL_HAIKU, MODEL_SONNET]);
   });
   it('stores batch_id and the per-item generator_version on the run', async () => {
     const a = await add(25);
-    const batchId = await submitGeneration(ctx, [a], dec());
+    const batchId = (await submitGeneration(ctx, [a], dec()))!;
     const r = await run();
     expect(r.batchId).toBe(batchId);
     const g = (r.counts as { generation: { items: Record<string, { generatorVersion: string; model: string; maxTokens: number }> } }).generation;
@@ -90,6 +90,54 @@ describe('submitGeneration', () => {
     const a = await add(25);
     await db.update(runs).set({ batchId: 'existing' }).where(eq(runs.id, runId));
     expect(await submitGeneration(ctx, [a], dec())).toBe('existing');
+    expect(Object.keys(llm.batches)).toHaveLength(0);
+  });
+});
+
+describe('submit failures', () => {
+  const state = async (id: string) => (await db.select().from(items).where(eq(items.id, id)))[0]!;
+  it('a rejected submitBatch releases the selected items and fails the run', async () => {
+    const a = await add(25, { status: 'triaged' });
+    const b = await add(10, { status: 'triaged' });
+    await db.update(runs).set({ budget: dec() }).where(eq(runs.id, runId));
+    llm.submitBatch = async () => { throw new Error('api down'); };
+    expect(await advanceRun(ctx)).toBe('failed');
+    for (const id of [a, b]) expect(await state(id)).toMatchObject({ status: 'triaged', selectedRunId: null, selectedRank: null });
+    const r = await run();
+    expect(r.error).toContain('api down');
+    expect(r.log).toContain('released 2 items');
+  });
+  it('does not resubmit after a crash mid-submit: logs a possible orphan, releases, fails', async () => {
+    const a = await add(25, { status: 'triaged' });
+    // The crash window: budget stored, submittingAt written, no batch_id.
+    await db.update(runs).set({ budget: dec(), counts: { generation: { submittingAt: '2027-07-01T15:09:00.000Z' } } }).where(eq(runs.id, runId));
+    expect(await advanceRun(ctx)).toBe('failed');
+    expect(Object.keys(llm.batches)).toHaveLength(0);
+    expect((await run()).log).toContain('possible orphan batch since 2027-07-01T15:09:00.000Z');
+    expect(await state(a)).toMatchObject({ status: 'triaged', selectedRunId: null });
+  });
+  it('writes submittingAt before the API call', async () => {
+    const a = await add(25);
+    let seen: unknown;
+    const orig = llm.submitBatch.bind(llm);
+    llm.submitBatch = async (reqs) => { seen = (await run()).counts; return orig(reqs); };
+    await submitGeneration(ctx, [a], dec());
+    expect((seen as { generation: { submittingAt: string } }).generation.submittingAt).toBe(NOW.toISOString());
+  });
+  it('drops and releases the lowest-ranked items over the per-run cap', async () => {
+    const a = await add(25);
+    const b = await add(25);
+    await db.update(items).set({ selectedRunId: runId, selectedRank: 0 }).where(eq(items.id, a));
+    await db.update(items).set({ selectedRunId: runId, selectedRank: 1 }).where(eq(items.id, b));
+    const one = itemCost(MODEL_SONNET, { length: 25, userChars: 2_000 }, prefixChars(buildSystemPrompt('.', ['exa']).text));
+    const batchId = (await submitGeneration(ctx, [a, b], dec(), one * 1.5))!;
+    expect(llm.batches[batchId]!.map((r) => r.customId)).toEqual([a]);
+    expect(await state(b)).toMatchObject({ status: 'triaged', selectedRunId: null });
+    expect((await run()).log).toContain('dropped and released 1 lowest-ranked items');
+  });
+  it('returns null and submits nothing when not even one item fits', async () => {
+    const a = await add(25);
+    expect(await submitGeneration(ctx, [a], dec(), 0.0001)).toBeNull();
     expect(Object.keys(llm.batches)).toHaveLength(0);
   });
 });
@@ -120,15 +168,18 @@ describe('budget inputs', () => {
       { length: 10 as const, userChars: 7_000 },
       { length: 10 as const, userChars: 3_500 },
     ];
-    const cost = (model: typeof MODEL_SONNET | typeof MODEL_HAIKU, chars: number, out: number) =>
-      priceUsage(model, { input_tokens: Math.ceil(chars / 3.5), output_tokens: out }, { batch: true });
+    const cost = (model: typeof MODEL_SONNET | typeof MODEL_HAIKU, user: number, out: number) =>
+      priceUsage(model, { input_tokens: Math.ceil(user / 3.5), cache_creation_input_tokens: Math.ceil(sys / 3.5), output_tokens: out }, { batch: true });
     const e = estimateLevels(c, sys);
-    const s50 = cost(MODEL_SONNET, 42_000, 20000), s25 = cost(MODEL_SONNET, 42_000, 10000);
-    const s10 = cost(MODEL_SONNET, 42_000, 4000), s10b = cost(MODEL_SONNET, 38_500, 4000);
+    const s50 = cost(MODEL_SONNET, 7_000, 20000), s25 = cost(MODEL_SONNET, 7_000, 10000);
+    const s10 = cost(MODEL_SONNET, 7_000, 4000), s10b = cost(MODEL_SONNET, 3_500, 4000);
     expect(e.l0).toBeCloseTo(s50 + s25 + s10 + s10b, 6);
     expect(e.l1).toBeCloseTo(s50 + s25 + s10, 6);
-    expect(e.l2).toBeCloseTo(s50 + s25 + cost(MODEL_HAIKU, 42_000, 4000), 6);
+    expect(e.l2).toBeCloseTo(s50 + s25 + cost(MODEL_HAIKU, 7_000, 4000), 6);
     expect(estimateLevels([], sys)).toEqual({ l0: 0, l1: 0, l2: 0 });
+  });
+  it('the cached prefix counts the tool schema', () => {
+    expect(prefixChars('abc')).toBe(3 + JSON.stringify(storyJsonSchema()).length);
   });
   it('remainingRuns counts 08:00 and 18:00 LA slots left this LA month after now', () => {
     expect(remainingRuns(new Date('2027-07-31T15:10:00Z'))).toBe(1); // 31 Jul 08:10 LA: only 18:00 left

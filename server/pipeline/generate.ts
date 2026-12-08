@@ -8,29 +8,42 @@
 //     the decision (decideForRun), store it in runs.budget and log it.
 //  3. selectItems (idempotent per run). No generation, or nothing selected → log
 //     "no generation: <reason>" and go to 'done'. Never an empty batch.
-//  4. submitGeneration → 'submitted'.
+//  4. submitGeneration → 'submitted'. If it throws and the run still has no batch_id, the run's
+//     selected items are released back to 'triaged' (releaseItems) before the error fails the run,
+//     so a failed run never strands items (user submissions among them).
+//
+// Double submit across a crash: submitGeneration writes counts.generation.submittingAt before the
+// API call. A re-entry that finds submittingAt but no batch_id cannot tell whether a batch exists,
+// so it does NOT resubmit: it logs "possible orphan batch since <ts>" and throws (items released,
+// run failed). Check the Anthropic console for the orphan.
+//
+// Per-run cap at submit: the requests' actual worst-case cost (same itemCost as the estimate) is
+// summed; while it is over PER_RUN_CAP the lowest-ranked item is dropped and released.
 //
 // Estimate (TD §9 "token counts of the prompts plus max_tokens as the worst case"): for every
 // triaged item, prompt tokens = (system prompt chars + user message chars) / 3.5, with no cache
-// credit; output = max_tokens for its length; priced at batch rates. Each level's estimate is the
-// sum of the N MOST EXPENSIVE candidates (l0: 5 at Sonnet; l1: 3 at Sonnet; l2: 3 with 10-slide
-// cases at Haiku), so it bounds whatever selectItems actually picks without re-running its ranking.
+// credit; output = max_tokens for its length; priced at batch rates. The cached prefix (system
+// prompt + the emit_story JSON Schema) is priced at the cache-write multiplier, the user message
+// at the plain input rate. Each level's estimate is the sum of the N MOST EXPENSIVE candidates
+// (l0: 5 at Sonnet; l1: 3 at Sonnet; l2: 3 with 10-slide cases at Haiku), so it bounds any N
+// feed items selectItems picks. It does not bound submissions over budget (selectItems keeps them
+// all), which is why submitGeneration re-checks the actual requests against PER_RUN_CAP.
 // The user message is built for real without related candidates, plus RELATED_ALLOWANCE chars.
 //
 // generator_version: `${model}@${promptVersion}/guide@${guideVersion}/schema@${SCHEMA_VERSION}`,
 // stored per item at submit time in runs.counts.generation.items[itemId] = { model, maxTokens,
 // generatorVersion } (merged into runs.counts with the fetch counters). Task 18 reads it from there
 // when it writes each story row, so the version is the one that actually built the request.
-import { and, arrayOverlaps, desc, eq, inArray, ne, or, sql } from 'drizzle-orm';
+import { and, arrayOverlaps, desc, eq, inArray, ne, or, sql, type SQL } from 'drizzle-orm';
 import type { Db } from '../db/client.js';
 import { costLedger, items, runs, sources, stories } from '../db/schema.js';
-import { decideBudget, type BudgetDecision } from '../budget.js';
+import { decideBudget, PER_RUN_CAP, type BudgetDecision } from '../budget.js';
 import { monthToDate } from '../ledger.js';
 import type { LlmRequest } from '../llm.js';
 import type { RunCtx, RunStatus } from '../run.js';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage, type ModelId } from '../../shared/pricing.js';
 import { laParts, nextRunAt } from '../../shared/schedule.js';
-import { SCHEMA_VERSION, storyJsonSchema, type Story } from '../../shared/schema.js';
+import { SCHEMA_VERSION, storyJsonSchema } from '../../shared/schema.js';
 import { buildSystemPrompt, buildUserMessage, lengthPlan, MAX_RELATED, readGuideVersion, STORY_TOOL, type PromptItem, type RelatedCandidate } from './prompt.js';
 import { selectItems } from './select.js';
 import { StoredTriageSchema, type StoredTriage } from './triage.js';
@@ -48,11 +61,20 @@ const PAYWALL: Record<string, 'free' | 'partial' | 'paid'> = { none: 'free', par
 
 export type EstimateCand = { length: 10 | 25 | 50; userChars: number };
 
-/** Worst-case cost of one item at batch rates: all prompt tokens uncached, max_tokens of output. */
-function itemCost(model: ModelId, c: EstimateCand, systemChars: number): number {
-  const input = Math.ceil((systemChars + c.userChars) / CHARS_PER_TOKEN);
-  return priceUsage(model, { input_tokens: input, output_tokens: lengthPlan(c.length).maxTokens }, { batch: true });
+/**
+ * Worst-case cost of one item at batch rates: the cached prefix (`prefixChars` = system prompt +
+ * tool schema) written to cache, the user message as plain input, max_tokens of output.
+ */
+export function itemCost(model: ModelId, c: EstimateCand, prefixChars: number): number {
+  return priceUsage(model, {
+    input_tokens: Math.ceil(c.userChars / CHARS_PER_TOKEN),
+    cache_creation_input_tokens: Math.ceil(prefixChars / CHARS_PER_TOKEN),
+    output_tokens: lengthPlan(c.length).maxTokens,
+  }, { batch: true });
 }
+
+/** Chars of the cached prefix: the system prompt plus the emit_story input schema. */
+export const prefixChars = (systemText: string) => systemText.length + JSON.stringify(storyJsonSchema()).length;
 
 /** Per-level estimate: the sum of the N most expensive candidates at that level's models. */
 export function estimateLevels(cands: EstimateCand[], systemChars: number): { l0: number; l1: number; l2: number } {
@@ -123,7 +145,7 @@ async function sourceInfo(db: Db): Promise<{ byId: Map<string, SourceRow>; slugs
 /** Computes this run's BudgetDecision from the ledger, the schedule and the triaged candidates. */
 export async function decideForRun(ctx: RunCtx): Promise<{ decision: BudgetDecision; note: string }> {
   const { byId, slugs } = await sourceInfo(ctx.db);
-  const systemChars = buildSystemPrompt('.', slugs).text.length;
+  const systemChars = prefixChars(buildSystemPrompt('.', slugs).text);
   const rows = await ctx.db.select().from(items).where(eq(items.status, 'triaged'));
   const cands: EstimateCand[] = [];
   for (const r of rows) {
@@ -151,23 +173,34 @@ export async function relatedCandidates(db: Db, t: { subjects: string[]; compete
   const conds = [
     t.subjects.length ? arrayOverlaps(stories.subjects, t.subjects) : undefined,
     t.competencies.length ? arrayOverlaps(stories.competencies, t.competencies) : undefined,
-  ].filter((c) => c !== undefined);
+  ].filter((c): c is SQL => c !== undefined);
   if (!conds.length) return [];
+  const sameSubject = t.subjects.length ? arrayOverlaps(stories.subjects, t.subjects) : sql`false`;
   const rows = await db
-    .select({ json: stories.json, subjects: stories.subjects, publishedAt: stories.publishedAt })
+    .select({
+      id: sql<string>`${stories.json}->>'id'`,
+      h: sql<string | null>`${stories.json}->'slides'->0->>'h'`,
+      subjects: stories.subjects,
+    })
     .from(stories)
-    .where(and(eq(stories.status, 'published'), or(...conds)))
-    .orderBy(sql`${stories.publishedAt} desc nulls last`);
-  const subj = new Set(t.subjects);
-  const same = (r: { subjects: string[] }) => (r.subjects.some((s) => subj.has(s)) ? 0 : 1);
-  return rows
-    .filter((r) => typeof (r.json as Partial<Story>)?.id === 'string')
-    .sort((a, b) => same(a) - same(b)) // stable: keeps newest-first inside each group
-    .slice(0, MAX_RELATED)
-    .map((r) => {
-      const first = (r.json as Partial<Story>).slides?.[0] as { h?: string } | undefined;
-      return { id: (r.json as Story).id, h: first?.h ?? '', subjects: r.subjects };
-    });
+    .where(and(eq(stories.status, 'published'), sql`${stories.json}->>'id' is not null`, or(...conds)))
+    .orderBy(sql`(${sameSubject}) desc`, sql`${stories.publishedAt} desc nulls last`)
+    .limit(MAX_RELATED);
+  return rows.map((r) => ({ id: r.id, h: r.h ?? '', subjects: r.subjects }));
+}
+
+/**
+ * Puts this run's still-`selected` items (optionally only `ids`) back to 'triaged' with no
+ * selection, so a later run can pick them. Returns how many were released.
+ */
+export async function releaseItems(db: Db, runId: string, ids?: string[]): Promise<number> {
+  if (ids && !ids.length) return 0;
+  const got = await db
+    .update(items)
+    .set({ status: 'triaged', selectedRunId: null, selectedRank: null })
+    .where(and(eq(items.selectedRunId, runId), eq(items.status, 'selected'), ids ? inArray(items.id, ids) : undefined))
+    .returning({ id: items.id });
+  return got.length;
 }
 
 export type GenerationItem = { model: ModelId; maxTokens: number; generatorVersion: string };
@@ -178,21 +211,33 @@ export const generatorVersion = (model: string, promptVersion: string, guideVers
 /**
  * Submits one batch request per item (custom_id = item id, forced emit_story, no web search) and
  * stores the batch id on runs.batch_id with each item's generator_version in runs.counts.generation.
- * A run that already has a batch returns it without submitting again.
+ * A run that already has a batch returns it without submitting again; a run that started a submit
+ * (submittingAt) but has no batch_id throws instead of risking a second batch. Items that would
+ * push the run over PER_RUN_CAP are dropped from the end (lowest rank) and released. Returns null
+ * when nothing is left to submit.
  */
-export async function submitGeneration(ctx: RunCtx, itemIds: string[], decision: BudgetDecision): Promise<string> {
-  const [run] = await ctx.db.select({ batchId: runs.batchId }).from(runs).where(eq(runs.id, ctx.runId));
+export async function submitGeneration(
+  ctx: RunCtx, itemIds: string[], decision: BudgetDecision, perRunCap: number = PER_RUN_CAP,
+): Promise<string | null> {
+  const [run] = await ctx.db.select({ batchId: runs.batchId, counts: runs.counts }).from(runs).where(eq(runs.id, ctx.runId));
   if (!run) throw new Error(`run ${ctx.runId} not found`);
   if (run.batchId) return run.batchId;
+  const since = (run.counts as { generation?: { submittingAt?: string } } | null)?.generation?.submittingAt;
+  if (since) {
+    const msg = `possible orphan batch since ${since}: a submit started but no batch id was stored; not resubmitting`;
+    await ctx.log(`generate: ${msg}`);
+    throw new Error(msg);
+  }
   if (!itemIds.length) throw new Error('submitGeneration: no items to submit');
 
   const { byId, slugs } = await sourceInfo(ctx.db);
   const system = buildSystemPrompt('.', slugs);
+  const prefix = prefixChars(system.text);
   const guideV = readGuideVersion();
   const inputSchema = storyJsonSchema();
   const rows = new Map((await ctx.db.select().from(items).where(inArray(items.id, itemIds))).map((r) => [r.id, r]));
 
-  const reqs: { customId: string; params: LlmRequest }[] = [];
+  const reqs: { customId: string; params: LlmRequest; usd: number }[] = [];
   const gen: Record<string, GenerationItem> = {};
   for (const id of itemIds) {
     const row = rows.get(id);
@@ -202,18 +247,39 @@ export async function submitGeneration(ctx: RunCtx, itemIds: string[], decision:
     const model: ModelId = t.length === 10 ? decision.tenSlideModel : MODEL_SONNET;
     const { maxTokens } = lengthPlan(t.length);
     const user = buildUserMessage(promptItem(row, byId.get(row.sourceId)), t, await relatedCandidates(ctx.db, t));
+    const usd = itemCost(model, { length: t.length, userChars: user.length }, prefix);
     // No webSearch: a batch cannot continue a pause_turn.
-    reqs.push({ customId: id, params: { model, system: [{ text: system.text, cache: true }], user, maxTokens, tool: { name: STORY_TOOL, inputSchema } } });
+    reqs.push({ customId: id, usd, params: { model, system: [{ text: system.text, cache: true }], user, maxTokens, tool: { name: STORY_TOOL, inputSchema } } });
     gen[id] = { model, maxTokens, generatorVersion: generatorVersion(model, system.version, guideV) };
   }
 
-  const batchId = await ctx.llm.submitBatch(reqs);
-  const generation = { batchId, promptVersion: system.version, guideVersion: guideV, schemaVersion: SCHEMA_VERSION, items: gen };
+  // Per-run hard cap (TD §9) on the actual requests: drop the lowest-ranked items until it fits.
+  const dropped: string[] = [];
+  let total = reqs.reduce((a, r) => a + r.usd, 0);
+  while (reqs.length && total > perRunCap) {
+    const r = reqs.pop()!;
+    total -= r.usd;
+    dropped.push(r.customId);
+    delete gen[r.customId];
+  }
+  if (dropped.length) {
+    const n = await releaseItems(ctx.db, ctx.runId, dropped);
+    await ctx.log(`generate: worst case over the $${perRunCap} per-run cap; dropped and released ${n} lowest-ranked items (${dropped.join(', ')}), $${total.toFixed(2)} left`);
+  }
+  if (!reqs.length) return null;
+
+  const submittingAt = ctx.now.toISOString();
+  await ctx.db
+    .update(runs)
+    .set({ counts: sql`coalesce(${runs.counts}, '{}'::jsonb) || ${JSON.stringify({ generation: { submittingAt } })}::jsonb` })
+    .where(eq(runs.id, ctx.runId));
+  const batchId = await ctx.llm.submitBatch(reqs.map(({ customId, params }) => ({ customId, params })));
+  const generation = { batchId, submittingAt, promptVersion: system.version, guideVersion: guideV, schemaVersion: SCHEMA_VERSION, worstCaseUsd: Number(total.toFixed(4)), items: gen };
   await ctx.db
     .update(runs)
     .set({ batchId, counts: sql`coalesce(${runs.counts}, '{}'::jsonb) || ${JSON.stringify({ generation })}::jsonb` })
     .where(eq(runs.id, ctx.runId));
-  await ctx.log(`generate: batch ${batchId} with ${reqs.length} stories (prompt ${system.version}, guide ${guideV}, schema ${SCHEMA_VERSION})`);
+  await ctx.log(`generate: batch ${batchId} with ${reqs.length} stories, worst case $${total.toFixed(2)} (prompt ${system.version}, guide ${guideV}, schema ${SCHEMA_VERSION})`);
   return batchId;
 }
 
@@ -239,6 +305,21 @@ export async function selectingStep(ctx: RunCtx): Promise<RunStatus> {
     await ctx.log('no generation: nothing selected');
     return 'done';
   }
-  await submitGeneration(ctx, ids, decision);
+  let batchId: string | null;
+  try {
+    batchId = await submitGeneration(ctx, ids, decision);
+  } catch (e) {
+    // Release before the error fails the run (a failed run is terminal), unless a batch was stored.
+    const [now] = await ctx.db.select({ batchId: runs.batchId }).from(runs).where(eq(runs.id, ctx.runId));
+    if (!now?.batchId) {
+      const n = await releaseItems(ctx.db, ctx.runId);
+      await ctx.log(`generate: submit failed; released ${n} items`);
+    }
+    throw e;
+  }
+  if (!batchId) {
+    await ctx.log('no generation: nothing fits the per-run cap');
+    return 'done';
+  }
   return 'submitted';
 }

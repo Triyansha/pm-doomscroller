@@ -163,7 +163,7 @@ a { color: inherit; }
 @keyframes fade { to { opacity: 0.7; } }
 @keyframes flow { to { stroke-dashoffset: -16; } }
 
-.dnode { position: absolute; transform: translate(-50%, -50%); max-width: 42%; text-align: center; font-family: var(--ui); font-size: 12.5px; line-height: 1.25; padding: 7px 10px; border-radius: 10px; background: var(--paper); border: 1px solid var(--rule-2); color: var(--ink); animation: pop 0.4s var(--ease) both; }
+.dnode { position: absolute; transform: translate(-50%, -50%); width: max-content; max-width: 42%; text-align: center; font-family: var(--ui); font-size: 12.5px; line-height: 1.25; padding: 7px 10px; border-radius: 10px; background: var(--paper); border: 1px solid var(--rule-2); color: var(--ink); animation: pop 0.4s var(--ease) both; }
 .diagram-tight .dnode { font-size: 10.5px; line-height: 1.15; padding: 4px 6px; max-width: 46%; }
 button.dnode { transition: border-color 0.15s, background-color 0.15s, transform 0.15s var(--ease); }
 button.dnode:hover { border-color: var(--accent); }

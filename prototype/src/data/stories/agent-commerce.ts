@@ -409,11 +409,6 @@ export const story: Story = {
           why: 'Struck by principle two. It is a toll at the step merchants control, and Thompson reports they are blocking it "left-and-right."',
         },
         {
-          text: 'A Muse subscription',
-          correct: false,
-          why: 'Struck by principle two. Thompson says paying "limits the market," and Meta\'s ad business runs on reach.',
-        },
-        {
           text: 'Free Muse, with feed ads informed by what Muse learns',
           correct: true,
           why: "Survives both, and it is Thompson's pick. My read: defend it against the runner-up, the checkout cut, by noting it earns on demand Muse creates even when you buy somewhere Muse can't check out.",

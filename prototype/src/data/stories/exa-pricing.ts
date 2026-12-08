@@ -214,11 +214,6 @@ export const story: Story = {
           correct: false,
           why: 'Closest to value, but Exa can\'t see whether the agent\'s final answer was right. Outcome pricing needs an outcome both sides can verify.',
         },
-        {
-          text: 'Per token of page text returned',
-          correct: false,
-          why: 'It punishes Exa\'s own feature: Dynamic Highlights cut tokens by 95%. Charging per token would make the better product cheaper to buy.',
-        },
       ],
     },
     {

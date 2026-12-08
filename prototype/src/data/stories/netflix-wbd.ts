@@ -198,7 +198,6 @@ export const story: Story = {
       h: 'Principle filter: which option survives?',
       prompt: 'Two principles from how Netflix makes money and what changed. One: capture the lift Netflix creates on IP. Two: buy evergreen libraries, not declining pipes. Which option survives both?',
       options: [
-        { text: 'Keep licensing, as before', correct: false, why: 'Struck by principle one. Thompson says licensing "is leaving money on the table": the F1 upside went to Liberty and Apple.' },
         { text: 'Buy all of WBD, cable networks included', correct: false, why: 'Struck by principle two. Cable is the bundle the internet weakened. That was Paramount\'s bid, not Netflix\'s.' },
         { text: 'Make more originals from scratch', correct: false, why: 'Passes principle one but not two. New shows take years to become a rewatchable library, and YouTube competes for TV time now.' },
         { text: 'Buy the studios, HBO and HBO Max only', correct: true, why: 'Survives both, and it is what Netflix signed. Runner-up is originals: defend the survivor by saying a library is evergreen today. Then ask what price breaks it.' },

@@ -1,0 +1,4 @@
+{ "expect": "timeline", "slide": "loop", "replace": { "id": "loop", "kind": "timeline", "h": "How it happened", "events": [
+  { "date": "2026-01", "label": "Fee cut", "detail": "Acme said it cut the fee.", "basis": "reported" },
+  { "date": "2026-06", "label": "Repeat orders", "detail": "Acme told investors repeat orders rose.", "basis": "reported" }
+] } }

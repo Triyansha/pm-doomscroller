@@ -254,11 +254,6 @@ export const story: Story = {
           correct: true,
           why: "Exa's path and a16z's thesis. It controls latency and cost per layer. Runner-up: wrapping, which wins only if agent queries turn out to be simple head queries.",
         },
-        {
-          text: 'License the index to one AI lab',
-          correct: false,
-          why: 'Struck by the second: one buyer caps volume when agents everywhere are multiplying, and that lab holds all the leverage.',
-        },
       ],
     },
     {

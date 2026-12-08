@@ -1,0 +1,28 @@
+{
+  "$comment": "Single source of truth for banned copy (PRD-v2 E1, Global Constraints). Edit here, then run `node tools/sync-banned.mjs` to refresh shared/banned-phrases.json; CI fails if they differ. Matching runs after normalisation (NFKC, curly to straight quotes, collapsed whitespace), on word boundaries, case-insensitive unless caseSensitive is true. `prefix: true` also matches longer word forms (delve -> delves, delved). Hyphens and spaces inside a phrase match each other.",
+  "version": 1,
+  "phrases": [
+    { "text": "the article describes" },
+    { "text": "the author explores" },
+    { "text": "the post" },
+    { "text": "in this article" },
+    { "text": "PM tension" },
+    { "text": "AI-assisted concept" },
+    { "text": "a question for product strategy" },
+    { "text": "delve", "prefix": true },
+    { "text": "landscape" },
+    { "text": "game-changer" },
+    { "text": "in today's fast-paced" },
+    { "text": "fast-paced", "$comment": "kept from the old tools/lint-stories.ts, which banned fast-paced on its own" },
+    { "text": "it's important to note" },
+    { "text": "it remains to be seen" },
+    { "text": "only time will tell" },
+    { "text": "Aced" },
+    { "text": "Exponent", "caseSensitive": true }
+  ],
+  "structural": [
+    { "rule": "middot", "text": "Middle-dot-joined meta strings (a · between two tokens)." },
+    { "rule": "emoji", "text": "Emoji anywhere in story copy." },
+    { "rule": "eyebrow", "text": "A short ALL-CAPS or Title-Case eyebrow/kicker line followed by a line break." }
+  ]
+}

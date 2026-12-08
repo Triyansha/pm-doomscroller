@@ -6,6 +6,8 @@ import type { Plugin, Connect } from 'vite';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseStory, type Story } from '../../shared/schema';
+import { lintStory, type LintIssue } from '../../shared/lint';
 
 const ROOT = path.resolve(__dirname, '..', '..'); // project root
 const PRIV = path.resolve(__dirname, '..', '.private');
@@ -32,12 +34,6 @@ interface Job {
 }
 
 const THEMES = ['newsprint', 'lumen', 'midnight', 'blueprint', 'console', 'editorial', 'almanac', 'darkroom'];
-const ICONS =
-  'cart megaphone scales shield trend-up trend-down users robot money lock lightning target compass eye handshake clock map database gauge warning gift storefront car film search brain plug stack crown ticket flask chat tag fence door puzzle rocket anchor funnel sliders question trophy globe buildings code heart x-circle'.split(
-    ' ',
-  );
-const KINDS = ['text', 'mindmap', 'timeline', 'paths', 'flow', 'screenshot', 'evidence', 'callit', 'metric', 'opinion'];
-const BANNED = [/the article describes/i, /the author explores/i, /\bPM tension\b/i, /AI-assisted concept/i, /a question for product strategy/i, /\bdelve/i, /\blandscape\b/i, /game[- ]changer/i, /fast-paced/i, /it'?s important to note/i, /\bin this article\b/i, /\bthe post\b/i, /\bAced\b/i, /\bExponent\b/];
 
 const jobPath = (h: string) => path.join(DIRS.jobs, `${h}.json`);
 const readJob = (h: string): Job | null => (fs.existsSync(jobPath(h)) ? JSON.parse(fs.readFileSync(jobPath(h), 'utf8')) : null);
@@ -74,40 +70,42 @@ const send = (res: import('node:http').ServerResponse, code: number, obj: unknow
   res.end(JSON.stringify(obj));
 };
 
-// ---------- validation (same rules as tools/lint-stories.ts) ----------
-const words = (s = '') => s.trim().split(/\s+/).filter(Boolean).length;
+// ---------- validation: the shared editorial lint (shared/lint.ts), same as CI and the cloud pipeline ----------
+const fmtIssue = (i: LintIssue) => `[${i.rule}]${i.slideId ? ` ${i.slideId}:` : ''} ${i.text}`;
+
+// The model writes theme, subjects, mentions, competencies, related and slides; we fill in the rest.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function validate(st: any): string[] {
-  const out: string[] = [];
-  if (!Array.isArray(st?.slides) || st.slides.length < 10) return ['need at least 10 slides in "slides"'];
-  const ids = new Set(st.slides.map((s: { id: string }) => s.id));
-  if (ids.size !== st.slides.length) out.push('slide ids must be unique');
-  const text = JSON.stringify(st);
-  BANNED.forEach((b) => b.test(text) && out.push(`banned phrase ${b}`));
-  st.slides.forEach((s: Record<string, any>, i: number) => {
-    if (!KINDS.includes(s.kind)) out.push(`#${i} unknown kind ${s.kind}`);
-    if (!s.id || !s.h) out.push(`#${i} needs id and h`);
-    if (words(s.h) > (i === 0 ? 9 : 11)) out.push(`#${i} heading over the word limit`);
-    if (s.p && words(s.p) > 60) out.push(`#${i} paragraph over 60 words`);
-    if (s.kind === 'text') {
-      if (!s.hook || !s.icon) out.push(`#${i} text slide needs hook and icon`);
-      if (s.icon && !ICONS.includes(s.icon)) out.push(`#${i} icon "${s.icon}" is not a CueIcon`);
-      if (s.basis === 'interpretation' && s.p && !/^(my read|here's the catch|i think|my take|i'd|i would)/i.test(s.p.trim())) out.push(`#${i} interpretation must start with "My read:"`);
-      if (s.basis === 'test' && s.p && !/^(try this|to find out|test it|run )/i.test(s.p.trim())) out.push(`#${i} test must start with "Try this:"`);
-    }
-    if (s.kind === 'mindmap') {
-      if (!Array.isArray(s.branches)) out.push(`#${i} mindmap needs branches`);
-      else s.branches.forEach((b: Record<string, string>) => (!ids.has(b.target) ? out.push(`#${i} branch target ${b.target} missing`) : !b.gist && out.push(`#${i} branch ${b.label} needs gist`)));
-      if (words(s.center) > 10) out.push(`#${i} mindmap center over 10 words`);
-    }
-    if (s.kind === 'callit' && !(s.options || []).some((o: { correct: boolean }) => o.correct)) out.push(`#${i} callit needs one correct option`);
-    if (s.kind === 'paths' && (!s.a || !s.b)) out.push(`#${i} paths needs a and b`);
-    if (s.kind === 'flow' && (!s.nodes || !s.edges)) out.push(`#${i} flow needs nodes and edges`);
-    if (s.kind === 'screenshot') out.push(`#${i} no screenshot slides for PDFs`);
-  });
-  if (st.slides[1]?.kind !== 'mindmap') out.push('slide 2 must be the core-idea mindmap');
-  if (st.slides[st.slides.length - 1]?.kind !== 'opinion') out.push('last slide must be the opinion');
-  return out;
+function finalize(story: Record<string, any>, job: Job) {
+  return {
+    ...story,
+    id: `pdf-${job.hash.slice(0, 10)}`,
+    theme: THEMES.includes(story.theme) ? story.theme : THEMES[parseInt(job.hash.slice(0, 2), 16) % THEMES.length],
+    subjects: (story.subjects || []).filter((s: string) => companySlugs().includes(s)),
+    mentions: (story.mentions || []).filter((s: string) => companySlugs().includes(s)),
+    competencies: story.competencies?.length ? story.competencies : ['strategy'],
+    related: (story.related || []).filter((r: string) => storyIds().includes(r)),
+    private: true,
+    source: {
+      title: job.title,
+      url: `/api/pdf/${job.hash}/file`,
+      publisher: 'Your PDF',
+      date: job.pdfDate || job.createdAt.slice(0, 10),
+      embedPolicy: 'iframe',
+      paywall: 'free',
+    },
+  };
+}
+
+/** Schema first, then lintStory with the PDF text for numeric grounding. Errors are fed back on retry. */
+function check(reply: unknown, job: Job, sourceText: string): { errors: string[]; story?: Story } {
+  if (!reply || typeof reply !== 'object' || Array.isArray(reply)) return { errors: ['reply was not a JSON object'] };
+  const parsed = parseStory(finalize(reply as Record<string, unknown>, job));
+  if (!parsed.ok) return { errors: parsed.issues.map((i) => `[schema] ${i}`) };
+  const story = parsed.story;
+  const r = lintStory(story, { sourceText, knownStoryIds: new Set(storyIds()) });
+  const errors = r.errors.map(fmtIssue);
+  story.slides.forEach((s) => s.kind === 'screenshot' && errors.push(`[pdf] ${s.id}: no screenshot slides for PDFs`));
+  return { errors, story };
 }
 
 function extractJson(s: string) {
@@ -209,7 +207,8 @@ async function pump() {
     job.state = 'checking';
     job.note = 'Checking it against the editorial rules';
     writeJob(job);
-    let errors = story ? validate(story) : ['reply was not a JSON object'];
+    const sourceText = fs.readFileSync(path.join(ROOT, textFile), 'utf8');
+    let { errors, story: checked } = check(story, job, sourceText);
     if (errors.length) {
       job.state = 'writing';
       job.note = `Fixing ${errors.length} issue${errors.length > 1 ? 's' : ''} the checks found`;
@@ -227,30 +226,13 @@ async function pump() {
       job.state = 'checking';
       job.note = 'Checking again';
       writeJob(job);
-      errors = story ? validate(story) : ['reply was not a JSON object'];
+      ({ errors, story: checked } = check(story, job, sourceText));
     }
     job.costUsd = +total.toFixed(4);
     ledger({ cat: 'PDF stories (Sonnet via Claude Code)', usd: job.costUsd, run: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), note: `${job.title}: ${story?.slides?.length || 0} slides` });
-    if (errors.length) throw new Error(`still failing checks: ${errors.slice(0, 3).join('; ')}`);
-    const id = `pdf-${job.hash.slice(0, 10)}`;
-    const full = {
-      ...story,
-      id,
-      theme: THEMES.includes(story.theme) ? story.theme : THEMES[parseInt(job.hash.slice(0, 2), 16) % THEMES.length],
-      subjects: (story.subjects || []).filter((s: string) => companySlugs().includes(s)),
-      mentions: (story.mentions || []).filter((s: string) => companySlugs().includes(s)),
-      competencies: story.competencies?.length ? story.competencies : ['strategy'],
-      related: (story.related || []).filter((r: string) => storyIds().includes(r)),
-      private: true,
-      source: {
-        title: job.title,
-        url: `/api/pdf/${job.hash}/file`,
-        publisher: 'Your PDF',
-        date: job.pdfDate || job.createdAt.slice(0, 10),
-        embedPolicy: 'iframe',
-        paywall: 'free',
-      },
-    };
+    if (errors.length || !checked) throw new Error(`still failing checks: ${errors.slice(0, 3).join('; ')}`);
+    const full = checked;
+    const id = full.id;
     fs.writeFileSync(path.join(DIRS.stories, `${id}.json`), JSON.stringify(full, null, 1));
     Object.assign(job, { state: 'ready', note: 'Ready in your feed', storyId: id, slides: full.slides.length });
     writeJob(job);

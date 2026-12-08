@@ -402,11 +402,6 @@ export const story: Story = {
           correct: true,
           why: 'Uber\'s actual choice. Openness maximises supply; concentrated support gets the best fleets live fast. The runner-up is exclusivity; defend against it with the outage and utilization data.',
         },
-        {
-          text: 'Buy and run a big fleet itself',
-          correct: false,
-          why: 'Struck by asset-light, though Uber says it "may purchase some vehicles directly" early. As a bridge it fits; as the strategy it fails.',
-        },
       ],
     },
     {

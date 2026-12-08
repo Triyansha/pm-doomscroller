@@ -510,7 +510,7 @@ export const story: Story = {
       items: [
         { basis: 'reported', text: 'OpenAI says ChatGPT Ads hit a $1B annualized run rate in under 200 days, with "tens of thousands of advertisers."', source: { label: 'OpenAI, Aug 31', url: AUG } },
         { basis: 'reported', text: 'OpenAI says one ecommerce advertiser saw "3x return on ad spend" over 28 days, and a tech partner said over 80% of ad-driven traffic was new customers.', source: { label: 'OpenAI, Aug 31', url: AUG } },
-        { basis: 'reported', text: 'Ben Thompson\'s public teasers moved from "the ads aren\'t yet the right ones" in January to "ChatGPT ads are working" in September.', source: { label: 'Stratechery, Sep 15 (paywalled)', url: STRAT_SEP } },
+        { basis: 'reported', text: 'Ben Thompson wrote in public teasers that "the ads aren\'t yet the right ones" in January, then "ChatGPT ads are working" in September.', source: { label: 'Stratechery, Sep 15 (paywalled)', url: STRAT_SEP } },
         { basis: 'interpretation', text: 'My read: every trust number is self-reported and undefined, and the advertiser results are hand-picked case studies, not averages.' },
         { basis: 'test', text: 'Try this: compare 90-day retention and a trust survey for Free users who opted out of ads (fewer messages) against matched users who kept them.' },
       ],
@@ -524,7 +524,6 @@ export const story: Story = {
         { text: 'Tighten free limits to cut costs.', correct: false, why: 'Fails principle one\'s spirit: it saves money by shrinking access, the opposite of OpenAI\'s mission framing, and hands reach to rivals.' },
         { text: 'Sponsored suggestions inside answers.', correct: false, why: 'Most revenue per impression, but it breaks principle two: answers would carry advertiser influence. Struck.' },
         { text: 'Labelled ads below answers, low tiers only.', correct: true, why: 'Funds free usage, leaves answers alone, keeps Plus and above clean. This is what OpenAI chose. The runner-up, tighter limits, is safer on trust but slower on reach.' },
-        { text: 'Ads on every tier, including Plus.', correct: false, why: 'More inventory, but it removes the ad-free escape hatch OpenAI promised and kills the upgrade pitch. Struck by principle two.' },
       ],
     },
     {

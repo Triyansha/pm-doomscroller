@@ -1,0 +1,106 @@
+{
+  "id": "acme-checkout",
+  "theme": "newsprint",
+  "subjects": ["acme"],
+  "competencies": ["strategy"],
+  "source": {
+    "title": "How we rebuilt checkout",
+    "url": "https://acme.example/blog/checkout",
+    "publisher": "Acme",
+    "date": "2026-11-01",
+    "embedPolicy": "external",
+    "paywall": "free"
+  },
+  "related": [],
+  "slides": [
+    {
+      "id": "hook",
+      "kind": "text",
+      "icon": "cart",
+      "hook": "The cart is where intent lives",
+      "h": "Acme made checkout the cheapest step",
+      "p": "Acme cut the fee on every order so shoppers stay inside its cart. You will see why that move is about owning intent, not saving money."
+    },
+    {
+      "id": "map",
+      "kind": "mindmap",
+      "h": "The whole argument on one map",
+      "center": "Whoever builds the cart owns the intent",
+      "branches": [
+        { "label": "Why cheap", "gist": "A low fee keeps shoppers from leaving for another checkout.", "type": "mechanism", "target": "why", "links": [2] },
+        { "label": "Your guess", "gist": "Predict which metric moved first after the change.", "type": "decision", "target": "guess" },
+        { "label": "The proof", "gist": "Repeat orders rose, but the evidence is thin.", "type": "evidence", "target": "proof" },
+        { "label": "The loop", "gist": "More carts bring more data, which brings better carts.", "type": "mechanism", "target": "loop" },
+        { "label": "The catch", "gist": "Sellers may resent a platform that owns their buyers.", "type": "tradeoff", "target": "catch" }
+      ]
+    },
+    {
+      "id": "why",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "money",
+      "hook": "Cheap checkout buys the whole basket",
+      "big": "$4",
+      "bigLabel": "fee per order",
+      "h": "The fee is small on purpose",
+      "p": "Acme's engineers say the fee is $4 per order, set low so shoppers never bounce to another checkout.",
+      "cite": { "label": "Acme engineering blog", "url": "https://acme.example/blog/checkout" }
+    },
+    {
+      "id": "guess",
+      "kind": "callit",
+      "h": "Call it before the reveal",
+      "prompt": "Which number moved first?",
+      "options": [
+        { "text": "Repeat orders", "correct": true, "why": "Shoppers who finish once come back to the cart they know." },
+        { "text": "Average basket size", "correct": false, "why": "Basket size lags; people test a new checkout with small orders." },
+        { "text": "Seller count", "correct": false, "why": "Sellers react to buyer volume, which takes months to show." }
+      ]
+    },
+    {
+      "id": "proof",
+      "kind": "evidence",
+      "h": "What we know and what we don't",
+      "items": [
+        { "basis": "reported", "text": "Acme told investors that repeat orders rose after the change.", "source": { "label": "Acme", "url": "https://acme.example/blog/checkout" } },
+        { "basis": "interpretation", "text": "My read: the rise may come from the holiday season, not the fee." },
+        { "basis": "test", "text": "Try this: compare repeat orders in a region that kept the old fee." }
+      ]
+    },
+    {
+      "id": "loop",
+      "kind": "flow",
+      "h": "How the cart feeds itself",
+      "nodes": [
+        { "id": "a", "label": "Low fee", "x": 10, "y": 20, "tone": "accent" },
+        { "id": "b", "label": "More carts", "x": 50, "y": 20, "tone": "accent" },
+        { "id": "c", "label": "Better data", "x": 90, "y": 20 },
+        { "id": "d", "label": "Seller pushback", "x": 50, "y": 70, "tone": "warn" }
+      ],
+      "edges": [
+        { "from": "a", "to": "b", "label": "keeps shoppers" },
+        { "from": "b", "to": "c" },
+        { "from": "c", "to": "a", "dashed": true },
+        { "from": "b", "to": "d", "tone": "warn" }
+      ]
+    },
+    {
+      "id": "catch",
+      "kind": "text",
+      "basis": "interpretation",
+      "icon": "warning",
+      "hook": "Owning buyers makes sellers nervous",
+      "quote": { "text": "We built the cart so nobody has to leave it.", "who": "Acme engineering blog" },
+      "h": "Sellers may push back",
+      "p": "My read: sellers will worry that Acme now owns their customers, and some may route buyers elsewhere."
+    },
+    {
+      "id": "close",
+      "kind": "opinion",
+      "h": "Where I land",
+      "stance": "I'd back the low fee: owning the cart is worth more than the margin it gives up.",
+      "mindChange": "Sellers leaving in numbers that cut the catalogue would change my mind.",
+      "debate": ["Explain the decision in one line.", "Defend charging a higher fee.", "Name the evidence that is still missing."]
+    }
+  ]
+}

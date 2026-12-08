@@ -314,7 +314,6 @@ export const story: Story = {
       h: 'Run the principle filter',
       prompt: 'Two principles from how Anthropic makes money: no second motive inside a conversation, and Free stays near the frontier. Which option survives?',
       options: [
-        { text: 'Ads below answers, like ChatGPT.', correct: false, why: 'Struck by principle one: Anthropic says even separate ads add an engagement motive.' },
         { text: 'Opt-in sponsored recommendations.', correct: false, why: 'Anthropic concedes it might avoid some concerns, but ad incentives "tend to expand over time." Struck by principle one, in its future form.' },
         { text: 'Cut Free to an old, cheap model.', correct: false, why: 'Cheapest option, but it breaks principle two and shrinks the funnel that feeds Pro.' },
         { text: 'Cheaper frontier-class small models, maybe regional tiers.', correct: true, why: 'Keeps the conversation clean and Free competitive. This is what Anthropic said it would do. Runner-up: opt-in ads, which buys reach at the risk of the incentive creeping.' },

@@ -40,7 +40,7 @@ export const story: Story = {
       icon: 'fence',
       hook: 'The model drafts. Code decides.',
       h: 'Netflix let an LLM help, then fenced it in',
-      p: 'AI Discover looks like a clever new tab on your TV. Underneath, the LLM only drafts plans and writes words. Code checks every plan and picks every title. Seven design choices explain why, and each one turned down an easier path.',
+      p: 'AI Discover looks like a new tab on your TV. Underneath, the LLM only drafts plans and writes words. Code checks every plan and picks every title. Seven design choices explain why, and each one turned down an easier path.',
     },
     {
       id: 'core-map',

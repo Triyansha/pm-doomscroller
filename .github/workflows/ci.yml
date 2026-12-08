@@ -17,6 +17,8 @@ jobs:
       - run: npm ci
       - run: npm ci
         working-directory: prototype
+      - name: banned list in sync (specs -> shared)
+        run: node tools/sync-banned.mjs --check
       - run: npm run typecheck
       - run: npm test
       - run: npm run lint:stories

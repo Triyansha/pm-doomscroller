@@ -57,13 +57,23 @@ describe('advanceRun', () => {
   it('executes one step per call through fetching → triaging → selecting → submitted → collecting → done', async () => {
     const { runId } = (await startRun(db, 'cron', SLOT))!;
     const seen: RunStatus[] = [];
-    for (let i = 0; i < 5; i++) seen.push(await advanceRun(ctxFor(runId, llmWith('ended'))));
+    // selecting is stubbed: the real step (Task 17) goes straight to done when nothing is triaged.
+    const steps: StepRegistry = { ...defaultSteps, selecting: async () => 'submitted' };
+    for (let i = 0; i < 5; i++) seen.push(await advanceRun(ctxFor(runId, llmWith('ended')), steps));
     expect(seen).toEqual(['triaging', 'selecting', 'submitted', 'collecting', 'done']);
     const r = await row(runId);
     expect(r.status).toBe('done');
     expect(r.finishedAt).not.toBeNull();
     expect(r.log).toContain('step not implemented yet');
     expect(await advanceRun(ctxFor(runId))).toBe('done'); // terminal: no step runs
+  });
+
+  it('the default selecting step ends the run when there is nothing to generate', async () => {
+    const runId = await insertRun('nothing', 'selecting', SLOT);
+    expect(await advanceRun(ctxFor(runId))).toBe('done');
+    const r = await row(runId);
+    expect(r.batchId).toBeNull();
+    expect(r.log).toContain('no generation: nothing selected');
   });
 
   it('submitted stays submitted until the batch has ended', async () => {
@@ -314,6 +324,6 @@ describe('GET /api/run', () => {
     const res = await handler(() => OFF)(cron());
     const b = (await res.json()) as { runId: string; status: RunStatus };
     expect(b.runId).toBe(id);
-    expect(b.status).toBe('submitted');
+    expect(b.status).toBe('done'); // nothing was triaged, so selecting ends the run without a batch
   });
 });

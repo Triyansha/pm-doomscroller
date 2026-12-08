@@ -258,6 +258,12 @@ export const CompanySchema = obj({
 });
 export type Company = z.infer<typeof CompanySchema>;
 
+/**
+ * Version of the Story schema, part of every story's generator_version (TD §4.6). Bump it on any
+ * change to StorySchema that changes what the generator must emit.
+ */
+export const SCHEMA_VERSION = '1';
+
 /** JSON Schema for a Story, inlined (no $refs), e.g. for the generator's emit_story tool. */
 export function storyJsonSchema(): JSONSchema7 {
   return zodToJsonSchema(StorySchema, { $refStrategy: 'none', target: 'jsonSchema7' }) as JSONSchema7;

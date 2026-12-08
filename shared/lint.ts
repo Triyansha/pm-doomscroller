@@ -10,8 +10,8 @@
 //
 // Sources: specs/PRD-v2.md (Global Constraints, S1-S5, E1-E2, L1) and specs/tech-design.md §4.7.
 // The input is assumed to have passed parseStory (shared/schema.ts) already: this checks rules, not shape.
-import type { Slide, Story } from './schema';
-import BANNED from './banned-phrases.json';
+import type { Slide, Story } from './schema.js';
+import BANNED from './banned-phrases.json' with { type: 'json' };
 
 export interface LintIssue {
   rule: string;

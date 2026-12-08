@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { StoreProvider } from './store';
 import App from './App';
 import { fetchFeed } from './api';
+import { gateDecision, hasUnlockMarker } from './gate';
 import { STORIES } from './data/stories';
 import './styles.css';
 
@@ -14,7 +15,8 @@ if (key) {
   location.replace(`/api/unlock?key=${encodeURIComponent(key)}`);
 } else {
   fetchFeed().then((feed) => {
-    if (feed.kind === 'locked') {
+    const gate = gateDecision({ feed: feed.kind, markerPresent: hasUnlockMarker(document.cookie), dev: import.meta.env.DEV });
+    if (gate === 'private') {
       root.render(
         <main className="private-card">
           <p>This is a private app.</p>
@@ -22,12 +24,13 @@ if (key) {
       );
       return;
     }
-    // Offline (or vite dev, which has no api/): the bundled stories render with a quiet chip.
+    // 'offline': the owner's unlocked browser (or vite dev, which has no api/) can't reach the feed,
+    // so the bundled stories render with a quiet chip.
     const stories = feed.kind === 'ok' ? feed.stories : STORIES;
     root.render(
       <StrictMode>
         <StoreProvider>
-          <App stories={stories} offline={feed.kind === 'offline'} />
+          <App stories={stories} offline={gate === 'offline'} />
         </StoreProvider>
       </StrictMode>,
     );

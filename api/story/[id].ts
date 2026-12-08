@@ -1,8 +1,8 @@
 // GET /api/story/:id: one published story by its Story.id.
 import { and, eq, sql } from 'drizzle-orm';
-import { requireOwner } from '../../server/auth';
-import { stories } from '../../server/db/schema';
-import { error, json, withDeps, type Deps } from '../../server/http';
+import { requireOwner } from '../../server/auth.js';
+import { stories } from '../../server/db/schema.js';
+import { error, json, withDeps, type Deps } from '../../server/http.js';
 
 /** Vercel passes dynamic segments as ?id=; fall back to the last path segment. */
 function storyId(req: Request): string {

@@ -3,10 +3,10 @@
 // CLI: `tsx server/db/seed.ts` (uses DATABASE_URL).
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { STORIES } from '../../prototype/src/data/stories/index.eager';
-import { parseStory } from '../../shared/schema';
-import { getDb, type Db } from './client';
-import { stories } from './schema';
+import { STORIES } from '../../prototype/src/data/stories/index.eager.js';
+import { parseStory } from '../../shared/schema.js';
+import { getDb, type Db } from './client.js';
+import { stories } from './schema.js';
 
 export const HAND_GENERATOR = 'hand@2026-12-06';
 const NAMESPACE = 'pmds-story-v1:';

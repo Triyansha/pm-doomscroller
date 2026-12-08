@@ -3,7 +3,7 @@ import {
   bigint, boolean, index, integer, jsonb, numeric, pgTable, text,
   timestamp, uniqueIndex, uuid,
 } from 'drizzle-orm/pg-core';
-import type { Story } from '../../shared/schema';
+import type { Story } from '../../shared/schema.js';
 
 // Enum-like columns are plain text (not pg enums) so new values never need a migration.
 // Allowed values are documented per column.

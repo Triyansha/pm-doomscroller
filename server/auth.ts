@@ -2,9 +2,11 @@
 // pmds_owner cookie to hex HMAC-SHA256(OWNER_KEY, 'pmds-owner-v1'); every other /api route
 // checks it here. Cron and audit callers use Bearer secrets instead.
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { error } from './http';
+import { error } from './http.js';
 
 export const OWNER_COOKIE = 'pmds_owner';
+/** Non-httpOnly marker set alongside the owner cookie; never trusted by the server. */
+export const UNLOCKED_COOKIE = 'pmds_unlocked';
 const OWNER_MESSAGE = 'pmds-owner-v1';
 
 export function ownerCookieValue(ownerKey: string): string {

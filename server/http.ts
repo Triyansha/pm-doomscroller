@@ -5,7 +5,7 @@
 // `export const GET = makeX()` (or POST) for Vercel. Tests call `makeX({ getDb: () => testDb })`
 // with a `new Request(...)`; production uses the defaults below. Secrets come from process.env
 // (tests use vi.stubEnv).
-import { getDb, type Db } from './db/client';
+import { getDb, type Db } from './db/client.js';
 
 export interface Deps {
   getDb: () => Db;

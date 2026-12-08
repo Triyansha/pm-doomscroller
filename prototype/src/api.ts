@@ -26,19 +26,19 @@ async function j<T>(url: string, init?: RequestInit): Promise<T> {
 export type FeedResult =
   | { kind: 'ok'; stories: Story[]; nextRun: string; stale?: string }
   | { kind: 'locked' } // 401: no owner cookie on this browser
-  | { kind: 'offline' }; // network error, timeout, or no api/ behind this server (vite dev)
+  | { kind: 'failed' }; // network error, timeout, 5xx, empty, or no api/ behind this server (vite dev)
 
-/** GET /api/feed. Never throws; the caller falls back to the bundled stories unless locked. */
+/** GET /api/feed. Never throws; what to show on failure is gateDecision's call (gate.ts). */
 export async function fetchFeed(timeoutMs = 5000): Promise<FeedResult> {
   try {
     const r = await fetch('/api/feed', { credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs) });
     if (r.status === 401) return { kind: 'locked' };
-    if (!r.ok || !r.headers.get('content-type')?.includes('application/json')) return { kind: 'offline' };
+    if (!r.ok || !r.headers.get('content-type')?.includes('application/json')) return { kind: 'failed' };
     const b = (await r.json()) as { stories?: Story[]; nextRun?: string; stale?: string };
-    if (!Array.isArray(b.stories) || !b.stories.length) return { kind: 'offline' };
+    if (!Array.isArray(b.stories) || !b.stories.length) return { kind: 'failed' };
     return { kind: 'ok', stories: b.stories, nextRun: String(b.nextRun ?? ''), stale: b.stale };
   } catch {
-    return { kind: 'offline' };
+    return { kind: 'failed' };
   }
 }
 

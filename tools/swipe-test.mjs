@@ -16,11 +16,14 @@ const MIN_FIRST_TRY = 0.95; // the spec gesture itself must work first time at l
 const launch = { channel: 'chrome', headless: true };
 if (process.env.CHROME_PATH) { delete launch.channel; launch.executablePath = process.env.CHROME_PATH; }
 const b = await chromium.launch(launch);
+// A production build shows only the private card unless the browser was unlocked (prototype/src/gate.ts).
+const UNLOCKED = { name: 'pmds_unlocked', value: '1', url: new URL(url).origin };
 const fails = [];
 let swipes = 0, firstTry = 0, attempts1 = 0;
 
 async function testStory(W, H, id) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true });
+  await ctx.addCookies([UNLOCKED]); // act as the owner's unlocked browser: no api/ behind vite preview
   const p = await ctx.newPage();
   const cdp = await ctx.newCDPSession(p);
   await p.goto(url, { waitUntil: 'networkidle' });
@@ -87,6 +90,7 @@ async function testStory(W, H, id) {
 
 for (const [W, H] of sizes) {
   const c = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true });
+  await c.addCookies([UNLOCKED]); // act as the owner's unlocked browser: no api/ behind vite preview
   const p0 = await c.newPage();
   await p0.goto(url, { waitUntil: 'networkidle' });
   await p0.waitForSelector('.feed-item[data-id]');

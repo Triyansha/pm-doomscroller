@@ -19,6 +19,8 @@ jobs:
         working-directory: prototype
       - name: banned list in sync (specs -> shared)
         run: node tools/sync-banned.mjs --check
+      - name: ESM imports carry extensions (api/, server/, shared/)
+        run: node tools/check-esm-imports.mjs
       - run: npm run typecheck
       - run: npm test
       - run: npm run lint:stories

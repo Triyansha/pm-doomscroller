@@ -16,6 +16,8 @@ const VERT_TOL = 4;
 const launch = { channel: 'chrome', headless: true };
 if (process.env.CHROME_PATH) { delete launch.channel; launch.executablePath = process.env.CHROME_PATH; }
 const b = await chromium.launch(launch);
+// A production build shows only the private card unless the browser was unlocked (prototype/src/gate.ts).
+const UNLOCKED = { name: 'pmds_unlocked', value: '1', url: new URL(url).origin };
 const issues = [];
 const errs = [];
 let stories = 0;
@@ -24,6 +26,7 @@ const zoomLog = [];
 for (const [W, H] of sizes) {
   for (const big of [false, true]) {
     const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true });
+    await ctx.addCookies([UNLOCKED]); // act as the owner's unlocked browser: no api/ behind vite preview
     const p = await ctx.newPage();
     await p.emulateMedia({ reducedMotion: 'reduce' }); // settle entry animations so geometry is stable
     p.on('pageerror', (e) => errs.push(String(e)));

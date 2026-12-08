@@ -1,6 +1,6 @@
 // GET /api/unlock?key=<OWNER_KEY>: sets the owner cookie for a year and redirects to /.
-import { OWNER_COOKIE, ownerCookieValue, safeEqual } from '../server/auth';
-import { error, withDeps, type Deps } from '../server/http';
+import { OWNER_COOKIE, UNLOCKED_COOKIE, ownerCookieValue, safeEqual } from '../server/auth.js';
+import { error, withDeps, type Deps } from '../server/http.js';
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
@@ -14,8 +14,13 @@ export function makeUnlock(d: Partial<Deps> = {}) {
       await deps.sleep(1000); // slows guessing
       return error(401, 'This is a private app');
     }
-    const cookie = `${OWNER_COOKIE}=${ownerCookieValue(ownerKey)}; Max-Age=${ONE_YEAR}; Path=/; HttpOnly; Secure; SameSite=Lax`;
-    return new Response(null, { status: 302, headers: { location: '/', 'set-cookie': cookie, 'cache-control': 'no-store' } });
+    const attrs = `Max-Age=${ONE_YEAR}; Path=/; Secure; SameSite=Lax`;
+    const headers = new Headers({ location: '/', 'cache-control': 'no-store' });
+    headers.append('set-cookie', `${OWNER_COOKIE}=${ownerCookieValue(ownerKey)}; ${attrs}; HttpOnly`);
+    // Readable by the client (not a credential): lets this browser fall back to bundled stories
+    // when the API is unreachable. Without it, any failure shows only the private card.
+    headers.append('set-cookie', `${UNLOCKED_COOKIE}=1; ${attrs}`);
+    return new Response(null, { status: 302, headers });
   };
 }
 

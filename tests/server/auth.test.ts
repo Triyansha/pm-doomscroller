@@ -32,6 +32,11 @@ describe('owner key', () => {
     }
   });
 
+  it('the unlock marker cookie alone does not grant access', async () => {
+    const req = new Request('https://app.test/api/feed', { headers: { cookie: 'pmds_unlocked=1' } });
+    expect(((await requireOwner(req)) as Response).status).toBe(401);
+  });
+
   it('requireOwner rejects everything when OWNER_KEY is unset', async () => {
     vi.stubEnv('OWNER_KEY', '');
     const req = new Request('https://app.test/api/feed', { headers: { cookie: `pmds_owner=${cookieFor('')}` } });
@@ -47,13 +52,23 @@ describe('unlock', () => {
     const res = await makeUnlock({ sleep })(new Request(`https://app.test/api/unlock?key=${KEY}`));
     expect(res.status).toBe(302);
     expect(res.headers.get('location')).toBe('/');
-    const set = res.headers.get('set-cookie')!;
-    expect(set).toContain(`pmds_owner=${cookieFor(KEY)}`);
-    expect(set).toMatch(/HttpOnly/i);
-    expect(set).toMatch(/Secure/i);
-    expect(set).toMatch(/SameSite=Lax/i);
-    expect(set).toMatch(/Path=\//);
-    expect(set).toMatch(/Max-Age=31536000/);
+    const cookies = res.headers.getSetCookie();
+    expect(cookies).toHaveLength(2);
+    const owner = cookies.find((c) => c.startsWith('pmds_owner='))!;
+    expect(owner).toContain(`pmds_owner=${cookieFor(KEY)};`);
+    expect(owner).toMatch(/; HttpOnly/i);
+    expect(owner).toMatch(/; Secure/i);
+    expect(owner).toMatch(/; SameSite=Lax/i);
+    expect(owner).toMatch(/; Path=\//);
+    expect(owner).toMatch(/Max-Age=31536000/);
+    // client-readable marker: same lifetime and scope, but not httpOnly and not the credential
+    const marker = cookies.find((c) => c.startsWith('pmds_unlocked='))!;
+    expect(marker).toMatch(/^pmds_unlocked=1;/);
+    expect(marker).toMatch(/Max-Age=31536000/);
+    expect(marker).toMatch(/; Path=\//);
+    expect(marker).toMatch(/; Secure/i);
+    expect(marker).toMatch(/; SameSite=Lax/i);
+    expect(marker).not.toMatch(/HttpOnly/i);
     expect(sleep).not.toHaveBeenCalled();
   });
 

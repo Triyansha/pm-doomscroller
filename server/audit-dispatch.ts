@@ -5,6 +5,8 @@
 // Auth: GITHUB_TOKEN, a fine-grained PAT on this repo with "Actions: write" (a Vercel env var).
 // Optional: GITHUB_REPO (default Triyansha/pm-doomscroller), AUDIT_DISPATCH_REF (default main;
 // the workflow file must exist on that ref).
+// inputs.sha = VERCEL_GIT_COMMIT_SHA (set by Vercel on git deploys) when present, so the worker
+// checks out and audits the exact build that is deployed, not whatever the ref points at now.
 //
 // Best effort: a missing token is logged and skipped, an HTTP error or network failure is logged.
 // It never throws, so it can never fail a run; the schedule picks up anything a dispatch missed.
@@ -47,7 +49,7 @@ export async function dispatchAuditWorkflow(o: {
         'x-github-api-version': '2022-11-28',
         'user-agent': 'pm-doomscroller',
       },
-      body: JSON.stringify({ ref }),
+      body: JSON.stringify({ ref, ...(env.VERCEL_GIT_COMMIT_SHA ? { inputs: { sha: env.VERCEL_GIT_COMMIT_SHA } } : {}) }),
       signal: AbortSignal.timeout(DISPATCH_TIMEOUT_MS),
     });
     if (!res.ok) {

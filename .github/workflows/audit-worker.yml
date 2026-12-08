@@ -4,15 +4,29 @@ name: Audit worker
 # hand-written stories, against this commit's build. No issues → published; any vertical overflow,
 # sideways overflow or overlapping diagram node → audit_failed.
 #
-# Triggers: every 20 minutes, and workflow_dispatch, which collectBatch fires through the GitHub
-# API after a collect tick queues stories (server/audit-dispatch.ts).
-# Secrets: APP_URL (deployed base URL, e.g. https://pm-doomscroller.vercel.app) and AUDIT_SECRET
-# (same value as the Vercel env var). The secret reaches the page only through the URL the
-# headless browser opens on localhost; Actions masks it in the logs.
+# Triggers:
+#   - workflow_dispatch (primary): collectingStep fires it through the GitHub API after a collect
+#     tick queues stories (server/audit-dispatch.ts), with inputs.sha = the deployed commit.
+#   - schedule (fallback, for a dispatch that failed or was skipped): 03:17 and 15:17 UTC, about an
+#     hour after each LA slot's batch normally collects. Deliberate deviation from the brief's
+#     '*/20 * * * *': on a private repo every run bills at least a minute, so */20 would cost about
+#     2,160 minutes a month while idle, over the 2,000-minute free tier (Task 19 review ruling).
+# Which build is audited: the checkout is inputs.sha (the commit Vercel deployed) when dispatched,
+# else github.sha (the default branch, for scheduled runs). So APP_URL must be the PRODUCTION URL,
+# deployed by Vercel git from the same branch this workflow runs on (main once merged); a preview
+# URL would also sit behind Vercel Deployment Protection.
+# Secrets: APP_URL and AUDIT_SECRET (same value as the Vercel env var). The secret reaches the page
+# only through the URL the headless browser opens on localhost; Actions masks it in the logs (the
+# worker also masks its URL-encoded form).
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '17 3,15 * * *'
   workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit to build and audit (the deployed one); defaults to the workflow's ref
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -43,6 +57,8 @@ jobs:
           echo "count=$n" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         if: steps.pending.outputs.count != '0'
+        with:
+          ref: ${{ inputs.sha || github.sha }}
       - uses: actions/setup-node@v4
         if: steps.pending.outputs.count != '0'
         with:

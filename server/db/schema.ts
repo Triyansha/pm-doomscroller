@@ -110,6 +110,8 @@ export const stories = pgTable(
     generatorVersion: text('generator_version'),
     lintReport: jsonb('lint_report'),
     attempts: integer('attempts').notNull().default(0),
+    /** Layout-audit runs that could not judge this story (renderer errors); 3 → audit_failed (Task 19). */
+    auditAttempts: integer('audit_attempts').notNull().default(0),
     runId: uuid('run_id').references(() => runs.id),
     publishedAt: ts('published_at'),
     // embedding (pgvector) deferred to v1.1

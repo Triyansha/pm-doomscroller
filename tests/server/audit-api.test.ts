@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
 import { eq, sql } from 'drizzle-orm';
 import { makeAuditPending } from '../../api/audit/pending';
-import { makeAuditResult } from '../../api/audit/result';
+import { makeAuditResult, MAX_AUDIT_ATTEMPTS, MAX_AUDIT_ISSUES } from '../../api/audit/result';
 import { makeFeed } from '../../api/feed';
 import { dispatchAuditWorkflow, AUDIT_WORKFLOW_FILE, DEFAULT_GITHUB_REPO } from '../../server/audit-dispatch';
 import { stories } from '../../server/db/schema';
@@ -100,11 +100,21 @@ describe('POST /api/audit/result', () => {
 
   it('rejects a malformed body with 400', async () => {
     await insert('a');
-    for (const body of [{}, { id: 'a' }, { id: '', issues: [] }, { id: 'a', issues: [{ kind: 'sideways' }] }, { id: 'a', issues: 'none' }])
+    const issue = { ...sideways, storyId: 'a' };
+    for (const body of [
+      {}, { id: 'a' }, { id: '', issues: [] }, { id: 'a', issues: [{ kind: 'sideways' }] }, { id: 'a', issues: 'none' },
+      { id: 'a', issues: [{ ...issue, kind: 'no-stories' }] }, // kind is an enum
+      { id: 'a', issues: [{ ...issue, storyId: 'other' }] }, // every issue belongs to the story
+      { id: 'a', issues: Array.from({ length: MAX_AUDIT_ISSUES + 1 }, () => issue) }, // capped
+      { id: 'a', error: '' }, { id: 'a', issues: [], error: 'x' }, // one shape or the other
+    ])
       expect((await result(post(body))).status).toBe(400);
+    expect(MAX_AUDIT_ISSUES).toBe(200);
     const bad = new Request('https://app.test/api/audit/result', { method: 'POST', headers: bearer, body: '{not json' });
     expect((await result(bad)).status).toBe(400);
     expect((await rowOf('a')).status).toBe('pending_audit');
+    // exactly the cap is accepted
+    expect((await result(post({ id: 'a', issues: Array.from({ length: MAX_AUDIT_ISSUES }, () => issue) }))).status).toBe(200);
   });
 
   it('only moves a pending_audit story: unknown or already-decided ids are 404', async () => {
@@ -113,8 +123,37 @@ describe('POST /api/audit/result', () => {
     expect((await result(post({ id: 'nope', issues: [] }))).status).toBe(404);
     expect((await result(post({ id: 'l', issues: [] }))).status).toBe(404);
     expect((await rowOf('l')).status).toBe('lint_failed');
-    expect((await result(post({ id: 'p', issues: [sideways] }))).status).toBe(404);
+    expect((await result(post({ id: 'p', issues: [{ ...sideways, storyId: 'p' }] }))).status).toBe(404);
+    expect((await result(post({ id: 'p', error: 'page error' }))).status).toBe(404);
     expect((await rowOf('p')).status).toBe('published');
+  });
+});
+
+describe('POST /api/audit/result { id, error } (renderer errors)', () => {
+  it('3 renderer errors end in audit_failed; before that the story stays pending', async () => {
+    expect(MAX_AUDIT_ATTEMPTS).toBe(3);
+    await insert('r');
+    for (const n of [1, 2]) {
+      const res = await result(post({ id: 'r', error: 'TypeError: x is undefined' }));
+      expect(await res.json()).toEqual({ id: 'r', status: 'pending_audit', auditAttempts: n });
+      expect((await rowOf('r')).lintReport).toEqual(lintReport);
+    }
+    const res = await result(post({ id: 'r', error: 'TypeError: x is undefined' }));
+    expect(await res.json()).toEqual({ id: 'r', status: 'audit_failed', auditAttempts: 3 });
+    const r = await rowOf('r');
+    expect(r).toMatchObject({ status: 'audit_failed', auditAttempts: 3, publishedAt: null });
+    expect(r.lintReport).toMatchObject({
+      ...lintReport,
+      audit: { at: NOW.toISOString(), issues: [{ storyId: 'r', kind: 'renderer-error', slideIndex: -1, px: 0, detail: 'TypeError: x is undefined' }] },
+    });
+    // capped: no longer pending, nothing more moves it
+    expect((await result(post({ id: 'r', error: 'again' }))).status).toBe(404);
+  });
+
+  it('a later clean measurement still publishes a story with earlier renderer errors', async () => {
+    await insert('r');
+    await result(post({ id: 'r', error: 'flaky' }));
+    expect(await (await result(post({ id: 'r', issues: [] }))).json()).toEqual({ id: 'r', status: 'published' });
   });
 });
 
@@ -151,6 +190,11 @@ describe('dispatchAuditWorkflow', () => {
     await dispatchAuditWorkflow({ fetcher: fakeFetch(), env: { GITHUB_TOKEN: 't', GITHUB_REPO: 'me/repo', AUDIT_DISPATCH_REF: 'build/v1' } });
     expect(calls[0]!.url).toBe('https://api.github.com/repos/me/repo/actions/workflows/audit-worker.yml/dispatches');
     expect(JSON.parse(String(calls[0]!.init.body))).toEqual({ ref: 'build/v1' });
+  });
+
+  it('passes the deployed commit as inputs.sha when Vercel provides it', async () => {
+    await dispatchAuditWorkflow({ fetcher: fakeFetch(), env: { GITHUB_TOKEN: 't', VERCEL_GIT_COMMIT_SHA: 'abc123' } });
+    expect(JSON.parse(String(calls[0]!.init.body))).toEqual({ ref: 'main', inputs: { sha: 'abc123' } });
   });
 
   it('a GitHub error or a network failure is logged, not thrown', async () => {

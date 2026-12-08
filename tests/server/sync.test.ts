@@ -176,7 +176,6 @@ describe('localToEvents', () => {
       calls: { [`${two.id}#${ids[1]}`]: { pick: 2, correct: true } },
       stances: { [two.id]: 'disagree' },
       affinity: { company: {}, skill: {} },
-      submissions: [],
       achievements: [],
       streak: 0,
       restDaysUsed: [],

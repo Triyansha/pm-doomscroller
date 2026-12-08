@@ -43,6 +43,8 @@ const ctxOf = (routes: Record<string, Handler> = {}) => {
   const f = fakeFetcher(routes);
   return { ...f, ctx: { fetcher: f.fetcher, lookup, now: NOW } };
 };
+const RSS = `<?xml version="1.0"?><rss version="2.0"><channel><title>Acme Feed</title><link>https://acme.example.com/</link><item><title>One</title><link>https://acme.example.com/1</link></item></channel></rss>`;
+const rss = () => new Response(RSS, { headers: { 'content-type': 'application/rss+xml' } });
 const FEED_PAGE = `<html><head><title>Acme Product Blog</title><link rel="alternate" type="application/rss+xml" href="/feed.xml"></head><body></body></html>`;
 
 describe('submitUrl', () => {
@@ -81,16 +83,51 @@ describe('submitUrl', () => {
   });
 
   it('a URL with a feed is a publication and becomes an active source', async () => {
-    const { ctx } = ctxOf({ 'https://acme.example.com/': html(FEED_PAGE) });
+    const { ctx } = ctxOf({ 'https://acme.example.com/': html(FEED_PAGE), 'https://acme.example.com/feed.xml': rss });
     const r = await submitUrl(db, ctx, 'https://acme.example.com');
     expect(r.status).toBe('ingested');
     const [row] = await db.select().from(submissions).where(eq(submissions.id, r.id));
     expect(row!.kind).toBe('publication');
     const [src] = await db.select().from(sources).where(eq(sources.id, row!.sourceId!));
-    expect(src).toMatchObject({ feedUrl: 'https://acme.example.com/feed.xml', active: true, origin: 'user', kind: 'publication', name: 'Acme Product Blog' });
+    expect(src).toMatchObject({ feedUrl: 'https://acme.example.com/feed.xml', active: true, origin: 'user', kind: 'publication', name: 'Acme Feed' });
     // the same publication again, by its feed or its homepage, is a duplicate
     expect((await submitUrl(db, ctx, 'https://acme.example.com/')).status).toBe('duplicate');
     expect((await submitUrl(db, ctx, 'https://acme.example.com/feed.xml?utm_source=x')).status).toBe('duplicate');
+  });
+
+  it('a page that advertises a feed on a private address is refused, and nothing is created', async () => {
+    const page = `<html><head><link rel="alternate" type="application/rss+xml" href="https://internal.example.com/feed.xml"></head></html>`;
+    const { ctx, requests } = ctxOf({ 'https://evil.example.com/': html(page) });
+    const r = await submitUrl(db, ctx, 'https://evil.example.com/');
+    expect(r.status).toBe('invalid');
+    expect(requests).toEqual(['https://evil.example.com/']);
+    expect(await db.select().from(sources)).toHaveLength(0);
+  });
+
+  it('an advertised feed that is not a feed leaves the link as a queued article', async () => {
+    const { ctx } = ctxOf({
+      'https://acme.example.com/': html(FEED_PAGE),
+      'https://acme.example.com/feed.xml': html('<html>not a feed</html>'),
+      'https://acme.example.com/robots.txt': text(''),
+    });
+    const r = await submitUrl(db, ctx, 'https://acme.example.com/');
+    expect(r.status).toBe('queued');
+    expect(await db.select().from(sources)).toHaveLength(0);
+  });
+
+  it('two concurrent pastes of the same URL leave exactly one queued row', async () => {
+    const { ctx } = ctxOf({ 'https://blog.example.com/race': html('<p>x</p>'), 'https://blog.example.com/robots.txt': text('') });
+    const rs = await Promise.all([submitUrl(db, ctx, 'https://blog.example.com/race'), submitUrl(db, ctx, 'https://www.blog.example.com/race?utm_source=a')]);
+    expect(rs.map((r) => r.status).sort()).toEqual(['duplicate', 'queued']);
+    const rows = await db.select().from(submissions).where(eq(submissions.status, 'queued'));
+    expect(rows).toHaveLength(1);
+  });
+
+  it('two concurrent pastes of one publication leave one source', async () => {
+    const { ctx } = ctxOf({ 'https://acme.example.com/': html(FEED_PAGE), 'https://acme.example.com/feed.xml': rss });
+    const rs = await Promise.all([submitUrl(db, ctx, 'https://acme.example.com/'), submitUrl(db, ctx, 'https://acme.example.com')]);
+    expect(rs.map((r) => r.status).sort()).toEqual(['duplicate', 'ingested']);
+    expect(await db.select().from(sources)).toHaveLength(1);
   });
 
   it('a URL that is itself a feed is a publication', async () => {
@@ -180,6 +217,12 @@ describe('api/submit and api/submissions', () => {
   const authed = (url: string, init: RequestInit = {}) =>
     new Request(url, { ...init, headers: { cookie: `${OWNER_COOKIE}=${ownerCookieValue(KEY)}`, 'content-type': 'application/json' } });
   beforeEach(() => vi.stubEnv('OWNER_KEY', KEY));
+
+  it('refuses an oversized body with 413 and a too-long URL with 400', async () => {
+    const POST = makeSubmit({ getDb: () => db, lookup });
+    expect((await POST(authed('http://x/api/submit', { method: 'POST', body: JSON.stringify({ url: 'https://a.example.com/' + 'x'.repeat(20_000) }) }))).status).toBe(413);
+    expect((await POST(authed('http://x/api/submit', { method: 'POST', body: JSON.stringify({ url: 'https://a.example.com/' + 'x'.repeat(2100) }) }))).status).toBe(400);
+  });
 
   it('requires the owner, validates the body, then logs', async () => {
     const f = fakeFetcher({ 'https://blog.example.com/a': html('x'), 'https://blog.example.com/robots.txt': text('') });

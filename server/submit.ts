@@ -17,6 +17,7 @@
 //     A deeper URL is never taken for a publication just because its site has a feed: every
 //     article page carries the site's feed link. If the page cannot be fetched (not an unsafe
 //     address), the link is still queued and the run tries again.
+import Parser from 'rss-parser';
 import { desc, eq, sql } from 'drizzle-orm';
 import type { Db } from './db/client.js';
 import { items, sources, submissions } from './db/schema.js';
@@ -39,6 +40,7 @@ export interface SubmitCtx {
   now: Date;
 }
 
+/** Longest URL accepted, by the API schema and by submitUrl. */
 export const MAX_URL_LENGTH = 2048;
 const ALREADY = 'Already in your registry';
 
@@ -72,6 +74,34 @@ const titleOf = (htmlOrXml: string): string | null => {
   const t = m ? decode(m[1]!.replace(/\s+/g, ' ').trim()) : '';
   return t ? t.slice(0, 120) : null;
 };
+
+const feedParser = new Parser();
+
+/** Postgres unique_violation (23505), however drizzle wrapped it. */
+function isUniqueViolation(e: unknown): boolean {
+  for (let x: unknown = e, i = 0; x && typeof x === 'object' && i < 4; x = (x as { cause?: unknown }).cause, i++)
+    if ((x as { code?: unknown }).code === '23505') return true;
+  return false;
+}
+
+/**
+ * Fetches a feed URL through safeFetch and parses it. 'unsafe' for an address safeFetch refuses,
+ * 'not_feed' when it is unreachable, not OK, or not RSS/Atom.
+ */
+async function checkFeed(ctx: SubmitCtx, url: string, known?: string): Promise<{ kind: 'unsafe' | 'not_feed' } | { kind: 'ok'; title: string | null }> {
+  try {
+    let text = known;
+    if (text === undefined) {
+      const res = await safeFetch(url, { fetcher: ctx.fetcher, lookup: ctx.lookup, headers: { 'user-agent': FEED_UA, accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5' } });
+      if (!res.ok) return { kind: 'not_feed' };
+      text = await res.text();
+    }
+    const feed = await feedParser.parseString(text);
+    return { kind: 'ok', title: feed.title?.trim().slice(0, 120) || null };
+  } catch (e) {
+    return { kind: e instanceof UnsafeUrlError ? 'unsafe' : 'not_feed' };
+  }
+}
 
 async function record(db: Db, row: typeof submissions.$inferInsert): Promise<string> {
   const [r] = await db.insert(submissions).values(row).returning({ id: submissions.id });
@@ -156,17 +186,34 @@ export async function submitUrl(db: Db, ctx: SubmitCtx, raw: string): Promise<Su
     }
   }
   if (feedUrl) {
-    if (isForbiddenFeed(feedUrl) || isForbiddenFeed(norm)) return done('rejected', 'refused by platform rule', { ...set, kind: 'publication' });
+    const pub = { ...set, kind: 'publication' };
+    if (isForbiddenFeed(feedUrl) || isForbiddenFeed(norm)) return done('rejected', 'refused by platform rule', pub);
     const feedNorm = normalizeUrl(feedUrl) ?? feedUrl;
-    if (feedNorm !== norm && (await isKnown(db, feedNorm))) return done('duplicate', ALREADY, { ...set, kind: 'publication' });
-    const homepage = new URL(norm).origin;
-    const sourceId = await newSource(db, { feedUrl, homepage, name: name ?? registrableDomain(norm) });
-    return done('ingested', 'Added as a publication. It is read on every run.', { ...set, kind: 'publication', sourceId });
+    if (feedNorm !== norm && (await isKnown(db, feedNorm))) return done('duplicate', ALREADY, pub);
+    // the feed (it may be a different host from the page) is checked and parsed before a source exists
+    const check = await checkFeed(ctx, feedUrl, feedUrl === (res?.url || norm) ? body : undefined);
+    if (check.kind === 'unsafe') return done('invalid', 'That address is not allowed (private or unsafe).', pub);
+    if (check.kind === 'ok') {
+      try {
+        const sourceId = await newSource(db, { feedUrl, homepage: new URL(norm).origin, name: check.title ?? name ?? registrableDomain(norm) });
+        return await done('ingested', 'Added as a publication. It is read on every run.', { ...pub, sourceId });
+      } catch (e) {
+        if (isUniqueViolation(e)) return done('duplicate', ALREADY, pub);
+        throw e;
+      }
+    }
+    // not a readable feed after all: treat the link as an article
   }
 
   if (!(await robotsAllows({ runId: `submit:${norm}:${ctx.now.getTime()}`, fetcher: ctx.fetcher, lookup: ctx.lookup, log: async () => {} }, norm)))
     return done('rejected', 'robots.txt disallows', set);
-  return done('queued', 'Queued for the next run.', set);
+  try {
+    return await done('queued', 'Queued for the next run.', set);
+  } catch (e) {
+    // a concurrent paste of the same URL won the partial unique index
+    if (isUniqueViolation(e)) return done('duplicate', ALREADY, set);
+    throw e;
+  }
 }
 
 export async function listSubmissions(db: Db, limit = 100) {

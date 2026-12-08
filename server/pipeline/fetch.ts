@@ -11,6 +11,7 @@
 import Parser from 'rss-parser';
 import { and, asc, eq, gt, inArray, isNotNull, sql } from 'drizzle-orm';
 import { items, runs, sources, submissions } from '../db/schema.js';
+import { safeFetch } from '../http.js';
 import type { RunCtx, RunStatus } from '../run.js';
 import { normalizeUrl, registrableDomain } from '../../shared/url.js';
 import { FEED_UA } from '../ua.js';
@@ -160,7 +161,8 @@ async function fetchFeed(ctx: RunCtx, source: Source, timeoutMs: number): Promis
       };
       if (source.etag) headers['if-none-match'] = source.etag;
       if (source.lastModified) headers['if-modified-since'] = source.lastModified;
-      const res = await ctx.fetcher(source.feedUrl!, { headers, signal, redirect: 'follow' });
+      // safeFetch: a source can come from a pasted URL (Task 21), so every poll is SSRF-checked
+      const res = await safeFetch(source.feedUrl!, { headers, signal, fetcher: ctx.fetcher, lookup: ctx.lookup, timeoutMs, maxBytes: FEED_MAX_BYTES });
       if (res.status === 304) {
         await res.body?.cancel().catch(() => {});
         return { source, kind: 'not_modified' as const };

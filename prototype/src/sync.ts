@@ -79,6 +79,8 @@ export interface SyncOpts {
   /** A fresh server state: after a successful flush, or a pull no flush has overtaken. */
   onState: (st: UserState) => void;
   debounceMs?: number;
+  /** Called after every flush finishes, sent or not (the submit sheet refreshes its log). */
+  onFlush?: () => void;
 }
 
 async function jsonOf<T>(r: Response): Promise<T> {
@@ -110,7 +112,7 @@ export async function replaySubmit(f: Fetch, e: UserEvent): Promise<boolean> {
   }
 }
 
-export function createSync({ outbox, fetch, onState, debounceMs = FLUSH_DEBOUNCE_MS }: SyncOpts) {
+export function createSync({ outbox, fetch, onState, onFlush, debounceMs = FLUSH_DEBOUNCE_MS }: SyncOpts) {
   // In-memory mirror of the outbox, in enqueue order, so the store can fold it synchronously.
   let mirror: UserEvent[] = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -174,8 +176,12 @@ export function createSync({ outbox, fetch, onState, debounceMs = FLUSH_DEBOUNCE
       }
       // offline link submissions: post them now; one the server has not accepted stays queued
       const sent = new Set(batch.map((e) => e.id));
+      // in order: after the first failure the rest wait too, so links reach the server as pasted
+      let blocked = false;
       for (const e of batch) {
-        if (!isOfflineSubmit(e) || (await replaySubmit(fetch, e))) continue;
+        if (!isOfflineSubmit(e)) continue;
+        if (!blocked && (await replaySubmit(fetch, e))) continue;
+        blocked = true;
         sent.delete(e.id);
         todo.delete(e.id);
       }
@@ -191,7 +197,7 @@ export function createSync({ outbox, fetch, onState, debounceMs = FLUSH_DEBOUNCE
   /** Posts the outbox. One flush at a time; a call during a flush runs again after it. */
   function flush(opts: { keepalive?: boolean } = {}): Promise<void> {
     const prev = running ?? Promise.resolve();
-    const next = prev.then(() => flushOnce(!!opts.keepalive));
+    const next = prev.then(() => flushOnce(!!opts.keepalive)).finally(() => onFlush?.());
     running = next;
     void next.finally(() => {
       if (running === next) running = null;
@@ -223,6 +229,7 @@ export type Sync = ReturnType<typeof createSync>;
 // ---- the app's instance -------------------------------------------------------------------------
 
 const listeners = new Set<(st: UserState) => void>();
+const flushListeners = new Set<() => void>();
 let app: Sync | null = null;
 
 function getSync(): Sync {
@@ -230,6 +237,7 @@ function getSync(): Sync {
     outbox: typeof indexedDB === 'undefined' ? memoryOutbox() : idbOutbox(),
     fetch: (url, init) => fetch(url, init),
     onState: (st) => listeners.forEach((l) => l(st)),
+    onFlush: () => flushListeners.forEach((l) => l()),
   }));
 }
 
@@ -242,6 +250,12 @@ export const outboxReady = (): Promise<void> => getSync().ready;
 export function onServerState(l: (st: UserState) => void): () => void {
   listeners.add(l);
   return () => listeners.delete(l);
+}
+
+/** Runs `l` after every flush (success or not). Returns cleanup. */
+export function onFlushed(l: () => void): () => void {
+  flushListeners.add(l);
+  return () => flushListeners.delete(l);
 }
 
 /** Wires the triggers: flush and pull on open, flush when hidden, pull on focus. Returns cleanup. */

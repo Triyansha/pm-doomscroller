@@ -34,7 +34,10 @@ export const sources = pgTable('sources', {
   lastModified: text('last_modified'),
   lastOkAt: ts('last_ok_at'),
   failStreak: integer('fail_streak').notNull().default(0),
-});
+}, (t) => [
+  // one registry row per feed: a pasted publication that is already polled is a duplicate (Task 21)
+  uniqueIndex('sources_feed_url_uq').on(t.feedUrl).where(sql`${t.feedUrl} is not null`),
+]);
 
 export const items = pgTable(
   'items',
@@ -186,7 +189,10 @@ export const submissions = pgTable('submissions', {
   commitSha: text('commit_sha'),
   createdAt: ts('created_at').notNull().defaultNow(),
   runId: uuid('run_id').references(() => runs.id),
-});
+}, (t) => [
+  // a link can be live once: two concurrent pastes of the same URL leave one queued row (Task 21)
+  uniqueIndex('submissions_live_url_uq').on(t.normalizedUrl).where(sql`${t.status} in ('queued', 'ingested')`),
+]);
 
 export const pdfJobs = pgTable(
   'pdf_jobs',

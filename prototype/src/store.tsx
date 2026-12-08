@@ -2,30 +2,20 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { Story } from './types';
 import { BADGES, LEVELS, XP, levelOf, streakOf } from '../../shared/rules';
 import { blankUserState, materialize, type UserEvent, type UserState } from '../../shared/events';
-import { nextRunLabel } from '../../shared/schedule';
 import { normalizeUrl } from '../../shared/url-normalize';
-import { LEGACY_KEY, clearOutbox, enqueue, migrateLocalNow, newEvent, onServerState, outboxReady, pending, startSync } from './sync';
+import { clearOutbox, enqueue, migrateLocalNow, newEvent, onServerState, outboxReady, pending, startSync } from './sync';
 
 // State is a fold of events (shared/events.ts). Every action appends a UserEvent to the outbox
 // (sync.ts) and re-folds locally at once: the unsent outbox on top of the last state the server
 // returned. The outbox flushes to /api/events in the background, so the phone and the laptop share
 // one state; the UI never waits on the network.
 
-export interface Submission {
-  id: string;
-  url: string;
-  at: string;
-  status: 'queued' | 'duplicate' | 'invalid';
-  note: string;
-}
-
-/** UserState (see shared/events.ts) plus this device's link submissions (local until Task 23). */
-export type AppState = UserState & { submissions: Submission[] };
+/** What the store exposes: the folded UserState (shared/events.ts). Link submissions live on the server (GET /api/submissions). */
+export type AppState = UserState;
 
 export const TZ = 'America/Los_Angeles';
 const VIEW_KEY = 'pmds:view'; // last folded state, so the first paint needs no IndexedDB read
 const REMOTE_KEY = 'pmds:remote'; // last state the server returned
-const SUBS_KEY = 'pmds:submissions';
 
 function read<T>(key: string): T | null {
   try {
@@ -64,7 +54,6 @@ interface Ctx {
   toggleBookmark: (key: string) => void;
   call: (storyId: string, slideId: string, pick: number, correct: boolean) => void;
   commit: (storyId: string, stance: 'agree' | 'disagree') => void;
-  submit: (url: string, knownUrls: string[]) => Submission;
   /** Logs any other event (dwell, opened_external, path_pick, selfcheck). A dwell's ts is its START. */
   record: (type: UserEvent['type'], fields?: EventFields) => void;
   reset: () => void;
@@ -103,9 +92,6 @@ export function StoreProvider({ stories, readOnly = false, children }: { stories
     return cached && !queued ? { ...blankUserState(), ...cached } : fold();
   });
   const viewRef = useRef(view);
-  const [submissions, setSubmissions] = useState<Submission[]>(
-    () => (readOnly ? [] : (read<Submission[]>(SUBS_KEY) ?? read<{ submissions?: Submission[] }>(LEGACY_KEY)?.submissions ?? [])),
-  );
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [firstServerState, setFirstServerState] = useState<UserState | null>(null);
   const tid = useRef(0);
@@ -130,9 +116,6 @@ export function StoreProvider({ stories, readOnly = false, children }: { stories
   useEffect(() => {
     if (!readOnly) write(VIEW_KEY, view);
   }, [view, readOnly]);
-  useEffect(() => {
-    if (!readOnly) write(SUBS_KEY, submissions);
-  }, [submissions, readOnly]);
 
   useEffect(() => {
     if (readOnly) return;
@@ -226,24 +209,6 @@ export function StoreProvider({ stories, readOnly = false, children }: { stories
     [act, toast],
   );
 
-  const submit = useCallback(
-    (raw: string, knownUrls: string[]): Submission => {
-      const norm = normalizeUrl(raw);
-      const id = Math.random().toString(36).slice(2, 9);
-      const at = new Date().toISOString();
-      let sub: Submission;
-      if (!norm) sub = { id, url: raw, at, status: 'invalid', note: 'That does not look like an http(s) link.' };
-      else if (knownUrls.map(normalizeUrl).includes(norm) || submissions.some((x) => normalizeUrl(x.url) === norm && x.status === 'queued'))
-        sub = { id, url: norm, at, status: 'duplicate', note: 'Already in your registry. Nothing new queued.' };
-      else sub = { id, url: norm, at, status: 'queued', note: `Queued for the next ingestion run (${nextRunLabel()}).` };
-      setSubmissions((list) => [sub, ...list]);
-      act([newEvent('submit_local', { payload: { url: sub.url, status: sub.status } })]);
-      if (sub.status === 'queued') toast('Queued for next run');
-      return sub;
-    },
-    [submissions, act, toast],
-  );
-
   const record = useCallback(
     (type: UserEvent['type'], fields: EventFields = {}) => {
       act([newEvent(type, fields)]);
@@ -251,21 +216,20 @@ export function StoreProvider({ stories, readOnly = false, children }: { stories
     [act],
   );
 
-  // Clears this device: unsent events, cached state and submissions. Events already on the server
+  // Clears this device: unsent events and cached state. Events already on the server
   // stay (the log is append-only; /api/export has them) and come back on the next pull.
   const reset = useCallback(() => {
     if (readOnly) return;
     clearOutbox();
     remote.current = null;
     write(REMOTE_KEY, null);
-    setSubmissions([]);
     show(fold());
   }, [fold, show, readOnly]);
 
-  const s = useMemo<AppState>(() => ({ ...view, submissions }), [view, submissions]);
+  const s = view;
   const v = useMemo(
-    () => ({ s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, record, reset, notify: (t: string) => toast(t, true), firstServerState, hasUserMoved }),
-    [s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, record, reset, toast, firstServerState, hasUserMoved],
+    () => ({ s, toasts, markSlide, setPosition, toggleBookmark, call, commit, record, reset, notify: (t: string) => toast(t, true), firstServerState, hasUserMoved }),
+    [s, toasts, markSlide, setPosition, toggleBookmark, call, commit, record, reset, toast, firstServerState, hasUserMoved],
   );
   return <C.Provider value={v}>{children}</C.Provider>;
 }

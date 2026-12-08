@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX "sources_feed_url_uq" ON "sources" USING btree ("feed_url") WHERE "sources"."feed_url" is not null;--> statement-breakpoint
+CREATE UNIQUE INDEX "submissions_live_url_uq" ON "submissions" USING btree ("normalized_url") WHERE "submissions"."status" in ('queued', 'ingested');

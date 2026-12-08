@@ -17,12 +17,12 @@ import {
   ArrowRight,
 } from '@phosphor-icons/react';
 import { parsePdf } from '../pdf';
-import { listJobs, retryJob, sendPdf, postSubmit, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
+import { listJobs, retryJob, sendPdf, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
 import { LEVELS, levelOf, useStore } from '../store';
-import { isOfflineSubmit, pending } from '../sync';
+import { isOfflineSubmit, onFlushed, pending } from '../sync';
 import { nextRunLabel } from '../../../shared/schedule';
 import { COST_LEDGER, BUDGET } from '../data/cost';
 import { SKILL_LABEL } from '../data/skills';
@@ -167,6 +167,15 @@ export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; on
   useEffect(() => {
     refreshLog();
   }, [refreshLog]);
+  // a flush replays offline links: drop the ones that were sent and show their server rows
+  useEffect(
+    () =>
+      onFlushed(() => {
+        setWaiting(offlineLinks());
+        refreshLog();
+      }),
+    [refreshLog],
+  );
   const queueOffline = (url: string): Note => {
     record('submit_local', { payload: { url, status: 'offline' } });
     setWaiting(offlineLinks());
@@ -179,8 +188,9 @@ export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; on
       refreshLog();
       if (r.status === 'queued') notify('Queued for next run');
       return { status: r.status, text: r.reason || (r.status === 'queued' ? `Queued for the next ingestion run (${nextRunLabel()}).` : r.status) };
-    } catch {
-      return queueOffline(url);
+    } catch (e) {
+      const f = submitFailure(e);
+      return f.offline ? queueOffline(url) : { status: 'invalid', text: f.message };
     }
   };
   const [tab, setTab] = useState<'link' | 'pdf'>('link');

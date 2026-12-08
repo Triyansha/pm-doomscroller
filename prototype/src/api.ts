@@ -67,8 +67,42 @@ export async function sendPdf(d: { hash: string; name: string; title: string; pa
 export interface SubmitResult { status: 'queued' | 'duplicate' | 'invalid' | 'rejected' | 'ingested'; reason: string; id: string }
 export interface SubmissionRow { id: string; url: string | null; kind: string; status: SubmitResult['status']; reason: string | null; commitSha: string | null; createdAt: string }
 
-/** POST /api/submit. Rejects when the server cannot be reached (the caller then queues the link offline). */
-export const postSubmit = (url: string) =>
-  j<SubmitResult>('/api/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url }) });
+/** A non-2xx answer from the server (so the server was reached). */
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+/**
+ * What to do when POST /api/submit throws. Only a network failure (fetch rejects with a TypeError,
+ * or the request times out) means "offline": queue the link on the device. A server answer
+ * (401 locked, 4xx, 5xx) was reached, so show its message and do not queue.
+ */
+export function submitFailure(e: unknown): { offline: true } | { offline: false; message: string } {
+  if (e instanceof ApiError) {
+    return {
+      offline: false,
+      message: e.status === 401 ? 'This browser is locked. Open your unlock link again, then retry.' : e.message || `The server answered ${e.status}. Try again in a moment.`,
+    };
+  }
+  if (e instanceof TypeError || (e instanceof DOMException && (e.name === 'AbortError' || e.name === 'TimeoutError'))) return { offline: true };
+  return { offline: false, message: 'Something went wrong. Try again.' };
+}
+
+/** POST /api/submit. Throws ApiError for a server answer, a TypeError when the network is down (see submitFailure). */
+export async function postSubmit(url: string): Promise<SubmitResult> {
+  const r = await fetch('/api/submit', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ url }),
+  });
+  if (!r.ok) {
+    const msg = await r.json().then((b: { error?: string }) => b.error ?? '', () => '');
+    throw new ApiError(r.status, msg);
+  }
+  return (await r.json()) as SubmitResult;
+}
 /** GET /api/submissions: the last 100, newest first. */
 export const listSubmissions = () => j<{ submissions: SubmissionRow[] }>('/api/submissions').then((r) => r.submissions);

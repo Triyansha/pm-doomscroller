@@ -234,7 +234,8 @@ describe('extractItem', () => {
 describe('checkEmbedPolicy', () => {
   const page = (headers: Record<string, string>) => html(articlePage(), headers);
   async function policyWith(headers: Record<string, string>, extra: Partial<SourceInsert> = {}) {
-    const s = await addSource(`blog-${Math.random().toString(36).slice(2, 8)}`, 'https://blog.example.com/feed.xml', extra);
+    const slug = `blog-${Math.random().toString(36).slice(2, 8)}`; // feed_url is unique per source
+    const s = await addSource(slug, `https://blog.example.com/${slug}/feed.xml`, extra);
     const { fetcher } = fakeFetcher({
       'https://blog.example.com/robots.txt': robots('User-agent: *\nAllow: /\n'),
       'https://blog.example.com/posts/a': page(headers),

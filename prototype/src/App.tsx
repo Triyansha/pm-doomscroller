@@ -157,7 +157,6 @@ export default function App({ stories, offline = false, audit = false, stale }: 
   const spend = COST_LEDGER.reduce((a, r) => a + r.usd, 0);
   const lv = levelOf(s.xp);
   const streak = s.streak;
-  const knownUrls = allStories.map((x) => x.source.url);
   const close = useCallback(() => setOverlay(null), []);
 
   return (
@@ -230,7 +229,7 @@ export default function App({ stories, offline = false, audit = false, stale }: 
 
       {overlay?.k === 'company' && <CompanyPage slug={overlay.slug} stories={allStories} onClose={close} onOpenStory={(id) => openStory(id)} />}
       {overlay?.k === 'reader' && <ReaderSheet story={overlay.story} onClose={close} />}
-      {overlay?.k === 'submit' && <SubmitSheet knownUrls={knownUrls} onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
+      {overlay?.k === 'submit' && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
       {overlay?.k === 'cost' && <CostSheet onClose={close} />}
       {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} />}
       {overlay?.k === 'companies' && (

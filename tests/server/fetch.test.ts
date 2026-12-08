@@ -20,6 +20,8 @@ const ONBOARDING_TEXT =
 const long = (seed: string) => Array.from({ length: 60 }, (_, i) => `${seed}${i % 9} word${i}`).join(' ');
 const fixture = (f: string) => fs.readFileSync(fileURLToPath(new URL(`../fixtures/feeds/${f}`, import.meta.url)), 'utf8');
 
+/** Fake DNS: every name resolves to a public address (feeds are fetched through safeFetch). */
+const publicDns = async () => [{ address: '93.184.216.34', family: 4 }];
 let db: Db;
 beforeEach(async () => {
   db = await makeTestDb();
@@ -51,12 +53,22 @@ async function addSource(slug: string, feedUrl: string | null, extra: Partial<ty
 }
 async function newRun(fetcher: typeof fetch) {
   const { runId } = (await startRun(db, 'cron', SLOT))!;
-  return makeRunCtx({ db, llm: fakeLlm({}), fetcher, runId, now: SLOT });
+  return makeRunCtx({ db, llm: fakeLlm({}), fetcher, runId, now: SLOT, lookup: publicDns });
 }
 const allItems = () => db.select().from(items);
 const sourceRow = async (id: string) => (await db.select().from(sources).where(eq(sources.id, id)))[0]!;
 
 describe('fetchFeeds', () => {
+  it('never polls a feed whose address is private (sources can come from pasted URLs)', async () => {
+    await addSource('inside', 'https://inside.example.com/feed.xml');
+    const { fetcher, requests } = fakeFetcher({ 'https://inside.example.com/feed.xml': xml(fixture('valid.xml')) });
+    const ctx = await newRun(fetcher);
+    ctx.lookup = async () => [{ address: '10.0.0.5', family: 4 }];
+    const r = await fetchFeeds(ctx, SINCE);
+    expect(r.failed.join(' ')).toMatch(/inside.*blocked address/);
+    expect(requests).toHaveLength(0);
+  });
+
   it('fetchFeeds isolates a failing feed', async () => {
     const bad = await addSource('broken', 'https://broken.example.com/feed.xml');
     const denied = await addSource('denied', 'https://denied.example.com/rss');

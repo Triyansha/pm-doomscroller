@@ -48,3 +48,24 @@ describe('offline submissions', () => {
     expect(sync.pending()).toHaveLength(0);
   });
 });
+
+describe('replay order and refresh', () => {
+  it('stops at the first failed replay so links are sent in the order pasted', async () => {
+    const posted: string[] = [];
+    const fetch = vi.fn(async (url: string, init?: RequestInit) => {
+      if (url === '/api/events') return jsonRes({ state: blankUserState() });
+      const u = JSON.parse(String(init!.body)).url as string;
+      posted.push(u);
+      if (u.endsWith('/1')) throw new Error('offline');
+      return jsonRes({ status: 'queued', reason: '', id: 'x' });
+    });
+    const onFlush = vi.fn();
+    const sync = createSync({ outbox: memoryOutbox(), fetch, onState: () => {}, onFlush, debounceMs: 10_000 });
+    sync.enqueue(offlineSubmit('https://a.example.com/1'));
+    sync.enqueue(offlineSubmit('https://a.example.com/2'));
+    await sync.flush();
+    expect(posted).toEqual(['https://a.example.com/1']); // /2 was not tried
+    expect(sync.pending()).toHaveLength(2);
+    expect(onFlush).toHaveBeenCalledTimes(1);
+  });
+});

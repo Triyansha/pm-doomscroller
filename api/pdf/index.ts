@@ -4,11 +4,18 @@
 //     upload(`pdf/${sha256}.pdf`, file, { access: 'private', handleUploadUrl: '/api/pdf' }), which
 //     POSTs { type: 'blob.generate-client-token', payload: { pathname, ... } } here. Owner only;
 //     the token allows only application/pdf, at most 25 MB, at exactly pdf/<sha256>.pdf, and never
-//     overwrites; a hash that is already stored or has a job in flight gets 409 "already stored"
-//     (the client then just sends the metadata, which answers { duplicate }). The file
-//     then goes straight from the browser to Blob, past Vercel's 4.5 MB request-body limit.
+//     overwrites. The file then goes straight from the browser to Blob, past Vercel's 4.5 MB request-body limit.
 //     No onUploadCompleted callback is registered (it needs a public callback URL and carries no
 //     file name); the metadata POST below is what starts intake. 'blob.upload-completed' is refused.
+//
+//     CLIENT CONTRACT (shared/pdf-upload.ts): the token request answers 409
+//     { error: 'already stored', code } instead of a token when
+//       - code 'known':       an item for the hash is stored or a job is in flight;
+//       - code 'blob_exists': a blob is already at pdf/<hash>.pdf with nothing registered (an
+//                             earlier upload whose metadata POST never ran, e.g. the tab closed).
+//     On either 409 the client skips the upload and sends the metadata POST, which returns
+//     { duplicate } or ingests the stored blob after re-hashing it (a mismatch is rejected and the
+//     blob cleared, so the next attempt uploads afresh).
 //  2. Metadata: { hash, name, title?, pages?, text?, pdfDate?, file? } → { job } | { duplicate }
 //     | { rejected }. `text`, `pages` and `title` from the client are ignored: the server
 //     re-extracts from the stored file. `file` (base64) is accepted for small files only (Vercel
@@ -18,6 +25,7 @@ import { z } from 'zod';
 import { requireOwner } from '../../server/auth.js';
 import { error, json } from '../../server/http.js';
 import { withPdfDeps, type PdfDeps } from '../../server/pdf/deps.js';
+import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../shared/pdf-upload.js';
 import { BLOB_PATH_RE, HASH_RE, intakePdf, PDF_MAX_BYTES, PdfConflictError, PdfInputError, pdfKnown } from '../../server/pdf/intake.js';
 
 /** Big enough for a base64 file just over the cap, so it gets the clear "over 25 MB" rejection. */
@@ -59,7 +67,9 @@ export function makePdf(d: Partial<PdfDeps> = {}) {
             if (again instanceof Response) throw new PdfInputError('owner only');
             if (!BLOB_PATH_RE.test(pathname)) throw new PdfInputError('pathname must be pdf/<sha256>.pdf');
             // a stored (ingested) file or one with a job in flight is never re-uploaded or replaced
-            if (await pdfKnown(deps.getDb(), pathname.slice(4, 68))) throw new PdfConflictError('already stored');
+            const hash = pathname.slice(4, 68);
+            if (await pdfKnown(deps.getDb(), hash)) throw new PdfConflictError(PDF_UPLOAD_CONFLICT.known);
+            if (await deps.blob.head(pathname)) throw new PdfConflictError(PDF_UPLOAD_CONFLICT.blobExists);
             return {
               allowedContentTypes: ['application/pdf'],
               maximumSizeInBytes: PDF_MAX_BYTES,
@@ -70,7 +80,10 @@ export function makePdf(d: Partial<PdfDeps> = {}) {
         });
         return json(result);
       } catch (e) {
-        if (e instanceof PdfConflictError) return error(409, e.message);
+        if (e instanceof PdfConflictError) {
+          const body: PdfUploadConflict = { error: 'already stored', code: e.code };
+          return json(body, { status: 409 });
+        }
         return error(400, e instanceof PdfInputError ? e.message : 'could not issue an upload token');
       }
     }

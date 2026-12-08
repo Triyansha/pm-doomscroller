@@ -22,6 +22,7 @@ import { and, desc, eq, notInArray, or, sql } from 'drizzle-orm';
 import type { Db } from '../db/client.js';
 import { items, pdfJobs, sources, stories, submissions } from '../db/schema.js';
 import type { Story } from '../../shared/schema.js';
+import type { PdfUploadConflictCode } from '../../shared/pdf-upload.js';
 
 export const PDF_MAX_BYTES = 25 * 1024 * 1024;
 export const PDF_MAX_PAGES = 200;
@@ -261,6 +262,9 @@ export class PdfInputError extends Error {
 /** Thrown when an upload would land on a file that is already stored (the route answers 409). */
 export class PdfConflictError extends Error {
   override name = 'PdfConflictError';
+  constructor(readonly code: PdfUploadConflictCode) {
+    super('already stored');
+  }
 }
 
 /** Job statuses that no longer block a new job (the partial unique index on pdf_jobs agrees). */

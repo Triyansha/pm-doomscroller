@@ -14,6 +14,7 @@ import { makePdfDelete, makePdfHead } from '../../api/pdf/[hash]';
 import { makePdfFile } from '../../api/pdf/[hash]/file';
 import { ownerCookieValue, OWNER_COOKIE } from '../../server/auth';
 import { parseStory } from '../../shared/schema';
+import { PDF_UPLOAD_CONFLICT } from '../../shared/pdf-upload';
 import { makeTestDb } from '../helpers/db';
 import { memoryBlobStore } from '../helpers/blob';
 
@@ -310,10 +311,39 @@ describe('POST /api/pdf', () => {
       await send(bytes);
       const res = await post(tokenReq(`pdf/${sha(bytes)}.pdf`));
       expect(res.status).toBe(409);
-      expect(await res.json()).toEqual({ error: 'already stored' });
+      expect(await res.json()).toEqual({ error: 'already stored', code: PDF_UPLOAD_CONFLICT.known });
       const fresh = await post(tokenReq(`pdf/${'e'.repeat(64)}.pdf`));
       const payload = getPayloadFromClientToken(((await fresh.json()) as { clientToken: string }).clientToken);
       expect(payload.allowOverwrite).toBe(false);
+    });
+
+    it('orphan blob (upload done, metadata never sent): 409 blob_exists, then the metadata POST ingests it', async () => {
+      const bytes = fixture('text.pdf');
+      const hash = sha(bytes);
+      await blob.put(blobPathFor(hash), bytes); // the tab closed before the metadata POST
+      const res = await post(tokenReq(`pdf/${hash}.pdf`));
+      expect(res.status).toBe(409);
+      expect(await res.json()).toEqual({ error: 'already stored', code: PDF_UPLOAD_CONFLICT.blobExists });
+      // the client skips the upload and sends the metadata
+      const meta = await post({ hash, name: 'notes.pdf' });
+      expect(await meta.json()).toMatchObject({ job: { fileHash: hash, status: 'queued' } });
+      const [item] = await db.select().from(items);
+      expect(item).toMatchObject({ contentHash: hash });
+      expect(item!.text).toContain(SENTINEL); // re-extracted from the stored bytes
+      // and now the hash is known
+      expect(await (await post(tokenReq(`pdf/${hash}.pdf`))).json()).toEqual({ error: 'already stored', code: PDF_UPLOAD_CONFLICT.known });
+    });
+
+    it('orphan blob whose bytes do not match the hash: the metadata POST rejects and clears it', async () => {
+      const hash = sha(fixture('text.pdf'));
+      await blob.put(blobPathFor(hash), fixture('scanned.pdf'));
+      expect((await post(tokenReq(`pdf/${hash}.pdf`))).status).toBe(409);
+      const meta = await post({ hash, name: 'notes.pdf' });
+      expect(await meta.json()).toEqual({ rejected: 'file does not match its hash' });
+      expect(blob.files.size).toBe(0);
+      expect(await db.select().from(pdfJobs)).toHaveLength(0);
+      // cleared, so the next attempt gets a token and uploads afresh
+      expect((await post(tokenReq(`pdf/${hash}.pdf`))).status).toBe(200);
     });
 
     it('refuses a non-owner', async () => {

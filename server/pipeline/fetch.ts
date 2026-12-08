@@ -13,9 +13,11 @@ import { and, asc, eq, gt, inArray, isNotNull, sql } from 'drizzle-orm';
 import { items, runs, sources, submissions } from '../db/schema.js';
 import type { RunCtx, RunStatus } from '../run.js';
 import { normalizeUrl, registrableDomain } from '../../shared/url.js';
+import { FEED_UA } from '../ua.js';
+import { platformOf } from './platform.js';
 import { dedupeItem, fingerprint, TEXT_TTL_MS, type DedupeResult, type ItemCandidate } from './dedupe.js';
 
-export const FEED_UA = 'PMDoomscroller/1.0 (+https://github.com/Triyansha/pm-doomscroller)';
+export { FEED_UA };
 export const FEED_TIMEOUT_MS = 10_000;
 export const FEED_MAX_BYTES = 5 * 1024 * 1024;
 export const FEED_CONCURRENCY = 8;
@@ -223,9 +225,11 @@ function candidates(ctx: RunCtx, source: Source, feed: Parser.Output<Record<stri
     const encoded = str(it['content:encoded']);
     const html = encoded ?? str(it.content) ?? str(it.summary) ?? str(it.contentSnippet) ?? '';
     const text = htmlToText(html);
-    // The feed's full text (RSS content:encoded only) is kept for extraction (Task 14), which
-    // decides per platform whether to keep it, replace it with the page, or drop it.
-    const feedText = encoded ? htmlToText(encoded) : null;
+    // The feed's full text (RSS content:encoded only) is kept for extraction (Task 14), except
+    // where the terms allow only a summary: Stratechery (EP §2.2) and fully paywalled sources keep
+    // just the short excerpt, and their full text is never written.
+    const keepText = encoded && source.paywall !== 'full' && platformOf(source, url) !== 'stratechery';
+    const feedText = keepText ? htmlToText(encoded) : null;
     out.push({
       sourceId: source.id,
       kind: 'article',

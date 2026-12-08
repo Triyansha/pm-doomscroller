@@ -6,7 +6,9 @@
 // | Substack, Medium, Medium-hosted  | the feed's content:encoded only; never the post page | rss / none |
 // | Stratechery                      | nothing beyond the feed summary (items.excerpt)      | none       |
 // | Company blogs and the rest       | one page fetch if robots.txt allows; Defuddle on     | page       |
-// |                                  | jsdom, Readability fallback; 403/406 → none          | (rss/none) |
+// |                                  | jsdom, Readability fallback. robots disallow, 401/   | none       |
+// |                                  | 402/403/406/429, ToS restricted → link only; only a  | (rss on a  |
+// |                                  | transient failure falls back to feed content:encoded | transient) |
 //
 // A fully paywalled source (paywall `full`) is link-only everywhere. Text is kept for 30 days
 // (text_expires_at = fetched_at + 30 d) and nulled by purgeExpiredText.
@@ -17,9 +19,11 @@ import type { Db } from '../db/client.js';
 import { items, sources, submissions } from '../db/schema.js';
 import type { RunCtx, RunStatus } from '../run.js';
 import { safeFetch } from '../http.js';
-import { FEED_UA, decode, htmlToText } from './fetch.js';
+import { decode, htmlToText } from './fetch.js';
+import { FEED_UA } from '../ua.js';
 import { MIN_FINGERPRINT_WORDS, TEXT_TTL_MS, refingerprintItem } from './dedupe.js';
-import { platformOf, robotsAllows } from './platform.js';
+import { platformOf } from './platform.js';
+import { robotsAllows } from './robots.js';
 import { checkEmbedPolicy, EMBED_RECHECK_MS } from './embed-policy.js';
 
 export { platformOf, type Platform } from './platform.js';
@@ -38,7 +42,14 @@ export type ExtractResult = {
   title?: string;
   mode: ExtractMode;
   reason?: NoTextReason;
+  /**
+   * The article GET, when extraction made one: its status and headers (reused by the embed
+   * check so each article is requested at most once), or 'failed' when the request didn't complete.
+   */
+  page?: PageFetch;
 };
+/** What checkEmbedPolicy needs from an article GET already made, or 'failed' (no response). */
+export type PageFetch = { status: number; headers: Headers } | 'failed';
 
 /** Parsed article: HTML content plus metadata, or null when nothing article-like was found. */
 export type Parsed = { html: string; title?: string; author?: string; published?: string } | null;
@@ -115,12 +126,15 @@ async function parseArticle(html: string, url: string, deps: ExtractDeps): Promi
 }
 
 /** Feed text (content:encoded, stored by the fetch step) as an `rss` result, else `none` for `reason`. */
-const fromFeed = (item: Item, reason: NoTextReason): ExtractResult =>
-  item.text ? { text: item.text, mode: 'rss' } : { text: null, mode: 'none', reason };
+const fromFeed = (item: Item, reason: NoTextReason, page?: PageFetch): ExtractResult =>
+  item.text ? { text: item.text, mode: 'rss', page } : { text: null, mode: 'none', reason, page };
+/** Link only: no full text at all (the item keeps its short feed excerpt). */
+const linkOnly = (reason: NoTextReason, page?: PageFetch): ExtractResult => ({ text: null, mode: 'none', reason, page });
 
 /** One page fetch (robots.txt permitting), then Defuddle/Readability. */
 async function fromPage(ctx: RunCtx, item: Item, deps: ExtractDeps): Promise<ExtractResult> {
-  if (!(await robotsAllows(ctx, item.url))) return fromFeed(item, 'robots');
+  // robots.txt and bot walls are the publisher saying no: link only, never the feed's full text.
+  if (!(await robotsAllows(ctx, item.url))) return linkOnly('robots');
   let res: Response;
   try {
     res = await safeFetch(item.url, {
@@ -130,19 +144,27 @@ async function fromPage(ctx: RunCtx, item: Item, deps: ExtractDeps): Promise<Ext
     });
   } catch (e) {
     await ctx.log(`extract ${item.url}: ${e instanceof Error ? e.message : String(e)}`);
-    return fromFeed(item, 'failed');
+    return fromFeed(item, 'failed', 'failed');
   }
-  // Bot walls (Medium-hosted 403, Uber's 406) and auth walls: no retries with other agents.
-  if (res.status === 402) return fromFeed(item, 'paywalled');
-  if (res.status === 401 || res.status === 403 || res.status === 406 || res.status === 429) return fromFeed(item, 'blocked');
-  if (!res.ok) return fromFeed(item, 'failed');
+  const page: PageFetch = { status: res.status, headers: res.headers };
+  // Bot walls (Medium-hosted 403, Uber's 406), auth and paywalls: no retries with other agents.
+  if (res.status === 402) return linkOnly('paywalled', page);
+  if (res.status === 401 || res.status === 403 || res.status === 406 || res.status === 429) return linkOnly('blocked', page);
+  // Transient trouble (server error, not HTML, nothing parseable): the feed's own text if any.
+  if (!res.ok) return fromFeed(item, 'failed', page);
   const type = res.headers.get('content-type') ?? '';
-  if (type && !/html/i.test(type)) return fromFeed(item, 'failed');
-  const html = decode(new Uint8Array(await res.arrayBuffer()), type);
-  const parsed = await parseArticle(html, res.url || item.url, deps);
+  if (type && !/html/i.test(type)) return fromFeed(item, 'failed', page);
+  let parsed: Parsed = null;
+  try {
+    const html = decode(new Uint8Array(await res.arrayBuffer()), type);
+    parsed = await parseArticle(html, res.url || item.url, deps);
+  } catch {
+    parsed = null;
+  }
   const text = parsed ? htmlToText(parsed.html).slice(0, MAX_TEXT_CHARS) : '';
-  if (!parsed || !text) return fromFeed(item, 'failed');
+  if (!parsed || !text) return fromFeed(item, 'failed', page);
   return {
+    page,
     text,
     mode: 'page',
     title: clean(parsed.title),
@@ -153,12 +175,13 @@ async function fromPage(ctx: RunCtx, item: Item, deps: ExtractDeps): Promise<Ext
 
 /**
  * Text for one item under its platform's terms (table at the top of this file). Never throws for
- * network trouble: a failed page fetch falls back to the feed's own text, else mode `none`.
- * Company blogs fall back to the feed's content:encoded (published for exactly this use) when
- * robots.txt disallows the page or the page can't be read.
+ * network trouble. Link only (mode `none`, text null; the item keeps its short excerpt) when the
+ * source is fully paywalled or its terms restrict automation, when robots.txt disallows the page,
+ * and on 401/402/403/406/429. Only transient failures (network error, non-2xx otherwise, non-HTML,
+ * nothing parseable) fall back to the feed's own content:encoded text.
  */
 export async function extractItem(ctx: RunCtx, item: Item, source: Source, deps: ExtractDeps = {}): Promise<ExtractResult> {
-  if (source.paywall === 'full') return { text: null, mode: 'none', reason: 'paywalled' };
+  if (source.paywall === 'full') return linkOnly('paywalled');
   switch (platformOf(source, item.url)) {
     case 'substack':
     case 'medium':
@@ -166,6 +189,7 @@ export async function extractItem(ctx: RunCtx, item: Item, source: Source, deps:
     case 'stratechery':
       return { text: null, mode: 'none', reason: 'platform' };
     case 'company':
+      if (source.tosAutomation === 'restricted') return linkOnly('platform');
       return fromPage(ctx, item, deps);
   }
 }
@@ -206,6 +230,27 @@ async function pool<T, R>(xs: T[], n: number, fn: (x: T) => Promise<R>): Promise
   return out;
 }
 
+/**
+ * apply() guarded: a database error on one item is logged and the item is still marked
+ * extract_mode 'none' where possible, so one bad row neither fails the run nor loops forever.
+ */
+async function applySafely(ctx: RunCtx, item: Item, r: ExtractResult): Promise<ExtractMode> {
+  try {
+    await apply(ctx, item, r);
+    return r.mode;
+  } catch (e) {
+    // The message can quote the failing parameters; keep it short and loggable (no NUL bytes).
+    const msg = (e instanceof Error ? e.message : String(e)).replace(/\0/g, '').slice(0, 300);
+    await ctx.log(`extract ${item.url}: write failed: ${msg}`).catch(() => {});
+    await ctx.db
+      .update(items)
+      .set({ extractMode: 'none', text: null, textExpiresAt: null })
+      .where(eq(items.id, item.id))
+      .catch(() => {});
+    return 'none';
+  }
+}
+
 /** Writes one item's extraction result, re-fingerprints it, and settles its submission (if any). */
 async function apply(ctx: RunCtx, item: Item, r: ExtractResult): Promise<void> {
   const placeholderTitle = item.title === item.url || item.title === item.normalizedUrl;
@@ -239,9 +284,10 @@ async function apply(ctx: RunCtx, item: Item, r: ExtractResult): Promise<void> {
 /**
  * One chunk of extraction for pending items (oldest first): every feed-only item in the first
  * EXTRACT_ITEMS_PER_STEP, but at most EXTRACT_NETWORK_PER_STEP page fetches (EXTRACT_CONCURRENCY
- * in parallel), plus up to EMBED_CHECKS_PER_STEP stale embed-policy checks for those items'
- * sources. Results are written one item at a time (dedupe isn't concurrency-safe). Safe to repeat:
- * a written item is no longer pending.
+ * in parallel), then up to EMBED_CHECKS_PER_STEP stale embed-policy checks for those items'
+ * sources, reusing extraction's article GETs. Results are written one item at a time (dedupe isn't
+ * concurrency-safe); a failed write is logged and doesn't stop the chunk. Safe to repeat: a
+ * written item is no longer pending.
  */
 export async function extractPending(ctx: RunCtx, deps: ExtractDeps = {}): Promise<{ done: number; remaining: number }> {
   const rows = await ctx.db
@@ -253,23 +299,11 @@ export async function extractPending(ctx: RunCtx, deps: ExtractDeps = {}): Promi
     .limit(EXTRACT_ITEMS_PER_STEP);
   let network = 0;
   const take = rows.filter(({ item, source }) => {
-    const needsPage = source.paywall !== 'full' && platformOf(source, item.url) === 'company';
+    const needsPage =
+      source.paywall !== 'full' && source.tosAutomation !== 'restricted' && platformOf(source, item.url) === 'company';
     if (!needsPage) return true;
     return ++network <= EXTRACT_NETWORK_PER_STEP;
   });
-
-  // Embed policy for the sources in this chunk whose check is missing or older than 30 days.
-  const stale = new Map<string, { url: string; source: Source }>();
-  for (const { item, source } of take) {
-    if (stale.size >= EMBED_CHECKS_PER_STEP) break;
-    const fresh = source.embedCheckedAt && ctx.now.getTime() - source.embedCheckedAt.getTime() < EMBED_RECHECK_MS;
-    if (!fresh && !stale.has(source.id)) stale.set(source.id, { url: item.url, source });
-  }
-  const embedChecks = pool([...stale.values()], EXTRACT_CONCURRENCY, ({ url, source }) =>
-    checkEmbedPolicy(ctx, url, source).catch(async (e) => {
-      await ctx.log(`embed check ${source.slug} failed: ${e instanceof Error ? e.message : String(e)}`);
-    }),
-  );
 
   const results = await pool(take, EXTRACT_CONCURRENCY, async ({ item, source }) => {
     try {
@@ -279,13 +313,26 @@ export async function extractPending(ctx: RunCtx, deps: ExtractDeps = {}): Promi
       return { text: null, mode: 'none', reason: 'failed' } satisfies ExtractResult;
     }
   });
-  await embedChecks;
+
+  // Embed policy for the sources in this chunk whose check is missing or older than 30 days,
+  // after extraction so the check reuses the article GET extraction already made (each article is
+  // requested at most once). Prefer an item that was fetched.
+  const stale = new Map<string, { url: string; source: Source; page?: PageFetch }>();
+  take.forEach(({ item, source }, i) => {
+    const fresh = source.embedCheckedAt && ctx.now.getTime() - source.embedCheckedAt.getTime() < EMBED_RECHECK_MS;
+    if (fresh) return;
+    const page = results[i]!.page;
+    const have = stale.get(source.id);
+    if (!have ? stale.size < EMBED_CHECKS_PER_STEP : !have.page && page) stale.set(source.id, { url: item.url, source, page });
+  });
+  await pool([...stale.values()], EXTRACT_CONCURRENCY, ({ url, source, page }) =>
+    checkEmbedPolicy(ctx, url, source, page).catch(async (e) => {
+      await ctx.log(`embed check ${source.slug} failed: ${e instanceof Error ? e.message : String(e)}`);
+    }),
+  );
 
   const tally: Record<ExtractMode, number> = { rss: 0, page: 0, none: 0 };
-  for (let i = 0; i < take.length; i++) {
-    await apply(ctx, take[i]!.item, results[i]!);
-    tally[results[i]!.mode]++;
-  }
+  for (let i = 0; i < take.length; i++) tally[await applySafely(ctx, take[i]!.item, results[i]!)]++;
   const [{ n }] = (await ctx.db.select({ n: count() }).from(items).where(pending)) as [{ n: number }];
   const remaining = Number(n);
   await ctx.log(

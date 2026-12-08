@@ -227,6 +227,34 @@ describe('fetchFeeds', () => {
     expect(pricing).toMatchObject({ status: 'new', dupOf: null, contentHash: null, simhash: null });
   });
 
+  it('never writes full feed text for Stratechery or fully paywalled sources, duplicates included', async () => {
+    const body = long('strat');
+    const rss = (link: string) => `<?xml version="1.0"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>t</title>
+      <item><title>Post</title><link>${link}</link><pubDate>Wed, 30 Jun 2027 16:00:00 GMT</pubDate>
+      <description>Short summary.</description><content:encoded><![CDATA[<p>${body}</p>]]></content:encoded></item></channel></rss>`;
+    const other = await addSource('other', 'https://other.example.com/feed.xml');
+    // Already stored with the same text, so the Stratechery copy is a duplicate at fetch time.
+    await dedupeItem(db, {
+      sourceId: other.id, kind: 'article', url: 'https://other.example.com/a', normalizedUrl: 'https://other.example.com/a',
+      title: 'a', fetchedAt: SLOT, ...fingerprint(body),
+    });
+    await addSource('stratechery', 'https://stratechery.com/feed/');
+    await addSource('locked', 'https://locked.example.com/feed', { paywall: 'full' });
+    await addSource('open', 'https://open.example.com/feed.xml');
+    const { fetcher } = fakeFetcher({
+      'https://stratechery.com/feed/': xml(rss('https://stratechery.com/2027/aggregation/')),
+      'https://locked.example.com/feed': xml(rss('https://locked.example.com/2027/x')),
+      'https://open.example.com/feed.xml': xml(rss('https://open.example.com/2027/x')),
+    });
+    await fetchFeeds(await newRun(fetcher), SINCE);
+    const byUrl = async (u: string) => (await db.select().from(items).where(eq(items.normalizedUrl, u)))[0]!;
+    const strat = await byUrl('https://stratechery.com/2027/aggregation');
+    expect(strat).toMatchObject({ status: 'duplicate', text: null, textExpiresAt: null });
+    expect(strat.excerpt!.length).toBeLessThanOrEqual(300);
+    expect(await byUrl('https://locked.example.com/2027/x')).toMatchObject({ text: null });
+    expect((await byUrl('https://open.example.com/2027/x')).text).toContain('strat0 word0');
+  });
+
   it('refuses a feed whose path contains /feed/private, without counting it as a failure', async () => {
     const s = await addSource('priv', 'https://news.example.com/Feed/Private/abc123.xml', { failStreak: 1 });
     const { fetcher, requests } = fakeFetcher({});

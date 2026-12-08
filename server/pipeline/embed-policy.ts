@@ -5,8 +5,10 @@ import { eq } from 'drizzle-orm';
 import { sources } from '../db/schema.js';
 import type { RunCtx } from '../run.js';
 import { safeFetch, UnsafeUrlError } from '../http.js';
-import { FEED_UA } from './fetch.js';
-import { platformOf, robotsAllows } from './platform.js';
+import { FEED_UA } from '../ua.js';
+import { platformOf } from './platform.js';
+import { robotsAllows } from './robots.js';
+import type { PageFetch } from './extract.js';
 
 export type EmbedPolicy = 'iframe' | 'reader' | 'external';
 type Source = typeof sources.$inferSelect;
@@ -45,44 +47,52 @@ export function frameable(headers: Headers, ourOrigin = appOrigin()): boolean {
  *  - Substack → reader (reader view from RSS content:encoded only; the reader falls back to
  *    external for an item without text), external if fully paywalled. No request.
  *  - paywall `full` or tos_automation `restricted` → external (no request).
- *  - one GET of `url` with the honest UA through safeFetch: not 2xx (bot wall) → external;
- *    frameable and paywall `none` → iframe (paywalled sites never get iframes: the login is lost);
- *  - robots.txt allows our UA (the page already returned 200) → reader; else external.
+ *  - robots.txt disallows our UA for `url` → external, with no article request;
+ *  - one GET of `url` with the honest UA through safeFetch (or `page`, the GET extraction already
+ *    made): not 2xx (bot wall) → external; frameable and paywall `none` → iframe (paywalled sites
+ *    never get iframes: the login is lost); otherwise reader (robots allows, the page returned 200).
  * Returns null when the check couldn't complete (network error, timeout) so the caller keeps the
  * stored value and retries next run.
  */
-async function decide(ctx: RunCtx, url: string, source: Source): Promise<EmbedPolicy | null> {
+async function decide(ctx: RunCtx, url: string, source: Source, page?: PageFetch): Promise<EmbedPolicy | null> {
   const platform = platformOf(source, url);
   if (platform === 'stratechery' || platform === 'medium') return 'external';
   if (platform === 'substack') return source.paywall === 'full' ? 'external' : 'reader';
   if (source.paywall === 'full' || source.tosAutomation === 'restricted') return 'external';
-  let res: Response;
-  try {
-    res = await safeFetch(url, {
-      fetcher: ctx.fetcher,
-      lookup: ctx.lookup,
-      headers: { 'user-agent': FEED_UA, accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5' },
-    });
-  } catch (e) {
-    if (e instanceof UnsafeUrlError) return 'external';
-    await ctx.log(`embed check ${source.slug}: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
+  if (!(await robotsAllows(ctx, url))) return 'external';
+  if (page === 'failed') return null; // extraction's GET didn't complete: don't request again this run
+  let res: { status: number; headers: Headers };
+  if (page) {
+    res = page;
+  } else {
+    try {
+      res = await safeFetch(url, {
+        fetcher: ctx.fetcher,
+        lookup: ctx.lookup,
+        headers: { 'user-agent': FEED_UA, accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5' },
+      });
+    } catch (e) {
+      if (e instanceof UnsafeUrlError) return 'external';
+      await ctx.log(`embed check ${source.slug}: ${e instanceof Error ? e.message : String(e)}`);
+      return null;
+    }
   }
-  if (!res.ok) return 'external';
+  if (res.status < 200 || res.status >= 300) return 'external';
   if (frameable(res.headers) && source.paywall === 'none') return 'iframe';
-  return (await robotsAllows(ctx, url)) ? 'reader' : 'external';
+  return 'reader';
 }
 
 /**
- * The source's embed policy, using `url` (one of its articles) for the header check. Returns the
+ * The source's embed policy, using `url` (one of its articles) for the header check; `page` is that
+ * article's GET when extraction already made it (so it isn't requested twice). Returns the
  * stored value while embed_checked_at is under 30 days old; otherwise re-decides, stores
  * embed_policy and embed_checked_at, and returns it. A check that fails on the network keeps the
  * stored value (and the old timestamp, so the next run tries again).
  */
-export async function checkEmbedPolicy(ctx: RunCtx, url: string, source: Source): Promise<EmbedPolicy> {
+export async function checkEmbedPolicy(ctx: RunCtx, url: string, source: Source, page?: PageFetch): Promise<EmbedPolicy> {
   const stored = source.embedPolicy as EmbedPolicy;
   if (source.embedCheckedAt && ctx.now.getTime() - source.embedCheckedAt.getTime() < EMBED_RECHECK_MS) return stored;
-  const policy = await decide(ctx, url, source);
+  const policy = await decide(ctx, url, source, page);
   if (!policy) return stored;
   await ctx.db.update(sources).set({ embedPolicy: policy, embedCheckedAt: ctx.now }).where(eq(sources.id, source.id));
   return policy;

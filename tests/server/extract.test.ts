@@ -126,9 +126,9 @@ describe('extractItem', () => {
     expect(requests).toHaveLength(0);
   });
 
-  it('robots disallow → mode none', async () => {
+  it('robots disallow → mode none, even when the feed carried the full text', async () => {
     const s = await addSource('blog', 'https://blog.example.com/feed.xml');
-    const it1 = await addItem(s.id, 'https://blog.example.com/posts/usage-pricing');
+    const it1 = await addItem(s.id, 'https://blog.example.com/posts/usage-pricing', { text: long('feedfull'), excerpt: 'short summary' });
     const { fetcher, requests } = fakeFetcher({
       'https://blog.example.com/robots.txt': robots('User-agent: *\nAllow: /\n\nUser-agent: PMDoomscroller\nDisallow: /posts/\n'),
       'https://blog.example.com/posts/usage-pricing': html(articlePage()),
@@ -170,16 +170,42 @@ describe('extractItem', () => {
     expect(r.text).toContain('launch0 word0');
   });
 
-  it.each([403, 406])('a %i bot wall → mode none, no retries', async (status) => {
+  it.each([401, 402, 403, 406, 429])('a %i wall → mode none, no retries, even with full feed text', async (status) => {
     const s = await addSource('walled', 'https://walled.example.com/feed');
-    const it1 = await addItem(s.id, 'https://walled.example.com/2027/post');
+    const it1 = await addItem(s.id, 'https://walled.example.com/2027/post', { text: long('feedfull') });
     const { fetcher, requests } = fakeFetcher({
       'https://walled.example.com/robots.txt': robots('User-agent: *\nAllow: /\n'),
       'https://walled.example.com/2027/post': () => new Response('denied', { status }),
     });
     const ctx = await newRun(fetcher);
-    expect(await extractItem(ctx, it1, s)).toMatchObject({ mode: 'none', text: null, reason: 'blocked' });
+    expect(await extractItem(ctx, it1, s)).toMatchObject({ mode: 'none', text: null, reason: status === 402 ? 'paywalled' : 'blocked' });
     expect(requests.filter((q) => q.url === it1.url)).toHaveLength(1);
+  });
+
+  it('only a transient failure falls back to the feed text', async () => {
+    const s = await addSource('flaky', 'https://flaky.example.com/feed');
+    const feedText = long('feedfull');
+    const a = await addItem(s.id, 'https://flaky.example.com/a', { text: feedText });
+    const b = await addItem(s.id, 'https://flaky.example.com/b', { text: feedText.replace('feedfull0', 'other') });
+    const c = await addItem(s.id, 'https://flaky.example.com/c');
+    const { fetcher } = fakeFetcher({
+      'https://flaky.example.com/robots.txt': robots('User-agent: *\nAllow: /\n'),
+      'https://flaky.example.com/a': () => new Response('oops', { status: 503 }),
+      // b: network error (no route)
+      'https://flaky.example.com/c': () => new Response('{}', { headers: { 'content-type': 'application/json' } }),
+    });
+    const ctx = await newRun(fetcher);
+    expect(await extractItem(ctx, a, s)).toMatchObject({ mode: 'rss', text: feedText });
+    expect((await extractItem(ctx, b, s)).mode).toBe('rss');
+    expect(await extractItem(ctx, c, s)).toMatchObject({ mode: 'none', text: null, reason: 'failed' });
+  });
+
+  it('a source whose terms restrict automation gets no page fetch', async () => {
+    const s = await addSource('strict', 'https://strict.example.com/feed', { tosAutomation: 'restricted' });
+    const it1 = await addItem(s.id, 'https://strict.example.com/x', { text: long('feedfull') });
+    const { fetcher, requests } = fakeFetcher({});
+    expect(await extractItem(await newRun(fetcher), it1, s)).toMatchObject({ mode: 'none', text: null });
+    expect(requests).toHaveLength(0);
   });
 
   it('robots.txt is fetched once per host per run', async () => {
@@ -357,6 +383,65 @@ describe('extractPending and the triaging step', () => {
     expect(await sub(locked.id)).toMatchObject({ status: 'rejected', reason: 'paywalled, link only' });
     expect((await itemRow(no.id)).status).toBe('skipped');
     expect(requests.some((q) => q.url === pwUrl)).toBe(false);
+  });
+
+  it('in a chunk each article is requested at most once, and a robots-disallowed article never', async () => {
+    const blog = await addSource('blog', 'https://blog.example.com/feed.xml');
+    const closed = await addSource('closed', 'https://closed.example.com/feed');
+    const walled = await addSource('walled', 'https://walled.example.com/feed');
+    const urls = {
+      a: 'https://blog.example.com/posts/a',
+      b: 'https://blog.example.com/posts/b',
+      priv: 'https://blog.example.com/private/x',
+      closed: 'https://closed.example.com/p1',
+      walled: 'https://walled.example.com/p1',
+    };
+    for (const [src, u] of [[blog, urls.priv], [blog, urls.a], [blog, urls.b], [closed, urls.closed], [walled, urls.walled]] as const) {
+      await addItem(src.id, u, { text: long('feedfull') + u });
+    }
+    const { fetcher, requests } = fakeFetcher({
+      'https://blog.example.com/robots.txt': robots('User-agent: *\nDisallow: /private/\n'),
+      'https://closed.example.com/robots.txt': robots('User-agent: PMDoomscroller\nDisallow: /\n'),
+      'https://walled.example.com/robots.txt': robots('User-agent: *\nAllow: /\n'),
+      [urls.a]: html(articlePage('A'), { 'x-frame-options': 'DENY' }),
+      [urls.b]: html(articlePage('B'), { 'x-frame-options': 'DENY' }),
+      [urls.walled]: () => new Response('no', { status: 403 }),
+    });
+    const ctx = await newRun(fetcher);
+    await extractPending(ctx);
+    const hits = (u: string) => requests.filter((q) => q.url === u).length;
+    expect(hits(urls.a)).toBe(1);
+    expect(hits(urls.b)).toBe(1);
+    expect(hits(urls.walled)).toBe(1);
+    expect(hits(urls.priv)).toBe(0);
+    expect(hits(urls.closed)).toBe(0);
+    expect((await sourceRow(blog.id)).embedPolicy).toBe('reader');
+    expect((await sourceRow(closed.id)).embedPolicy).toBe('external');
+    expect((await sourceRow(walled.id)).embedPolicy).toBe('external');
+    for (const u of [urls.priv, urls.closed, urls.walled]) {
+      const [row] = await db.select().from(items).where(eq(items.normalizedUrl, u));
+      expect(row, u).toMatchObject({ extractMode: 'none', text: null });
+    }
+  });
+
+  it('a database error on one item is logged; the item is marked none and the chunk carries on', async () => {
+    const blog = await addSource('blog', 'https://blog.example.com/feed.xml');
+    const bad = await addItem(blog.id, 'https://blog.example.com/posts/bad');
+    const good = await addItem(blog.id, 'https://blog.example.com/posts/good');
+    const { fetcher } = fakeFetcher({
+      'https://blog.example.com/robots.txt': robots('User-agent: *\nAllow: /\n'),
+      [bad.url]: html(articlePage('Bad')),
+      [good.url]: html(articlePage('Good')),
+    });
+    const ctx = await newRun(fetcher);
+    // Postgres rejects NUL bytes in text, so writing this item's text fails.
+    const defuddle = async (doc: Document) =>
+      doc.URL.endsWith('/bad') ? { html: `<p>${ARTICLE_BODY}\u0000</p>` } : { html: `<p>${ARTICLE_BODY} good</p>` };
+    expect(await extractPending(ctx, { defuddle })).toEqual({ done: 2, remaining: 0 });
+    expect(await itemRow(bad.id)).toMatchObject({ extractMode: 'none', text: null });
+    expect((await itemRow(good.id)).extractMode).toBe('page');
+    const [run] = await db.select().from(runs).where(eq(runs.id, ctx.runId));
+    expect(run!.log).toMatch(/posts\/bad: write failed/);
   });
 
   it('caps network work per call; the triaging step purges, extracts, stays triaging while items remain, then moves on', async () => {

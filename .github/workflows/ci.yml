@@ -24,6 +24,7 @@ jobs:
       - run: npm run lint:stories
       - run: npm --prefix prototype run build
   layout:
+    timeout-minutes: 25
     # Layout audit + swipe test at 390x844 and 360x640, against the built app in Google Chrome.
     runs-on: ubuntu-latest
     steps:
@@ -51,3 +52,6 @@ jobs:
         run: node tools/audit.mjs --url http://localhost:4173/ --sizes 390x844,360x640
       - name: swipe test
         run: node tools/swipe-test.mjs --url http://localhost:4173/ --sizes 390x844,360x640
+      - name: stop the preview server
+        if: always()
+        run: pkill -f "vite preview" || true

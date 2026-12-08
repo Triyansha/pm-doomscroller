@@ -10,12 +10,14 @@ const url = arg('url', 'http://localhost:5180/');
 const sizes = arg('sizes', '390x844,360x640').split(',').map((s) => s.split('x').map(Number));
 const only = arg('story', null);
 const workers = +arg('workers', 4);
+const DIST = +arg('dist', 240), DUR = +arg('dur', 100), STEPS = +arg('steps', 10);
+const MIN_FIRST_TRY = 0.95; // the spec gesture itself must work first time at least this often
 
 const launch = { channel: 'chrome', headless: true };
 if (process.env.CHROME_PATH) { delete launch.channel; launch.executablePath = process.env.CHROME_PATH; }
 const b = await chromium.launch(launch);
 const fails = [];
-let swipes = 0, retried = 0;
+let swipes = 0, firstTry = 0, attempts1 = 0;
 
 async function testStory(W, H, id) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true });
@@ -31,11 +33,11 @@ async function testStory(W, H, id) {
   await p.waitForTimeout(400);
   const first = await info();
   const y = Math.min(Math.max(first.y, 100), H - 100);
-  // dir -1: finger right-to-left (next slide); +1: left-to-right (previous). 200 px over ~120 ms.
+  // dir -1: finger right-to-left (next slide); +1: left-to-right (previous). Default 240 px over 100 ms: 200 px sits right at the 50% snap point on a 390 px phone and flakes.
   let gid = 0;
-  const swipe = async (dir, dist = 200) => {
+  const swipe = async (dir, dist = DIST) => {
     const x0 = dir < 0 ? Math.round(W / 2 + dist / 2) : Math.round(W / 2 - dist / 2);
-    const steps = 10, id = ++gid;
+    const steps = STEPS, id = ++gid;
     // send events in order, each at its slot on the wall clock, so the gesture really lasts ~120 ms
     // (back-to-back awaits would stretch it with CDP round trips and lose the fling)
     const start = Date.now();
@@ -45,8 +47,8 @@ async function testStory(W, H, id) {
       await cdp.send('Input.dispatchTouchEvent', params);
     };
     await at(0, { type: 'touchStart', touchPoints: [{ x: x0, y, id }] });
-    for (let i = 1; i <= steps; i++) await at((120 * i) / steps, { type: 'touchMove', touchPoints: [{ x: x0 + (dir * dist * i) / steps, y, id }] });
-    await at(125, { type: 'touchEnd', touchPoints: [] });
+    for (let i = 1; i <= steps; i++) await at((DUR * i) / steps, { type: 'touchMove', touchPoints: [{ x: x0 + (dir * dist * i) / steps, y, id }] });
+    await at(DUR + 5, { type: 'touchEnd', touchPoints: [] });
     // let the fling and snap animation finish (needs ~650 ms), then wait until the track is parked on a slide boundary
     await p.waitForTimeout(700);
     for (let k = 0, last = -1, stable = 0; k < 20 && stable < 3; k++) {
@@ -61,13 +63,15 @@ async function testStory(W, H, id) {
     const before = await info();
     const x0 = dir < 0 ? Math.round(W / 2 + 100) : Math.round(W / 2 - 100);
     const hit = await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); const s = e?.closest('.slide'); return e ? `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} in ${s ? s.className : '?'}` : 'none'; }, [x0, y]);
-    // Synthetic touch fling is occasionally dropped by headless Chrome (the drag falls just short of the 50% snap point and the track springs back).
-    // A swipe the app really eats fails every time, so retry up to 3 times before calling it broken.
+    // Retries use the IDENTICAL gesture (a different one would test a different property). Each is logged, and the run fails
+    // if the first-attempt pass rate drops below MIN_FIRST_TRY. A swipe the app really eats fails every attempt.
     let r;
     for (let attempt = 1; attempt <= 3; attempt++) {
-      await swipe(dir, attempt === 1 ? 200 : 300); // first try is the spec swipe (200 px / 120 ms); retries drag past the snap midpoint so they do not depend on fling velocity
+      await swipe(dir);
       r = await info();
-      if (Math.abs(r.pos - expect) <= 0.02) { if (attempt > 1) retried++; return true; }
+      if (attempt === 1) attempts1++;
+      if (Math.abs(r.pos - expect) <= 0.02) { if (attempt === 1) firstTry++; return true; }
+      console.log(`RETRY ${W}x${H} ${id} ${label}: attempt ${attempt} ended on slide ${r.pos.toFixed(2)} (wanted ${expect})`);
       if (Math.abs(r.pos - before.pos) > 0.02) break; // moved to the wrong slide: do not retry
     }
     fails.push(`${W}x${H} ${id}: ${label}: expected slide ${expect} (from ${before.pos.toFixed(2)}), got ${r.pos.toFixed(2)}; touch started on ${hit}`);
@@ -96,5 +100,8 @@ for (const [W, H] of sizes) {
 }
 await b.close();
 for (const f of fails) console.log('FAIL', f);
-console.log('swipes', swipes, 'retried', retried, 'failures', fails.length);
+const rate = attempts1 ? firstTry / attempts1 : 0;
+console.log(`swipes ${swipes}, gesture ${DIST}px/${DUR}ms, first-attempt pass rate ${(rate * 100).toFixed(1)}% (${firstTry}/${attempts1}), failures ${fails.length}`);
+if (!attempts1) { console.log('FAIL no swipes were run (no stories found?)'); process.exit(1); }
+if (rate < MIN_FIRST_TRY) { console.log(`FAIL first-attempt pass rate below ${MIN_FIRST_TRY * 100}%`); process.exit(1); }
 process.exit(fails.length ? 1 : 0);

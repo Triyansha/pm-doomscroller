@@ -17,6 +17,7 @@ const b = await chromium.launch(launch);
 const issues = [];
 const errs = [];
 let stories = 0;
+const zoomLog = [];
 
 for (const [W, H] of sizes) {
   for (const big of [false, true]) {
@@ -25,9 +26,25 @@ for (const [W, H] of sizes) {
     await p.emulateMedia({ reducedMotion: 'reduce' }); // settle entry animations so geometry is stable
     p.on('pageerror', (e) => errs.push(String(e)));
     await p.goto(url, { waitUntil: 'networkidle' });
-    if (big) await p.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    if (big) {
+      await p.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+      // Real text zoom: double every element's computed font-size (px-based styles ignore html font-size). Layout width stays put.
+      const sizes = await p.evaluate(() => {
+        const sel = '.s-p';
+        if (!document.querySelector(sel)) return { before: 0, after: 0, n: 0 };
+        const before = parseFloat(getComputedStyle(document.querySelector(sel)).fontSize);
+        const els = [...document.querySelectorAll('.feed *')];
+        const fs = els.map((e) => parseFloat(getComputedStyle(e).fontSize));
+        els.forEach((e, i) => e.style.setProperty('font-size', fs[i] * 2 + 'px', 'important'));
+        return { before, n: els.length };
+      });
+      await p.waitForTimeout(300);
+      sizes.after = await p.evaluate(() => { const e = document.querySelector('.s-p'); return e ? parseFloat(getComputedStyle(e).fontSize) : 0; });
+      zoomLog.push(`${W}x${H}: .s-p font-size ${sizes.before}px -> ${sizes.after}px (${sizes.n} elements doubled)`);
+    }
     const ids = await p.evaluate(() => [...document.querySelectorAll('.feed-item[data-id]')].map((e) => e.dataset.id));
     const list = only ? ids.filter((i) => i === only) : ids;
+    if (!list.length) issues.push({ storyId: only || '*', slideIndex: -1, size: `${W}x${H}`, kind: 'no-stories', px: 0, detail: 'no stories found' });
     if (!W || (W === sizes[0][0] && !big)) stories = list.length;
     for (const id of list) {
       const si = ids.indexOf(id);
@@ -46,6 +63,7 @@ for (const [W, H] of sizes) {
           let worst = 0;
           slide.querySelectorAll('*').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && r.right - sr.right > worst && !e.closest('.sr-only')) worst = r.right - sr.right; });
           out.poke = Math.round(worst);
+          out.scrollers = [...slide.querySelectorAll('*')].concat([slide]).filter((e) => ['auto', 'scroll'].includes(getComputedStyle(e).overflowX) && !e.classList.contains('track') && !e.hasAttribute('data-pan')).map((e) => e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]);
           const nodes = [...slide.querySelectorAll('.dnode')].map((e) => ({ t: e.textContent.slice(0, 24), r: e.getBoundingClientRect() }));
           const box = slide.querySelector('.diagram')?.getBoundingClientRect();
           for (let i = 0; i < nodes.length; i++) {
@@ -63,6 +81,7 @@ for (const [W, H] of sizes) {
         if (!big && r.vertical > VERT_TOL) issues.push({ ...base, kind: 'vertical', px: r.vertical });
         if (r.sideways > 1) issues.push({ ...base, kind: 'sideways', px: r.sideways });
         else if (r.poke > 1) issues.push({ ...base, kind: 'sideways', px: r.poke });
+        for (const sc of r.scrollers) issues.push({ ...base, kind: 'sideways', px: 0, detail: 'overflow-x auto/scroll on ' + sc });
         // diagram nodes are absolutely placed; 200% text is only judged on sideways overflow
         if (!big) for (const o of r.overlaps) issues.push({ ...base, kind: 'overlap', px: 0, detail: o });
         if (!big) for (const o of r.offscreen) issues.push({ ...base, kind: 'overlap', px: 0, detail: 'offscreen ' + o });
@@ -75,6 +94,7 @@ await b.close();
 if (asJson) console.log(JSON.stringify(issues));
 else {
   for (const i of issues) console.log(JSON.stringify(i));
+  for (const z of zoomLog) console.log('200% text pass:', z);
   console.log('stories', stories, 'issues', issues.length, 'errors', errs.slice(0, 3));
 }
 process.exit(issues.length || errs.length ? 1 : 0);

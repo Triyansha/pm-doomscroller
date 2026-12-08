@@ -2,7 +2,7 @@
 //   fetching → triaging → selecting → submitted → collecting → done   (or → failed)
 // one step per advanceRun() call, so no single Vercel invocation needs to outlive 300 s and a
 // run interrupted mid-way resumes on the next cron tick. Step modules (Tasks 13–18) plug into
-// the StepRegistry; until they land, the defaults below log and advance.
+// the StepRegistry (defaultSteps below).
 import { and, asc, desc, eq, inArray, lt, sql } from 'drizzle-orm';
 import type { Db } from './db/client.js';
 import { runs } from './db/schema.js';
@@ -12,6 +12,7 @@ import { laSlot } from '../shared/schedule.js';
 import { fetchStep } from './pipeline/fetch.js';
 import { triageStep } from './pipeline/extract.js';
 import { selectingStep } from './pipeline/generate.js';
+import { collectingStep } from './pipeline/collect.js';
 
 export type RunStatus = 'fetching' | 'triaging' | 'selecting' | 'submitted' | 'collecting' | 'done' | 'failed';
 export type ActiveStatus = Exclude<RunStatus, 'done' | 'failed'>;
@@ -43,8 +44,6 @@ export type RunCtx = {
  */
 export type Step = (ctx: RunCtx) => Promise<RunStatus>;
 export type StepRegistry = Record<ActiveStatus, Step>;
-
-const nextOf = (s: ActiveStatus): RunStatus => RUN_ORDER[RUN_ORDER.indexOf(s) + 1]!;
 
 export function makeRunCtx(o: Omit<RunCtx, 'log'>): RunCtx {
   return {
@@ -80,13 +79,6 @@ export const withSince =
   (f: (ctx: RunCtx, since: Date) => Promise<RunStatus>): Step =>
   async (ctx) =>
     f(ctx, await sinceForRun(ctx.db, ctx.runId));
-
-const placeholder =
-  (from: ActiveStatus): Step =>
-  async (ctx) => {
-    await ctx.log(`${from}: step not implemented yet`);
-    return nextOf(from);
-  };
 
 /** The Batch API's own limit; a batch still unresolved after this is given up on. */
 export const BATCH_GIVE_UP_MS = 24 * 3_600_000;
@@ -125,7 +117,7 @@ export const defaultSteps: StepRegistry = {
   triaging: triageStep,
   selecting: selectingStep,
   submitted: waitForBatch,
-  collecting: placeholder('collecting'),
+  collecting: collectingStep,
 };
 
 /**

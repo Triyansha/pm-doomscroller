@@ -64,7 +64,7 @@ describe('advanceRun', () => {
     const r = await row(runId);
     expect(r.status).toBe('done');
     expect(r.finishedAt).not.toBeNull();
-    expect(r.log).toContain('step not implemented yet');
+    expect(r.log).toContain('collect: no generation in this run');
     expect(await advanceRun(ctxFor(runId))).toBe('done'); // terminal: no step runs
   });
 

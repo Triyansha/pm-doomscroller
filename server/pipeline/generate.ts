@@ -111,7 +111,7 @@ export async function medianRunCost(db: Db, runId: string): Promise<number> {
   return v.length % 2 ? v[mid]! : (v[mid - 1]! + v[mid]!) / 2;
 }
 
-const parseTriage = (raw: unknown): StoredTriage | null => {
+export const parseTriage = (raw: unknown): StoredTriage | null => {
   const r = StoredTriageSchema.safeParse(raw);
   return r.success ? r.data : null;
 };
@@ -119,12 +119,16 @@ const parseTriage = (raw: unknown): StoredTriage | null => {
 type ItemRow = typeof items.$inferSelect;
 type SourceRow = { name: string; embedPolicy: string; paywall: string };
 
+/** The item's source text for the prompt and for lint grounding: extracted text, else title + excerpt. */
+export const sourceTextOf = (item: Pick<ItemRow, 'text' | 'title' | 'excerpt'>): string =>
+  item.text?.trim() || [item.title, item.excerpt].filter(Boolean).join('\n\n');
+
 function promptItem(item: ItemRow, src: SourceRow | undefined): PromptItem {
   return {
     title: item.title,
     publisher: src?.name ?? 'unknown',
     date: item.publishedAt ? item.publishedAt.toISOString().slice(0, 10) : undefined,
-    text: item.text?.trim() || [item.title, item.excerpt].filter(Boolean).join('\n\n'),
+    text: sourceTextOf(item),
     url: item.url,
     author: item.author ?? undefined,
     embedPolicy: src?.embedPolicy,
@@ -203,6 +207,31 @@ export async function releaseItems(db: Db, runId: string, ids?: string[]): Promi
   return got.length;
 }
 
+/** Per-invocation inputs shared by every story request: sources, the cached system prompt, versions. */
+export type GenerationPrep = {
+  byId: Map<string, SourceRow>;
+  system: { text: string; version: string };
+  guideV: string;
+  inputSchema: object;
+};
+
+export async function prepareGeneration(db: Db): Promise<GenerationPrep> {
+  const { byId, slugs } = await sourceInfo(db);
+  return { byId, system: buildSystemPrompt('.', slugs), guideV: readGuideVersion(), inputSchema: storyJsonSchema() };
+}
+
+/**
+ * The emit_story request for one item: cached system prompt, the item's user message with its
+ * related candidates, forced tool. Used by the batch submit and by Task 18's standard-API retry.
+ */
+export async function buildStoryRequest(
+  db: Db, prep: GenerationPrep, row: ItemRow, triage: StoredTriage, model: ModelId, maxTokens: number,
+): Promise<LlmRequest> {
+  const user = buildUserMessage(promptItem(row, prep.byId.get(row.sourceId)), triage, await relatedCandidates(db, triage));
+  // No webSearch: a batch cannot continue a pause_turn.
+  return { model, system: [{ text: prep.system.text, cache: true }], user, maxTokens, tool: { name: STORY_TOOL, inputSchema: prep.inputSchema } };
+}
+
 export type GenerationItem = { model: ModelId; maxTokens: number; generatorVersion: string };
 
 export const generatorVersion = (model: string, promptVersion: string, guideVersion: string) =>
@@ -230,11 +259,9 @@ export async function submitGeneration(
   }
   if (!itemIds.length) throw new Error('submitGeneration: no items to submit');
 
-  const { byId, slugs } = await sourceInfo(ctx.db);
-  const system = buildSystemPrompt('.', slugs);
+  const prep = await prepareGeneration(ctx.db);
+  const { system, guideV } = prep;
   const prefix = prefixChars(system.text);
-  const guideV = readGuideVersion();
-  const inputSchema = storyJsonSchema();
   const rows = new Map((await ctx.db.select().from(items).where(inArray(items.id, itemIds))).map((r) => [r.id, r]));
 
   const reqs: { customId: string; params: LlmRequest; usd: number }[] = [];
@@ -246,10 +273,9 @@ export async function submitGeneration(
     if (!t) throw new Error(`submitGeneration: item ${id} has no valid triage`);
     const model: ModelId = t.length === 10 ? decision.tenSlideModel : MODEL_SONNET;
     const { maxTokens } = lengthPlan(t.length);
-    const user = buildUserMessage(promptItem(row, byId.get(row.sourceId)), t, await relatedCandidates(ctx.db, t));
-    const usd = itemCost(model, { length: t.length, userChars: user.length }, prefix);
-    // No webSearch: a batch cannot continue a pause_turn.
-    reqs.push({ customId: id, usd, params: { model, system: [{ text: system.text, cache: true }], user, maxTokens, tool: { name: STORY_TOOL, inputSchema } } });
+    const params = await buildStoryRequest(ctx.db, prep, row, t, model, maxTokens);
+    const usd = itemCost(model, { length: t.length, userChars: params.user.length }, prefix);
+    reqs.push({ customId: id, usd, params });
     gen[id] = { model, maxTokens, generatorVersion: generatorVersion(model, system.version, guideV) };
   }
 

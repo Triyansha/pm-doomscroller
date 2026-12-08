@@ -1,0 +1,45 @@
+name: Rebuild company data
+# Task 22: the library write-back (server/library/writeback.ts) commits rows to library/companies/**
+# through the GitHub contents API. This workflow then regenerates the files built from those pages
+# (server/generated/library-urls.json and prototype/src/data/companies.generated.ts) and pushes them;
+# the Vercel git integration redeploys on that push.
+# No loop: the bot commit touches only generated files, never library/companies/**, so this
+# workflow's own push does not match its path filter.
+on:
+  push:
+    paths:
+      - 'library/companies/**'
+
+permissions:
+  contents: write
+
+# A burst of write-back commits rebuilds once, from the newest tree.
+concurrency:
+  group: companies-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - name: regenerate company data (build:companies chains build:library-urls)
+        run: npm run build:companies
+      - name: commit and push generated files
+        run: |
+          if git diff --quiet -- server/generated prototype/src/data; then
+            echo "generated files are up to date"
+            exit 0
+          fi
+          git config user.name "pm-doomscroller-bot"
+          git config user.email "pm-doomscroller-bot@users.noreply.github.com"
+          git add server/generated/library-urls.json prototype/src/data/companies.generated.ts
+          git commit -m "chore: regenerate company data from library/companies"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -15,6 +15,7 @@ import { fetchStep } from './pipeline/fetch.js';
 import { triageStep } from './pipeline/extract.js';
 import { releaseItems, selectingStep } from './pipeline/generate.js';
 import { collectingStep } from './pipeline/collect.js';
+import { writeBack } from './library/writeback.js';
 
 export type RunStatus = 'fetching' | 'triaging' | 'selecting' | 'submitted' | 'collecting' | 'done' | 'failed';
 export type ActiveStatus = Exclude<RunStatus, 'done' | 'failed'>;
@@ -209,6 +210,16 @@ export async function onRunFailed(ctx: RunCtx): Promise<void> {
   }
 }
 
+/** Task 22: once per run, when it reaches `done` (the status write is a compare-and-set, so only one caller gets here). Never fails the run. */
+async function writeBackAtDone(ctx: RunCtx): Promise<void> {
+  try {
+    const [r] = await ctx.db.select({ runKey: runs.runKey }).from(runs).where(eq(runs.id, ctx.runId));
+    if (r) await writeBack(ctx, r.runKey);
+  } catch (e) {
+    console.error(`write-back for run ${ctx.runId} failed`, e);
+  }
+}
+
 async function runClaimed(ctx: RunCtx, from: ActiveStatus, lease: Date, steps: StepRegistry): Promise<RunStatus> {
   // Write only while this invocation still owns the claim (status unchanged, lease not re-taken).
   const at = and(eq(runs.id, ctx.runId), eq(runs.status, from), eq(runs.leaseUntil, lease));
@@ -237,6 +248,7 @@ async function runClaimed(ctx: RunCtx, from: ActiveStatus, lease: Date, steps: S
   if (!moved.length) return statusOf(ctx.db, ctx.runId);
   if (next !== from) await ctx.log(`${from} → ${next}`);
   if (next === 'failed') await onRunFailed(ctx);
+  if (next === 'done') await writeBackAtDone(ctx);
   return next;
 }
 

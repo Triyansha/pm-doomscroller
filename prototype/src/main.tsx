@@ -29,7 +29,7 @@ if (key) {
     const stories = feed.kind === 'ok' ? feed.stories : STORIES;
     root.render(
       <StrictMode>
-        <StoreProvider>
+        <StoreProvider stories={stories}>
           <App stories={stories} offline={gate === 'offline'} />
         </StoreProvider>
       </StrictMode>,

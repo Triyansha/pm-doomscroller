@@ -1,10 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Competency, Story } from './types';
-import { LEVELS, levelOf, streakOf } from '../../shared/rules';
+import type { Story } from './types';
+import { BADGES, LEVELS, XP, levelOf, streakOf } from '../../shared/rules';
+import { blankUserState, materialize, type UserEvent, type UserState } from '../../shared/events';
+import { LEGACY_KEY, clearOutbox, enqueue, migrateLocalNow, newEvent, onServerState, outboxReady, pending, startSync } from './sync';
 
-// Prototype persistence: localStorage on this device.
-// SIMULATED: the full build syncs this same shape to a cloud DB (see specs/tech-design.md),
-// so seen posts, slides, bookmarks and position follow you across devices.
+// State is a fold of events (shared/events.ts). Every action appends a UserEvent to the outbox
+// (sync.ts) and re-folds locally at once: the unsent outbox on top of the last state the server
+// returned. The outbox flushes to /api/events in the background, so the phone and the laptop share
+// one state; the UI never waits on the network.
 
 export interface Submission {
   id: string;
@@ -14,54 +17,33 @@ export interface Submission {
   note: string;
 }
 
-export interface AppState {
-  seenStories: Record<string, string>; // storyId -> first seen ISO
-  doneSlides: Record<string, string[]>; // storyId -> slide ids completed
-  finished: Record<string, string>; // storyId -> finished ISO
-  bookmarks: string[]; // `${storyId}` or `${storyId}#${slideId}`
-  position: { story: string; slide: number } | null;
-  slidePos: Record<string, number>; // per-story last slide index
-  xp: number;
-  activeDays: string[]; // YYYY-MM-DD
-  calls: Record<string, { pick: number; correct: boolean }>; // `${story}#${slide}`
-  stances: Record<string, 'agree' | 'disagree'>; // opinion commits
-  affinity: { company: Record<string, number>; skill: Record<string, number> };
-  submissions: Submission[];
-  achievements: string[];
-}
+/** UserState (see shared/events.ts) plus this device's link submissions (local until Task 23). */
+export type AppState = UserState & { submissions: Submission[] };
 
-const blank: AppState = {
-  seenStories: {},
-  doneSlides: {},
-  finished: {},
-  bookmarks: [],
-  position: null,
-  slidePos: {},
-  xp: 0,
-  activeDays: [],
-  calls: {},
-  stances: {},
-  affinity: { company: {}, skill: {} },
-  submissions: [],
-  achievements: [],
-};
+export const TZ = 'America/Los_Angeles';
+const VIEW_KEY = 'pmds:view'; // last folded state, so the first paint needs no IndexedDB read
+const REMOTE_KEY = 'pmds:remote'; // last state the server returned
+const SUBS_KEY = 'pmds:submissions';
 
-const KEY = 'pmds:v1';
-
-function load(): AppState {
+function read<T>(key: string): T | null {
   try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return blank;
-    return { ...blank, ...JSON.parse(raw) };
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
   } catch {
-    return blank;
+    return null;
+  }
+}
+function write(key: string, v: unknown) {
+  try {
+    if (v === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(v));
+  } catch {
+    /* private mode: state lives in memory */
   }
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
-
 // Levels and streaks live in shared/rules.ts (one source for the prototype, server and materialize()).
-// streakOf(activeDays) with no rest days is the prototype's plain run of consecutive UTC days.
+// The streak to show is state.streak (finished cases per Pacific day, with rest days).
 export { LEVELS, levelOf, streakOf };
 
 export interface Toast {
@@ -69,6 +51,8 @@ export interface Toast {
   text: string;
   big?: boolean;
 }
+
+type EventFields = Partial<Pick<UserEvent, 'storyId' | 'slideId' | 'payload' | 'ts'>>;
 
 interface Ctx {
   s: AppState;
@@ -79,7 +63,8 @@ interface Ctx {
   call: (storyId: string, slideId: string, pick: number, correct: boolean) => void;
   commit: (storyId: string, stance: 'agree' | 'disagree') => void;
   submit: (url: string, knownUrls: string[]) => Submission;
-  bump: (companies: string[], skills: Competency[], w: number) => void;
+  /** Logs any other event (dwell, opened_external, path_pick, selfcheck). A dwell's ts is its START. */
+  record: (type: UserEvent['type'], fields?: EventFields) => void;
   reset: () => void;
   notify: (text: string) => void;
 }
@@ -103,18 +88,52 @@ export function normalizeUrl(u: string): string | null {
   }
 }
 
-export function StoreProvider({ children }: { children: ReactNode }) {
-  const [s, setS] = useState<AppState>(load);
+export function StoreProvider({ stories, children }: { stories: Story[]; children: ReactNode }) {
+  // every story this app has loaded (bundled or feed, plus PDF stories once read): materialize needs
+  // their slides to know when a case is finished
+  const known = useRef(new Map<string, Story>());
+  stories.forEach((x) => known.current.set(x.id, x));
+  const remote = useRef<UserState | null>(read<UserState>(REMOTE_KEY));
+
+  const fold = useCallback(
+    (): UserState =>
+      materialize(pending(), { tz: TZ, now: new Date(), stories: [...known.current.values()], base: remote.current ?? undefined }),
+    [],
+  );
+
+  const [view, setView] = useState<UserState>(() => {
+    const queued = migrateLocalNow(); // once per browser: pmds:v1 -> events
+    const cached = read<UserState>(VIEW_KEY);
+    return cached && !queued ? { ...blankUserState(), ...cached } : fold();
+  });
+  const viewRef = useRef(view);
+  const [submissions, setSubmissions] = useState<Submission[]>(
+    () => read<Submission[]>(SUBS_KEY) ?? read<{ submissions?: Submission[] }>(LEGACY_KEY)?.submissions ?? [],
+  );
   const [toasts, setToasts] = useState<Toast[]>([]);
   const tid = useRef(0);
 
+  const show = useCallback((st: UserState) => {
+    viewRef.current = st;
+    setView(st);
+  }, []);
+
+  useEffect(() => write(VIEW_KEY, view), [view]);
+  useEffect(() => write(SUBS_KEY, submissions), [submissions]);
+
   useEffect(() => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(s));
-    } catch {
-      /* private mode: state lives in memory */
-    }
-  }, [s]);
+    const off = onServerState((st) => {
+      remote.current = st;
+      write(REMOTE_KEY, st);
+      show(fold());
+    });
+    outboxReady().then(() => show(fold()));
+    const stop = startSync();
+    return () => {
+      off();
+      stop();
+    };
+  }, [fold, show]);
 
   const toast = useCallback((text: string, big = false) => {
     const id = ++tid.current;
@@ -126,101 +145,69 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), big ? 2600 : 1600);
   }, []);
 
-  const award = useCallback(
-    (st: AppState, n: number, why?: string): AppState => {
-      if (why) toast(`+${n} xp  ${why}`);
-      const before = levelOf(st.xp).i;
-      const xp = st.xp + n;
-      const after = levelOf(xp);
-      if (after.i > before) setTimeout(() => toast(`Level up: ${after.name}`, true), 400);
-      const d = today();
-      return { ...st, xp, activeDays: st.activeDays.includes(d) ? st.activeDays : [...st.activeDays, d] };
+  // Queue events, re-fold, and celebrate what changed. Returns the states before and after.
+  const act = useCallback(
+    (events: UserEvent[]) => {
+      const prev = viewRef.current;
+      events.forEach(enqueue);
+      const next = fold();
+      show(next);
+      const after = levelOf(next.xp);
+      if (after.i > levelOf(prev.xp).i) setTimeout(() => toast(`Level up: ${after.name}`, true), 400);
+      for (const a of next.achievements)
+        if (!prev.achievements.includes(a)) setTimeout(() => toast(`Badge: ${BADGES[a] ?? a}`, true), 700);
+      return { prev, next };
     },
-    [toast],
-  );
-
-  const achieve = useCallback(
-    (st: AppState, id: string, label: string): AppState => {
-      if (st.achievements.includes(id)) return st;
-      setTimeout(() => toast(`Badge: ${label}`, true), 700);
-      return { ...st, achievements: [...st.achievements, id] };
-    },
-    [toast],
+    [fold, show, toast],
   );
 
   const markSlide = useCallback(
     (story: Story, slideId: string, idx: number) => {
-      setS((st) => {
-        let n = { ...st, slidePos: { ...st.slidePos, [story.id]: idx } };
-        if (!n.seenStories[story.id]) n.seenStories = { ...n.seenStories, [story.id]: new Date().toISOString() };
-        const done = n.doneSlides[story.id] || [];
-        if (!done.includes(slideId)) {
-          const nd = [...done, slideId];
-          n.doneSlides = { ...n.doneSlides, [story.id]: nd };
-          n = award(n, 2);
-          // personalization signal: dwell on a slide nudges affinity a little
-          n = bumpInto(n, story.subjects, story.competencies, 0.2);
-          if (nd.length === story.slides.length && !n.finished[story.id]) {
-            n.finished = { ...n.finished, [story.id]: new Date().toISOString() };
-            n = award(n, 40, 'case finished');
-            n = bumpInto(n, story.subjects, story.competencies, 2);
-            const fin = Object.keys(n.finished).length;
-            if (fin === 1) n = achieve(n, 'first-case', 'First full case');
-            if (fin === 3) n = achieve(n, 'three-cases', 'Three deep dives');
-            if (story.slides.length >= 30) n = achieve(n, 'long-haul', 'Went the distance on a 30+ slide case');
-          }
-        }
-        return n;
-      });
+      known.current.set(story.id, story);
+      const st = viewRef.current;
+      if (st.doneSlides[story.id]?.includes(slideId) && st.slidePos[story.id] === idx) return;
+      const { prev, next } = act([newEvent('slide_done', { storyId: story.id, slideId, payload: { idx } })]);
+      if (next.finished[story.id] && !prev.finished[story.id]) toast(`+${XP.finished} xp  case finished`);
     },
-    [award, achieve],
+    [act, toast],
   );
 
-  const setPosition = useCallback((story: string, slide: number) => {
-    setS((st) =>
-      st.position?.story === story && st.position.slide === slide ? st : { ...st, position: { story, slide } },
-    );
-  }, []);
+  const setPosition = useCallback(
+    (story: string, slide: number) => {
+      const p = viewRef.current.position;
+      if (p?.story === story && p.slide === slide) return;
+      act([newEvent('position', { storyId: story, payload: { slide } })]);
+    },
+    [act],
+  );
 
   const toggleBookmark = useCallback(
     (key: string) => {
-      setS((st) => {
-        const has = st.bookmarks.includes(key);
-        toast(has ? 'Removed from saved' : 'Saved');
-        let n = { ...st, bookmarks: has ? st.bookmarks.filter((b) => b !== key) : [key, ...st.bookmarks] };
-        if (!has && n.bookmarks.length === 5) n = achieve(n, 'collector', 'Five saves');
-        return n;
-      });
+      const has = viewRef.current.bookmarks.includes(key);
+      const [storyId, slideId] = key.split('#');
+      toast(has ? 'Removed from saved' : 'Saved');
+      act([newEvent('bookmark', { storyId, ...(slideId ? { slideId } : {}), payload: { on: !has } })]);
     },
-    [toast, achieve],
+    [act, toast],
   );
 
   const call = useCallback(
     (storyId: string, slideId: string, pick: number, correct: boolean) => {
-      setS((st) => {
-        const k = `${storyId}#${slideId}`;
-        if (st.calls[k]) return st;
-        let n = { ...st, calls: { ...st.calls, [k]: { pick, correct } } };
-        n = award(n, correct ? 15 : 5, correct ? 'called it' : 'for committing');
-        const right = Object.values(n.calls).filter((c) => c.correct).length;
-        if (right === 3) n = achieve(n, 'oracle', 'Three correct calls');
-        return n;
-      });
+      if (viewRef.current.calls[`${storyId}#${slideId}`]) return;
+      act([newEvent('call', { storyId, slideId, payload: { pick, correct } })]);
+      toast(correct ? `+${XP.callRight} xp  called it` : `+${XP.callWrong} xp  for committing`);
     },
-    [award, achieve],
+    [act, toast],
   );
 
   const commit = useCallback(
     (storyId: string, stance: 'agree' | 'disagree') => {
-      setS((st) => {
-        if (st.stances[storyId]) return { ...st, stances: { ...st.stances, [storyId]: stance } };
-        let n = { ...st, stances: { ...st.stances, [storyId]: stance } };
-        n = award(n, 10, 'took a position');
-        if (stance === 'disagree') n = achieve(n, 'contrarian', 'Argued the other side');
-        return n;
-      });
+      const was = viewRef.current.stances[storyId];
+      if (was === stance) return;
+      act([newEvent('stance', { storyId, payload: { stance } })]);
+      if (!was) toast(`+${XP.stance} xp  took a position`);
     },
-    [award, achieve],
+    [act, toast],
   );
 
   const submit = useCallback(
@@ -230,35 +217,40 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const at = new Date().toISOString();
       let sub: Submission;
       if (!norm) sub = { id, url: raw, at, status: 'invalid', note: 'That does not look like an http(s) link.' };
-      else if (knownUrls.map(normalizeUrl).includes(norm) || s.submissions.some((x) => normalizeUrl(x.url) === norm && x.status === 'queued'))
+      else if (knownUrls.map(normalizeUrl).includes(norm) || submissions.some((x) => normalizeUrl(x.url) === norm && x.status === 'queued'))
         sub = { id, url: norm, at, status: 'duplicate', note: 'Already in your registry. Nothing new queued.' };
       else sub = { id, url: norm, at, status: 'queued', note: `Queued for the next ingestion run (${nextRun()}).` };
-      setS((st) => ({ ...st, submissions: [sub, ...st.submissions] }));
+      setSubmissions((list) => [sub, ...list]);
+      act([newEvent('submit_local', { payload: { url: sub.url, status: sub.status } })]);
       if (sub.status === 'queued') toast('Queued for next run');
       return sub;
     },
-    [s.submissions, toast],
+    [submissions, act, toast],
   );
 
-  const bump = useCallback((companies: string[], skills: Competency[], w: number) => {
-    setS((st) => bumpInto(st, companies, skills, w));
-  }, []);
+  const record = useCallback(
+    (type: UserEvent['type'], fields: EventFields = {}) => {
+      act([newEvent(type, fields)]);
+    },
+    [act],
+  );
 
-  const reset = useCallback(() => setS(blank), []);
+  // Clears this device: unsent events, cached state and submissions. Events already on the server
+  // stay (the log is append-only; /api/export has them) and come back on the next pull.
+  const reset = useCallback(() => {
+    clearOutbox();
+    remote.current = null;
+    write(REMOTE_KEY, null);
+    setSubmissions([]);
+    show(fold());
+  }, [fold, show]);
 
+  const s = useMemo<AppState>(() => ({ ...view, submissions }), [view, submissions]);
   const v = useMemo(
-    () => ({ s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, bump, reset, notify: (t: string) => toast(t, true) }),
-    [s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, bump, reset, toast],
+    () => ({ s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, record, reset, notify: (t: string) => toast(t, true) }),
+    [s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, record, reset, toast],
   );
   return <C.Provider value={v}>{children}</C.Provider>;
-}
-
-function bumpInto(st: AppState, companies: string[], skills: Competency[], w: number): AppState {
-  const company = { ...st.affinity.company };
-  const skill = { ...st.affinity.skill };
-  companies.forEach((c) => (company[c] = +((company[c] || 0) + w).toFixed(2)));
-  skills.forEach((c) => (skill[c] = +((skill[c] || 0) + w).toFixed(2)));
-  return { ...st, affinity: { company, skill } };
 }
 
 // Next ingestion run: 08:00 or 18:00 America/Los_Angeles (DST aware via Intl).

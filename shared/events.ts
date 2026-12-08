@@ -59,6 +59,11 @@ export type MaterializeOpts = {
   tz: string;
   now: Date;
   stories: Pick<Story, 'id' | 'subjects' | 'competencies' | 'slides'>[];
+  // Start from this state instead of a blank one: the client folds its unsent outbox onto the last
+  // state the server returned. Exact when every event is newer than base.lastEventTs and none is
+  // already in base (the outbox guarantees both, barring clock skew between devices); the server
+  // always folds the whole log, so any drift is corrected on the next sync. base is not mutated.
+  base?: UserState;
 };
 
 // A new session starts when a dwell begins this long after the previous dwell ended.
@@ -101,7 +106,7 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 const round = (n: number) => Math.round(n * 1e4) / 1e4;
 
 export function materialize(events: UserEvent[], opts: MaterializeOpts): UserState {
-  const { tz, now, stories } = opts;
+  const { tz, now, stories, base } = opts;
   const byId = new Map(stories.map((s) => [s.id, s]));
   const nowMs = now.getTime();
   const halfLifeMs = AFFINITY_HALF_LIFE_DAYS * 86_400_000;
@@ -118,16 +123,19 @@ export function materialize(events: UserEvent[], opts: MaterializeOpts): UserSta
   const seen = new Set<string>();
   const log = sorted.filter(({ e }) => !seen.has(e.id) && (seen.add(e.id), true));
 
-  const st = blankUserState();
-  const active = new Set<string>();
-  const finishDays = new Set<string>();
+  const st: UserState = base ? structuredClone(base) : blankUserState();
+  const active = new Set<string>(st.activeDays);
+  const finishDays = new Set<string>(Object.values(st.finished).map((f) => localDay(f, tz)));
   const compFinished: Partial<Record<Competency, number>> = {};
-  const company: Record<string, number> = {};
-  const skill: Record<string, number> = {};
+  for (const sid of Object.keys(st.finished))
+    for (const c of byId.get(sid)?.competencies ?? []) compFinished[c] = (compFinished[c] ?? 0) + 1;
+  const company: Record<string, number> = { ...st.affinity.company };
+  const skill: Record<string, number> = { ...st.affinity.skill };
   const dwells: { t: number; ms: number }[] = [];
   // Bookmarks are story-level for affinity: +1 once per story, the first time any of its bookmark
   // keys (story or slide) turns on, never again (re-toggling or more slide bookmarks add nothing).
-  const bookmarkAccrued = new Set<string>();
+  // From a base, a story bookmarked there counts as accrued (one later unbookmarked is not known).
+  const bookmarkAccrued = new Set<string>(st.bookmarks.map((b) => b.split('#')[0]));
 
   const earn = (n: number, t: number) => {
     if (n <= 0) return;
@@ -231,7 +239,8 @@ export function materialize(events: UserEvent[], opts: MaterializeOpts): UserSta
   // Time in app. A dwell is attributed whole to the opts.tz day of its ts (its start), even when it
   // runs past local midnight. Sessions split where a dwell starts ≥ SESSION_GAP_MS after the
   // previous one ended. dwells are already in (ts, id) order.
-  let prevEnd = -Infinity;
+  // From a base, its last event stands in for the end of its last dwell.
+  let prevEnd = base?.lastEventTs ? Date.parse(base.lastEventTs) : -Infinity;
   for (const d of dwells) {
     const day = localDay(new Date(d.t), tz);
     st.time.byDay[day] = (st.time.byDay[day] || 0) + d.ms;

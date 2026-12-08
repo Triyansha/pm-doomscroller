@@ -7,7 +7,7 @@ import { CompanyPage } from './components/CompanyPage';
 import { fetchUserStories } from './api';
 import { companyBySlug } from './data/companies';
 import { COST_LEDGER, BUDGET } from './data/cost';
-import { levelOf, streakOf, useStore } from './store';
+import { levelOf, useStore } from './store';
 import type { Story } from './types';
 
 type Overlay =
@@ -135,7 +135,7 @@ export default function App({ stories, offline = false }: { stories: Story[]; of
 
   const spend = COST_LEDGER.reduce((a, r) => a + r.usd, 0);
   const lv = levelOf(s.xp);
-  const streak = streakOf(s.activeDays);
+  const streak = s.streak;
   const knownUrls = allStories.map((x) => x.source.url);
   const close = useCallback(() => setOverlay(null), []);
 

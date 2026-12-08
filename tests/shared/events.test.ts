@@ -162,4 +162,33 @@ describe('materialize', () => {
     expect(st.restDaysUsed).toEqual(['2026-12-05']);
     expect(localDay('2026-12-08T05:00:00Z', TZ)).toBe('2026-12-07');
   });
+  it('materialize from a base state plus newer events equals materialize of the whole log', () => {
+    // the client applies its unsent outbox on top of the last server state
+    const older: UserEvent[] = [
+      ev('bookmark', at(1), { storyId: 'S', payload: { on: true } }),
+      ...[1, 2, 3, 4].map((i) => ev('slide_done', at(1 + i), { storyId: 'S', slideId: `s${i}` })),
+      ev('call', at(6), { storyId: 'T', slideId: 's1', payload: { pick: 0, correct: true } }),
+      ev('stance', at(7), { storyId: 'T', payload: { stance: 'disagree' } }),
+      ev('dwell', at(8), { payload: { ms: 60_000 } }),
+      ev('slide_done', at(9), { storyId: 'T', slideId: 's1' }),
+      ev('slide_done', at(10), { storyId: 'T', slideId: 's2' }),
+    ];
+    const newer: UserEvent[] = [
+      ev('slide_done', at(30), { storyId: 'S', slideId: 's5', payload: { idx: 4 } }),
+      ev('slide_done', at(31), { storyId: 'S', slideId: 's2' }),
+      ev('call', at(32), { storyId: 'T', slideId: 's1', payload: { pick: 1, correct: false } }),
+      ev('call', at(33), { storyId: 'S', slideId: 's3', payload: { pick: 1, correct: true } }),
+      ev('bookmark', at(34), { storyId: 'T', payload: { on: true } }),
+      ev('bookmark', at(35), { storyId: 'S', payload: { on: false } }),
+      ev('position', at(36), { storyId: 'S', payload: { slide: 4 } }),
+      ev('dwell', at(37), { payload: { ms: 30_000 } }),
+    ];
+    const base = materialize(older, opts());
+    const whole = materialize([...older, ...newer], opts());
+    const rebased = materialize(newer, { ...opts(), base });
+    expect(rebased).toEqual(whole);
+    // the base is not mutated
+    expect(base).toEqual(materialize(older, opts()));
+    expect(materialize([], { ...opts(), base })).toEqual(base);
+  });
 });

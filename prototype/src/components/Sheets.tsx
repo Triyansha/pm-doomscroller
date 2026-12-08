@@ -21,7 +21,7 @@ import { listJobs, retryJob, sendPdf, type Job, type JobState, fetchLedger, type
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
-import { LEVELS, levelOf, nextRun, streakOf, useStore } from '../store';
+import { LEVELS, levelOf, nextRun, useStore } from '../store';
 import { COST_LEDGER, BUDGET } from '../data/cost';
 import { SKILL_LABEL } from '../data/skills';
 
@@ -406,7 +406,7 @@ export function CostSheet({ onClose }: { onClose: () => void }) {
 export function ProfileSheet({ stories, onClose, onOpenStory }: { stories: Story[]; onClose: () => void; onOpenStory: (id: string, slide?: number) => void }) {
   const { s, reset } = useStore();
   const lv = levelOf(s.xp);
-  const streak = streakOf(s.activeDays);
+  const streak = s.streak;
   const skills = Object.entries(SKILL_LABEL).map(([k, label]) => ({ k, label, v: s.affinity.skill[k] || 0 }));
   const max = Math.max(4, ...skills.map((x) => x.v));
   const saved = s.bookmarks.map((b) => stories.find((x) => x.id === b)).filter(Boolean) as Story[];

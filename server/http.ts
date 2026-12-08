@@ -5,6 +5,7 @@
 // `export const GET = makeX()` (or POST) for Vercel. Tests call `makeX({ getDb: () => testDb })`
 // with a `new Request(...)`; production uses the defaults below. Secrets come from process.env
 // (tests use vi.stubEnv).
+import { waitUntil } from '@vercel/functions';
 import { getDb, type Db } from './db/client.js';
 import { anthropicLlm, type Llm } from './llm.js';
 
@@ -15,6 +16,8 @@ export interface Deps {
   /** Called only by handlers that need the model; throws when ANTHROPIC_API_KEY is missing. */
   getLlm: () => Llm;
   fetcher: typeof fetch;
+  /** Keeps background work alive after the response is sent (Vercel); tests capture the promise. */
+  waitUntil: (p: Promise<unknown>) => void;
 }
 
 let llm: Llm | undefined;
@@ -31,6 +34,7 @@ export const defaultDeps: Deps = {
   now: () => new Date(),
   getLlm,
   fetcher: (...a) => fetch(...a),
+  waitUntil,
 };
 
 export const withDeps = (d: Partial<Deps> = {}): Deps => ({ ...defaultDeps, ...d });

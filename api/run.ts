@@ -3,7 +3,8 @@
 // until it reaches `submitted` or the 240 s budget is spent, then collects any run whose batch
 // has ended (TD §3.3). The DST twin starts nothing but still resumes and collects.
 import { requireCron } from '../server/auth.js';
-import { json, withDeps, type Deps } from '../server/http.js';
+import { error, json, withDeps, type Deps } from '../server/http.js';
+import type { Llm } from '../server/llm.js';
 import {
   advanceRun, collectIfEnded, defaultSteps, makeRunCtx, resumableRun, startRun,
   type RunStatus, type StepRegistry,
@@ -11,6 +12,8 @@ import {
 
 /** Stop starting new steps after this; leaves headroom under the 300 s function limit. */
 export const RUN_BUDGET_MS = 240_000;
+/** Skip the collect pass when less than ~100 s of the 300 s limit is left; the next tick or the feed does it. */
+export const COLLECT_CUTOFF_MS = 200_000;
 const STOP = new Set<RunStatus>(['submitted', 'collecting', 'done', 'failed']);
 
 export function makeRun(d: Partial<Deps> = {}, steps: StepRegistry = defaultSteps) {
@@ -18,6 +21,13 @@ export function makeRun(d: Partial<Deps> = {}, steps: StepRegistry = defaultStep
   return async function GET(req: Request): Promise<Response> {
     const auth = requireCron(req);
     if (auth !== true) return auth;
+    // Resolve the model first: a run must never start that no step could advance.
+    let llm: Llm;
+    try {
+      llm = deps.getLlm();
+    } catch (e) {
+      return error(500, e instanceof Error ? e.message : String(e));
+    }
     const db = deps.getDb();
     const t0 = deps.now().getTime();
     const started = await startRun(db, 'cron', new Date(t0));
@@ -25,14 +35,19 @@ export function makeRun(d: Partial<Deps> = {}, steps: StepRegistry = defaultStep
     let status: RunStatus | null = null;
     let n = 0;
     if (runId) {
-      const llm = deps.getLlm();
       for (;;) {
         status = await advanceRun(makeRunCtx({ db, llm, fetcher: deps.fetcher, runId, now: deps.now() }), steps);
         n++;
         if (STOP.has(status) || deps.now().getTime() - t0 >= RUN_BUDGET_MS) break;
       }
     }
-    const collected = await collectIfEnded({ db, getLlm: deps.getLlm, fetcher: deps.fetcher, now: deps.now(), steps });
+    const now = deps.now();
+    if (now.getTime() - t0 > COLLECT_CUTOFF_MS) {
+      if (runId) await makeRunCtx({ db, llm, fetcher: deps.fetcher, runId, now }).log('collect deferred');
+      else console.log('run: collect deferred');
+      return json({ runId, started: !!started, status, steps: n, collected: null, collectDeferred: true });
+    }
+    const collected = await collectIfEnded({ db, getLlm: () => llm, fetcher: deps.fetcher, now, steps });
     return json({ runId, started: !!started, status, steps: n, collected });
   };
 }

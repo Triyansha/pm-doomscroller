@@ -86,6 +86,8 @@ export const runs = pgTable('runs', {
   batchId: text('batch_id'),
   error: text('error'),
   log: text('log'),
+  /** Step lease: set while one invocation executes a step (server/run.ts), cleared on the status write. */
+  leaseUntil: ts('lease_until'),
 });
 
 export const stories = pgTable(

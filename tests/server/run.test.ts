@@ -97,6 +97,59 @@ describe('advanceRun', () => {
   });
 });
 
+describe('step lease', () => {
+  it('two concurrent advanceRun calls execute the step exactly once', async () => {
+    const { runId } = (await startRun(db, 'cron', SLOT))!;
+    let calls = 0;
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const steps: StepRegistry = { ...defaultSteps, fetching: async () => { calls++; await gate; return 'triaging'; } };
+    const a = advanceRun(ctxFor(runId), steps);
+    const b = advanceRun(ctxFor(runId), steps);
+    // The executing call is parked on the gate, so whichever settles first is the one that lost the claim.
+    expect(await Promise.race([a, b])).toBe('fetching');
+    release();
+    expect((await Promise.all([a, b])).sort()).toEqual(['fetching', 'triaging']);
+    expect(calls).toBe(1);
+    const r = await row(runId);
+    expect(r).toMatchObject({ status: 'triaging', leaseUntil: null });
+  });
+
+  it('a step that says "not yet" releases the lease for the next tick', async () => {
+    const runId = await insertRun('k', 'submitted', SLOT, 'b');
+    expect(await advanceRun(ctxFor(runId, llmWith('in_progress')))).toBe('submitted');
+    expect((await row(runId)).leaseUntil).toBeNull();
+    expect(await advanceRun(ctxFor(runId, llmWith('ended')))).toBe('collecting');
+  });
+
+  it('a live lease held elsewhere skips the step', async () => {
+    const { runId } = (await startRun(db, 'cron', SLOT))!;
+    await db.update(runs).set({ leaseUntil: new Date(Date.now() + 60_000) }).where(eq(runs.id, runId));
+    let calls = 0;
+    const steps: StepRegistry = { ...defaultSteps, fetching: async () => { calls++; return 'triaging'; } };
+    expect(await advanceRun(ctxFor(runId), steps)).toBe('fetching');
+    expect(calls).toBe(0);
+    await db.update(runs).set({ leaseUntil: new Date(Date.now() - 1000) }).where(eq(runs.id, runId)); // expired
+    expect(await advanceRun(ctxFor(runId), steps)).toBe('triaging');
+  });
+});
+
+describe('waitForBatch', () => {
+  it('a transient batchStatus error keeps the run submitted; after 24 h it fails', async () => {
+    const runId = await insertRun('k', 'submitted', SLOT, 'b_flaky');
+    const llm: Llm = { ...fakeLlm({}), batchStatus: async () => { throw new Error('529 overloaded'); } };
+    expect(await advanceRun(ctxFor(runId, llm, new Date(SLOT.getTime() + 60_000)))).toBe('submitted');
+    let r = await row(runId);
+    expect(r.status).toBe('submitted');
+    expect(r.error).toBeNull();
+    expect(r.log).toMatch(/batchStatus\(b_flaky\) failed, will retry: 529 overloaded/);
+    expect(await advanceRun(ctxFor(runId, llm, new Date(SLOT.getTime() + 25 * 3_600_000)))).toBe('failed');
+    r = await row(runId);
+    expect(r.status).toBe('failed');
+    expect(r.error).toMatch(/batch b_flaky not collected within 24 h.*529 overloaded/);
+  });
+});
+
 describe('since', () => {
   it('defaults to 7 days before the run when no run has succeeded', async () => {
     const { runId } = (await startRun(db, 'cron', SLOT))!;
@@ -128,6 +181,37 @@ describe('collectIfEnded', () => {
     expect((await row(running)).status).toBe('submitted');
   });
 
+  it('one run whose step throws does not stop another from advancing', async () => {
+    const bad = await insertRun('bad', 'submitted', SLOT, 'b_bad');
+    const good = await insertRun('good', 'submitted', new Date(SLOT.getTime() + 1000), 'b_good');
+    const llm: Llm = {
+      ...fakeLlm({}),
+      batchStatus: async (id) => {
+        if (id === 'b_bad') throw new Error('boom');
+        return 'ended';
+      },
+    };
+    const steps: StepRegistry = {
+      ...defaultSteps,
+      submitted: async (ctx) => {
+        const [r] = await ctx.db.select({ b: runs.batchId }).from(runs).where(eq(runs.id, ctx.runId));
+        if (r!.b === 'b_bad') throw new Error('collect exploded');
+        return (await ctx.llm.batchStatus(r!.b!)) === 'ended' ? 'collecting' : 'submitted';
+      },
+    };
+    const out = await collectIfEnded({ db, getLlm: () => llm, fetcher: fetch, now: SLOT, steps });
+    expect(out).toEqual([{ runId: bad, status: 'failed' }, { runId: good, status: 'done' }]);
+    expect((await row(good)).status).toBe('done');
+    expect((await row(bad)).error).toBe('collect exploded');
+  });
+
+  it('skips runs whose lease another invocation holds', async () => {
+    const id = await insertRun('held', 'submitted', SLOT, 'b');
+    await db.update(runs).set({ leaseUntil: new Date(Date.now() + 60_000) }).where(eq(runs.id, id));
+    expect(await collectIfEnded({ db, getLlm: () => llmWith('ended'), fetcher: fetch, now: SLOT })).toEqual([]);
+    expect((await row(id)).status).toBe('submitted');
+  });
+
   it('finishes a run left in collecting', async () => {
     const id = await insertRun('c', 'collecting', SLOT, 'x');
     await collectIfEnded({ db, getLlm: () => fakeLlm({}), fetcher: fetch, now: SLOT });
@@ -143,6 +227,13 @@ describe('GET /api/run', () => {
   it('rejects a request without the cron secret', async () => {
     const res = await handler(() => SLOT)(cron({}));
     expect(res.status).toBe(401);
+    expect(await db.select().from(runs)).toHaveLength(0);
+  });
+
+  it('returns 500 without inserting a run when the LLM cannot be created', async () => {
+    const res = await makeRun({ getDb: () => db, now: () => SLOT, getLlm: () => { throw new Error('ANTHROPIC_API_KEY is not set'); } })(cron());
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ error: 'ANTHROPIC_API_KEY is not set' });
     expect(await db.select().from(runs)).toHaveLength(0);
   });
 
@@ -176,9 +267,11 @@ describe('GET /api/run', () => {
     const now = () => new Date((t += 100_000)); // every clock read moves 100 s
     const stuck: StepRegistry = { ...defaultSteps, fetching: async () => 'fetching' };
     const res = await handler(now, stuck)(cron({ authorization: `Bearer ${SECRET}` }));
-    const b = (await res.json()) as { runId: string; status: RunStatus; steps: number };
+    const b = (await res.json()) as { runId: string; status: RunStatus; steps: number; collectDeferred?: boolean };
     expect(b.status).toBe('fetching');
     expect(b.steps).toBeLessThanOrEqual(3);
+    expect(b.collectDeferred).toBe(true);
+    expect((await row(b.runId)).log).toContain('collect deferred');
   });
 
   it('resumes an unfinished run from an earlier slot when no new run starts', async () => {

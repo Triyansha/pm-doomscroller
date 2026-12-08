@@ -127,24 +127,31 @@ describe('GET /api/story/:id', () => {
 });
 
 describe('GET /api/feed collects ended batches', () => {
-  it('opening the app collects a submitted run whose batch ended', async () => {
+  const background = () => {
+    const tasks: Promise<unknown>[] = [];
+    return { tasks, waitUntil: (p: Promise<unknown>) => void tasks.push(p) };
+  };
+
+  it('opening the app collects a submitted run whose batch ended, in waitUntil', async () => {
     const [r] = await db.insert(runs).values({ runKey: 'k', trigger: 'cron', status: 'submitted', batchId: 'b1' }).returning({ id: runs.id });
     const llm = { ...fakeLlm({}), batchStatus: async () => 'ended' as const };
-    const res = await makeFeed({ getDb: () => db, getLlm: () => llm })(owned('https://app.test/api/feed'));
+    const bg = background();
+    const res = await makeFeed({ getDb: () => db, getLlm: () => llm, waitUntil: bg.waitUntil })(owned('https://app.test/api/feed'));
     expect(res.status).toBe(200);
+    expect(bg.tasks).toHaveLength(1);
+    await Promise.all(bg.tasks);
     expect((await db.select().from(runs).where(eq(runs.id, r!.id)))[0]!.status).toBe('done');
   });
 
-  it('a slow collect does not hold the feed past the cap', async () => {
+  it('responds without waiting for a slow collect', async () => {
     await db.insert(runs).values({ runKey: 'k', trigger: 'cron', status: 'submitted', batchId: 'b1' });
     let release!: () => void;
     const gate = new Promise<'ended'>((r) => (release = () => r('ended')));
     const llm = { ...fakeLlm({}), batchStatus: () => gate };
-    const res = await Promise.race([
-      makeFeed({ getDb: () => db, getLlm: () => llm, sleep: async () => {} })(new Request('https://app.test/api/feed', { headers: { cookie } })).then((x) => x.status),
-      new Promise((r) => setTimeout(() => r('timeout'), 1000)),
-    ]);
+    const bg = background();
+    const res = await makeFeed({ getDb: () => db, getLlm: () => llm, waitUntil: bg.waitUntil })(owned('https://app.test/api/feed'));
+    expect(res.status).toBe(200);
     release();
-    expect(res).not.toBe('timeout');
+    await Promise.all(bg.tasks);
   });
 });

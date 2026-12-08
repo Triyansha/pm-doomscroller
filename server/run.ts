@@ -82,14 +82,36 @@ const placeholder =
     return nextOf(from);
   };
 
-/** Waits for the Batch API: stays `submitted` until the run's batch has ended. */
+/** The Batch API's own limit; a batch still unresolved after this is given up on. */
+export const BATCH_GIVE_UP_MS = 24 * 3_600_000;
+
+/**
+ * Waits for the Batch API: stays `submitted` until the run's batch has ended. A `batchStatus`
+ * error (transient network or API trouble) is logged and retried on the next tick; only after
+ * 24 h since the run started does the run fail.
+ */
 export const waitForBatch: Step = async (ctx) => {
-  const [r] = await ctx.db.select({ batchId: runs.batchId }).from(runs).where(eq(runs.id, ctx.runId));
-  if (!r?.batchId) {
+  const [r] = await ctx.db
+    .select({ batchId: runs.batchId, startedAt: runs.startedAt })
+    .from(runs)
+    .where(eq(runs.id, ctx.runId));
+  if (!r) throw new Error(`run ${ctx.runId} not found`);
+  if (!r.batchId) {
     await ctx.log('submitted: no batch to wait for');
     return 'collecting';
   }
-  return (await ctx.llm.batchStatus(r.batchId)) === 'ended' ? 'collecting' : 'submitted';
+  let state: string;
+  try {
+    state = await ctx.llm.batchStatus(r.batchId);
+  } catch (e) {
+    state = `error: ${e instanceof Error ? e.message : String(e)}`;
+    await ctx.log(`submitted: batchStatus(${r.batchId}) failed, will retry: ${state.slice(7)}`);
+  }
+  if (state === 'ended') return 'collecting';
+  if (ctx.now.getTime() - r.startedAt.getTime() >= BATCH_GIVE_UP_MS) {
+    throw new Error(`batch ${r.batchId} not collected within 24 h of the run starting (last status: ${state})`);
+  }
+  return 'submitted';
 };
 
 export const defaultSteps: StepRegistry = {
@@ -137,17 +159,30 @@ async function statusOf(db: Db, runId: string): Promise<RunStatus> {
   return r.status as RunStatus;
 }
 
+/** How long a step claim holds; above the 240 s step budget, below the 300 s function limit. */
+export const LEASE_SECONDS = 280;
+const leaseFree = sql`(${runs.leaseUntil} is null or ${runs.leaseUntil} < now())`;
+const leaseExpiry = sql`now() + interval '${sql.raw(String(LEASE_SECONDS))} seconds'`;
+
+/** Claims the run's step lease if the run is still at `from` and no one else holds it. */
+async function claim(db: Db, runId: string, from: RunStatus): Promise<boolean> {
+  const rows = await db
+    .update(runs)
+    .set({ leaseUntil: leaseExpiry })
+    .where(and(eq(runs.id, runId), eq(runs.status, from), leaseFree))
+    .returning({ id: runs.id });
+  return rows.length > 0;
+}
+
 /**
- * Executes exactly one step for the run's current status and stores the result. Terminal runs
- * return unchanged. The status write is compare-and-set on the status the step started from, so
- * if a concurrent invocation already moved the run, its status wins and is returned.
+ * Runs the step for `from` on a run whose lease this caller holds, then writes the result with a
+ * compare-and-set on `from` and clears the lease (also when the step says "not yet" or throws).
  */
-export async function advanceRun(ctx: RunCtx, steps: StepRegistry = defaultSteps): Promise<RunStatus> {
-  const from = await statusOf(ctx.db, ctx.runId);
-  if (TERMINAL.has(from)) return from;
-  const step = steps[from as ActiveStatus];
+async function runClaimed(ctx: RunCtx, from: ActiveStatus, steps: StepRegistry): Promise<RunStatus> {
+  const at = and(eq(runs.id, ctx.runId), eq(runs.status, from));
   let next: RunStatus;
   try {
+    const step = steps[from];
     if (!step) throw new Error(`no step for status "${from}"`);
     next = await step(ctx);
   } catch (e) {
@@ -155,20 +190,32 @@ export async function advanceRun(ctx: RunCtx, steps: StepRegistry = defaultSteps
     await ctx.log(`${from} failed: ${msg}`);
     const done = await ctx.db
       .update(runs)
-      .set({ status: 'failed', error: msg, finishedAt: ctx.now })
-      .where(and(eq(runs.id, ctx.runId), eq(runs.status, from)))
+      .set({ status: 'failed', error: msg, finishedAt: ctx.now, leaseUntil: null })
+      .where(at)
       .returning({ id: runs.id });
     return done.length ? 'failed' : statusOf(ctx.db, ctx.runId);
   }
-  if (next === from) return from;
   const moved = await ctx.db
     .update(runs)
-    .set({ status: next, ...(TERMINAL.has(next) ? { finishedAt: ctx.now } : {}) })
-    .where(and(eq(runs.id, ctx.runId), eq(runs.status, from)))
+    .set({ status: next, leaseUntil: null, ...(TERMINAL.has(next) ? { finishedAt: ctx.now } : {}) })
+    .where(at)
     .returning({ id: runs.id });
   if (!moved.length) return statusOf(ctx.db, ctx.runId);
-  await ctx.log(`${from} → ${next}`);
+  if (next !== from) await ctx.log(`${from} → ${next}`);
   return next;
+}
+
+/**
+ * Executes exactly one step for the run's current status and stores the result. Terminal runs
+ * return unchanged. Before the step runs, the caller claims a lease on (run, status); if another
+ * invocation holds it, or already moved the run, this returns the current status without
+ * executing anything, so a step never runs twice concurrently.
+ */
+export async function advanceRun(ctx: RunCtx, steps: StepRegistry = defaultSteps): Promise<RunStatus> {
+  const from = await statusOf(ctx.db, ctx.runId);
+  if (TERMINAL.has(from)) return from;
+  if (!(await claim(ctx.db, ctx.runId, from))) return statusOf(ctx.db, ctx.runId);
+  return runClaimed(ctx, from as ActiveStatus, steps);
 }
 
 /** Arbitrary constant key for the collect lock (pg advisory locks take a bigint). */
@@ -184,33 +231,46 @@ export type CollectOpts = {
 
 /**
  * Collects every run waiting on a batch (TD §3.3): `submitted` runs whose batch has ended move to
- * `collecting` and on to `done`. Called by every cron tick and by GET /api/feed. Runs under a
- * transaction-scoped advisory lock; a caller that can't take it returns [] at once (someone else
- * is collecting). Returns each pending run's resulting status.
+ * `collecting` and on to `done`. Called by every cron tick and by GET /api/feed.
+ *  1. A short transaction takes `pg_try_advisory_xact_lock` and claims the step lease of every
+ *     pending run whose lease is free, then commits. A caller that can't take the lock returns [].
+ *  2. Each claimed run's step (network calls included) runs outside any transaction, and its
+ *     result is written with its own compare-and-set. One run's failure doesn't affect the others.
+ * Returns each claimed run's resulting status.
  */
 export async function collectIfEnded(o: CollectOpts): Promise<{ runId: string; status: RunStatus }[]> {
   // Cheap check first, so the common feed request opens no transaction.
   const [any] = await o.db.select({ id: runs.id }).from(runs).where(inArray(runs.status, POST_SUBMIT)).limit(1);
   if (!any) return [];
   const llm = o.getLlm();
-  return o.db.transaction(async (tx) => {
+  const claimed = await o.db.transaction(async (tx) => {
     const res = (await tx.execute(sql`select pg_try_advisory_xact_lock(${COLLECT_LOCK_KEY}) as locked`)) as unknown as {
       rows: { locked: boolean }[];
     };
     if (!res.rows[0]?.locked) return [];
-    const pending = await tx
-      .select({ id: runs.id })
-      .from(runs)
-      .where(inArray(runs.status, POST_SUBMIT))
-      .orderBy(asc(runs.startedAt));
-    const out: { runId: string; status: RunStatus }[] = [];
-    for (const { id } of pending) {
-      const ctx = makeRunCtx({ db: tx, llm, fetcher: o.fetcher, runId: id, now: o.now });
-      let status = await advanceRun(ctx, o.steps);
-      // submitted → collecting → done in one pass when the batch has ended.
-      if (status === 'collecting') status = await advanceRun(ctx, o.steps);
-      out.push({ runId: id, status });
-    }
-    return out;
+    return tx
+      .update(runs)
+      .set({ leaseUntil: leaseExpiry })
+      .where(and(inArray(runs.status, POST_SUBMIT), leaseFree))
+      .returning({ id: runs.id, status: runs.status, startedAt: runs.startedAt });
   });
+  claimed.sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime());
+  const steps = o.steps ?? defaultSteps;
+  const out: { runId: string; status: RunStatus }[] = [];
+  for (const { id, status: from } of claimed) {
+    const ctx = makeRunCtx({ db: o.db, llm, fetcher: o.fetcher, runId: id, now: o.now });
+    try {
+      let status = await runClaimed(ctx, from as ActiveStatus, steps);
+      // submitted → collecting → done in one pass when the batch has ended.
+      if (status === 'collecting' && from === 'submitted') status = await advanceRun(ctx, steps);
+      out.push({ runId: id, status });
+    } catch (e) {
+      // runClaimed records step errors itself; this is a database write failing. Free the lease
+      // so the next tick retries, and keep going with the other runs.
+      console.error(`collectIfEnded: run ${id} failed to advance`, e);
+      await o.db.update(runs).set({ leaseUntil: null }).where(eq(runs.id, id)).catch(() => {});
+      out.push({ runId: id, status: from as RunStatus });
+    }
+  }
+  return out;
 }

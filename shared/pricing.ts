@@ -9,7 +9,12 @@ export type Usage = {
   output_tokens: number;
   cache_read_input_tokens?: number;
   cache_creation_input_tokens?: number;
+  /** Server-side web search calls (billed per request, on top of tokens). */
+  web_search_requests?: number;
 };
+
+/** Web search is billed at $10 per 1,000 searches. Not found in SDK docs; Anthropic's published price. Not batch-discounted. */
+export const WEB_SEARCH_USD_PER_REQUEST = 0.01;
 
 /** USD per million tokens, standard (non-batch). Batch is half. */
 const PRICES: Record<ModelId, { in: number; out: number }> = {
@@ -33,5 +38,5 @@ export function priceUsage(model: ModelId, u: Usage, o: { batch: boolean }): num
     (u.cache_creation_input_tokens ?? 0) * inPrice * CACHE_WRITE_MULT +
     (u.cache_read_input_tokens ?? 0) * inPrice * CACHE_READ_MULT +
     u.output_tokens * outPrice;
-  return total / 1_000_000;
+  return total / 1_000_000 + (u.web_search_requests ?? 0) * WEB_SEARCH_USD_PER_REQUEST;
 }

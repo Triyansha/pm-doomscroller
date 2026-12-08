@@ -6,10 +6,11 @@ const create = vi.fn();
 const bCreate = vi.fn();
 const bRetrieve = vi.fn();
 const bResults = vi.fn();
+const stream = vi.fn();
 
 vi.mock('@anthropic-ai/sdk', () => ({
   default: class {
-    messages = { create, batches: { create: bCreate, retrieve: bRetrieve, results: bResults } };
+    messages = { create, stream, batches: { create: bCreate, retrieve: bRetrieve, results: bResults } };
   },
 }));
 
@@ -74,7 +75,62 @@ describe('anthropicLlm', () => {
     expect(p.messages).toEqual([{ role: 'user', content: 'hello' }]);
     expect(p.tools).toContainEqual({ name: 'emit', input_schema: { type: 'object' } });
     expect(p.tools).toContainEqual({ type: 'web_search_20260318', name: 'web_search', max_uses: 3 });
-    expect(p.tool_choice).toEqual({ type: 'tool', name: 'emit' });
+    // web search present: tool_choice must be auto so the model can search first
+    expect(p.tool_choice).toEqual({ type: 'auto' });
+  });
+
+  it('forces the tool when there is no web search', async () => {
+    create.mockResolvedValue(message);
+    await anthropicLlm('k').create({ ...req, webSearch: undefined });
+    expect(create.mock.calls[0][0].tool_choice).toEqual({ type: 'tool', name: 'emit' });
+  });
+
+  it('ignores partial tool input after max_tokens and tool_use blocks of another name', async () => {
+    const llm = anthropicLlm('k');
+    create.mockResolvedValueOnce({ ...message, stop_reason: 'max_tokens' });
+    expect((await llm.create(req)).toolInput).toBeUndefined();
+    create.mockResolvedValueOnce({ ...message, content: [{ type: 'tool_use', id: 'x', name: 'other', input: { z: 1 } }] });
+    expect((await llm.create(req)).toolInput).toBeUndefined();
+  });
+
+  it('continues pause_turn, accumulating usage and web urls', async () => {
+    const paused = {
+      ...message, _request_id: 'req_a', stop_reason: 'pause_turn',
+      usage: { input_tokens: 10, output_tokens: 5, server_tool_use: { web_search_requests: 1 } },
+      content: [{ type: 'web_search_tool_result', tool_use_id: 's', content: [{ type: 'web_search_result', url: 'https://p.com' }] }],
+    };
+    const done = { ...message, _request_id: 'req_b', usage: { input_tokens: 20, output_tokens: 7, server_tool_use: { web_search_requests: 2 } } };
+    create.mockResolvedValueOnce(paused).mockResolvedValueOnce(done);
+    const r = await anthropicLlm('k').create(req);
+    expect(create).toHaveBeenCalledTimes(2);
+    expect(create.mock.calls[1][0].messages[1]).toEqual({ role: 'assistant', content: paused.content });
+    expect(r.toolInput).toEqual({ a: 1 });
+    expect(r.usage).toEqual({ input_tokens: 30, output_tokens: 12, web_search_requests: 3 });
+    expect(r.webUrls).toEqual(['https://p.com', 'https://a.com', 'https://b.com']);
+    expect(r.requestId).toBe('req_b');
+  });
+
+  it('stops after 5 continuations', async () => {
+    create.mockResolvedValue({ ...message, stop_reason: 'pause_turn', content: [] });
+    const r = await anthropicLlm('k').create(req);
+    expect(create).toHaveBeenCalledTimes(6);
+    expect(r.toolInput).toBeUndefined();
+  });
+
+  it('streams when maxTokens >= 16000, else non-streaming', async () => {
+    stream.mockReturnValue({ finalMessage: async () => message });
+    create.mockResolvedValue(message);
+    await anthropicLlm('k').create({ ...req, maxTokens: 16000 });
+    expect(stream).toHaveBeenCalledTimes(1);
+    expect(create).not.toHaveBeenCalled();
+    await anthropicLlm('k').create({ ...req, maxTokens: 15999 });
+    expect(stream).toHaveBeenCalledTimes(1);
+    expect(create).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses an empty requestId when the SDK gives none', async () => {
+    create.mockResolvedValue({ ...message, _request_id: undefined });
+    expect((await anthropicLlm('k').create(req)).requestId).toBe('');
   });
 
   it('omits tools and tool_choice when none requested', async () => {

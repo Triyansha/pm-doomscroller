@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MODEL_HAIKU, MODEL_SONNET, priceUsage } from '../../shared/pricing';
+import { MODEL_HAIKU, MODEL_SONNET, WEB_SEARCH_USD_PER_REQUEST, priceUsage } from '../../shared/pricing';
 
 describe('priceUsage', () => {
   it('prices a 9K in / 5K out Sonnet story at $0.068 standard and $0.034 batch', () => {
@@ -19,5 +19,11 @@ describe('priceUsage', () => {
     const w = { input_tokens: 0, output_tokens: 0, cache_creation_input_tokens: 1_000_000 };
     expect(priceUsage(MODEL_SONNET, w, { batch: false })).toBeCloseTo(2.5, 9);
     expect(priceUsage(MODEL_SONNET, w, { batch: true })).toBeCloseTo(1.25, 9);
+  });
+  it('adds $0.01 per web search request, not batch-discounted', () => {
+    const u = { input_tokens: 0, output_tokens: 0, web_search_requests: 3 };
+    expect(WEB_SEARCH_USD_PER_REQUEST).toBe(0.01);
+    expect(priceUsage(MODEL_SONNET, u, { batch: false })).toBeCloseTo(0.03, 9);
+    expect(priceUsage(MODEL_SONNET, u, { batch: true })).toBeCloseTo(0.03, 9);
   });
 });

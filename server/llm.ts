@@ -30,10 +30,17 @@ export interface Llm {
 
 const WEB_SEARCH_TYPE = 'web_search_20260318' as const;
 
-function toParams(p: LlmRequest): Anthropic.MessageCreateParamsNonStreaming {
+const STREAM_THRESHOLD = 16000;
+const MAX_CONTINUATIONS = 5;
+
+type Params = Anthropic.MessageCreateParamsNonStreaming;
+
+function toParams(p: LlmRequest): Params {
   const tools: Anthropic.ToolUnion[] = [];
   if (p.tool) tools.push({ name: p.tool.name, input_schema: p.tool.inputSchema as Anthropic.Tool.InputSchema });
   if (p.webSearch) tools.push({ type: WEB_SEARCH_TYPE, name: 'web_search', max_uses: p.webSearch.maxUses });
+  // A forced tool would stop the model searching first, so with web search the choice is auto.
+  const toolChoice = p.tool ? (p.webSearch ? { type: 'auto' as const } : { type: 'tool' as const, name: p.tool.name }) : undefined;
   return {
     model: p.model,
     max_tokens: p.maxTokens,
@@ -44,45 +51,84 @@ function toParams(p: LlmRequest): Anthropic.MessageCreateParamsNonStreaming {
     })),
     messages: [{ role: 'user', content: p.user }],
     ...(tools.length ? { tools } : {}),
-    ...(p.tool ? { tool_choice: { type: 'tool' as const, name: p.tool.name } } : {}),
+    ...(toolChoice ? { tool_choice: toolChoice } : {}),
   };
 }
 
-function toResult(m: Anthropic.Message): LlmResult {
+function addUsage(a: Usage, b: Usage): Usage {
+  const out: Usage = { input_tokens: a.input_tokens + b.input_tokens, output_tokens: a.output_tokens + b.output_tokens };
+  for (const k of ['cache_read_input_tokens', 'cache_creation_input_tokens', 'web_search_requests'] as const) {
+    if (a[k] != null || b[k] != null) out[k] = (a[k] ?? 0) + (b[k] ?? 0);
+  }
+  return out;
+}
+
+function mapUsage(m: Anthropic.Message): Usage {
+  const u = m.usage;
+  const usage: Usage = { input_tokens: u.input_tokens, output_tokens: u.output_tokens };
+  if (u.cache_read_input_tokens != null) usage.cache_read_input_tokens = u.cache_read_input_tokens;
+  if (u.cache_creation_input_tokens != null) usage.cache_creation_input_tokens = u.cache_creation_input_tokens;
+  const ws = u.server_tool_use?.web_search_requests;
+  if (ws) usage.web_search_requests = ws;
+  return usage;
+}
+
+function reqIdOf(m: Anthropic.Message): string {
+  return (m as { _request_id?: string | null })._request_id ?? '';
+}
+
+/** toolName undefined (unknown batch request): accept any tool_use block. */
+function toResult(m: Anthropic.Message, toolName?: string): LlmResult {
   let toolInput: unknown;
   let text: string | undefined;
   const webUrls: string[] = [];
   for (const b of m.content) {
-    if (b.type === 'tool_use') toolInput = b.input;
+    // Only complete tool calls count: after max_tokens the input may be partial.
+    if (b.type === 'tool_use' && m.stop_reason === 'tool_use' && (toolName === undefined || b.name === toolName)) toolInput = b.input;
     else if (b.type === 'text') text = (text ?? '') + b.text;
     else if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) {
       for (const r of b.content) webUrls.push(r.url);
     }
   }
-  const u = m.usage;
-  const usage: Usage = { input_tokens: u.input_tokens, output_tokens: u.output_tokens };
-  if (u.cache_read_input_tokens != null) usage.cache_read_input_tokens = u.cache_read_input_tokens;
-  if (u.cache_creation_input_tokens != null) usage.cache_creation_input_tokens = u.cache_creation_input_tokens;
   return {
     ...(toolInput !== undefined ? { toolInput } : {}),
     ...(text !== undefined ? { text } : {}),
     stopReason: m.stop_reason ?? 'unknown',
-    usage,
-    requestId: (m as { _request_id?: string | null })._request_id ?? m.id,
+    usage: mapUsage(m),
+    requestId: reqIdOf(m),
     webUrls,
   };
 }
 
 export function anthropicLlm(apiKey: string): Llm {
   const client = new Anthropic({ apiKey });
+  // customId -> forced tool name, so batch results pick the right tool_use block.
+  const batchTools = new Map<string, string | undefined>();
+
+  // Streaming avoids the SDK's non-streaming timeout guard for large max_tokens.
+  const call = (params: Params): Promise<Anthropic.Message> =>
+    params.max_tokens >= STREAM_THRESHOLD ? client.messages.stream(params).finalMessage() : client.messages.create(params);
+
   return {
     async create(p) {
-      return toResult(await client.messages.create(toParams(p)));
+      const params = toParams(p);
+      let msg = await call(params);
+      let usage = mapUsage(msg);
+      const webUrls = toResult(msg, p.tool?.name).webUrls;
+      // pause_turn: send the assistant content back as-is to let the model continue.
+      for (let i = 0; i < MAX_CONTINUATIONS && msg.stop_reason === 'pause_turn'; i++) {
+        params.messages = [...params.messages, { role: 'assistant', content: msg.content as Anthropic.ContentBlockParam[] }];
+        msg = await call(params);
+        usage = addUsage(usage, mapUsage(msg));
+        webUrls.push(...toResult(msg, p.tool?.name).webUrls);
+      }
+      return { ...toResult(msg, p.tool?.name), usage, webUrls };
     },
     async submitBatch(reqs) {
       const b = await client.messages.batches.create({
         requests: reqs.map((r) => ({ custom_id: r.customId, params: toParams(r.params) })),
       });
+      for (const r of reqs) batchTools.set(`${b.id}:${r.customId}`, r.params.tool?.name);
       return b.id;
     },
     async batchStatus(id) {
@@ -93,7 +139,7 @@ export function anthropicLlm(apiKey: string): Llm {
       const out: BatchEntry[] = [];
       for await (const e of await client.messages.batches.results(id)) {
         const r = e.result;
-        if (r.type === 'succeeded') out.push({ customId: e.custom_id, result: toResult(r.message) });
+        if (r.type === 'succeeded') out.push({ customId: e.custom_id, result: toResult(r.message, batchTools.get(`${id}:${e.custom_id}`)) });
         else if (r.type === 'errored') {
           const err = r.error.error;
           out.push({ customId: e.custom_id, error: `${err.type}: ${err.message}` });

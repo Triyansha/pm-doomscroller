@@ -1,0 +1,1 @@
+ALTER TABLE "items" ADD COLUMN "extract_mode" text;

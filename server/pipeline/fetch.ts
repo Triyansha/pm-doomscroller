@@ -13,7 +13,7 @@ import { and, asc, eq, gt, inArray, isNotNull, sql } from 'drizzle-orm';
 import { items, runs, sources, submissions } from '../db/schema.js';
 import type { RunCtx, RunStatus } from '../run.js';
 import { normalizeUrl, registrableDomain } from '../../shared/url.js';
-import { dedupeItem, fingerprint, type DedupeResult, type ItemCandidate } from './dedupe.js';
+import { dedupeItem, fingerprint, TEXT_TTL_MS, type DedupeResult, type ItemCandidate } from './dedupe.js';
 
 export const FEED_UA = 'PMDoomscroller/1.0 (+https://github.com/Triyansha/pm-doomscroller)';
 export const FEED_TIMEOUT_MS = 10_000;
@@ -84,16 +84,17 @@ export function isForbiddenFeed(url: string): boolean {
 const parser = new Parser();
 
 /**
- * Body text of `res`, refusing more than `cap` bytes: a declared Content-Length over the cap is
+ * Body bytes of `res`, refusing more than `cap` bytes: a declared Content-Length over the cap is
  * rejected up front, and the stream is cancelled as soon as the running total passes it.
+ * safeFetch (server/http.ts) reuses this.
  */
-export async function readCapped(res: Response, cap: number): Promise<string> {
+export async function readCappedBytes(res: Response, cap: number): Promise<Uint8Array> {
   const declared = Number(res.headers.get('content-length'));
   if (Number.isFinite(declared) && declared > cap) {
     await res.body?.cancel().catch(() => {});
     throw new Error(`body larger than ${cap} bytes`);
   }
-  if (!res.body) return '';
+  if (!res.body) return new Uint8Array(0);
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
@@ -113,11 +114,16 @@ export async function readCapped(res: Response, cap: number): Promise<string> {
     buf.set(c, off);
     off += c.byteLength;
   }
-  return decode(buf, res.headers.get('content-type'));
+  return buf;
+}
+
+/** Body text of `res` (readCappedBytes, then decoded by charset). */
+export async function readCapped(res: Response, cap: number): Promise<string> {
+  return decode(await readCappedBytes(res, cap), res.headers.get('content-type'));
 }
 
 /** Charset from Content-Type, else from the XML declaration, else UTF-8. */
-function decode(buf: Uint8Array, contentType: string | null): string {
+export function decode(buf: Uint8Array, contentType: string | null): string {
   const head = new TextDecoder('latin1').decode(buf.subarray(0, 200));
   const label =
     /charset=["']?([\w-]+)/i.exec(contentType ?? '')?.[1] ?? /<\?xml[^>]*encoding=["']([\w-]+)["']/i.exec(head)?.[1] ?? 'utf-8';
@@ -185,7 +191,7 @@ async function pool<T, R>(xs: T[], n: number, fn: (x: T) => Promise<R>): Promise
 }
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-/** Plain text of a feed item's HTML content (extraction proper is Task 14). */
+/** Plain text of an HTML fragment (feed content, or Defuddle/Readability output in Task 14). */
 export function htmlToText(html: string): string {
   return html
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
@@ -214,8 +220,12 @@ function candidates(ctx: RunCtx, source: Source, feed: Parser.Output<Record<stri
     const date = str(it.isoDate) ?? str(it.pubDate);
     const publishedAt = date && !Number.isNaN(new Date(date).getTime()) ? new Date(date) : null;
     if (publishedAt && publishedAt < since) continue;
-    const html = str(it['content:encoded']) ?? str(it.content) ?? str(it.summary) ?? str(it.contentSnippet) ?? '';
+    const encoded = str(it['content:encoded']);
+    const html = encoded ?? str(it.content) ?? str(it.summary) ?? str(it.contentSnippet) ?? '';
     const text = htmlToText(html);
+    // The feed's full text (RSS content:encoded only) is kept for extraction (Task 14), which
+    // decides per platform whether to keep it, replace it with the page, or drop it.
+    const feedText = encoded ? htmlToText(encoded) : null;
     out.push({
       sourceId: source.id,
       kind: 'article',
@@ -227,6 +237,8 @@ function candidates(ctx: RunCtx, source: Source, feed: Parser.Output<Record<stri
       publishedAt,
       fetchedAt: ctx.now,
       excerpt: text ? text.slice(0, EXCERPT_CHARS) : null,
+      text: feedText || null,
+      textExpiresAt: feedText ? new Date(ctx.now.getTime() + TEXT_TTL_MS) : null,
       paywalled: source.paywall === 'full',
       origin: source.origin,
       ...fingerprint(text),

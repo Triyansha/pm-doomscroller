@@ -7,8 +7,10 @@ import { and, asc, desc, eq, inArray, lt, sql } from 'drizzle-orm';
 import type { Db } from './db/client.js';
 import { runs } from './db/schema.js';
 import type { Llm } from './llm.js';
+import type { LookupFn } from './http.js';
 import { laSlot } from '../shared/schedule.js';
 import { fetchStep } from './pipeline/fetch.js';
+import { triageStep } from './pipeline/extract.js';
 
 export type RunStatus = 'fetching' | 'triaging' | 'selecting' | 'submitted' | 'collecting' | 'done' | 'failed';
 export type ActiveStatus = Exclude<RunStatus, 'done' | 'failed'>;
@@ -28,6 +30,8 @@ export type RunCtx = {
   now: Date;
   /** Appends one line to runs.log (Task 20 replaces this with a structured log). */
   log: (line: string) => Promise<void>;
+  /** DNS resolver for safeFetch's address checks (server/http.ts); tests inject a fake. Default: the system resolver. */
+  lookup?: LookupFn;
 };
 
 /**
@@ -117,7 +121,7 @@ export const waitForBatch: Step = async (ctx) => {
 
 export const defaultSteps: StepRegistry = {
   fetching: withSince(fetchStep),
-  triaging: placeholder('triaging'),
+  triaging: triageStep,
   selecting: placeholder('selecting'),
   submitted: waitForBatch,
   collecting: placeholder('collecting'),

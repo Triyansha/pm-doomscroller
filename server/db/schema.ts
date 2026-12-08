@@ -58,6 +58,8 @@ export const items = pgTable(
     excerpt: text('excerpt'),
     text: text('text'), // nullable, 30-day TTL
     textExpiresAt: ts('text_expires_at'),
+    /** How Task 14 extraction got the text: rss | page | none. Null until extraction has run (the pending marker). */
+    extractMode: text('extract_mode'),
     paywalled: boolean('paywalled').notNull().default(false),
     origin: text('origin').notNull().default('library'),
     triage: jsonb('triage'),

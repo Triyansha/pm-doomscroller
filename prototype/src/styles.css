@@ -83,7 +83,7 @@ a { color: inherit; }
 .s-cover .s-p { font-size: 19px; color: var(--ink); }
 .s-big { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-display); color: var(--accent); }
 .s-big span { font-size: clamp(64px, 22vw, 110px); line-height: 0.9; font-weight: var(--display-weight); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.s-big small { font-family: var(--font-body); font-size: 14px; color: var(--muted); max-width: 14ch; line-height: 1.3; }
+.s-big small { font-family: var(--font-body); font-size: 14px; color: var(--muted); max-width: 14ch; min-width: 0; line-height: 1.3; }
 .slide { position: relative; }
 .has-echo { padding-top: 0; }
 .echo { position: absolute; z-index: 0; top: auto; bottom: 58px; right: 8px; width: min(46%, 200px); height: auto; aspect-ratio: 1; pointer-events: none; opacity: 0.4; }
@@ -135,7 +135,8 @@ a { color: inherit; }
 .pill.on, .pill-solid { background: var(--accent, var(--signal)); color: var(--accent-ink, #111); border-color: transparent; }
 
 /* dense slides: diagrams take exactly the space that's left */
-.slide.kind-mindmap .slide-inner, .slide.kind-flow .slide-inner { overflow: hidden; }
+/* clip, not hidden: an overflow:hidden slide-inner is a scroll container, and with overscroll-behavior-x: none it swallows horizontal swipes so the slide track never moves (the 'swipe broken on some stories' bug) */
+.slide.kind-mindmap .slide-inner, .slide.kind-flow .slide-inner { overflow: clip; }
 .s-mindmap, .s-flow { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .s-mindmap .diagram, .s-flow .diagram { flex: 1; min-height: 220px; height: auto !important; }
 .kind-flow .s-p, .kind-mindmap .s-p, .kind-paths .s-p, .kind-evidence .s-p, .kind-screenshot .s-p, .kind-timeline .s-p { font-size: 15px; line-height: 1.42; }
@@ -191,9 +192,9 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .cue-quote { margin: 10px 0 4px; padding: 4px 0 4px 16px; border-left: 3px solid var(--accent); }
 .cue-quote blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 5vw, 22px); line-height: 1.3; color: var(--ink); }
 .cue-quote figcaption { margin-top: 6px; font-family: var(--ui); font-size: 12.5px; color: var(--muted); }
-.cue-compare { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 4px 0 10px; }
-.cmp { display: grid; gap: 2px; }
-.cmp-v { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(40px, 13vw, 64px); line-height: 0.95; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.cue-compare { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin: 4px 0 10px; }
+.cmp { display: grid; gap: 2px; min-width: 0; }
+.cmp-v { overflow-wrap: anywhere; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(32px, 10.5vw, 64px); line-height: 0.95; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--accent); }
 .cmp-1 .cmp-v { color: var(--accent-2); }
 .cmp-l { font-family: var(--ui); font-size: 13px; color: var(--muted); line-height: 1.3; }
 .cmp-vs { position: absolute; left: calc(50% - 20px); top: 0; width: 40px; height: 100%; }
@@ -220,22 +221,24 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .tl-changed { color: var(--ink-2); font-size: 14px !important; }
 
 /* paths */
-.paths-q { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+.paths-q { font-size: 14px; line-height: 1.3; font-weight: 600; margin: 0 0 6px; }
 .paths { display: grid; gap: 0; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; font-family: var(--ui); }
 .paths-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--rule); position: relative; }
 .paths-row:first-child { border-top: 0; }
-.paths-row > ul { margin: 0; padding: 20px 8px 6px 20px; font-size: 12.5px; line-height: 1.3; }
+.paths-row > ul { margin: 0; padding: 16px 8px 3px 18px; font-size: 12.5px; line-height: 1.25; }
 .paths-row > ul + ul { border-left: 1px solid var(--rule); }
-.paths-row li { margin-bottom: 3px; }
+.paths-row li { margin-bottom: 1px; }
 .paths-label { position: absolute; left: 8px; top: 5px; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
-.path-title { padding: 8px 10px; display: grid; gap: 2px; }
+.path-title { padding: 8px 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 6px; row-gap: 2px; }
+.path-title .path-thesis { grid-column: 1 / -1; }
 .path-title + .path-title { border-left: 1px solid var(--rule); }
 .path-a { background: color-mix(in oklch, var(--accent) 14%, var(--paper)); }
 .path-b { background: color-mix(in oklch, var(--accent-2) 14%, var(--paper)); }
 .path-letter { font-family: var(--font-display); font-size: 22px; line-height: 1; color: var(--accent); }
 .path-b .path-letter { color: var(--accent-2); }
 .path-title strong { font-size: 14px; }
-.path-thesis { font-size: 12.5px; color: var(--ink-2); line-height: 1.3; }
+.path-thesis { font-size: 12px; color: var(--ink-2); line-height: 1.25; }
+.kind-paths .s-p { font-size: 14px; line-height: 1.38; }
 .paths-pick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-family: var(--ui); font-size: 14px; }
 .paths-pick p { margin: 0; }
 .paths-pick .pill { height: 36px; }
@@ -485,11 +488,44 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
   .s-h { font-size: clamp(22px, 6.4vw, 28px); margin: 4px 0 6px; }
   .s-p { font-size: 15.5px; line-height: 1.42; }
   .kind-paths .s-p, .kind-evidence .s-p { font-size: 14px; }
-  .paths-q { font-size: 14px; margin-bottom: 6px; }
+  .paths-q { font-size: 13.5px; line-height: 1.3; margin-bottom: 4px; }
   .path-thesis { display: none; }
-  .paths-row > ul { font-size: 12px; padding: 18px 6px 4px 18px; }
+  .paths-row > ul { font-size: 11.5px; line-height: 1.2; padding: 16px 5px 2px 15px; }
+  .paths-row li { margin-bottom: 0; }
+  .paths-label { top: 3px; font-size: 10.5px; }
+  .path-title { padding: 3px 8px; }
+  .paths-pick { margin-top: 6px; }
   .ev li { padding: 6px 10px; font-size: 13.5px !important; }
   .debate { margin-top: 8px; }
   .slide-foot { min-height: 40px; }
   .slide.kind-text .slide-inner { padding-top: 24px; }
+  .cue-icon { display: none; }
+  :root { --bar-h: 44px; }
+  .bar .icon-btn { width: 36px; height: 36px; }
+  .seg { padding-top: 5px; }
+  .story-top { padding-top: 4px; min-height: 32px; }
+  .s-big span { font-size: clamp(52px, 18vw, 100px); }
+  .shot-frame img { max-height: 30vh; }
+  .ev { gap: 4px; }
+  .ev li { padding: 5px 9px; font-size: 13px !important; line-height: 1.3; gap: 2px; }
+  .dnode { font-size: 11.5px; line-height: 1.2; padding: 5px 7px; }
+  .stance { font-size: 17px; padding: 10px 12px; margin: 2px 0 8px; }
+  .mind { font-size: 13.5px; line-height: 1.38; margin-bottom: 8px; }
+  .loops { margin-top: 8px; gap: 4px; }
+  .loop { padding: 6px 10px; font-size: 13px; line-height: 1.25; }
+  .callit-q { font-size: 15.5px; margin-bottom: 8px; }
+  .opt { padding: 8px 12px; font-size: 14px; }
+  .metric-card { padding: 10px 12px; }
+  .metric-card dt { margin-top: 5px; }
+  .metric-card dd { font-size: 14px; line-height: 1.35; }
+  .kind-paths .s-p { margin-bottom: 4px; }
+  .kind-paths .s-h { margin: 0 0 4px; }
+  .paths-row > ul { padding-top: 14px; }
+  .paths-label { font-size: 10px; }
+  .kind-paths .s-p { font-size: 13px; line-height: 1.35; }
+  .kind-paths .s-h { font-size: clamp(20px, 5.6vw, 24px); }
+  .cue-hook { margin: 8px 0 2px; padding-bottom: 8px; font-size: clamp(17px, 5vw, 21px); }
+  .cue-quote { margin: 6px 0 2px; padding: 2px 0 2px 12px; }
+  .cue-quote blockquote { font-size: clamp(16px, 4.6vw, 19px); line-height: 1.25; }
+  .cue-compare { margin: 2px 0 6px; gap: 16px; }
 }

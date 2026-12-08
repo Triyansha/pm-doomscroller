@@ -23,3 +23,31 @@ jobs:
       - run: npm test
       - run: npm run lint:stories
       - run: npm --prefix prototype run build
+  layout:
+    # Layout audit + swipe test at 390x844 and 360x640, against the built app in Google Chrome.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            prototype/package-lock.json
+            tools/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: prototype
+      - run: npm ci --prefix tools
+      - run: npm --prefix prototype run build
+      - name: serve the build
+        run: |
+          cd prototype
+          nohup npx vite preview --port 4173 --strictPort > ../preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && exit 0; sleep 1; done
+          cat ../preview.log; exit 1
+      - name: layout audit (390x844, 360x640, 200% text)
+        run: node tools/audit.mjs --url http://localhost:4173/ --sizes 390x844,360x640
+      - name: swipe test
+        run: node tools/swipe-test.mjs --url http://localhost:4173/ --sizes 390x844,360x640

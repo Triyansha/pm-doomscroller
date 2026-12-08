@@ -1,37 +1,80 @@
-// Visits every slide at phone size; reports overflowing slides and overlapping diagram nodes.
+// Layout audit: visits every slide of every story at each phone size, in a normal pass and a 200%-text pass.
+// Usage: node tools/audit.mjs [--url http://localhost:5180/] [--sizes 390x844,360x640] [--story id] [--json]
+// Exits 1 on any issue. --json prints { storyId, slideIndex, kind, px }[] (kind: vertical|sideways|overlap).
 import { chromium } from 'playwright-core';
-const W = +(process.argv[2] || 390), H = +(process.argv[3] || 844);
-const b = await chromium.launch({ channel: 'chrome', headless: true });
-const p = await b.newPage({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true });
-const errs = [];
-p.on('pageerror', (e) => errs.push(String(e)));
-await p.goto('http://localhost:5180/', { waitUntil: 'networkidle' });
-const n = await p.evaluate(() => document.querySelectorAll('.feed-item[data-id]').length);
+
+const argv = process.argv.slice(2);
+const arg = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
+const url = arg('url', 'http://localhost:5180/');
+const sizes = arg('sizes', '390x844,360x640').split(',').map((s) => s.split('x').map(Number));
+const only = arg('story', null);
+const asJson = argv.includes('--json');
+const VERT_TOL = 4;
+
+const launch = { channel: 'chrome', headless: true };
+if (process.env.CHROME_PATH) { delete launch.channel; launch.executablePath = process.env.CHROME_PATH; }
+const b = await chromium.launch(launch);
 const issues = [];
-for (let si = 0; si < n; si++) {
-  const count = await p.evaluate((si) => { const it = document.querySelectorAll('.feed-item[data-id]')[si]; document.querySelector('.feed').scrollTo({ top: it.offsetTop }); return it.querySelectorAll('.slide').length; }, si);
-  for (let sl = 0; sl < count; sl++) {
-    await p.evaluate(([si, sl]) => { const it = document.querySelectorAll('.feed-item[data-id]')[si]; const tr = it.querySelector('.track'); tr.scrollTo({ left: sl * tr.clientWidth }); }, [si, sl]);
-    await p.waitForTimeout(sl === 0 ? 500 : 260);
-    const r = await p.evaluate(([si, sl]) => {
-      const it = document.querySelectorAll('.feed-item[data-id]')[si];
-      const slide = it.querySelectorAll('.slide')[sl];
-      const inner = slide.querySelector('.slide-inner');
-      const out = { id: it.dataset.id, sl, kind: slide.className.replace('slide kind-', ''), over: inner.scrollHeight - inner.clientHeight, sideways: inner.scrollWidth - inner.clientWidth > 1 && !['clip', 'hidden'].includes(getComputedStyle(inner).overflowX), overlaps: [], offscreen: [] };
-      const nodes = [...slide.querySelectorAll('.dnode')].map((e) => ({ t: e.textContent.slice(0, 24), r: e.getBoundingClientRect() }));
-      const box = slide.querySelector('.diagram')?.getBoundingClientRect();
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i].r, c = nodes[j].r;
-          if (a.left < c.right - 2 && c.left < a.right - 2 && a.top < c.bottom - 2 && c.top < a.bottom - 2) out.overlaps.push(`${nodes[i].t} x ${nodes[j].t}`);
-        }
-        if (box && (nodes[i].r.left < box.left - 1 || nodes[i].r.right > box.right + 1)) out.offscreen.push(nodes[i].t);
+const errs = [];
+let stories = 0;
+
+for (const [W, H] of sizes) {
+  for (const big of [false, true]) {
+    const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true });
+    const p = await ctx.newPage();
+    await p.emulateMedia({ reducedMotion: 'reduce' }); // settle entry animations so geometry is stable
+    p.on('pageerror', (e) => errs.push(String(e)));
+    await p.goto(url, { waitUntil: 'networkidle' });
+    if (big) await p.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const ids = await p.evaluate(() => [...document.querySelectorAll('.feed-item[data-id]')].map((e) => e.dataset.id));
+    const list = only ? ids.filter((i) => i === only) : ids;
+    if (!W || (W === sizes[0][0] && !big)) stories = list.length;
+    for (const id of list) {
+      const si = ids.indexOf(id);
+      const count = await p.evaluate((si) => { const it = document.querySelectorAll('.feed-item[data-id]')[si]; document.querySelector('.feed').scrollTo({ top: it.offsetTop }); return it.querySelectorAll('.slide').length; }, si);
+      for (let sl = 0; sl < count; sl++) {
+        await p.evaluate(([si, sl]) => { const tr = document.querySelectorAll('.feed-item[data-id]')[si].querySelector('.track'); tr.scrollTo({ left: sl * tr.clientWidth, behavior: 'instant' }); }, [si, sl]);
+        await p.waitForTimeout(sl === 0 ? 250 : 60);
+        const r = await p.evaluate(([si, sl]) => {
+          const it = document.querySelectorAll('.feed-item[data-id]')[si];
+          const slide = it.querySelectorAll('.slide')[sl];
+          const inner = slide.querySelector('.slide-inner');
+          const ox = getComputedStyle(inner).overflowX;
+          const out = { vertical: inner.scrollHeight - inner.clientHeight, sideways: ['clip', 'hidden'].includes(ox) ? 0 : inner.scrollWidth - inner.clientWidth, overlaps: [], offscreen: [] };
+          // sideways also: any descendant poking past the slide's right edge
+          const sr = inner.getBoundingClientRect();
+          let worst = 0;
+          slide.querySelectorAll('*').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && r.right - sr.right > worst && !e.closest('.sr-only')) worst = r.right - sr.right; });
+          out.poke = Math.round(worst);
+          const nodes = [...slide.querySelectorAll('.dnode')].map((e) => ({ t: e.textContent.slice(0, 24), r: e.getBoundingClientRect() }));
+          const box = slide.querySelector('.diagram')?.getBoundingClientRect();
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const a = nodes[i].r, c = nodes[j].r;
+              if (a.left < c.right - 2 && c.left < a.right - 2 && a.top < c.bottom - 2 && c.top < a.bottom - 2) out.overlaps.push(`${nodes[i].t} x ${nodes[j].t}`);
+            }
+            if (box && (nodes[i].r.left < box.left - 1 || nodes[i].r.right > box.right + 1)) out.offscreen.push(nodes[i].t);
+          }
+          return out;
+        }, [si, sl]);
+        const tag = `${W}x${H}${big ? '@200%' : ''}`;
+        const base = { storyId: id, slideIndex: sl, size: tag };
+        // 200% pass: vertical scroll inside a slide is allowed; sideways never is.
+        if (!big && r.vertical > VERT_TOL) issues.push({ ...base, kind: 'vertical', px: r.vertical });
+        if (r.sideways > 1) issues.push({ ...base, kind: 'sideways', px: r.sideways });
+        else if (r.poke > 1) issues.push({ ...base, kind: 'sideways', px: r.poke });
+        // diagram nodes are absolutely placed; 200% text is only judged on sideways overflow
+        if (!big) for (const o of r.overlaps) issues.push({ ...base, kind: 'overlap', px: 0, detail: o });
+        if (!big) for (const o of r.offscreen) issues.push({ ...base, kind: 'overlap', px: 0, detail: 'offscreen ' + o });
       }
-      return out;
-    }, [si, sl]);
-    if (r.over > 4 || r.sideways || r.overlaps.length || r.offscreen.length) issues.push(r);
+    }
+    await ctx.close();
   }
 }
-console.log(JSON.stringify(issues, null, 0).replace(/},{/g, '},\n{'));
-console.log('stories', n, 'issues', issues.length, 'errors', errs.slice(0, 3));
 await b.close();
+if (asJson) console.log(JSON.stringify(issues));
+else {
+  for (const i of issues) console.log(JSON.stringify(i));
+  console.log('stories', stories, 'issues', issues.length, 'errors', errs.slice(0, 3));
+}
+process.exit(issues.length || errs.length ? 1 : 0);

@@ -7,7 +7,8 @@
     "test": "vitest run",
     "lint:stories": "tsx tools/lint-stories.ts",
     "audit": "node tools/audit.mjs",
-    "typecheck": "tsc -p prototype/tsconfig.app.json --noEmit && tsc -p tsconfig.server.json --noEmit"
+    "typecheck": "tsc -p prototype/tsconfig.app.json --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "swipe": "node tools/swipe-test.mjs"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

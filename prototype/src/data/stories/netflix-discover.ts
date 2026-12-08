@@ -28,7 +28,7 @@ export const story: Story = {
     author:
       'Varun Khaitan, Peng Ren, Gary Tang, Itay Teller, Atif Faheem, Nipun Kumar, Donnie DeBoer, Eduardo Lundgren, Matteo Rinaldi, Raghav Bakshi',
     date: '2026-11-17',
-    embeddable: false,
+    embedPolicy: 'external',
     paywall: 'free',
   },
   related: ['netflix-wbd', 'openai-ads'],

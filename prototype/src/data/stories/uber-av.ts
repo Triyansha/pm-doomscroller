@@ -23,7 +23,7 @@ export const story: Story = {
     publisherSlug: 'uber',
     author: 'Dara Khosrowshahi and Balaji Krishnamurthy',
     date: '2026-11-04',
-    embeddable: true,
+    embedPolicy: 'iframe',
     paywall: 'free',
   },
   related: ['agent-commerce'],

@@ -25,7 +25,7 @@ export const story: Story = {
     publisherSlug: 'stratechery',
     author: 'Ben Thompson',
     date: '2025-12-08',
-    embeddable: false,
+    embedPolicy: 'external',
     paywall: 'free',
   },
   related: ['netflix-discover', 'agent-commerce'],

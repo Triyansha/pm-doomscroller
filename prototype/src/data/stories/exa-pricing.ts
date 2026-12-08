@@ -25,7 +25,7 @@ export const story: Story = {
     publisherSlug: 'exa',
     author: 'Exa Labs',
     date: '2026-10-19',
-    embeddable: false,
+    embedPolicy: 'external',
     paywall: 'free',
   },
   related: ['exa-a16z', 'agent-commerce'],

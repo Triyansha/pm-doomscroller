@@ -5,5 +5,7 @@ import { pdfPipeline } from './server/pdf-pipeline';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), pdfPipeline()],
-  server: { watch: { ignored: ['**/.private/**'] } },
+  // shared/ (the zod Story contract) lives at the repo root, outside this Vite root.
+  server: { watch: { ignored: ['**/.private/**'] }, fs: { allow: ['..'] } },
+  resolve: { dedupe: ['zod'] },
 });

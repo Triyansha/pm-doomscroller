@@ -27,7 +27,7 @@ export const story: Story = {
     publisherSlug: 'openai',
     author: 'Fidji Simo',
     date: '2026-01-16',
-    embeddable: false,
+    embedPolicy: 'external',
     paywall: 'free',
   },
   related: ['anthropic-no-ads', 'agent-commerce'],

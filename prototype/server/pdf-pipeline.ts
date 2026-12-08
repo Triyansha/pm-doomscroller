@@ -247,7 +247,7 @@ async function pump() {
         url: `/api/pdf/${job.hash}/file`,
         publisher: 'Your PDF',
         date: job.pdfDate || job.createdAt.slice(0, 10),
-        embeddable: true,
+        embedPolicy: 'iframe',
         paywall: 'free',
       },
     };
@@ -262,6 +262,16 @@ async function pump() {
     running = false;
     pump();
   }
+}
+
+// Stories written before the zod contract carry `source.embeddable: boolean`; map it to `embedPolicy`.
+function migrateLegacy(st: { source?: { embeddable?: boolean; embedPolicy?: string } }) {
+  const src = st.source;
+  if (src && !src.embedPolicy && typeof src.embeddable === 'boolean') {
+    src.embedPolicy = src.embeddable ? 'iframe' : 'external';
+    delete src.embeddable;
+  }
+  return st;
 }
 
 export function pdfPipeline(): Plugin {
@@ -316,7 +326,7 @@ export function pdfPipeline(): Plugin {
           }
           if (m) return send(res, 200, { job: readJob(m[1]) });
           if (url === '/api/stories') {
-            const stories = fs.readdirSync(DIRS.stories).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(DIRS.stories, f), 'utf8')));
+            const stories = fs.readdirSync(DIRS.stories).filter((f) => f.endsWith('.json')).map((f) => migrateLegacy(JSON.parse(fs.readFileSync(path.join(DIRS.stories, f), 'utf8'))));
             return send(res, 200, { stories });
           }
           if (url === '/api/ledger') return send(res, 200, { rows: fs.existsSync(LEDGER) ? JSON.parse(fs.readFileSync(LEDGER, 'utf8')) : [] });

@@ -28,7 +28,7 @@ export const story: Story = {
     publisher: 'Anthropic',
     publisherSlug: 'anthropic',
     date: '2026-02-04',
-    embeddable: false,
+    embedPolicy: 'external',
     paywall: 'free',
   },
   related: ['openai-ads', 'agent-commerce'],

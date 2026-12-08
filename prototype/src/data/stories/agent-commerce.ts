@@ -29,7 +29,7 @@ export const story: Story = {
     publisherSlug: 'stratechery',
     author: 'Andrew Sharp (roundup) and Ben Thompson (Agentic Commerce and Cart Construction, Nov 30)',
     date: '2026-12-04',
-    embeddable: false,
+    embedPolicy: 'external',
     paywall: 'partial',
   },
   related: ['openai-ads', 'anthropic-no-ads', 'uber-av', 'netflix-wbd'],

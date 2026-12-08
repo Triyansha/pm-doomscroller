@@ -118,6 +118,16 @@ export function SlideBody(props: SlideProps) {
       return <MetricView {...props} slide={slide} />;
     case 'opinion':
       return <OpinionView {...props} slide={slide} />;
+    default: {
+      // Unknown kind (e.g. a story written by a newer generator): degrade to heading + paragraph.
+      const s = slide as { h?: unknown; p?: unknown };
+      return (
+        <div className="s-text">
+          {typeof s.h === 'string' && <h2 className="s-h">{s.h}</h2>}
+          {typeof s.p === 'string' && s.p && <p className="s-p">{s.p}</p>}
+        </div>
+      );
+    }
   }
 }
 

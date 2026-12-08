@@ -22,7 +22,7 @@ export const story: Story = {
     publisherSlug: 'a16z',
     author: 'Sarah Wang, Jennifer Li, Stephenie Zhang, Jason Cui',
     date: '2026-05-20',
-    embeddable: false,
+    embedPolicy: 'external',
     paywall: 'free',
   },
   related: ['exa-pricing', 'agent-commerce'],

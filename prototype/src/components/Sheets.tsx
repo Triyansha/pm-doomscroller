@@ -134,7 +134,7 @@ export function ReaderSheet({ story, onClose }: { story: Story; onClose: () => v
           Open original <ArrowSquareOut size={13} aria-hidden="true" />
         </a>
       </div>
-      {src.embeddable ? (
+      {src.embedPolicy === 'iframe' ? (
         <div className="reader-frame">
           {!loaded && <p className="empty">Loading the original…</p>}
           <iframe src={src.url} title={src.title} onLoad={() => setLoaded(true)} {...(src.url.startsWith('/') ? {} : { sandbox: 'allow-scripts allow-same-origin allow-popups' })} />

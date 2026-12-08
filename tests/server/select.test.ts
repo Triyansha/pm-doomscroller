@@ -1,0 +1,129 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { eq } from 'drizzle-orm';
+import { items, runs, sources, stories, submissions } from '../../server/db/schema';
+import type { Db } from '../../server/db/client';
+import { makeRunCtx, type RunCtx } from '../../server/run';
+import { selectItems } from '../../server/pipeline/select';
+import type { BudgetDecision } from '../../server/budget';
+import { makeTestDb } from '../helpers/db';
+import { fakeLlm } from '../helpers/fake-llm';
+
+const NOW = new Date('2027-07-01T15:10:00Z');
+const DAY = 86_400_000;
+let db: Db;
+let sourceId: string;
+let ctx: RunCtx;
+let n = 0;
+const dec = (stories: 5 | 3 | 0 = 5, generate = true): BudgetDecision => ({
+  forecast: 10, level: 0, stories, tenSlideModel: 'x' as never, generate, reason: 't',
+});
+beforeEach(async () => {
+  db = await makeTestDb();
+  const [s] = await db.insert(sources).values({ slug: 'netflix', name: 'Netflix Tech', kind: 'company' }).returning();
+  sourceId = s!.id;
+  const [r] = await db.insert(runs).values({ runKey: `r-${++n}`, trigger: 'manual', status: 'selecting', startedAt: NOW }).returning();
+  ctx = makeRunCtx({ db, llm: fakeLlm({}), fetcher: fetch, runId: r!.id, now: NOW });
+});
+
+/** total = sum of six scores; spread a total over the six slots (max 18). */
+function scoresFor(total: number) {
+  const k = ['decision', 'evidence', 'alternative', 'mechanism', 'transferability', 'recency'] as const;
+  const o: Record<string, number> = {};
+  let left = total;
+  for (const key of k) { o[key] = Math.min(3, left); left -= o[key]!; }
+  return o;
+}
+async function add(total: number, o: { subjects?: string[]; competencies?: string[]; status?: string; sub?: boolean } = {}) {
+  n++;
+  const [r] = await db.insert(items).values({
+    sourceId, kind: 'article', url: `https://x.test/${n}`, normalizedUrl: `https://x.test/${n}`, title: `P${n}`,
+    status: o.status ?? 'triaged',
+    triage: { scores: scoresFor(total), decision: 'd', subjects: o.subjects ?? [`s${n}`], mentions: [], competencies: o.competencies ?? ['strategy'], length: 25, reason: 'r' },
+  }).returning();
+  if (o.sub) await db.insert(submissions).values({ kind: 'article', status: 'ingested', itemId: r!.id });
+  return r!.id;
+}
+async function publish(competencies: string[], daysAgo: number) {
+  await db.insert(stories).values({ json: {} as never, competencies, status: 'published', publishedAt: new Date(NOW.getTime() - daysAgo * DAY) });
+}
+const status = async (id: string) => (await db.select().from(items).where(eq(items.id, id)))[0]!.status;
+
+describe('selectItems', () => {
+  it('three Netflix items at the top yield only two Netflix picks', async () => {
+    const a = await add(18, { subjects: ['netflix'] });
+    const b = await add(17, { subjects: ['netflix'] });
+    const c = await add(16, { subjects: ['netflix'] });
+    const d = await add(11, { subjects: ['uber'] });
+    const got = await selectItems(ctx, dec(3));
+    expect(got).toEqual([a, b, d]);
+    expect(await status(c)).toBe('triaged');
+    expect(await status(a)).toBe('selected');
+  });
+  it('an item covering two subjects uses a slot for each', async () => {
+    const a = await add(18, { subjects: ['netflix', 'uber'] });
+    const b = await add(17, { subjects: ['netflix', 'uber'] });
+    const c = await add(16, { subjects: ['uber'] });
+    const d = await add(15, { subjects: ['netflix'] });
+    const e = await add(12, { subjects: ['other'] });
+    expect(await selectItems(ctx, dec(5))).toEqual([a, b, e]);
+    expect(await status(c)).toBe('triaged');
+    expect(await status(d)).toBe('triaged');
+  });
+  it('a submission scoring 10 beats a feed item scoring 16', async () => {
+    await add(16); await add(16); await add(16);
+    const s = await add(10, { sub: true });
+    const got = await selectItems(ctx, dec(3));
+    expect(got[0]).toBe(s);
+    expect(got).toHaveLength(3);
+  });
+  it('submissions over the budget are all kept and the overflow is logged', async () => {
+    for (let i = 0; i < 4; i++) await add(10 + i, { sub: true });
+    await add(18);
+    const got = await selectItems(ctx, dec(3));
+    expect(got).toHaveLength(4);
+    const [r] = await db.select().from(runs).where(eq(runs.id, ctx.runId));
+    expect(r!.log).toMatch(/submissions exceed/);
+  });
+  it('a submission under 10 gets no special treatment', async () => {
+    const s = await add(8, { sub: true });
+    const a = await add(12);
+    expect(await selectItems(ctx, dec(3))).toEqual([a, s]); // ranked by score like any item, not forced first
+  });
+  it('thin competency gets +2, once, and not for recently covered ones', async () => {
+    await publish(['strategy'], 10);
+    await publish(['pricing'], 40); // too old: pricing is thin
+    const covered = await add(14, { competencies: ['strategy'] });
+    const thin = await add(13, { competencies: ['pricing'] });
+    const two = await add(11, { competencies: ['pricing', 'metrics'] }); // +2 once: 13, not 15
+    const got = await selectItems(ctx, dec(3));
+    expect(got).toEqual([thin, covered, two]); // 15, 14, 13
+  });
+  it('a draft or unpublished story does not cover a competency', async () => {
+    await db.insert(stories).values({ json: {} as never, competencies: ['pricing'], status: 'draft', publishedAt: new Date(NOW.getTime() - DAY) });
+    const a = await add(13, { competencies: ['strategy'] });
+    const b = await add(12, { competencies: ['pricing'] });
+    await publish(['strategy'], 1);
+    expect(await selectItems(ctx, dec(3))).toEqual([b, a]);
+  });
+  it('decision.stories 0 or generate false selects nothing', async () => {
+    const a = await add(18);
+    expect(await selectItems(ctx, dec(0))).toEqual([]);
+    expect(await selectItems(ctx, dec(5, false))).toEqual([]);
+    expect(await status(a)).toBe('triaged');
+  });
+  it('only triaged items are eligible', async () => {
+    await add(18, { status: 'skipped' }); await add(18, { status: 'new' }); await add(18, { status: 'storied' });
+    const t = await add(11);
+    expect(await selectItems(ctx, dec(5))).toEqual([t]);
+  });
+  it('is idempotent per run and leaves other triaged items for later runs', async () => {
+    const a = await add(18); const b = await add(17); const c = await add(16);
+    const first = await selectItems(ctx, dec(3));
+    await add(18);
+    expect(await selectItems(ctx, dec(3))).toEqual(first);
+    expect(first).toEqual([a, b, c]);
+    const [r] = await db.insert(runs).values({ runKey: 'r-later', trigger: 'manual', status: 'selecting', startedAt: NOW }).returning();
+    const later = makeRunCtx({ db, llm: fakeLlm({}), fetcher: fetch, runId: r!.id, now: NOW });
+    expect(await selectItems(later, dec(3))).toHaveLength(1);
+  });
+});

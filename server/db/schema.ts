@@ -65,6 +65,8 @@ export const items = pgTable(
     triage: jsonb('triage'),
     status: text('status').notNull().default('new'), // new | duplicate | near_duplicate | triaged | selected | skipped | storied
     dupOf: uuid('dup_of'),
+    /** Run that picked this item (Task 16 selection). Null until selected; makes selection idempotent per run. */
+    selectedRunId: uuid('selected_run_id'),
   },
   (t) => [
     index('items_content_hash_idx').on(t.contentHash),

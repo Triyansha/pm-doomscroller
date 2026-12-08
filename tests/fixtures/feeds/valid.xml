@@ -10,7 +10,7 @@
       <guid>https://valid.example.com/posts/onboarding</guid>
       <pubDate>Wed, 30 Jun 2027 16:00:00 GMT</pubDate>
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Ada Lovelace</dc:creator>
-      <content:encoded><![CDATA[<p>We cut onboarding from <b>nine</b> steps to three after watching forty new users stall at the workspace invite screen.</p><p>Activation rose eleven points in a month.</p>]]></content:encoded>
+      <content:encoded><![CDATA[<p>We cut onboarding from <b>nine</b> steps to three after watching forty new users stall at the workspace invite screen.</p><p>Activation rose eleven points in a month.</p><p>The biggest win was letting people skip the invite step entirely and come back to it later from a checklist, which removed the moment where a new user had to guess who else on their team should join before they had seen the product do anything useful at all.</p>]]></content:encoded>
     </item>
     <item>
       <title>Pricing changes for teams</title>

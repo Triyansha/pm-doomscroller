@@ -27,16 +27,25 @@ export function simhashMaxDistance(): number {
   return Number.isFinite(n) && n >= 0 && n <= 64 ? n : 3;
 }
 
+/**
+ * Texts shorter than this aren't fingerprinted: a feed's short description is often boilerplate
+ * shared by unrelated posts, so hashing it would hide real articles as duplicates. Such items are
+ * keyed by URL alone until extraction (Task 14) supplies the full text.
+ */
+export const MIN_FINGERPRINT_WORDS = 50;
+
 /** Whitespace and case folding before hashing. */
 export const foldText = (t: string): string => t.replace(/\s+/g, ' ').trim().toLowerCase();
 
 /**
  * content_hash (SHA-256 hex of the folded text) and simhash of an item's text. Both null when
- * there is no text, so the item skips the content and near-duplicate checks.
+ * the text has fewer than MIN_FINGERPRINT_WORDS words, so the item skips the content and
+ * near-duplicate checks.
  */
 export function fingerprint(text: string | null | undefined): { contentHash: string | null; simhash: bigint | null } {
   const folded = foldText(text ?? '');
-  if (!folded) return { contentHash: null, simhash: null };
+  const words = folded.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+  if (words < MIN_FINGERPRINT_WORDS) return { contentHash: null, simhash: null };
   return { contentHash: createHash('sha256').update(folded).digest('hex'), simhash: simhash64(folded) };
 }
 

@@ -29,6 +29,8 @@ export type FetchResult = {
   fetched: number;
   /** "slug: reason" for each feed that failed this call. */
   failed: string[];
+  /** "slug: reason" for each feed not fetched because a platform rule forbids it (not a failure). */
+  refused: string[];
   newItems: number;
   duplicates: number;
   nearDuplicates: number;
@@ -52,7 +54,32 @@ type Source = typeof sources.$inferSelect;
 type FeedOutcome =
   | { source: Source; kind: 'not_modified' }
   | { source: Source; kind: 'ok'; feed: Parser.Output<Record<string, unknown>>; etag: string | null; lastModified: string | null }
-  | { source: Source; kind: 'failed'; reason: string };
+  | { source: Source; kind: 'failed'; reason: string }
+  | { source: Source; kind: 'refused'; reason: string };
+
+export const REFUSED_REASON = 'refused by platform rule';
+
+/**
+ * Feeds the platform rules forbid fetching: a path containing `/feed/private`, or `passport`
+ * anywhere in the host or path (case-insensitive). Unparseable URLs are refused too.
+ * Task 21 reuses this at submission time.
+ */
+export function isForbiddenFeed(url: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return true;
+  }
+  const host = u.hostname.toLowerCase();
+  let path = u.pathname.toLowerCase();
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    // keep the raw path
+  }
+  return path.includes('/feed/private') || host.includes('passport') || path.includes('passport');
+}
 
 const parser = new Parser();
 
@@ -62,7 +89,10 @@ const parser = new Parser();
  */
 export async function readCapped(res: Response, cap: number): Promise<string> {
   const declared = Number(res.headers.get('content-length'));
-  if (Number.isFinite(declared) && declared > cap) throw new Error(`body larger than ${cap} bytes`);
+  if (Number.isFinite(declared) && declared > cap) {
+    await res.body?.cancel().catch(() => {});
+    throw new Error(`body larger than ${cap} bytes`);
+  }
   if (!res.body) return '';
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -113,6 +143,7 @@ async function withTimeout<T>(ms: number, work: (signal: AbortSignal) => Promise
 }
 
 async function fetchFeed(ctx: RunCtx, source: Source, timeoutMs: number): Promise<FeedOutcome> {
+  if (isForbiddenFeed(source.feedUrl!)) return { source, kind: 'refused', reason: REFUSED_REASON };
   try {
     return await withTimeout(timeoutMs, async (signal) => {
       const headers: Record<string, string> = {
@@ -292,6 +323,11 @@ async function takeSubmissions(ctx: RunCtx, t: Tally): Promise<number> {
 }
 
 async function recordOutcome(ctx: RunCtx, o: FeedOutcome): Promise<void> {
+  if (o.kind === 'refused') {
+    // Not a feed failure: fail_streak, ETag and last_ok_at are left as they are.
+    await ctx.log(`fetch refused ${o.source.slug} (${o.source.feedUrl}): ${o.reason}`);
+    return;
+  }
   if (o.kind === 'failed') {
     const [s] = await ctx.db
       .update(sources)
@@ -346,12 +382,14 @@ export async function fetchFeeds(ctx: RunCtx, since: Date, opts: FetchOpts = {})
 
   const outcomes = await pool(chunk, FEED_CONCURRENCY, (s) => fetchFeed(ctx, s, opts.timeoutMs ?? FEED_TIMEOUT_MS));
   const failed: string[] = [];
+  const refused: string[] = [];
   let fetched = 0;
   for (const o of outcomes) {
     if (o.kind === 'ok') await ingest(ctx, candidates(ctx, o.source, o.feed, since), t);
     // Items first, then the source's ETag: a crash in between refetches the feed rather than missing it.
     await recordOutcome(ctx, o);
     if (o.kind === 'failed') failed.push(`${o.source.slug}: ${o.reason}`);
+    else if (o.kind === 'refused') refused.push(`${o.source.slug}: ${o.reason}`);
     else fetched++;
   }
 
@@ -371,6 +409,7 @@ export async function fetchFeeds(ctx: RunCtx, since: Date, opts: FetchOpts = {})
   const parts = [
     `fetch ${fetched} feeds`,
     `${failed.length} failed`,
+    ...(refused.length ? [`${refused.length} refused`] : []),
     `${t.newItems} new`,
     `${t.duplicates} dup`,
     `${t.nearDuplicates} near-dup`,
@@ -379,7 +418,7 @@ export async function fetchFeeds(ctx: RunCtx, since: Date, opts: FetchOpts = {})
   ];
   await ctx.log(parts.join(', '));
   for (const f of failed) await ctx.log(`fetch failed ${f}`);
-  return { fetched, failed, ...t, more };
+  return { fetched, failed, refused, ...t, more };
 }
 
 /** The run's `fetching` step: one chunk per call; stays `fetching` while feeds remain. */

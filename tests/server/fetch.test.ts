@@ -6,14 +6,18 @@ import { items, runs, sources, submissions } from '../../server/db/schema';
 import type { Db } from '../../server/db/client';
 import { fromDbSimhash } from '../../server/db/simhash-codec';
 import { advanceRun, defaultSteps, makeRunCtx, startRun } from '../../server/run';
-import { FEED_UA, fetchFeeds, readCapped } from '../../server/pipeline/fetch';
-import { dedupeItem, fingerprint, type ItemCandidate } from '../../server/pipeline/dedupe';
+import { FEED_UA, fetchFeeds, isForbiddenFeed, readCapped } from '../../server/pipeline/fetch';
+import { MIN_FINGERPRINT_WORDS, dedupeItem, fingerprint, type ItemCandidate } from '../../server/pipeline/dedupe';
 import { hamming, simhash64 } from '../../shared/simhash';
 import { makeTestDb } from '../helpers/db';
 import { fakeLlm } from '../helpers/fake-llm';
 
 const SLOT = new Date('2027-07-01T15:10:00Z'); // LA 08:10; the default window starts 2027-06-24
 const SINCE = new Date('2027-06-24T15:10:00Z');
+const ONBOARDING_TEXT =
+  'We cut onboarding from nine steps to three after watching forty new users stall at the workspace invite screen. Activation rose eleven points in a month. The biggest win was letting people skip the invite step entirely and come back to it later from a checklist, which removed the moment where a new user had to guess who else on their team should join before they had seen the product do anything useful at all.';
+/** A text over MIN_FINGERPRINT_WORDS, distinct per seed. */
+const long = (seed: string) => Array.from({ length: 60 }, (_, i) => `${seed}${i % 9} word${i}`).join(' ');
 const fixture = (f: string) => fs.readFileSync(fileURLToPath(new URL(`../fixtures/feeds/${f}`, import.meta.url)), 'utf8');
 
 let db: Db;
@@ -84,7 +88,7 @@ describe('fetchFeeds', () => {
     expect(onboarding.contentHash).toMatch(/^[0-9a-f]{64}$/);
     expect(onboarding.excerpt).toMatch(/^We cut onboarding from nine steps/);
     expect(fromDbSimhash(onboarding.simhash!)).toBe(
-      simhash64('We cut onboarding from nine steps to three after watching forty new users stall at the workspace invite screen. Activation rose eleven points in a month.'),
+      simhash64(ONBOARDING_TEXT),
     );
 
     expect(await sourceRow(ok.id)).toMatchObject({ failStreak: 0, etag: '"v1"', lastModified: 'Wed, 30 Jun 2027 16:00:00 GMT' });
@@ -206,19 +210,61 @@ describe('fetchFeeds', () => {
     expect(await fetchFeeds(await newRun(fetcher), SINCE)).toMatchObject({ fetched: 0, failed: [], newItems: 0, more: false });
   });
 
-  it('parses Atom feeds too, and marks the same text from another source a duplicate', async () => {
+  it('parses Atom feeds too; two different URLs with the same short description both stay new', async () => {
     await addSource('valid', 'https://valid.example.com/feed');
-    const { fetcher } = fakeFetcher({ 'https://valid.example.com/feed': xml(fixture('valid.xml')) });
-    await fetchFeeds(await newRun(fetcher), SINCE);
     await addSource('atom', 'https://atom.example.com/feed.atom');
-    const f2 = fakeFetcher({ 'https://atom.example.com/feed.atom': xml(fixture('atom.xml')) });
-    await db.update(runs).set({ status: 'done' });
-    const ctx2 = makeRunCtx({ db, llm: fakeLlm({}), fetcher: f2.fetcher, runId: (await db.insert(runs).values({ runKey: 'k2', trigger: 'manual', status: 'fetching', startedAt: SLOT }).returning())[0]!.id, now: SLOT });
-    const r = await fetchFeeds(ctx2, SINCE);
-    expect(r.newItems).toBe(0);
+    const { fetcher } = fakeFetcher({
+      'https://valid.example.com/feed': xml(fixture('valid.xml')),
+      'https://atom.example.com/feed.atom': xml(fixture('atom.xml')),
+    });
+    const r = await fetchFeeds(await newRun(fetcher), SINCE);
+    expect(r).toMatchObject({ fetched: 2, newItems: 3, duplicates: 0, nearDuplicates: 0 });
     const atomItem = (await db.select().from(items).where(eq(items.normalizedUrl, 'https://atom.example.com/blog/search-ranking')))[0]!;
     const pricing = (await db.select().from(items).where(eq(items.normalizedUrl, 'https://valid.example.com/posts/pricing')))[0]!;
-    expect(atomItem).toMatchObject({ status: 'duplicate', dupOf: pricing.id, title: 'Shipping the new search ranking' });
+    // same 16-word description: under MIN_FINGERPRINT_WORDS, so keyed by URL alone
+    expect(atomItem.excerpt).toBe(pricing.excerpt);
+    expect(atomItem).toMatchObject({ status: 'new', dupOf: null, contentHash: null, simhash: null, title: 'Shipping the new search ranking' });
+    expect(pricing).toMatchObject({ status: 'new', dupOf: null, contentHash: null, simhash: null });
+  });
+
+  it('refuses a feed whose path contains /feed/private, without counting it as a failure', async () => {
+    const s = await addSource('priv', 'https://news.example.com/Feed/Private/abc123.xml', { failStreak: 1 });
+    const { fetcher, requests } = fakeFetcher({});
+    const ctx = await newRun(fetcher);
+    const r = await fetchFeeds(ctx, SINCE);
+    expect(requests).toHaveLength(0);
+    expect(r).toMatchObject({ fetched: 0, failed: [], refused: ['priv: refused by platform rule'] });
+    expect((await sourceRow(s.id)).failStreak).toBe(1);
+    const run = (await db.select().from(runs).where(eq(runs.id, ctx.runId)))[0]!;
+    expect(run.log).toMatch(/fetch refused priv .*refused by platform rule/);
+  });
+
+  it('refuses a feed with passport in its host or path, case-insensitive', async () => {
+    const a = await addSource('pp-host', 'https://Passport.example.com/rss');
+    const b = await addSource('pp-path', 'https://example.org/auth/PassPort/feed.xml');
+    const { fetcher, requests } = fakeFetcher({});
+    const r = await fetchFeeds(await newRun(fetcher), SINCE);
+    expect(requests).toHaveLength(0);
+    expect(r.refused.sort()).toEqual(['pp-host: refused by platform rule', 'pp-path: refused by platform rule']);
+    expect(r.failed).toEqual([]);
+    expect((await sourceRow(a.id)).failStreak).toBe(0);
+    expect((await sourceRow(b.id)).failStreak).toBe(0);
+  });
+});
+
+describe('isForbiddenFeed', () => {
+  it('matches /feed/private in the path', () => {
+    expect(isForbiddenFeed('https://x.example.com/feed/private/123')).toBe(true);
+    expect(isForbiddenFeed('https://x.example.com/FEED/PRIVATE')).toBe(true);
+    expect(isForbiddenFeed('https://x.example.com/feed/public')).toBe(false);
+    expect(isForbiddenFeed('https://x.example.com/feed')).toBe(false);
+  });
+
+  it('matches passport in the host or path, any case', () => {
+    expect(isForbiddenFeed('https://passport.example.com/rss')).toBe(true);
+    expect(isForbiddenFeed('https://example.com/PASSPORT/rss')).toBe(true);
+    expect(isForbiddenFeed('https://example.com/rss?next=passport')).toBe(false); // query isn't host or path
+    expect(isForbiddenFeed('https://example.com/rss')).toBe(false);
   });
 });
 
@@ -258,7 +304,7 @@ describe('dedupeItem', () => {
   });
 
   it('same text at two URLs is duplicate with dup_of set', async () => {
-    const text = 'Launching   the new API today. It is FAST and cheap.';
+    const text = `Launching   the new API today. It is FAST and cheap. ${long('api')}`;
     expect(await dedupeItem(db, cand('https://a.example.com/launch', text))).toBe('new');
     expect(await dedupeItem(db, cand('https://mirror.example.net/launch', text.toLowerCase().replace(/\s+/g, ' ')))).toBe('duplicate');
     const [orig] = await db.select().from(items).where(eq(items.normalizedUrl, 'https://a.example.com/launch'));
@@ -285,7 +331,7 @@ describe('dedupeItem', () => {
   });
 
   it('stores the simhash signed through the codec with four 16-bit bands', async () => {
-    await dedupeItem(db, cand('https://a.example.com/s', 'some text that hashes to a value with the top bit maybe set'));
+    await dedupeItem(db, cand('https://a.example.com/s', long('bits')));
     const [r] = await allItems();
     const h = fromDbSimhash(r!.simhash!);
     expect([r!.simhashB0, r!.simhashB1, r!.simhashB2, r!.simhashB3]).toEqual([
@@ -294,9 +340,15 @@ describe('dedupeItem', () => {
     expect(r!.simhash! >= -(1n << 63n) && r!.simhash! < 1n << 63n).toBe(true);
   });
 
-  it('items with no text get a null hash and skip the content checks', async () => {
+  it('items with no text or fewer than MIN_FINGERPRINT_WORDS words get a null hash and skip the content checks', async () => {
+    expect(MIN_FINGERPRINT_WORDS).toBe(50);
+    const short = Array.from({ length: 49 }, (_, i) => `w${i}`).join(' ');
+    expect(fingerprint(short)).toEqual({ contentHash: null, simhash: null });
+    expect(fingerprint(`${short} w49`).contentHash).toMatch(/^[0-9a-f]{64}$/);
     expect(await dedupeItem(db, cand('https://a.example.com/1', null))).toBe('new');
     expect(await dedupeItem(db, cand('https://a.example.com/2', '   '))).toBe('new');
+    expect(await dedupeItem(db, cand('https://a.example.com/3', short))).toBe('new');
+    expect(await dedupeItem(db, cand('https://a.example.com/4', short))).toBe('new');
     const rows = await allItems();
     expect(rows.every((r) => r.contentHash === null && r.simhash === null && r.simhashB0 === null)).toBe(true);
   });

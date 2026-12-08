@@ -17,6 +17,7 @@ import {
   ArrowRight,
 } from '@phosphor-icons/react';
 import { parsePdf } from '../pdf';
+import { sourceHref } from '../source-url';
 import { listJobs, retryJob, sendPdf, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
@@ -123,6 +124,8 @@ export function CompanySheet({ slug, stories, onClose, onOpenStory }: { slug: st
 export function ReaderSheet({ story, onClose }: { story: Story; onClose: () => void }) {
   const src = story.source;
   const [loaded, setLoaded] = useState(false);
+  const href = sourceHref(src.url);
+  const sameOrigin = href !== null && new URL(href).origin === location.origin;
   return (
     <Sheet title={src.title} onClose={onClose} wide>
       <div className="reader-bar">
@@ -132,21 +135,28 @@ export function ReaderSheet({ story, onClose }: { story: Story; onClose: () => v
         </span>
         <time>{fmt(src.date)}</time>
         {src.paywall && src.paywall !== 'free' && <span className="tag">{src.paywall === 'partial' ? 'Partly paywalled' : 'Paywalled'}</span>}
-        <a className="pill" href={src.url} target="_blank" rel="noreferrer">
-          Open original <ArrowSquareOut size={13} aria-hidden="true" />
-        </a>
+        {href && (
+          <a className="pill" href={href} target="_blank" rel="noreferrer">
+            Open original <ArrowSquareOut size={13} aria-hidden="true" />
+          </a>
+        )}
       </div>
-      {src.embedPolicy === 'iframe' ? (
+      {!href ? (
+        <div className="reader-blocked reader-deleted">
+          <WarningCircle size={22} aria-hidden="true" />
+          <p>Source deleted. The quotes in this story are all that is kept.</p>
+        </div>
+      ) : src.embedPolicy === 'iframe' ? (
         <div className="reader-frame">
           {!loaded && <p className="empty">Loading the original…</p>}
-          <iframe src={src.url} title={src.title} onLoad={() => setLoaded(true)} {...(src.url.startsWith('/') ? {} : { sandbox: 'allow-scripts allow-same-origin allow-popups' })} />
+          <iframe src={href} title={src.title} onLoad={() => setLoaded(true)} {...(sameOrigin ? {} : { sandbox: 'allow-scripts allow-same-origin allow-popups' })} />
         </div>
       ) : (
         <div className="reader-blocked">
           <WarningCircle size={22} aria-hidden="true" />
           <p>{src.publisher} doesn't allow its pages inside other apps, so this one opens in your browser. Your place in the feed is saved.</p>
-          <a className="pill pill-solid" href={src.url} target="_blank" rel="noreferrer">
-            Read on {new URL(src.url).hostname.replace('www.', '')} <ArrowSquareOut size={13} aria-hidden="true" />
+          <a className="pill pill-solid" href={href} target="_blank" rel="noreferrer">
+            Read on {new URL(href).hostname.replace('www.', '')} <ArrowSquareOut size={13} aria-hidden="true" />
           </a>
         </div>
       )}

@@ -3,7 +3,9 @@
 //  1. The @vercel/blob client-upload handshake. The app calls
 //     upload(`pdf/${sha256}.pdf`, file, { access: 'private', handleUploadUrl: '/api/pdf' }), which
 //     POSTs { type: 'blob.generate-client-token', payload: { pathname, ... } } here. Owner only;
-//     the token allows only application/pdf, at most 25 MB, at exactly pdf/<sha256>.pdf. The file
+//     the token allows only application/pdf, at most 25 MB, at exactly pdf/<sha256>.pdf, and never
+//     overwrites; a hash that is already stored or has a job in flight gets 409 "already stored"
+//     (the client then just sends the metadata, which answers { duplicate }). The file
 //     then goes straight from the browser to Blob, past Vercel's 4.5 MB request-body limit.
 //     No onUploadCompleted callback is registered (it needs a public callback URL and carries no
 //     file name); the metadata POST below is what starts intake. 'blob.upload-completed' is refused.
@@ -16,7 +18,7 @@ import { z } from 'zod';
 import { requireOwner } from '../../server/auth.js';
 import { error, json } from '../../server/http.js';
 import { withPdfDeps, type PdfDeps } from '../../server/pdf/deps.js';
-import { BLOB_PATH_RE, HASH_RE, intakePdf, PDF_MAX_BYTES, PdfInputError } from '../../server/pdf/intake.js';
+import { BLOB_PATH_RE, HASH_RE, intakePdf, PDF_MAX_BYTES, PdfConflictError, PdfInputError, pdfKnown } from '../../server/pdf/intake.js';
 
 /** Big enough for a base64 file just over the cap, so it gets the clear "over 25 MB" rejection. */
 export const MAX_BODY_BYTES = Math.ceil((PDF_MAX_BYTES * 4) / 3) + 8 * 1024 * 1024;
@@ -56,16 +58,19 @@ export function makePdf(d: Partial<PdfDeps> = {}) {
             const again = await requireOwner(req); // the owner cookie rides on this request
             if (again instanceof Response) throw new PdfInputError('owner only');
             if (!BLOB_PATH_RE.test(pathname)) throw new PdfInputError('pathname must be pdf/<sha256>.pdf');
+            // a stored (ingested) file or one with a job in flight is never re-uploaded or replaced
+            if (await pdfKnown(deps.getDb(), pathname.slice(4, 68))) throw new PdfConflictError('already stored');
             return {
               allowedContentTypes: ['application/pdf'],
               maximumSizeInBytes: PDF_MAX_BYTES,
               addRandomSuffix: false,
-              allowOverwrite: true, // same path = same hash = same bytes
+              allowOverwrite: false, // stored bytes can never be replaced, even by the owner's client
             };
           },
         });
         return json(result);
       } catch (e) {
+        if (e instanceof PdfConflictError) return error(409, e.message);
         return error(400, e instanceof PdfInputError ? e.message : 'could not issue an upload token');
       }
     }

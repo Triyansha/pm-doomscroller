@@ -46,6 +46,20 @@ async function send(bytes: Uint8Array, name = 'notes.pdf') {
   return intakePdf(db, ctx(), { hash, name });
 }
 
+/** A hand-written PDF from object bodies (1-based, in order) with a correct xref. */
+function minimalPdf(objs: string[]): Uint8Array {
+  let out = '%PDF-1.4\n';
+  const off: number[] = [];
+  objs.forEach((b, i) => {
+    off.push(out.length);
+    out += `${i + 1} 0 obj\n${b}\nendobj\n`;
+  });
+  const x = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map((o) => `${String(o).padStart(10, '0')} 00000 n \n`).join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`;
+  return new TextEncoder().encode(out);
+}
+
 describe('extractPdf', () => {
   it('reads title, pages and text from the text fixture', async () => {
     const r = await extractPdf(fixture('text.pdf'));
@@ -62,6 +76,20 @@ describe('extractPdf', () => {
     for (let i = 0; i < 201; i++) doc.addPage([100, 100]);
     const r = await extractPdf(await doc.save());
     expect(r).toEqual({ ok: false, reason: 'over 200 pages' });
+  });
+
+  it('a page that cannot be read rejects the file as "not a readable PDF"', async () => {
+    // the page tree's only kid is a bare number: pdf.js opens the file, then throws on getPage(1)
+    const r = await extractPdf(minimalPdf(['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [42] /Count 1 >>']));
+    expect(r).toEqual({ ok: false, reason: 'not a readable PDF' });
+  });
+
+  it('extraction past its deadline (checked between pages) is "not a readable PDF"', async () => {
+    expect(await extractPdf(fixture('text.pdf'), { deadlineMs: -1 })).toEqual({ ok: false, reason: 'not a readable PDF' });
+    // the clock passes the deadline after the first page
+    let t = 0;
+    const r = await extractPdf(fixture('text.pdf'), { deadlineMs: 60_000, now: () => (t += 40_000) });
+    expect(r).toEqual({ ok: false, reason: 'not a readable PDF' });
   });
 
   it('a file that is not a PDF is rejected', async () => {
@@ -100,6 +128,14 @@ describe('intakePdf', () => {
     expect(blob.files.has(blobPathFor(sha(bytes)))).toBe(false); // a rejected file is not kept
   });
 
+  it('a malformed page is rejected: blob deleted, reason recorded', async () => {
+    const bytes = minimalPdf(['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [42] /Count 1 >>']);
+    expect(await send(bytes)).toEqual({ rejected: 'not a readable PDF' });
+    expect(blob.files.size).toBe(0);
+    const [sub] = await db.select().from(submissions);
+    expect(sub).toMatchObject({ status: 'rejected', reason: 'not a readable PDF' });
+  });
+
   it('pdf intake rejects an encrypted file', async () => {
     const r = await send(fixture('encrypted.pdf'));
     expect(r).toEqual({ rejected: 'password-protected' });
@@ -130,6 +166,34 @@ describe('intakePdf', () => {
     const r = await intakePdf(db, ctx(), { hash: sha(bytes), name: 'x.pdf', bytes: fixture('scanned.pdf') });
     expect(r).toEqual({ rejected: 'file does not match its hash' });
     expect(blob.files.has(blobPathFor(sha(bytes)))).toBe(true);
+  });
+
+  it('stored bytes are never replaced: a put with different bytes is refused and the file route serves the original', async () => {
+    const bytes = fixture('text.pdf');
+    const hash = sha(bytes);
+    await send(bytes);
+    expect(await blob.put(blobPathFor(hash), fixture('scanned.pdf'))).toEqual({ existed: true });
+    // and an inline send of other bytes under the same hash does not touch it either
+    await intakePdf(db, ctx(), { hash, name: 'x.pdf', bytes: fixture('scanned.pdf') });
+    const res = await makePdfFile({ getDb: () => db, blob })(
+      new Request(`${BASE}/api/pdf/${hash}/file`, { headers: ownerHeaders() }),
+    );
+    expect(new Uint8Array(await res.arrayBuffer())).toEqual(bytes);
+  });
+
+  it('an inline file whose blob already exists is accepted after re-hashing the stored bytes', async () => {
+    const bytes = fixture('text.pdf');
+    await blob.put(blobPathFor(sha(bytes)), bytes); // a client upload that never sent its metadata
+    const r = await intakePdf(db, ctx(), { name: 'x.pdf', bytes });
+    expect('job' in r).toBe(true);
+  });
+
+  it('an inline file landing on a stale wrong blob is rejected by the re-hash (and the stale blob is cleared)', async () => {
+    const bytes = fixture('text.pdf');
+    await blob.put(blobPathFor(sha(bytes)), fixture('scanned.pdf'));
+    const r = await intakePdf(db, ctx(), { name: 'x.pdf', bytes });
+    expect(r).toEqual({ rejected: 'file does not match its hash' });
+    expect(blob.files.size).toBe(0);
   });
 
   it('same hash twice is duplicate', async () => {
@@ -239,6 +303,17 @@ describe('POST /api/pdf', () => {
       expect(body.type).toBe('blob.generate-client-token');
       const payload = getPayloadFromClientToken(body.clientToken);
       expect(payload).toMatchObject({ pathname, allowedContentTypes: ['application/pdf'], maximumSizeInBytes: PDF_MAX_BYTES });
+    });
+
+    it('409 "already stored" for a hash that is ingested or has a job in flight; the token never overwrites', async () => {
+      const bytes = fixture('text.pdf');
+      await send(bytes);
+      const res = await post(tokenReq(`pdf/${sha(bytes)}.pdf`));
+      expect(res.status).toBe(409);
+      expect(await res.json()).toEqual({ error: 'already stored' });
+      const fresh = await post(tokenReq(`pdf/${'e'.repeat(64)}.pdf`));
+      const payload = getPayloadFromClientToken(((await fresh.json()) as { clientToken: string }).clientToken);
+      expect(payload.allowOverwrite).toBe(false);
     });
 
     it('refuses a non-owner', async () => {

@@ -30,11 +30,14 @@ import { Diagram, type DEdge, type DNode } from './Diagram';
 import { useStore } from '../store';
 import { SKILL_LABEL } from '../data/skills';
 import { CueBlock, CueIconBadge } from './Cue';
+import { sourceHref } from '../source-url';
 
-function Cite({ cite }: { cite?: { label: string; url: string } }) {
+export function Cite({ cite }: { cite?: { label: string; url: string } }) {
   if (!cite) return null;
+  const href = sourceHref(cite.url);
+  if (!href) return <span className="cite">{cite.label}</span>; // source deleted: a label, not a link
   return (
-    <a className="cite" href={cite.url} target="_blank" rel="noreferrer">
+    <a className="cite" href={href} target="_blank" rel="noreferrer">
       {cite.label}
       <ArrowSquareOut size={12} aria-hidden="true" />
     </a>

@@ -51,7 +51,11 @@ export const sha256Hex = (b: Uint8Array) => createHash('sha256').update(b).diges
 
 /** The four Blob calls this feature needs; production uses vercelBlobStore(), tests an in-memory fake. */
 export interface BlobStore {
-  put(pathname: string, body: Uint8Array): Promise<void>;
+  /**
+   * Stores a new blob. Never overwrites: when the pathname already exists the stored bytes are
+   * kept and `{ existed: true }` is returned (callers re-verify the stored bytes' hash).
+   */
+  put(pathname: string, body: Uint8Array): Promise<{ existed: boolean }>;
   get(pathname: string): Promise<{ stream: ReadableStream<Uint8Array>; size: number; contentType: string } | null>;
   head(pathname: string): Promise<{ size: number; contentType: string } | null>;
   del(pathname: string): Promise<void>;
@@ -62,10 +66,19 @@ export function vercelBlobStore(): BlobStore {
   const lib = () => import('@vercel/blob');
   return {
     async put(pathname, body) {
-      const { put } = await lib();
-      await put(pathname, Buffer.from(body), {
-        access: 'private', contentType: 'application/pdf', addRandomSuffix: false, allowOverwrite: true,
-      });
+      const { put, head } = await lib();
+      try {
+        await put(pathname, Buffer.from(body), {
+          access: 'private', contentType: 'application/pdf', addRandomSuffix: false, allowOverwrite: false,
+        });
+        return { existed: false };
+      } catch (e) {
+        // Blob refuses an existing pathname (allowOverwrite: false) with a bad_request error whose
+        // wording is not part of the API, so confirm by looking: if the blob is there, it existed.
+        const there = await head(pathname).then(() => true, () => false);
+        if (there) return { existed: true };
+        throw e;
+      }
     },
     async get(pathname) {
       const { get } = await lib();
@@ -118,11 +131,23 @@ function loadPdfJs(): Promise<PdfJs> {
 
 const JUNK_TITLE = /^(document|untitled|microsoft word|presentation|slide|print|title)\b/i;
 
-/** Parses `bytes` as an untrusted PDF: size cap, page cap, password check, text-layer check. */
-export async function extractPdf(bytes: Uint8Array): Promise<Extracted> {
+/** Wall-clock budget for one extraction, checked between pages; past it the file is unreadable. */
+export const PDF_EXTRACT_DEADLINE_MS = 60_000;
+
+/**
+ * Parses `bytes` as an untrusted PDF: size cap, page cap, password check, text-layer check, a
+ * 60 s deadline checked between pages, and any error while reading a page → "not a readable PDF".
+ */
+export async function extractPdf(
+  bytes: Uint8Array,
+  opts: { deadlineMs?: number; now?: () => number } = {},
+): Promise<Extracted> {
+  const now = opts.now ?? Date.now;
+  const deadline = now() + (opts.deadlineMs ?? PDF_EXTRACT_DEADLINE_MS);
+  const unreadable = { ok: false, reason: REJECT.unreadable } as const;
   if (bytes.byteLength > PDF_MAX_BYTES) return { ok: false, reason: REJECT.tooBig };
   const head = new TextDecoder('latin1').decode(bytes.subarray(0, 1024));
-  if (!head.includes('%PDF-')) return { ok: false, reason: REJECT.unreadable };
+  if (!head.includes('%PDF-')) return unreadable;
 
   const pdfjs = await loadPdfJs();
   const task = pdfjs.getDocument({
@@ -139,23 +164,29 @@ export async function extractPdf(bytes: Uint8Array): Promise<Extracted> {
       doc = await task.promise;
     } catch (e) {
       const name = (e as { name?: string })?.name;
-      return { ok: false, reason: name === 'PasswordException' ? REJECT.encrypted : REJECT.unreadable };
+      return name === 'PasswordException' ? { ok: false, reason: REJECT.encrypted } : unreadable;
     }
     const pages = doc.numPages;
-    if (pages < 1) return { ok: false, reason: REJECT.unreadable };
+    if (pages < 1 || now() > deadline) return unreadable;
     if (pages > PDF_MAX_PAGES) return { ok: false, reason: REJECT.tooManyPages };
 
     const pageTexts: string[] = [];
     for (let i = 1; i <= pages; i++) {
-      const page = await doc.getPage(i);
-      const content = await page.getTextContent();
-      pageTexts.push(content.items.map((it) => ('str' in it ? it.str : '')).join(' '));
-      page.cleanup();
+      if (now() > deadline) return unreadable;
+      try {
+        const page = await doc.getPage(i);
+        const content = await page.getTextContent();
+        pageTexts.push(content.items.map((it) => ('str' in it ? it.str : '')).join(' '));
+        page.cleanup();
+      } catch {
+        return unreadable; // a malformed page: reject (the caller deletes the blob and logs the reason)
+      }
       if (i === Math.min(pages, PDF_TEXT_CHECK_PAGES)) {
         const early = pageTexts.join(' ').replace(/\s+/g, ' ').trim();
         if (early.length < PDF_MIN_TEXT_CHARS) return { ok: false, reason: REJECT.noText };
       }
     }
+    if (now() > deadline) return unreadable;
     const meta = await doc.getMetadata().catch(() => null);
     const info = (meta?.info ?? {}) as { Title?: unknown; CreationDate?: unknown };
     const rawTitle = typeof info.Title === 'string' ? info.Title.trim() : '';
@@ -227,6 +258,11 @@ export class PdfInputError extends Error {
   override name = 'PdfInputError';
 }
 
+/** Thrown when an upload would land on a file that is already stored (the route answers 409). */
+export class PdfConflictError extends Error {
+  override name = 'PdfConflictError';
+}
+
 /** Job statuses that no longer block a new job (the partial unique index on pdf_jobs agrees). */
 const FINISHED = ['ready', 'failed'];
 const activeJob = (db: Db, hash: string) =>
@@ -285,7 +321,8 @@ export async function intakePdf(db: Db, ctx: IntakeCtx, input: IntakeInput): Pro
     return r;
   }
 
-  // 2. the stored file: size from metadata before downloading
+  // 2. the stored file: size from metadata before downloading. An inline file never replaces a
+  // stored one (put does not overwrite); whatever is stored is re-hashed below.
   if (input.bytes) await ctx.blob.put(path, input.bytes);
   const meta = await ctx.blob.head(path);
   if (!meta) throw new PdfInputError('upload the file first: no blob at pdf/<hash>.pdf');

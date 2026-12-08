@@ -7,8 +7,11 @@ export function memoryBlobStore(): BlobStore & { files: Map<string, Uint8Array>;
   return {
     files,
     deleted,
+    /** Models Vercel Blob with allowOverwrite: false: an existing pathname keeps its bytes. */
     async put(pathname, body) {
+      if (files.has(pathname)) return { existed: true };
       files.set(pathname, new Uint8Array(body));
+      return { existed: false };
     },
     async head(pathname) {
       const f = files.get(pathname);

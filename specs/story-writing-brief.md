@@ -58,7 +58,7 @@ For each competency on the story, include at least one slide that makes the read
 Welcome when they make the idea click: a parallel from another company, a classic case, a book's framework. Keep them short, name the source in the sentence, add a `cite` link to a real page, and never let them be confused with facts about the subject company. Example: "Netflix faced the same fork in 2011 with Qwikster…" with a link.
 
 ## Length
-Let the material decide: 10 (one decision, thin evidence), 20–30 (standard), 40–60 (multi-year arc, several linked decisions, or a dense idea that needs examples to land). Never pad; never cut a mechanism, alternative, piece of evidence or consequence to stay short.
+Length is flexible, 8 to 60 slides (owner, 2026-12-07). Let the material decide: about 10 (one decision, thin evidence), 20–30 (standard), 40–50 (long articles that need detailed explaining), up to 60 (multi-year arc, several linked decisions, or a dense idea that needs examples to land). No gaps between bands. Never pad; never cut a mechanism, alternative, piece of evidence or consequence to stay short.
 
 ## Voice and guardrails
 - Write to me. Natural, specific, a little opinionated. Short sentences. Concrete nouns and numbers.

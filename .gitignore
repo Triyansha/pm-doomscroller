@@ -6,3 +6,5 @@ guide/aced-raw/
 .vercel
 .DS_Store
 prototype/.private/
+.vercel/
+prototype/dist/

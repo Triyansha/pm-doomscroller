@@ -20,7 +20,7 @@
 
 ### Non-goals (v1)
 - Multi-user accounts, social features, sharing feeds with others. (Sharing would also change the reader-mode legal position; see `research/embedding-permissions.md` §3.)
-- Native iOS or Android apps. The PWA is the app.
+- Native iOS or Android apps. The web app in the phone browser is the app (no installable PWA, owner, 2026-12-07).
 - Voice, narration, reels and AI sparring (see §5, Deferred).
 - The Graphiti knowledge graph (see §5 and §7: V2).
 - Full-text republishing of sources. Stories are original commentary with short attributed quotes.
@@ -38,27 +38,21 @@ All metrics are personal: one reader, measured from the `user_events` table (see
 |---|---|---|
 | **Daily return rate** | Days with at least one `slide_done` event ÷ days in the period | ≥ 5 of 7 days |
 | **Cases finished per day** | Stories with every slide done, per active day | ≥ 1 (median) |
-| **Slides per session** | `slide_done` events per session (session = activity with gaps < 10 min) | 15–40. Below 15 means the hook is weak; above 40 every session means the stop cue isn't working |
+| **Slides per session** | `slide_done` events per session (session = activity with gaps < 10 min) | 15–40. Below 15 means the hook is weak; above 40 every session is worth a look in the time statistics |
 | **Debate-ready self-check pass rate** | Of finished stories, the share where I tick all four boxes on the end-of-story self-check: explain / defend alternative / evidence / what changes my mind | ≥ 70% |
 | **Bookmarks revisited** | Bookmarked stories reopened at least 2 days after saving ÷ bookmarks made | ≥ 40% |
 | **Call-it accuracy** (diagnostic, not a target) | Correct `callit` answers ÷ answered | Tracked per competency. A falling rate in one competency triggers the thin-skill boost |
 | **Week-later recall** (manual) | Once a week, pick a story from last week and talk about it for 10 minutes (v1 PRD success signal) | Pass most weeks |
 
-### 2.2 Guardrail: substitute for doomscrolling, don't become another one
+### 2.2 Time in app: measured, not capped (owner, 2026-12-07)
 
-| Guardrail | Definition | Threshold |
-|---|---|---|
-| **Daily time in app** | Sum of active session time per local day | Soft cap **30 minutes** (I can change it in Settings) |
-| **Late-night use** | Sessions starting 23:00–05:00 local | Tracked. No streak credit or XP after 23:00 |
-| **Compulsive reopen** | App opened again within 2 minutes of the stop cue | Tracked weekly. If it's often, the stop cue gets firmer |
+The daily cap, stop card, "One more" link, late-night XP block and compulsive-reopen tracking are dropped (owner, 2026-12-07). Instead, time in app is **measured** and shown in statistics:
+- active minutes today;
+- a 7-day bar chart;
+- average session length;
+- total.
 
-**Daily stop cue (requirement).**
-- When daily active time reaches the cap, or I finish the day's 3rd case, whichever comes first, the next vertical swipe shows a full-screen **stop card** and not another story.
-- The stop card says something like "That's today's good scroll. You finished 3 cases. Tomorrow's 8 a.m. batch is waiting." It offers one line to rehearse from today's best story, a **Done for today** button (closes to a calm end screen) and a small **One more** link.
-- **One more** allows exactly one more story, then shows the stop card again with no second "one more".
-- Streaks count a day as done at **1 finished case**. You never need more than one case to keep a streak. No XP multipliers for long sessions.
-- The cue respects reduced motion and never uses red badges, countdowns or loss-framed copy ("You'll lose your streak!").
-- Prototype: has a "You're caught up" end card. No time cap or stop card yet.
+Streaks still count a day as done at **1 finished case**; no XP multipliers for long sessions. Bookmarks stay story-level. The feed ends with the "You're caught up" card.
 
 ---
 
@@ -72,7 +66,7 @@ Format: **As me, I want … so that …**, then acceptance criteria (AC). "Proto
 - AC1: Vertical scroll snaps to exactly one story per screen (`scroll-snap-type: y mandatory`, `scroll-snap-stop: always`). A fast flick never skips a story.
 - AC2: The story that is ≥ 60% visible is the active story. Only the active story records slide reads.
 - AC3: Overscroll does not trigger browser pull-to-refresh inside the feed (`overscroll-behavior: contain`).
-- AC4: The end of the feed shows the caught-up card (or the stop card, §2.2), never a blank screen.
+- AC4: The end of the feed shows the caught-up card, never a blank screen (stop card dropped, owner, 2026-12-07).
 - Prototype: done (CSS scroll-snap, IntersectionObserver at 0.6).
 
 **F2. Horizontal swipe within a story.** I want to swipe sideways through slides.
@@ -118,7 +112,7 @@ Format: **As me, I want … so that …**, then acceptance criteria (AC). "Proto
 - AC2: Slide 2 is the core-idea `mindmap` (S4).
 - AC3: Every later slide carries one sub-idea: one heading (≤ 10 words), and at most one paragraph (≤ 55 words).
 - AC4: The last slide is always `opinion`.
-- AC5: Length is 10, 20–30 or 40–60 slides, chosen from the triage score (guide §2 thresholds) and the material: 10 for one decision with thin evidence, 20–30 standard, 40–60 for a multi-year arc, several linked decisions, or a dense idea that needs examples. Never padded; never cut a mechanism, alternative, piece of evidence or consequence to stay short.
+- AC5: Length is flexible from 8 to 60 slides, chosen from the triage score (guide §2 thresholds) and the material (owner, 2026-12-07): about 10 for one decision with thin evidence, 20–30 standard, 40–50 for long articles that need detailed explaining, up to 60 for a dense multi-year arc, several linked decisions, or a dense idea that needs examples. No forbidden gaps between bands. Never padded; never cut a mechanism, alternative, piece of evidence or consequence to stay short.
 - AC6: The chain **feature → customer problem → mission → strategy → operating choices** is explicit across slides (guide §4 skeletons).
 - AC7: For each competency tagged on the story, at least one slide makes me *do* the Aced move (story-writing brief, "Train the Aced moves"), preferably a `callit` or `paths` slide.
 - AC8: **Outside examples** (a parallel company, a classic case, a book's framework) are allowed when they make the idea click. The sentence names the source ("Netflix faced the same fork in 2011…"), the slide has a `cite` link to a real page, and the example is never phrased as a fact about the subject company.
@@ -272,8 +266,8 @@ Structural bans (checked by rule, not by string):
 ### 3.8 Memory and sync
 
 **M1.** I want seen stories, completed slides, bookmarks, call-it answers, stances and position to follow me across phone and laptop.
-- AC1: Every interaction is an event (`seen`, `slide_done`, `bookmark` add/remove, `call`, `path_pick`, `stance`, `selfcheck`, `dwell`, `opened_external`, `stop_cue`). Each has a client-generated id, so sending it twice is harmless.
-- AC2: Offline: events queue on the device and flush when it's back online. The feed keeps working on cached stories.
+- AC1: Every interaction is an event (`seen`, `slide_done`, `bookmark` add/remove, `call`, `path_pick`, `stance`, `selfcheck`, `dwell`, `opened_external`; `stop_cue` dropped, owner, 2026-12-07). Each has a client-generated id, so sending it twice is harmless.
+- AC2: Events queue on the device and flush when the connection returns. (No offline feed: no PWA, owner, 2026-12-07.)
 - AC3: Server state (`user_state`) is materialised from events. Sets (seen, done slides, finished) merge by union. Bookmarks, stances and position use last-writer-wins by event time.
 - AC4: A second device picks up the latest state on open and when the app regains focus.
 - AC5: Settings → "Export my data" downloads all events as JSON.
@@ -297,7 +291,7 @@ Structural bans (checked by rule, not by string):
 - AC1: XP: slide read +2, case finished +40, correct call +15, committed call (wrong) +5, stance taken +10. Prototype values; tune later.
 - AC2: Levels: Lurker 0, Note-taker 120, Analyst 350, Debater 700, Strategist 1200, Decision-maker 2000 (from `store.tsx`).
 - AC3: A ring around the streak flame in the top bar shows progress to the next level.
-- AC4: No XP after the stop cue's "one more" story, and no XP between 23:00 and 05:00 (§2.2).
+- AC4: ~~No XP after the stop cue's "one more" story, and no XP between 23:00 and 05:00~~ Dropped (owner, 2026-12-07); see §2.2.
 
 **G2. Streaks.**
 - AC1: A day counts when I finish one case (v1 prototype counts any XP; change to one finished case).
@@ -329,7 +323,7 @@ Structural bans (checked by rule, not by string):
 - AC5: **Log**: the Add-a-source sheet shows every submission with status `queued | duplicate | invalid | ingested | rejected` and a reason. Rejected includes "paywalled, link only" or "robots.txt disallows".
 - AC6: **Pick-up**: the next 08:00 or 18:00 run ingests queued items first, ahead of the triage cutoff (a submitted article is always triaged, and becomes a story if it scores ≥ 10).
 - AC7: **Durable write-back**: each accepted submission is appended to the right Markdown file (`library/publications/<category>.md` under a "User submissions" heading, or `library/companies/<slug>.md` under "Independent coverage to watch") through a commit to the repo via the GitHub contents API. The commit message names the URL and the run key. The Markdown stays the source of truth, so the app can be rebuilt from the repo.
-- AC8: Submitting works offline (queued on device, sent when online).
+- AC8: A submission made without a connection is queued on the device and sent when online.
 - Prototype: AC1, AC3, AC5 (queued/duplicate/invalid) on this device. No server pick-up or write-back.
 
 **U2. Private PDF upload.** From the "+" tab I want to upload a PDF of private or proprietary research (a paid report, an internal deck exported to PDF) so it feeds my stories without ever leaving my account.
@@ -376,10 +370,8 @@ Structural bans (checked by rule, not by string):
 
 ### 3.15 Mobile, PWA and accessibility
 
-**A1. PWA.**
-- AC1: Installable to the home screen (manifest exists: `prototype/public/manifest.webmanifest`); standalone display; safe-area insets respected.
-- AC2: A service worker caches the app shell, logos and the latest 20 stories, so the feed opens offline.
-- AC3: Updates apply on next open, never mid-story.
+**A1. PWA. VOID (owner, 2026-12-07).** No installable/offline PWA: it is a plain web app opened in the phone browser. The existing manifest (`prototype/public/manifest.webmanifest`) stays so it looks right if bookmarked, but no service worker and no offline cache are built. Safe-area insets are still respected.
+- ~~AC1–AC3 (installable, service-worker cache, updates on next open)~~ Void.
 
 **A2. Accessibility: WCAG 2.2 AA.**
 - AC1: Contrast ≥ 4.5:1 for text and ≥ 3:1 for icons and focus rings, in every story theme. Checked automatically per theme in CI.
@@ -389,7 +381,7 @@ Structural bans (checked by rule, not by string):
 - AC5: Screen readers: each story is a region labelled with its first heading; each slide is labelled "n of N: heading"; off-screen slides are `aria-hidden`; the slide counter is a polite live region.
 - AC6: Text resizes to 200% without loss of content (slides scroll vertically inside if needed).
 - AC7: Diagrams have a text equivalent: the mind map lists branches as buttons; the flow has a caption that states the causal chain; screenshots have `alt` plus annotations as a list.
-- AC8: Sign-in doesn't need a cognitive test (SC 3.3.8). Passkey or magic link satisfies this.
+- AC8: ~~Sign-in cognitive test~~ Void: there is no sign-in flow (owner, 2026-12-07).
 - Prototype: skip link, labelled regions, reduced-motion CSS, accessible names on icon buttons. 44 px targets and theme contrast need an audit.
 
 ### 3.16 Aced-course coverage loop
@@ -409,7 +401,7 @@ Structural bans (checked by rule, not by string):
 
 | Slice | Contents | Done when |
 |---|---|---|
-| **v1.0** | F1–F6 (incl. swipe regression F2 AC5–7), S1–S5, E1–E2, L1 (attribution in wording), FT1, R1 (A + C; B for company blogs), C1–C4 (incl. full company page), M1, P1 (AC1–AC6), G1–G7, U1–U2 (URL + private PDF), K1, I1, B1, A1–A2, AC-1, stop cue | 2 weeks of runs with no lint-rejected story reaching me, spend under $25/month, and I've used it on ≥ 10 of 14 days |
+| **v1.0** | F1–F6 (incl. swipe regression F2 AC5–7), S1–S5, E1–E2, L1 (attribution in wording), FT1, R1 (A + C; B for company blogs), C1–C4 (incl. full company page), M1, P1 (AC1–AC6), G1–G7, U1–U2 (URL + private PDF), K1, I1, B1, A1 (void, owner, 2026-12-07), A2, AC-1 | 2 weeks of runs with no lint-rejected story reaching me, spend under $25/month, and I've used it on ≥ 10 of 14 days |
 | v1.1 | Approved wow features (see `specs/wow-features.md`), pgvector personalization | — |
 | v2 | Knowledge graph with Graphiti (§7), then the other deferred items (§5) | Graphiti measured on 20 articles and within the cost estimate |
 
@@ -433,11 +425,11 @@ The full-future budget (narration + STT on Pro hosting) is about $47/month; prem
 
 ## 6. Open decisions
 
-1. Daily cap default: 30 minutes and 3 cases. Change either?
+1. ~~Daily cap default: 30 minutes and 3 cases.~~ Decided: no cap or stop cue; time in app is measured and shown in statistics (owner, 2026-12-07).
 2. Bookmark granularity: story only, or add slide-level (long-press)?
-3. Add `leadership` and `critique` to the `Competency` type?
+3. Add `leadership` and `critique` to the `Competency` type? Decided: yes (plan, 2026-12-07).
 4. Lint strictness on "landscape" and "the post": these also catch innocent uses ("the post-launch period" won't match on word boundary, but "the post office" would). Keep them as hard rejects, or downgrade to warnings?
-5. Length bands: 10 / 20–30 / 40–60 (decided 2026-12-06). Should 10 allow 8–12?
+5. ~~Length bands: 10 / 20–30 / 40–60.~~ Decided: flexible 8–60 slides, chosen by the material, no gaps between bands (owner, 2026-12-06 and 2026-12-07).
 6. Backfill cap: 300 stories, or fewer?
 7. PDF storage: Vercel Blob (private) or a `bytea` column in Postgres? (Neon Free's 1 GB limits the second to roughly 100 reports.)
 8. Graphiti graph DB for v2: Neo4j AuraDB Free (pauses after 3 days idle) or self-hosted FalkorDB?

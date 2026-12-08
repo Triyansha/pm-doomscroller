@@ -1,0 +1,18 @@
+{
+  "name": "pm-doomscroller",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "lint:stories": "tsx tools/lint-stories.ts",
+    "audit": "node tools/audit.mjs",
+    "typecheck": "tsc -p prototype/tsconfig.app.json --noEmit && tsc -p tsconfig.server.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "tsx": "4.19.2",
+    "typescript": "~5.6.2",
+    "vitest": "^2.1.8"
+  }
+}

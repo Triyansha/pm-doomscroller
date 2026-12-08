@@ -9,7 +9,7 @@
 
 | Layer | Choice | Why this, and what it costs |
 |---|---|---|
-| Front end | **Vite + React PWA** (the current `prototype/` grows into it), `vite-plugin-pwa` + Workbox | The prototype already proves the feed (CSS scroll-snap on both axes, ten slide kinds, local store). No rewrite. `vite-plugin-pwa` adds install-to-home-screen and an offline cache [GL §13]. $0. |
+| Front end | **Vite + React web app** (the current `prototype/` grows into it; no service worker, owner, 2026-12-07) | The prototype already proves the feed (CSS scroll-snap on both axes, ten slide kinds, local store). No rewrite. No installable/offline PWA (owner, 2026-12-07). $0. |
 | Hosting | **Vercel Hobby** | Static front end and functions in one deploy. Hobby: $0, 1M function invocations, 4 Active CPU-hours, 100 GB transfer [PR §3a]. Enough for one user. |
 | API | **Vercel Functions** (Node, Fluid compute) | Same repo and deploy. Limit: **300 s** max duration on Hobby [PR §3a], so the pipeline is split into short steps (§4). |
 | Database | **Postgres on Neon Free** + **Drizzle ORM** | Neon Free has **no inactivity pause**: compute scales to zero after 5 minutes idle and wakes on the next query. Supabase Free pauses a project after 1 week of inactivity [PR §3c]. Neon Free gives 1 GB Postgres per project and 100 CU-hours/month; the next tier is pay-as-you-go at $0.106/CU-hour [PR §3c]. Drizzle gives a typed schema, migrations and a pgvector column type [GL §9]. $0. |
@@ -167,7 +167,7 @@ Per `research/embedding-permissions.md` §2 and §4:
 ### 4.6 Generate (Sonnet 5.5, Batch API)
 - **System prompt (cached):** `specs/story-writing-brief.md`, guide §§3, 4, 6, 7, the JSON Schema generated from the zod `Story` schema, the banned-phrase list, the company slug list from the registry. About 3K tokens in the research's estimate [PR §2b]; caching saves about $1/month [PR §2c].
 - **User message:** extracted source text (≤ ~6K tokens), the triage JSON, the matching guide §8 rows for its competencies, and up to 10 candidate `related` stories (id + first heading + subjects).
-- **Output:** a single forced tool call `emit_story` whose `input_schema` is the Story JSON Schema. `max_tokens` capped by length: 10 slides 4K, 20–30 slides 10K, 40–60 slides 20K, which bounds worst-case cost. Memory cues (icon, hook, quote/compare/big) add roughly 30 output tokens per text slide.
+- **Output:** a single forced tool call `emit_story` whose `input_schema` is the Story JSON Schema. `max_tokens` capped by length: about 10 slides 4K, 20–30 slides 10K, 40–60 slides 20K, which bounds worst-case cost. Memory cues (icon, hook, quote/compare/big) add roughly 30 output tokens per text slide.
 - **Batch:** one request per selected item, `custom_id = item_id`.
 - `generator_version` = `{model}@{prompt_sha}/guide@{guide_version}/schema@{schema_version}`, so any story can be traced to the prompt and guide that wrote it, and regenerated when the guide changes.
 
@@ -176,7 +176,7 @@ Per `research/embedding-permissions.md` §2 and §4:
 2. `lintStory(story, sourceText, registry)` — every rule in PRD-v2 §3.3:
    - banned phrases (word-boundary, case-insensitive, quote-normalised) and structural bans (eyebrow lines, middle-dot meta strings, emoji);
    - word limits: slide-1 heading ≤ 9 words and paragraph ≤ 40; later headings ≤ 10 and paragraphs ≤ 55; mind-map center ≤ 10, labels ≤ 4, gists ≤ 18; hooks ≤ 9; flow labels ≤ 5, edge labels ≤ 3; `callit.why` ≤ 45; `opinion.stance` ≤ 35; quotes ≤ 25;
-   - structure: core-idea mind map at slide 2 with 5–7 branches, each with a `gist`, **every `target` exists**; every text slide after slide 1 has `icon` + `hook`, at most one of `quote`/`compare`/`big`; length 10, 20–30 or 40–60; unique slide ids; last slide is `opinion` with 3–4 debate prompts; `callit` has exactly 3 options and exactly 1 correct; timeline 4–7 events; evidence 3–5 items; flow node spacing ≥ 22 units;
+   - structure: core-idea mind map at slide 2 with 5–7 branches, each with a `gist`, **every `target` exists**; every text slide after slide 1 has `icon` + `hook`, at most one of `quote`/`compare`/`big`; length 8–60, chosen by the material (owner, 2026-12-07); unique slide ids; last slide is `opinion` with 3–4 debate prompts; `callit` has exactly 3 options and exactly 1 correct; timeline 4–7 events; evidence 3–5 items; flow node spacing ≥ 22 units;
    - **basis present** on every claim-bearing slide, timeline event and evidence item (hidden metadata; nothing renders it), and **attribution in the wording** matches it: reported text names the source, interpretation starts "My read:" / "Here's the catch:" / "I think", test starts "Try this:" / "To find out" (PRD-v2 L1);
    - outside examples carry a `cite` to a real page and name their source in the sentence;
    - grounding: every `cite`/`source` URL appears in the source item's links or the library Markdown; every number on a `reported` slide appears in the source text;
@@ -266,17 +266,15 @@ score(story) =
 - **Flush:** `POST /api/events` with up to 200 events, on a 5 s debounce, on `visibilitychange` to hidden, and on app open. Workbox Background Sync where the browser supports it; otherwise flush on next open.
 - **Server:** inserts events (`ON CONFLICT (id) DO NOTHING`), then re-materialises `user_state`: sets (seen, done slides, finished, active days) merge by union; bookmarks, stances and position are last-writer-wins by event `ts`; XP is recomputed from events, so it can't double-count.
 - **Read:** `GET /api/state` on open and on focus; `GET /api/feed?since=` returns new published stories.
-- **Prototype migration:** on first sign-in, the `pmds:v1` localStorage blob is converted to synthetic events and uploaded once.
+- **Prototype migration:** on first unlock, the `pmds:v1` localStorage blob is converted to synthetic events and uploaded once.
 
 ---
 
 ## 8. Auth
 
-- Single user. Auth.js in the Vercel Functions, with an allow-list of one email address.
-- Sign-in: **passkey** (WebAuthn) as the default, **email magic link** as recovery. Both avoid a cognitive test (WCAG 2.2 SC 3.3.8).
-- Session: httpOnly, Secure, SameSite=Lax cookie, 90-day rolling.
-- Every `/api/*` route requires the session, except `/api/run` (requires `CRON_SECRET` or a valid QStash signature).
-- Note: Auth.js's main package targets Next.js and v5 is still marked beta [GL §10]. If wiring it into Vite + plain functions is awkward, Clerk's hosted free tier is the fallback [GL §10]. Magic links need an email sender, which hasn't been priced yet.
+- **No sign-in flow (owner, 2026-12-07).** The owner is the only user. Auth.js, Clerk, passkeys and magic links are dropped.
+- Access is guarded by an **owner key**: the owner opens `https://<app>/?key=<OWNER_KEY>` once per browser. `/api/unlock` sets a 1-year httpOnly, Secure, SameSite=Lax cookie (`pmds_owner`, an HMAC of the key) and redirects to `/`.
+- A request without the cookie gets a plain "This is a private app" page. Every `/api/*` route requires the cookie, except `/api/unlock` and `/api/run` (requires `CRON_SECRET` or a valid QStash signature).
 
 ---
 
@@ -366,7 +364,7 @@ Build time, per company in `library/companies/` [LI §1.8]:
 - **Untrusted source text:** sources are data, not instructions. The generator has no tools with side effects, its only output is the schema-validated `emit_story` call, and URLs in the output must pass the grounding check (§4.7).
 - **Reader mode is owner-only.** Extracted text is never served to anyone but the signed-in user and expires after 30 days. If the app ever gets a second user, mode B is turned off for everyone except owner-authorised sources [EP §3].
 - **Iframes:** `sandbox="allow-scripts allow-same-origin allow-popups"` (as in the prototype), and a 4 s load fallback.
-- **App CSP:** `frame-src` limited to iframe-mode sources; scripts from self only. Private PDF routes send `X-Frame-Options: DENY` and `Content-Disposition: inline` only to the authenticated owner.
+- **App CSP:** `frame-src` limited to iframe-mode sources; scripts from self only. Private PDF routes send `X-Frame-Options: DENY` and `Content-Disposition: inline` only to the owner (valid `pmds_owner` cookie).
 
 ---
 
@@ -375,8 +373,8 @@ Build time, per company in `library/companies/` [LI §1.8]:
 1. **Scheduler:** legacy Vercel Cron + guard (this doc), or Vercel Schedules (beta), which provider-research prefers?
 2. **Ready by 08:00, or started at 08:00?** If ready-by, add the 06:00/16:00 LA submit crons (§3.3).
 3. **Repo:** the project folder isn't a git repository yet. Write-back needs a GitHub repo and a fine-grained token. Private repo?
-4. **Auth.js vs Clerk:** Auth.js is free and self-hosted but Next-first; Clerk is quicker to wire into Vite.
-5. **Magic-link email sender:** not yet chosen or priced.
+4. ~~Auth.js vs Clerk~~ Void: no sign-in flow; owner-key cookie (§8) (owner, 2026-12-07).
+5. ~~Magic-link email sender~~ Void for the same reason (owner, 2026-12-07).
 6. **Near-duplicate threshold:** start at Hamming ≤ 3 and tune.
 7. **PDF store:** Vercel Blob private vs Postgres `bytea`.
 8. **V2 graph DB:** Neo4j AuraDB Free vs FalkorDB (§15).

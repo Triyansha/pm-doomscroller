@@ -12,55 +12,56 @@ export type BudgetDecision = {
 export const MONTHLY_CAP = 100;
 export const PER_RUN_CAP = 5;
 
-/**
- * Cost of a run at each ladder level relative to the level-0 estimate.
- * L1: 3 of 5 stories. L2: 3 stories and 10-slide cases on Haiku (~20x cheaper, roughly half the spend).
- * L3: nothing generated.
- */
-type Level = { level: 0 | 1 | 2 | 3; stories: 5 | 3 | 0; model: BudgetDecision['tenSlideModel']; factor: number };
+type Level = { level: 0 | 1 | 2 | 3; stories: 5 | 3 | 0; model: BudgetDecision['tenSlideModel'] };
 const LEVELS: readonly Level[] = [
-  { level: 0, stories: 5, model: MODEL_SONNET, factor: 1 },
-  { level: 1, stories: 3, model: MODEL_SONNET, factor: 3 / 5 },
-  { level: 2, stories: 3, model: MODEL_HAIKU, factor: (3 / 5) * 0.5 },
-  { level: 3, stories: 0, model: MODEL_HAIKU, factor: 0 },
+  { level: 0, stories: 5, model: MODEL_SONNET },
+  { level: 1, stories: 3, model: MODEL_SONNET },
+  { level: 2, stories: 3, model: MODEL_HAIKU },
 ];
 
-/**
- * Step up from level 0 while the month forecast exceeds the cap, recomputing the run estimate at
- * each level. Forecast = spent + this run + (remainingRuns - 1) future runs at the median cost
- * (remainingRuns includes this run; future runs are scaled by the same level factor).
- */
-export function decideBudget(i: {
+export type BudgetInput = {
+  /** Spend so far this LA month. */
   mtd: number;
-  runEstimate: number;
+  /** Estimated cost of THIS run at each level, from prompt token counts plus max_tokens (TD section 9). Level 3 is 0. */
+  estimates: { l0: number; l1: number; l2: number };
+  /** Runs still to come this month, EXCLUDING this run. Each is guarded on its own, so never scaled by level. */
   remainingRuns: number;
   medianRunCost: number;
   cap?: number;
   perRunCap?: number;
-}): BudgetDecision {
+};
+
+/**
+ * Start at level 0 and step up while `forecast(level) > cap || estimates[level] > perRunCap`.
+ * forecast = mtd + levelEstimate + remainingRuns * medianRunCost (TD section 9).
+ * Any no-generation result is level 3, stories 0, generate false.
+ */
+export function decideBudget(i: BudgetInput): BudgetDecision {
   const cap = i.cap ?? MONTHLY_CAP;
   const perRunCap = i.perRunCap ?? PER_RUN_CAP;
-  const future = Math.max(0, i.remainingRuns - 1);
-  let chosen: Level = LEVELS[3]!;
-  let forecast = i.mtd;
+  const future = i.remainingRuns * i.medianRunCost;
+  const est = [i.estimates.l0, i.estimates.l1, i.estimates.l2];
+  let last = '';
   for (const l of LEVELS) {
-    forecast = i.mtd + (i.runEstimate + future * i.medianRunCost) * l.factor;
-    if (forecast <= cap) { chosen = l; break; }
-    if (l.level === 3) chosen = l;
-  }
-  const estimate = i.runEstimate * chosen.factor;
-  let generate = chosen.level < 3;
-  let reason = chosen.level === 0
-    ? `forecast $${forecast.toFixed(2)} within cap $${cap}`
-    : chosen.level === 3
-      ? `forecast exceeds cap $${cap} at every level; generation skipped`
-      : `forecast over cap $${cap}; stepped down to level ${chosen.level}`;
-  if (generate && estimate > perRunCap) {
-    generate = false;
-    reason = `run estimate $${estimate.toFixed(2)} exceeds per-run cap $${perRunCap}`;
+    const e = est[l.level]!;
+    const forecast = i.mtd + e + future;
+    const overMonth = forecast > cap;
+    const overRun = e > perRunCap;
+    if (!overMonth && !overRun) {
+      return {
+        forecast, level: l.level, stories: l.stories, tenSlideModel: l.model, generate: true,
+        reason: l.level === 0
+          ? `monthly forecast $${forecast.toFixed(2)} within $${cap}`
+          : `stepped down to level ${l.level}: forecast $${forecast.toFixed(2)} fits $${cap}`,
+      };
+    }
+    const why: string[] = [];
+    if (overMonth) why.push(`monthly forecast $${forecast.toFixed(2)} over $${cap}`);
+    if (overRun) why.push(`run estimate $${e.toFixed(2)} over $${perRunCap} per-run cap`);
+    last = why.join(' and ');
   }
   return {
-    forecast, level: chosen.level, stories: chosen.stories,
-    tenSlideModel: chosen.model, generate, reason,
+    forecast: i.mtd + future, level: 3, stories: 0, tenSlideModel: MODEL_HAIKU, generate: false,
+    reason: `no generation: ${last}`,
   };
 }

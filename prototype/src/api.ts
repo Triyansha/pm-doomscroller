@@ -1,6 +1,8 @@
-// Fetch helpers. /api/feed is served by the Vercel functions in api/ (owner cookie auth);
-// /api/pdf, /api/stories and /api/ledger by the prototype's PDF pipeline on the Mac's dev server
-// (prototype/server/pdf-pipeline.ts) until Task 24. Every call sends the same-origin cookie.
+// Fetch helpers. Every /api route is a Vercel function in api/ (owner cookie auth; in dev, Vite
+// proxies /api to `vercel dev`). PDF jobs: GET /api/pdf, POST /api/pdf/:hash/retry (Task 24; the
+// job view is shared/pdf-job.ts, which Task 25 wires in). /api/stories and /api/ledger are gone:
+// PDF stories arrive in /api/feed, so those two calls fall back to empty lists. Every call sends
+// the same-origin cookie.
 import type { Story } from './types';
 
 export type JobState = 'queued' | 'reading' | 'writing' | 'checking' | 'ready' | 'failed';

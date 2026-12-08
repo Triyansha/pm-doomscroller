@@ -218,6 +218,8 @@ export function buildUserMessage(
   triage: Pick<Triage, 'length' | 'competencies'> & Record<string, unknown>,
   related: RelatedCandidate[],
   root = '.',
+  /** Source cap; the PDF story job (Task 24) passes a larger one than the feed's MAX_SOURCE_CHARS. */
+  maxSourceChars = MAX_SOURCE_CHARS,
 ): string {
   const plan = lengthPlan(triage.length);
   const ref = {
@@ -241,7 +243,7 @@ export function buildUserMessage(
     'Related candidates (id, first heading, subjects). Use only these ids in `related`:',
     rel.length ? rel.map((r) => `- ${r.id}: ${r.h} [${r.subjects.join(', ')}]`).join('\n') : '(none)',
     '',
-    fenceSource({ title: item.title, publisher: item.publisher, date: item.date, body: item.text.slice(0, MAX_SOURCE_CHARS) }),
+    fenceSource({ title: item.title, publisher: item.publisher, date: item.date, body: item.text.slice(0, maxSourceChars) }),
     SOURCE_RULE,
   ].join('\n');
 }

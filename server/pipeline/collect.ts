@@ -45,7 +45,7 @@ import { dispatchAuditWorkflow } from '../audit-dispatch.js';
 import { BATCH_GIVE_UP_MS, type RunCtx, type RunStatus } from '../run.js';
 import { bumpCounts } from '../counts.js';
 import { lintStory, type LintIssue, type LintReport } from '../../shared/lint.js';
-import { parseStory, type Story } from '../../shared/schema.js';
+import { parseStory, type EmbedPolicy, type Story } from '../../shared/schema.js';
 import { normalizeUrl, urlsIn } from '../../shared/url-normalize.js';
 import {
   buildStoryRequest, generatorVersion, parseTriage, prepareGeneration, sourceTextOf, type GenerationItem,
@@ -76,7 +76,9 @@ export type ValidationCtx = {
   allowedNorm: Set<string>;
   knownStoryIds: Set<string>;
   /** The story's source reference from the item and its source row; overrides the model's. */
-  source: { url: string; publisher: string; date?: string };
+  source: { url: string; publisher: string; date?: string; title?: string; embedPolicy?: EmbedPolicy };
+  /** Marks the story private (built from the owner's PDF, Task 24). */
+  private?: boolean;
 };
 
 /** Validates one model result (header comment, Phase A). */
@@ -89,9 +91,11 @@ export function validateResult(entry: Pick<BatchEntry, 'result' | 'error'> | und
   if (r.toolInput === undefined) return failed({}, [{ rule: 'no-tool-call', text: `no complete emit_story call (stop reason: ${r.stopReason})` }]);
   const p = parseStory(r.toolInput);
   if (!p.ok) return failed(r.toolInput, p.issues.map((text) => ({ rule: 'schema', text })));
+  const { url, publisher, date, title, embedPolicy } = v.source;
   const story: Story = {
     ...p.story,
-    source: { ...p.story.source, url: v.source.url, publisher: v.source.publisher, ...(v.source.date ? { date: v.source.date } : {}) },
+    source: { ...p.story.source, url, publisher, ...(date ? { date } : {}), ...(title ? { title } : {}), ...(embedPolicy ? { embedPolicy } : {}) },
+    ...(v.private ? { private: true } : {}),
   };
   const allowed = new Set(v.allowedUrls);
   for (const u of urlsIn(JSON.stringify(story))) {
@@ -138,24 +142,40 @@ export async function libraryUrls(db: Db): Promise<Set<string>> {
   return out;
 }
 
-async function publishedIds(db: Db): Promise<Set<string>> {
-  const rows = await db.select({ id: sql<string>`${stories.json}->>'id'` }).from(stories).where(eq(stories.status, 'published'));
-  return new Set(rows.map((r) => r.id).filter(Boolean));
+/** Library URLs as written and in normalizeUrl form: the DB's (libraryUrls) plus server/generated/library-urls.json. */
+export type LibraryGrounding = { library: Set<string>; libraryNorm: Set<string> };
+export async function libraryGrounding(db: Db): Promise<LibraryGrounding> {
+  const library = await libraryUrls(db);
+  const libraryNorm = new Set<string>(LIBRARY_URLS);
+  for (const u of library) {
+    const n = normalizeUrl(u);
+    if (n) libraryNorm.add(n);
+  }
+  return { library, libraryNorm };
 }
 
-type Shared = { library: Set<string>; libraryNorm: Set<string>; known: Set<string>; publisher: Map<string, string> };
-
-function validationCtx(item: ItemRow, s: Shared): ValidationCtx {
-  const own = [item.url, ...urlsIn(item.text), ...urlsIn(item.excerpt)];
-  const allowedNorm = new Set(s.libraryNorm);
+/** allowedUrls / allowedNorm for a story: the source's own URLs plus the library. */
+export function allowedUrlsFor(own: readonly string[], lib: LibraryGrounding): Pick<ValidationCtx, 'allowedUrls' | 'allowedNorm'> {
+  const allowedNorm = new Set(lib.libraryNorm);
   for (const u of own) {
     const n = normalizeUrl(u);
     if (n) allowedNorm.add(n);
   }
+  return { allowedUrls: new Set([...own, ...lib.library]), allowedNorm };
+}
+
+/** Ids of published stories (lint's knownStoryIds: `related` may only point at these). */
+export async function publishedIds(db: Db): Promise<Set<string>> {
+  const rows = await db.select({ id: sql<string>`${stories.json}->>'id'` }).from(stories).where(eq(stories.status, 'published'));
+  return new Set(rows.map((r) => r.id).filter(Boolean));
+}
+
+type Shared = LibraryGrounding & { known: Set<string>; publisher: Map<string, string> };
+
+function validationCtx(item: ItemRow, s: Shared): ValidationCtx {
   return {
     sourceText: sourceTextOf(item),
-    allowedUrls: new Set([...own, ...s.library]),
-    allowedNorm,
+    ...allowedUrlsFor([item.url, ...urlsIn(item.text), ...urlsIn(item.excerpt)], s),
     knownStoryIds: s.known,
     source: {
       url: item.url,
@@ -165,7 +185,7 @@ function validationCtx(item: ItemRow, s: Shared): ValidationCtx {
   };
 }
 
-const rulesOf = (r: LintReport) => [...new Set(r.errors.map((e) => e.rule))].join(', ') || 'unknown';
+export const rulesOf = (r: LintReport) => [...new Set(r.errors.map((e) => e.rule))].join(', ') || 'unknown';
 
 /** Story row lint_failed and item skipped, in one transaction. */
 async function discard(db: Db, runId: string, itemId: string, json: unknown, report: LintReport, gv: string): Promise<void> {
@@ -236,14 +256,8 @@ async function collectBatchInto(ctx: RunCtx, out: CollectCounts): Promise<Collec
         .map((r) => [r.itemId!, r]),
     );
   let rows = await rowsNow();
-  const library = await libraryUrls(db);
-  const libraryNorm = new Set<string>(LIBRARY_URLS);
-  for (const u of library) {
-    const n = normalizeUrl(u);
-    if (n) libraryNorm.add(n);
-  }
   const publisher = new Map((await db.select({ id: sources.id, name: sources.name }).from(sources)).map((r) => [r.id, r.name]));
-  const shared: Shared = { library, libraryNorm, known: await publishedIds(db), publisher };
+  const shared: Shared = { ...(await libraryGrounding(db)), known: await publishedIds(db), publisher };
 
   /** Validates one result and writes its ledger row and story row in one transaction. */
   const settle = async (item: ItemRow, entry: BatchEntry | undefined, attempt: 1 | 2, model: GenerationItem['model'], gv: string) => {

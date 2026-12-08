@@ -80,6 +80,9 @@ export const TRIAGE_MAX_TOKENS = 1000;
 export const TRIAGE_TOOL = 'emit_triage';
 const MAX_ATTEMPTS = 2;
 
+/** emit_triage's input schema (also used by the PDF story job's single-item triage, Task 24). */
+export const triageInputSchema = () => zodToJsonSchema(TriageSchema, { $refStrategy: 'none', target: 'jsonSchema7' });
+
 let rubricCache: string | undefined;
 /** Path of the case-study guide under `root` (default: the working directory, the repo root on Vercel). */
 export const GUIDE_PATH = (root: string = process.cwd()) => join(root, 'guide', 'pm-case-study-guide.md');
@@ -138,7 +141,7 @@ async function triageOne(ctx: RunCtx, item: Item, publisher: string, system: str
       system: [{ text: system, cache: true }],
       user: triageUser(item, publisher),
       maxTokens: TRIAGE_MAX_TOKENS,
-      tool: { name: TRIAGE_TOOL, inputSchema: zodToJsonSchema(TriageSchema, { $refStrategy: 'none', target: 'jsonSchema7' }) },
+      tool: { name: TRIAGE_TOOL, inputSchema: triageInputSchema() },
     });
     await recordUsage(ctx.db, { runId: ctx.runId, model: MODEL_HAIKU, kind: 'triage', batch: false, usage: res.usage, requestId: res.requestId });
     if (res.toolInput === undefined) return await set('triage_failed', failure(ctx.runId, prior + 1, `no tool output (stop: ${res.stopReason})`));

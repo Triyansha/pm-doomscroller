@@ -1,6 +1,6 @@
 // Editorial lint for stories: the one gate every story passes before a reader sees it.
-// Used by tools/lint-stories.ts (CI on hand-written stories), the PDF story writer
-// (prototype/server/pdf-pipeline.ts) and, later, the cloud generator pipeline.
+// Used by tools/lint-stories.ts (CI on hand-written stories), the feed generator's collect step
+// (server/pipeline/collect.ts) and the PDF story job (server/pdf/job.ts).
 //
 // Rule ids are fixed strings: the generator prompt and the retry-with-errors flow quote them.
 //   content:   banned, emoji, middot, eyebrow, word-limit, quote-length, attribution, grounding-url, grounding-number

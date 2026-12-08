@@ -1,12 +1,15 @@
 // GET /api/run: Vercel Cron, four UTC schedules (vercel.json), LA-hour guard in startRun (TD §3.1).
 // Starts this slot's run (or resumes an unfinished earlier one), advances it one step at a time
 // until it reaches `submitted` or the 240 s budget is spent, then collects any run whose batch
-// has ended (TD §3.3). The DST twin starts nothing but still resumes and collects.
+// has ended (TD §3.3). The DST twin starts nothing but still resumes and collects. Last, it steps
+// any PDF story job left without a step (server/pdf/job.ts resumeJobs), so a job whose app was
+// closed is never stranded.
 import { requireCron } from '../server/auth.js';
 import { error, json, withDeps, type Deps } from '../server/http.js';
 import { eq } from 'drizzle-orm';
 import { runs } from '../server/db/schema.js';
 import type { Llm } from '../server/llm.js';
+import { resumeJobs } from '../server/pdf/job.js';
 import {
   collectIfEnded, defaultSteps, makeRunCtx, resumableRun, startRun, tryAdvanceRun,
   type RunStatus, type StepRegistry,
@@ -62,6 +65,7 @@ export function makeRun(d: Partial<Deps> = {}, steps: StepRegistry = defaultStep
       return json({ runId, started: !!started, status, steps: n, busy, collected: null, collectDeferred: true });
     }
     const collected = await collectIfEnded({ db, getLlm: () => llm, fetcher: deps.fetcher, now, steps, waitUntil: deps.waitUntil });
+    await resumeJobs({ db, getLlm: () => llm, now: deps.now });
     return json({ runId, started: !!started, status, steps: n, busy, collected });
   };
 }

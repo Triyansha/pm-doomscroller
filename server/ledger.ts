@@ -8,11 +8,12 @@ export type LedgerKind = 'triage' | 'story' | 'retry' | 'backfill' | 'pdf' | 'ho
 /** Price a call, write a cost_ledger row, and return the USD charged (rounded to 4 dp as stored). */
 export async function recordUsage(
   db: Db,
-  r: { runId?: string; model: ModelId; kind: LedgerKind; batch: boolean; usage: Usage; requestId?: string },
+  r: { runId?: string; pdfJobId?: string; model: ModelId; kind: LedgerKind; batch: boolean; usage: Usage; requestId?: string },
 ): Promise<number> {
   const usd = Number(priceUsage(r.model, r.usage, { batch: r.batch }).toFixed(4));
   await db.insert(costLedger).values({
     runId: r.runId,
+    pdfJobId: r.pdfJobId,
     provider: 'anthropic',
     model: r.model,
     kind: r.kind,

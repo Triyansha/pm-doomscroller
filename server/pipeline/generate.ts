@@ -179,7 +179,11 @@ export async function relatedCandidates(db: Db, t: { subjects: string[]; compete
     t.competencies.length ? arrayOverlaps(stories.competencies, t.competencies) : undefined,
   ].filter((c): c is SQL => c !== undefined);
   if (!conds.length) return [];
-  const sameSubject = t.subjects.length ? arrayOverlaps(stories.subjects, t.subjects) : sql`false`;
+  // Without subjects there is no "same subject first" term (Postgres rejects ORDER BY a constant).
+  const order = [
+    ...(t.subjects.length ? [sql`(${arrayOverlaps(stories.subjects, t.subjects)}) desc`] : []),
+    sql`${stories.publishedAt} desc nulls last`,
+  ];
   const rows = await db
     .select({
       id: sql<string>`${stories.json}->>'id'`,
@@ -188,7 +192,7 @@ export async function relatedCandidates(db: Db, t: { subjects: string[]; compete
     })
     .from(stories)
     .where(and(eq(stories.status, 'published'), sql`${stories.json}->>'id' is not null`, or(...conds)))
-    .orderBy(sql`(${sameSubject}) desc`, sql`${stories.publishedAt} desc nulls last`)
+    .orderBy(...order)
     .limit(MAX_RELATED);
   return rows.map((r) => ({ id: r.id, h: r.h ?? '', subjects: r.subjects }));
 }

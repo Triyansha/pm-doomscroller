@@ -17,7 +17,7 @@
 //     { duplicate } or ingests the stored blob after re-hashing it (a mismatch is rejected and the
 //     blob cleared, so the next attempt uploads afresh).
 //  2. Metadata: { hash, name, title?, pages?, text?, pdfDate?, file? } → { job } | { duplicate }
-//     | { rejected }. `text`, `pages` and `title` from the client are ignored: the server
+//     | { rejected }. A new { job } gets its first step kicked at once (server/pdf/job.ts). `text`, `pages` and `title` from the client are ignored: the server
 //     re-extracts from the stored file. `file` (base64) is accepted for small files only (Vercel
 //     caps bodies at 4.5 MB) and is stored privately by the server.
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
@@ -26,6 +26,7 @@ import { requireOwner } from '../../server/auth.js';
 import { error, json } from '../../server/http.js';
 import { withPdfDeps, type PdfDeps } from '../../server/pdf/deps.js';
 import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../shared/pdf-upload.js';
+import { kickStep, latestJobViews, pdfLlm, resumableJobs, tryStepJob } from '../../server/pdf/job.js';
 import { BLOB_PATH_RE, HASH_RE, intakePdf, PDF_MAX_BYTES, PdfConflictError, PdfInputError, pdfKnown } from '../../server/pdf/intake.js';
 
 /** Big enough for a base64 file just over the cap, so it gets the clear "over 25 MB" rejection. */
@@ -99,7 +100,9 @@ export function makePdf(d: Partial<PdfDeps> = {}) {
       bytes = new Uint8Array(Buffer.from(body.data.file, 'base64'));
     }
     try {
-      return json(await intakePdf(deps.getDb(), deps, { hash: body.data.hash, name: body.data.name, pdfDate: body.data.pdfDate, bytes }));
+      const result = await intakePdf(deps.getDb(), deps, { hash: body.data.hash, name: body.data.name, pdfDate: body.data.pdfDate, bytes });
+      if ('job' in result) kickStep(deps, new URL(req.url).origin, result.job.id);
+      return json(result);
     } catch (e) {
       if (e instanceof PdfInputError) return error(400, e.message);
       throw e;
@@ -108,3 +111,34 @@ export function makePdf(d: Partial<PdfDeps> = {}) {
 }
 
 export const POST = makePdf();
+
+/**
+ * GET /api/pdf → { jobs: PdfJobView[] } (shared/pdf-job.ts): the latest job per file, newest
+ * first. The app polls it every 2.5 s while a job is active, so it also resumes, in the
+ * background, any active job whose lease is free (a crashed or never-triggered step), at most
+ * one batch poll per job every BATCH_POLL_MS.
+ */
+export function makePdfList(d: Partial<PdfDeps> = {}) {
+  const deps = withPdfDeps(d);
+  return async function GET(req: Request): Promise<Response> {
+    const auth = await requireOwner(req);
+    if (auth instanceof Response) return auth;
+    const db = deps.getDb();
+    const due = await resumableJobs(db, deps.now());
+    if (due.length) {
+      try {
+        const llm = pdfLlm(deps.getLlm);
+        deps.waitUntil(
+          (async () => {
+            for (const id of due) await tryStepJob({ db, llm, now: deps.now(), log: deps.log }, id).catch((e) => console.error(`pdf job ${id}: resume failed`, e));
+          })(),
+        );
+      } catch (e) {
+        console.error('GET /api/pdf: cannot resume jobs', e);
+      }
+    }
+    return json({ jobs: await latestJobViews(db) });
+  };
+}
+
+export const GET = makePdfList();

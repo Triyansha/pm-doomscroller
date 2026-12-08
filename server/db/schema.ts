@@ -174,6 +174,8 @@ export const costLedger = pgTable('cost_ledger', {
   usd: numeric('usd', { precision: 10, scale: 4 }).notNull(),
   priceVersion: text('price_version'),
   requestId: text('request_id'),
+  /** The PDF story job this call was for (Task 24); pdf_jobs.usd is the sum of its rows. */
+  pdfJobId: uuid('pdf_job_id').references(() => pdfJobs.id),
 });
 
 export const submissions = pgTable('submissions', {
@@ -206,6 +208,10 @@ export const pdfJobs = pgTable(
     storyId: uuid('story_id').references(() => stories.id),
     error: text('error'),
     usd: numeric('usd', { precision: 10, scale: 4 }).notNull().default('0'),
+    /** The current writing pass's Message Batch (Task 24, server/pdf/job.ts). */
+    batchId: text('batch_id'),
+    /** Step state (server/pdf/job.ts JobMeta): plan, submit markers, batch result, lint report. */
+    meta: jsonb('meta'),
     createdAt: ts('created_at').notNull().defaultNow(),
     updatedAt: ts('updated_at').notNull().defaultNow(),
   },

@@ -39,7 +39,7 @@ export function makeRun(d: Partial<Deps> = {}, steps: StepRegistry = defaultStep
     let busy = false;
     if (runId) {
       for (;;) {
-        const ctx = makeRunCtx({ db, llm, fetcher: deps.fetcher, runId, now: deps.now() });
+        const ctx = makeRunCtx({ db, llm, fetcher: deps.fetcher, runId, now: deps.now(), waitUntil: deps.waitUntil });
         const r = await tryAdvanceRun(ctx, steps);
         status = r.status;
         n++;
@@ -61,7 +61,7 @@ export function makeRun(d: Partial<Deps> = {}, steps: StepRegistry = defaultStep
       else console.log('run: collect deferred');
       return json({ runId, started: !!started, status, steps: n, busy, collected: null, collectDeferred: true });
     }
-    const collected = await collectIfEnded({ db, getLlm: () => llm, fetcher: deps.fetcher, now, steps });
+    const collected = await collectIfEnded({ db, getLlm: () => llm, fetcher: deps.fetcher, now, steps, waitUntil: deps.waitUntil });
     return json({ runId, started: !!started, status, steps: n, busy, collected });
   };
 }

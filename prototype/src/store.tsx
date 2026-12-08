@@ -79,7 +79,11 @@ const C = createContext<Ctx | null>(null);
 
 export { normalizeUrl };
 
-export function StoreProvider({ stories, children }: { stories: Story[]; children: ReactNode }) {
+/**
+ * readOnly (audit mode, prototype/src/audit.ts): a blank state that never changes; no events are
+ * queued, nothing is cached or synced, so rendering a story for the layout audit writes nothing.
+ */
+export function StoreProvider({ stories, readOnly = false, children }: { stories: Story[]; readOnly?: boolean; children: ReactNode }) {
   // every story this app has loaded (bundled or feed, plus PDF stories once read): materialize needs
   // their slides to know when a case is finished
   const known = useRef(new Map<string, Story>());
@@ -93,13 +97,14 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
   );
 
   const [view, setView] = useState<UserState>(() => {
+    if (readOnly) return blankUserState();
     const queued = migrateLocalNow().count; // once per browser: pmds:v1 -> events
     const cached = read<UserState>(VIEW_KEY);
     return cached && !queued ? { ...blankUserState(), ...cached } : fold();
   });
   const viewRef = useRef(view);
   const [submissions, setSubmissions] = useState<Submission[]>(
-    () => read<Submission[]>(SUBS_KEY) ?? read<{ submissions?: Submission[] }>(LEGACY_KEY)?.submissions ?? [],
+    () => (readOnly ? [] : (read<Submission[]>(SUBS_KEY) ?? read<{ submissions?: Submission[] }>(LEGACY_KEY)?.submissions ?? [])),
   );
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [firstServerState, setFirstServerState] = useState<UserState | null>(null);
@@ -122,10 +127,15 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
     setView(st);
   }, []);
 
-  useEffect(() => write(VIEW_KEY, view), [view]);
-  useEffect(() => write(SUBS_KEY, submissions), [submissions]);
+  useEffect(() => {
+    if (!readOnly) write(VIEW_KEY, view);
+  }, [view, readOnly]);
+  useEffect(() => {
+    if (!readOnly) write(SUBS_KEY, submissions);
+  }, [submissions, readOnly]);
 
   useEffect(() => {
+    if (readOnly) return;
     const off = onServerState((st) => {
       remote.current = st;
       write(REMOTE_KEY, st);
@@ -138,7 +148,7 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
       off();
       stop();
     };
-  }, [fold, show]);
+  }, [fold, show, readOnly]);
 
   const toast = useCallback((text: string, big = false) => {
     const id = ++tid.current;
@@ -154,6 +164,7 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
   const act = useCallback(
     (events: UserEvent[]) => {
       const prev = viewRef.current;
+      if (readOnly) return { prev, next: prev };
       events.forEach(enqueue);
       const next = fold();
       show(next);
@@ -163,7 +174,7 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
         if (!prev.achievements.includes(a)) setTimeout(() => toast(`Badge: ${BADGES[a] ?? a}`, true), 700);
       return { prev, next };
     },
-    [fold, show, toast],
+    [fold, show, toast, readOnly],
   );
 
   const markSlide = useCallback(
@@ -243,12 +254,13 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
   // Clears this device: unsent events, cached state and submissions. Events already on the server
   // stay (the log is append-only; /api/export has them) and come back on the next pull.
   const reset = useCallback(() => {
+    if (readOnly) return;
     clearOutbox();
     remote.current = null;
     write(REMOTE_KEY, null);
     setSubmissions([]);
     show(fold());
-  }, [fold, show]);
+  }, [fold, show, readOnly]);
 
   const s = useMemo<AppState>(() => ({ ...view, submissions }), [view, submissions]);
   const v = useMemo(

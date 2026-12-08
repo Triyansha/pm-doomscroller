@@ -1,0 +1,78 @@
+name: Audit worker
+# Layout audit before publish (TD §4.7 step 3, Task 19): every pending_audit story is rendered at
+# 390x844 and 360x640 (plus the 200% text pass) by tools/audit.mjs, the same audit CI runs on the
+# hand-written stories, against this commit's build. No issues → published; any vertical overflow,
+# sideways overflow or overlapping diagram node → audit_failed.
+#
+# Triggers: every 20 minutes, and workflow_dispatch, which collectBatch fires through the GitHub
+# API after a collect tick queues stories (server/audit-dispatch.ts).
+# Secrets: APP_URL (deployed base URL, e.g. https://pm-doomscroller.vercel.app) and AUDIT_SECRET
+# (same value as the Vercel env var). The secret reaches the page only through the URL the
+# headless browser opens on localhost; Actions masks it in the logs.
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One audit at a time; a dispatch during a run queues behind it instead of auditing twice.
+concurrency:
+  group: audit-worker
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_URL: ${{ secrets.APP_URL }}
+      AUDIT_SECRET: ${{ secrets.AUDIT_SECRET }}
+    steps:
+      - name: check secrets
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$AUDIT_SECRET" ]; then
+            echo "::error::APP_URL and AUDIT_SECRET repository secrets must be set"; exit 1
+          fi
+      - name: anything pending?
+        id: pending
+        run: |
+          n=$(curl -sf -H "Authorization: Bearer $AUDIT_SECRET" "${APP_URL%/}/api/audit/pending" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).stories.length))')
+          echo "pending stories: $n"
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.pending.outputs.count != '0'
+      - uses: actions/setup-node@v4
+        if: steps.pending.outputs.count != '0'
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            prototype/package-lock.json
+            tools/package-lock.json
+      - if: steps.pending.outputs.count != '0'
+        run: npm ci
+      - if: steps.pending.outputs.count != '0'
+        run: npm ci
+        working-directory: prototype
+      - if: steps.pending.outputs.count != '0'
+        run: npm ci --prefix tools
+      - if: steps.pending.outputs.count != '0'
+        run: npm --prefix prototype run build
+      - name: serve the build (/api proxied to APP_URL)
+        if: steps.pending.outputs.count != '0'
+        env:
+          AUDIT_API_ORIGIN: ${{ secrets.APP_URL }}
+        run: |
+          cd prototype
+          nohup npx vite preview --port 4173 --strictPort > ../preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && exit 0; sleep 1; done
+          cat ../preview.log; exit 1
+      - name: audit and publish
+        if: steps.pending.outputs.count != '0'
+        run: node tools/audit-worker.mjs --local http://localhost:4173/
+      - name: stop the preview server
+        if: always()
+        run: pkill -f "vite preview" || true

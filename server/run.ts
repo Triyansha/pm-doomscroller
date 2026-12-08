@@ -34,6 +34,8 @@ export type RunCtx = {
   log: (line: string) => Promise<void>;
   /** DNS resolver for safeFetch's address checks (server/http.ts); tests inject a fake. Default: the system resolver. */
   lookup?: LookupFn;
+  /** Keeps fire-and-forget work (the audit dispatch) alive after the response (Vercel); absent → awaited inline. */
+  waitUntil?: (p: Promise<unknown>) => void;
 };
 
 /**
@@ -264,6 +266,7 @@ export type CollectOpts = {
   fetcher: typeof fetch;
   now: Date;
   steps?: StepRegistry;
+  waitUntil?: (p: Promise<unknown>) => void;
 };
 
 /**
@@ -295,7 +298,7 @@ export async function collectIfEnded(o: CollectOpts): Promise<{ runId: string; s
   const steps = o.steps ?? defaultSteps;
   const out: { runId: string; status: RunStatus }[] = [];
   for (const { id, status: from, lease } of claimed) {
-    const ctx = makeRunCtx({ db: o.db, llm, fetcher: o.fetcher, runId: id, now: o.now });
+    const ctx = makeRunCtx({ db: o.db, llm, fetcher: o.fetcher, runId: id, now: o.now, waitUntil: o.waitUntil });
     try {
       let status = await runClaimed(ctx, from as ActiveStatus, lease!, steps);
       // submitted → collecting → done in one pass when the batch has ended.

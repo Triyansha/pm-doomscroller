@@ -345,6 +345,58 @@ describe('collectingStep', () => {
     await db.update(runs).set({ batchId: null }).where(eq(runs.id, runId));
     await expect(collectingStep(ctx)).rejects.toThrow(/no batch_id/);
   });
+  describe('audit dispatch hook', () => {
+    const gh: string[] = [];
+    const ghFetch = (async (url: string | URL | Request) => {
+      gh.push(String(url));
+      return new Response(null, { status: 204 });
+    }) as typeof fetch;
+    beforeEach(() => {
+      gh.length = 0;
+      vi.stubEnv('GITHUB_TOKEN', 'ghp_test');
+    });
+
+    it('a tick that produced pending_audit rows dispatches the audit worker once, via waitUntil', async () => {
+      const a = await addItem();
+      const b = await addItem();
+      script[a] = res(valid());
+      script[b] = res(valid());
+      const later: Promise<unknown>[] = [];
+      const c = makeRunCtx({ db, llm, fetcher: ghFetch, runId, now: NOW, waitUntil: (p) => later.push(p) });
+      expect(await collectingStep(c)).toBe('done');
+      expect(later).toHaveLength(1);
+      await Promise.all(later);
+      expect(gh).toEqual(['https://api.github.com/repos/Triyansha/pm-doomscroller/actions/workflows/audit-worker.yml/dispatches']);
+      expect((await runRow()).log).toContain('audit: dispatched audit-worker');
+    });
+
+    it('a tick with no new pending_audit rows does not dispatch', async () => {
+      const a = await addItem();
+      script[a] = res(bad()); // draft → retry batch, nothing passes this tick
+      const c = makeRunCtx({ db, llm, fetcher: ghFetch, runId, now: NOW });
+      expect(await collectingStep(c)).toBe('collecting');
+      expect(gh).toHaveLength(0);
+    });
+
+    it('without GITHUB_TOKEN the tick still succeeds and logs the skip', async () => {
+      vi.stubEnv('GITHUB_TOKEN', '');
+      const a = await addItem();
+      script[a] = res(valid());
+      const c = makeRunCtx({ db, llm, fetcher: ghFetch, runId, now: NOW });
+      expect(await collectingStep(c)).toBe('done');
+      expect(gh).toHaveLength(0);
+      expect((await runRow()).log).toMatch(/audit: dispatch skipped.*GITHUB_TOKEN/);
+    });
+
+    it('a failing dispatch never fails the run', async () => {
+      const a = await addItem();
+      script[a] = res(valid());
+      const boom = (async () => { throw new Error('github down'); }) as typeof fetch;
+      const c = makeRunCtx({ db, llm, fetcher: boom, runId, now: NOW });
+      expect(await collectingStep(c)).toBe('done');
+      expect((await runRow()).log).toContain('github down');
+    });
+  });
   it('is the registered collecting step', () => {
     expect(defaultSteps.collecting).toBe(collectingStep);
   });

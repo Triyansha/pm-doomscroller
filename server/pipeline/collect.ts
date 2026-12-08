@@ -41,6 +41,7 @@ import type { Db } from '../db/client.js';
 import { items, runs, sources, stories } from '../db/schema.js';
 import type { BatchEntry, LlmRequest } from '../llm.js';
 import { recordUsage } from '../ledger.js';
+import { dispatchAuditWorkflow } from '../audit-dispatch.js';
 import { BATCH_GIVE_UP_MS, type RunCtx, type RunStatus } from '../run.js';
 import { lintStory, type LintIssue, type LintReport } from '../../shared/lint.js';
 import { parseStory, type Story } from '../../shared/schema.js';
@@ -337,6 +338,11 @@ export async function collectingStep(ctx: RunCtx): Promise<RunStatus> {
   const c = await collectBatch(ctx);
   if (c.passed || c.retried || c.discarded)
     await ctx.log(`collect: this tick ${c.passed} passed, ${c.retried} sent to the retry batch, ${c.discarded} lint_failed`);
+  if (c.passed) {
+    const dispatch = dispatchAuditWorkflow({ fetcher: ctx.fetcher, log: ctx.log });
+    if (ctx.waitUntil) ctx.waitUntil(dispatch);
+    else await dispatch;
+  }
   const ids = Object.keys((await runState(ctx)).gen);
   if (!ids.length) {
     await ctx.log('collect: no generation in this run');

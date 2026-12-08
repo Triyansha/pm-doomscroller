@@ -38,7 +38,11 @@ function rank(stories: Story[], s: ReturnType<typeof useStore>['s']): Story[] {
   return [...stories].map((st, i) => ({ st, v: score(st) - i * 0.01 })).sort((a, b) => b.v - a.v).map((x) => x.st);
 }
 
-export default function App({ stories, offline = false }: { stories: Story[]; offline?: boolean }) {
+/**
+ * `audit`: the ?audit=<storyId> mode (audit.ts, main.tsx): `stories` is the one pending story from
+ * /api/audit/pending and the app makes no background calls of its own (no /api/stories poll).
+ */
+export default function App({ stories, offline = false, audit = false }: { stories: Story[]; offline?: boolean; audit?: boolean }) {
   const store = useStore();
   const { s, toasts } = store;
   const [ordered] = useState(() => rank(stories, s));
@@ -53,10 +57,11 @@ export default function App({ stories, offline = false }: { stories: Story[]; of
     return list;
   }, [store]);
   useEffect(() => {
+    if (audit) return;
     loadUser();
     const t = setInterval(loadUser, 15000);
     return () => clearInterval(t);
-  }, [loadUser]);
+  }, [loadUser, audit]);
   const allStories = useMemo(() => [...userStories, ...stories], [userStories, stories]);
   const [filter, setFilter] = useState<string | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);

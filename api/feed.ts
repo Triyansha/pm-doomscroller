@@ -23,7 +23,7 @@ export function makeFeed(d: Partial<Deps> = {}) {
     if (sinceRaw && Number.isNaN(since!.getTime())) return error(400, 'since must be an ISO date');
     // TD §3.3: opening the app collects an ended batch, in the background after the response.
     deps.waitUntil(
-      collectIfEnded({ db: deps.getDb(), getLlm: deps.getLlm, fetcher: deps.fetcher, now: deps.now() }).catch((e: unknown) =>
+      collectIfEnded({ db: deps.getDb(), getLlm: deps.getLlm, fetcher: deps.fetcher, now: deps.now(), waitUntil: deps.waitUntil }).catch((e: unknown) =>
         console.error('feed: collectIfEnded failed', e),
       ),
     );

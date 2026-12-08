@@ -461,6 +461,7 @@ describe('extractPending and the triaging step', () => {
 
     expect(await advanceRun(ctx, defaultSteps)).toBe('triaging');
     expect((await itemRow(expired.id)).text).toBeNull();
+    // The articles are identical, so all but one dedupe; that one is triaged (no LLM script: it fails) and the step moves on.
     expect(await advanceRun(ctx, defaultSteps)).toBe('selecting');
     const rows = await db.select().from(items).where(eq(items.sourceId, blog.id));
     expect(rows.filter((r) => r.extractMode === null)).toHaveLength(0);

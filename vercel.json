@@ -3,7 +3,7 @@
   "buildCommand": "npm ci --prefix prototype && npm --prefix prototype run build",
   "outputDirectory": "prototype/dist",
   "functions": {
-    "api/**/*.ts": { "maxDuration": 300 }
+    "api/**/*.ts": { "maxDuration": 300, "includeFiles": "guide/pm-case-study-guide.md" }
   },
   "crons": [
     { "path": "/api/run", "schedule": "0 15 * * *" },

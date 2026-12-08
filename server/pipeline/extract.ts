@@ -24,6 +24,7 @@ import { FEED_UA } from '../ua.js';
 import { MIN_FINGERPRINT_WORDS, TEXT_TTL_MS, refingerprintItem } from './dedupe.js';
 import { platformOf } from './platform.js';
 import { robotsAllows } from './robots.js';
+import { triagePending } from './triage.js';
 import { checkEmbedPolicy, EMBED_RECHECK_MS } from './embed-policy.js';
 
 export { platformOf, type Platform } from './platform.js';
@@ -343,13 +344,13 @@ export async function extractPending(ctx: RunCtx, deps: ExtractDeps = {}): Promi
 
 /**
  * The run's `triaging` step: purge expired text, extract one chunk, and stay `triaging` while
- * items remain to extract. Then triage (Task 15) and move on.
+ * items remain to extract, then triage a chunk (staying triaging while items remain) and move on.
  */
 export async function triageStep(ctx: RunCtx): Promise<RunStatus> {
   const purged = await purgeExpiredText(ctx.db, ctx.now);
   if (purged) await ctx.log(`purged expired text from ${purged} items`);
   const { remaining } = await extractPending(ctx);
   if (remaining > 0) return 'triaging';
-  // Task 15: triage here.
-  return 'selecting';
+  const { remaining: left } = await triagePending(ctx);
+  return left > 0 ? 'triaging' : 'selecting';
 }

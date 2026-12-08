@@ -24,6 +24,8 @@ export interface ParsedPublication {
   embedPolicy: 'iframe' | 'reader' | 'external';
   imageReuse: 'press-kit' | 'credit-only' | 'no' | 'unknown';
   posts: ParsedPost[];
+  /** True for a row of the write-back "User submissions" table (Task 22); the seed gives these origin 'user'. */
+  userSubmitted?: boolean;
 }
 export interface ParseOpts {
   /** File name used in warnings. */
@@ -104,6 +106,36 @@ function imageOf(v: string): ParsedPublication['imageReuse'] {
   return /credit/i.test(v) ? 'credit-only' : 'unknown';
 }
 
+const USER_SUBMISSIONS = /^user submissions$/i;
+const unescapeHtml = (t: string) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const decodeSafe = (t: string) => {
+  try { return decodeURIComponent(t); } catch { return t; }
+};
+const splitCells = (l: string) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+
+/** One row of the "User submissions" table (columns matched by header name, as write-back writes them). */
+function userSubmissionRow(header: string[], cells: string[], warn: (m: string) => void, where: string): ParsedPublication | null {
+  const by = (re: RegExp) => cells[header.findIndex((h) => re.test(h))] ?? '';
+  const link = by(/link|source|name|homepage/).match(/^\[(.*)\]\((\S+)\)$/);
+  const homepage = link ? decodeSafe(link[2]!) : '';
+  if (!link || !homepage.startsWith('https://')) {
+    warn(`${where}: user submission has no parseable https link, skipped: ${cells.join(' | ').slice(0, 80)}`);
+    return null;
+  }
+  const feedCell = decodeSafe(by(/feed|rss/));
+  const pw = by(/paywall/), em = by(/embed/), im = by(/image/);
+  return {
+    name: unescapeHtml(link[1]!).trim() || new URL(homepage).hostname,
+    homepage,
+    ...(feedCell.startsWith('https://') ? { feed: feedCell } : {}),
+    paywall: pw === 'partial' || pw === 'full' || pw === 'none' ? pw : paywallOf(pw),
+    embedPolicy: em === 'iframe' || em === 'reader' || em === 'external' ? em : embedOf(em),
+    imageReuse: im === 'press-kit' || im === 'credit-only' || im === 'no' || im === 'unknown' ? im : imageOf(im),
+    posts: [],
+    userSubmitted: true,
+  };
+}
+
 /** One entry per `## Name` section that has a Field/Value table with a Homepage row. */
 export function parsePublicationFile(md: string, _category: string, opts: ParseOpts = {}): ParsedPublication[] {
   const warn = opts.warn ?? ((m: string) => console.warn(m));
@@ -113,6 +145,8 @@ export function parsePublicationFile(md: string, _category: string, opts: ParseO
   let cur: ParsedPublication | null = null;
   let fields: Record<string, string> = {};
   let inPosts = false;
+  let userMode = false;
+  let userHeader: string[] | null = null;
   const finish = () => {
     if (cur && fields.Homepage !== undefined) {
       const home = firstHttps(fields.Homepage);
@@ -134,7 +168,19 @@ export function parsePublicationFile(md: string, _category: string, opts: ParseO
     const h = line.match(/^## (.+)$/);
     if (h) {
       finish();
+      userMode = USER_SUBMISSIONS.test(h[1]!.trim());
+      userHeader = null;
+      if (userMode) return;
       cur = { name: h[1].trim(), homepage: '', paywall: 'none', embedPolicy: 'external', imageReuse: 'unknown', posts: [] };
+      return;
+    }
+    if (userMode) {
+      if (!line.startsWith('|')) return;
+      const cells = splitCells(line);
+      if (cells.every((c) => /^:?-+:?$/.test(c))) return;
+      if (!userHeader) { userHeader = cells.map((c) => c.toLowerCase()); return; }
+      const r = userSubmissionRow(userHeader, cells, warn, `${file}:${i + 1}`);
+      if (r) result.push(r);
       return;
     }
     if (!cur) return;

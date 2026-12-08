@@ -7,7 +7,7 @@ import { sql } from 'drizzle-orm';
 import { getDb, type Db } from '../server/db/client.js';
 import { items, sources } from '../server/db/schema.js';
 import { parseCompanyFile, parseFrontmatter, parsePublicationFile } from '../server/library/parse.js';
-import { normalizeUrl } from '../shared/url.js';
+import { normalizeUrl, registrableDomain } from '../shared/url.js';
 
 type SourceRow = typeof sources.$inferInsert;
 type ItemRow = Omit<typeof items.$inferInsert, 'sourceId'> & { sourceSlug: string };
@@ -63,11 +63,12 @@ export async function seedSources(
     const category = f.replace('.md', '');
     const rel = `library/publications/${f}`;
     for (const p of parsePublicationFile(fs.readFileSync(path.join(pdir, f), 'utf8'), category, { file: rel, warn })) {
-      let slug = slugify(p.name);
-      if (srcRows.has(slug)) slug = `${slug}-${category}`;
+      // A write-back row is the same registry row the paste created (submit.ts names it user-<registrable domain>).
+      let slug = p.userSubmitted ? `user-${slugify(registrableDomain(p.homepage) || host(p.homepage) || p.name)}` : slugify(p.name);
+      if (!p.userSubmitted && srcRows.has(slug)) slug = `${slug}-${category}`;
       srcRows.set(slug, {
         slug, name: p.name, kind: 'publication', homepageUrl: p.homepage, feedUrl: p.feed ?? null, domain: host(p.homepage),
-        category, paywall: p.paywall, embedPolicy: p.embedPolicy, imageReuse: p.imageReuse, origin: 'library', libraryPath: rel,
+        category, paywall: p.paywall, embedPolicy: p.embedPolicy, imageReuse: p.imageReuse, origin: p.userSubmitted ? 'user' : 'library', libraryPath: rel,
       });
       for (const post of p.posts) {
         addItem({ sourceSlug: slug, kind: 'article', companySlugs: [], url: post.url, title: post.title, publishedAt: toDate(post.date), paywalled: p.paywall === 'full', origin: 'library' }, rel);

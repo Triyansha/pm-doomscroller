@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { seedSources } from '../../tools/seed-sources';
 import { eq } from 'drizzle-orm';
 import { items, runs, sources, stories, submissions } from '../../server/db/schema';
 import { advanceRun, makeRunCtx, startRun, defaultSteps } from '../../server/run';
@@ -103,9 +106,10 @@ describe('writeBack', () => {
     expect(after).toContain('## User submissions');
     expect(after).toContain('| [Pub vc](https://vc.example.com) | https://vc.example.com/feed | none | external | unknown | 2027-07-01 |');
     const warn = () => {};
-    expect(parsePublicationFile(after, 'venture-and-strategy', { warn }).map((p) => p.homepage)).toEqual(
-      parsePublicationFile(before, 'venture-and-strategy', { warn }).map((p) => p.homepage),
-    );
+    expect(parsePublicationFile(after, 'venture-and-strategy', { warn }).map((p) => p.homepage)).toEqual([
+      ...parsePublicationFile(before, 'venture-and-strategy', { warn }).map((p) => p.homepage),
+      'https://vc.example.com',
+    ]);
   });
 
   it('unknown category falls back to newsletters-and-essays', async () => {
@@ -261,14 +265,48 @@ describe('writeBack', () => {
     expect(m[1]).not.toMatch(/[|<>\[\]]/);
     expect(m[1]).toContain('&lt;script&gt;');
     expect(decodeURIComponent(m[2]!)).toBe('https://evil.example.com/a|b(c)\u00a0d');
-    // The section has no Field/Value "Homepage" row, so parsePublicationFile deliberately does not
-    // register it as a source (submissions are already registered at paste time); it must not
-    // break the sources before it, and the file must still parse cleanly.
+    // Round trip: the parser now returns the row as a publication (decoded homepage, display name).
     const warns: string[] = [];
-    const homes = (t: string) => parsePublicationFile(t, 'n', { warn: (w) => warns.push(w) }).map((p) => p.homepage);
-    expect(homes(after)).toEqual(homes(before));
-    expect(homes(after).length).toBeGreaterThan(20);
-    expect(homes(after)).not.toContain('https://evil.example.com/a|b(c)\u00a0d');
+    const parse = (t: string) => parsePublicationFile(t, 'n', { warn: (w) => warns.push(w) });
+    const hostile = 'https://evil.example.com/a|b(c)\u00a0d';
+    expect(parse(after).map((p) => p.homepage)).toEqual([...parse(before).map((p) => p.homepage), hostile]);
+    const got = parse(after).at(-1)!;
+    expect(got).toMatchObject({ homepage: hostile, feed: 'https://evil.example.com/feed', paywall: 'none', embedPolicy: 'external', imageReuse: 'unknown', userSubmitted: true });
+    expect(got.name).not.toMatch(/[|\[\]]/);
+    expect(warns).toEqual([]);
+  });
+
+  it('write-back -> parse -> seedSources: a hostile publication row becomes exactly one source', async () => {
+    const path = 'library/publications/newsletters-and-essays.md';
+    const gh = fakeGithub({ [path]: lib(path) });
+    await pubSubmission({ slug: 'evil', home: 'https://evil.example.com/a|b(c)\u00a0d' });
+    await db.update(sources).set({ name: 'Ev|il <script>alert(1)</script> [x]' }).where(eq(sources.slug, 'evil'));
+    await writeBack(ctx(gh.f), 'k', ENV, gh.f);
+    const root = mkdtempSync(join(tmpdir(), 'wb-'));
+    mkdirSync(join(root, 'library/publications'), { recursive: true });
+    mkdirSync(join(root, 'library/companies'));
+    writeFileSync(join(root, path), gh.store.get(path)!.text);
+    const fresh = await makeTestDb(); // a rebuild from the repo
+    await seedSources(fresh, root, { warn: () => {} });
+    await seedSources(fresh, root, { warn: () => {} }); // idempotent
+    const rows = await fresh.select().from(sources).where(eq(sources.origin, 'user'));
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ slug: 'user-example-com', kind: 'publication', homepageUrl: 'https://evil.example.com/a|b(c)\u00a0d', feedUrl: 'https://evil.example.com/feed', category: 'newsletters-and-essays' });
+    expect(rows[0]!.name).toBe('Ev il <script>alert(1)</script> x');
+  });
+
+  it('write-back -> parse -> seedSources: a coverage bullet becomes a coverage item for its company', async () => {
+    const path = 'library/companies/stripe.md';
+    const gh = fakeGithub({ [path]: lib(path) });
+    await articleSubmission('https://acme.example.com/p/stripe-take', [], { subjects: ['stripe'] });
+    await writeBack(ctx(gh.f), 'k', ENV, gh.f);
+    const root = mkdtempSync(join(tmpdir(), 'wb-'));
+    mkdirSync(join(root, 'library/companies'), { recursive: true });
+    writeFileSync(join(root, path), gh.store.get(path)!.text);
+    const fresh = await makeTestDb();
+    await seedSources(fresh, root, { warn: () => {} });
+    const [it] = await fresh.select().from(items).where(eq(items.normalizedUrl, 'https://acme.example.com/p/stripe-take'));
+    expect(it).toMatchObject({ kind: 'coverage', companySlugs: ['stripe'], title: 'A sharp take on pricing' });
   });
 
   it('urlsIn finds link targets and bare URLs, trimmed, decoded and normalised', () => {

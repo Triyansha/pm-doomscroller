@@ -54,6 +54,24 @@ describe('library parser', () => {
   });
 });
 
+describe('User submissions table', () => {
+  const md = [
+    '# X', '', '## Real', '', '| Field | Value |', '|---|---|', '| Homepage | https://real.example.com |', '',
+    '## User submissions', '', '| Link | Feed | Paywall | Embedding | Image reuse | Added |', '|---|---|---|---|---|---|',
+    '| [A &lt;b&gt;](https://a.example.com/x%28y%29) | https://a.example.com/feed | partial | iframe | credit-only | 2026-12-08 |',
+    '| [Bad](http://insecure.example.com) | Not found | none | external | unknown | 2026-12-08 |',
+    '| [B](https://b.example.com) | Not found | none | external | unknown | 2026-12-08 |', '',
+  ].join('\n');
+  it('returns each row as a publication, skipping non-https links', () => {
+    const warns: string[] = [];
+    const r = parsePublicationFile(md, 'c', { warn: (w) => warns.push(w) });
+    expect(r.map((p) => p.homepage)).toEqual(['https://real.example.com', 'https://a.example.com/x(y)', 'https://b.example.com']);
+    expect(r[1]).toMatchObject({ name: 'A <b>', feed: 'https://a.example.com/feed', paywall: 'partial', embedPolicy: 'iframe', imageReuse: 'credit-only', userSubmitted: true });
+    expect(r[2]!.feed).toBeUndefined();
+    expect(warns).toHaveLength(1);
+  });
+});
+
 describe('seedSources', () => {
   it('seeds the registry and twice leaves counts unchanged', async () => {
     const db = await makeTestDb();

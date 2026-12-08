@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Atom Engineering</title>
+  <link href="https://atom.example.com/"/>
+  <updated>2027-06-30T12:00:00Z</updated>
+  <id>https://atom.example.com/</id>
+  <entry>
+    <title>Shipping the new search ranking</title>
+    <link href="https://atom.example.com/blog/search-ranking"/>
+    <id>tag:atom.example.com,2027:search</id>
+    <updated>2027-06-30T12:00:00Z</updated>
+    <summary>We are moving every team plan from seats to usage so inviting a colleague never costs more.</summary>
+  </entry>
+</feed>

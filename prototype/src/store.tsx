@@ -3,7 +3,7 @@ import type { Story } from './types';
 import { BADGES, LEVELS, XP, levelOf, streakOf } from '../../shared/rules';
 import { blankUserState, materialize, type UserEvent, type UserState } from '../../shared/events';
 import { nextRunLabel } from '../../shared/schedule';
-import { normalizeUrl } from '../../shared/url';
+import { normalizeUrl } from '../../shared/url-normalize';
 import { LEGACY_KEY, clearOutbox, enqueue, migrateLocalNow, newEvent, onServerState, outboxReady, pending, startSync } from './sync';
 
 // State is a fold of events (shared/events.ts). Every action appends a UserEvent to the outbox

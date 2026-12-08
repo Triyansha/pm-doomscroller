@@ -1,0 +1,389 @@
+// Fetch step (TD §4.1): queued article submissions first, then every active source with a feed.
+// Conditional GET (ETag / If-Modified-Since), 10 s timeout, 5 MB cap, 8 feeds in parallel, an
+// honest user agent. A failing feed is isolated: it bumps sources.fail_streak (flagged in the run
+// log from 5 in a row, never disabled) and the run carries on.
+//
+// Work cap per step: at most FEEDS_PER_STEP (48) feeds per call. With 8 in parallel and a 10 s
+// timeout that is 6 waves, so ~60 s in the worst case (every feed hanging). Progress is a cursor
+// (last source id, sources taken in id order) in runs.counts, so the step returns 'fetching' while
+// feeds remain; /api/run's loop runs the next chunk straight away, or the next tick resumes it.
+// Today's registry has 71 feeds: two chunks.
+import Parser from 'rss-parser';
+import { and, asc, eq, gt, inArray, isNotNull, sql } from 'drizzle-orm';
+import { items, runs, sources, submissions } from '../db/schema.js';
+import type { RunCtx, RunStatus } from '../run.js';
+import { normalizeUrl, registrableDomain } from '../../shared/url.js';
+import { dedupeItem, fingerprint, type DedupeResult, type ItemCandidate } from './dedupe.js';
+
+export const FEED_UA = 'PMDoomscroller/1.0 (+https://github.com/Triyansha/pm-doomscroller)';
+export const FEED_TIMEOUT_MS = 10_000;
+export const FEED_MAX_BYTES = 5 * 1024 * 1024;
+export const FEED_CONCURRENCY = 8;
+export const FEEDS_PER_STEP = 48;
+/** fail_streak at which a source is flagged in the run log (TD §12). */
+export const FLAG_STREAK = 5;
+const EXCERPT_CHARS = 300;
+
+export type FetchResult = {
+  /** Feeds fetched successfully this call (a 304 counts). */
+  fetched: number;
+  /** "slug: reason" for each feed that failed this call. */
+  failed: string[];
+  newItems: number;
+  duplicates: number;
+  nearDuplicates: number;
+  /** True when feeds remain for this run beyond this call's cap. */
+  more: boolean;
+};
+export type FetchOpts = { limit?: number; timeoutMs?: number };
+
+/** Run counters kept in runs.counts (merged with other steps' keys). */
+type FetchCounts = {
+  feedsFetched: number;
+  feedsFailed: number;
+  newItems: number;
+  duplicates: number;
+  nearDuplicates: number;
+  submissions: number;
+  fetchCursor: string | null;
+};
+
+type Source = typeof sources.$inferSelect;
+type FeedOutcome =
+  | { source: Source; kind: 'not_modified' }
+  | { source: Source; kind: 'ok'; feed: Parser.Output<Record<string, unknown>>; etag: string | null; lastModified: string | null }
+  | { source: Source; kind: 'failed'; reason: string };
+
+const parser = new Parser();
+
+/**
+ * Body text of `res`, refusing more than `cap` bytes: a declared Content-Length over the cap is
+ * rejected up front, and the stream is cancelled as soon as the running total passes it.
+ */
+export async function readCapped(res: Response, cap: number): Promise<string> {
+  const declared = Number(res.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > cap) throw new Error(`body larger than ${cap} bytes`);
+  if (!res.body) return '';
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > cap) {
+      await reader.cancel().catch(() => {});
+      throw new Error(`body larger than ${cap} bytes`);
+    }
+    chunks.push(value);
+  }
+  const buf = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) {
+    buf.set(c, off);
+    off += c.byteLength;
+  }
+  return decode(buf, res.headers.get('content-type'));
+}
+
+/** Charset from Content-Type, else from the XML declaration, else UTF-8. */
+function decode(buf: Uint8Array, contentType: string | null): string {
+  const head = new TextDecoder('latin1').decode(buf.subarray(0, 200));
+  const label =
+    /charset=["']?([\w-]+)/i.exec(contentType ?? '')?.[1] ?? /<\?xml[^>]*encoding=["']([\w-]+)["']/i.exec(head)?.[1] ?? 'utf-8';
+  try {
+    return new TextDecoder(label).decode(buf);
+  } catch {
+    return new TextDecoder('utf-8').decode(buf);
+  }
+}
+
+/** Runs `work` with an abort signal that fires after `ms`; rejects at the deadline even if `work` ignores the signal. */
+async function withTimeout<T>(ms: number, work: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(new Error(`timed out after ${ms} ms`)), ms);
+  try {
+    return await Promise.race([
+      work(ac.signal),
+      new Promise<never>((_, reject) => ac.signal.addEventListener('abort', () => reject(ac.signal.reason), { once: true })),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchFeed(ctx: RunCtx, source: Source, timeoutMs: number): Promise<FeedOutcome> {
+  try {
+    return await withTimeout(timeoutMs, async (signal) => {
+      const headers: Record<string, string> = {
+        'user-agent': FEED_UA,
+        accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.5',
+      };
+      if (source.etag) headers['if-none-match'] = source.etag;
+      if (source.lastModified) headers['if-modified-since'] = source.lastModified;
+      const res = await ctx.fetcher(source.feedUrl!, { headers, signal, redirect: 'follow' });
+      if (res.status === 304) {
+        await res.body?.cancel().catch(() => {});
+        return { source, kind: 'not_modified' as const };
+      }
+      if (!res.ok) {
+        await res.body?.cancel().catch(() => {});
+        return { source, kind: 'failed' as const, reason: `HTTP ${res.status}` };
+      }
+      const text = await readCapped(res, FEED_MAX_BYTES);
+      const feed = await parser.parseString(text);
+      return { source, kind: 'ok' as const, feed, etag: res.headers.get('etag'), lastModified: res.headers.get('last-modified') };
+    });
+  } catch (e) {
+    return { source, kind: 'failed', reason: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+/** Runs `fn` over `xs` with at most `n` in flight; results keep the input order. */
+async function pool<T, R>(xs: T[], n: number, fn: (x: T) => Promise<R>): Promise<R[]> {
+  const out = new Array<R>(xs.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < xs.length) {
+      const i = next++;
+      out[i] = await fn(xs[i]!);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(n, xs.length) }, worker));
+  return out;
+}
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+/** Plain text of a feed item's HTML content (extraction proper is Task 14). */
+export function htmlToText(html: string): string {
+  return html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e: string) => {
+      if (e[0] === '#') {
+        const cp = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : m;
+      }
+      return ENTITIES[e.toLowerCase()] ?? m;
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+type FeedItem = Parser.Item & Record<string, unknown>;
+const str = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() ? v : undefined);
+
+/** Candidate rows for a feed's items published inside the window (undated items are kept). */
+function candidates(ctx: RunCtx, source: Source, feed: Parser.Output<Record<string, unknown>>, since: Date): ItemCandidate[] {
+  const out: ItemCandidate[] = [];
+  for (const it of feed.items as FeedItem[]) {
+    const url = str(it.link) ?? (str(it.guid)?.startsWith('http') ? it.guid : undefined);
+    const normalizedUrl = url ? normalizeUrl(url) : null;
+    if (!url || !normalizedUrl) continue;
+    const date = str(it.isoDate) ?? str(it.pubDate);
+    const publishedAt = date && !Number.isNaN(new Date(date).getTime()) ? new Date(date) : null;
+    if (publishedAt && publishedAt < since) continue;
+    const html = str(it['content:encoded']) ?? str(it.content) ?? str(it.summary) ?? str(it.contentSnippet) ?? '';
+    const text = htmlToText(html);
+    out.push({
+      sourceId: source.id,
+      kind: 'article',
+      companySlugs: source.companySlug ? [source.companySlug] : [],
+      url: url.trim(),
+      normalizedUrl,
+      title: htmlToText(str(it.title) ?? '') || normalizedUrl,
+      author: str(it.creator) ?? str(it.author) ?? null,
+      publishedAt,
+      fetchedAt: ctx.now,
+      excerpt: text ? text.slice(0, EXCERPT_CHARS) : null,
+      paywalled: source.paywall === 'full',
+      origin: source.origin,
+      ...fingerprint(text),
+    });
+  }
+  return out;
+}
+
+type Tally = { newItems: number; duplicates: number; nearDuplicates: number };
+const bump = (t: Tally, r: DedupeResult) => {
+  if (r === 'new') t.newItems++;
+  else if (r === 'duplicate') t.duplicates++;
+  else t.nearDuplicates++;
+};
+
+/** Inserts a feed's candidates one at a time; URLs already stored are skipped without counting. */
+async function ingest(ctx: RunCtx, cands: ItemCandidate[], t: Tally): Promise<void> {
+  if (!cands.length) return;
+  const known = new Set(
+    (await ctx.db.select({ u: items.normalizedUrl }).from(items).where(inArray(items.normalizedUrl, cands.map((c) => c.normalizedUrl)))).map(
+      (r) => r.u,
+    ),
+  );
+  for (const c of cands) {
+    if (known.has(c.normalizedUrl)) continue;
+    known.add(c.normalizedUrl);
+    bump(t, await dedupeItem(ctx.db, c));
+  }
+}
+
+const slugPart = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** The source a submitted link belongs to: same host first, then same registrable domain, else a new `user` source. */
+async function sourceForUrl(ctx: RunCtx, url: string): Promise<string> {
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  const reg = registrableDomain(url);
+  const rows = await ctx.db.select({ id: sources.id, domain: sources.domain }).from(sources).where(isNotNull(sources.domain));
+  const hit =
+    rows.find((r) => r.domain!.replace(/^www\./, '').toLowerCase() === host) ??
+    rows.find((r) => registrableDomain(`https://${r.domain}`) === reg);
+  if (hit) return hit.id;
+  const slug = `user-${slugPart(reg)}`;
+  await ctx.db
+    .insert(sources)
+    .values({ slug, name: reg, kind: 'publisher', homepageUrl: `https://${reg}`, domain: reg, origin: 'user' })
+    .onConflictDoNothing({ target: sources.slug });
+  const [s] = await ctx.db.select({ id: sources.id }).from(sources).where(eq(sources.slug, slug));
+  return s!.id;
+}
+
+/**
+ * Queued article submissions (Task 21 fills the table) become items before any feed is fetched.
+ * The item has no text yet (extraction, Task 14, fetches the page); the submission moves to
+ * `ingested` (or `duplicate` when the link is already an item, `invalid` when it isn't a URL).
+ */
+async function takeSubmissions(ctx: RunCtx, t: Tally): Promise<number> {
+  const queued = await ctx.db
+    .select()
+    .from(submissions)
+    .where(and(eq(submissions.status, 'queued'), eq(submissions.kind, 'article')))
+    .orderBy(asc(submissions.createdAt));
+  for (const s of queued) {
+    const url = s.normalizedUrl ?? (s.rawUrl ? normalizeUrl(s.rawUrl) : null);
+    if (!url || !normalizeUrl(url)) {
+      await ctx.db.update(submissions).set({ status: 'invalid', reason: 'not an http(s) URL', runId: ctx.runId }).where(eq(submissions.id, s.id));
+      continue;
+    }
+    const [existing] = await ctx.db.select({ id: items.id }).from(items).where(eq(items.normalizedUrl, url));
+    let result: DedupeResult = 'duplicate';
+    if (!existing) {
+      result = await dedupeItem(ctx.db, {
+        sourceId: await sourceForUrl(ctx, url),
+        kind: 'article',
+        url: s.rawUrl?.trim() || url,
+        normalizedUrl: url,
+        title: url,
+        fetchedAt: ctx.now,
+        origin: 'user',
+        ...fingerprint(null),
+      });
+      bump(t, result);
+    }
+    const [row] = await ctx.db.select({ id: items.id }).from(items).where(eq(items.normalizedUrl, url));
+    await ctx.db
+      .update(submissions)
+      .set(
+        existing
+          ? { status: 'duplicate', reason: 'Already in your registry', itemId: row!.id, runId: ctx.runId }
+          : { status: 'ingested', itemId: row!.id, runId: ctx.runId },
+      )
+      .where(eq(submissions.id, s.id));
+  }
+  return queued.length;
+}
+
+async function recordOutcome(ctx: RunCtx, o: FeedOutcome): Promise<void> {
+  if (o.kind === 'failed') {
+    const [s] = await ctx.db
+      .update(sources)
+      .set({ failStreak: sql`${sources.failStreak} + 1` })
+      .where(eq(sources.id, o.source.id))
+      .returning({ failStreak: sources.failStreak });
+    const streak = s?.failStreak ?? 0;
+    if (streak >= FLAG_STREAK) await ctx.log(`fetch: flagged ${o.source.slug}: ${streak} failed runs in a row (${o.reason})`);
+    return;
+  }
+  await ctx.db
+    .update(sources)
+    .set({
+      failStreak: 0,
+      lastOkAt: ctx.now,
+      ...(o.kind === 'ok' ? { etag: o.etag, lastModified: o.lastModified } : {}),
+    })
+    .where(eq(sources.id, o.source.id));
+}
+
+const ZERO: FetchCounts = { feedsFetched: 0, feedsFailed: 0, newItems: 0, duplicates: 0, nearDuplicates: 0, submissions: 0, fetchCursor: null };
+
+/**
+ * One chunk of the fetch step for this run: queued submissions, then up to `limit` feeds after the
+ * run's cursor. Items go through dedupeItem one at a time (fetching is parallel, inserting is not).
+ * Re-running is safe: items are keyed by normalized URL, and a finished chunk's cursor is stored
+ * in runs.counts, so a repeated call in the same run picks up where the last one stopped.
+ */
+export async function fetchFeeds(ctx: RunCtx, since: Date, opts: FetchOpts = {}): Promise<FetchResult> {
+  const limit = opts.limit ?? FEEDS_PER_STEP;
+  const [run] = await ctx.db.select({ counts: runs.counts }).from(runs).where(eq(runs.id, ctx.runId));
+  if (!run) throw new Error(`run ${ctx.runId} not found`);
+  const counts: FetchCounts = { ...ZERO, ...((run.counts as Partial<FetchCounts> | null) ?? {}) };
+
+  const t: Tally = { newItems: 0, duplicates: 0, nearDuplicates: 0 };
+  const subs = await takeSubmissions(ctx, t);
+
+  const batch = await ctx.db
+    .select()
+    .from(sources)
+    .where(
+      and(
+        eq(sources.active, true),
+        isNotNull(sources.feedUrl),
+        counts.fetchCursor ? gt(sources.id, counts.fetchCursor) : undefined,
+      ),
+    )
+    .orderBy(asc(sources.id))
+    .limit(limit + 1);
+  const more = batch.length > limit;
+  const chunk = batch.slice(0, limit);
+
+  const outcomes = await pool(chunk, FEED_CONCURRENCY, (s) => fetchFeed(ctx, s, opts.timeoutMs ?? FEED_TIMEOUT_MS));
+  const failed: string[] = [];
+  let fetched = 0;
+  for (const o of outcomes) {
+    if (o.kind === 'ok') await ingest(ctx, candidates(ctx, o.source, o.feed, since), t);
+    // Items first, then the source's ETag: a crash in between refetches the feed rather than missing it.
+    await recordOutcome(ctx, o);
+    if (o.kind === 'failed') failed.push(`${o.source.slug}: ${o.reason}`);
+    else fetched++;
+  }
+
+  const next: FetchCounts = {
+    feedsFetched: counts.feedsFetched + fetched,
+    feedsFailed: counts.feedsFailed + failed.length,
+    newItems: counts.newItems + t.newItems,
+    duplicates: counts.duplicates + t.duplicates,
+    nearDuplicates: counts.nearDuplicates + t.nearDuplicates,
+    submissions: counts.submissions + subs,
+    fetchCursor: chunk.at(-1)?.id ?? counts.fetchCursor,
+  };
+  await ctx.db
+    .update(runs)
+    .set({ counts: sql`coalesce(${runs.counts}, '{}'::jsonb) || ${JSON.stringify(next)}::jsonb` })
+    .where(eq(runs.id, ctx.runId));
+  const parts = [
+    `fetch ${fetched} feeds`,
+    `${failed.length} failed`,
+    `${t.newItems} new`,
+    `${t.duplicates} dup`,
+    `${t.nearDuplicates} near-dup`,
+    ...(subs ? [`${subs} submissions`] : []),
+    ...(more ? ['more to fetch'] : []),
+  ];
+  await ctx.log(parts.join(', '));
+  for (const f of failed) await ctx.log(`fetch failed ${f}`);
+  return { fetched, failed, ...t, more };
+}
+
+/** The run's `fetching` step: one chunk per call; stays `fetching` while feeds remain. */
+export async function fetchStep(ctx: RunCtx, since: Date): Promise<RunStatus> {
+  const r = await fetchFeeds(ctx, since);
+  return r.more ? 'fetching' : 'triaging';
+}

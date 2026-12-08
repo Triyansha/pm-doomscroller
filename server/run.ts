@@ -8,6 +8,7 @@ import type { Db } from './db/client.js';
 import { runs } from './db/schema.js';
 import type { Llm } from './llm.js';
 import { laSlot } from '../shared/schedule.js';
+import { fetchStep } from './pipeline/fetch.js';
 
 export type RunStatus = 'fetching' | 'triaging' | 'selecting' | 'submitted' | 'collecting' | 'done' | 'failed';
 export type ActiveStatus = Exclude<RunStatus, 'done' | 'failed'>;
@@ -115,10 +116,7 @@ export const waitForBatch: Step = async (ctx) => {
 };
 
 export const defaultSteps: StepRegistry = {
-  fetching: withSince(async (ctx, since) => {
-    await ctx.log(`fetching: step not implemented yet (since ${since.toISOString()})`);
-    return 'triaging';
-  }),
+  fetching: withSince(fetchStep),
   triaging: placeholder('triaging'),
   selecting: placeholder('selecting'),
   submitted: waitForBatch,

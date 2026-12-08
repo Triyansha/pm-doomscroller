@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
-  bigint, boolean, index, integer, jsonb, numeric, pgTable, primaryKey, smallint, text,
+  bigint, boolean, index, integer, jsonb, numeric, pgTable, text,
   timestamp, uniqueIndex, uuid,
 } from 'drizzle-orm/pg-core';
 import type { Story } from '../../shared/schema';
@@ -51,10 +51,10 @@ export const items = pgTable(
     fetchedAt: ts('fetched_at').notNull().defaultNow(),
     contentHash: text('content_hash'),
     simhash: bigint('simhash', { mode: 'bigint' }),
-    simhashB0: smallint('simhash_b0'),
-    simhashB1: smallint('simhash_b1'),
-    simhashB2: smallint('simhash_b2'),
-    simhashB3: smallint('simhash_b3'),
+    simhashB0: integer('simhash_b0'),
+    simhashB1: integer('simhash_b1'),
+    simhashB2: integer('simhash_b2'),
+    simhashB3: integer('simhash_b3'),
     excerpt: text('excerpt'),
     text: text('text'), // nullable, 30-day TTL
     textExpiresAt: ts('text_expires_at'),

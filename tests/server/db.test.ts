@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
+import { fromDbSimhash, toDbSimhash } from '../../server/db/simhash-codec';
 import { getDb } from '../../server/db/client';
 import { items, pdfJobs, runs, sources, userEvents } from '../../server/db/schema';
 import { makeTestDb } from '../helpers/db';
@@ -61,5 +62,41 @@ describe('db schema', () => {
     delete process.env.DATABASE_URL;
     expect(() => getDb()).toThrow(/DATABASE_URL/);
     if (prev) process.env.DATABASE_URL = prev;
+  });
+
+  it('stores simhash band value 65535', async () => {
+    const s = await seedSource();
+    const [r] = await db
+      .insert(items)
+      .values({
+        sourceId: s.id, kind: 'article', url: 'u', normalizedUrl: 'u', title: 'T',
+        simhashB0: 65535, simhashB1: 65535, simhashB2: 0, simhashB3: 40000,
+      })
+      .returning();
+    expect([r.simhashB0, r.simhashB1, r.simhashB3]).toEqual([65535, 65535, 40000]);
+  });
+
+  it('round-trips a simhash with the top bit set', async () => {
+    const s = await seedSource();
+    const h = 0xfedcba9876543210n;
+    const [r] = await db
+      .insert(items)
+      .values({ sourceId: s.id, kind: 'article', url: 'u', normalizedUrl: 'u', title: 'T', simhash: toDbSimhash(h) })
+      .returning();
+    expect(fromDbSimhash(r.simhash!)).toBe(h);
+  });
+
+  it('db.transaction commits and rolls back on throw', async () => {
+    await db.transaction(async (tx) => {
+      await tx.insert(runs).values({ runKey: 'ok', trigger: 'manual', status: 'running' });
+    });
+    await expect(
+      db.transaction(async (tx) => {
+        await tx.insert(runs).values({ runKey: 'bad', trigger: 'manual', status: 'running' });
+        throw new Error('boom');
+      }),
+    ).rejects.toThrow('boom');
+    const keys = (await db.select().from(runs)).map((r) => r.runKey);
+    expect(keys).toEqual(['ok']);
   });
 });

@@ -1,5 +1,5 @@
 {
-  "id": "4da278ae-5fd6-4366-914a-0b2df508544e",
+  "id": "7aac8af2-6b30-41dc-a493-71e902ca8de7",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -203,25 +203,25 @@
         },
         "simhash_b0": {
           "name": "simhash_b0",
-          "type": "smallint",
+          "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
         "simhash_b1": {
           "name": "simhash_b1",
-          "type": "smallint",
+          "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
         "simhash_b2": {
           "name": "simhash_b2",
-          "type": "smallint",
+          "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
         "simhash_b3": {
           "name": "simhash_b3",
-          "type": "smallint",
+          "type": "integer",
           "primaryKey": false,
           "notNull": false
         },

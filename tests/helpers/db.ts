@@ -9,6 +9,5 @@ import type { Db } from '../../server/db/client';
 export async function makeTestDb(): Promise<Db> {
   const db = drizzle(new PGlite(), { schema });
   await migrate(db, { migrationsFolder: fileURLToPath(new URL('../../drizzle', import.meta.url)) });
-  // pglite and neon-http share the query-builder API the server uses
-  return db as unknown as Db;
+  return db;
 }

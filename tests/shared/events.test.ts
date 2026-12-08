@@ -115,6 +115,32 @@ describe('materialize', () => {
     expect(st.time.sessions).toBe(1);
   });
 
+  it('bookmark affinity accrues once per story: on/off/on/off/on gives +1 exactly', () => {
+    const now = new Date(at(10)); // decay over minutes is below the 4 dp rounding
+    const st = materialize(
+      [true, false, true, false, true].map((on, i) => ev('bookmark', at(i), { storyId: 'S', payload: { on } })),
+      opts(now),
+    );
+    expect(st.bookmarks).toEqual(['S']);
+    expect(st.affinity.company.acme).toBeCloseTo(1, 3);
+    expect(st.affinity.skill.pricing).toBeCloseTo(1, 3);
+  });
+
+  it('bookmark affinity accrues once per story: story plus two slide bookmarks gives +1', () => {
+    const now = new Date(at(10));
+    const st = materialize(
+      [
+        ev('bookmark', at(0), { storyId: 'S', payload: { on: true } }),
+        ev('bookmark', at(1), { storyId: 'S', slideId: 's1', payload: { on: true } }),
+        ev('bookmark', at(2), { storyId: 'S', slideId: 's2', payload: { on: true } }),
+      ],
+      opts(now),
+    );
+    expect(st.bookmarks).toEqual(['S#s2', 'S#s1', 'S']);
+    expect(st.affinity.company.acme).toBeCloseTo(1, 3);
+    expect(st.affinity.skill.pricing).toBeCloseTo(1, 3);
+  });
+
   it('affinity halves after 30 days', () => {
     const events = [ev('slide_done', at(0), { storyId: 'S', slideId: 's1' }), ev('bookmark', at(1), { storyId: 'S', payload: { on: true } })];
     const fresh = materialize(events, opts());

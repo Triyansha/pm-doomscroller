@@ -20,7 +20,8 @@ export type UserEventType =
 
 // Payloads read by materialize (everything else is carried but ignored here):
 //   slide_done { idx?: number }               slide index, kept as slidePos[storyId]
-//   bookmark   { on: boolean }                key is storyId, or `${storyId}#${slideId}` with a slideId
+//   bookmark   { on: boolean }                key is storyId, or `${storyId}#${slideId}` with a slideId;
+//                                             affinity +1 once per story, ever
 //   call       { pick: number; correct: boolean }
 //   stance     { stance: 'agree' | 'disagree' }
 //   dwell      { ms: number }                 ts is when the dwell STARTED
@@ -124,6 +125,9 @@ export function materialize(events: UserEvent[], opts: MaterializeOpts): UserSta
   const company: Record<string, number> = {};
   const skill: Record<string, number> = {};
   const dwells: { t: number; ms: number }[] = [];
+  // Bookmarks are story-level for affinity: +1 once per story, the first time any of its bookmark
+  // keys (story or slide) turns on, never again (re-toggling or more slide bookmarks add nothing).
+  const bookmarkAccrued = new Set<string>();
 
   const earn = (n: number, t: number) => {
     if (n <= 0) return;
@@ -179,11 +183,13 @@ export function materialize(events: UserEvent[], opts: MaterializeOpts): UserSta
       case 'bookmark': {
         if (!sid || typeof p.on !== 'boolean') break;
         const key = e.slideId ? `${sid}#${e.slideId}` : sid;
-        const had = st.bookmarks.includes(key);
         st.bookmarks = st.bookmarks.filter((b) => b !== key);
         if (p.on) {
           st.bookmarks.unshift(key);
-          if (!had) bump(sid, AFFINITY.bookmark, t);
+          if (!bookmarkAccrued.has(sid)) {
+            bookmarkAccrued.add(sid);
+            bump(sid, AFFINITY.bookmark, t);
+          }
           if (st.bookmarks.length >= 5) achieve('collector');
         }
         break;

@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const [out, slug = 'netflix', scrollY = '0'] = process.argv.slice(2);
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+await p.goto('http://localhost:5180/', { waitUntil: 'networkidle' });
+await p.click(`.company-chip[aria-label^="Open ${slug === 'netflix' ? 'Netflix' : slug}"]`).catch(async () => { await p.locator('.company-chip').first().click(); });
+await p.waitForTimeout(900);
+await p.evaluate((y) => document.querySelector('.cpage-scroll')?.scrollTo(0, +y), scrollY);
+await p.waitForTimeout(600);
+await p.screenshot({ path: `${out}/company-${slug}-${scrollY}.png` });
+console.log('errors', errs);
+await b.close();

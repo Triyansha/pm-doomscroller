@@ -1,0 +1,70 @@
+# Story-writing brief v2 (used by humans, agents, and the daily generator prompt)
+
+Updated 2026-12-06 after the first prototype review. Changes from v1: the mind map now explains the article's core idea; every text slide carries a memory cue; no Reported / Our read / Test it tags are shown — attribution lives in the wording; stories may run to 50–60 slides; outside examples are welcome; the full Aced course guide is the teaching spine.
+
+You write one PM case story as a TypeScript data file for the PM Doomscroller feed. The reader is a PM who learns visually, has an ADHD brain and loves knowledge loops. The story has to hold attention like a reel and teach like a great post. **Your job is to explain the idea in an engaging way.** After the last slide the reader must be able to **explain the decision, defend a credible alternative, discuss the evidence, and say what would change their mind.**
+
+## Read first
+1. `BRIEF.md` (project rules)
+2. `guide/pm-case-study-guide.md` — all of section 3 (competencies, including every "Aced review adds" and "Signed-in review adds" note), section 4 (architecture), section 7 (debate checklist), and the section 8 rows for this story's competencies. The Aced moves are mandatory teaching material, not background.
+3. `prototype/src/types.ts` (the schema; your file must type-check)
+4. `prototype/src/components/Slides.tsx` (how each slide kind renders)
+5. The fact sheet(s) in `research/articles/` and the current story file if you are revising one.
+
+**Every fact about the subject must come from the fact sheet or a primary source it links. Never invent a number, quote, date or name.**
+
+## Output
+`prototype/src/data/stories/<id>.ts` exporting `export const story: Story = {...}`. Slide ids are short kebab strings, unique within the story.
+
+## Shape
+- **Slide 1** (`text`): one heading (≤ 9 words) + one paragraph (≤ 40 words) stating the central idea. Give it a `hook` and an `icon`.
+- **Slide 2: the core-idea `mindmap`.** The `center` is the article's core idea as a short claim (≤ 10 words), e.g. "Whoever builds your cart owns your intent" — not a topic word like "Agentic commerce". 5–7 branches that together *explain the idea*: what problem it answers, the mechanism, the key evidence, the strongest counter-argument, the decision it forces, what it implies next. Each branch has a `label` (≤ 4 words), a `gist` (≤ 18 words, what that part of the idea says — someone reading only the map should get the argument), a `type`, and a `target` slide that goes deeper. Add 1–2 `links` where branches genuinely relate. A second, later mind map is fine for a big sub-argument.
+- Then one sub-idea per slide. Heading ≤ 10 words. Paragraph ≤ 55 words, usually 25–45. Conversational, direct ("you").
+- Connect the chain explicitly across slides: **feature → customer problem → company mission → broader strategy → operating choices**.
+- Cover reasoning, pros and cons, how the decision evolved, implications, evidence.
+
+## Memory cues (fill the space so it sticks)
+Every `text` slide after the first gets:
+- `icon`: the concept as a picture (choose from `CueIcon` in types.ts; pick the most literal one — a fence for a price fence, a funnel for a funnel).
+- `hook`: the one line to remember, ≤ 9 words, punchy, not a repeat of the heading ("Checkout is the receipt, not the work").
+And where the material supports it, one of:
+- `quote`: a pull quote ≤ 25 words with who said it;
+- `compare`: two numbers side by side (e.g. Lite $4 vs Auto $7 per 1,000 requests);
+- `big` + `bigLabel`: one number that is the point.
+Don't stack all three. Vary them across the story so slides don't look alike.
+
+## No tags: attribution lives in the words
+The app no longer shows "Reported / Our read / Test it" badges. Keep the `basis` field on slides (the pipeline audits it), but **the reader must be able to tell from the sentence itself**:
+- Reported → name the source: "Netflix's engineers say…", "Uber told investors…", "Thompson argues…".
+- Interpretation → start with "My read:" or "Here's the catch:" or "I think…".
+- Proposed test → start with "Try this:" or "To find out, …".
+In `evidence` slides, every item's text must start with its attribution in the same way.
+
+## Visuals must teach (use every one the material supports)
+- `mindmap` (required, slide 2, see above).
+- `timeline` 4–7 events, each with `basis`, `source`, `changed`.
+- `paths` — two credible choices facing the same team. 2–3 bullets per row (≤ 9 words each). `chose` only if the company actually picked one.
+- `flow` — a causal line diagram. 4–8 nodes (label ≤ 5 words), x 10–90, y 10–90, ≥ 22 units apart. `tone: 'accent'` main path, `'warn'` confounder/risk, `dashed` weak links. Edge labels ≤ 3 words.
+- `screenshot` — only real images whose reuse is permitted; otherwise an SVG reconstruction with `reconstruction: true`.
+- `evidence` 3–5 items.
+- `callit` 2–4 per story, placed before the reveal. `why` ≤ 45 words on every option.
+- `metric` — a metric to challenge, with its counter-metric.
+- `opinion` — always last: a concrete stance (≤ 35 words), `mindChange`, 3–4 `debate` prompts.
+
+## Train the Aced moves
+For each competency on the story, include at least one slide that makes the reader *do* the move the course expects — e.g. strategy: the principle filter (2–3 principles from how the company makes money, strike options, defend the survivor), the biggest-threat drill (threat / response / evidence that would prove you wrong), "where it stood before, why now, who wins and loses, what it's testing, what success looks like in a year"; pricing: value metric, willingness to pay, tier fences, cannibalisation; metrics: north star that counts delivered value, a guardrail, "two metrics disagree" with a curveball; growth: the lever tree (traffic, trial start, trial-to-paid, retention) and segment-by-funnel diagnosis; product sense: the MVP prerequisite and the okay/good/great bar; AI product: retrieval choice, evals tied to a business metric, "who presses the button", cost per successful session. Prefer a `callit` or `paths` slide so the reader practises, not just reads.
+
+## Outside examples
+Welcome when they make the idea click: a parallel from another company, a classic case, a book's framework. Keep them short, name the source in the sentence, add a `cite` link to a real page, and never let them be confused with facts about the subject company. Example: "Netflix faced the same fork in 2011 with Qwikster…" with a link.
+
+## Length
+Let the material decide: 10 (one decision, thin evidence), 20–30 (standard), 40–60 (multi-year arc, several linked decisions, or a dense idea that needs examples to land). Never pad; never cut a mechanism, alternative, piece of evidence or consequence to stay short.
+
+## Voice and guardrails
+- Write to me. Natural, specific, a little opinionated. Short sentences. Concrete nouns and numbers.
+- BANNED anywhere: "the article describes", "the author explores", "the post", "in this article", "PM tension", "AI-assisted concept", "a question for product strategy", "delve", "landscape", "game-changer", "in today's fast-paced", "it's important to note". No eyebrow/kicker labels, no stacked headings, no middle-dot-joined meta strings, no emoji.
+- Quotes ≤ 25 words, attributed.
+- Never name the course the teaching moves come from (no "Aced", "Exponent" or "the course") in reader-facing copy. Teach the move in plain words: "pricing the classic way", "a threat drill", "a growth lever tree".
+
+## Check before you hand back
+`cd prototype && npx tsc --noEmit -p tsconfig.app.json` clean, and `tools/node_modules/.bin/tsx tools/lint-stories.ts` passes for your story.

@@ -1,0 +1,215 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { List, Plus, Flame, CurrencyDollar, Funnel, X } from '@phosphor-icons/react';
+import { StoryView, type StoryNav } from './components/StoryView';
+import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, SubmitSheet } from './components/Sheets';
+import { Logo } from './components/Logo';
+import { CompanyPage } from './components/CompanyPage';
+import { STORIES } from './data/stories';
+import { fetchUserStories } from './api';
+import { companyBySlug } from './data/companies';
+import { COST_LEDGER, BUDGET } from './data/cost';
+import { levelOf, streakOf, useStore } from './store';
+import type { Story } from './types';
+
+type Overlay =
+  | { k: 'company'; slug: string }
+  | { k: 'reader'; story: Story }
+  | { k: 'submit' }
+  | { k: 'cost' }
+  | { k: 'profile' }
+  | { k: 'companies' }
+  | null;
+
+// Personalization (prototype): rank once per session so the feed never reshuffles under your thumb.
+// Unfinished > unseen > finished; companies and skills you dwell on rise; your thinnest skill gets a nudge.
+function rank(stories: Story[], s: ReturnType<typeof useStore>['s']): Story[] {
+  const skills = s.affinity.skill;
+  const thin = Object.keys(skills).length ? Object.entries(skills).sort((a, b) => a[1] - b[1])[0]?.[0] : null;
+  const score = (st: Story) => {
+    let v = 0;
+    if (s.doneSlides[st.id]?.length && !s.finished[st.id]) v += 50;
+    if (!s.seenStories[st.id]) v += 20;
+    if (s.finished[st.id]) v -= 40;
+    st.subjects.forEach((c) => (v += Math.min(10, s.affinity.company[c] || 0)));
+    st.competencies.forEach((c) => (v += Math.min(6, (skills[c] || 0) * 0.5)));
+    if (thin && st.competencies.includes(thin as never)) v += 4;
+    return v;
+  };
+  return [...stories].map((st, i) => ({ st, v: score(st) - i * 0.01 })).sort((a, b) => b.v - a.v).map((x) => x.st);
+}
+
+export default function App() {
+  const store = useStore();
+  const { s, toasts } = store;
+  const [ordered] = useState(() => rank(STORIES, s));
+  // stories written from your PDFs (prototype: served by the Mac's dev server); newest first, at the top of the feed
+  const [userStories, setUserStories] = useState<Story[]>([]);
+  const seenUser = useRef<Set<string> | null>(null);
+  const loadUser = useCallback(async () => {
+    const list = (await fetchUserStories()).sort((a, b) => b.id.localeCompare(a.id));
+    if (seenUser.current) list.filter((x) => !seenUser.current!.has(x.id)).forEach((x) => store.notify(`New story from your PDF: ${x.slides[0].h}`));
+    seenUser.current = new Set(list.map((x) => x.id));
+    setUserStories(list);
+    return list;
+  }, [store]);
+  useEffect(() => {
+    loadUser();
+    const t = setInterval(loadUser, 15000);
+    return () => clearInterval(t);
+  }, [loadUser]);
+  const allStories = useMemo(() => [...userStories, ...STORIES], [userStories]);
+  const [filter, setFilter] = useState<string | null>(null);
+  const [overlay, setOverlay] = useState<Overlay>(null);
+  const [active, setActive] = useState<string>(() => s.position?.story && STORIES.some((x) => x.id === s.position!.story) ? s.position.story : ordered[0].id);
+  const feed = useRef<HTMLDivElement>(null);
+  const navs = useRef<Record<string, StoryNav | null>>({});
+  const resumed = useRef(false);
+
+  const visible = useMemo(
+    () => (filter ? [...userStories, ...ordered].filter((x) => x.subjects.includes(filter) || x.mentions?.includes(filter) || x.source.publisherSlug === filter) : [...userStories, ...ordered]),
+    [ordered, filter, userStories],
+  );
+
+  const registerNav = useCallback((id: string, nav: StoryNav | null) => {
+    navs.current[id] = nav;
+  }, []);
+
+  // which story is on screen
+  useEffect(() => {
+    const root = feed.current;
+    if (!root) return;
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setActive((e.target as HTMLElement).dataset.id!)),
+      { root, threshold: 0.6 },
+    );
+    root.querySelectorAll('[data-id]').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [visible]);
+
+  const scrollToStory = useCallback((id: string, smooth = true) => {
+    const el = feed.current?.querySelector(`[data-id="${id}"]`) as HTMLElement | null;
+    if (el && feed.current) feed.current.scrollTo({ top: el.offsetTop, behavior: smooth ? 'smooth' : 'auto' });
+  }, []);
+
+  // resume where you stopped
+  useEffect(() => {
+    if (resumed.current) return;
+    resumed.current = true;
+    if (s.position) requestAnimationFrame(() => scrollToStory(s.position!.story, false));
+  }, [s.position, scrollToStory]);
+
+  const openStory = useCallback(
+    (id: string, slide?: number) => {
+      setOverlay(null);
+      if (filter && !visible.some((x) => x.id === id)) setFilter(null);
+      setTimeout(() => {
+        scrollToStory(id);
+        if (slide !== undefined) setTimeout(() => navs.current[id]?.goTo(slide), 350);
+      }, 60);
+    },
+    [filter, visible, scrollToStory],
+  );
+
+  // keyboard: up/down (or j/k) between stories, left/right (or h/l) within a story
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (overlay || (e.target as HTMLElement).closest('input, textarea, select')) return;
+      const i = visible.findIndex((x) => x.id === active);
+      const k = e.key;
+      if (k === 'ArrowDown' || k === 'j') {
+        e.preventDefault();
+        if (visible[i + 1]) scrollToStory(visible[i + 1].id);
+      } else if (k === 'ArrowUp' || k === 'k') {
+        e.preventDefault();
+        if (visible[i - 1]) scrollToStory(visible[i - 1].id);
+      } else if (k === 'ArrowRight' || k === 'l') {
+        e.preventDefault();
+        navs.current[active]?.next();
+      } else if (k === 'ArrowLeft' || k === 'h') {
+        e.preventDefault();
+        navs.current[active]?.prev();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [overlay, visible, active, scrollToStory]);
+
+  const spend = COST_LEDGER.reduce((a, r) => a + r.usd, 0);
+  const lv = levelOf(s.xp);
+  const streak = streakOf(s.activeDays);
+  const knownUrls = allStories.map((x) => x.source.url);
+  const close = useCallback(() => setOverlay(null), []);
+
+  return (
+    <div className="app">
+      <a href="#feed" className="skip">Skip to feed</a>
+      <header className="bar">
+        <button className="icon-btn" onClick={() => setOverlay({ k: 'companies' })} aria-label="Companies and filters">
+          <List size={20} />
+        </button>
+        <span className="brand">PM Doomscroller</span>
+        {filter && (
+          <button className="chip filter-chip" onClick={() => setFilter(null)} aria-label={`Clear filter: ${companyBySlug(filter)?.name}`}>
+            <Funnel size={12} aria-hidden="true" />
+            <Logo slug={filter} size={14} />
+            <X size={11} weight="bold" aria-hidden="true" />
+          </button>
+        )}
+        <span className="bar-gap" />
+        <button className="bar-stat" onClick={() => setOverlay({ k: 'cost' })} aria-label={`Spend this month: $${spend.toFixed(2)} of $${BUDGET}`}>
+          <CurrencyDollar size={14} weight="bold" aria-hidden="true" />
+          <span>{spend.toFixed(0)}</span>
+          <span className="bar-sub">/{BUDGET}</span>
+        </button>
+        <button className="bar-stat xp" onClick={() => setOverlay({ k: 'profile' })} aria-label={`Progress: ${streak} day streak, ${s.xp} xp, level ${lv.name}`}>
+          <Flame size={14} weight="fill" aria-hidden="true" />
+          <span>{streak}</span>
+          <span className="ring" style={{ ['--p' as string]: lv.pct }} aria-hidden="true" />
+        </button>
+        <button className="icon-btn" onClick={() => setOverlay({ k: 'submit' })} aria-label="Add an article or publication">
+          <Plus size={20} />
+        </button>
+      </header>
+
+      <main id="feed" className="feed" ref={feed} tabIndex={-1}>
+        {visible.map((st) => (
+          <div className="feed-item" data-id={st.id} key={st.id}>
+            <StoryView
+              story={st}
+              active={active === st.id && !overlay}
+              initialSlide={s.slidePos[st.id] || 0}
+              onCompany={(slug) => setOverlay({ k: 'company', slug })}
+              onRead={(story) => setOverlay({ k: 'reader', story })}
+              registerNav={registerNav}
+              openStory={(id) => openStory(id, 0)}
+              titleOf={(id) => allStories.find((x) => x.id === id)?.slides[0].h || null}
+            />
+          </div>
+        ))}
+        <div className="feed-end feed-item">
+          <p>You're caught up. New stories land at 8 a.m. and 6 p.m. Pacific.</p>
+          <button className="pill" onClick={() => setOverlay({ k: 'submit' })}>
+            Add a source for the next run
+          </button>
+        </div>
+      </main>
+
+      <div className="toasts" aria-live="polite">
+        {toasts.map((t) => (
+          <div key={t.id} className={`toast${t.big ? ' big' : ''}`}>
+            {t.text}
+          </div>
+        ))}
+      </div>
+
+      {overlay?.k === 'company' && <CompanyPage slug={overlay.slug} stories={allStories} onClose={close} onOpenStory={(id) => openStory(id)} />}
+      {overlay?.k === 'reader' && <ReaderSheet story={overlay.story} onClose={close} />}
+      {overlay?.k === 'submit' && <SubmitSheet knownUrls={knownUrls} onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
+      {overlay?.k === 'cost' && <CostSheet onClose={close} />}
+      {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} />}
+      {overlay?.k === 'companies' && (
+        <CompaniesMenu filter={filter} setFilter={setFilter} onOpen={(slug) => setOverlay({ k: 'company', slug })} onClose={close} />
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,171 @@
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+
+// A small line-diagram engine: HTML nodes placed by percentage, SVG connectors
+// measured from the real node boxes so lines meet edges cleanly at any phone size.
+
+export interface DNode {
+  id: string;
+  x: number;
+  y: number;
+  content: ReactNode;
+  className?: string;
+  onClick?: () => void;
+  label?: string; // accessible name when clickable
+  pin?: boolean; // keep fixed during collision relaxation
+}
+export interface DEdge {
+  from: string;
+  to: string;
+  label?: string;
+  dashed?: boolean;
+  tone?: 'accent' | 'muted' | 'warn';
+  flow?: boolean; // animated travelling dashes
+}
+
+type Box = { cx: number; cy: number; hw: number; hh: number };
+
+function borderPoint(b: Box, tx: number, ty: number) {
+  const dx = tx - b.cx;
+  const dy = ty - b.cy;
+  if (dx === 0 && dy === 0) return { x: b.cx, y: b.cy };
+  const t = Math.min(dx ? (b.hw + 4) / Math.abs(dx) : Infinity, dy ? (b.hh + 4) / Math.abs(dy) : Infinity);
+  return { x: b.cx + dx * t, y: b.cy + dy * t };
+}
+
+export function Diagram({
+  nodes,
+  edges,
+  height = 340,
+  curve = 0.35,
+  grid = false,
+  ariaLabel,
+}: {
+  nodes: DNode[];
+  edges: DEdge[];
+  height?: number | string;
+  curve?: number;
+  grid?: boolean;
+  ariaLabel: string;
+}) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const refs = useRef<Record<string, HTMLElement | null>>({});
+  const [boxes, setBoxes] = useState<Record<string, Box>>({});
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [pos, setPos] = useState<Record<string, { x: number; y: number }>>({});
+
+  useLayoutEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      const W = r.width;
+      const H = r.height;
+      // natural sizes and target centres (px)
+      const items = nodes
+        .map((n) => {
+          const ne = refs.current[n.id];
+          if (!ne) return null;
+          return { id: n.id, w: ne.offsetWidth, h: ne.offsetHeight, x: (n.x / 100) * W, y: (n.y / 100) * H, pin: !!n.pin };
+        })
+        .filter(Boolean) as { id: string; w: number; h: number; x: number; y: number; pin: boolean }[];
+      const GAP = 8;
+      for (let it = 0; it < 120; it++) {
+        let moved = false;
+        for (let i = 0; i < items.length; i++)
+          for (let j = i + 1; j < items.length; j++) {
+            const a = items[i];
+            const b = items[j];
+            const ox = (a.w + b.w) / 2 + GAP - Math.abs(a.x - b.x);
+            const oy = (a.h + b.h) / 2 + GAP - Math.abs(a.y - b.y);
+            if (ox <= 0 || oy <= 0) continue;
+            moved = true;
+            // separate along the axis of least overlap
+            const wa = a.pin ? 0 : b.pin ? 1 : 0.5;
+            const wb = 1 - wa;
+            if (ox < oy) {
+              const d = (a.x < b.x ? -1 : 1) * ox;
+              a.x += d * wa;
+              b.x -= d * wb;
+            } else {
+              const d = (a.y < b.y ? -1 : 1) * oy;
+              a.y += d * wa;
+              b.y -= d * wb;
+            }
+          }
+        for (const n of items) {
+          n.x = Math.max(n.w / 2 + 2, Math.min(W - n.w / 2 - 2, n.x));
+          n.y = Math.max(n.h / 2 + 2, Math.min(H - n.h / 2 - 2, n.y));
+        }
+        if (!moved) break;
+      }
+      const next: Record<string, Box> = {};
+      const np: Record<string, { x: number; y: number }> = {};
+      for (const n of items) {
+        next[n.id] = { cx: n.x, cy: n.y, hw: n.w / 2, hh: n.h / 2 };
+        np[n.id] = { x: n.x, y: n.y };
+      }
+      setSize({ w: W, h: H });
+      setBoxes(next);
+      setPos(np);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [nodes]);
+
+  return (
+    <div className={`diagram${grid ? ' diagram-grid' : ''}`} ref={wrap} style={{ height }} role="group" aria-label={ariaLabel}>
+      <svg className="diagram-lines" width={size.w} height={size.h} aria-hidden="true">
+        <defs>
+          {(['accent', 'muted', 'warn'] as const).map((t) => (
+            <marker key={t} id={`arrow-${t}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M1 1 L9 5 L1 9" fill="none" className={`arrowhead tone-${t}`} />
+            </marker>
+          ))}
+        </defs>
+        {edges.map((e, i) => {
+          const a = boxes[e.from];
+          const b = boxes[e.to];
+          if (!a || !b) return null;
+          const p1 = borderPoint(a, b.cx, b.cy);
+          const p2 = borderPoint(b, a.cx, a.cy);
+          const dx = p2.x - p1.x;
+          const dy = p2.y - p1.y;
+          // bend perpendicular to the edge for a free-flowing, hand-laid look
+          const mx = (p1.x + p2.x) / 2 - dy * curve * 0.5;
+          const my = (p1.y + p2.y) / 2 + dx * curve * 0.5;
+          const d = `M${p1.x},${p1.y} Q${mx},${my} ${p2.x},${p2.y}`;
+          const tone = e.tone || 'muted';
+          const lx = (p1.x + 2 * mx + p2.x) / 4;
+          const ly = (p1.y + 2 * my + p2.y) / 4;
+          return (
+            <g key={i} className={`edge tone-${tone}`} style={{ ['--i' as string]: i }}>
+              <path d={d} pathLength={1} className={`edge-line${e.dashed ? ' dashed' : ''}`} markerEnd={e.dashed ? undefined : `url(#arrow-${tone})`} />
+              {e.flow && <path d={d} className="edge-flow" />}
+              {e.label && (
+                <text x={lx} y={ly - 5} className="edge-label" textAnchor="middle">
+                  {e.label}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+      {nodes.map((n) => {
+        const p = pos[n.id];
+        const style = p ? { left: p.x, top: p.y } : { left: `${n.x}%`, top: `${n.y}%`, visibility: 'hidden' as const };
+        const set = (el: HTMLElement | null) => (refs.current[n.id] = el);
+        return n.onClick ? (
+          <button key={n.id} ref={set} className={`dnode ${n.className || ''}`} style={style} onClick={n.onClick} aria-label={n.label}>
+            {n.content}
+          </button>
+        ) : (
+          <div key={n.id} ref={set} className={`dnode ${n.className || ''}`} style={style}>
+            {n.content}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

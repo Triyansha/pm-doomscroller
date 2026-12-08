@@ -4,7 +4,7 @@ import { eq, sql } from 'drizzle-orm';
 import { costLedger, items, pdfJobs, sources, stories } from '../../server/db/schema';
 import type { Db } from '../../server/db/client';
 import type { LlmResult } from '../../server/llm';
-import { batchCustomId, PDF_PUBLISHER, PdfJobDbError, resumeJobs, stepJob, stepOrigin, tryStepJob, type JobMeta, type PdfJobCtx } from '../../server/pdf/job';
+import { batchCustomId, MAX_DB_FAILURES, PDF_PUBLISHER, PdfJobDbError, resumeJobs, stepJob, stepOrigin, tryStepJob, type JobMeta, type PdfJobCtx } from '../../server/pdf/job';
 import { fileRouteFor } from '../../server/pdf/intake';
 import { safeErr } from '../../server/pdf/safe-err';
 import { triageUser } from '../../server/pipeline/triage';
@@ -255,6 +255,49 @@ describe('stepJob', () => {
     expect(safeErr(e)).toBe('DrizzleQueryError 23505 (unique violation)');
     expect(safeErr(Object.assign(new Error(SENTINEL), { name: 'APIError', status: 529 }))).toBe('APIError 529');
     expect(safeErr(SENTINEL)).not.toContain(SENTINEL);
+  });
+
+  it('a final write that keeps failing fails the job on the third poll, with a safe error', async () => {
+    const SENTINEL = 'SENTINEL-PDF-TEXT-9c1d';
+    const story = valid();
+    (story.slides[0] as { p: string }).p = `Acme cut the fee so shoppers stay. ${SENTINEL}`;
+    await db.update(items).set({ text: `${itemRow.text} ${SENTINEL}` }).where(eq(items.id, itemRow.id));
+    answer(1, res(story));
+    await steps(3);
+    await db.execute(sql`create function pmds_boom() returns trigger language plpgsql as $$ begin raise exception 'boom'; end $$`);
+    await db.execute(sql`create trigger pmds_boom before insert on stories for each row execute function pmds_boom()`);
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(MAX_DB_FAILURES).toBe(3);
+      for (const poll of [1, 2]) {
+        await expect(tryStepJob(ctx(), jobId)).rejects.toBeInstanceOf(PdfJobDbError);
+        const j = await job();
+        expect([poll, j.status, j.leaseUntil, (j.meta as JobMeta).dbFailures]).toEqual([poll, 'checking', null, poll]);
+      }
+      expect(await tryStepJob(ctx(), jobId)).toEqual({ status: 'failed', executed: true });
+    } finally {
+      spy.mockRestore();
+    }
+    const j = await job();
+    expect(j).toMatchObject({ status: 'failed', leaseUntil: null });
+    expect(j.error).toMatch(/^step error: \w+ P0001 \(raised exception\)$/);
+    expect(j.error).not.toContain(SENTINEL);
+    expect(await db.select().from(stories)).toHaveLength(0);
+    // a later poll does nothing
+    expect(await stepJob(ctx(), jobId)).toBe('failed');
+  });
+
+  it('a successful step clears the failed-write counter', async () => {
+    answer(1, res(valid()));
+    await steps(3);
+    await db.update(pdfJobs).set({ meta: { ...(await meta()), dbFailures: 2 } }).where(eq(pdfJobs.id, jobId));
+    expect(await stepJob(ctx(), jobId)).toBe('ready');
+    expect((await meta()).dbFailures).toBeUndefined();
+    // and a waiting write (no meta change) clears it too
+    await db.update(pdfJobs).set({ status: 'writing', meta: { pass: 1, dbFailures: 1 }, batchId: 'b' }).where(eq(pdfJobs.id, jobId));
+    llm.batchStatus = async () => 'in_progress';
+    expect(await stepJob(ctx(), jobId)).toBe('writing');
+    expect((await meta()).dbFailures).toBeUndefined();
   });
 
   it('a deleted PDF fails the job', async () => {

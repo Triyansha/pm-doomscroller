@@ -106,7 +106,9 @@ export function makePdf(d: Partial<PdfDeps> = {}) {
       return json(result);
     } catch (e) {
       if (e instanceof PdfInputError) return error(400, e.message);
-      throw e;
+      // Never the raw error: a database error's message carries the query params (PDF text).
+      console.error(`POST /api/pdf ${body.data.hash?.slice(0, 12) ?? 'inline'}: intake failed: ${safeErr(e)}`);
+      return error(500, 'could not take in the PDF; try again');
     }
   };
 }

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { getPayloadFromClientToken } from '@vercel/blob/client';
 import { PDFDocument } from 'pdf-lib';
 import { items, pdfJobs, runs, sources, stories, submissions } from '../../server/db/schema';
@@ -283,6 +283,28 @@ describe('POST /api/pdf', () => {
     expect(blob.files.has(blobPathFor(sha(bytes)))).toBe(true);
     const [item] = await db.select().from(items);
     expect(item!.text).toContain(SENTINEL); // server text, not the client's 'ignored'
+  });
+
+  it('an unexpected intake error answers a fixed 500 and logs no PDF text', async () => {
+    const bytes = fixture('text.pdf');
+    await blob.put(blobPathFor(sha(bytes)), bytes);
+    // the items insert (whose params carry the extracted text) fails
+    await db.execute(sql`create function pmds_boom() returns trigger language plpgsql as $$ begin raise exception 'boom'; end $$`);
+    await db.execute(sql`create trigger pmds_boom before insert on items for each row execute function pmds_boom()`);
+    const errs: string[] = [];
+    const spy = vi.spyOn(console, 'error').mockImplementation((...a: unknown[]) => { errs.push(a.map((x) => (x instanceof Error ? `${x.message} ${String(x.cause)}` : String(x))).join(' ')); });
+    try {
+      const res = await post({ hash: sha(bytes), name: 'notes.pdf' });
+      expect(res.status).toBe(500);
+      const text = await res.text();
+      expect(text).not.toContain(SENTINEL);
+      expect(JSON.parse(text)).toEqual({ error: 'could not take in the PDF; try again' });
+    } finally {
+      spy.mockRestore();
+    }
+    expect(errs.join('\n')).toContain(sha(bytes).slice(0, 12));
+    expect(errs.join('\n')).toMatch(/P0001/);
+    expect(errs.join('\n')).not.toContain(SENTINEL);
   });
 
   it('a file that was never uploaded is a 400', async () => {

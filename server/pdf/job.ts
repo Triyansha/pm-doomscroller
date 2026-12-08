@@ -77,6 +77,8 @@ export const DEFAULT_LENGTH = 25;
 export const BATCH_POLL_MS = 20_000;
 /** The step route re-triggers itself while waiting on a batch only this long after the submit; then polls and the cron take over. */
 export const SELF_POLL_WINDOW_MS = 30 * 60_000;
+/** Consecutive failed result writes after which the job fails instead of retrying on every poll. */
+export const MAX_DB_FAILURES = 3;
 
 export const NOTES: Record<PdfJobStatus, string> = {
   queued: 'Sent',
@@ -115,6 +117,8 @@ export type JobMeta = {
   entry?: StoredEntry;
   /** The last failing lint report. */
   report?: LintReport;
+  /** Consecutive failed final writes of a step's result; MAX_DB_FAILURES fails the job. A success clears it. */
+  dbFailures?: number;
 };
 
 export type PdfJobCtx = {
@@ -391,7 +395,8 @@ export async function tryStepJob(ctx: PdfJobCtx, jobId: string): Promise<StepRes
           stepNote: out.note ?? NOTES[out.next],
           leaseUntil: null,
           updatedAt: ctx.now,
-          ...(out.meta !== undefined ? { meta: out.meta } : {}),
+          // a successful write clears the failed-write counter
+          meta: out.meta !== undefined ? { ...out.meta, dbFailures: undefined } : sql`${pdfJobs.meta} - 'dbFailures'`,
           ...out.patch,
           ...(out.next === 'failed' ? { error: (out.error ?? 'unknown error').slice(0, 1000) } : {}),
         })
@@ -410,10 +415,34 @@ export async function tryStepJob(ctx: PdfJobCtx, jobId: string): Promise<StepRes
     });
   } catch (e) {
     if (e instanceof LeaseLost) return { status: await current(), executed: false };
-    // A database error: free the lease so the next poll retries the step.
-    await db.update(pdfJobs).set({ leaseUntil: null }).where(at).catch(() => {});
     const why = safeErr(e);
-    console.error(`pdf job ${jobId} (${claimed.fileHash.slice(0, 12)}): ${from} → ${out.next} write failed: ${why}`);
+    const tag = `pdf job ${jobId} (${claimed.fileHash.slice(0, 12)})`;
+    console.error(`${tag}: ${from} → ${out.next} write failed: ${why}`);
+    // Count the failure (merged into meta in SQL, so a submit marker the step wrote is kept) and
+    // free the lease for the next poll; at MAX_DB_FAILURES fail the job with a minimal update that
+    // never repeats the failing write.
+    try {
+      const [row] = await db
+        .update(pdfJobs)
+        .set({
+          leaseUntil: null,
+          meta: sql`coalesce(${pdfJobs.meta}, '{}'::jsonb) || jsonb_build_object('dbFailures', coalesce((${pdfJobs.meta}->>'dbFailures')::int, 0) + 1)`,
+        })
+        .where(at)
+        .returning({ meta: pdfJobs.meta });
+      const n = (row?.meta as JobMeta | null)?.dbFailures ?? 0;
+      if (n >= MAX_DB_FAILURES) {
+        await db
+          .update(pdfJobs)
+          .set({ status: 'failed', error: `step error: ${why}`, stepNote: NOTES.failed, leaseUntil: null, updatedAt: ctx.now })
+          .where(and(eq(pdfJobs.id, jobId), eq(pdfJobs.status, from)));
+        console.error(`${tag}: failed after ${n} failed writes`);
+        return { status: 'failed', executed: true };
+      }
+    } catch (e2) {
+      console.error(`${tag}: could not record the failed write: ${safeErr(e2)}`);
+      await db.update(pdfJobs).set({ leaseUntil: null }).where(at).catch(() => {});
+    }
     // Rethrown without the original: its message carries the query params (story JSON, PDF text).
     throw new PdfJobDbError(jobId, why);
   }

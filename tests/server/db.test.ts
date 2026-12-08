@@ -59,9 +59,24 @@ describe('db schema', () => {
 
   it('getDb throws a clear error without DATABASE_URL', () => {
     const prev = process.env.DATABASE_URL;
-    delete process.env.DATABASE_URL;
-    expect(() => getDb()).toThrow(/DATABASE_URL/);
-    if (prev) process.env.DATABASE_URL = prev;
+    try {
+      delete process.env.DATABASE_URL;
+      expect(() => getDb()).toThrow(/DATABASE_URL/);
+    } finally {
+      if (prev === undefined) delete process.env.DATABASE_URL;
+      else process.env.DATABASE_URL = prev;
+    }
+  });
+
+  it('getDb returns the same cached instance', () => {
+    const prev = process.env.DATABASE_URL;
+    try {
+      process.env.DATABASE_URL = 'postgres://u:p@localhost.invalid/db'; // Pool connects lazily
+      expect(getDb()).toBe(getDb());
+    } finally {
+      if (prev === undefined) delete process.env.DATABASE_URL;
+      else process.env.DATABASE_URL = prev;
+    }
   });
 
   it('stores simhash band value 65535', async () => {

@@ -11,10 +11,18 @@ import * as schema from './schema';
  */
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 
-/** Drizzle over Neon's WebSocket pool. Throws when DATABASE_URL is missing, at call time not import time. */
+let cached: Db | undefined;
+
+/**
+ * Drizzle over Neon's WebSocket pool, created lazily once per process and reused, so warm
+ * serverless invocations do not open a new pool each call. Throws when DATABASE_URL is
+ * missing, at call time not import time.
+ */
 export function getDb(): Db {
+  if (cached) return cached;
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL is not set. Add the Neon connection string to the environment.');
   if (typeof WebSocket === 'undefined') neonConfig.webSocketConstructor = ws;
-  return drizzle(new Pool({ connectionString: url }), { schema });
+  cached = drizzle(new Pool({ connectionString: url }), { schema });
+  return cached;
 }

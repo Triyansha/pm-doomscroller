@@ -30,6 +30,7 @@
     "vitest": "^2.1.8"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@neondatabase/serverless": "^1.2.2",
     "drizzle-orm": "^0.45.4",
     "ws": "^8.23.1",

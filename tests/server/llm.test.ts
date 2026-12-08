@@ -1,0 +1,139 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { MODEL_HAIKU } from '../../shared/pricing.js';
+import type { LlmRequest } from '../../server/llm.js';
+
+const create = vi.fn();
+const bCreate = vi.fn();
+const bRetrieve = vi.fn();
+const bResults = vi.fn();
+
+vi.mock('@anthropic-ai/sdk', () => ({
+  default: class {
+    messages = { create, batches: { create: bCreate, retrieve: bRetrieve, results: bResults } };
+  },
+}));
+
+const { anthropicLlm } = await import('../../server/llm.js');
+const { fakeLlm } = await import('../helpers/fake-llm.js');
+
+const req: LlmRequest = {
+  model: MODEL_HAIKU,
+  system: [{ text: 'sys A', cache: true }, { text: 'sys B' }],
+  user: 'hello',
+  maxTokens: 100,
+  tool: { name: 'emit', inputSchema: { type: 'object' } },
+  webSearch: { maxUses: 3 },
+};
+
+const message = {
+  id: 'msg_1',
+  _request_id: 'req_1',
+  stop_reason: 'tool_use',
+  usage: { input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 2, cache_creation_input_tokens: 1, service_tier: 'standard' },
+  content: [
+    { type: 'text', text: 'hi ' },
+    { type: 'server_tool_use', id: 's1', name: 'web_search', input: {} },
+    {
+      type: 'web_search_tool_result',
+      tool_use_id: 's1',
+      content: [
+        { type: 'web_search_result', url: 'https://a.com', title: 'a' },
+        { type: 'web_search_result', url: 'https://b.com', title: 'b' },
+      ],
+    },
+    { type: 'web_search_tool_result', tool_use_id: 's1', content: { type: 'web_search_tool_result_error', error_code: 'unavailable' } },
+    { type: 'text', text: 'there' },
+    { type: 'tool_use', id: 't1', name: 'emit', input: { a: 1 } },
+  ],
+};
+
+beforeEach(() => vi.clearAllMocks());
+
+describe('anthropicLlm', () => {
+  it('maps tool_use input, usage, stop_reason and web search URLs', async () => {
+    create.mockResolvedValue(message);
+    const r = await anthropicLlm('k').create(req);
+    expect(r.toolInput).toEqual({ a: 1 });
+    expect(r.text).toBe('hi there');
+    expect(r.stopReason).toBe('tool_use');
+    expect(r.usage).toEqual({ input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 2, cache_creation_input_tokens: 1 });
+    expect(r.requestId).toBe('req_1');
+    expect(r.webUrls).toEqual(['https://a.com', 'https://b.com']);
+  });
+
+  it('builds the request: cache_control, forced tool_choice, web search tool', async () => {
+    create.mockResolvedValue(message);
+    await anthropicLlm('k').create(req);
+    const p = create.mock.calls[0][0];
+    expect(p.model).toBe(MODEL_HAIKU);
+    expect(p.max_tokens).toBe(100);
+    expect(p.system).toEqual([
+      { type: 'text', text: 'sys A', cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: 'sys B' },
+    ]);
+    expect(p.messages).toEqual([{ role: 'user', content: 'hello' }]);
+    expect(p.tools).toContainEqual({ name: 'emit', input_schema: { type: 'object' } });
+    expect(p.tools).toContainEqual({ type: 'web_search_20260318', name: 'web_search', max_uses: 3 });
+    expect(p.tool_choice).toEqual({ type: 'tool', name: 'emit' });
+  });
+
+  it('omits tools and tool_choice when none requested', async () => {
+    create.mockResolvedValue({ ...message, content: [{ type: 'text', text: 'x' }], stop_reason: 'end_turn' });
+    const r = await anthropicLlm('k').create({ ...req, tool: undefined, webSearch: undefined });
+    const p = create.mock.calls[0][0];
+    expect(p.tools).toBeUndefined();
+    expect(p.tool_choice).toBeUndefined();
+    expect(r.toolInput).toBeUndefined();
+  });
+
+  it('submits batches and maps status', async () => {
+    bCreate.mockResolvedValue({ id: 'b1' });
+    const id = await anthropicLlm('k').submitBatch([{ customId: 'c1', params: req }]);
+    expect(id).toBe('b1');
+    expect(bCreate.mock.calls[0][0].requests[0].custom_id).toBe('c1');
+    expect(bCreate.mock.calls[0][0].requests[0].params.max_tokens).toBe(100);
+    const llm = anthropicLlm('k');
+    bRetrieve.mockResolvedValueOnce({ processing_status: 'ended' });
+    bRetrieve.mockResolvedValueOnce({ processing_status: 'canceling' });
+    bRetrieve.mockResolvedValueOnce({ processing_status: 'in_progress' });
+    expect(await llm.batchStatus('b1')).toBe('ended');
+    expect(await llm.batchStatus('b1')).toBe('in_progress');
+    expect(await llm.batchStatus('b1')).toBe('in_progress');
+  });
+
+  it('maps batch results incl. errored, canceled and expired', async () => {
+    const entries = [
+      { custom_id: 'ok', result: { type: 'succeeded', message } },
+      { custom_id: 'bad', result: { type: 'errored', error: { type: 'error', error: { type: 'overloaded_error', message: 'busy' } } } },
+      { custom_id: 'can', result: { type: 'canceled' } },
+      { custom_id: 'exp', result: { type: 'expired' } },
+    ];
+    bResults.mockResolvedValue((async function* () { yield* entries; })());
+    const out = await anthropicLlm('k').batchResults('b1');
+    expect(out[0].customId).toBe('ok');
+    expect(out[0].result?.toolInput).toEqual({ a: 1 });
+    expect(out[1]).toEqual({ customId: 'bad', error: 'overloaded_error: busy' });
+    expect(out[2]).toEqual({ customId: 'can', error: 'canceled' });
+    expect(out[3]).toEqual({ customId: 'exp', error: 'expired' });
+  });
+});
+
+describe('fakeLlm', () => {
+  const ok = { toolInput: { z: 1 }, stopReason: 'tool_use', usage: { input_tokens: 1, output_tokens: 1 }, requestId: 'r', webUrls: [] };
+
+  it('keys create by user string, records requests, throws Errors', async () => {
+    const llm = fakeLlm({ hello: ok, boom: new Error('x') });
+    expect(await llm.create(req)).toBe(ok);
+    await expect(llm.create({ ...req, user: 'boom' })).rejects.toThrow('x');
+    await expect(llm.create({ ...req, user: 'nope' })).rejects.toThrow(/no script/);
+    expect(llm.calls.map((c) => c.user)).toEqual(['hello', 'boom', 'nope']);
+  });
+
+  it('runs batches by customId', async () => {
+    const llm = fakeLlm({ a: ok, b: new Error('fail b') });
+    const id = await llm.submitBatch([{ customId: 'a', params: req }, { customId: 'b', params: req }]);
+    expect(await llm.batchStatus(id)).toBe('ended');
+    expect(await llm.batchResults(id)).toEqual([{ customId: 'a', result: ok }, { customId: 'b', error: 'fail b' }]);
+    expect(llm.batches[id].map((r) => r.customId)).toEqual(['a', 'b']);
+  });
+});

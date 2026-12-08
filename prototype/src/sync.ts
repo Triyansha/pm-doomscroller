@@ -86,6 +86,30 @@ async function jsonOf<T>(r: Response): Promise<T> {
   return (await r.json()) as T;
 }
 
+/** A link pasted while offline (SubmitSheet): `submit_local` with status 'offline' and the raw url. */
+export const isOfflineSubmit = (e: UserEvent): boolean =>
+  e.type === 'submit_local' && e.payload?.status === 'offline' && typeof e.payload.url === 'string';
+
+/**
+ * Replays an offline submission to POST /api/submit. True when the server has dealt with it: any
+ * 2xx (queued, duplicate, invalid and rejected are all answers) or a 400 that retrying cannot
+ * fix. Idempotent: the server dedupes on the normalised URL, so a replay after a lost response
+ * comes back `duplicate` rather than queuing twice.
+ */
+export async function replaySubmit(f: Fetch, e: UserEvent): Promise<boolean> {
+  try {
+    const r = await f('/api/submit', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ url: e.payload!.url }),
+    });
+    return r.ok || r.status === 400;
+  } catch {
+    return false;
+  }
+}
+
 export function createSync({ outbox, fetch, onState, debounceMs = FLUSH_DEBOUNCE_MS }: SyncOpts) {
   // In-memory mirror of the outbox, in enqueue order, so the store can fold it synchronously.
   let mirror: UserEvent[] = [];
@@ -148,7 +172,13 @@ export function createSync({ outbox, fetch, onState, debounceMs = FLUSH_DEBOUNCE
       } catch {
         return; // keep everything; the next trigger retries
       }
+      // offline link submissions: post them now; one the server has not accepted stays queued
       const sent = new Set(batch.map((e) => e.id));
+      for (const e of batch) {
+        if (!isOfflineSubmit(e) || (await replaySubmit(fetch, e))) continue;
+        sent.delete(e.id);
+        todo.delete(e.id);
+      }
       mirror = mirror.filter((e) => !sent.has(e.id));
       await outbox.remove([...sent]).catch(() => {});
       if (state) {

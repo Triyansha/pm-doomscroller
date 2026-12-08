@@ -63,3 +63,12 @@ export async function sendPdf(d: { hash: string; name: string; title: string; pa
     body: JSON.stringify({ hash: d.hash, name: d.name, title: d.title, pages: d.pages, words: d.words, text: d.text, pdfDate: d.pdfDate, fileBase64 }),
   });
 }
+
+export interface SubmitResult { status: 'queued' | 'duplicate' | 'invalid' | 'rejected' | 'ingested'; reason: string; id: string }
+export interface SubmissionRow { id: string; url: string | null; kind: string; status: SubmitResult['status']; reason: string | null; commitSha: string | null; createdAt: string }
+
+/** POST /api/submit. Rejects when the server cannot be reached (the caller then queues the link offline). */
+export const postSubmit = (url: string) =>
+  j<SubmitResult>('/api/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url }) });
+/** GET /api/submissions: the last 100, newest first. */
+export const listSubmissions = () => j<{ submissions: SubmissionRow[] }>('/api/submissions').then((r) => r.submissions);

@@ -8,6 +8,9 @@ export { ROBOTS_UA_TOKEN };
 /** RFC 9309 asks crawlers to parse at least 500 KiB; a larger file counts as unreachable. */
 const ROBOTS_MAX_BYTES = 512 * 1024;
 
+/** What a robots check needs of the run; Task 21 calls it at submission time with no run. */
+export type RobotsCtx = Pick<RunCtx, 'runId' | 'fetcher' | 'lookup' | 'log'>;
+
 type Robots = { allows: (url: string) => boolean };
 const ALLOW_ALL: Robots = { allows: () => true };
 const DISALLOW_ALL: Robots = { allows: () => false };
@@ -15,7 +18,7 @@ const DISALLOW_ALL: Robots = { allows: () => false };
 /** robots.txt per origin, for the current run only (fetched once per host per run). */
 let robotsCache: { runId: string; byOrigin: Map<string, Promise<Robots>> } | null = null;
 
-async function loadRobots(ctx: RunCtx, origin: string): Promise<Robots> {
+async function loadRobots(ctx: RobotsCtx, origin: string): Promise<Robots> {
   const url = `${origin}/robots.txt`;
   try {
     const res = await safeFetch(url, {
@@ -40,7 +43,7 @@ async function loadRobots(ctx: RunCtx, origin: string): Promise<Robots> {
  * through safeFetch with the honest UA, cached in memory for the run; concurrent callers share
  * one request.
  */
-export async function robotsAllows(ctx: RunCtx, url: string): Promise<boolean> {
+export async function robotsAllows(ctx: RobotsCtx, url: string): Promise<boolean> {
   let origin: string;
   try {
     origin = new URL(url).origin;

@@ -17,11 +17,12 @@ import {
   ArrowRight,
 } from '@phosphor-icons/react';
 import { parsePdf } from '../pdf';
-import { listJobs, retryJob, sendPdf, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
+import { listJobs, retryJob, sendPdf, postSubmit, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
 import { LEVELS, levelOf, useStore } from '../store';
+import { isOfflineSubmit, pending } from '../sync';
 import { nextRunLabel } from '../../../shared/schedule';
 import { COST_LEDGER, BUDGET } from '../data/cost';
 import { SKILL_LABEL } from '../data/skills';
@@ -153,11 +154,38 @@ export function ReaderSheet({ story, onClose }: { story: Story; onClose: () => v
   );
 }
 
-export function SubmitSheet({ knownUrls, onClose, onOpenStory }: { knownUrls: string[]; onClose: () => void; onOpenStory: (id: string) => void }) {
-  const { s, submit } = useStore();
+type Note = { status: SubmissionRow['status'] | 'offline'; text: string };
+/** Links pasted offline that have not reached the server yet (the outbox's submit_local events). */
+const offlineLinks = (): { id: string; url: string; at: string }[] =>
+  pending().filter(isOfflineSubmit).map((e) => ({ id: e.id, url: String(e.payload!.url), at: e.ts }));
+
+export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; onClose: () => void; onOpenStory: (id: string) => void }) {
+  const { record, notify } = useStore();
+  const [log, setLog] = useState<SubmissionRow[] | null>(null);
+  const [waiting, setWaiting] = useState(offlineLinks);
+  const refreshLog = useCallback(() => listSubmissions().then(setLog).catch(() => {}), []);
+  useEffect(() => {
+    refreshLog();
+  }, [refreshLog]);
+  const queueOffline = (url: string): Note => {
+    record('submit_local', { payload: { url, status: 'offline' } });
+    setWaiting(offlineLinks());
+    notify('Saved on this device');
+    return { status: 'offline', text: 'You are offline. Saved on this device and sent when you are back online.' };
+  };
+  const submit = async (url: string): Promise<Note> => {
+    try {
+      const r = await postSubmit(url);
+      refreshLog();
+      if (r.status === 'queued') notify('Queued for next run');
+      return { status: r.status, text: r.reason || (r.status === 'queued' ? `Queued for the next ingestion run (${nextRunLabel()}).` : r.status) };
+    } catch {
+      return queueOffline(url);
+    }
+  };
   const [tab, setTab] = useState<'link' | 'pdf'>('link');
   const [v, setV] = useState('');
-  const [last, setLast] = useState<ReturnType<typeof submit> | null>(null);
+  const [last, setLast] = useState<Note | null>(null);
   const [picked, setPicked] = useState<Awaited<ReturnType<typeof parsePdf>> | null>(null);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [offline, setOffline] = useState(false);
@@ -222,8 +250,9 @@ export function SubmitSheet({ knownUrls, onClose, onOpenStory }: { knownUrls: st
             onSubmit={(e) => {
               e.preventDefault();
               if (!v.trim()) return;
-              setLast(submit(v, knownUrls));
+              const url = v;
               setV('');
+              void submit(url).then(setLast);
             }}
           >
             <label htmlFor="url-in" className="sr-only">Article or publication URL</label>
@@ -232,21 +261,32 @@ export function SubmitSheet({ knownUrls, onClose, onOpenStory }: { knownUrls: st
             <button className="pill pill-solid" type="submit">Queue</button>
           </form>
           {last && (
-            <p className={`submit-result st-${last.status}`} aria-live="polite">
-              {last.status === 'queued' ? <CheckCircle size={16} weight="fill" /> : last.status === 'duplicate' ? <Copy size={16} /> : <WarningCircle size={16} />}
-              {last.note}
+            <p className={`submit-result st-${last.status === 'offline' ? 'queued' : last.status}`} aria-live="polite">
+              {last.status === 'queued' || last.status === 'ingested' || last.status === 'offline' ? <CheckCircle size={16} weight="fill" /> : last.status === 'duplicate' ? <Copy size={16} /> : <WarningCircle size={16} />}
+              {last.text}
             </p>
           )}
           <h3 className="sh3">Ingestion log</h3>
-          {s.submissions.length === 0 ? (
-            <p className="empty">Nothing submitted yet.</p>
+          {(log?.length ?? 0) + waiting.length === 0 ? (
+            <p className="empty">{log ? 'Nothing submitted yet.' : 'Loading the log…'}</p>
           ) : (
             <ul className="log">
-              {s.submissions.map((x) => (
+              {waiting.map((x) => (
                 <li key={x.id}>
-                  <span className={`log-st st-${x.status}`}>{x.status}</span>
+                  <span className="log-st st-queued">waiting</span>
                   <span className="log-url">{x.url}</span>
                   <time>{new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</time>
+                </li>
+              ))}
+              {(log ?? []).map((x) => (
+                <li key={x.id}>
+                  <span className={`log-st st-${x.status}`}>{x.status}</span>
+                  <span className="log-url">
+                    {x.url}
+                    {x.reason ? <span className="muted"> {x.reason}</span> : null}
+                    {x.commitSha ? <code className="muted"> {x.commitSha.slice(0, 7)}</code> : null}
+                  </span>
+                  <time>{new Date(x.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</time>
                 </li>
               ))}
             </ul>

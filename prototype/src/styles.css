@@ -443,6 +443,8 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .st-queued { color: var(--ok); }
 .st-duplicate { color: var(--signal); }
 .st-invalid { color: var(--bad); }
+.st-ingested { color: var(--ok); }
+.st-rejected { color: var(--bad); }
 .log li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--chrome-rule); font-size: 13px; }
 .log-st { font-size: 11.5px; border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
 .log-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--chrome-muted); }

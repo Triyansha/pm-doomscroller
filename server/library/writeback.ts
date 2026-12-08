@@ -14,6 +14,7 @@
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { items, sources, stories, submissions } from '../db/schema.js';
 import type { RunCtx } from '../run.js';
+import { normalizeUrl } from '../../shared/url-normalize.js';
 
 export const DEFAULT_REPO = 'Triyansha/pm-doomscroller';
 export const DEFAULT_CATEGORY = 'newsletters-and-essays';
@@ -37,9 +38,15 @@ interface Entry {
 
 // ---- Markdown ---------------------------------------------------------------------------------
 
-const cell = (s: string | null | undefined) => (s ?? '').replace(/[|\r\n]+/g, ' ').trim();
-const linkText = (s: string) => s.replace(/[\[\]\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
-const linkUrl = (u: string) => u.replace(/\s/g, '%20').replace(/\)/g, '%29').replace(/\(/g, '%28');
+// One escape for every untrusted string that lands in a table cell or link text: no pipes, newlines
+// or brackets (they would break the row or the link), and raw HTML neutralised.
+const esc = (s: string | null | undefined) =>
+  (s ?? '').replace(/[|\[\]\r\n]+/g, ' ').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\s+/g, ' ').trim();
+const cell = esc;
+const linkText = esc;
+/** Link target: percent-encode everything that could end the target, split the row or open HTML. */
+const linkUrl = (u: string) =>
+  u.replace(/[\s|()<>\[\]]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
 const day = (d: Date) => d.toISOString().slice(0, 10);
 
 export interface PubRow { name: string; homepage: string; feed?: string | null; paywall: string; embed: string; imageReuse: string; added: string }
@@ -49,7 +56,7 @@ export function publicationRow(headerCells: string[], p: PubRow): string {
   const val = (h: string): string => {
     const k = h.toLowerCase();
     if (/link|source|name|homepage/.test(k)) return `[${linkText(p.name)}](${linkUrl(p.homepage)})`;
-    if (/feed|rss/.test(k)) return p.feed ? cell(p.feed) : 'Not found';
+    if (/feed|rss/.test(k)) return p.feed ? linkUrl(p.feed) : 'Not found';
     if (/paywall/.test(k)) return cell(p.paywall);
     if (/embed/.test(k)) return cell(p.embed);
     if (/image/.test(k)) return cell(p.imageReuse);
@@ -270,7 +277,32 @@ export async function writeBack(ctx: RunCtx, runKey: string, env: Env = process.
   return out;
 }
 
-/** GET, append, PUT; one retry from a fresh read on 409. Returns the commit sha, ALREADY_PRESENT, or null (file missing). */
+const keyOf = (u: string): string => {
+  let d = u;
+  try { d = decodeURI(u); } catch { /* keep as is */ }
+  return normalizeUrl(d) ?? d;
+};
+/** Every URL the file already holds (link targets and bare URLs), decoded and normalised, so an
+ *  escaped URL matches its written form and a prefix of a longer URL does not match it. */
+export function urlsIn(md: string): Set<string> {
+  const out = new Set<string>();
+  for (const m of md.matchAll(/https?:\/\/[^\s|<>\]]+/g)) {
+    let t = m[0];
+    out.add(keyOf(t));
+    // the closing paren of a [text](url) link, or trailing punctuation, is not part of the URL
+    while (/[).,;:]$/.test(t)) {
+      if (t.endsWith(')') && (t.match(/\(/g) ?? []).length >= (t.match(/\)/g) ?? []).length) break;
+      t = t.slice(0, -1);
+      out.add(keyOf(t));
+    }
+  }
+  return out;
+}
+
+/**
+ * GET, append, PUT; one retry from a fresh read on 409. Returns the commit sha, ALREADY_PRESENT, or null (file missing). */
+// Commit message: one commit per file per run. With several rows the message names the first URL:
+// `library: add <first-url> and N more (run <key>)`.
 async function commitFile(gh: Gh, path: string, entries: Entry[], runKey: string): Promise<string | null> {
   const message = entries.length === 1
     ? `library: add ${entries[0]!.url} (run ${runKey})`
@@ -278,7 +310,8 @@ async function commitFile(gh: Gh, path: string, entries: Entry[], runKey: string
   for (let attempt = 0; attempt < 2; attempt++) {
     const file = await gh.get(path);
     if (!file) throw new Error('file does not exist');
-    const fresh = entries.filter((e) => !file.text.includes(e.url));
+    const have = urlsIn(file.text);
+    const fresh = entries.filter((e) => !have.has(keyOf(e.url)));
     if (!fresh.length) return ALREADY_PRESENT;
     let text: string;
     if (path.startsWith('library/publications/')) {

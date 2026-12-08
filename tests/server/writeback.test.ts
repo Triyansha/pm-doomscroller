@@ -124,7 +124,7 @@ describe('writeBack', () => {
     const r = await writeBack(ctx(gh.f), 'k', ENV, gh.f);
     expect(r.commits).toEqual([{ path, sha: 'commit1' }]);
     const after = gh.store.get(path)!.text;
-    const bullet = '- Acme Weekly, [A sharp take | on pricing](https://acme.example.com/p/stripe-take) (2027-06-30). Added from a submission.';
+    const bullet = '- Acme Weekly, [A sharp take on pricing](https://acme.example.com/p/stripe-take) (2027-06-30). Added from a submission.';
     expect(after).toContain(bullet);
     // the bullet is inside the coverage section, not past the next heading
     const sec = after.split(/^## Independent coverage to watch.*$/m)[1]!.split(/^## /m)[0]!;
@@ -238,4 +238,48 @@ describe('writeBack', () => {
     expect(r!.log).toContain('write-back skipped: no GITHUB_TOKEN');
     expect(r!.log!.match(/write-back skipped/g)).toHaveLength(1);
   });
+
+  it('hostile names and URLs make one valid row that still parses', async () => {
+    const path = 'library/publications/newsletters-and-essays.md';
+    const before = lib(path);
+    const gh = fakeGithub({ [path]: before });
+    await pubSubmission({ slug: 'evil', home: 'https://evil.example.com/a|b(c)' });
+    await db.update(sources).set({ name: 'Ev|il <script>alert(1)</script> [x]' }).where(eq(sources.slug, 'evil'));
+    await writeBack(ctx(gh.f), 'k', ENV, gh.f);
+    const after = gh.store.get(path)!.text;
+    const row = after.split('\n').filter((l) => l.includes('evil.example.com')).join('\n');
+    expect(row.split('\n')).toHaveLength(1);
+    expect(row).not.toContain('<script>');
+    expect(row).toContain('&lt;script&gt;');
+    expect(row).toContain('https://evil.example.com/a%7Cb%28c%29');
+    expect(splitCells(row)).toHaveLength(6); // pipes did not add columns
+    const warn = () => {};
+    expect(parsePublicationFile(after, 'n', { warn }).map((p) => p.homepage)).toEqual(parsePublicationFile(before, 'n', { warn }).map((p) => p.homepage));
+  });
+
+  it('a prefix homepage is appended when a longer URL is present; an escaped URL already present is skipped', async () => {
+    const path = 'library/publications/newsletters-and-essays.md';
+    const base = lib(path) + '\n## User submissions\n\n| Link | Feed | Paywall | Embedding | Image reuse | Added |\n|---|---|---|---|---|---|\n| [Old](https://x.com/post) | n | none | external | unknown | 2026-01-01 |\n| [Paren](https://p.example.com/a%28b%29) | n | none | external | unknown | 2026-01-01 |\n';
+    const gh = fakeGithub({ [path]: base });
+    await pubSubmission({ slug: 'xcom', home: 'https://x.com' });
+    const paren = await pubSubmission({ slug: 'paren', home: 'https://p.example.com/a(b)' });
+    const r = await writeBack(ctx(gh.f), 'k', ENV, gh.f);
+    expect(r.commits).toHaveLength(1);
+    const text = gh.store.get(path)!.text;
+    expect(text).toContain('[Pub xcom](https://x.com)');
+    expect(text.match(/p\.example\.com/g)).toHaveLength(1);
+    expect(await commitOf(paren.id)).toBe('commit1'); // marked, not double-appended
+  });
+
+  it('coverage bullets escape titles and publishers', async () => {
+    const path = 'library/companies/stripe.md';
+    const gh = fakeGithub({ [path]: lib(path) });
+    await articleSubmission('https://acme.example.com/p/a_(1)', ['stripe']);
+    await db.update(items).set({ title: '<b>Hi</b> [x]' });
+    await writeBack(ctx(gh.f), 'k', ENV, gh.f);
+    const t = gh.store.get(path)!.text;
+    expect(t).toContain('[&lt;b&gt;Hi&lt;/b&gt; x](https://acme.example.com/p/a_%281%29)');
+  });
 });
+
+const splitCells = (row: string) => row.trim().replace(/^\||\|$/g, '').split('|');

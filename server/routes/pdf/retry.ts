@@ -1,12 +1,12 @@
 // POST /api/pdf/:hash/retry: restarts the file's failed story job (back to queued, same row; its
 // cost so far stays on it) and kicks its first step. 409 when the latest job did not fail.
 import { eq } from 'drizzle-orm';
-import { requireOwner } from '../../../server/auth.js';
-import { pdfJobs } from '../../../server/db/schema.js';
-import { error, json } from '../../../server/http.js';
-import { hashParam, withPdfDeps, type PdfDeps } from '../../../server/pdf/deps.js';
-import { HASH_RE, pdfItemFor } from '../../../server/pdf/intake.js';
-import { jobViews, kickStep, restartFailed, stepOrigin } from '../../../server/pdf/job.js';
+import { requireOwner } from '../../auth.js';
+import { pdfJobs } from '../../db/schema.js';
+import { error, json } from '../../http.js';
+import { hashParam, withPdfDeps, type PdfDeps } from '../../pdf/deps.js';
+import { HASH_RE, pdfItemFor } from '../../pdf/intake.js';
+import { jobViews, kickStep, restartFailed, stepOrigin } from '../../pdf/job.js';
 
 export function makePdfRetry(d: Partial<PdfDeps> = {}) {
   const deps = withPdfDeps(d);

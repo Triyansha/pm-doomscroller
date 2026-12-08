@@ -18,7 +18,7 @@
 // read first and nothing after the fence can be mistaken for part of it.
 //
 // Files are read from `root` (the repo root; on Vercel, the function's working directory, which is
-// why vercel.json `includeFiles` ships the guide, the brief and the worked example with api/**).
+// why vercel.json `includeFiles` ships the guide, the brief and the worked example with api/router.ts).
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

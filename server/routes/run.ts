@@ -4,16 +4,16 @@
 // has ended (TD §3.3). The DST twin starts nothing but still resumes and collects. Last, it steps
 // any PDF story job left without a step (server/pdf/job.ts resumeJobs), so a job whose app was
 // closed is never stranded.
-import { requireCron } from '../server/auth.js';
-import { error, json, withDeps, type Deps } from '../server/http.js';
+import { requireCron } from '../auth.js';
+import { error, json, withDeps, type Deps } from '../http.js';
 import { eq } from 'drizzle-orm';
-import { runs } from '../server/db/schema.js';
-import type { Llm } from '../server/llm.js';
-import { resumeJobs } from '../server/pdf/job.js';
+import { runs } from '../db/schema.js';
+import type { Llm } from '../llm.js';
+import { resumeJobs } from '../pdf/job.js';
 import {
   collectIfEnded, defaultSteps, makeRunCtx, resumableRun, startRun, tryAdvanceRun,
   type RunStatus, type StepRegistry,
-} from '../server/run.js';
+} from '../run.js';
 
 /** Stop starting new steps after this; leaves headroom under the 300 s function limit. */
 export const RUN_BUDGET_MS = 240_000;

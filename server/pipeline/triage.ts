@@ -86,7 +86,7 @@ export const triageInputSchema = () => zodToJsonSchema(TriageSchema, { $refStrat
 let rubricCache: string | undefined;
 /** Path of the case-study guide under `root` (default: the working directory, the repo root on Vercel). */
 export const GUIDE_PATH = (root: string = process.cwd()) => join(root, 'guide', 'pm-case-study-guide.md');
-/** Guide §2 (from "## 2." up to "## 3."), read on first use. vercel.json ships the guide with api/**. */
+/** Guide §2 (from "## 2." up to "## 3."), read on first use. vercel.json ships the guide with api/router.ts. */
 export function rubric(): string {
   if (rubricCache) return rubricCache;
   const path = GUIDE_PATH();

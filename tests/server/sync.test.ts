@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac, randomUUID } from 'node:crypto';
-import { makeEvents } from '../../api/events';
-import { makeState } from '../../api/state';
-import { makeExport } from '../../api/export';
+import { makeEvents } from '../../server/routes/events';
+import { makeState } from '../../server/routes/state';
+import { makeExport } from '../../server/routes/export';
 import { seed } from '../../server/db/seed';
 import { userEvents, userState } from '../../server/db/schema';
 import { STORIES } from '../../prototype/src/data/stories/index.eager';

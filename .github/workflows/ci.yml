@@ -23,6 +23,8 @@ jobs:
         run: npm run build:library-urls && git diff --exit-code server/generated/library-urls.json
       - name: ESM imports carry extensions (api/, server/, shared/)
         run: node tools/check-esm-imports.mjs
+      - name: one Vercel function (api/router.ts only; Hobby allows 12)
+        run: node tools/check-function-count.mjs
       - run: npm run typecheck
       - run: npm test
       - run: npm run lint:stories

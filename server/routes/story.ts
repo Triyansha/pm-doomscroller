@@ -1,10 +1,10 @@
 // GET /api/story/:id: one published story by its Story.id.
 import { and, eq, sql } from 'drizzle-orm';
-import { requireOwner } from '../../server/auth.js';
-import { stories } from '../../server/db/schema.js';
-import { error, json, withDeps, type Deps } from '../../server/http.js';
+import { requireOwner } from '../auth.js';
+import { stories } from '../db/schema.js';
+import { error, json, withDeps, type Deps } from '../http.js';
 
-/** Vercel passes dynamic segments as ?id=; fall back to the last path segment. */
+/** The router (server/router.ts) passes path params as ?id=; fall back to the last path segment. */
 function storyId(req: Request): string {
   const url = new URL(req.url);
   return url.searchParams.get('id') ?? decodeURIComponent(url.pathname.split('/').filter(Boolean).pop() ?? '');

@@ -14,7 +14,7 @@ export const withPdfDeps = (d: Partial<PdfDeps> = {}): PdfDeps => ({
   log: d.log ?? ((line) => console.log(line)),
 });
 
-/** The :hash segment: Vercel passes dynamic segments as ?hash=; fall back to the path. */
+/** The :hash segment: the router (server/router.ts) passes path params as ?hash=; fall back to the path. */
 export function hashParam(req: Request): string {
   const url = new URL(req.url);
   const q = url.searchParams.get('hash');

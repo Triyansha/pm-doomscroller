@@ -1,8 +1,8 @@
 // POST /api/submit { url } -> { status, reason, id }. Owner only. See server/submit.ts for the rules.
 import { z } from 'zod';
-import { requireOwner } from '../server/auth.js';
-import { error, json, withDeps, type Deps, type LookupFn } from '../server/http.js';
-import { MAX_URL_LENGTH, submitUrl } from '../server/submit.js';
+import { requireOwner } from '../auth.js';
+import { error, json, withDeps, type Deps, type LookupFn } from '../http.js';
+import { MAX_URL_LENGTH, submitUrl } from '../submit.js';
 
 /** Request bodies above this are refused (413) before JSON.parse. */
 export const MAX_BODY_BYTES = 16 * 1024;

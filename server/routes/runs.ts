@@ -7,10 +7,10 @@
 //     errors' rules plus the layout audit's issue kinds.
 //   - budget: runs.budget, the budget decision Task 17 wrote (null before selecting).
 import { and, eq, inArray, sql } from 'drizzle-orm';
-import { requireOwner } from '../../server/auth.js';
-import { zeroCounts } from '../../server/counts.js';
-import { costLedger, runs, stories } from '../../server/db/schema.js';
-import { error, json, withDeps, type Deps } from '../../server/http.js';
+import { requireOwner } from '../auth.js';
+import { zeroCounts } from '../counts.js';
+import { costLedger, runs, stories } from '../db/schema.js';
+import { error, json, withDeps, type Deps } from '../http.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

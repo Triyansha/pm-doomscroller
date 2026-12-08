@@ -1,9 +1,9 @@
 // GET /api/pdf/:hash/file: streams the private PDF to the owner only (403 otherwise). Same-origin
 // framing is allowed because the in-app reader shows it in an iframe; nothing is cached.
-import { requireOwner } from '../../../server/auth.js';
-import { error } from '../../../server/http.js';
-import { hashParam, withPdfDeps, type PdfDeps } from '../../../server/pdf/deps.js';
-import { blobPathFor, HASH_RE, pdfItemFor } from '../../../server/pdf/intake.js';
+import { requireOwner } from '../../auth.js';
+import { error } from '../../http.js';
+import { hashParam, withPdfDeps, type PdfDeps } from '../../pdf/deps.js';
+import { blobPathFor, HASH_RE, pdfItemFor } from '../../pdf/intake.js';
 
 export function makePdfFile(d: Partial<PdfDeps> = {}) {
   const deps = withPdfDeps(d);

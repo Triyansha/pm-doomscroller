@@ -4,10 +4,10 @@
 // Inserts with ON CONFLICT (id) DO NOTHING, so a resent batch is harmless, then re-folds the whole
 // log and upserts the user_state cache.
 import { z } from 'zod';
-import { requireOwner } from '../server/auth.js';
-import { error, json, withDeps, type Deps } from '../server/http.js';
-import type { UserEvent } from '../shared/events.js';
-import { MAX_BATCH, UserEventSchema, computeState, insertEvents, saveState } from '../server/state.js';
+import { requireOwner } from '../auth.js';
+import { error, json, withDeps, type Deps } from '../http.js';
+import type { UserEvent } from '../../shared/events.js';
+import { MAX_BATCH, UserEventSchema, computeState, insertEvents, saveState } from '../state.js';
 
 /** An event the server did not store; id is null when the item had no string id. */
 export type Rejected = { id: string | null; reason: string };

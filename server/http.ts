@@ -1,15 +1,16 @@
-// Response helpers and the dependency pattern shared by every api/ handler.
+// Response helpers and the dependency pattern shared by every route handler.
 //
-// Handler pattern (later tasks copy this): each api/<route>.ts exports a factory
+// Handler pattern (later tasks copy this): each server/routes/<route>.ts exports a factory
 // `makeX(deps: Partial<Deps> = {})` that returns the Web-standard handler, plus
-// `export const GET = makeX()` (or POST) for Vercel. Tests call `makeX({ getDb: () => testDb })`
+// `export const GET = makeX()` (or POST), and is listed in ROUTES in server/router.ts (the one
+// Vercel function, api/router.ts, dispatches to it; never add files under api/). Tests call `makeX({ getDb: () => testDb })`
 // with a `new Request(...)`; production uses the defaults below. Secrets come from process.env
 // (tests use vi.stubEnv).
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { BlockList, isIP } from 'node:net';
 import { waitUntil } from '@vercel/functions';
 import { getDb, type Db } from './db/client.js';
-import { anthropicLlm, type Llm } from './llm.js';
+import type { Llm } from './llm.js';
 import { readCappedBytes } from './pipeline/fetch.js';
 
 export interface Deps {
@@ -24,11 +25,22 @@ export interface Deps {
 }
 
 let llm: Llm | undefined;
+/**
+ * The real model. The key is checked at once (callers rely on the throw), but the Anthropic SDK
+ * is imported only on the first call, so routes that never use the model never load it.
+ */
 function getLlm(): Llm {
   if (llm) return llm;
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw new Error('ANTHROPIC_API_KEY is not set');
-  return (llm = anthropicLlm(key));
+  let real: Promise<Llm> | undefined;
+  const load = () => (real ??= import('./llm.js').then((m) => m.anthropicLlm(key)));
+  return (llm = {
+    create: async (p) => (await load()).create(p),
+    submitBatch: async (r) => (await load()).submitBatch(r),
+    batchStatus: async (id) => (await load()).batchStatus(id),
+    batchResults: async (id) => (await load()).batchResults(id),
+  });
 }
 
 export const defaultDeps: Deps = {

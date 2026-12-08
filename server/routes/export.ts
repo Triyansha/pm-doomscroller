@@ -1,7 +1,7 @@
 // GET /api/export -> every user event, oldest first, as a JSON download (M1 AC5).
-import { requireOwner } from '../server/auth.js';
-import { json, withDeps, type Deps } from '../server/http.js';
-import { loadEvents } from '../server/state.js';
+import { requireOwner } from '../auth.js';
+import { json, withDeps, type Deps } from '../http.js';
+import { loadEvents } from '../state.js';
 
 export function makeExport(d: Partial<Deps> = {}) {
   const deps = withDeps(d);

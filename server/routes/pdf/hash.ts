@@ -2,10 +2,10 @@
 //   client calls it after hashing to skip uploading a duplicate.
 // DELETE /api/pdf/:hash → cascades to the blob, the item and its text, the source and the
 //   submissions; stories built from the file keep their quotes and show "source deleted".
-import { requireOwner } from '../../server/auth.js';
-import { error, json } from '../../server/http.js';
-import { hashParam, withPdfDeps, type PdfDeps } from '../../server/pdf/deps.js';
-import { deletePdf, HASH_RE, pdfKnown } from '../../server/pdf/intake.js';
+import { requireOwner } from '../../auth.js';
+import { error, json } from '../../http.js';
+import { hashParam, withPdfDeps, type PdfDeps } from '../../pdf/deps.js';
+import { deletePdf, HASH_RE, pdfKnown } from '../../pdf/intake.js';
 
 export function makePdfHead(d: Partial<PdfDeps> = {}) {
   const deps = withPdfDeps(d);

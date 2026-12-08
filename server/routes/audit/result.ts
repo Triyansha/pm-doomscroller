@@ -12,10 +12,10 @@
 // that is already published / failed, answers 404 and changes nothing.
 import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { requireAudit } from '../../server/auth.js';
-import { bumpRunCounts } from '../../server/counts.js';
-import { stories } from '../../server/db/schema.js';
-import { error, json, withDeps, type Deps } from '../../server/http.js';
+import { requireAudit } from '../../auth.js';
+import { bumpRunCounts } from '../../counts.js';
+import { stories } from '../../db/schema.js';
+import { error, json, withDeps, type Deps } from '../../http.js';
 
 /** One row of `node tools/audit.mjs --json`. */
 export const AuditIssueSchema = z.object({

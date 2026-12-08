@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
-import { makeFeed } from '../../api/feed';
-import { makeStory } from '../../api/story/[id]';
+import { makeFeed } from '../../server/routes/feed';
+import { makeStory } from '../../server/routes/story';
 import { seed, storyRowId } from '../../server/db/seed';
 import { runs, stories } from '../../server/db/schema';
 import { eq } from 'drizzle-orm';

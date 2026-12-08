@@ -22,13 +22,13 @@
 //     caps bodies at 4.5 MB) and is stored privately by the server.
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import { z } from 'zod';
-import { requireOwner } from '../../server/auth.js';
-import { error, json } from '../../server/http.js';
-import { withPdfDeps, type PdfDeps } from '../../server/pdf/deps.js';
-import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../shared/pdf-upload.js';
-import { kickStep, latestJobViews, pdfLlm, resumableJobs, stepOrigin, tryStepJob } from '../../server/pdf/job.js';
-import { safeErr } from '../../server/pdf/safe-err.js';
-import { BLOB_PATH_RE, HASH_RE, intakePdf, PDF_MAX_BYTES, PdfConflictError, PdfInputError, pdfKnown } from '../../server/pdf/intake.js';
+import { requireOwner } from '../../auth.js';
+import { error, json } from '../../http.js';
+import { withPdfDeps, type PdfDeps } from '../../pdf/deps.js';
+import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../../shared/pdf-upload.js';
+import { kickStep, latestJobViews, pdfLlm, resumableJobs, stepOrigin, tryStepJob } from '../../pdf/job.js';
+import { safeErr } from '../../pdf/safe-err.js';
+import { BLOB_PATH_RE, HASH_RE, intakePdf, PDF_MAX_BYTES, PdfConflictError, PdfInputError, pdfKnown } from '../../pdf/intake.js';
 
 /** Big enough for a base64 file just over the cap, so it gets the clear "over 25 MB" rejection. */
 export const MAX_BODY_BYTES = Math.ceil((PDF_MAX_BYTES * 4) / 3) + 8 * 1024 * 1024;

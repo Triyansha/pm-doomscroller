@@ -1,7 +1,7 @@
 // GET /api/submissions -> { submissions } the last 100, newest first, with status, reason and commit_sha.
-import { requireOwner } from '../server/auth.js';
-import { json, withDeps, type Deps } from '../server/http.js';
-import { listSubmissions } from '../server/submit.js';
+import { requireOwner } from '../auth.js';
+import { json, withDeps, type Deps } from '../http.js';
+import { listSubmissions } from '../submit.js';
 
 export function makeSubmissions(d: Partial<Deps> = {}) {
   const deps = withDeps(d);

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
 import { eq, sql } from 'drizzle-orm';
-import { makeRunDetail } from '../../api/runs/[id]';
-import { makeFeed } from '../../api/feed';
-import { makeAuditResult } from '../../api/audit/result';
+import { makeRunDetail } from '../../server/routes/runs';
+import { makeFeed } from '../../server/routes/feed';
+import { makeAuditResult } from '../../server/routes/audit/result';
 import { costLedger, runs, stories } from '../../server/db/schema';
 import { bumpCounts, CANONICAL_COUNTS } from '../../server/counts';
 import { makeRunCtx, startRun } from '../../server/run';

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
 import { eq, sql } from 'drizzle-orm';
-import { makeAuditPending } from '../../api/audit/pending';
-import { makeAuditResult, MAX_AUDIT_ATTEMPTS, MAX_AUDIT_ISSUES } from '../../api/audit/result';
-import { makeFeed } from '../../api/feed';
+import { makeAuditPending } from '../../server/routes/audit/pending';
+import { makeAuditResult, MAX_AUDIT_ATTEMPTS, MAX_AUDIT_ISSUES } from '../../server/routes/audit/result';
+import { makeFeed } from '../../server/routes/feed';
 import { dispatchAuditWorkflow, AUDIT_WORKFLOW_FILE, DEFAULT_GITHUB_REPO } from '../../server/audit-dispatch';
 import { stories } from '../../server/db/schema';
 import { makeTestDb } from '../helpers/db';

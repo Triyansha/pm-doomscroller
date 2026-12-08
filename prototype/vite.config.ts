@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react';
 // same-origin. Unset (CI, local), preview serves only the static build.
 const auditApi = process.env.AUDIT_API_ORIGIN;
 
-// Dev: /api goes to `vercel dev` (the real functions in api/, default http://localhost:3000;
+// Dev: /api goes to `vercel dev` (the one function api/router.ts, default http://localhost:3000;
 // override with VITE_API_PROXY). Without vercel dev running, /api calls fail and the app falls
 // back to its bundled stories. (The PDF pipeline used to run here as a Vite plugin calling
 // `claude -p`; Task 24 moved it to the cloud job in server/pdf/job.ts.)

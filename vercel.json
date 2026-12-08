@@ -3,7 +3,7 @@
   "buildCommand": "npm ci --prefix prototype && npm --prefix prototype run build",
   "outputDirectory": "prototype/dist",
   "functions": {
-    "api/**/*.ts": { "maxDuration": 300, "includeFiles": "{guide/pm-case-study-guide.md,specs/story-writing-brief.md,prototype/src/data/stories/exa-pricing.ts}" }
+    "api/router.ts": { "maxDuration": 300, "includeFiles": "{guide/pm-case-study-guide.md,specs/story-writing-brief.md,prototype/src/data/stories/exa-pricing.ts}" }
   },
   "crons": [
     { "path": "/api/run", "schedule": "0 15 * * *" },
@@ -12,6 +12,7 @@
     { "path": "/api/run", "schedule": "0 2 * * *" }
   ],
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/router?__path=$1" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

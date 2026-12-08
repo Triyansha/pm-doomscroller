@@ -2,8 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { auditPageUrl, exitCodeOf, runWorker, verdictOf, type AuditRun } from '../../tools/audit-worker.mjs';
-import { makeAuditPending } from '../../api/audit/pending';
-import { makeAuditResult } from '../../api/audit/result';
+import { makeAuditPending } from '../../server/routes/audit/pending';
+import { makeAuditResult } from '../../server/routes/audit/result';
 import { stories } from '../../server/db/schema';
 import { makeTestDb } from '../helpers/db';
 import VALID from '../fixtures/stories/valid.json';

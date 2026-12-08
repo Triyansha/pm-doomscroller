@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
-import { makeUnlock } from '../../api/unlock';
+import { makeUnlock } from '../../server/routes/unlock';
 import { ownerCookieValue, requireAudit, requireCron, requireOwner } from '../../server/auth';
 
 const KEY = 'test-owner-key-0123456789';

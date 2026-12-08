@@ -3,14 +3,14 @@
 // CRON_SECRET bearer. While the job is still active it re-triggers itself in the background
 // (waitUntil): at once after a state change, or every BATCH_POLL_MS while the writer's batch
 // runs (for SELF_POLL_WINDOW_MS after the submit; then the app's poll and the cron take over).
-import { requireCron, requireOwner } from '../../../../server/auth.js';
-import { error, json } from '../../../../server/http.js';
-import { withPdfDeps, type PdfDeps } from '../../../../server/pdf/deps.js';
-import { getJob, isJobId, stepOrigin, jobViews, kickStep, nextKickDelay, pdfLlm, PdfJobNotFound, tryStepJob } from '../../../../server/pdf/job.js';
-import { pdfJobs } from '../../../../server/db/schema.js';
+import { requireCron, requireOwner } from '../../auth.js';
+import { error, json } from '../../http.js';
+import { withPdfDeps, type PdfDeps } from '../../pdf/deps.js';
+import { getJob, isJobId, stepOrigin, jobViews, kickStep, nextKickDelay, pdfLlm, PdfJobNotFound, tryStepJob } from '../../pdf/job.js';
+import { pdfJobs } from '../../db/schema.js';
 import { eq } from 'drizzle-orm';
-import type { Llm } from '../../../../server/llm.js';
-import { safeErr } from '../../../../server/pdf/safe-err.js';
+import type { Llm } from '../../llm.js';
+import { safeErr } from '../../pdf/safe-err.js';
 
 export function jobIdParam(req: Request): string {
   const url = new URL(req.url);

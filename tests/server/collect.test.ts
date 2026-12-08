@@ -7,7 +7,7 @@ import { advanceRun, defaultSteps, makeRunCtx, type RunCtx } from '../../server/
 import { collectBatch, collectingStep, MAX_REPORT_LINE_CHARS, MAX_TOKENS_CAP, retryCustomId, withReport } from '../../server/pipeline/collect';
 import { persistCandidate, themeFor, THEME_SLUGS, uniqueStoryId } from '../../server/pipeline/publish';
 import type { LlmRequest, LlmResult } from '../../server/llm';
-import { makeFeed } from '../../api/feed';
+import { makeFeed } from '../../server/routes/feed';
 import { MODEL_SONNET, priceUsage, type Usage } from '../../shared/pricing';
 import type { Story } from '../../shared/schema';
 import { makeTestDb } from '../helpers/db';

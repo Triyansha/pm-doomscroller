@@ -1,8 +1,8 @@
 // GET /api/state -> UserState, folded from the whole event log as of now (streak and affinity
 // decay depend on the current day, so the user_state cache is not served as is).
-import { requireOwner } from '../server/auth.js';
-import { json, withDeps, type Deps } from '../server/http.js';
-import { computeState } from '../server/state.js';
+import { requireOwner } from '../auth.js';
+import { json, withDeps, type Deps } from '../http.js';
+import { computeState } from '../state.js';
 
 export function makeState(d: Partial<Deps> = {}) {
   const deps = withDeps(d);

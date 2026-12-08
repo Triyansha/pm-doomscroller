@@ -9,9 +9,9 @@ import type { Db } from '../../server/db/client';
 import {
   blobPathFor, extractPdf, fileRouteFor, intakePdf, PDF_MAX_BYTES, SOURCE_DELETED_PUBLISHER,
 } from '../../server/pdf/intake';
-import { makePdf } from '../../api/pdf/index';
-import { makePdfDelete, makePdfHead } from '../../api/pdf/[hash]';
-import { makePdfFile } from '../../api/pdf/[hash]/file';
+import { makePdf } from '../../server/routes/pdf/index';
+import { makePdfDelete, makePdfHead } from '../../server/routes/pdf/hash';
+import { makePdfFile } from '../../server/routes/pdf/file';
 import { ownerCookieValue, OWNER_COOKIE } from '../../server/auth';
 import { parseStory } from '../../shared/schema';
 import { PDF_UPLOAD_CONFLICT } from '../../shared/pdf-upload';

@@ -1,6 +1,6 @@
 // GET /api/unlock?key=<OWNER_KEY>: sets the owner cookie for a year and redirects to /.
-import { OWNER_COOKIE, UNLOCKED_COOKIE, ownerCookieValue, safeEqual } from '../server/auth.js';
-import { error, withDeps, type Deps } from '../server/http.js';
+import { OWNER_COOKIE, UNLOCKED_COOKIE, ownerCookieValue, safeEqual } from '../auth.js';
+import { error, withDeps, type Deps } from '../http.js';
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { makeRun } from '../../api/run';
+import { makeRun } from '../../server/routes/run';
 import { runs } from '../../server/db/schema';
 import {
   advanceRun, collectIfEnded, defaultSteps, makeRunCtx, sinceForRun, startRun, withSince,

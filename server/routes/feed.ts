@@ -1,12 +1,12 @@
 // GET /api/feed?since=<iso>: published stories (the owner's private ones included), newest first.
 import { and, desc, eq, gt, sql } from 'drizzle-orm';
-import { requireOwner } from '../server/auth.js';
-import { stories } from '../server/db/schema.js';
-import { error, json, withDeps, type Deps } from '../server/http.js';
-import { staleBanner } from '../server/health.js';
-import { collectIfEnded } from '../server/run.js';
-import { nextRunAt } from '../shared/schedule.js';
-import type { Story } from '../shared/schema.js';
+import { requireOwner } from '../auth.js';
+import { stories } from '../db/schema.js';
+import { error, json, withDeps, type Deps } from '../http.js';
+import { staleBanner } from '../health.js';
+import { collectIfEnded } from '../run.js';
+import { nextRunAt } from '../../shared/schedule.js';
+import type { Story } from '../../shared/schema.js';
 
 export interface FeedResponse {
   stories: Story[];

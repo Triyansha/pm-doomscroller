@@ -2,10 +2,10 @@
 // Bearer AUDIT_SECRET only (the audit worker and the page it opens in ?audit= mode); the owner
 // cookie is not accepted. Returns { stories: Story[] } in a stable order (row id).
 import { and, asc, eq, sql } from 'drizzle-orm';
-import { requireAudit } from '../../server/auth.js';
-import { stories } from '../../server/db/schema.js';
-import { json, withDeps, type Deps } from '../../server/http.js';
-import type { Story } from '../../shared/schema.js';
+import { requireAudit } from '../../auth.js';
+import { stories } from '../../db/schema.js';
+import { json, withDeps, type Deps } from '../../http.js';
+import type { Story } from '../../../shared/schema.js';
 
 export interface AuditPendingResponse {
   stories: Story[];

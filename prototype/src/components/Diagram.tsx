@@ -56,31 +56,21 @@ export function Diagram({
   useLayoutEffect(() => {
     const el = wrap.current;
     if (!el) return;
-    const measure = () => {
-      const r = el.getBoundingClientRect();
-      const W = r.width;
-      const H = r.height;
-      // natural sizes and target centres (px)
-      const items = nodes
-        .map((n) => {
-          const ne = refs.current[n.id];
-          if (!ne) return null;
-          return { id: n.id, w: ne.offsetWidth, h: ne.offsetHeight, x: (n.x / 100) * W, y: (n.y / 100) * H, pin: !!n.pin };
-        })
-        .filter(Boolean) as { id: string; w: number; h: number; x: number; y: number; pin: boolean }[];
-      const GAP = 8;
-      for (let it = 0; it < 120; it++) {
+    type Item = { id: string; w: number; h: number; x: number; y: number; pin: boolean };
+    // Push overlapping nodes apart (along the axis of least overlap) until none touch, keeping them inside the box.
+    // Returns true when the layout is clean. Every node takes part; pinned ones just move less.
+    const relax = (items: Item[], W: number, H: number, gap: number) => {
+      for (let it = 0; it < 300; it++) {
         let moved = false;
         for (let i = 0; i < items.length; i++)
           for (let j = i + 1; j < items.length; j++) {
             const a = items[i];
             const b = items[j];
-            const ox = (a.w + b.w) / 2 + GAP - Math.abs(a.x - b.x);
-            const oy = (a.h + b.h) / 2 + GAP - Math.abs(a.y - b.y);
+            const ox = (a.w + b.w) / 2 + gap - Math.abs(a.x - b.x);
+            const oy = (a.h + b.h) / 2 + gap - Math.abs(a.y - b.y);
             if (ox <= 0 || oy <= 0) continue;
             moved = true;
-            // separate along the axis of least overlap
-            const wa = a.pin ? 0 : b.pin ? 1 : 0.5;
+            const wa = a.pin ? 0.25 : b.pin ? 0.75 : 0.5;
             const wb = 1 - wa;
             if (ox < oy) {
               const d = (a.x < b.x ? -1 : 1) * ox;
@@ -96,7 +86,35 @@ export function Diagram({
           n.x = Math.max(n.w / 2 + 2, Math.min(W - n.w / 2 - 2, n.x));
           n.y = Math.max(n.h / 2 + 2, Math.min(H - n.h / 2 - 2, n.y));
         }
-        if (!moved) break;
+        if (!moved) return true;
+      }
+      return false;
+    };
+    const touching = (items: Item[]) =>
+      items.some((a, i) => items.slice(i + 1).some((b) => (a.w + b.w) / 2 > Math.abs(a.x - b.x) + 1 && (a.h + b.h) / 2 > Math.abs(a.y - b.y) + 1));
+    const read = (W: number, H: number) =>
+      nodes
+        .map((n) => {
+          const ne = refs.current[n.id];
+          if (!ne) return null;
+          return { id: n.id, w: ne.offsetWidth, h: ne.offsetHeight, x: (n.x / 100) * W, y: (n.y / 100) * H, pin: !!n.pin };
+        })
+        .filter(Boolean) as Item[];
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      const W = r.width;
+      const H = r.height;
+      // Node sizes depend on the font (Linux CI, phones and web fonts all differ), so lay out at the measured size.
+      // If the nodes do not fit with the normal gap, try tighter gaps, then the compact node style, and re-measure.
+      let items: Item[] = [];
+      let clean = false;
+      for (const tight of [false, true]) {
+        el.classList.toggle('diagram-tight', tight);
+        for (const gap of [8, 4, 1]) {
+          items = read(W, H);
+          if (relax(items, W, H, gap) && !touching(items)) { clean = true; break; }
+        }
+        if (clean) break;
       }
       const next: Record<string, Box> = {};
       const np: Record<string, { x: number; y: number }> = {};
@@ -109,9 +127,16 @@ export function Diagram({
       setPos(np);
     };
     measure();
+    // re-lay out when the box resizes, when a node's own size changes, and once web fonts have loaded
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => ro.disconnect();
+    Object.values(refs.current).forEach((n) => n && ro.observe(n));
+    let alive = true;
+    document.fonts?.ready.then(() => alive && measure());
+    return () => {
+      alive = false;
+      ro.disconnect();
+    };
   }, [nodes]);
 
   return (

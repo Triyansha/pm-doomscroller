@@ -9,6 +9,8 @@ const url = arg('url', 'http://localhost:5180/');
 const sizes = arg('sizes', '390x844,360x640').split(',').map((s) => s.split('x').map(Number));
 const only = arg('story', null);
 const asJson = argv.includes('--json');
+// --font-stress: force a wide fallback font so Linux-CI-like (or low-end phone) metrics can be tested on a Mac
+const fontStress = argv.includes('--font-stress');
 const VERT_TOL = 4;
 
 const launch = { channel: 'chrome', headless: true };
@@ -26,6 +28,7 @@ for (const [W, H] of sizes) {
     await p.emulateMedia({ reducedMotion: 'reduce' }); // settle entry animations so geometry is stable
     p.on('pageerror', (e) => errs.push(String(e)));
     await p.goto(url, { waitUntil: 'networkidle' });
+    if (fontStress) { await p.addStyleTag({ content: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' }); await p.waitForTimeout(300); }
     if (big) {
       await p.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
       // Real text zoom: double every element's computed font-size (px-based styles ignore html font-size). Layout width stays put.

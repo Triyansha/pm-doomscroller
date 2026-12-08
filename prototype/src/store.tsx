@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Competency, Story } from './types';
+import { LEVELS, levelOf, streakOf } from '../../shared/rules';
 
 // Prototype persistence: localStorage on this device.
 // SIMULATED: the full build syncs this same shape to a cloud DB (see specs/tech-design.md),
@@ -59,33 +60,9 @@ function load(): AppState {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-export function streakOf(days: string[]): number {
-  const set = new Set(days);
-  let n = 0;
-  const d = new Date();
-  // a streak survives if today isn't done yet but yesterday was
-  if (!set.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1);
-  while (set.has(d.toISOString().slice(0, 10))) {
-    n++;
-    d.setDate(d.getDate() - 1);
-  }
-  return n;
-}
-
-export const LEVELS = [
-  { xp: 0, name: 'Lurker' },
-  { xp: 120, name: 'Note-taker' },
-  { xp: 350, name: 'Analyst' },
-  { xp: 700, name: 'Debater' },
-  { xp: 1200, name: 'Strategist' },
-  { xp: 2000, name: 'Decision-maker' },
-];
-export function levelOf(xp: number) {
-  let i = 0;
-  while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1].xp) i++;
-  const next = LEVELS[i + 1];
-  return { i, name: LEVELS[i].name, next, pct: next ? (xp - LEVELS[i].xp) / (next.xp - LEVELS[i].xp) : 1 };
-}
+// Levels and streaks live in shared/rules.ts (one source for the prototype, server and materialize()).
+// streakOf(activeDays) with no rest days is the prototype's plain run of consecutive UTC days.
+export { LEVELS, levelOf, streakOf };
 
 export interface Toast {
   id: number;

@@ -8,15 +8,19 @@
     "lint:stories": "tsx tools/lint-stories.ts",
     "audit": "node tools/audit.mjs",
     "typecheck": "tsc -p prototype/tsconfig.app.json --noEmit && tsc -p tsconfig.server.json --noEmit",
-    "swipe": "node tools/swipe-test.mjs"
+    "swipe": "node tools/swipe-test.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx server/db/migrate.ts"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/json-schema": "^7.0.15",
     "@types/node": "^20.17.10",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
+    "drizzle-kit": "^0.31.11",
     "jsdom": "^25.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -25,6 +29,8 @@
     "vitest": "^2.1.8"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
     "zod": "^3.25.76",
     "zod-to-json-schema": "^3.25.2"
   }

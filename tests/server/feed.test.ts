@@ -3,7 +3,9 @@ import { createHmac } from 'node:crypto';
 import { makeFeed } from '../../api/feed';
 import { makeStory } from '../../api/story/[id]';
 import { seed, storyRowId } from '../../server/db/seed';
-import { stories } from '../../server/db/schema';
+import { runs, stories } from '../../server/db/schema';
+import { eq } from 'drizzle-orm';
+import { fakeLlm } from '../helpers/fake-llm';
 import { STORIES } from '../../prototype/src/data/stories/index.eager';
 import { makeTestDb } from '../helpers/db';
 import type { Db } from '../../server/db/client';
@@ -121,5 +123,28 @@ describe('GET /api/story/:id', () => {
     await db.insert(stories).values({ json: { ...STORIES[0], id: 'held' }, status: 'pending_audit' });
     expect((await story(owned('https://app.test/api/story/held'))).status).toBe(404);
     expect((await story(owned('https://app.test/api/story/nope'))).status).toBe(404);
+  });
+});
+
+describe('GET /api/feed collects ended batches', () => {
+  it('opening the app collects a submitted run whose batch ended', async () => {
+    const [r] = await db.insert(runs).values({ runKey: 'k', trigger: 'cron', status: 'submitted', batchId: 'b1' }).returning({ id: runs.id });
+    const llm = { ...fakeLlm({}), batchStatus: async () => 'ended' as const };
+    const res = await makeFeed({ getDb: () => db, getLlm: () => llm })(owned('https://app.test/api/feed'));
+    expect(res.status).toBe(200);
+    expect((await db.select().from(runs).where(eq(runs.id, r!.id)))[0]!.status).toBe('done');
+  });
+
+  it('a slow collect does not hold the feed past the cap', async () => {
+    await db.insert(runs).values({ runKey: 'k', trigger: 'cron', status: 'submitted', batchId: 'b1' });
+    let release!: () => void;
+    const gate = new Promise<'ended'>((r) => (release = () => r('ended')));
+    const llm = { ...fakeLlm({}), batchStatus: () => gate };
+    const res = await Promise.race([
+      makeFeed({ getDb: () => db, getLlm: () => llm, sleep: async () => {} })(new Request('https://app.test/api/feed', { headers: { cookie } })).then((x) => x.status),
+      new Promise((r) => setTimeout(() => r('timeout'), 1000)),
+    ]);
+    release();
+    expect(res).not.toBe('timeout');
   });
 });

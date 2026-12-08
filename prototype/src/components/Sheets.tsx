@@ -21,7 +21,8 @@ import { listJobs, retryJob, sendPdf, type Job, type JobState, fetchLedger, type
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
-import { LEVELS, levelOf, nextRun, useStore } from '../store';
+import { LEVELS, levelOf, useStore } from '../store';
+import { nextRunLabel } from '../../../shared/schedule';
 import { COST_LEDGER, BUDGET } from '../data/cost';
 import { SKILL_LABEL } from '../data/skills';
 
@@ -215,7 +216,7 @@ export function SubmitSheet({ knownUrls, onClose, onOpenStory }: { knownUrls: st
       </div>
       {tab === 'link' ? (
         <>
-          <p className="sheet-lede">Paste an article or a whole publication. It's picked up in the next run ({nextRun()}), kept in your registry for future runs, and written into the library's Markdown directory.</p>
+          <p className="sheet-lede">Paste an article or a whole publication. It's picked up in the next run ({nextRunLabel()}), kept in your registry for future runs, and written into the library's Markdown directory.</p>
           <form
             className="submit-form"
             onSubmit={(e) => {

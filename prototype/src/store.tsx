@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { Story } from './types';
 import { BADGES, LEVELS, XP, levelOf, streakOf } from '../../shared/rules';
 import { blankUserState, materialize, type UserEvent, type UserState } from '../../shared/events';
+import { nextRunLabel } from '../../shared/schedule';
 import { LEGACY_KEY, clearOutbox, enqueue, migrateLocalNow, newEvent, onServerState, outboxReady, pending, startSync } from './sync';
 
 // State is a fold of events (shared/events.ts). Every action appends a UserEvent to the outbox
@@ -237,7 +238,7 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
       if (!norm) sub = { id, url: raw, at, status: 'invalid', note: 'That does not look like an http(s) link.' };
       else if (knownUrls.map(normalizeUrl).includes(norm) || submissions.some((x) => normalizeUrl(x.url) === norm && x.status === 'queued'))
         sub = { id, url: norm, at, status: 'duplicate', note: 'Already in your registry. Nothing new queued.' };
-      else sub = { id, url: norm, at, status: 'queued', note: `Queued for the next ingestion run (${nextRun()}).` };
+      else sub = { id, url: norm, at, status: 'queued', note: `Queued for the next ingestion run (${nextRunLabel()}).` };
       setSubmissions((list) => [sub, ...list]);
       act([newEvent('submit_local', { payload: { url: sub.url, status: sub.status } })]);
       if (sub.status === 'queued') toast('Queued for next run');
@@ -269,18 +270,6 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
     [s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, record, reset, toast, firstServerState, hasUserMoved],
   );
   return <C.Provider value={v}>{children}</C.Provider>;
-}
-
-// Next ingestion run: 08:00 or 18:00 America/Los_Angeles (DST aware via Intl).
-export function nextRun(now = new Date()): string {
-  const fmt = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Los_Angeles',
-    hour: 'numeric',
-    hour12: false,
-  });
-  const h = Number(fmt.format(now));
-  const label = h < 8 ? 'today 8 a.m.' : h < 18 ? 'today 6 p.m.' : 'tomorrow 8 a.m.';
-  return `${label} Pacific`;
 }
 
 export function useStore() {

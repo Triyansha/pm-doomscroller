@@ -117,6 +117,8 @@ export const stories = pgTable(
   (t) => [
     index('stories_subjects_gin').using('gin', t.subjects),
     index('stories_competencies_gin').using('gin', t.competencies),
+    // One generated story per (item, run): the collect step's per-item progress marker (Task 18).
+    uniqueIndex('stories_item_run_uq').on(t.itemId, t.runId),
   ],
 );
 

@@ -1,6 +1,6 @@
 import { getDomain } from 'tldts';
 
-export { normalizeUrl } from './url-normalize.js';
+export { normalizeUrl, urlsIn } from './url-normalize.js';
 
 /**
  * Registrable domain ("eTLD+1", public suffix list via tldts) of a URL, used to map a link to its

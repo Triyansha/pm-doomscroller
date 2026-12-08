@@ -16,3 +16,9 @@ export function normalizeUrl(u: string): string | null {
     return null;
   }
 }
+
+const URL_RE = /https?:\/\/[^\s<>"'`()[\]{}]+/g;
+/** http(s) URLs in free text (Markdown included), trailing sentence punctuation removed. */
+export function urlsIn(text: string | null | undefined): string[] {
+  return (text?.match(URL_RE) ?? []).map((u) => u.replace(/[.,;:!?*_]+$/, ''));
+}

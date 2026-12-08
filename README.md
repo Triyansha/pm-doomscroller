@@ -63,7 +63,7 @@ Swipe up/down between stories, left/right within a story. Keyboard: ↑↓ or j/
 
 ## Tools
 - `node tools/aced-review.mjs login|crawl` — signed-in Aced review (resumable)
-- `npm run build:companies` (`npx tsx tools/build-companies.mjs`) — regenerate the app's company menu from `library/companies`; shares the parser in `server/library/parse.ts`
+- `npm run build:companies` (`npx tsx tools/build-companies.mjs`) — regenerate the app's company menu from `library/companies`; shares the parser in `server/library/parse.ts`; also runs `npm run build:library-urls`, which regenerates `server/generated/library-urls.json` (every library URL, for grounding; CI fails when it is stale)
 - `npm run seed:sources` (`npx tsx tools/seed-sources.ts`) — upsert `sources` and `items` from `library/` (needs `DATABASE_URL`; idempotent)
 - `npx tsx tools/lint-stories.ts` — editorial gate (banned phrases, word limits, map targets, hidden basis metadata)
 - `node tools/audit.mjs 390 844` — visits every slide at phone size and reports vertical overflow, **sideways overflow (the swipe regression check)** and overlapping diagram nodes

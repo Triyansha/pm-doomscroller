@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "stories_item_run_uq" ON "stories" USING btree ("item_id","run_id");

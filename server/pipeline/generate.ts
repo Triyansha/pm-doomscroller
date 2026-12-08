@@ -8,9 +8,9 @@
 //     the decision (decideForRun), store it in runs.budget and log it.
 //  3. selectItems (idempotent per run). No generation, or nothing selected → log
 //     "no generation: <reason>" and go to 'done'. Never an empty batch.
-//  4. submitGeneration → 'submitted'. If it throws and the run still has no batch_id, the run's
-//     selected items are released back to 'triaged' (releaseItems) before the error fails the run,
-//     so a failed run never strands items (user submissions among them).
+//  4. submitGeneration → 'submitted'. If it throws, the run fails and the run-failure hook
+//     (server/run.ts onRunFailed, the single release path) puts the run's selected items back to
+//     'triaged', so a failed run never strands items (user submissions among them).
 //
 // Double submit across a crash: submitGeneration writes counts.generation.submittingAt before the
 // API call. A re-entry that finds submittingAt but no batch_id cannot tell whether a batch exists,
@@ -331,18 +331,8 @@ export async function selectingStep(ctx: RunCtx): Promise<RunStatus> {
     await ctx.log('no generation: nothing selected');
     return 'done';
   }
-  let batchId: string | null;
-  try {
-    batchId = await submitGeneration(ctx, ids, decision);
-  } catch (e) {
-    // Release before the error fails the run (a failed run is terminal), unless a batch was stored.
-    const [now] = await ctx.db.select({ batchId: runs.batchId }).from(runs).where(eq(runs.id, ctx.runId));
-    if (!now?.batchId) {
-      const n = await releaseItems(ctx.db, ctx.runId);
-      await ctx.log(`generate: submit failed; released ${n} items`);
-    }
-    throw e;
-  }
+  // A throw fails the run; the run-failure hook (server/run.ts onRunFailed) releases its items.
+  const batchId = await submitGeneration(ctx, ids, decision);
   if (!batchId) {
     await ctx.log('no generation: nothing fits the per-run cap');
     return 'done';

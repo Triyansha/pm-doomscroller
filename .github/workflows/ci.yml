@@ -19,6 +19,8 @@ jobs:
         working-directory: prototype
       - name: banned list in sync (specs -> shared)
         run: node tools/sync-banned.mjs --check
+      - name: library URL list is fresh (library -> server/generated)
+        run: npm run build:library-urls && git diff --exit-code server/generated/library-urls.json
       - name: ESM imports carry extensions (api/, server/, shared/)
         run: node tools/check-esm-imports.mjs
       - run: npm run typecheck

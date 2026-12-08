@@ -5,13 +5,13 @@
 // the StepRegistry (defaultSteps below).
 import { and, asc, desc, eq, inArray, lt, sql } from 'drizzle-orm';
 import type { Db } from './db/client.js';
-import { runs } from './db/schema.js';
+import { runs, stories } from './db/schema.js';
 import type { Llm } from './llm.js';
 import type { LookupFn } from './http.js';
 import { laSlot } from '../shared/schedule.js';
 import { fetchStep } from './pipeline/fetch.js';
 import { triageStep } from './pipeline/extract.js';
-import { selectingStep } from './pipeline/generate.js';
+import { releaseItems, selectingStep } from './pipeline/generate.js';
 import { collectingStep } from './pipeline/collect.js';
 
 export type RunStatus = 'fetching' | 'triaging' | 'selecting' | 'submitted' | 'collecting' | 'done' | 'failed';
@@ -177,6 +177,28 @@ async function claim(db: Db, runId: string, from: RunStatus): Promise<Date | nul
  * Runs the step for `from` on a run whose lease this caller holds, then writes the result with a
  * compare-and-set on `from` and clears the lease (also when the step says "not yet" or throws).
  */
+/**
+ * The one cleanup for a run that has just become `failed`, whichever step failed:
+ *  - its still-`selected` items go back to 'triaged' (releaseItems, also used by the per-run cap),
+ *    so a later run can pick them;
+ *  - its `draft` story rows (a collect in progress) become `lint_failed` with rule 'run-failed'.
+ * Errors are logged, never thrown: the run is already failed.
+ */
+export async function onRunFailed(ctx: RunCtx): Promise<void> {
+  try {
+    const released = await releaseItems(ctx.db, ctx.runId);
+    const report = { ok: false, errors: [{ rule: 'run-failed', text: 'the run failed before this story was finished' }], warnings: [] };
+    const drafts = await ctx.db
+      .update(stories)
+      .set({ status: 'lint_failed', lintReport: report })
+      .where(and(eq(stories.runId, ctx.runId), eq(stories.status, 'draft')))
+      .returning({ id: stories.id });
+    await ctx.log(`run failed: released ${released} items, ${drafts.length} draft stories set to lint_failed (run-failed)`);
+  } catch (e) {
+    console.error(`onRunFailed: cleanup of run ${ctx.runId} failed`, e);
+  }
+}
+
 async function runClaimed(ctx: RunCtx, from: ActiveStatus, lease: Date, steps: StepRegistry): Promise<RunStatus> {
   // Write only while this invocation still owns the claim (status unchanged, lease not re-taken).
   const at = and(eq(runs.id, ctx.runId), eq(runs.status, from), eq(runs.leaseUntil, lease));
@@ -193,7 +215,9 @@ async function runClaimed(ctx: RunCtx, from: ActiveStatus, lease: Date, steps: S
       .set({ status: 'failed', error: msg, finishedAt: ctx.now, leaseUntil: null })
       .where(at)
       .returning({ id: runs.id });
-    return done.length ? 'failed' : statusOf(ctx.db, ctx.runId);
+    if (!done.length) return statusOf(ctx.db, ctx.runId);
+    await onRunFailed(ctx);
+    return 'failed';
   }
   const moved = await ctx.db
     .update(runs)
@@ -202,6 +226,7 @@ async function runClaimed(ctx: RunCtx, from: ActiveStatus, lease: Date, steps: S
     .returning({ id: runs.id });
   if (!moved.length) return statusOf(ctx.db, ctx.runId);
   if (next !== from) await ctx.log(`${from} → ${next}`);
+  if (next === 'failed') await onRunFailed(ctx);
   return next;
 }
 

@@ -51,8 +51,9 @@ export async function uniqueStoryId(db: Db, id: string, itemId: string): Promise
 }
 
 /**
- * Inserts or updates the story row for (item, run). Several writes per item are normal: a `draft`
- * after a first failure, then the final `pending_audit` or `lint_failed`. Returns the row id.
+ * Upserts the story row for (item, run) on the unique index stories_item_run_uq. Several writes per
+ * item are normal: a `draft` after a first failure, then the final `pending_audit` or `lint_failed`.
+ * Returns the row id.
  */
 export async function writeStoryRow(
   db: Db,
@@ -73,16 +74,11 @@ export async function writeStoryRow(
     lintReport: o.report,
     attempts: o.attempts,
   };
-  const [prev] = await db
-    .select({ id: stories.id })
-    .from(stories)
-    .where(and(eq(stories.itemId, itemId), eq(stories.runId, o.runId)))
-    .limit(1);
-  if (prev) {
-    await db.update(stories).set(values).where(eq(stories.id, prev.id));
-    return prev.id;
-  }
-  const [row] = await db.insert(stories).values({ ...values, itemId, runId: o.runId }).returning({ id: stories.id });
+  const [row] = await db
+    .insert(stories)
+    .values({ ...values, itemId, runId: o.runId })
+    .onConflictDoUpdate({ target: [stories.itemId, stories.runId], set: values })
+    .returning({ id: stories.id });
   return row!.id;
 }
 

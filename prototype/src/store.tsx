@@ -3,6 +3,7 @@ import type { Story } from './types';
 import { BADGES, LEVELS, XP, levelOf, streakOf } from '../../shared/rules';
 import { blankUserState, materialize, type UserEvent, type UserState } from '../../shared/events';
 import { nextRunLabel } from '../../shared/schedule';
+import { normalizeUrl } from '../../shared/url';
 import { LEGACY_KEY, clearOutbox, enqueue, migrateLocalNow, newEvent, onServerState, outboxReady, pending, startSync } from './sync';
 
 // State is a fold of events (shared/events.ts). Every action appends a UserEvent to the outbox
@@ -76,22 +77,7 @@ interface Ctx {
 
 const C = createContext<Ctx | null>(null);
 
-export function normalizeUrl(u: string): string | null {
-  try {
-    const url = new URL(u.trim());
-    if (!/^https?:$/.test(url.protocol)) return null;
-    url.hash = '';
-    [...url.searchParams.keys()].forEach((k) => {
-      if (/^(utm_|ref$|ref_|fbclid|gclid|mc_|s$|r$)/i.test(k)) url.searchParams.delete(k);
-    });
-    url.hostname = url.hostname.replace(/^www\./, '').toLowerCase();
-    let out = url.toString();
-    if (out.endsWith('/')) out = out.slice(0, -1);
-    return out.replace(/^http:/, 'https:');
-  } catch {
-    return null;
-  }
-}
+export { normalizeUrl };
 
 export function StoreProvider({ stories, children }: { stories: Story[]; children: ReactNode }) {
   // every story this app has loaded (bundled or feed, plus PDF stories once read): materialize needs

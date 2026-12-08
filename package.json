@@ -6,6 +6,8 @@
   "scripts": {
     "test": "vitest run",
     "lint:stories": "tsx tools/lint-stories.ts",
+    "build:companies": "tsx tools/build-companies.mjs",
+    "seed:sources": "tsx tools/seed-sources.ts",
     "audit": "node tools/audit.mjs",
     "typecheck": "tsc -p prototype/tsconfig.app.json --noEmit && tsc -p tsconfig.server.json --noEmit",
     "swipe": "node tools/swipe-test.mjs",

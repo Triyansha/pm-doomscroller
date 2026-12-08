@@ -1,7 +1,9 @@
+// Run with tsx (imports the TypeScript parser): npx tsx tools/build-companies.mjs
 // Builds prototype/src/data/companies.generated.ts from library/companies/*.md (the library is the source of truth).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseCompanyFile, parseFrontmatter } from '../server/library/parse.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIB = path.join(ROOT, 'library/companies');
 const LOGOS = path.join(ROOT, 'prototype/public/logos');
@@ -17,44 +19,12 @@ const EXTRA = [
 const out = [];
 for (const f of fs.readdirSync(LIB).filter((f) => f.endsWith('.md') && f !== 'README.md')) {
   const s = fs.readFileSync(path.join(LIB, f), 'utf8');
-  const fm = Object.fromEntries([...s.matchAll(/^(\w+):\s*(.*)$/gm)].slice(0, 12).map((m) => [m[1], m[2].trim()]));
+  const fm = parseFrontmatter(s);
   const slug = fm.slug || f.replace('.md', '');
-  const ml = (s.match(/^\*\*Mission[^*]*:\*\*\s*(.+)$/m) || [])[1] || '';
-  const mq = ml.match(/"([^"]+)"/);
-  const mu = ml.match(/\]\((https?:[^)\s]+)\)/);
-  const m = mq ? [null, mq[1], mu ? mu[1] : ''] : null;
-  const links = [];
-  const table = s.split(/## Primary sources/)[1] || '';
-  for (const row of table.split('\n').filter((l) => l.startsWith('|') && !/^\|\s*-/.test(l)).slice(1, 9)) {
-    const cells = row.split('|').map((c) => c.trim());
-    const url = (cells[2] || '').match(/\((https?:[^)\s]+)\)|(https?:\/\/[^\s|)]+)/);
-    if (url) links.push({ label: cells[1].replace(/\*\*/g, ''), url: url[1] || url[2] });
-  }
+  const { mission, missionUrl, primary: links, events } = parseCompanyFile(s, slug, { file: f });
   const file = ALIAS[slug] || slug;
   const logo = fs.existsSync(path.join(LOGOS, `${file}.svg`)) ? `/logos/${file}.svg` : undefined;
-  // dated decisions and independent coverage feed the company timeline page
-  const section = (h) => (s.split(new RegExp(`^## ${h}.*$`, 'm'))[1] || '').split(/^## /m)[0];
-  const strip = (t) => t.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim();
-  const events = [];
-  for (const line of section('Decisions worth studying').split('\n').filter((l) => l.startsWith('- '))) {
-    const d = line.match(/(\d{4}-\d{2}(?:-\d{2})?)/) || line.match(/\*\*(?:[A-Za-z]+ )?(\d{4})/);
-    const bold = line.match(/\*\*(.+?)\*\*/);
-    const url = line.match(/\]\((https?:[^)\s]+)\)/);
-    if (!d || !url) continue;
-    const title = strip((bold ? bold[1] : line.slice(2)).replace(/^[^:]*\d{4}[^:]*:\s*/, '')).replace(/[.:]$/, '');
-    events.push({ date: d[1], title: title.slice(0, 110), url: url[1], kind: 'decision' });
-  }
-  for (const line of section('Independent coverage').split('\n').filter((l) => l.startsWith('- '))) {
-    for (const lk of line.matchAll(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g)) {
-      const pub = strip(line.slice(2).split(/[,\[]/)[0]);
-      const after = line.slice(line.indexOf(lk[0]) + lk[0].length, line.indexOf(lk[0]) + lk[0].length + 40);
-      const d = after.match(/(\d{4}-\d{2}(?:-\d{2})?|\d{4})/);
-      const generic = /^(tag page|coverage|.*stream|topic page|all coverage|archive|here|link)$/i.test(lk[1].trim()) || lk[1].trim().length < 8;
-      const title = generic ? `${pub}: everything it has written on ${fm.name || slug}` : lk[1];
-      events.push({ date: d ? d[1] : '', title: title.slice(0, 110), url: lk[2], kind: 'coverage', publisher: pub.slice(0, 40) });
-    }
-  }
-  out.push({ slug, name: fm.name || slug, mission: m ? m[1].replace(/^"|"$/g, '') : '', missionUrl: m ? m[2] : '', logo, links, events });
+  out.push({ slug, name: fm.name || slug, mission: mission ?? '', missionUrl: missionUrl ?? '', logo, links, events });
 }
 for (const e of EXTRA) if (!out.some((o) => o.slug === e.slug)) out.push({ ...e, logo: fs.existsSync(path.join(LOGOS, `${e.slug}.svg`)) ? `/logos/${e.slug}.svg` : undefined });
 out.sort((a, b) => a.name.localeCompare(b.name));

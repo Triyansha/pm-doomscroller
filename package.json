@@ -13,7 +13,8 @@
     "typecheck": "tsc -p prototype/tsconfig.app.json --noEmit && tsc -p tsconfig.server.json --noEmit",
     "swipe": "node tools/swipe-test.mjs",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx server/db/migrate.ts"
+    "db:migrate": "tsx server/db/migrate.ts",
+    "fixtures:pdf": "node tools/make-pdf-fixtures.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.2",
@@ -26,6 +27,7 @@
     "@types/react-dom": "^18.3.7",
     "@types/ws": "^8.18.2",
     "drizzle-kit": "^0.31.11",
+    "pdf-lib": "^1.17.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tsx": "4.19.2",
@@ -36,10 +38,12 @@
     "@anthropic-ai/sdk": "^1.18.0",
     "@mozilla/readability": "^0.6.0",
     "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
     "@vercel/functions": "^3.12.2",
     "defuddle": "^0.19.13",
     "drizzle-orm": "^0.45.4",
     "jsdom": "^25.0.1",
+    "pdfjs-dist": "^4.10.38",
     "robots-parser": "^3.1.2",
     "rss-parser": "^3.13.0",
     "tldts": "^7.6.6",

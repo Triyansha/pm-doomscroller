@@ -33,6 +33,8 @@ export interface ParseOpts {
   warn?: (msg: string) => void;
 }
 
+const unescapeHtml = (t: string) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
 /** First 12 `key: value` lines of the file, as the original build script read them. */
 export function parseFrontmatter(md: string): Record<string, string> {
   return Object.fromEntries([...md.matchAll(/^(\w+):\s*(.*)$/gm)].slice(0, 12).map((m) => [m[1], m[2].trim()]));
@@ -74,7 +76,8 @@ export function parseCompanyFile(md: string, slug: string, opts: ParseOpts = {})
       const d = after.match(/(\d{4}-\d{2}(?:-\d{2})?|\d{4})/);
       const generic = /^(tag page|coverage|.*stream|topic page|all coverage|archive|here|link)$/i.test(lk[1].trim()) || lk[1].trim().length < 8;
       const title = generic ? `${pub}: everything it has written on ${fm.name || slug}` : lk[1];
-      events.push({ date: d ? d[1] : '', title: title.slice(0, 110), url: lk[2], kind: 'coverage', publisher: pub.slice(0, 40) });
+      // write-back escapes < and > as entities (Task 22); show them as written
+      events.push({ date: d ? d[1] : '', title: unescapeHtml(title).slice(0, 110), url: lk[2], kind: 'coverage', publisher: unescapeHtml(pub).slice(0, 40) });
     }
   }
   const out: ParsedCompany = { primary, events };
@@ -107,7 +110,6 @@ function imageOf(v: string): ParsedPublication['imageReuse'] {
 }
 
 const USER_SUBMISSIONS = /^user submissions$/i;
-const unescapeHtml = (t: string) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const decodeSafe = (t: string) => {
   try { return decodeURIComponent(t); } catch { return t; }
 };

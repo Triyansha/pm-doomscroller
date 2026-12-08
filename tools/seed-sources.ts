@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { sql } from 'drizzle-orm';
 import { getDb, type Db } from '../server/db/client.js';
 import { items, sources } from '../server/db/schema.js';
-import { parseCompanyFile, parseFrontmatter, parsePublicationFile } from '../server/library/parse.js';
+import { parseCompanyFile, parseFrontmatter, parsePublicationFile, type ParsedPublication } from '../server/library/parse.js';
 import { normalizeUrl, registrableDomain } from '../shared/url.js';
 
 type SourceRow = typeof sources.$inferInsert;
@@ -25,6 +25,53 @@ function toDate(d?: string): Date | null {
   return Number.isNaN(t.getTime()) ? null : t;
 }
 const mdFiles = (dir: string) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'README.md').sort() : []);
+
+const identity = (feed?: string | null, home?: string | null) => (feed ? normalizeUrl(feed) ?? feed : home ? normalizeUrl(home) ?? home : null);
+
+/**
+ * "User submissions" rows (write-back, Task 22) are keyed by identity, not slug: the normalised feed,
+ * or the normalised homepage when there is no feed. A row whose identity matches an existing user
+ * source updates that row and keeps its slug (submit.ts may have named it user-<domain>-2); a new one
+ * takes the next free user-<domain>[-n]. Distinct rows never collapse. A row whose feed already
+ * belongs to a library source is skipped with a warning (sources_feed_url_uq).
+ */
+async function resolveUserRows(
+  db: Db,
+  srcRows: Map<string, SourceRow>,
+  userRows: { p: ParsedPublication; category: string; rel: string }[],
+  warn: (m: string) => void,
+): Promise<void> {
+  if (!userRows.length) return;
+  const existing = await db
+    .select({ slug: sources.slug, feedUrl: sources.feedUrl, homepageUrl: sources.homepageUrl, origin: sources.origin })
+    .from(sources);
+  const taken = new Set([...existing.map((e) => e.slug), ...srcRows.keys()]);
+  const libraryFeeds = new Set<string>();
+  for (const e of existing) if (e.origin !== 'user' && e.feedUrl) libraryFeeds.add(identity(e.feedUrl)!);
+  for (const r of srcRows.values()) if (r.feedUrl) libraryFeeds.add(identity(r.feedUrl)!);
+  const seen = new Set<string>();
+  for (const { p, category, rel } of userRows) {
+    const id = identity(p.feed, p.homepage)!;
+    if (seen.has(id)) continue; // the same row listed twice
+    if (p.feed && libraryFeeds.has(id)) {
+      warn(`${rel}: user submission "${p.name}" skipped, its feed already belongs to a library source: ${p.feed}`);
+      continue;
+    }
+    seen.add(id);
+    const mine = existing.find((e) => e.origin === 'user' && (p.feed ? identity(e.feedUrl) === id : !e.feedUrl && identity(null, e.homepageUrl) === id));
+    let slug = mine?.slug;
+    if (!slug) {
+      const base = `user-${slugify(registrableDomain(p.homepage) || host(p.homepage) || p.name)}`;
+      slug = base;
+      for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+    }
+    taken.add(slug);
+    srcRows.set(slug, {
+      slug, name: p.name, kind: 'publication', homepageUrl: p.homepage, feedUrl: p.feed ?? null, domain: host(p.homepage),
+      category, paywall: p.paywall, embedPolicy: p.embedPolicy, imageReuse: p.imageReuse, origin: 'user', libraryPath: rel,
+    });
+  }
+}
 
 export async function seedSources(
   db: Db,
@@ -58,23 +105,29 @@ export async function seedSources(
     }
   }
 
+  const userRows: { p: ParsedPublication; category: string; rel: string }[] = [];
   const pdir = path.join(root, 'library/publications');
   for (const f of mdFiles(pdir)) {
     const category = f.replace('.md', '');
     const rel = `library/publications/${f}`;
     for (const p of parsePublicationFile(fs.readFileSync(path.join(pdir, f), 'utf8'), category, { file: rel, warn })) {
-      // A write-back row is the same registry row the paste created (submit.ts names it user-<registrable domain>).
-      let slug = p.userSubmitted ? `user-${slugify(registrableDomain(p.homepage) || host(p.homepage) || p.name)}` : slugify(p.name);
-      if (!p.userSubmitted && srcRows.has(slug)) slug = `${slug}-${category}`;
+      if (p.userSubmitted) {
+        userRows.push({ p, category, rel });
+        continue;
+      }
+      let slug = slugify(p.name);
+      if (srcRows.has(slug)) slug = `${slug}-${category}`;
       srcRows.set(slug, {
         slug, name: p.name, kind: 'publication', homepageUrl: p.homepage, feedUrl: p.feed ?? null, domain: host(p.homepage),
-        category, paywall: p.paywall, embedPolicy: p.embedPolicy, imageReuse: p.imageReuse, origin: p.userSubmitted ? 'user' : 'library', libraryPath: rel,
+        category, paywall: p.paywall, embedPolicy: p.embedPolicy, imageReuse: p.imageReuse, origin: 'library', libraryPath: rel,
       });
       for (const post of p.posts) {
         addItem({ sourceSlug: slug, kind: 'article', companySlugs: [], url: post.url, title: post.title, publishedAt: toDate(post.date), paywalled: p.paywall === 'full', origin: 'library' }, rel);
       }
     }
   }
+
+  await resolveUserRows(db, srcRows, userRows, warn);
 
   const idBySlug = new Map<string, string>();
   const srcList = [...srcRows.values()];

@@ -80,19 +80,22 @@ export function makeAuditResult(d: Partial<Deps> = {}) {
     const { issues } = body;
     const passed = issues.length === 0;
     const audit = { at: now.toISOString(), issues };
-    const moved = await deps
-      .getDb()
-      .update(stories)
-      .set({
-        status: passed ? 'published' : 'audit_failed',
-        ...(passed ? { publishedAt: now } : {}),
-        lintReport: sql`coalesce(${stories.lintReport}, '{}'::jsonb) || jsonb_build_object('audit', ${JSON.stringify(audit)}::jsonb)`,
-      })
-      .where(where)
-      .returning({ id: stories.id, runId: stories.runId });
+    // One transaction: the story's status change and its run's published count move together.
+    const moved = await deps.getDb().transaction(async (tx) => {
+      const rows = await tx
+        .update(stories)
+        .set({
+          status: passed ? 'published' : 'audit_failed',
+          ...(passed ? { publishedAt: now } : {}),
+          lintReport: sql`coalesce(${stories.lintReport}, '{}'::jsonb) || jsonb_build_object('audit', ${JSON.stringify(audit)}::jsonb)`,
+        })
+        .where(where)
+        .returning({ id: stories.id, runId: stories.runId });
+      // The run that made this story counts it as published (counts.published, TD §12).
+      if (passed && rows[0]?.runId) await bumpRunCounts(tx, rows[0].runId, { published: 1 });
+      return rows;
+    });
     if (!moved.length) return error(404, 'no pending_audit story with that id');
-    // The run that made this story counts it as published (counts.published, TD §12).
-    if (passed && moved[0]!.runId) await bumpRunCounts(deps.getDb(), moved[0]!.runId, { published: 1 });
     return json({ id, status: passed ? 'published' : 'audit_failed' });
   };
 }

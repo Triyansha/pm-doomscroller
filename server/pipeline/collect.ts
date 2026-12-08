@@ -210,7 +210,13 @@ export async function collectBatch(ctx: RunCtx): Promise<CollectCounts> {
     return await collectBatchInto(ctx, out);
   } finally {
     // generated = stories that passed lint (now pending_audit); lint_failed = discarded after the retry.
-    await bumpCounts(ctx, { generated: out.passed, lint_failed: out.discarded, retried: out.retried });
+    // Display-only: a failed bump must not replace the step's own error (or result).
+    try {
+      await bumpCounts(ctx, { generated: out.passed, lint_failed: out.discarded, retried: out.retried });
+    } catch (e) {
+      console.error(`collect: counts bump failed for run ${ctx.runId}`, e);
+      await ctx.log(`collect: counts bump failed: ${e instanceof Error ? e.message : String(e)}`).catch(() => {});
+    }
   }
 }
 

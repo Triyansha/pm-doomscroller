@@ -26,7 +26,8 @@ import { requireOwner } from '../../server/auth.js';
 import { error, json } from '../../server/http.js';
 import { withPdfDeps, type PdfDeps } from '../../server/pdf/deps.js';
 import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../shared/pdf-upload.js';
-import { kickStep, latestJobViews, pdfLlm, resumableJobs, tryStepJob } from '../../server/pdf/job.js';
+import { kickStep, latestJobViews, pdfLlm, resumableJobs, stepOrigin, tryStepJob } from '../../server/pdf/job.js';
+import { safeErr } from '../../server/pdf/safe-err.js';
 import { BLOB_PATH_RE, HASH_RE, intakePdf, PDF_MAX_BYTES, PdfConflictError, PdfInputError, pdfKnown } from '../../server/pdf/intake.js';
 
 /** Big enough for a base64 file just over the cap, so it gets the clear "over 25 MB" rejection. */
@@ -101,7 +102,7 @@ export function makePdf(d: Partial<PdfDeps> = {}) {
     }
     try {
       const result = await intakePdf(deps.getDb(), deps, { hash: body.data.hash, name: body.data.name, pdfDate: body.data.pdfDate, bytes });
-      if ('job' in result) kickStep(deps, new URL(req.url).origin, result.job.id);
+      if ('job' in result) kickStep(deps, stepOrigin(req), result.job.id);
       return json(result);
     } catch (e) {
       if (e instanceof PdfInputError) return error(400, e.message);
@@ -130,11 +131,11 @@ export function makePdfList(d: Partial<PdfDeps> = {}) {
         const llm = pdfLlm(deps.getLlm);
         deps.waitUntil(
           (async () => {
-            for (const id of due) await tryStepJob({ db, llm, now: deps.now(), log: deps.log }, id).catch((e) => console.error(`pdf job ${id}: resume failed`, e));
+            for (const id of due) await tryStepJob({ db, llm, now: deps.now(), log: deps.log }, id).catch((e) => console.error(`pdf job ${id}: resume failed: ${safeErr(e)}`));
           })(),
         );
       } catch (e) {
-        console.error('GET /api/pdf: cannot resume jobs', e);
+        console.error(`GET /api/pdf: cannot resume jobs: ${safeErr(e)}`);
       }
     }
     return json({ jobs: await latestJobViews(db) });

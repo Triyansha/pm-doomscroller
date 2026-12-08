@@ -46,6 +46,7 @@ import type { BatchEntry, Llm, LlmRequest } from '../llm.js';
 import { recordUsage } from '../ledger.js';
 import { BATCH_GIVE_UP_MS, LEASE_SECONDS } from '../run.js';
 import { fakePdfLlm } from './fake-llm.js';
+import { safeErr } from './safe-err.js';
 import { fileRouteFor, pdfItemFor } from './intake.js';
 import {
   allowedUrlsFor, libraryGrounding, publishedIds, retryMaxTokens, rulesOf, validateResult, withReport, type ValidationCtx,
@@ -164,7 +165,6 @@ type StepIn = {
 };
 
 const fail = (error: string, meta?: JobMeta): Outcome => ({ next: 'failed', error, ...(meta ? { meta } : {}) });
-const msgOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 /** The PDF text the writer sees: whole up to PDF_PROMPT_CHARS, else cut at a line break near the cap. */
 export function pdfPromptText(text: string): string {
@@ -203,7 +203,7 @@ async function readStep({ ctx, job, item }: StepIn): Promise<Outcome> {
       triage = { ...t, total: totalScore(t), length };
     } else ctx.log?.(`pdf job ${job.id}: triage output unusable (stop: ${res.stopReason}); ${DEFAULT_LENGTH} slides`);
   } catch (e) {
-    ctx.log?.(`pdf job ${job.id}: triage failed (${msgOf(e)}); ${DEFAULT_LENGTH} slides`);
+    ctx.log?.(`pdf job ${job.id}: triage failed (${safeErr(e)}); ${DEFAULT_LENGTH} slides`);
   }
   return { next: 'reading', meta: { length, maxTokens: lengthPlan(length).maxTokens, triage, chars } };
 }
@@ -248,7 +248,7 @@ async function submitPass(s: StepIn, pass: 1 | 2, report?: LintReport): Promise<
     batchId = await ctx.llm.submitBatch([{ customId: batchCustomId(job.id, pass), params: req }]);
   } catch (e) {
     // The batch may exist anyway (a timeout after it was created): never resubmit; the owner can retry.
-    return fail(`batch submit failed: ${msgOf(e)}`, marked);
+    return fail(`batch submit failed: ${safeErr(e)}`, marked);
   }
   const batches = [...(meta.batches ?? [])];
   batches[pass - 1] = batchId;
@@ -278,7 +278,7 @@ async function writeStep(s: StepIn): Promise<Outcome> {
     if ((await ctx.llm.batchStatus(job.batchId)) !== 'ended') return wait();
     entries = await ctx.llm.batchResults(job.batchId);
   } catch (e) {
-    ctx.log?.(`pdf job ${job.id}: batch ${job.batchId} poll failed, will retry: ${msgOf(e)}`);
+    ctx.log?.(`pdf job ${job.id}: batch ${job.batchId} poll failed, will retry: ${safeErr(e)}`);
     return wait();
   }
   const e = entries.find((x) => x.customId === batchCustomId(job.id, pass));
@@ -378,7 +378,8 @@ export async function tryStepJob(ctx: PdfJobCtx, jobId: string): Promise<StepRes
     }
   } catch (e) {
     if (e instanceof LeaseLost) return { status: await current(), executed: false };
-    out = fail(msgOf(e));
+    out = fail(`step error: ${safeErr(e)}`);
+    console.error(`pdf job ${jobId} (${claimed.fileHash.slice(0, 12)}): ${from} step failed: ${safeErr(e)}`);
   }
 
   try {
@@ -411,10 +412,21 @@ export async function tryStepJob(ctx: PdfJobCtx, jobId: string): Promise<StepRes
     if (e instanceof LeaseLost) return { status: await current(), executed: false };
     // A database error: free the lease so the next poll retries the step.
     await db.update(pdfJobs).set({ leaseUntil: null }).where(at).catch(() => {});
-    throw e;
+    const why = safeErr(e);
+    console.error(`pdf job ${jobId} (${claimed.fileHash.slice(0, 12)}): ${from} → ${out.next} write failed: ${why}`);
+    // Rethrown without the original: its message carries the query params (story JSON, PDF text).
+    throw new PdfJobDbError(jobId, why);
   }
   if (out.next !== from) ctx.log?.(JSON.stringify({ evt: 'pdf_job', id: jobId, hash: claimed.fileHash, from, to: out.next, ...(out.error ? { error: out.error.slice(0, 200) } : {}) }));
   return { status: out.next, executed: true };
+}
+
+/** A database error while writing a step's result; the message is safe to log (safeErr). */
+export class PdfJobDbError extends Error {
+  override name = 'PdfJobDbError';
+  constructor(id: string, why: string) {
+    super(`pdf job ${id}: database error (${why})`);
+  }
 }
 
 export class PdfJobNotFound extends Error {
@@ -458,10 +470,10 @@ export async function resumeJobs(o: { db: Db; getLlm: () => Llm; now: () => Date
     if (!ids.length) return;
     const llm = pdfLlm(o.getLlm);
     for (const id of ids) {
-      await tryStepJob({ db: o.db, llm, now: o.now(), log: o.log }, id).catch((e) => console.error(`pdf job ${id}: resume failed`, e));
+      await tryStepJob({ db: o.db, llm, now: o.now(), log: o.log }, id).catch((e) => console.error(`pdf job ${id}: resume failed: ${safeErr(e)}`));
     }
   } catch (e) {
-    console.error('pdf jobs: resume failed', e);
+    console.error(`pdf jobs: resume failed: ${safeErr(e)}`);
   }
 }
 
@@ -494,9 +506,21 @@ export function kickStep(
       if (delayMs) await o.sleep(delayMs);
       const r = await o.fetcher(`${origin}/api/pdf/jobs/${jobId}/step`, { method: 'POST', headers });
       await r.text().catch(() => '');
-    })().catch((e: unknown) => console.error(`pdf job ${jobId}: re-trigger failed`, e)),
+    })().catch((e: unknown) => console.error(`pdf job ${jobId}: re-trigger failed: ${safeErr(e)}`)),
   );
   return true;
+}
+
+/**
+ * Base URL for the self re-trigger: APP_ORIGIN, else https://$VERCEL_URL (this deployment), else
+ * the request's own origin (local dev). Never a Host header alone when the env names the app.
+ */
+export function stepOrigin(req: Request): string {
+  const app = process.env.APP_ORIGIN?.trim().replace(/\/+$/, '');
+  if (app) return app;
+  const vercel = process.env.VERCEL_URL?.trim();
+  if (vercel) return `https://${vercel}`;
+  return new URL(req.url).origin;
 }
 
 /** The app's view of jobs (shared/pdf-job.ts). */

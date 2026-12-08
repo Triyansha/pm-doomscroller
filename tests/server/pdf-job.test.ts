@@ -4,8 +4,9 @@ import { eq, sql } from 'drizzle-orm';
 import { costLedger, items, pdfJobs, sources, stories } from '../../server/db/schema';
 import type { Db } from '../../server/db/client';
 import type { LlmResult } from '../../server/llm';
-import { batchCustomId, PDF_PUBLISHER, resumeJobs, stepJob, tryStepJob, type JobMeta, type PdfJobCtx } from '../../server/pdf/job';
+import { batchCustomId, PDF_PUBLISHER, PdfJobDbError, resumeJobs, stepJob, stepOrigin, tryStepJob, type JobMeta, type PdfJobCtx } from '../../server/pdf/job';
 import { fileRouteFor } from '../../server/pdf/intake';
+import { safeErr } from '../../server/pdf/safe-err';
 import { triageUser } from '../../server/pipeline/triage';
 import { MAX_TOKENS_CAP } from '../../server/pipeline/collect';
 import { makePdf, makePdfList } from '../../api/pdf/index';
@@ -219,6 +220,43 @@ describe('stepJob', () => {
     }
   });
 
+  it('a database error never puts PDF-derived text into pdf_jobs.error or the logs', async () => {
+    const SENTINEL = 'SENTINEL-PDF-TEXT-7f3a';
+    const story = valid();
+    (story.slides[0] as { p: string }).p = `Acme cut the fee so shoppers stay. ${SENTINEL}`;
+    await db.update(items).set({ text: `${itemRow.text} ${SENTINEL}` }).where(eq(items.id, itemRow.id));
+    answer(1, res(story));
+    await steps(3); // → checking, the result (with the sentinel) is in meta.entry
+    // the final story insert fails inside the status transaction
+    await db.execute(sql`create function pmds_boom() returns trigger language plpgsql as $$ begin raise exception 'boom'; end $$`);
+    await db.execute(sql`create trigger pmds_boom before insert on stories for each row execute function pmds_boom()`);
+    const errs: string[] = [];
+    const spy = vi.spyOn(console, 'error').mockImplementation((...a: unknown[]) => { errs.push(a.map((x) => (x instanceof Error ? `${x.message} ${String(x.cause)}` : String(x))).join(' ')); });
+    try {
+      const thrown = await tryStepJob(ctx(), jobId).catch((e: unknown) => e);
+      expect(thrown).toBeInstanceOf(PdfJobDbError);
+      expect(String((thrown as Error).message)).not.toContain(SENTINEL);
+      // the poll path catches and logs it too
+      await makePdfList(deps())(new Request('https://app.test/api/pdf', { headers: { cookie: COOKIE } }));
+      await settle();
+    } finally {
+      spy.mockRestore();
+    }
+    const j = await job();
+    expect(j.status).toBe('checking'); // not moved; the lease is freed for a retry
+    expect(j.leaseUntil).toBeNull();
+    expect(j.error ?? '').not.toContain(SENTINEL);
+    expect(errs.length).toBeGreaterThan(0);
+    expect(errs.join('\n')).not.toContain(SENTINEL);
+    expect(errs.join('\n')).toMatch(/P0001/);
+    // a step-level database error that fails the job stores only the safe form
+    await db.execute(sql`drop trigger pmds_boom on stories`);
+    const e = Object.assign(new Error(`Failed query: insert ... params: ${SENTINEL}`), { name: 'DrizzleQueryError', cause: Object.assign(new Error(SENTINEL), { code: '23505' }) });
+    expect(safeErr(e)).toBe('DrizzleQueryError 23505 (unique violation)');
+    expect(safeErr(Object.assign(new Error(SENTINEL), { name: 'APIError', status: 529 }))).toBe('APIError 529');
+    expect(safeErr(SENTINEL)).not.toContain(SENTINEL);
+  });
+
   it('a deleted PDF fails the job', async () => {
     await db.update(items).set({ normalizedUrl: 'gone' }).where(eq(items.id, itemRow.id));
     expect(await stepJob(ctx(), jobId)).toBe('failed');
@@ -288,6 +326,15 @@ describe('/api/pdf routes', () => {
     expect(states).toEqual(['reading', 'writing', 'checking', 'ready']);
     const [st] = await db.select().from(stories);
     expect(st!.json.private).toBe(true);
+  });
+
+  it('the re-trigger goes to APP_ORIGIN, then VERCEL_URL, then the request origin', () => {
+    const req = new Request('https://evil.test/api/pdf');
+    expect(stepOrigin(req)).toBe('https://evil.test');
+    vi.stubEnv('VERCEL_URL', 'pm-abc.vercel.app');
+    expect(stepOrigin(req)).toBe('https://pm-abc.vercel.app');
+    vi.stubEnv('APP_ORIGIN', 'https://pm.example/');
+    expect(stepOrigin(req)).toBe('https://pm.example');
   });
 
   it('retry restarts a failed job and kicks the step', async () => {

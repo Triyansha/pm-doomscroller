@@ -17,6 +17,6 @@ export default defineConfig({
   preview: auditApi ? { proxy: { '/api': { target: auditApi, changeOrigin: true, secure: true } } } : {},
   plugins: [react()],
   // shared/ (the zod Story contract) lives at the repo root, outside this Vite root.
-  server: { proxy: { '/api': { target: devApi, changeOrigin: true } }, fs: { allow: ['..'] } },
+  server: { watch: { ignored: ['**/.private/**'] }, proxy: { '/api': { target: devApi, changeOrigin: true } }, fs: { allow: ['..'] } },
   resolve: { dedupe: ['zod'] },
 });

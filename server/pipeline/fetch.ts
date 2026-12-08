@@ -420,7 +420,8 @@ export async function fetchFeeds(ctx: RunCtx, since: Date, opts: FetchOpts = {})
   };
   await ctx.db
     .update(runs)
-    .set({ counts: sql`coalesce(${runs.counts}, '{}'::jsonb) || ${JSON.stringify(next)}::jsonb` })
+    // The canonical keys (TD §12) mirror the running totals above.
+    .set({ counts: sql`coalesce(${runs.counts}, '{}'::jsonb) || ${JSON.stringify({ ...next, fetched: next.feedsFetched, failed: next.feedsFailed, new: next.newItems, duplicate: next.duplicates, near_duplicate: next.nearDuplicates })}::jsonb` })
     .where(eq(runs.id, ctx.runId));
   const parts = [
     `fetch ${fetched} feeds`,

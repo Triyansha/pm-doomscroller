@@ -114,6 +114,8 @@ describe('collectBatch', () => {
     retryAnswer(a, res(valid()));
     retryAnswer(b, res(valid()));
     expect(await collectBatch(ctx)).toEqual({ passed: 2, retried: 0, discarded: 0 });
+    // canonical counts (TD §12): 2 sent to retry, then 2 passed
+    expect((await runRow()).counts).toMatchObject({ retried: 2, generated: 2 });
   });
 
   it('passing story becomes pending_audit with theme and generator_version', async () => {

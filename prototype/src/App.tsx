@@ -3,6 +3,7 @@ import { List, Plus, Flame, CurrencyDollar, Funnel, X } from '@phosphor-icons/re
 import { StoryView, type StoryNav } from './components/StoryView';
 import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, SubmitSheet } from './components/Sheets';
 import { Logo } from './components/Logo';
+import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
 import { fetchUserStories } from './api';
 import { companyBySlug } from './data/companies';
@@ -42,7 +43,7 @@ function rank(stories: Story[], s: ReturnType<typeof useStore>['s']): Story[] {
  * `audit`: the ?audit=<storyId> mode (audit.ts, main.tsx): `stories` is the one pending story from
  * /api/audit/pending and the app makes no background calls of its own (no /api/stories poll).
  */
-export default function App({ stories, offline = false, audit = false }: { stories: Story[]; offline?: boolean; audit?: boolean }) {
+export default function App({ stories, offline = false, audit = false, stale }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string }) {
   const store = useStore();
   const { s, toasts } = store;
   const [ordered] = useState(() => rank(stories, s));
@@ -194,6 +195,7 @@ export default function App({ stories, offline = false, audit = false }: { stori
           <Plus size={20} />
         </button>
       </header>
+      {stale && !audit && <StaleBanner message={stale} />}
 
       <main id="feed" className="feed" ref={feed} tabIndex={-1}>
         {visible.map((st) => (

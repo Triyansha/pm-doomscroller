@@ -101,7 +101,7 @@ describe('fetchFeeds', () => {
     expect(await advanceRun(ctx, defaultSteps)).toBe('triaging');
     const run = (await db.select().from(runs).where(eq(runs.id, ctx.runId)))[0]!;
     expect(run.status).toBe('triaging');
-    expect(run.counts).toMatchObject({ feedsFetched: 1, feedsFailed: 2, newItems: 2 });
+    expect(run.counts).toMatchObject({ feedsFetched: 1, feedsFailed: 2, newItems: 2, fetched: 1, failed: 2, new: 2 });
     expect(run.log).toMatch(/fetch .*1 feeds, 2 failed, 2 new/);
     expect(await allItems()).toHaveLength(2);
     expect((await sourceRow(bad.id)).failStreak).toBe(1);

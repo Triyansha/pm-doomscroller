@@ -15,6 +15,7 @@ import { and, asc, eq, gt, isNotNull, lte } from 'drizzle-orm';
 import { items, stories, submissions } from '../db/schema.js';
 import type { BudgetDecision } from '../budget.js';
 import type { RunCtx } from '../run.js';
+import { bumpCounts } from '../counts.js';
 import { StoredTriageSchema, totalScore, type StoredTriage } from './triage.js';
 
 export const MAX_PER_SUBJECT = 2;
@@ -85,6 +86,7 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision): Promis
       .where(and(eq(items.id, c.id), eq(items.status, 'triaged'))).returning({ id: items.id });
     if (got.length) ids.push(c.id);
   }
+  await bumpCounts(ctx, { selected: ids.length });
   await ctx.log(`select: ${ids.length} of ${decision.stories} (${must.length} submissions)`);
   return ids;
 }

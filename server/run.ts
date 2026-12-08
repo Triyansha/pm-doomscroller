@@ -9,6 +9,8 @@ import { runs, stories } from './db/schema.js';
 import type { Llm } from './llm.js';
 import type { LookupFn } from './http.js';
 import { laSlot } from '../shared/schedule.js';
+import { zeroCounts } from './counts.js';
+export { bumpCounts } from './counts.js';
 import { fetchStep } from './pipeline/fetch.js';
 import { triageStep } from './pipeline/extract.js';
 import { releaseItems, selectingStep } from './pipeline/generate.js';
@@ -30,7 +32,7 @@ export type RunCtx = {
   fetcher: typeof fetch;
   runId: string;
   now: Date;
-  /** Appends one line to runs.log (Task 20 replaces this with a structured log). */
+  /** Appends `HH:MM:SS <line>` (LA time) to runs.log (TD §12). */
   log: (line: string) => Promise<void>;
   /** DNS resolver for safeFetch's address checks (server/http.ts); tests inject a fake. Default: the system resolver. */
   lookup?: LookupFn;
@@ -47,11 +49,17 @@ export type RunCtx = {
 export type Step = (ctx: RunCtx) => Promise<RunStatus>;
 export type StepRegistry = Record<ActiveStatus, Step>;
 
+const logFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Los_Angeles', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+/** `HH:MM:SS` in LA time. */
+export const logClock = (d: Date): string => logFmt.format(d);
+
 export function makeRunCtx(o: Omit<RunCtx, 'log'>): RunCtx {
+  const created = Date.now();
   return {
     ...o,
     log: async (line) => {
-      const entry = `${new Date().toISOString()} ${line}\n`;
+      // ctx.now plus the time this invocation has been running, so a slow step logs when it really was.
+      const entry = `${logClock(new Date(o.now.getTime() + Date.now() - created))} ${line}\n`;
       await o.db.update(runs).set({ log: sql`coalesce(${runs.log}, '') || ${entry}` }).where(eq(runs.id, o.runId));
     },
   };
@@ -133,7 +141,7 @@ export async function startRun(db: Db, trigger: RunTrigger, now: Date): Promise<
   if (!runKey) return null;
   const rows = await db
     .insert(runs)
-    .values({ runKey, trigger, status: 'fetching', startedAt: now })
+    .values({ runKey, trigger, status: 'fetching', startedAt: now, counts: zeroCounts() })
     .onConflictDoNothing({ target: runs.runKey })
     .returning({ id: runs.id });
   return rows[0] ? { runId: rows[0].id } : null;

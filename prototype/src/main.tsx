@@ -52,7 +52,7 @@ if (key) {
     root.render(
       <StrictMode>
         <StoreProvider stories={stories}>
-          <App stories={stories} offline={gate === 'offline'} />
+          <App stories={stories} offline={gate === 'offline'} stale={feed.kind === 'ok' ? feed.stale : undefined} />
         </StoreProvider>
       </StrictMode>,
     );

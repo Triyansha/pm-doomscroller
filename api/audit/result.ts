@@ -13,6 +13,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { requireAudit } from '../../server/auth.js';
+import { bumpRunCounts } from '../../server/counts.js';
 import { stories } from '../../server/db/schema.js';
 import { error, json, withDeps, type Deps } from '../../server/http.js';
 
@@ -88,8 +89,10 @@ export function makeAuditResult(d: Partial<Deps> = {}) {
         lintReport: sql`coalesce(${stories.lintReport}, '{}'::jsonb) || jsonb_build_object('audit', ${JSON.stringify(audit)}::jsonb)`,
       })
       .where(where)
-      .returning({ id: stories.id });
+      .returning({ id: stories.id, runId: stories.runId });
     if (!moved.length) return error(404, 'no pending_audit story with that id');
+    // The run that made this story counts it as published (counts.published, TD §12).
+    if (passed && moved[0]!.runId) await bumpRunCounts(deps.getDb(), moved[0]!.runId, { published: 1 });
     return json({ id, status: passed ? 'published' : 'audit_failed' });
   };
 }

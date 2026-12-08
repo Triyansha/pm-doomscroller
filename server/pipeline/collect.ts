@@ -43,6 +43,7 @@ import type { BatchEntry, LlmRequest } from '../llm.js';
 import { recordUsage } from '../ledger.js';
 import { dispatchAuditWorkflow } from '../audit-dispatch.js';
 import { BATCH_GIVE_UP_MS, type RunCtx, type RunStatus } from '../run.js';
+import { bumpCounts } from '../counts.js';
 import { lintStory, type LintIssue, type LintReport } from '../../shared/lint.js';
 import { parseStory, type Story } from '../../shared/schema.js';
 import { normalizeUrl, urlsIn } from '../../shared/url-normalize.js';
@@ -205,6 +206,15 @@ async function batchCall<T>(ctx: RunCtx, what: string, since: Date, f: () => Pro
  */
 export async function collectBatch(ctx: RunCtx): Promise<CollectCounts> {
   const out: CollectCounts = { passed: 0, retried: 0, discarded: 0 };
+  try {
+    return await collectBatchInto(ctx, out);
+  } finally {
+    // generated = stories that passed lint (now pending_audit); lint_failed = discarded after the retry.
+    await bumpCounts(ctx, { generated: out.passed, lint_failed: out.discarded, retried: out.retried });
+  }
+}
+
+async function collectBatchInto(ctx: RunCtx, out: CollectCounts): Promise<CollectCounts> {
   const { batchId, startedAt, gen, retry } = await runState(ctx);
   const ids = Object.keys(gen);
   if (!ids.length) return out;

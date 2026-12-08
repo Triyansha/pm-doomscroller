@@ -26,6 +26,7 @@ import { items, sources } from '../db/schema.js';
 import { fenceSource } from './fence.js';
 import { recordUsage } from '../ledger.js';
 import type { RunCtx } from '../run.js';
+import { bumpCounts } from '../counts.js';
 import { CompetencySchema } from '../../shared/schema.js';
 import { MODEL_HAIKU } from '../../shared/pricing.js';
 
@@ -201,6 +202,9 @@ export async function triagePending(ctx: RunCtx): Promise<{ done: number; remain
   const batch = await ctx.db.select().from(items).where(pendingWhere(ctx.runId)).orderBy(asc(items.fetchedAt)).limit(TRIAGE_ITEMS_PER_STEP);
   const done = await triageItems(ctx, batch);
   const [r] = await ctx.db.select({ n: sql<number>`count(*)::int` }).from(items).where(pendingWhere(ctx.runId));
-  if (done) await ctx.log(`triage: ${done} items`);
+  if (done) {
+    await bumpCounts(ctx, { triaged: done });
+    await ctx.log(`triage: ${done} items`);
+  }
   return { done, remaining: r?.n ?? 0 };
 }

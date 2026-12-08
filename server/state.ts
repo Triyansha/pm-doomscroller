@@ -33,7 +33,7 @@ export const UserEventSchema = z
     slideId: z.string().min(1).max(200).optional(),
     payload: z.record(z.unknown()).optional(),
   })
-  .strict();
+  .strip(); // unknown fields are dropped, not an error
 
 export async function insertEvents(db: Db, userId: string, events: UserEvent[]): Promise<void> {
   if (!events.length) return;

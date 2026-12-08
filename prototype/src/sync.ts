@@ -103,10 +103,19 @@ export function createSync({ outbox, fetch, onState, debounceMs = FLUSH_DEBOUNCE
     .catch(() => {});
 
   function enqueue(e: UserEvent): void {
-    mirror.push(e);
-    outbox.put([e]).catch(() => {});
+    void enqueueAll([e]).catch(() => {});
+  }
+
+  /**
+   * Queues events now (pending() sees them at once; ids already pending are skipped) and resolves
+   * when the outbox has stored them, rejecting if that write fails.
+   */
+  function enqueueAll(events: UserEvent[]): Promise<void> {
+    const have = new Set(mirror.map((e) => e.id));
+    mirror.push(...events.filter((e) => !have.has(e.id)));
     clearTimeout(timer);
     timer = setTimeout(() => void flush(), debounceMs);
+    return outbox.put(events);
   }
 
   async function flushOnce(keepalive: boolean): Promise<void> {
@@ -128,9 +137,14 @@ export function createSync({ outbox, fetch, onState, debounceMs = FLUSH_DEBOUNCE
           // a page being hidden may be unloaded; keepalive lets the request outlive it (64 KB cap)
           keepalive: keepalive && body.length < 60_000,
         });
-        // 400: the server will never take this batch; drop it rather than stall every later event
+        // 400 means the body itself was malformed: retrying cannot help, so drop it rather than stall
         if (r.status === 400) console.warn('sync: dropped a rejected batch', await r.text().catch(() => ''));
-        else ({ state } = await jsonOf<{ state: UserState }>(r));
+        else {
+          const res = await jsonOf<{ state: UserState; rejected?: { id: string | null; reason: string }[] }>(r);
+          state = res.state;
+          // the server stored the rest; invalid events would fail again, so they go too
+          if (res.rejected?.length) console.warn('sync: server rejected events', res.rejected.map((x) => `${x.id}: ${x.reason}`));
+        }
       } catch {
         return; // keep everything; the next trigger retries
       }
@@ -171,7 +185,7 @@ export function createSync({ outbox, fetch, onState, debounceMs = FLUSH_DEBOUNCE
     outbox.remove(ids).catch(() => {});
   }
 
-  return { enqueue, flush, pull, clear, ready, pending: () => mirror.slice() };
+  return { enqueue, enqueueAll, flush, pull, clear, ready, pending: () => mirror.slice() };
 }
 
 export type Sync = ReturnType<typeof createSync>;
@@ -311,25 +325,39 @@ export function localToEvents(state: Legacy, device: string): UserEvent[] {
   return out;
 }
 
+type KV = { getItem(k: string): string | null; setItem(k: string, v: string): void };
+
 /**
- * Once per browser: turns the pmds:v1 blob into events on the outbox, then sets pmds:migrated=1.
- * Synchronous inside (the store calls it before its first render); returns how many it queued.
+ * Once per browser: turns the pmds:v1 blob into events on the outbox. The events are pending at
+ * once (the store calls this before its first render; count is how many were queued), but
+ * pmds:migrated=1 is set only after the outbox has stored them durably. If that write fails the
+ * flag stays unset and the next open converts again; the ids are deterministic, so nothing doubles.
  */
-export function migrateLocalNow(add: (e: UserEvent) => void = enqueue): number {
+export function migrateLocalNow(
+  deps: { storage?: KV; sync?: Pick<Sync, 'enqueueAll'>; device?: string } = {},
+): { count: number; durable: Promise<boolean> } {
+  const none = { count: 0, durable: Promise.resolve(false) };
   try {
-    if (localStorage.getItem(MIGRATED_KEY) === '1') return 0;
-    const raw = localStorage.getItem(LEGACY_KEY);
-    let n = 0;
-    if (raw) {
-      const events = localToEvents(JSON.parse(raw) as Legacy, deviceId());
-      events.forEach(add);
-      n = events.length;
-    }
-    localStorage.setItem(MIGRATED_KEY, '1');
-    return n;
+    const storage = deps.storage ?? localStorage;
+    if (storage.getItem(MIGRATED_KEY) === '1') return none;
+    const raw = storage.getItem(LEGACY_KEY);
+    const events = raw ? localToEvents(JSON.parse(raw) as Legacy, deps.device ?? deviceId()) : [];
+    const write = events.length ? (deps.sync ?? getSync()).enqueueAll(events) : Promise.resolve();
+    const durable = write.then(
+      () => {
+        storage.setItem(MIGRATED_KEY, '1');
+        return true;
+      },
+      () => false,
+    );
+    return { count: events.length, durable };
   } catch {
-    return 0;
+    return none; // unreadable blob or no storage: try again next open
   }
 }
 
-export const migrateLocal = async (): Promise<number> => migrateLocalNow();
+export async function migrateLocal(): Promise<number> {
+  const { count, durable } = migrateLocalNow();
+  await durable;
+  return count;
+}

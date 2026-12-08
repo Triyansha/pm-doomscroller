@@ -8,6 +8,7 @@ import { fetchUserStories } from './api';
 import { companyBySlug } from './data/companies';
 import { COST_LEDGER, BUDGET } from './data/cost';
 import { levelOf, useStore } from './store';
+import { shouldApplyRemotePosition } from './resume';
 import type { Story } from './types';
 
 type Overlay =
@@ -96,6 +97,20 @@ export default function App({ stories, offline = false }: { stories: Story[]; of
     resumed.current = true;
     if (s.position) requestAnimationFrame(() => scrollToStory(s.position!.story, false));
   }, [s.position, scrollToStory]);
+
+  // ...then, once, to a newer position from another device, if the reader hasn't moved yet
+  const resumedPos = useRef(s.position);
+  const remoteChecked = useRef(false);
+  const { firstServerState, hasUserMoved } = store;
+  useEffect(() => {
+    if (!firstServerState || remoteChecked.current) return;
+    remoteChecked.current = true;
+    const remote = firstServerState.position;
+    if (!remote || !visible.some((x) => x.id === remote.story)) return;
+    if (!shouldApplyRemotePosition({ userMoved: hasUserMoved(), resumed: resumedPos.current, remote })) return;
+    scrollToStory(remote.story, false);
+    requestAnimationFrame(() => navs.current[remote.story]?.goTo(remote.slide, false));
+  }, [firstServerState, hasUserMoved, visible, scrollToStory]);
 
   const openStory = useCallback(
     (id: string, slide?: number) => {

@@ -135,6 +135,9 @@ a { color: inherit; }
 .pill { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule-2, var(--chrome-rule)); font-family: var(--ui); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 0.15s, transform 0.15s var(--ease); }
 .pill:hover { background: color-mix(in oklch, currentColor 8%, transparent); }
 .pill:active { transform: scale(0.96); }
+/* profile sheet footer: quiet controls with full 44px touch targets */
+.profile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-actions .pill { height: 44px; color: inherit; }
 .pill.on, .pill-solid { background: var(--accent, var(--signal)); color: var(--accent-ink, #111); border-color: transparent; }
 
 /* dense slides: diagrams take exactly the space that's left */

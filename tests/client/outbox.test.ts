@@ -129,4 +129,22 @@ describe('client outbox', () => {
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
   });
+
+  it('a flush whose reply lists rejected events removes the whole sent set and warns with the rejected ids', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const onState = vi.fn();
+    const a = ev();
+    const b = ev();
+    const fetch = vi.fn(async () => jsonRes({ state: okState(3), rejected: [{ id: b.id, reason: 'bad' }] }));
+    const outbox = memoryOutbox();
+    const sync = createSync({ outbox, fetch, onState, debounceMs: 10_000 });
+    sync.enqueue(a);
+    sync.enqueue(b);
+    await sync.flush();
+    expect(sync.pending()).toEqual([]);
+    expect(await outbox.all()).toEqual([]);
+    expect(onState).toHaveBeenCalledWith(okState(3));
+    expect(String(warn.mock.calls[0])).toContain(b.id);
+    warn.mockRestore();
+  });
 });

@@ -67,6 +67,10 @@ interface Ctx {
   record: (type: UserEvent['type'], fields?: EventFields) => void;
   reset: () => void;
   notify: (text: string) => void;
+  /** The first state the server returned since open (null until then); set once, never updated. */
+  firstServerState: UserState | null;
+  /** True once the reader has touched, scrolled, clicked or typed since open. */
+  hasUserMoved: () => boolean;
 }
 
 const C = createContext<Ctx | null>(null);
@@ -102,7 +106,7 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
   );
 
   const [view, setView] = useState<UserState>(() => {
-    const queued = migrateLocalNow(); // once per browser: pmds:v1 -> events
+    const queued = migrateLocalNow().count; // once per browser: pmds:v1 -> events
     const cached = read<UserState>(VIEW_KEY);
     return cached && !queued ? { ...blankUserState(), ...cached } : fold();
   });
@@ -111,7 +115,20 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
     () => read<Submission[]>(SUBS_KEY) ?? read<{ submissions?: Submission[] }>(LEGACY_KEY)?.submissions ?? [],
   );
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [firstServerState, setFirstServerState] = useState<UserState | null>(null);
   const tid = useRef(0);
+
+  // Programmatic scrolls (resume on open) must not record a position: a stale local resume would
+  // otherwise out-date (by ts) the newer position another device synced. Only a reader's own
+  // input counts, so positions are recorded once they have moved.
+  const userMoved = useRef(false);
+  useEffect(() => {
+    const mark = () => (userMoved.current = true);
+    const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    evs.forEach((e) => window.addEventListener(e, mark, { capture: true, passive: true }));
+    return () => evs.forEach((e) => window.removeEventListener(e, mark, { capture: true }));
+  }, []);
+  const hasUserMoved = useCallback(() => userMoved.current, []);
 
   const show = useCallback((st: UserState) => {
     viewRef.current = st;
@@ -126,6 +143,7 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
       remote.current = st;
       write(REMOTE_KEY, st);
       show(fold());
+      setFirstServerState((f) => f ?? st);
     });
     outboxReady().then(() => show(fold()));
     const stop = startSync();
@@ -175,7 +193,7 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
   const setPosition = useCallback(
     (story: string, slide: number) => {
       const p = viewRef.current.position;
-      if (p?.story === story && p.slide === slide) return;
+      if (!userMoved.current || (p?.story === story && p.slide === slide)) return;
       act([newEvent('position', { storyId: story, payload: { slide } })]);
     },
     [act],
@@ -247,8 +265,8 @@ export function StoreProvider({ stories, children }: { stories: Story[]; childre
 
   const s = useMemo<AppState>(() => ({ ...view, submissions }), [view, submissions]);
   const v = useMemo(
-    () => ({ s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, record, reset, notify: (t: string) => toast(t, true) }),
-    [s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, record, reset, toast],
+    () => ({ s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, record, reset, notify: (t: string) => toast(t, true), firstServerState, hasUserMoved }),
+    [s, toasts, markSlide, setPosition, toggleBookmark, call, commit, submit, record, reset, toast, firstServerState, hasUserMoved],
   );
   return <C.Provider value={v}>{children}</C.Provider>;
 }

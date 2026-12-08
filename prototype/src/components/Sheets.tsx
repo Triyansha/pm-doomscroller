@@ -499,10 +499,16 @@ export function ProfileSheet({ stories, onClose, onOpenStory }: { stories: Story
           </li>
         ))}
       </ul>
-      <p className="sim-note">Levels: {LEVELS.map((l) => l.name).join(', ')}. Progress is stored on this device in the prototype; the full build syncs it to your account.</p>
-      <button className="pill" onClick={() => confirm('Reset all prototype progress?') && reset()}>
-        Reset prototype progress
-      </button>
+      <p className="sim-note">Levels: {LEVELS.map((l) => l.name).join(', ')}. Progress syncs between your devices.</p>
+      <div className="profile-actions">
+        {/* M1 AC5: every event you've made, as a JSON file */}
+        <a className="pill" href="/api/export" download>
+          Export my data
+        </a>
+        <button className="pill" onClick={() => confirm('Reset all prototype progress?') && reset()}>
+          Reset prototype progress
+        </button>
+      </div>
     </Sheet>
   );
 }

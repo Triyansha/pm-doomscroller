@@ -10,7 +10,7 @@ import { companyBySlug } from '../data/companies';
 export interface StoryNav {
   next: () => void;
   prev: () => void;
-  goTo: (i: number) => void;
+  goTo: (i: number, smooth?: boolean) => void;
 }
 
 const fmtDate = (iso: string) =>
@@ -82,7 +82,7 @@ export function StoryView({
   }, [active, idx, story, markSlide, setPosition]);
 
   useEffect(() => {
-    registerNav(story.id, { next: () => go(idx + 1), prev: () => go(idx - 1), goTo: (i: number) => go(i) });
+    registerNav(story.id, { next: () => go(idx + 1), prev: () => go(idx - 1), goTo: (i: number, smooth = true) => go(i, smooth) });
     return () => registerNav(story.id, null);
   }, [story.id, idx, go, registerNav]);
 

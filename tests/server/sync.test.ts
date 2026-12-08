@@ -109,10 +109,28 @@ describe('POST /api/events', () => {
     expect(ok.status).toBe(200);
   });
 
-  it('rejects a malformed event with 400 and stores nothing', async () => {
-    const res = await post([ev('seen', at(0), { storyId: story.id }), { id: 'not-a-uuid', type: 'seen', ts: 'x' }]);
-    expect(res.status).toBe(400);
-    expect(await db.select().from(userEvents)).toHaveLength(0);
+  it('one bad event in a valid batch: the valid events are stored and the bad id is listed in rejected', async () => {
+    const good = [
+      ev('bookmark', at(0), { storyId: story.id, payload: { on: true } }),
+      // an extra field is stripped, not invalid
+      { ...ev('seen', at(1), { storyId: story.id }), extra: 'ignored' },
+    ];
+    const res = await post([good[0], { id: 'not-a-uuid', type: 'seen', ts: 'x' }, good[1], 'junk']);
+    expect(res.status).toBe(200);
+    const b = (await res.json()) as { state: UserState; rejected: { id: string | null; reason: string }[] };
+    expect(b.rejected.map((r) => r.id)).toEqual(['not-a-uuid', null]);
+    expect(b.rejected.every((r) => r.reason.length > 0)).toBe(true);
+    const rows = await db.select().from(userEvents);
+    expect(rows.map((r) => r.id).sort()).toEqual(good.map((e) => e.id).sort());
+    expect(b.state.bookmarks).toEqual([story.id]);
+  });
+
+  it('a malformed body is a 400', async () => {
+    const send = (body: string) =>
+      makeEvents(deps())(new Request('https://app.test/api/events', { method: 'POST', headers: { cookie }, body }));
+    expect((await send('not json')).status).toBe(400);
+    expect((await send('[]')).status).toBe(400);
+    expect((await send('{"events":{}}')).status).toBe(400);
   });
 });
 

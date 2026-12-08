@@ -274,6 +274,41 @@ describe('GET /api/run', () => {
     expect((await row(b.runId)).log).toContain('collect deferred');
   });
 
+  it('stops at once when another invocation holds the run, and still collects', async () => {
+    const held = await insertRun('earlier', 'triaging', new Date('2027-07-01T01:05:00Z'));
+    await db.update(runs).set({ leaseUntil: new Date(Date.now() + 60_000) }).where(eq(runs.id, held));
+    const waiting = await insertRun('batch', 'submitted', new Date('2027-06-30T15:05:00Z'), 'b_done');
+    let calls = 0;
+    const counting: StepRegistry = {
+      ...defaultSteps,
+      triaging: async () => { calls++; return 'selecting'; },
+    };
+    let t = OFF.getTime();
+    let reads = 0;
+    const now = () => { reads++; return new Date((t += 1000)); };
+    const res = await handler(now, counting, llmWith('ended'))(cron());
+    const b = (await res.json()) as { runId: string; status: RunStatus; steps: number; busy: boolean; collected: unknown };
+    expect(b).toMatchObject({ runId: held, status: 'triaging', steps: 1, busy: true });
+    expect(calls).toBe(0);
+    expect(reads).toBeLessThan(10); // no spin until the 240 s budget
+    expect(b.collected).toEqual([{ runId: waiting, status: 'done' }]);
+    expect((await row(held)).status).toBe('triaging');
+  });
+
+  it('a status write is dropped when this invocation no longer owns the lease', async () => {
+    const { runId } = (await startRun(db, 'cron', SLOT))!;
+    const steps: StepRegistry = {
+      ...defaultSteps,
+      fetching: async () => {
+        // The lease expired mid-step and another invocation re-claimed it.
+        await db.update(runs).set({ leaseUntil: new Date(Date.now() + 999_000) }).where(eq(runs.id, runId));
+        return 'triaging';
+      },
+    };
+    expect(await advanceRun(ctxFor(runId), steps)).toBe('fetching');
+    expect((await row(runId)).status).toBe('fetching');
+  });
+
   it('resumes an unfinished run from an earlier slot when no new run starts', async () => {
     const id = await insertRun('earlier', 'triaging', new Date('2027-07-01T01:05:00Z'));
     const res = await handler(() => OFF)(cron());

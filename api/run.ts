@@ -4,9 +4,11 @@
 // has ended (TD §3.3). The DST twin starts nothing but still resumes and collects.
 import { requireCron } from '../server/auth.js';
 import { error, json, withDeps, type Deps } from '../server/http.js';
+import { eq } from 'drizzle-orm';
+import { runs } from '../server/db/schema.js';
 import type { Llm } from '../server/llm.js';
 import {
-  advanceRun, collectIfEnded, defaultSteps, makeRunCtx, resumableRun, startRun,
+  collectIfEnded, defaultSteps, makeRunCtx, resumableRun, startRun, tryAdvanceRun,
   type RunStatus, type StepRegistry,
 } from '../server/run.js';
 
@@ -34,10 +36,22 @@ export function makeRun(d: Partial<Deps> = {}, steps: StepRegistry = defaultStep
     const runId = started?.runId ?? (await resumableRun(db));
     let status: RunStatus | null = null;
     let n = 0;
+    let busy = false;
     if (runId) {
       for (;;) {
-        status = await advanceRun(makeRunCtx({ db, llm, fetcher: deps.fetcher, runId, now: deps.now() }), steps);
+        const ctx = makeRunCtx({ db, llm, fetcher: deps.fetcher, runId, now: deps.now() });
+        const r = await tryAdvanceRun(ctx, steps);
+        status = r.status;
         n++;
+        if (!r.executed) {
+          // Another invocation holds the claim (or the run just finished): don't spin on it.
+          if (!STOP.has(status)) {
+            const [k] = await db.select({ key: runs.runKey }).from(runs).where(eq(runs.id, runId));
+            console.log(`run ${k?.key ?? runId} busy elsewhere`);
+            busy = true;
+          }
+          break;
+        }
         if (STOP.has(status) || deps.now().getTime() - t0 >= RUN_BUDGET_MS) break;
       }
     }
@@ -45,10 +59,10 @@ export function makeRun(d: Partial<Deps> = {}, steps: StepRegistry = defaultStep
     if (now.getTime() - t0 > COLLECT_CUTOFF_MS) {
       if (runId) await makeRunCtx({ db, llm, fetcher: deps.fetcher, runId, now }).log('collect deferred');
       else console.log('run: collect deferred');
-      return json({ runId, started: !!started, status, steps: n, collected: null, collectDeferred: true });
+      return json({ runId, started: !!started, status, steps: n, busy, collected: null, collectDeferred: true });
     }
     const collected = await collectIfEnded({ db, getLlm: () => llm, fetcher: deps.fetcher, now, steps });
-    return json({ runId, started: !!started, status, steps: n, collected });
+    return json({ runId, started: !!started, status, steps: n, busy, collected });
   };
 }
 

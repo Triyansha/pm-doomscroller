@@ -162,24 +162,29 @@ async function statusOf(db: Db, runId: string): Promise<RunStatus> {
 /** How long a step claim holds; above the 240 s step budget, below the 300 s function limit. */
 export const LEASE_SECONDS = 280;
 const leaseFree = sql`(${runs.leaseUntil} is null or ${runs.leaseUntil} < now())`;
-const leaseExpiry = sql`now() + interval '${sql.raw(String(LEASE_SECONDS))} seconds'`;
+// Millisecond precision so the claimed value round-trips through a JS Date for the owner check.
+const leaseExpiry = sql`date_trunc('milliseconds', now() + interval '${sql.raw(String(LEASE_SECONDS))} seconds')`;
 
-/** Claims the run's step lease if the run is still at `from` and no one else holds it. */
-async function claim(db: Db, runId: string, from: RunStatus): Promise<boolean> {
+/**
+ * Claims the run's step lease if the run is still at `from` and no one else holds it. Returns the
+ * claimed lease value (the owner token for the status write), or null.
+ */
+async function claim(db: Db, runId: string, from: RunStatus): Promise<Date | null> {
   const rows = await db
     .update(runs)
     .set({ leaseUntil: leaseExpiry })
     .where(and(eq(runs.id, runId), eq(runs.status, from), leaseFree))
-    .returning({ id: runs.id });
-  return rows.length > 0;
+    .returning({ lease: runs.leaseUntil });
+  return rows[0]?.lease ?? null;
 }
 
 /**
  * Runs the step for `from` on a run whose lease this caller holds, then writes the result with a
  * compare-and-set on `from` and clears the lease (also when the step says "not yet" or throws).
  */
-async function runClaimed(ctx: RunCtx, from: ActiveStatus, steps: StepRegistry): Promise<RunStatus> {
-  const at = and(eq(runs.id, ctx.runId), eq(runs.status, from));
+async function runClaimed(ctx: RunCtx, from: ActiveStatus, lease: Date, steps: StepRegistry): Promise<RunStatus> {
+  // Write only while this invocation still owns the claim (status unchanged, lease not re-taken).
+  const at = and(eq(runs.id, ctx.runId), eq(runs.status, from), eq(runs.leaseUntil, lease));
   let next: RunStatus;
   try {
     const step = steps[from];
@@ -205,17 +210,29 @@ async function runClaimed(ctx: RunCtx, from: ActiveStatus, steps: StepRegistry):
   return next;
 }
 
+export type AdvanceResult = {
+  status: RunStatus;
+  /** False when nothing ran: the run is terminal, or another invocation holds its claim. */
+  executed: boolean;
+};
+
 /**
- * Executes exactly one step for the run's current status and stores the result. Terminal runs
- * return unchanged. Before the step runs, the caller claims a lease on (run, status); if another
- * invocation holds it, or already moved the run, this returns the current status without
- * executing anything, so a step never runs twice concurrently.
+ * Executes at most one step for the run's current status and stores the result. Before the step
+ * runs, the caller claims a lease on (run, status); if the run is terminal, another invocation
+ * holds the lease, or the run already moved, nothing executes and `executed` is false, so a step
+ * never runs twice concurrently. Callers that loop must stop on `executed: false`.
  */
-export async function advanceRun(ctx: RunCtx, steps: StepRegistry = defaultSteps): Promise<RunStatus> {
+export async function tryAdvanceRun(ctx: RunCtx, steps: StepRegistry = defaultSteps): Promise<AdvanceResult> {
   const from = await statusOf(ctx.db, ctx.runId);
-  if (TERMINAL.has(from)) return from;
-  if (!(await claim(ctx.db, ctx.runId, from))) return statusOf(ctx.db, ctx.runId);
-  return runClaimed(ctx, from as ActiveStatus, steps);
+  if (TERMINAL.has(from)) return { status: from, executed: false };
+  const lease = await claim(ctx.db, ctx.runId, from);
+  if (!lease) return { status: await statusOf(ctx.db, ctx.runId), executed: false };
+  return { status: await runClaimed(ctx, from as ActiveStatus, lease, steps), executed: true };
+}
+
+/** tryAdvanceRun, returning only the resulting status. */
+export async function advanceRun(ctx: RunCtx, steps: StepRegistry = defaultSteps): Promise<RunStatus> {
+  return (await tryAdvanceRun(ctx, steps)).status;
 }
 
 /** Arbitrary constant key for the collect lock (pg advisory locks take a bigint). */
@@ -252,15 +269,15 @@ export async function collectIfEnded(o: CollectOpts): Promise<{ runId: string; s
       .update(runs)
       .set({ leaseUntil: leaseExpiry })
       .where(and(inArray(runs.status, POST_SUBMIT), leaseFree))
-      .returning({ id: runs.id, status: runs.status, startedAt: runs.startedAt });
+      .returning({ id: runs.id, status: runs.status, startedAt: runs.startedAt, lease: runs.leaseUntil });
   });
   claimed.sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime());
   const steps = o.steps ?? defaultSteps;
   const out: { runId: string; status: RunStatus }[] = [];
-  for (const { id, status: from } of claimed) {
+  for (const { id, status: from, lease } of claimed) {
     const ctx = makeRunCtx({ db: o.db, llm, fetcher: o.fetcher, runId: id, now: o.now });
     try {
-      let status = await runClaimed(ctx, from as ActiveStatus, steps);
+      let status = await runClaimed(ctx, from as ActiveStatus, lease!, steps);
       // submitted → collecting → done in one pass when the batch has ended.
       if (status === 'collecting' && from === 'submitted') status = await advanceRun(ctx, steps);
       out.push({ runId: id, status });
@@ -268,7 +285,11 @@ export async function collectIfEnded(o: CollectOpts): Promise<{ runId: string; s
       // runClaimed records step errors itself; this is a database write failing. Free the lease
       // so the next tick retries, and keep going with the other runs.
       console.error(`collectIfEnded: run ${id} failed to advance`, e);
-      await o.db.update(runs).set({ leaseUntil: null }).where(eq(runs.id, id)).catch(() => {});
+      await o.db
+        .update(runs)
+        .set({ leaseUntil: null })
+        .where(and(eq(runs.id, id), eq(runs.leaseUntil, lease!)))
+        .catch(() => {});
       out.push({ runId: id, status: from as RunStatus });
     }
   }

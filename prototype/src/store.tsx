@@ -3,6 +3,7 @@ import type { Story } from './types';
 import { BADGES, LEVELS, XP, levelOf, streakOf } from '../../shared/rules';
 import { blankUserState, materialize, type UserEvent, type UserState } from '../../shared/events';
 import { normalizeUrl } from '../../shared/url-normalize';
+import { startTimeTracking } from './time';
 import { clearOutbox, enqueue, migrateLocalNow, newEvent, onServerState, outboxReady, pending, startSync } from './sync';
 
 // State is a fold of events (shared/events.ts). Every action appends a UserEvent to the outbox
@@ -106,6 +107,9 @@ export function StoreProvider({ stories, readOnly = false, children }: { stories
     evs.forEach((e) => window.addEventListener(e, mark, { capture: true, passive: true }));
     return () => evs.forEach((e) => window.removeEventListener(e, mark, { capture: true }));
   }, []);
+  // Time in app: dwell events go through act() like every action. Audit mode (readOnly) never starts it.
+  const actRef = useRef<(events: UserEvent[]) => unknown>(() => {});
+  useEffect(() => (readOnly ? undefined : startTimeTracking((e) => void actRef.current([e]))), [readOnly]);
   const hasUserMoved = useCallback(() => userMoved.current, []);
 
   const show = useCallback((st: UserState) => {
@@ -159,6 +163,8 @@ export function StoreProvider({ stories, readOnly = false, children }: { stories
     },
     [fold, show, toast, readOnly],
   );
+
+  actRef.current = act;
 
   const markSlide = useCallback(
     (story: Story, slideId: string, idx: number) => {

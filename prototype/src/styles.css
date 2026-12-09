@@ -561,3 +561,5 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .sp-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; }
 .sp-state { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--ok); }
 .sp-node:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+.time-chart { width: 100%; max-width: 320px; height: auto; display: block; margin: 12px auto 0; color: var(--ink, currentColor); }

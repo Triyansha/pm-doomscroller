@@ -24,7 +24,8 @@ import { listJobs, retryJob, sendPdf, deletePdf, fetchReader, ApiError, type Rea
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
-import { LEVELS, levelOf, useStore } from '../store';
+import { LEVELS, TZ, levelOf, useStore } from '../store';
+import { localDay } from '../../../shared/events';
 import { isOfflineSubmit, onFlushed, pending } from '../sync';
 import { nextRunLabel } from '../../../shared/schedule';
 import { COST_LEDGER, BUDGET } from '../data/cost';
@@ -605,6 +606,53 @@ export function CostSheet({ onClose }: { onClose: () => void }) {
   );
 }
 
+const DAY_MS = 86_400_000;
+/** Pacific dates for the last 7 days, oldest first, ending at `now`'s date. */
+export function last7Days(now: Date, tz: string): string[] {
+  return Array.from({ length: 7 }, (_, i) => localDay(new Date(now.getTime() - (6 - i) * DAY_MS), tz));
+}
+const mins = (ms: number) => Math.round(ms / 60_000);
+
+function TimeBlock() {
+  const { time } = useStore().s;
+  const days = last7Days(new Date(), TZ);
+  const vals = days.map((d) => mins(time.byDay[d] ?? 0));
+  const max = Math.max(10, ...vals);
+  const avg = time.sessions ? mins(time.totalMs / time.sessions) : 0;
+  const hours = Math.round(time.totalMs / 360_000) / 10;
+  const label = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+  return (
+    <section aria-labelledby="time-h">
+      <h3 className="sh3" id="time-h">Time</h3>
+      <div className="prof-top">
+        <div className="prof-stat"><strong>{vals[6]}</strong><span>min today</span></div>
+        <div className="prof-stat"><strong>{avg}</strong><span>min per session</span></div>
+        <div className="prof-stat"><strong>{hours}</strong><span>hours in total</span></div>
+      </div>
+      <svg className="time-chart" viewBox="0 0 280 90" role="img" aria-label={`Active minutes, last 7 days: ${days.map((d, i) => `${label(d)} ${vals[i]}`).join(', ')}`}>
+        {vals.map((v, i) => {
+          const h = Math.max(v ? 2 : 0, (v / max) * 64);
+          return (
+            <g key={days[i]}>
+              <rect x={i * 40 + 8} y={70 - h} width={24} height={h} rx={3} fill="currentColor" />
+              <text x={i * 40 + 20} y={85} textAnchor="middle" fontSize="11" fill="currentColor">{label(days[i]!)}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <table className="sr-only">
+        <caption>Active minutes per day, last 7 days</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col">Minutes</th></tr></thead>
+        <tbody>
+          {days.map((d, i) => (
+            <tr key={d}><th scope="row">{d}</th><td>{vals[i]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
 export function ProfileSheet({ stories, onClose, onOpenStory }: { stories: Story[]; onClose: () => void; onOpenStory: (id: string, slide?: number) => void }) {
   const { s, reset } = useStore();
   const lv = levelOf(s.xp);
@@ -647,6 +695,7 @@ export function ProfileSheet({ stories, onClose, onOpenStory }: { stories: Story
         </div>
         <span className="muted">{lv.next ? `${lv.next.xp - s.xp} xp to ${lv.next.name}` : 'Top level'}</span>
       </div>
+      <TimeBlock />
       <h3 className="sh3">Skill map</h3>
       <p className="sheet-lede">Grows with what you finish. The feed leans toward your thin spots and the companies you linger on.</p>
       <ul className="skills">

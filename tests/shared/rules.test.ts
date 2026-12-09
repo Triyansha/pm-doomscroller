@@ -61,3 +61,17 @@ describe('rules', () => {
     expect(Object.keys(BADGES).length).toBe(6 + 11);
   });
 });
+
+describe('streak from finished cases', () => {
+  it('streak counts a day with exactly one finished case', async () => {
+    const { materialize } = await import('../../shared/events');
+    const story = { id: 'S', subjects: [], competencies: [], slides: [{ id: 'a' }, { id: 'b' }] } as unknown as Parameters<typeof materialize>[1]['stories'][number];
+    const ev = (id: string, ts: string, slideId: string): UserEvent => ({ id, deviceId: 'A', ts, type: 'slide_done', storyId: 'S', slideId });
+    const st = materialize([ev('1', '2026-12-07T18:00:00Z', 'a'), ev('2', '2026-12-07T18:01:00Z', 'b')], { tz: 'America/Los_Angeles', now: new Date('2026-12-07T20:00:00Z'), stories: [story] });
+    expect(Object.keys(st.finished)).toEqual(['S']);
+    expect(st.streak).toBe(1);
+    // slides without a finished case do not make a streak day
+    const half = materialize([ev('1', '2026-12-07T18:00:00Z', 'a')], { tz: 'America/Los_Angeles', now: new Date('2026-12-07T20:00:00Z'), stories: [story] });
+    expect(half.streak).toBe(0);
+  });
+});

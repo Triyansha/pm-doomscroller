@@ -58,6 +58,8 @@ Streaks still count a day as done at **1 finished case**; no XP multipliers for 
 
 ## 3. User stories with acceptance criteria
 
+*Status: every "Prototype:" note below records the prototype's state; the v1 build (branch `build/v1`) closes each of them and they are marked "v1: done".*
+
 Format: **As me, I want … so that …**, then acceptance criteria (AC). "Prototype" notes what exists.
 
 ### 3.1 Feed gestures and navigation
@@ -67,7 +69,7 @@ Format: **As me, I want … so that …**, then acceptance criteria (AC). "Proto
 - AC2: The story that is ≥ 60% visible is the active story. Only the active story records slide reads.
 - AC3: Overscroll does not trigger browser pull-to-refresh inside the feed (`overscroll-behavior: contain`).
 - AC4: The end of the feed shows the caught-up card, never a blank screen (stop card dropped, owner, 2026-12-07).
-- Prototype: done (CSS scroll-snap, IntersectionObserver at 0.6).
+- Prototype: done (CSS scroll-snap, IntersectionObserver at 0.6). **v1: done.**
 
 **F2. Horizontal swipe within a story.** I want to swipe sideways through slides.
 - AC1: Horizontal snap, one slide per swipe, no skipping.
@@ -77,7 +79,7 @@ Format: **As me, I want … so that …**, then acceptance criteria (AC). "Proto
 - AC5 (**swipe regression**): no element inside a slide may become horizontally scrollable and capture the swipe. Slide containers use `overflow-x: clip` (never `auto`/`scroll`); content that is too wide wraps, shrinks or scrolls vertically.
 - AC6: `tools/audit.mjs` visits every slide of every story at 390×844 and 360×640 and fails if any slide has `scrollWidth > clientWidth + 1` or a computed `overflow-x` of `auto`/`scroll` on the slide or its children (other than the `.track` itself and opt-in pan diagrams under AC4). It runs in CI on every story change and on every generated story before publish.
 - AC7: A Playwright swipe test flicks left/right through every slide of each fixture story and asserts the slide index advances by exactly one per swipe.
-- Prototype: AC1–3 done. AC5 done (`overflow-x: clip` on `.slide-inner`, after the 2026-12-06 review found stories where swipe was stuck). AC6 done as the `sideways` check in `tools/audit.mjs`, not yet in CI. AC4 and AC7 to do.
+- Prototype: AC1–3 done. AC5 done (`overflow-x: clip` on `.slide-inner`, after the 2026-12-06 review found stories where swipe was stuck). AC6 done as the `sideways` check in `tools/audit.mjs`, not yet in CI. AC4 and AC7 to do. **v1: done.**
 
 **F3. Keyboard.** I want to read on a laptop without a mouse.
 - AC1: ↓ or `j` = next story; ↑ or `k` = previous story; → or `l` = next slide; ← or `h` = previous slide.
@@ -85,25 +87,25 @@ Format: **As me, I want … so that …**, then acceptance criteria (AC). "Proto
 - AC3: `Esc` closes any sheet and returns focus to the control that opened it.
 - AC4: `b` toggles bookmark and `o` opens the full source. `m` jumps to the mind map. All three are listed in a `?` shortcut sheet.
 - AC5: Every action reachable by key is also reachable by a visible button.
-- Prototype: AC1–3 done. AC4 (`b`, `o`, `m`, `?`) not yet.
+- Prototype: AC1–3 done. AC4 (`b`, `o`, `m`, `?`) not yet. **v1: done.**
 
 **F4. Tap controls.** I want to move one-handed without precise swipes.
 - AC1: Visible previous and next buttons at the bottom of every story, disabled at the ends.
 - AC2: On `text`, `metric` and `evidence` slides, tapping the left or right 20% edge goes back or forward. On interactive kinds (`mindmap`, `timeline`, `paths`, `flow`, `screenshot`, `callit`, `opinion`), edge taps are off so they can't swallow an answer tap.
 - AC3: A **Map** pill jumps to the mind map. After a jump from the map, it reads **Back to map**.
 - AC4: Swipes always have a single-pointer alternative (buttons), per WCAG 2.2 SC 2.5.7 Dragging Movements.
-- Prototype: AC1, AC3, AC4 done. AC2 (edge taps) not yet.
+- Prototype: AC1, AC3, AC4 done. AC2 (edge taps) not yet. **v1: done.**
 
 **F5. Resume.** I want to land exactly where I stopped, on any device.
 - AC1: On open, the feed scrolls to the last active story and slide, with no animation.
 - AC2: Each story remembers its own last slide (`slidePos`). Returning to a half-read story restores that slide.
 - AC3: Progress sheet → "Pick up where you left off" lists unfinished stories with "Slide n of N".
 - AC4: Cross-device: position written on device A shows up on device B within 10 s of B opening while online (see §3.10).
-- Prototype: AC1–3 done, on this device only.
+- Prototype: AC1–3 done, on this device only. **v1: done.**
 
 **F6. Feed order doesn't reshuffle under my thumb.**
 - AC1: Ranking runs once per session and when a run publishes new stories. New stories are inserted *after* the current position, never above it.
-- Prototype: done (rank once per session).
+- Prototype: done (rank once per session). **v1: done.**
 
 ### 3.2 Story structure and slide kinds
 
@@ -134,7 +136,7 @@ Format: **As me, I want … so that …**, then acceptance criteria (AC). "Proto
 
 - AC: The app renders every kind with no layout overflow at 360×640 CSS px (smallest supported phone viewport) at 100% and 200% text size.
 - AC: Unknown kinds (from a newer generator) render as heading + paragraph, never crash.
-- Prototype: all ten kinds render (`components/Slides.tsx`).
+- Prototype: all ten kinds render (`components/Slides.tsx`). **v1: done.**
 
 **S3. End-of-story self-check (new).** After the opinion slide, I want a 4-box self-check so the debate-ready metric is real.
 - AC1: Four checkboxes: "I can explain the decision", "I can defend the alternative", "I can name the evidence and what's unproven", "I know what would change my mind".
@@ -147,7 +149,7 @@ Format: **As me, I want … so that …**, then acceptance criteria (AC). "Proto
 - AC3: The gist is visible on the map (under the label, or on first tap before jumping), so a reader who never leaves slide 2 gets the argument. A second tap (or a "Go deeper" button) jumps to `target`; **Back to map** returns.
 - AC4: 1–2 dashed `links` connect branches that genuinely relate. A second, later mind map is allowed for a big sub-argument.
 - AC5: Accessible equivalent: branches are a list of buttons whose names are "label: gist".
-- Prototype: types and brief updated (`gist` field); stories being rewritten.
+- Prototype: types and brief updated (`gist` field); stories being rewritten. **v1: done.**
 
 **S5. Memory cues.** I want the free space on each slide filled with visual cues so the idea sticks after I close the app.
 - AC1: Every `text` slide after slide 1 shows a **concept icon** (`icon` from the fixed `CueIcon` set, the most literal picture: a fence for a price fence) and a **hook** (≤ 9 words, the one line to remember, not a repeat of the heading).
@@ -155,7 +157,7 @@ Format: **As me, I want … so that …**, then acceptance criteria (AC). "Proto
 - AC3: Text slides show a faint **echo of the story's mind map** behind the text, with the branch this slide belongs to lit. It is decorative (`aria-hidden`, `pointer-events: none` except an optional tap to return to the map), stays under 3:1 contrast against the background so it never competes with text, and is hidden with `prefers-reduced-motion` animations off.
 - AC4: Cues never push the paragraph into overflow at 360×640 at 100% text size; at 200% text the cues stack below the text and the slide scrolls vertically (A2 AC6), never sideways (F2 AC5).
 - AC5: Numbers in `compare` and `big` follow the same grounding rule as reported text (E2 AC3).
-- Prototype: icons, hooks, quotes, compare, big numbers and the map echo render (`components/Slides.tsx`).
+- Prototype: icons, hooks, quotes, compare, big numbers and the map echo render (`components/Slides.tsx`). **v1: done.**
 
 ### 3.3 Editorial guardrails and automated lint
 
@@ -196,7 +198,7 @@ Structural bans (checked by rule, not by string):
 - AC3b: The lint also checks the v2 brief rules: slide 2 is a `mindmap` whose `center` is ≤ 10 words and every branch has a `gist` ≤ 18 words (S4); every `text` slide after slide 1 has `icon` and `hook` ≤ 9 words, the hook doesn't repeat the heading, and no slide stacks more than one of `quote` / `compare` / `big` (S5); attribution-in-wording (L1 AC2); length 10, 20–30 or 40–60 (S1 AC5).
 - AC5: The banned list lives in one file (`specs/banned-phrases.json`, created at build time from this section) and is shared by the lint, the generator prompt and a unit test.
 - AC6: The lint runs in CI on the hand-written prototype stories too.
-- Prototype: `tools/lint-stories.ts` runs the banned phrases, word limits, map targets and basis checks on the hand-written stories. Not yet in a pipeline.
+- Prototype: `tools/lint-stories.ts` runs the banned phrases, word limits, map targets and basis checks on the hand-written stories. Not yet in a pipeline. **v1: done.**
 
 **E3. Voice.** Stories talk to "you", in short sentences with concrete nouns and numbers, and refer to sources by name ("Netflix's engineers say…"). Checked by a reviewer pass (me) on the first 20 generated stories, then by spot checks.
 
@@ -209,7 +211,7 @@ Structural bans (checked by rule, not by string):
 - AC4: Reported slides keep the `cite` link to the exact source passage or page when one exists.
 - AC5: The `opinion` slide is implicitly my read and needs no lead-in.
 - AC6: Flow diagrams that are hypotheses use dashed edges, and their caption says so in words ("My read of the causal chain").
-- Prototype: badges being removed and story text rewritten to the v2 brief.
+- Prototype: badges being removed and story text rewritten to the v2 brief. **v1: done.**
 
 ### 3.5 Slide footer
 
@@ -220,7 +222,7 @@ Structural bans (checked by rule, not by string):
 - AC4: When a publisher is also the subject (a company's own blog), both still show, in their own places.
 - AC5: Footer controls are 44×44 px hit targets, even if the icon is 19 px.
 - AC6: No other chrome. No share, like or comment counts.
-- Prototype: done. Bookmarks save the story. A slide-level bookmark (`storyId#slideId`) is supported in the store but not exposed. **Decision needed:** keep story-level only, or add long-press for slide-level.
+- Prototype: done. Bookmarks save the story. **Decided (owner, 2026-12-07): bookmarks stay story-level;** no slide-level bookmark is exposed. v1: done.
 
 ### 3.6 In-app reader policy
 
@@ -236,7 +238,7 @@ Structural bans (checked by rule, not by string):
 - AC5: Fixed per-platform defaults: **Substack** → reader only from RSS `content:encoded`, else external. **Stratechery** → external always; never ingest the personal Passport feed. **Medium and Medium-hosted blogs** (e.g., Netflix Tech Blog) → external, RSS-only ingestion.
 - AC6: The policy is re-checked every 30 days and stored with `embed_checked_at`.
 - AC7: Paywalled items show a "Partly paywalled" or "Paywalled" tag in the reader bar.
-- Prototype: a boolean `embeddable` (iframe or external). Mode B isn't built. **Migration:** replace `SourceRef.embeddable: boolean` with `embedPolicy: 'iframe' | 'reader' | 'external'`.
+- Prototype: a boolean `embeddable` (iframe or external). Mode B isn't built. **Migration:** replace `SourceRef.embeddable: boolean` with `embedPolicy: 'iframe' | 'reader' | 'external'`. **v1: done.**
 
 ### 3.7 Company navigation and logos
 
@@ -246,7 +248,7 @@ Structural bans (checked by rule, not by string):
 - AC3: Marks render in the theme's ink colour (mask or `currentColor`), so they work in light and dark. Brand colour is used only for small accent dots.
 - AC4: A missing mark falls back to a single-letter monogram, never a broken image.
 - AC5: Logos are used nominatively only: no lockups with the app name, no logo as the app icon, smaller than the content (`research/logos-and-icons.md` §1.7).
-- Prototype: done. Two companies use the monogram: Amazon and Scale AI (see `library/companies/README.md`).
+- Prototype: done. Two companies use the monogram: Amazon and Scale AI (see `library/companies/README.md`). **v1: done.**
 
 **C2. Company page (full page, not a sheet).** Tapping any company (logo in the menu, a filter chip, a story's subject chip, a publisher credit) opens a full-screen company page.
 - AC1: Header: logo, name, mission (quoted, linked to source), and a small row of primary sources (engineering blog, newsroom, IR, filings) from `library/companies/<slug>.md`.
@@ -256,10 +258,10 @@ Structural bans (checked by rule, not by string):
 - AC5: Accessible equivalent: the diagram is also an ordered list (by date) of buttons with the same labels; keyboard ↑/↓ moves between nodes, Enter opens.
 - AC6: Works at 360×640 with no horizontal page scroll; the spine wraps labels rather than overflowing (F2 AC5).
 - AC7: Data: built by `tools/build-companies.mjs` from `library/companies/*.md` (decisions + coverage → `events`), merged at runtime with stories; in the full build, from `sources`/`items`/`stories` (tech-design §4.10).
-- Prototype: `build-companies.mjs` already emits `events`; the full-page diagram is being built from this review.
+- Prototype: `build-companies.mjs` already emits `events`; the full-page diagram is being built from this review. **v1: done.**
 
 **C3. Filter.** From the companies menu I can filter the feed to one company (as subject, mention or publisher), and clear it from a chip in the top bar.
-- Prototype: done.
+- Prototype: done. **v1: done.**
 
 **C4. Subject vs publisher.** Data and UI keep them separate. `Story.subjects` and `Story.mentions` are companies the story is *about*. `SourceRef.publisher` / `publisherSlug` is who *wrote* it. An interested publisher (e.g., a16z writing about its portfolio) is flagged in its registry mission line, and the story must say so on a slide.
 
@@ -271,7 +273,7 @@ Structural bans (checked by rule, not by string):
 - AC3: Server state (`user_state`) is materialised from events. Sets (seen, done slides, finished) merge by union. Bookmarks, stances and position use last-writer-wins by event time.
 - AC4: A second device picks up the latest state on open and when the app regains focus.
 - AC5: Settings → "Export my data" downloads all events as JSON.
-- Prototype: `localStorage` (`pmds:v1`) on one device. The event shape matches the store actions.
+- Prototype: `localStorage` (`pmds:v1`) on one device. The event shape matches the store actions. **v1: done.**
 
 ### 3.9 Personalization
 
@@ -283,7 +285,7 @@ Structural bans (checked by rule, not by string):
 - AC5: **Diversity**: no more than 2 consecutive stories with the same subject company.
 - AC6: The Progress sheet explains in one line why the feed leans the way it does ("You've done little pricing lately, so expect more of it").
 - AC7: Later (not v1): embedding similarity with pgvector ("more like what you finished").
-- Prototype: AC1–AC3 in simple form (`rank()` in `App.tsx`). AC4–AC6 not yet.
+- Prototype: AC1–AC3 in simple form (`rank()` in `App.tsx`). AC4–AC6 not yet. **v1: done.**
 
 ### 3.10 Gamification
 
@@ -303,7 +305,7 @@ Structural bans (checked by rule, not by string):
 
 **G4. Pick-a-path.** On a `paths` slide I vote A or B before seeing which the company chose. If the company hasn't chosen, every vote is "correct" and earns commit XP. Prototype: done via `call()`.
 
-**G5. Badges.** Prototype badges: First full case, Three deep dives, Went the distance (30+ slides), Five saves, Three correct calls, Argued the other side. v1 adds: one per competency at 5 finished cases, "Week-later recall" (manual), "Stopped on cue" (accepted the stop cue 5 times). No badges for time spent.
+**G5. Badges.** Prototype badges: First full case, Three deep dives, Went the distance (30+ slides), Five saves, Three correct calls, Argued the other side. v1 adds: one per competency at 5 finished cases, "Week-later recall" (manual). No badges for time spent.
 
 **G6. Skill map.** Bars per competency, growing with finished stories. Prototype: done (from affinity). v1: show finished-case counts and call-it accuracy per competency, not raw affinity.
 
@@ -311,33 +313,33 @@ Structural bans (checked by rule, not by string):
 - AC1: `Story.related` lists other story ids that share a mechanism, company or decision.
 - AC2: The opinion slide shows up to 2 "Keep pulling the thread" cards for related stories (logo + heading). Tapping opens that story at slide 1.
 - AC3: The generator fills `related` from stories already published (same subject, shared competency, or shared mechanism words in the mind map). It never links to ids that don't exist.
-- Prototype: the field exists (one story uses it). Not rendered yet.
+- Prototype: the field exists (one story uses it). Not rendered yet. **v1: done.**
 
 ### 3.11 Link submission
 
 **U1.** I want to paste any article or publication URL and have it picked up, kept, deduped, logged and written back into the library.
 - AC1: **Normalise**: https only; lowercase host; strip `www.`, the fragment, `utm_*`, `ref`, `ref_*`, `fbclid`, `gclid`, `mc_*`, and single-letter `s`/`r` params; drop the trailing slash (prototype `normalizeUrl`).
-- AC2: **Classify**: a URL with a discoverable RSS/Atom feed at the root is a *publication* (goes into `sources`); anything else is an *article* (goes into `items` and, if its domain is new, adds its publisher to `sources`).
+- AC2: **Classify**: a URL that is a site root with a discoverable RSS/Atom feed link, or is the feed URL itself, is a *publication* (goes into `sources`; as built, deviation accepted 2026-12-08, because the literal "has a feed" reading would turn every article into a publication); anything else is an *article* (goes into `items` and, if its domain is new, adds its publisher to `sources`).
 - AC3: **Dedupe**: reject as duplicate if the normalised URL already exists in `items` or `sources`, or if it's already queued. The response says which ("Already in your registry").
 - AC4: **Registry**: queued URLs are kept permanently. A publication is polled on every future run.
 - AC5: **Log**: the Add-a-source sheet shows every submission with status `queued | duplicate | invalid | ingested | rejected` and a reason. Rejected includes "paywalled, link only" or "robots.txt disallows".
 - AC6: **Pick-up**: the next 08:00 or 18:00 run ingests queued items first, ahead of the triage cutoff (a submitted article is always triaged, and becomes a story if it scores ≥ 10).
 - AC7: **Durable write-back**: each accepted submission is appended to the right Markdown file (`library/publications/<category>.md` under a "User submissions" heading, or `library/companies/<slug>.md` under "Independent coverage to watch") through a commit to the repo via the GitHub contents API. The commit message names the URL and the run key. The Markdown stays the source of truth, so the app can be rebuilt from the repo.
 - AC8: A submission made without a connection is queued on the device and sent when online.
-- Prototype: AC1, AC3, AC5 (queued/duplicate/invalid) on this device. No server pick-up or write-back.
+- Prototype: AC1, AC3, AC5 (queued/duplicate/invalid) on this device. No server pick-up or write-back. **v1: done.**
 
 **U2. Private PDF upload.** From the "+" tab I want to upload a PDF of private or proprietary research (a paid report, an internal deck exported to PDF) so it feeds my stories without ever leaving my account.
 - AC1: The "+" tab has an **Upload PDF** control next to paste-a-URL (file picker, `accept="application/pdf"`, max 25 MB). Multiple files allowed.
 - AC2: On upload the app shows title (PDF metadata or filename), page count, size and a text preview (first ~600 characters), and the item enters the log as `queued`. A PDF with no extractable text (scanned image) is logged `rejected: no text layer` (OCR is out of scope for v1).
 - AC3: **Dedupe by file hash**: SHA-256 of the bytes. A second upload of the same file is logged `duplicate` and not stored again.
-- AC4: **Private storage**: the file is stored only in private storage (Vercel Blob with private access, or a `bytea` column in the database), readable only by the signed-in owner via an authenticated route. No public URL is ever created.
+- AC4: **Private storage**: the file is stored only in private storage (Vercel Blob with private access, or a `bytea` column in the database), readable only by the owner (valid owner-key cookie) via an authenticated route. No public URL is ever created.
 - AC5: **Never redistributed**: PDF text is never shown to anyone else, never served to an embedding iframe, never committed to the repo or written into `library/*.md` as content, and never included in a story beyond short attributed quotes (≤ 25 words). Stories built from it show the source as "Your PDF: {title}" and open the private file.
 - AC6: **Registry**: the PDF is added to the registry as a private source (`sources.kind = private_pdf`, `visibility = private`) with an `items` row holding the extracted text. Its text is kept until I delete it (no 30-day TTL, since it's mine). The library Markdown gets at most a one-line, title-only entry under "Private sources" if I opt in.
 - AC7: **Send, then a story (immediate)**: after choosing a file I see a preview card (title, pages, words, date, text preview) with **Remove** and **Send**. Nothing is uploaded until I tap **Send**. Send starts generation right away (not at the next 08:00/18:00 run): a progress tracker shows *Sent → Reading → Writing → Checking → Ready* with a plain-language note at each step, and survives closing the sheet. On Ready, **Open the story** jumps to it; the story also appears at the top of the feed with a toast. If checks fail after one automatic fix attempt, the job shows *failed* with the reason and **Try again**.
 - AC7b: The story follows the same writing brief, guide and lint as every other story (core-idea mind map, memory cues, attribution in the wording, no course names), cites only the PDF for facts about its subject, and its full-source control opens the private PDF in the in-app reader. Its generation cost is written to the cost ledger as a real row.
 - AC7c (prototype status): built. The dev server on the Mac stores the PDF in `prototype/.private/`, runs Claude Code headless (`claude -p`, Sonnet) with the brief, validates, retries once, and serves the story to the app. The full build runs the same steps in the cloud (§4.11 of tech-design).
 - AC8: **Log**: every upload has a status (`queued | duplicate | rejected | ingested`), a reason, the hash and the time. Deleting a PDF removes the file, its text and its item; stories built from it keep only their quotes and show "source deleted".
-- Prototype: done on-device (pdf.js parses title, pages and preview; SHA-256 dedupe; stored in IndexedDB and queued). Simulated: no upload or ingestion.
+- Prototype: done on-device (pdf.js parses title, pages and preview; SHA-256 dedupe; stored in IndexedDB and queued). Simulated: no upload or ingestion. **v1: done.**
 
 ### 3.12 Cost tracker
 
@@ -347,7 +349,7 @@ Structural bans (checked by rule, not by string):
 - AC3: Every number comes from the `cost_ledger` table: one row per API call (tokens × the published price, batch discount and cache tokens included) and one per hosting invoice line.
 - AC4: When the forecast exceeds $100, the sheet says what the next run will do differently (fewer stories, cheaper model, or ingestion only) (tech-design §9).
 - AC5: At 80% of budget the icon switches to its duotone weight. No alarms.
-- Prototype: done with simulated numbers sized from `specs/provider-research.md`.
+- Prototype: done with simulated numbers sized from `specs/provider-research.md`. **v1: done.**
 
 ### 3.13 Ingestion cadence
 
@@ -357,7 +359,7 @@ Structural bans (checked by rule, not by string):
 - AC3: A missed slot is caught up by the next one: each run fetches everything since the last *successful* run, not just since the last slot.
 - AC4: Each run targets about 5 new stories (the 10/day assumption in provider-research §2b).
 - AC5: The Add-a-source sheet and caught-up card show the next run time ("today 6 p.m. Pacific").
-- Prototype: `nextRun()` displays it; no runs.
+- Prototype: `nextRun()` displays it; no runs. **v1: done.**
 
 ### 3.14 12-month backfill
 
@@ -382,7 +384,7 @@ Structural bans (checked by rule, not by string):
 - AC6: Text resizes to 200% without loss of content (slides scroll vertically inside if needed).
 - AC7: Diagrams have a text equivalent: the mind map lists branches as buttons; the flow has a caption that states the causal chain; screenshots have `alt` plus annotations as a list.
 - AC8: ~~Sign-in cognitive test~~ Void: there is no sign-in flow (owner, 2026-12-07).
-- Prototype: skip link, labelled regions, reduced-motion CSS, accessible names on icon buttons. 44 px targets and theme contrast need an audit.
+- Prototype: skip link, labelled regions, reduced-motion CSS, accessible names on icon buttons. 44 px targets and theme contrast need an audit. **v1: done.**
 
 ### 3.16 Aced-course coverage loop
 

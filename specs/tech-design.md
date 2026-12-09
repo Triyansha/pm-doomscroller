@@ -19,7 +19,7 @@
 | Feeds | **rss-parser** | Twice-daily pull of company and publication feeds [GL §7]. |
 | Validation | **Zod** | One schema for the `Story` contract, checked before anything publishes [GL §16]. |
 | Library write-back | **GitHub contents API** | Submissions and discovered sources land in `library/*.md` as reviewable commits. $0. |
-| Auth | **Auth.js**, single allow-listed user, passkey or email magic link | One owner, free, self-hosted [GL §10]. |
+| Auth | **Owner-key cookie** (no sign-in flow; Auth.js dropped, owner, 2026-12-07) | One owner. `/api/unlock?key=` sets an HMAC cookie (§8). |
 | Private files | **Vercel Blob (private access)**, or a `bytea` column in Neon | Uploaded research PDFs (§4.11). Owner-only, never public. |
 | PDF text | **pdf.js** (`pdfjs-dist`), server side in a function; same library on-device in the prototype | Title, page count, text layer. No OCR in v1. |
 | Knowledge graph (**V2**) | **Graphiti** Python worker + Neo4j AuraDB Free or FalkorDB | Not in v1. See §15. |
@@ -70,7 +70,7 @@ flowchart TD
 
 Vercel Cron runs in UTC. LA is UTC−7 in daylight time (PDT) and UTC−8 in standard time (PST), so each slot gets two crons and the handler decides which one is real [PR §3b option B].
 
-`vercel.json`:
+`vercel.json` (the crons are as built; the file also holds the functions block and rewrites, see §3.4):
 ```json
 {
   "crons": [
@@ -121,6 +121,11 @@ The Batch API usually finishes in under an hour but can take up to 24 hours [PR 
 
 If stories must be *ready* at 08:00 sharp, add 4 more crons for 06:00 and 16:00 LA submissions (13:00/14:00 and 23:00/00:00 UTC), as [PR §3b option A] does with Schedules. Unfinished items roll into the next slot.
 
+### 3.4 As built: one function, and the audit worker (amended 2026-12-08)
+
+- **One serverless function.** Vercel Hobby allows at most 12 functions per deployment, so every `/api` path is served by `api/router.ts`, which dispatches through the route table in `server/router.ts` (handlers live in `server/routes/`). `vercel.json` rewrites `/api/(.*)` to `/api/router?__path=$1`, gives the function `maxDuration: 300`, and CI (`tools/check-function-count.mjs`) fails if `api/` holds more than one file.
+- **Layout audit worker (replaces "a GitHub Actions job before publish" in §4.7.3).** Lint-passing stories are stored as `pending_audit`. The run dispatches the GitHub Actions workflow `audit-worker.yml` (using `GITHUB_TOKEN`), which renders each story and posts the result back with `AUDIT_SECRET`; only then is the story published. A fallback schedule `17 3,15 * * *` (UTC) picks up anything whose dispatch failed or was skipped (this replaces the brief's `*/20`). After 3 attempts a story becomes `renderer-error`. The workflow runs from the default branch, so `APP_URL` must be the production URL.
+
 ---
 
 ## 4. Pipeline steps
@@ -167,7 +172,7 @@ Per `research/embedding-permissions.md` §2 and §4:
 ### 4.6 Generate (Sonnet 5.5, Batch API)
 - **System prompt (cached):** `specs/story-writing-brief.md`, guide §§3, 4, 6, 7, the JSON Schema generated from the zod `Story` schema, the banned-phrase list, the company slug list from the registry. About 3K tokens in the research's estimate [PR §2b]; caching saves about $1/month [PR §2c].
 - **User message:** extracted source text (≤ ~6K tokens), the triage JSON, the matching guide §8 rows for its competencies, and up to 10 candidate `related` stories (id + first heading + subjects).
-- **Output:** a single forced tool call `emit_story` whose `input_schema` is the Story JSON Schema. `max_tokens` capped by length: about 10 slides 4K, 20–30 slides 10K, 40–60 slides 20K, which bounds worst-case cost. Memory cues (icon, hook, quote/compare/big) add roughly 30 output tokens per text slide.
+- **Output:** a single tool call `emit_story` (forced for Haiku; for Sonnet 5.5, Opus 5.5 and Fable 5.1, which reject a forced `tool_choice`, the request uses `tool_choice {type:'auto', disable_parallel_tool_use:true}` plus an appended system block "Answer only by calling the emit_story tool exactly once"; the result is accepted only when `stop_reason` is `tool_use` and the tool name matches, and a `refusal` stop counts as a failure; Sonnet story requests set `output_config.effort` to `medium`). The call's `input_schema` is the Story JSON Schema (it is in the tool definition, not in the cached system text). `max_tokens` capped by length: about 10 slides 6K (as built, raised from 4K), 20–30 slides 10K, 40–60 slides 20K, which bounds worst-case cost. Memory cues (icon, hook, quote/compare/big) add roughly 30 output tokens per text slide.
 - **Batch:** one request per selected item, `custom_id = item_id`.
 - `generator_version` = `{model}@{prompt_sha}/guide@{guide_version}/schema@{schema_version}`, so any story can be traced to the prompt and guide that wrote it, and regenerated when the guide changes.
 
@@ -183,7 +188,7 @@ Per `research/embedding-permissions.md` §2 and §4:
    - `related` ids exist (unknown ids are dropped, not rejected).
 3. **Layout audit:** render the story headless at 390×844 and 360×640 (`tools/audit.mjs` logic) and reject any slide with vertical overflow, overlapping diagram nodes, or **sideways overflow** (`scrollWidth > clientWidth + 1`, or computed `overflow-x: auto|scroll` inside a slide). Slide containers use `overflow-x: clip`, so sideways-scrollable content can never capture the story swipe (regression from the 2026-12-06 review; PRD-v2 F2 AC5–7). Runs in CI for hand-written stories; for generated stories it runs in a GitHub Actions job before publish.
 4. Pass → `status = published`, `lint_report` saved (with warnings).
-5. Fail → **retry once** on the standard API (not batch, so it lands this run) with the lint report appended. About $0.068 per retry for a 20-slide story (9K in × $2/M + 5K out × $10/M, from [PR §2a]). Fail again → `status = lint_failed`, kept for inspection, never shown.
+5. Fail → **retry once** through a per-run **retry Message Batch** (amended 2026-12-08, Task 18: a 20K-token stream on the standard API outlasts the 280/300 s function limit and loses paid stories). The lint report is appended, `max_tokens` grows ×1.5 after a `max_tokens` stop, and the batch is capped per run (the first drafts in selection order are retried; the rest are dropped). It lands minutes later, not instantly, and costs about $0.034 per retry for a 20-slide story (batch half price of $0.068: 9K in × $1/M + 5K out × $5/M). Fail again → `status = lint_failed`, kept for inspection, never shown.
 
 ### 4.8 Publish
 - Assign a Hallmark theme slug (`prototype/src/data/hallmark-themes.json`), deterministic by subject so a company keeps its look.
@@ -208,18 +213,18 @@ Per `research/embedding-permissions.md` §2 and §4:
 - **Store:** Vercel Blob with **private access** (path `pdf/<sha256>.pdf`), or a `bytea` column if Blob isn't enabled. Never a public URL; the file is streamed back only through an authenticated `GET /api/pdf/:hash`.
 - **Extract:** pdf.js in the function: metadata title (fallback filename), page count, text per page. No text layer → `status = rejected`, reason "no text layer". Text goes to `items.text` with `origin = 'pdf'`, `content_hash = sha256(file bytes)` (dedupe key), no 30-day TTL.
 - **Register:** a `sources` row with `kind = 'private_pdf'`, `visibility = 'private'`, `embed_policy = 'external'` (never iframe); a `submissions` row with `kind = 'pdf'` and status `queued | duplicate | rejected | ingested`; a `runs` log line on pick-up.
-- **Pick-up:** next run triages queued PDFs first (long PDFs: the first ~6K tokens plus the table of contents, if any).
+- **Pick-up:** as built, PDFs are outside the batch pipeline (`items.status = 'pdf_job'`) and are written by the `pdf_job` worker (see the send flow below), not by the next run.
 - **Never redistributed:** PDF text is excluded from library write-back (at most an opt-in title-only line), from any iframe or reader page, from the repo, from logs (only hash, title, pages) and from anything a second user could see. Generated stories may quote ≤ 25 words with "Your PDF: {title}" as the source. Delete cascades to the blob, item and text.
 - **Prototype:** pdf.js on-device (`prototype/src/pdf.ts`), SHA-256 dedupe, file in IndexedDB, queued in the log; nothing uploaded.
 
 
-**Send → story flow (immediate, not batched).** Tapping **Send** uploads the file and its extracted text and creates a `pdf_job` (`queued → reading → writing → checking → ready | failed`). A worker picks it up at once: it prompts the story writer with `specs/story-writing-brief.md`, guide §3/4/6/7, `types.ts` and the PDF text (facts about the subject may come only from the PDF; outside examples need a verified URL), validates the JSON with the same lint as `tools/lint-stories.ts` (banned phrases incl. course names, word limits, mind-map gists and targets, hook/icon, attribution in wording, opinion last), feeds failures back for one fix attempt, then publishes the story as private (`source.url` = the owner-only file route, `publisher` = "Your PDF"). The app polls the job (2.5 s while active) and shows the five-step tracker; finished stories go to the top of the feed. Cost per run is appended to `cost_ledger`.
+**Send → story flow (as built: Message Batch, a few minutes; amended 2026-12-08, Task 24).** Tapping **Send** uploads the file and its extracted text and creates a `pdf_job` (`queued → reading → writing → checking → ready | failed`). A worker picks it up at once: it prompts the story writer with `specs/story-writing-brief.md`, guide §3/4/6/7, `types.ts` and the PDF text (facts about the subject may come only from the PDF; outside examples need a verified URL), validates the JSON with the same lint as `tools/lint-stories.ts` (banned phrases incl. course names, word limits, mind-map gists and targets, hook/icon, attribution in wording, opinion last), feeds failures back for one fix attempt, then publishes the story as private (`source.url` = the owner-only file route, `publisher` = "Your PDF"). The app polls the job (2.5 s while active) and shows the five-step tracker; finished stories go to the top of the feed. Cost per run is appended to `cost_ledger`.
 - Prototype (retired in Task 24; `vite dev` now proxies `/api` to `vercel dev`): `prototype/server/pdf-pipeline.ts` (Vite dev-server middleware: `POST /api/pdf`, `GET /api/pdf[/:hash[/file]]`, `POST /api/pdf/:hash/retry`, `GET /api/stories`, `GET /api/ledger`), files in `prototype/.private/` (git-ignored), generation via headless Claude Code (`claude -p --model sonnet`, tools limited to Read/WebSearch/WebFetch).
 - Full build: same contract as Vercel Functions; the worker is a queued function (or the Graphiti/Python worker host in v2) calling the Anthropic API directly (Sonnet 5.5). Amended 2026-12-08 (Task 24): the writer runs as a one-request Message Batch, because a 40–60 slide story streamed on the standard API outlasts the 300 s function limit; typical latency is a few minutes. Expected cost ≈ $0.15–0.60 per PDF story depending on length and web checks.
 ### 4.12 12-month backfill (one-off)
-- Runs from a local script (`tools/backfill.mjs`) against the production database, because it's longer than 300 s.
+- Runs from a local script (`tools/backfill.ts`, run with `npx tsx --env-file=<env file>`; `--dry-run` reads only, `--yes` is required for a real run, and a rerun resumes) against the production database, because it's longer than 300 s. As built it is split into monthly sub-runs (`backfill-YYYY-MM`, after one `backfill-ingest-<from>` run), and a month whose estimate passes the $5 per-run cap is bisected by days, so every sub-run stays ≤ $5. Backfilled items carry `items.backfill = true` (migration 0009) so the twice-daily runs never select them, and backfill spend is tagged `backfill` in `cost_ledger` and left out of the forecast median.
 - Inputs: every registry feed at its full depth, the dated post links in `library/publications/*.md`, and the decision timelines in `library/companies/*.md`, limited to 2025-12-06 → 2026-12-06.
-- Same dedupe, triage, budget guard and lint. Triage and generation both use the Batch API. Generation is capped at 300 stories (PRD B1). Cost: §10.
+- Same dedupe, triage, budget guard and lint. Triage and generation both use the Batch API. Generation is capped at 300 stories (PRD B1). Cost: §10 (real dry-run: 1,985 items, $10.60 expected, $28.73 worst case).
 
 ---
 
@@ -234,7 +239,7 @@ Per `research/embedding-permissions.md` §2 and §4:
 | **user_state** | `user_id` (PK), **`position`** (story, slide), `slide_pos`, `seen`, `done_slides`, `finished`, `bookmarks`, `calls`, `stances`, **`xp`**, **`streak`**, `active_days`, `affinity`, `achievements`, `last_event_ts` | Materialised from events. Same shape as the prototype's `AppState`. |
 | **cost_ledger** | `id`, `run_id`, `at`, **`provider`**, **`model`**, `kind` (triage / story / retry / backfill / hosting), `batch` (bool), **`tokens_in`**, **`tokens_out`**, `cache_read`, `cache_write`, **`usd`** numeric(10,4), `price_version`, `request_id` | One row per API call and per invoice line. |
 | **runs** | `id`, **`run_key`** UNIQUE (`YYYY-MM-DD-08`, `YYYY-MM-DD-18`, `backfill-…`), `trigger` (cron / qstash / app / manual), `status`, `started_at`, `finished_at`, `counts` (jsonb), `budget` (jsonb: forecast, decision), `batch_id`, `error`, `log` (text) | The run log the app shows. |
-| submissions | `id`, `raw_url` (null for PDFs), `normalized_url`, `file_hash` (PDFs), `kind` (article / publication / pdf), `status` (queued / duplicate / invalid / ingested / rejected), `reason`, `source_id`, `item_id`, `commit_sha`, `created_at`, `run_id` | Added beyond the requested list so the Add-a-source log keeps per-URL status and the commit link. |
+| submissions | `id`, `raw_url` (null for PDFs), `normalized_url`, `file_hash` (PDFs), `kind` (article / publication / pdf; a URL is a *publication* only when it is a site root with a feed link or is the feed URL itself, because the literal "has a feed" reading would classify every article as a publication; PRD U1 AC2), `status` (queued / duplicate / invalid / ingested / rejected), `reason`, `source_id`, `item_id`, `commit_sha`, `created_at`, `run_id` | Added beyond the requested list so the Add-a-source log keeps per-URL status and the commit link. |
 
 ---
 
@@ -255,7 +260,7 @@ score(story) =
 ```
 
 - Affinity comes from events (PRD P1): slide read +0.2, finished +2, bookmark +1, call answered +0.5, decayed with a 30-day half-life when `user_state` is materialised.
-- The first four terms and the thin-skill term already exist in `prototype/src/App.tsx` `rank()`.
+- The first four terms and the thin-skill term already exist in `prototype/src/App.tsx` `rank()`. As built (`shared/rank.ts`), a thin-skill story (lowest affinity or lowest call-it accuracy) is also **forced** at least once in every `THIN_EVERY = 5` stories when one exists, per PRD P1 AC3, not just boosted.
 - **Later (v1.1):** embed each story summary into pgvector, keep a taste vector (decaying average of finished and bookmarked stories) and add `+k · cos(story, taste)` [GL §11]. A small hand-written Thompson-sampling bandit over slide-order variants is an option after that.
 
 ---
@@ -265,6 +270,7 @@ score(story) =
 - **Client:** every store action appends an event to an IndexedDB outbox, then applies it locally (the UI never waits on the network).
 - **Flush:** `POST /api/events` with up to 200 events, on a 5 s debounce, on `visibilitychange` to hidden, and on app open. Workbox Background Sync where the browser supports it; otherwise flush on next open.
 - **Server:** inserts events (`ON CONFLICT (id) DO NOTHING`), then re-materialises `user_state`: sets (seen, done slides, finished, active days) merge by union; bookmarks, stances and position are last-writer-wins by event `ts`; XP is recomputed from events, so it can't double-count.
+- **Metrics:** `GET /api/metrics` folds the event log on the server on each call (fine at one-user volume; date-bound later).
 - **Read:** `GET /api/state` on open and on focus; `GET /api/feed?since=` returns new published stories.
 - **Prototype migration:** on first unlock, the `pmds:v1` localStorage blob is converted to synthetic events and uploaded once.
 
@@ -274,7 +280,7 @@ score(story) =
 
 - **No sign-in flow (owner, 2026-12-07).** The owner is the only user. Auth.js, Clerk, passkeys and magic links are dropped.
 - Access is guarded by an **owner key**: the owner opens `https://<app>/?key=<OWNER_KEY>` once per browser. `/api/unlock` sets a 1-year httpOnly, Secure, SameSite=Lax cookie (`pmds_owner`, an HMAC of the key) and redirects to `/`.
-- A request without the cookie gets a plain "This is a private app" page. Every `/api/*` route requires the cookie, except `/api/unlock` and `/api/run` (requires `CRON_SECRET` or a valid QStash signature).
+- A request without the cookie gets a plain "This is a private app" page. Every `/api/*` route requires the cookie, except `/api/unlock` and `/api/run` and the audit callbacks (require `CRON_SECRET` / `AUDIT_SECRET`; QStash is not used).
 
 ---
 
@@ -306,15 +312,15 @@ Assumptions from [PR §2b]: 300 stories/month at about 20 slides; 9K tokens in a
 | Vercel Cron (or QStash free tier) | $0 | [PR §3a], [PR §3b] |
 | Story writing: Sonnet 5.5, Batch | **$10.20** | 2.7M in × $1 + 1.5M out × $5 [PR §2c] |
 | Triage: Haiku 5.5, standard, excerpt | **$1.20** | 7.5M × $0.10 + 0.9M × $0.50 [PR §2c] |
-| Lint retries: ~10% of stories, Sonnet standard | **$2.04** | 30 × (9K × $2/M + 5K × $10/M) = 30 × $0.068 (derived from [PR §2a]) |
+| Lint retries: ~10% of stories, Sonnet via retry batch | **$1.02** | 30 × (9K × $1/M + 5K × $5/M) = 30 × $0.034 (derived from [PR §2a]; was $2.04 on the standard API before the 2026-12-08 amendment) |
 | Prompt caching of the system prompt | about −$1.10 | Batch total ≈ $9.70 instead of $10.80 [PR §2c] |
-| **Base total** | **≈ $12.30** | |
+| **Base total** | **≈ $12.30** | The as-built generator prompt is ~26.6K tokens (not ~3K), about +$7/month if uncached; the retry-batch saving (−$1.02) is not netted in |
 | Sensitivity: thinking adds 3K output tokens/story | +$4.50 (batch) | [PR §2c] |
 | Sensitivity: output 30% higher | ≈ +$2.50 | [PR §2c], batch row |
 | **Base + both sensitivities** | **≈ $19** | |
 | Worst case (no batch, Opus 5.5, full-text triage, thinking buffer) | ≈ $61 | [PR §4] |
 | Private PDF storage (Vercel Blob, a few hundred MB) | ≈ $0 | Within the Hobby Blob allowance (to verify on enable) |
-| **One-off backfill** (300 stories + ~36,000 items triaged, both batch) | ≈ **$17.40** | stories $10.20 [PR §2c]; triage 90M in × $0.05 + 10.8M out × $0.25 = $7.20 (derived from [PR §2a]) |
+| **One-off backfill** (≤ 300 stories + 1,985 items triaged, both batch) | **$10.60 expected, $28.73 worst case** | Real `tools/backfill.ts --dry-run` figure, replacing the earlier ≈ $17.40 estimate (which assumed ~36,000 items) |
 | Headroom vs $100 (base, month with backfill) | ≈ $70 | |
 
 **V2 adds the knowledge graph** (§15): Graphiti extraction + embeddings ≈ **$5–11/month**, one-time 12-month backfill ≈ $10–35. v1 + Graphiti ≈ $17–30/month at base, still well under $100.
@@ -326,7 +332,7 @@ Assumptions from [PR §2b]: 300 stories/month at about 20 slides; 9K tokens in a
 | Graphiti extraction (Haiku 5.5) | — | ≈ $5–11 |
 | Embeddings (OpenAI `text-embedding-3-small`) | — | < $0.10 |
 | **Monthly** | **≈ $12.30** (≈ $19 with sensitivities) | **≈ $17–30** |
-| One-off backfill | ≈ $17.40 | + ≈ $10–35 |
+| One-off backfill | $10.60 expected ($28.73 worst) | + ≈ $10–35 |
 
 Future voice work (deferred) moves the total to about $47/month with Chirp 3: HD narration and Vercel Pro, or about $92 with ElevenLabs narration [PR §4]. The second is too tight.
 
@@ -357,14 +363,14 @@ Build time, per company in `library/companies/` [LI §1.8]:
 
 ## 13. Security and compliance
 
-- **Secrets** live in Vercel environment variables only: `ANTHROPIC_API_KEY`, `DATABASE_URL`, `GITHUB_TOKEN` (fine-grained, contents read/write on this one repo), `CRON_SECRET`, `QSTASH_*` signing keys, `AUTH_SECRET`, `BLOB_READ_WRITE_TOKEN`. V2 adds `OPENAI_API_KEY` (embeddings only) and `NEO4J_URI`/`NEO4J_PASSWORD`, held as GitHub Actions secrets for the Graphiti worker. Nothing in the client bundle.
-- **Private PDFs:** owner-only storage and routes, no public URLs, never framed or written to the repo (§4.11). PDF uploads are untrusted input: parsed in a function with a size cap and a page cap, never executed.
+- **Secrets** live in Vercel environment variables only: `ANTHROPIC_API_KEY`, `DATABASE_URL`, `GITHUB_TOKEN` (fine-grained, contents read/write on this one repo), `CRON_SECRET`, `OWNER_KEY`, `AUDIT_SECRET`, `LIBRARY_BRANCH`, `APP_ORIGIN`, `BLOB_READ_WRITE_TOKEN` (QStash and `AUTH_SECRET` are not used). V2 adds `OPENAI_API_KEY` (embeddings only) and `NEO4J_URI`/`NEO4J_PASSWORD`, held as GitHub Actions secrets for the Graphiti worker. Nothing in the client bundle.
+- **Private PDFs:** owner-only storage and routes, no public URLs, never framed by another origin or written to the repo (§4.11). PDF uploads are untrusted input: parsed in a function with a size cap and a page cap, never executed.
 - **No scraping where terms forbid it:** Substack RSS only; Stratechery public feed, link-out; Medium RSS only; respect robots.txt per article path; one fetch per article; honest UA [EP §2, §4].
 - **Server-side fetch of pasted URLs (SSRF):** http(s) only; resolve DNS and refuse private, loopback and link-local addresses; 10 s timeout; 5 MB cap; at most 5 redirects, each re-checked.
 - **Untrusted source text:** sources are data, not instructions. The generator has no tools with side effects, its only output is the schema-validated `emit_story` call, and URLs in the output must pass the grounding check (§4.7).
-- **Reader mode is owner-only.** Extracted text is never served to anyone but the signed-in user and expires after 30 days. If the app ever gets a second user, mode B is turned off for everyone except owner-authorised sources [EP §3].
+- **Reader mode is owner-only.** Extracted text is never served to anyone but the owner (valid `pmds_owner` cookie) and expires after 30 days. If the app ever gets a second user, mode B is turned off for everyone except owner-authorised sources [EP §3].
 - **Iframes:** `sandbox="allow-scripts allow-same-origin allow-popups"` (as in the prototype), and a 4 s load fallback.
-- **App CSP:** `frame-src` limited to iframe-mode sources; scripts from self only. Private PDF routes send `X-Frame-Options: DENY` and `Content-Disposition: inline` only to the owner (valid `pmds_owner` cookie).
+- **App CSP:** `frame-src` limited to iframe-mode sources; scripts from self only. The app sends `X-Frame-Options: SAMEORIGIN` (as built, not DENY, because the in-app reader frames same-origin routes). Private PDF routes send `X-Frame-Options: SAMEORIGIN` and `Content-Disposition: inline` only to the owner (valid `pmds_owner` cookie).
 
 ---
 

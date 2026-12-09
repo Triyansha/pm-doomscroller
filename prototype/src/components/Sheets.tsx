@@ -547,6 +547,35 @@ export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; on
   );
 }
 
+export const SHORTCUTS: [string, string][] = [
+  ['j / ArrowDown', 'Next story'],
+  ['k / ArrowUp', 'Previous story'],
+  ['l / ArrowRight', 'Next slide'],
+  ['h / ArrowLeft', 'Previous slide'],
+  ['b', 'Bookmark or unbookmark this story'],
+  ['o', 'Open the full source'],
+  ['m', 'Jump to the mind map'],
+  ['?', 'Show this list'],
+  ['Esc', 'Close a sheet'],
+];
+
+export function ShortcutSheet({ onClose }: { onClose: () => void }) {
+  return (
+    <Sheet title="Keyboard shortcuts" onClose={onClose}>
+      <dl className="shortcuts">
+        {SHORTCUTS.map(([k, d]) => (
+          <div key={k} className="shortcut">
+            <dt>
+              <kbd>{k}</kbd>
+            </dt>
+            <dd>{d}</dd>
+          </div>
+        ))}
+      </dl>
+    </Sheet>
+  );
+}
+
 export function CostSheet({ onClose }: { onClose: () => void }) {
   const [real, setReal] = useState<LedgerRow[]>([]);
   useEffect(() => {

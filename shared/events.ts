@@ -26,6 +26,7 @@ export type UserEventType =
 //   stance     { stance: 'agree' | 'disagree' }
 //   dwell      { ms: number }                 ts is when the dwell STARTED
 //   position   { slide: number }              story is the event's storyId
+//   selfcheck  { explain, alternative, evidence, mindChange: boolean }  latest per story kept (selfchecks[storyId])
 export type UserEvent = {
   id: string;
   deviceId: string;
@@ -53,7 +54,12 @@ export type UserState = {
   restDaysUsed: string[]; // YYYY-MM-DD, ascending
   lastEventTs: string; // '' when there are no events
   time: { byDay: Record<string, number>; sessions: number; totalMs: number };
+  // The debate-ready self-check, latest submission per story. Task 30's weekly pass rate = stories
+  // where all four are true / stories with a selfcheck.
+  selfchecks: Record<string, SelfCheck>;
 };
+
+export type SelfCheck = { explain: boolean; alternative: boolean; evidence: boolean; mindChange: boolean; ts: string };
 
 export type MaterializeOpts = {
   tz: string;
@@ -99,6 +105,7 @@ export function blankUserState(): UserState {
     restDaysUsed: [],
     lastEventTs: '',
     time: { byDay: {}, sessions: 0, totalMs: 0 },
+    selfchecks: {},
   };
 }
 
@@ -124,6 +131,7 @@ export function materialize(events: UserEvent[], opts: MaterializeOpts): UserSta
   const log = sorted.filter(({ e }) => !seen.has(e.id) && (seen.add(e.id), true));
 
   const st: UserState = base ? structuredClone(base) : blankUserState();
+  st.selfchecks ??= {}; // a base from before selfchecks existed
   const active = new Set<string>(st.activeDays);
   const finishDays = new Set<string>(Object.values(st.finished).map((f) => localDay(f, tz)));
   const compFinished: Partial<Record<Competency, number>> = {};
@@ -226,12 +234,17 @@ export function materialize(events: UserEvent[], opts: MaterializeOpts): UserSta
         if (sid && isNum(p.slide)) st.position = { story: sid, slide: p.slide };
         break;
       }
+      case 'selfcheck': {
+        if (!sid || ![p.explain, p.alternative, p.evidence, p.mindChange].every((v) => typeof v === 'boolean')) break;
+        st.selfchecks[sid] = { explain: p.explain as boolean, alternative: p.alternative as boolean, evidence: p.evidence as boolean, mindChange: p.mindChange as boolean, ts: e.ts };
+        break;
+      }
       case 'dwell': {
         if (isNum(p.ms) && p.ms > 0) dwells.push({ t, ms: p.ms });
         break;
       }
       default:
-        // path_pick, selfcheck, opened_external, submit_local: logged for metrics, no state here
+        // path_pick, opened_external, submit_local: logged for metrics, no state here
         break;
     }
   }

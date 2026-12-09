@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { List, Plus, Flame, CurrencyDollar, Funnel, X } from '@phosphor-icons/react';
 import { StoryView, type StoryNav } from './components/StoryView';
-import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, SubmitSheet } from './components/Sheets';
+import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, SubmitSheet } from './components/Sheets';
 import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
@@ -19,6 +19,7 @@ type Overlay =
   | { k: 'cost' }
   | { k: 'profile' }
   | { k: 'companies' }
+  | { k: 'keys' }
   | null;
 
 // Personalization (prototype): rank once per session so the feed never reshuffles under your thumb.
@@ -45,7 +46,7 @@ function rank(stories: Story[], s: ReturnType<typeof useStore>['s']): Story[] {
  */
 export default function App({ stories, offline = false, audit = false, stale }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string }) {
   const store = useStore();
-  const { s, toasts } = store;
+  const { s, toasts, toggleBookmark } = store;
   const [ordered] = useState(() => rank(stories, s));
   // Stories written from your PDFs after the app opened. They arrive in /api/feed as private
   // stories; the ones already in `stories` (the feed the app opened with) are not repeated. Newest
@@ -146,7 +147,8 @@ export default function App({ stories, offline = false, audit = false, stale }: 
   // keyboard: up/down (or j/k) between stories, left/right (or h/l) within a story
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (overlay || (e.target as HTMLElement).closest('input, textarea, select')) return;
+      // not while a sheet or overlay is open (including a story's own self-check sheet), nor while typing
+      if (overlay || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest('input, textarea, select') || document.querySelector('[role="dialog"]')) return;
       const i = visible.findIndex((x) => x.id === active);
       const k = e.key;
       if (k === 'ArrowDown' || k === 'j') {
@@ -161,11 +163,26 @@ export default function App({ stories, offline = false, audit = false, stale }: 
       } else if (k === 'ArrowLeft' || k === 'h') {
         e.preventDefault();
         navs.current[active]?.prev();
+      } else if (k === 'b' || k === 'o' || k === 'm') {
+        const st = visible[i];
+        if (!st) return;
+        e.preventDefault();
+        if (k === 'b') toggleBookmark(st.id);
+        else if (k === 'o') setOverlay({ k: 'reader', story: st });
+        else {
+          const at = st.slides.findIndex((x) => x.kind === 'mindmap');
+          if (at >= 0) navs.current[st.id]?.goTo(at);
+        }
+      } else if (k === '?') {
+        e.preventDefault();
+        setOverlay({ k: 'keys' });
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [overlay, visible, active, scrollToStory]);
+  }, [overlay, visible, active, scrollToStory, toggleBookmark]);
+
+  const storyOf = useCallback((id: string) => allStories.find((x) => x.id === id) ?? null, [allStories]);
 
   const spend = COST_LEDGER.reduce((a, r) => a + r.usd, 0);
   const lv = levelOf(s.xp);
@@ -220,7 +237,7 @@ export default function App({ stories, offline = false, audit = false, stale }: 
               onRead={(story) => setOverlay({ k: 'reader', story })}
               registerNav={registerNav}
               openStory={(id) => openStory(id, 0)}
-              titleOf={(id) => allStories.find((x) => x.id === id)?.slides[0].h || null}
+              storyOf={storyOf}
             />
           </div>
         ))}
@@ -242,6 +259,7 @@ export default function App({ stories, offline = false, audit = false, stale }: 
 
       {overlay?.k === 'company' && <CompanyPage slug={overlay.slug} stories={allStories} onClose={close} onOpenStory={(id) => openStory(id)} />}
       {overlay?.k === 'reader' && <ReaderSheet story={overlay.story} onClose={close} />}
+      {overlay?.k === 'keys' && <ShortcutSheet onClose={close} />}
       {overlay?.k === 'submit' && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
       {overlay?.k === 'cost' && <CostSheet onClose={close} />}
       {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} />}

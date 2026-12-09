@@ -31,6 +31,8 @@ import { useStore } from '../store';
 import { SKILL_LABEL } from '../data/skills';
 import { CueBlock, CueIconBadge } from './Cue';
 import { sourceHref } from '../source-url';
+import { Logo } from './Logo';
+import { SelfCheck } from './SelfCheck';
 
 export function Cite({ cite }: { cite?: { label: string; url: string } }) {
   if (!cite) return null;
@@ -65,8 +67,9 @@ export interface SlideProps {
   index: number;
   jump: (id: string) => void;
   where?: Where | null;
-  loops?: { id: string; title: string }[];
+  related?: Story[]; // up to 2 related stories that are loaded
   openStory?: (id: string) => void;
+  goTo?: (slideIndex: number) => void;
 }
 
 // Background echo of the story's mind map: the same spokes, your branch lit. Keeps every text slide
@@ -445,7 +448,7 @@ function MetricView({ slide }: SlideProps & { slide: MetricSlide }) {
   );
 }
 
-function OpinionView({ story, slide, loops, openStory }: SlideProps & { slide: OpinionSlide }) {
+function OpinionView({ story, slide, related, openStory, goTo }: SlideProps & { slide: OpinionSlide }) {
   const { s, commit } = useStore();
   const st = s.stances[story.id];
   return (
@@ -471,13 +474,14 @@ function OpinionView({ story, slide, loops, openStory }: SlideProps & { slide: O
           ))}
         </ol>
       </details>
-      {loops && loops.length > 0 && openStory && (
-        <nav className="loops" aria-label="Keep the loop going">
-          <span>Keep the loop going</span>
-          {loops.map((l) => (
-            <button key={l.id} className="loop" onClick={() => openStory(l.id)}>
-              <ArrowsLeftRight size={14} weight="bold" aria-hidden="true" />
-              {l.title}
+      {goTo && <SelfCheck story={story} onJump={goTo} />}
+      {related && related.length > 0 && openStory && (
+        <nav className="loops" aria-label="Keep pulling the thread">
+          <span>Keep pulling the thread</span>
+          {related.slice(0, 2).map((r) => (
+            <button key={r.id} className="loop thread-card" onClick={() => openStory(r.id)}>
+              {r.subjects[0] ? <Logo slug={r.subjects[0]} size={18} /> : <ArrowsLeftRight size={14} weight="bold" aria-hidden="true" />}
+              <span>{r.slides[0]!.h}</span>
             </button>
           ))}
         </nav>

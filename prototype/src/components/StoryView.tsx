@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
 import { BookmarkSimple, BookOpenText, CaretLeft, CaretRight, TreeStructure } from '@phosphor-icons/react';
 import type { Story } from '../types';
 import { SlideBody, type Where } from './Slides';
@@ -13,6 +13,10 @@ export interface StoryNav {
   goTo: (i: number, smooth?: boolean) => void;
 }
 
+const EDGE_KINDS = new Set(['text', 'metric', 'evidence']);
+const EDGE = 0.2;
+const TAP_SLOP = 10;
+
 const fmtDate = (iso: string) =>
   new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
@@ -24,7 +28,7 @@ export function StoryView({
   onRead,
   registerNav,
   openStory,
-  titleOf,
+  storyOf,
 }: {
   story: Story;
   active: boolean;
@@ -33,7 +37,8 @@ export function StoryView({
   onRead: (story: Story) => void;
   registerNav: (id: string, nav: StoryNav | null) => void;
   openStory: (id: string) => void;
-  titleOf: (id: string) => string | null;
+  /** Looks a story up in everything the app has loaded (feed plus bundled); null when it is not loaded. */
+  storyOf: (id: string) => Story | null;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(initialSlide);
@@ -111,6 +116,25 @@ export function StoryView({
     [story.slides, idx, go],
   );
 
+  // up to 2 related stories; ids that are not loaded are hidden
+  const related = useMemo(() => (story.related || []).map(storyOf).filter((x): x is Story => !!x).slice(0, 2), [story.related, storyOf]);
+
+  // Edge taps (F4 AC2): on plain reading slides only, the outer 20% goes back or forward. A tap is a
+  // click whose pointer barely moved (< 10 px), so a swipe never counts; links and buttons keep their own click.
+  const down = useRef<{ x: number; y: number } | null>(null);
+  const onEdgeTap = (e: ReactMouseEvent<HTMLElement>, kind: string) => {
+    const d = down.current;
+    down.current = null;
+    if (!EDGE_KINDS.has(kind)) return;
+    if ((e.target as HTMLElement).closest('a, button, summary, input, textarea, select, label, details, [role="button"]')) return;
+    if (e.clientX === 0 && e.clientY === 0) return; // a synthesized click (keyboard), not a tap
+    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) >= TAP_SLOP) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const f = (e.clientX - r.left) / r.width;
+    if (f <= EDGE) go(idx - 1);
+    else if (f >= 1 - EDGE) go(idx + 1);
+  };
+
   const done = new Set(s.doneSlides[story.id] || []);
   const pub = story.source;
   const storyKey = story.id;
@@ -144,8 +168,12 @@ export function StoryView({
             aria-label={`${i + 1} of ${story.slides.length}: ${sl.h}`}
             aria-hidden={Math.abs(i - idx) > 1}
           >
-            <div className="slide-inner">
-              {Math.abs(i - idx) <= 2 ? <SlideBody story={story} slide={sl} index={i} jump={jump} where={whereOf(i)} openStory={openStory} loops={(story.related || []).map((id) => ({ id, title: titleOf(id) || '' })).filter((l) => l.title)} /> : <h2 className="s-h">{sl.h}</h2>}
+            <div
+              className="slide-inner"
+              onPointerDown={(e) => (down.current = { x: e.clientX, y: e.clientY })}
+              onClick={(e) => onEdgeTap(e, sl.kind)}
+            >
+              {Math.abs(i - idx) <= 2 ? <SlideBody story={story} slide={sl} index={i} jump={jump} where={whereOf(i)} openStory={openStory} related={related} goTo={go} /> : <h2 className="s-h">{sl.h}</h2>}
             </div>
             <footer className="slide-foot">
               <button className="pub" onClick={() => (pub.publisherSlug ? onCompany(pub.publisherSlug) : onRead(story))} aria-label={`Publisher: ${pub.publisher}`}>

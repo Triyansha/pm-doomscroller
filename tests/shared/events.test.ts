@@ -191,4 +191,19 @@ describe('materialize', () => {
     expect(base).toEqual(materialize(older, opts()));
     expect(materialize([], { ...opts(), base })).toEqual(base);
   });
+
+  it('selfcheck keeps the latest submission per story and ignores malformed payloads', () => {
+    const full = (b: boolean) => ({ explain: b, alternative: b, evidence: b, mindChange: b });
+    const st = materialize(
+      [
+        ev('selfcheck', at(1), { storyId: 'S', payload: full(false) }),
+        ev('selfcheck', at(2), { storyId: 'S', payload: full(true) }),
+        ev('selfcheck', at(3), { storyId: 'T', payload: { explain: true } }),
+        ev('selfcheck', at(4), { payload: full(true) }),
+      ],
+      opts(),
+    );
+    expect(Object.keys(st.selfchecks)).toEqual(['S']);
+    expect(st.selfchecks.S).toEqual({ ...full(true), ts: at(2) });
+  });
 });

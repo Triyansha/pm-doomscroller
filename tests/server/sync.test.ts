@@ -181,6 +181,7 @@ describe('localToEvents', () => {
       restDaysUsed: [],
       lastEventTs: '',
       time: { byDay: {}, sessions: 0, totalMs: 0 },
+      selfchecks: {},
     };
     const events = localToEvents(legacy, 'dev-1');
     expect(events.every((e) => e.deviceId === 'dev-1')).toBe(true);

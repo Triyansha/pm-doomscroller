@@ -306,9 +306,17 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 
 .loops { margin-top: 16px; display: grid; gap: 6px; font-family: var(--ui); }
 .loops > span { font-size: 12px; color: var(--muted); }
-.loop { display: flex; gap: 8px; align-items: center; text-align: left; padding: 10px 12px; border-radius: var(--radius); border: 1px solid var(--rule-2); font-size: 14px; line-height: 1.3; transition: border-color 0.15s; }
+.loop { display: flex; gap: 8px; align-items: center; text-align: left; min-height: 44px; padding: 8px 12px; border-radius: var(--radius); border: 1px solid var(--rule-2); font-size: 14px; line-height: 1.3; transition: border-color 0.15s; }
 .loop:hover { border-color: var(--accent); }
 .loop svg { color: var(--accent); flex: none; }
+.selfcheck-open { margin-top: 10px; min-height: 44px; }
+.selfcheck { display: grid; gap: 8px; }
+.sc-row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 4px; font-size: 15px; line-height: 1.35; cursor: pointer; }
+.sc-row input { width: 22px; height: 22px; flex: none; accent-color: var(--signal); }
+.sc-submit { min-height: 44px; justify-content: center; margin-top: 4px; }
+.sc-result { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 15px; }
+.sc-jump { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 12px; text-align: left; border: 1px solid var(--chrome-rule); border-radius: 10px; font-size: 14px; }
+.sc-jump small { display: block; margin-top: 2px; color: var(--chrome-muted); font-size: 12px; }
 
 /* ---------- company page: a map along a timeline spine ---------- */
 .cpage { position: fixed; inset: 0; z-index: 18; background: var(--chrome); color: var(--chrome-ink); display: flex; flex-direction: column; animation: fadein 0.2s both; --accent: var(--signal); }
@@ -536,8 +544,11 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
   .dnode { font-size: 11.5px; line-height: 1.2; padding: 5px 7px; }
   .stance { font-size: 17px; padding: 10px 12px; margin: 2px 0 8px; }
   .mind { font-size: 13.5px; line-height: 1.38; margin-bottom: 8px; }
-  .loops { margin-top: 8px; gap: 4px; }
-  .loop { padding: 6px 10px; font-size: 13px; line-height: 1.25; }
+  .loops { margin-top: 6px; gap: 4px; grid-template-columns: 1fr 1fr; }
+  .loops > span { grid-column: 1 / -1; }
+  .loop { padding: 4px 8px; font-size: 12.5px; line-height: 1.2; }
+  .loop > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; }
+  .selfcheck-open { margin-top: 6px; }
   .callit-q { font-size: 15.5px; margin-bottom: 8px; }
   .opt { padding: 8px 12px; font-size: 14px; }
   .metric-card { padding: 10px 12px; }
@@ -563,3 +574,9 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .sp-node:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 
 .time-chart { width: 100%; max-width: 320px; height: auto; display: block; margin: 12px auto 0; color: var(--ink, currentColor); }
+
+.shortcuts { margin: 0; display: grid; gap: 2px; }
+.shortcut { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--chrome-rule); }
+.shortcut dt { flex: none; min-width: 120px; }
+.shortcut dd { margin: 0; font-size: 14px; }
+.shortcut kbd { font-family: var(--ui); font-size: 13px; padding: 3px 8px; border: 1px solid var(--chrome-rule); border-radius: 6px; }

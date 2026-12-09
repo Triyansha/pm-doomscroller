@@ -177,7 +177,8 @@ export function StoryView({
             >
               {Math.abs(i - idx) <= 2 ? <SlideBody story={story} slide={sl} index={i} jump={jump} where={whereOf(i)} openStory={openStory} related={related} goTo={go} /> : <h2 className="s-h">{sl.h}</h2>}
             </div>
-            <footer className="slide-foot">
+            {/* footers far from the current slide stay empty (same height): 45 full footers per story made scrolling heavy */}
+            {Math.abs(i - idx) > 2 ? <footer className="slide-foot" aria-hidden="true" /> : <footer className="slide-foot">
               <button className="pub" onClick={() => (pub.publisherSlug ? onCompany(pub.publisherSlug) : onRead(story))} aria-label={`Publisher: ${pub.publisher}`}>
                 {pub.publisherSlug && companyBySlug(pub.publisherSlug) ? <Logo slug={pub.publisherSlug} size={13} /> : null}
                 <span>{pub.publisher}</span>
@@ -208,7 +209,7 @@ export function StoryView({
               <button className="icon-btn" onClick={() => onRead(story)} aria-label="Read the full original">
                 <BookOpenText size={19} />
               </button>
-            </footer>
+            </footer>}
           </article>
         ))}
       </div>

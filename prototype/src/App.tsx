@@ -7,7 +7,7 @@ import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
 import { fetchCost, fetchNewStories } from './api';
-import { insertAfterCurrent, rank } from '../../shared/rank';
+import { insertAfterCurrent, newestFirst } from '../../shared/rank';
 import { companyBySlug } from './data/companies';
 import { spendLabel } from './components/spend';
 import type { CostPayload } from '../../shared/cost';
@@ -31,11 +31,15 @@ type Overlay =
  * `audit`: the ?audit=<storyId> mode (audit.ts, main.tsx): `stories` is the one pending story from
  * /api/audit/pending and the app makes no background calls of its own (no private-story poll).
  */
+/** Stories drawn on each side of the one on screen; the rest of the feed is empty placeholders. */
+const FEED_WINDOW = 2;
+
 export default function App({ stories, offline = false, audit = false, stale }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string }) {
   const store = useStore();
   const { s, toasts, toggleBookmark } = store;
   // F6: ranked once, when the app opens. Stories that arrive later never reshuffle it.
-  const [ordered, setOrdered] = useState(() => rank(stories, s, new Date()));
+  // newest first by article date (owner, 2026-12-09)
+  const [ordered, setOrdered] = useState(() => newestFirst(stories));
   const sRef = useRef(s);
   sRef.current = s;
   const activeRef = useRef<string | null>(null);
@@ -84,9 +88,24 @@ export default function App({ stories, offline = false, audit = false, stale }: 
     [ordered, filter, userStories],
   );
 
+  // A slide jump into a story that is not drawn yet waits here until that story mounts (FEED_WINDOW).
+  const pendingJump = useRef<{ id: string; slide: number } | null>(null);
   const registerNav = useCallback((id: string, nav: StoryNav | null) => {
     navs.current[id] = nav;
+    const p = pendingJump.current;
+    if (nav && p?.id === id) {
+      pendingJump.current = null;
+      requestAnimationFrame(() => nav.goTo(p.slide, false));
+    }
   }, []);
+  const jumpToSlide = useCallback((id: string, slide: number, smooth = true) => {
+    const nav = navs.current[id];
+    if (nav) nav.goTo(slide, smooth);
+    else pendingJump.current = { id, slide };
+  }, []);
+
+  // the feed draws stories within FEED_WINDOW of this one (scrolling 200 stories x 45 slides as DOM was janky)
+  const activeIndex = Math.max(0, visible.findIndex((x) => x.id === active));
 
   // which story is on screen
   useEffect(() => {
@@ -123,8 +142,8 @@ export default function App({ stories, offline = false, audit = false, stale }: 
     if (!remote || !visible.some((x) => x.id === remote.story)) return;
     if (!shouldApplyRemotePosition({ userMoved: hasUserMoved(), resumed: resumedPos.current, remote })) return;
     scrollToStory(remote.story, false);
-    requestAnimationFrame(() => navs.current[remote.story]?.goTo(remote.slide, false));
-  }, [firstServerState, hasUserMoved, visible, scrollToStory]);
+    requestAnimationFrame(() => jumpToSlide(remote.story, remote.slide, false));
+  }, [firstServerState, hasUserMoved, visible, scrollToStory, jumpToSlide]);
 
   const openStory = useCallback(
     (id: string, slide?: number) => {
@@ -132,10 +151,10 @@ export default function App({ stories, offline = false, audit = false, stale }: 
       if (filter && !visible.some((x) => x.id === id)) setFilter(null);
       setTimeout(() => {
         scrollToStory(id);
-        if (slide !== undefined) setTimeout(() => navs.current[id]?.goTo(slide), 350);
+        if (slide !== undefined) setTimeout(() => jumpToSlide(id, slide), 350);
       }, 60);
     },
-    [filter, visible, scrollToStory],
+    [filter, visible, scrollToStory, jumpToSlide],
   );
 
   // keyboard: up/down (or j/k) between stories, left/right (or h/l) within a story
@@ -236,9 +255,10 @@ export default function App({ stories, offline = false, audit = false, stale }: 
       {stale && !audit && <StaleBanner message={stale} />}
 
       <main id="feed" className="feed" ref={feed} tabIndex={-1}>
-        {visible.map((st) => (
+        {visible.map((st, i) => (
           <div className="feed-item" data-id={st.id} key={st.id}>
-            <StoryView
+            {/* only the stories near the one on screen are drawn; the rest are empty, same-height placeholders */}
+            {Math.abs(i - activeIndex) <= FEED_WINDOW && <StoryView
               story={st}
               active={active === st.id && !overlay}
               initialSlide={s.slidePos[st.id] || 0}
@@ -247,7 +267,7 @@ export default function App({ stories, offline = false, audit = false, stale }: 
               registerNav={registerNav}
               openStory={(id) => openStory(id, 0)}
               storyOf={storyOf}
-            />
+            />}
           </div>
         ))}
         <div className="feed-end feed-item">

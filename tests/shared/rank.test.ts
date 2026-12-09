@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { blankUserState, type UserEvent, type UserState } from '../../shared/events';
-import { insertAfterCurrent, rank, rankReason, skillStats } from '../../shared/rank';
+import { insertAfterCurrent, newestFirst, rank, rankReason, skillStats } from '../../shared/rank';
 import { weeklyMetrics } from '../../shared/metrics';
 import { COMPETENCY_BADGE_AT, BADGES } from '../../shared/rules';
 
@@ -143,5 +143,20 @@ describe('stories are never dropped from the feed (owner, 2026-12-09)', () => {
     const order = [story('a', 'netflix', 'strategy'), story('b', 'figma', 'pricing')];
     const out = insertAfterCurrent(order, 'a', [story('n', 'notion', 'growth')], state(), new Date('2026-12-09'));
     expect(out.map((x) => x.id)).toEqual(['a', 'n', 'b']);
+  });
+});
+
+describe('newestFirst (owner, 2026-12-09: the feed is reverse chronological)', () => {
+  it('orders by article date, newest first, undated last, ties stable', () => {
+    const a = story('a', 'netflix', 'strategy', 30);
+    const b = story('b', 'figma', 'pricing', 1);
+    const c = story('c', 'notion', 'growth', 1);
+    const d = { ...story('d', 'stripe', 'growth'), source: { ...story('d', 'stripe', 'growth').source, date: 'unknown' } };
+    expect(newestFirst([a, d, b, c]).map((x) => x.id)).toEqual(['b', 'c', 'a', 'd']);
+  });
+  it('late arrivals go after the story on screen, newest first among themselves', () => {
+    const order = [story('x', 'netflix', 'strategy', 5), story('y', 'figma', 'pricing', 6)];
+    const out = insertAfterCurrent(order, 'x', [story('old', 'notion', 'growth', 3), story('new', 'stripe', 'growth', 0)], state(), new Date());
+    expect(out.map((v) => v.id)).toEqual(['x', 'new', 'old', 'y']);
   });
 });

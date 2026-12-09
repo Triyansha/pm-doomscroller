@@ -99,15 +99,27 @@ export function rank<T extends RankStory>(stories: T[], s: UserState, now: Date)
 }
 
 /**
+ * Feed order (owner, 2026-12-09): reverse chronological by the article's date, newest first.
+ * Undated stories go last; ties keep their input order. Replaces the TD §6 score in the feed.
+ */
+export function newestFirst<T extends RankStory>(stories: T[]): T[] {
+  const t = (st: RankStory) => {
+    const v = Date.parse(st.source.date);
+    return Number.isNaN(v) ? -Infinity : v;
+  };
+  return stories.map((st, i) => ({ st, i })).sort((a, b) => t(b.st) - t(a.st) || a.i - b.i).map((x) => x.st);
+}
+
+/**
  * Where stories that arrive after the feed was ranked go: ranked among themselves and placed right
  * after the story on screen, never above it. The existing order is never reshuffled. With no
  * current story they go to the end; with a current story that is not in the list (a private PDF
  * story shown above it) they go to the start.
  */
-export function insertAfterCurrent<T extends RankStory>(order: T[], currentId: string | null, fresh: T[], s: UserState, now: Date): T[] {
+export function insertAfterCurrent<T extends RankStory>(order: T[], currentId: string | null, fresh: T[], _s?: UserState, _now?: Date): T[] {
   if (!fresh.length) return order;
   const have = new Set(order.map((x) => x.id));
-  const add = rank(fresh.filter((x) => !have.has(x.id)), s, now);
+  const add = newestFirst(fresh.filter((x) => !have.has(x.id)));
   // A current story that is not in `order` (a private PDF story, shown above it) anchors at the start.
   const at = currentId ? order.findIndex((x) => x.id === currentId) : -1;
   const i = at >= 0 ? at + 1 : currentId ? 0 : order.length;

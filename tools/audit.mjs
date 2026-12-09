@@ -63,7 +63,10 @@ for (const [W, H] of sizes) {
     if (!W || (W === sizes[0][0] && !big)) stories = list.length;
     for (const id of list) {
       const si = ids.indexOf(id);
-      const count = await p.evaluate((si) => { const it = document.querySelectorAll('.feed-item[data-id]')[si]; document.querySelector('.feed').scrollTo({ top: it.offsetTop }); return it.querySelectorAll('.slide').length; }, si);
+      await p.evaluate((si) => { const it = document.querySelectorAll('.feed-item[data-id]')[si]; document.querySelector('.feed').scrollTo({ top: it.offsetTop }); }, si);
+      // the feed draws only the stories near the one on screen: wait for this one to mount
+      await p.waitForFunction((si) => !!document.querySelectorAll('.feed-item[data-id]')[si]?.querySelector('.slide'), si, { timeout: 10000 });
+      const count = await p.evaluate((si) => document.querySelectorAll('.feed-item[data-id]')[si].querySelectorAll('.slide').length, si);
       for (let sl = 0; sl < count; sl++) {
         await p.evaluate(([si, sl]) => { const tr = document.querySelectorAll('.feed-item[data-id]')[si].querySelector('.track'); tr.scrollTo({ left: sl * tr.clientWidth, behavior: 'instant' }); }, [si, sl]);
         await p.waitForTimeout(sl === 0 ? 250 : 60);

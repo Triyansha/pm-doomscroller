@@ -34,9 +34,9 @@
 // stored per item at submit time in runs.counts.generation.items[itemId] = { model, maxTokens,
 // generatorVersion } (merged into runs.counts with the fetch counters). Task 18 reads it from there
 // when it writes each story row, so the version is the one that actually built the request.
-import { and, arrayOverlaps, desc, eq, inArray, ne, or, sql, type SQL } from 'drizzle-orm';
+import { and, arrayOverlaps, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
 import type { Db } from '../db/client.js';
-import { costLedger, items, runs, sources, stories } from '../db/schema.js';
+import { items, runs, sources, stories } from '../db/schema.js';
 import { decideBudget, PER_RUN_CAP, type BudgetDecision } from '../budget.js';
 import { monthToDate } from '../ledger.js';
 import type { LlmRequest } from '../llm.js';

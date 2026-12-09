@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
+import { eq } from 'drizzle-orm';
 import { makeCost } from '../../server/routes/cost';
 import { costLedger, runs } from '../../server/db/schema';
 import { makeTestDb } from '../helpers/db';
@@ -62,15 +63,29 @@ describe('GET /api/cost', () => {
     expect(body.runs[1]).toMatchObject({ runKey: 'nov-8', published: 0 });
   });
 
-  it('nextRunPlan names the guard level when forecast > 100', async () => {
+  it('no plan when the forecast is under the cap', async () => {
     await tenRuns();
-    await db.insert(costLedger).values(row(2.5, 'hosting', '2026-12-02T10:00:00Z'));
-    let { body } = await get();
-    expect(body.forecast).toBeCloseTo(100.5, 6);
-    expect(body.nextRunPlan).toBe('Next run writes 3 stories instead of 5');
+    await db.insert(costLedger).values(row(1, 'hosting', '2026-12-02T10:00:00Z'));
+    const { body } = await get();
+    expect(body.forecast).toBeLessThan(100);
+    expect(body.nextRunPlan).toBeUndefined();
+    expect(body.lastRunNote).toBeUndefined();
+  });
 
-    await db.insert(costLedger).values(row(10, 'hosting', '2026-12-03T10:00:00Z'));
-    ({ body } = await get());
-    expect(body.nextRunPlan).toBe('Next run skips writing and only gathers articles');
+  it('gives the generic level-free sentence when the forecast is over the cap', async () => {
+    await tenRuns();
+    await db.insert(costLedger).values(row(10, 'hosting', '2026-12-02T10:00:00Z'));
+    const { body } = await get();
+    expect(body.forecast).toBeGreaterThan(100);
+    expect(body.nextRunPlan).toBe('The forecast is over $100, so the next run will cut back: fewer stories, a cheaper model, or no new stories, depending on how much is left.');
+    expect(body.lastRunNote).toBeUndefined();
+  });
+
+  it('adds the latest run\'s stored decision as history', async () => {
+    await tenRuns();
+    await db.insert(costLedger).values(row(10, 'hosting', '2026-12-02T10:00:00Z'));
+    await db.update(runs).set({ budget: { forecast: 99, level: 1, stories: 3, tenSlideModel: MODEL_SONNET, generate: true, reason: 'x' } }).where(eq(runs.runKey, 'nov-9'));
+    const { body } = await get();
+    expect(body.lastRunNote).toBe('Last run: wrote 3 stories instead of 5 (budget guard).');
   });
 });

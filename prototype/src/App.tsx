@@ -5,10 +5,9 @@ import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, Sub
 import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
-import { fetchNewStories } from './api';
+import { fetchCost, fetchNewStories } from './api';
 import { insertAfterCurrent, rank } from '../../shared/rank';
 import { companyBySlug } from './data/companies';
-import { fetchCost } from './api';
 import { spendLabel } from './components/spend';
 import type { CostPayload } from '../../shared/cost';
 import { levelOf, useStore } from './store';

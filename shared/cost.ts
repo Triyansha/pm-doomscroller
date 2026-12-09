@@ -11,6 +11,8 @@ export interface CostPayload {
   byLine: Record<CostLine, number>;
   /** Latest runs first. `usd` is the run's ledger total; `published` its published stories. */
   runs: { id: string; runKey: string; usd: number; published: number }[];
-  /** Plain-words description of the next run when the forecast is over the cap. */
+  /** Level-free sentence when the forecast is over the cap. */
   nextRunPlan?: string;
+  /** With nextRunPlan: what the latest run's stored budget decision did, as history. */
+  lastRunNote?: string;
 }

@@ -662,8 +662,8 @@ export function CostSheet({ onClose }: { onClose: () => void }) {
             </div>
             <p className="cost-fore">
               Forecast for the month: <strong>${cost.forecast.toFixed(2)}</strong>
-              {cost.nextRunPlan ? `. ${cost.nextRunPlan}.` : ''}
             </p>
+            {cost.nextRunPlan && <p className="cost-fore">{cost.nextRunPlan}{cost.lastRunNote ? ` ${cost.lastRunNote}` : ''}</p>}
           </div>
           <table className="cost-table">
             <thead>

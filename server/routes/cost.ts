@@ -4,22 +4,30 @@
 //   forecast  mtd + remainingRuns x median of the last 10 runs (the same inputs as decideBudget)
 //   byLine    month-to-date USD per ledger kind
 //   runs      the last 10 runs, newest first, with their ledger total and published count
-//   nextRunPlan  only when forecast > cap: what the next run would do, from decideBudget's level
+//   nextRunPlan  only when forecast > cap: a level-free sentence (the real level is decided at run time)
+//   lastRunNote  with it, the latest run's stored budget decision in plain words (history, not a promise)
 import { desc, eq, sql } from 'drizzle-orm';
 import { requireOwner } from '../auth.js';
-import { decideBudget, MONTHLY_CAP } from '../budget.js';
+import { MONTHLY_CAP, type BudgetDecision } from '../budget.js';
 import { costLedger, runs } from '../db/schema.js';
 import { medianRunCost, remainingRuns, MEDIAN_RUNS } from '../forecast.js';
 import { json, withDeps, type Deps } from '../http.js';
 import { monthByKind, monthToDate } from '../ledger.js';
 import { COST_LINES, type CostPayload } from '../../shared/cost.js';
 
-/** Plain-words description of what a guard level does to the next run. */
-export function planFor(level: 0 | 1 | 2 | 3): string | undefined {
-  if (level === 1) return 'Next run writes 3 stories instead of 5';
-  if (level === 2) return 'Next run writes 3 stories and uses the cheaper model for the long ones';
-  if (level === 3) return 'Next run skips writing and only gathers articles';
-  return undefined;
+export const OVER_CAP_PLAN =
+  'The forecast is over $100, so the next run will cut back: fewer stories, a cheaper model, or no new stories, depending on how much is left.';
+
+/** The stored decision of the latest run, in plain words, as history rather than a promise. */
+export function lastRunLine(b: unknown): string | undefined {
+  const d = b as Partial<BudgetDecision> | null;
+  if (!d || typeof d.level !== 'number') return undefined;
+  const what =
+    d.level === 0 ? 'wrote 5 stories as planned'
+    : d.level === 1 ? 'wrote 3 stories instead of 5'
+    : d.level === 2 ? 'wrote 3 stories and used the cheaper model for the long ones'
+    : 'skipped writing and only gathered articles';
+  return `Last run: ${what} (budget guard).`;
 }
 
 export function makeCost(d: Partial<Deps> = {}) {
@@ -40,10 +48,11 @@ export function makeCost(d: Partial<Deps> = {}) {
         runKey: runs.runKey,
         usd: sql<number>`coalesce(sum(${costLedger.usd}), 0)::float8`,
         published: sql<number>`coalesce((${runs.counts}->>'published')::float8, 0)`,
+        budget: runs.budget,
       })
       .from(runs)
       .leftJoin(costLedger, eq(costLedger.runId, runs.id))
-      .groupBy(runs.id)
+      .groupBy(runs.id, runs.budget)
       .orderBy(desc(runs.startedAt))
       .limit(MEDIAN_RUNS);
 
@@ -52,16 +61,9 @@ export function makeCost(d: Partial<Deps> = {}) {
       runs: recent.map((r) => ({ id: r.id, runKey: r.runKey, usd: Number(r.usd), published: Number(r.published) })),
     };
     if (forecast > MONTHLY_CAP && left > 0) {
-      // The next run is one of the `left` slots; level 0 is the median, level 1 writes 3 of 5 stories,
-      // level 2 swaps the long cases to the cheaper model (rough ratios: the real estimate needs the candidates).
-      const decision = decideBudget({
-        mtd,
-        estimates: { l0: median, l1: median * 0.6, l2: median * 0.4 },
-        remainingRuns: left - 1,
-        medianRunCost: median,
-      });
-      const plan = planFor(decision.level);
-      if (plan) out.nextRunPlan = plan;
+      out.nextRunPlan = OVER_CAP_PLAN;
+      const last = lastRunLine(recent[0]?.budget);
+      if (last) out.lastRunNote = last;
     }
     return json(out);
   };

@@ -467,6 +467,16 @@ describe('extractPending and the triaging step', () => {
     const rows = await db.select().from(items).where(eq(items.sourceId, blog.id));
     expect(rows.filter((r) => r.extractMode === null)).toHaveLength(0);
   });
+
+  it('skips backfill items (items.backfill = true): the daily path never extracts them', async () => {
+    const blog = await addSource('blog', 'https://blog.example.com/feed.xml');
+    const bf = await addItem(blog.id, 'https://blog.example.com/posts/old', { status: 'new', backfill: true });
+    const { fetcher, requests } = fakeFetcher({});
+    const ctx = await newRun(fetcher);
+    expect(await extractPending(ctx)).toEqual({ done: 0, remaining: 0 });
+    expect(requests).toHaveLength(0);
+    expect((await itemRow(bf.id)).extractMode).toBeNull();
+  });
 });
 
 /** Database columns for an item's fingerprint (what dedupeItem would store). */

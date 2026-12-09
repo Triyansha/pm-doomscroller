@@ -69,12 +69,16 @@ export function makeRunCtx(o: Omit<RunCtx, 'log'>): RunCtx {
   };
 }
 
+/** run_key prefix of the one-off backfill runs (tools/backfill.ts): only that tool advances them, never the daily paths. */
+export const BACKFILL_KEY_PREFIX = 'backfill-';
+const notBackfill = notLike(runs.runKey, `${BACKFILL_KEY_PREFIX}%`);
+
 /** Default for a missed or first run: look back this far. */
 export const DEFAULT_LOOKBACK_MS = 7 * 24 * 3_600_000;
 
 /**
- * Fetch window start for a run: the started_at of the latest `done` run that started before it,
- * so a missed or failed slot is covered by the next one; 7 days before this run if none succeeded.
+ * Fetch window start for a run: the started_at of the latest `done` daily (non-backfill) run that
+ * started before it, so a missed or failed slot is covered by the next one; 7 days before this run if none succeeded.
  */
 export async function sinceForRun(db: Db, runId: string): Promise<Date> {
   const [me] = await db.select({ startedAt: runs.startedAt }).from(runs).where(eq(runs.id, runId));
@@ -82,7 +86,7 @@ export async function sinceForRun(db: Db, runId: string): Promise<Date> {
   const [prev] = await db
     .select({ startedAt: runs.startedAt })
     .from(runs)
-    .where(and(eq(runs.status, 'done'), lt(runs.startedAt, me.startedAt)))
+    .where(and(eq(runs.status, 'done'), lt(runs.startedAt, me.startedAt), notBackfill))
     .orderBy(desc(runs.startedAt))
     .limit(1);
   return prev?.startedAt ?? new Date(me.startedAt.getTime() - DEFAULT_LOOKBACK_MS);
@@ -150,10 +154,6 @@ export async function startRun(db: Db, trigger: RunTrigger, now: Date): Promise<
     .returning({ id: runs.id });
   return rows[0] ? { runId: rows[0].id } : null;
 }
-
-/** run_key prefix of the one-off backfill runs (tools/backfill.ts): only that tool advances them, never the daily paths. */
-export const BACKFILL_KEY_PREFIX = 'backfill-';
-const notBackfill = notLike(runs.runKey, `${BACKFILL_KEY_PREFIX}%`);
 
 /** Oldest run that stopped before submitting (time budget or crash), for the next tick to resume. */
 export async function resumableRun(db: Db): Promise<string | null> {

@@ -5,7 +5,7 @@ import type { Db } from '../../server/db/client';
 import { advanceRun, makeRunCtx, type RunCtx } from '../../server/run';
 import type { BudgetDecision } from '../../server/budget';
 import {
-  estimateLevels, itemCost, medianRunCost, prefixChars, relatedCandidates, remainingRuns, selectingStep, submitGeneration, STORY_TOOL,
+  decideForRun, estimateLevels, itemCost, medianRunCost, prefixChars, relatedCandidates, remainingRuns, selectingStep, submitGeneration, STORY_TOOL,
 } from '../../server/pipeline/generate';
 import { buildSystemPrompt } from '../../server/pipeline/prompt';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage } from '../../shared/pricing';
@@ -200,6 +200,18 @@ describe('budget inputs', () => {
     }
     await db.insert(costLedger).values({ runId, provider: 'anthropic', model: MODEL_HAIKU, kind: 'triage', usd: '50.0000' });
     expect(await medianRunCost(db, runId)).toBeCloseTo(2.5, 6);
+  });
+});
+
+describe('decideForRun', () => {
+  it('skips backfill items (items.backfill = true) when estimating the daily budget', async () => {
+    const a = await add(25, { status: 'triaged' });
+    const before = await decideForRun(ctx);
+    expect(before.note).toContain('over 1 candidates');
+    await db.update(items).set({ backfill: true }).where(eq(items.id, a));
+    const after = await decideForRun(ctx);
+    expect(after.note).toContain('over 0 candidates');
+    expect(after.note).toContain('estimates l0 $0.00');
   });
 });
 

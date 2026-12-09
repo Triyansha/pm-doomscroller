@@ -178,6 +178,14 @@ describe('since', () => {
     expect(await advanceRun(ctxFor(runId), steps)).toBe('triaging');
     expect(got.map((d) => d.toISOString())).toEqual([lastGood.toISOString()]);
   });
+
+  it('a done backfill run newer than the last daily run does not move since', async () => {
+    const lastDaily = new Date('2027-06-30T01:05:00Z');
+    await insertRun('2027-06-29-18', 'done', lastDaily);
+    await insertRun('backfill-2027-06', 'done', new Date('2027-06-30T20:00:00Z')); // newer, but a backfill
+    const { runId } = (await startRun(db, 'cron', SLOT))!;
+    expect((await sinceForRun(db, runId)).toISOString()).toBe(lastDaily.toISOString());
+  });
 });
 
 describe('collectIfEnded', () => {

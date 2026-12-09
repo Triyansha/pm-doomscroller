@@ -4,7 +4,7 @@ import { eq, sql } from 'drizzle-orm';
 import { costLedger, items, pdfJobs, sources, stories } from '../../server/db/schema';
 import type { Db } from '../../server/db/client';
 import type { LlmResult } from '../../server/llm';
-import { batchCustomId, MAX_DB_FAILURES, MONTHLY_CAP_NOTE, PDF_PUBLISHER, PdfJobDbError, resumeJobs, stepJob, stepOrigin, tryStepJob, type JobMeta, type PdfJobCtx } from '../../server/pdf/job';
+import { batchCustomId, kickStep, MAX_DB_FAILURES, MONTHLY_CAP_NOTE, PDF_PUBLISHER, PdfJobDbError, resumeJobs, stepJob, stepOrigin, tryStepJob, type JobMeta, type PdfJobCtx } from '../../server/pdf/job';
 import { fileRouteFor } from '../../server/pdf/intake';
 import { safeErr } from '../../server/pdf/safe-err';
 import { triageUser } from '../../server/pipeline/triage';
@@ -412,6 +412,29 @@ describe('/api/pdf routes', () => {
     expect(states).toEqual(['reading', 'writing', 'checking', 'ready']);
     const [st] = await db.select().from(stories);
     expect(st!.json.private).toBe(true);
+  });
+
+  it('a re-trigger answered with a non-2xx status is logged with the status and no secret', async () => {
+    vi.stubEnv('VERCEL_AUTOMATION_BYPASS_SECRET', 'bypass-secret-abc');
+    const errs = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const fetcher = (async () => new Response('denied', { status: 401 })) as unknown as typeof fetch;
+      expect(kickStep({ fetcher, waitUntil: (p) => { waits.push(p); }, sleep: async () => {} }, 'https://app.test', jobId)).toBe(true);
+      await settle();
+      const lines = errs.mock.calls.map((c) => c.map(String).join(' '));
+      expect(lines.some((l) => l.includes(jobId) && l.includes('401'))).toBe(true);
+      for (const l of lines) {
+        expect(l).not.toContain(CRON);
+        expect(l).not.toContain('bypass-secret-abc');
+      }
+      errs.mockClear();
+      const ok = (async () => new Response('{}', { status: 200 })) as unknown as typeof fetch;
+      kickStep({ fetcher: ok, waitUntil: (p) => { waits.push(p); }, sleep: async () => {} }, 'https://app.test', jobId);
+      await settle();
+      expect(errs).not.toHaveBeenCalled();
+    } finally {
+      errs.mockRestore();
+    }
   });
 
   it('the re-trigger goes to APP_ORIGIN, then VERCEL_URL, then the request origin', () => {

@@ -558,6 +558,8 @@ export function kickStep(
       if (delayMs) await o.sleep(delayMs);
       const r = await o.fetcher(`${origin}/api/pdf/jobs/${jobId}/step`, { method: 'POST', headers });
       await r.text().catch(() => '');
+      // Status only: never the headers (bearer, bypass secret) or the body.
+      if (!r.ok) console.error(`pdf job ${jobId}: re-trigger answered HTTP ${r.status}; the app's poll or the cron will step it`);
     })().catch((e: unknown) => console.error(`pdf job ${jobId}: re-trigger failed: ${safeErr(e)}`)),
   );
   return true;

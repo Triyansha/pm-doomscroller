@@ -53,6 +53,7 @@ import {
   buildStoryRequest, CHARS_PER_TOKEN, generatorVersion, parseTriage, prefixChars, prepareGeneration, sourceTextOf, type GenerationItem,
 } from './generate.js';
 import { persistCandidate, writeStoryRow } from './publish.js';
+import { applyFixes, autoFix, buildRepairRequest, repairTargets } from './repair.js';
 
 export const MAX_TOKENS_CAP = 20_000;
 export const MAX_TOKENS_GROWTH = 1.5;
@@ -93,8 +94,10 @@ export function validateResult(entry: Pick<BatchEntry, 'result' | 'error'> | und
   if (r.stopReason === 'refusal')
     return failed({}, [{ rule: 'no-tool-call', text: `the model declined to write this story (${r.stopDetail ?? 'refusal'}); keep to the source's facts and the guide` }]);
   if (r.toolInput === undefined) return failed({}, [{ rule: 'no-tool-call', text: `no complete emit_story call (stop reason: ${r.stopReason})` }]);
-  const p = parseStory(r.toolInput);
-  if (!p.ok) return failed(r.toolInput, p.issues.map((text) => ({ rule: 'schema', text })));
+  // free deterministic fixes (an unlisted icon, a middle-dot string) before parse and lint (repair.ts)
+  const input = autoFix(r.toolInput);
+  const p = parseStory(input);
+  if (!p.ok) return failed(input, p.issues.map((text) => ({ rule: 'schema', text })));
   const { url, publisher, date, title, embedPolicy } = v.source;
   const story: Story = {
     ...p.story,
@@ -174,9 +177,15 @@ export async function publishedIds(db: Db): Promise<Set<string>> {
   return new Set(rows.map((r) => r.id).filter(Boolean));
 }
 
-type Shared = LibraryGrounding & { known: Set<string>; publisher: Map<string, string> };
+export type Shared = LibraryGrounding & { known: Set<string>; publisher: Map<string, string> };
 
-function validationCtx(item: ItemRow, s: Shared): ValidationCtx {
+/** Grounding shared by every story of one pass: library URLs, published ids, publisher names. */
+export async function sharedGrounding(db: Db): Promise<Shared> {
+  const publisher = new Map((await db.select({ id: sources.id, name: sources.name }).from(sources)).map((r) => [r.id, r.name]));
+  return { ...(await libraryGrounding(db)), known: await publishedIds(db), publisher };
+}
+
+export function validationCtx(item: ItemRow, s: Shared): ValidationCtx {
   return {
     sourceText: sourceTextOf(item),
     ...allowedUrlsFor([item.url, ...urlsIn(item.text), ...urlsIn(item.excerpt)], s),
@@ -199,7 +208,8 @@ async function discard(db: Db, runId: string, itemId: string, json: unknown, rep
   });
 }
 
-type RetryItem = { model: GenerationItem['model']; maxTokens: number; generatorVersion: string };
+/** mode 'repair': the request returned replacement slides for the stored draft (repair.ts); absent: a whole rewrite. */
+type RetryItem = { model: GenerationItem['model']; maxTokens: number; generatorVersion: string; mode?: 'repair' };
 export type RetryState = { submittingAt?: string; batchId?: string; items?: Record<string, RetryItem> };
 type RunState = { batchId: string | null; startedAt: Date; gen: Record<string, GenerationItem>; retry: RetryState };
 
@@ -254,7 +264,7 @@ async function collectBatchInto(ctx: RunCtx, out: CollectCounts): Promise<Collec
   const rowsNow = async () =>
     new Map(
       (await db
-        .select({ itemId: stories.itemId, status: stories.status, attempts: stories.attempts, lintReport: stories.lintReport })
+        .select({ itemId: stories.itemId, status: stories.status, attempts: stories.attempts, lintReport: stories.lintReport, json: stories.json })
         .from(stories)
         .where(and(eq(stories.runId, ctx.runId), inArray(stories.itemId, ids))))
         .map((r) => [r.itemId!, r]),
@@ -320,7 +330,11 @@ async function collectBatchInto(ctx: RunCtx, out: CollectCounts): Promise<Collec
     const results = new Map(entries.map((e) => [e.customId, e]));
     for (const id of waiting) {
       const r = inBatch[id]!;
-      await settle(itemRows.get(id)!, results.get(retryCustomId(id)), 2, r.model, r.generatorVersion);
+      let entry = results.get(retryCustomId(id));
+      // a repair returns replacement slides: swap them into the stored draft, then validate as usual
+      if (r.mode === 'repair' && entry?.result?.toolInput !== undefined && entry.result.stopReason !== 'max_tokens')
+        entry = { ...entry, result: { ...entry.result, toolInput: applyFixes(rows.get(id)!.json, entry.result.toolInput) } };
+      await settle(itemRows.get(id)!, entry, 2, r.model, r.generatorVersion);
     }
     return out;
   }
@@ -354,10 +368,19 @@ async function collectBatchInto(ctx: RunCtx, out: CollectCounts): Promise<Collec
       out.discarded++;
       continue;
     }
+    const gv = generatorVersion(g.model, prep.system.version, prep.guideV);
+    // Slide-level repair when every error points at a slide; otherwise a whole rewrite (repair.ts).
+    const targets = repairTargets(rows.get(id)!.json, report);
+    if (targets) {
+      const req = buildRepairRequest(await buildStoryRequest(db, prep, item, triage, g.model, g.maxTokens), rows.get(id)!.json, report, targets);
+      reqs.push({ customId: retryCustomId(id), params: req });
+      retryItems[id] = { model: g.model, maxTokens: req.maxTokens, generatorVersion: gv, mode: 'repair' };
+      continue;
+    }
     const maxTokens = retryMaxTokens(g.maxTokens, report);
     const req = await buildStoryRequest(db, prep, item, triage, g.model, maxTokens);
     reqs.push({ customId: retryCustomId(id), params: { ...req, user: withReport(req.user, report) } });
-    retryItems[id] = { model: g.model, maxTokens, generatorVersion: generatorVersion(g.model, prep.system.version, prep.guideV) };
+    retryItems[id] = { model: g.model, maxTokens, generatorVersion: gv };
   }
   // Per-run hard cap (TD §9) on the retry batch too: worst case of the retry requests plus what the run
   // has spent; the lowest-ranked drafts (the end of the run's order) are given up as lint_failed until it fits.

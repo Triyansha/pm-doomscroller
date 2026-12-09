@@ -210,6 +210,31 @@ describe('collectBatch', () => {
     expect((await itemOf(a)).status).toBe('storied');
   });
 
+  it('a draft whose errors sit on slides is repaired slide by slide, then passes (repair.ts)', async () => {
+    const a = await addItem();
+    script[a] = res(bad());
+    expect(await collectingStep(ctx)).toBe('collecting');
+    const req = retryBatches()[0]![1][0]!.params;
+    expect(req.tool?.name).toBe('emit_slide_fixes');
+    expect(req.maxTokens).toBeLessThan(10000);
+    expect(req.user).toContain('<failing_slides>');
+    const first = valid().slides[0]!;
+    retryAnswer(a, res({ fixes: [{ slideId: first.id, slide: first }] }));
+    llm.batchStatus = async () => 'ended';
+    expect(await collectingStep(ctx)).toBe('done');
+    const s = (await storyOf(a))!;
+    expect(s).toMatchObject({ status: 'pending_audit', attempts: 2 });
+    expect(((s.json as Story).slides[0] as { h: string }).h).not.toContain('🚀');
+  });
+  it('an unlisted icon is fixed for free on the first pass, without a retry', async () => {
+    const a = await addItem();
+    const s = valid() as unknown as { slides: { icon?: string }[] };
+    s.slides[2]!.icon = 'filter';
+    script[a] = res(s);
+    expect(await collectingStep(ctx)).toBe('done');
+    expect(retryBatches()).toHaveLength(0);
+    expect((await storyOf(a))!.status).toBe('pending_audit');
+  });
   it('second failure is lint_failed and never in /api/feed', async () => {
     const a = await addItem();
     script[a] = res(bad());

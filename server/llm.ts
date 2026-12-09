@@ -144,9 +144,12 @@ export function anthropicLlm(apiKey: string): Llm {
       return { ...toResult(msg, p.tool?.name), usage, webUrls };
     },
     async submitBatch(reqs) {
-      const b = await client.messages.batches.create({
-        requests: reqs.map((r) => ({ custom_id: r.customId, params: toParams(r.params) })),
-      });
+      // maxRetries 0: an SDK auto-retry after a timeout or 5xx could create a second paid batch
+      // (the first may exist anyway); callers fail the submit instead and never resubmit blindly.
+      const b = await client.messages.batches.create(
+        { requests: reqs.map((r) => ({ custom_id: r.customId, params: toParams(r.params) })) },
+        { maxRetries: 0 },
+      );
       for (const r of reqs) batchTools.set(`${b.id}:${r.customId}`, r.params.tool?.name);
       return b.id;
     },

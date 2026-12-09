@@ -136,6 +136,12 @@ describe('anthropicLlm', () => {
     expect(p.output_config).toEqual({ effort: 'medium' });
   });
 
+  it('a batch submit is never auto-retried by the SDK (maxRetries 0: a retry could create a second paid batch)', async () => {
+    bCreate.mockResolvedValue({ id: 'b1' });
+    await anthropicLlm('k').submitBatch([{ customId: 'c1', params: { ...req, model: MODEL_SONNET, webSearch: undefined } }]);
+    expect(bCreate.mock.lastCall![1]).toEqual({ maxRetries: 0 });
+  });
+
   it('finds the tool_use block among (empty) thinking blocks', async () => {
     create.mockResolvedValue({
       ...message,

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { List, Plus, Flame, Coins, Funnel, X } from '@phosphor-icons/react';
 import { StoryView, type StoryNav } from './components/StoryView';
+import { FeedbackButton, FeedbackSheet } from './components/Feedback';
 import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, SubmitSheet } from './components/Sheets';
 import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
@@ -16,6 +17,7 @@ import { scrollBehavior } from './motion';
 import type { Story } from './types';
 
 type Overlay =
+  | { k: 'feedback' }
   | { k: 'company'; slug: string }
   | { k: 'reader'; story: Story }
   | { k: 'submit' }
@@ -185,6 +187,17 @@ export default function App({ stories, offline = false, audit = false, stale }: 
   const lv = levelOf(s.xp);
   const streak = s.streak;
   const close = useCallback(() => setOverlay(null), []);
+  // Feedback is saved with where the owner was: the story and slide on screen.
+  const activeStory = visible.find((x) => x.id === active);
+  const slideIndex = activeStory ? s.slidePos[activeStory.id] || 0 : undefined;
+  const feedbackContext = {
+    screen: filter ? `feed:${filter}` : 'feed',
+    storyId: activeStory?.id,
+    slideId: activeStory && slideIndex !== undefined ? activeStory.slides[slideIndex]?.id : undefined,
+    slideIndex,
+    theme: activeStory?.theme,
+  };
+
 
   return (
     <div className="app">
@@ -245,6 +258,9 @@ export default function App({ stories, offline = false, audit = false, stale }: 
         </div>
       </main>
 
+      {/* sits under every sheet (z-index), so the story's own self-check sheet covers it too */}
+      <FeedbackButton hidden={!!overlay} onOpen={() => setOverlay({ k: 'feedback' })} />
+
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className={`toast${t.big ? ' big' : ''}`}>
@@ -258,6 +274,7 @@ export default function App({ stories, offline = false, audit = false, stale }: 
       {overlay?.k === 'keys' && <ShortcutSheet onClose={close} />}
       {overlay?.k === 'submit' && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
       {overlay?.k === 'cost' && <CostSheet onClose={close} />}
+      {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={close} />}
       {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} />}
       {overlay?.k === 'companies' && (
         <CompaniesMenu filter={filter} setFilter={setFilter} onOpen={(slug) => setOverlay({ k: 'company', slug })} onClose={close} />

@@ -49,6 +49,8 @@ const TABLE: [string, string, string, Record<string, string>][] = [
   ['GET', '/api/reader', '/api/reader', {}],
   ['GET', `/api/runs/${JOB}`, '/api/runs/:id', { id: JOB }],
   ['POST', '/api/submit', '/api/submit', {}],
+  ['GET', '/api/feedback', '/api/feedback', {}],
+  ['POST', '/api/feedback', '/api/feedback', {}],
   ['GET', '/api/submissions', '/api/submissions', {}],
   ['GET', '/api/audit/pending', '/api/audit/pending', {}],
   ['POST', '/api/audit/result', '/api/audit/result', {}],

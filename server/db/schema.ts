@@ -222,3 +222,14 @@ export const pdfJobs = pgTable(
     uniqueIndex('pdf_jobs_active_hash_uq').on(t.fileHash).where(sql`${t.status} NOT IN ('ready','failed')`),
   ],
 );
+
+/** In-app feedback notes from the floating feedback button (owner request 2026-12-09). */
+export const feedback = pgTable('feedback', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  text: text('text').notNull(),
+  /** Where the owner was: { screen, storyId, slideId, slideIndex, theme } — all optional. */
+  context: jsonb('context'),
+  /** new | triaged | shipped | declined (docs/backlog.md tracks the decision). */
+  status: text('status').notNull().default('new'),
+  createdAt: ts('created_at').notNull().defaultNow(),
+});

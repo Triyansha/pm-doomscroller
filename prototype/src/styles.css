@@ -527,9 +527,23 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
   .story-nav { right: calc(50% - 320px - 50px); }
 }
 
+/* floating feedback button (owner request 2026-12-09): small, half see-through, bobbing gently
+   bottom-left (the story arrows are bottom-right), above the slide footer */
+.fb-fab { position: fixed; left: 10px; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 15; /* under sheets (20) and company pages (18) */ width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; font-size: 22px; line-height: 1; background: color-mix(in oklch, var(--paper-2, var(--chrome-2)) 88%, transparent); border: 1px solid var(--rule, var(--chrome-rule)); box-shadow: 0 2px 10px rgb(0 0 0 / 0.16); opacity: 0.85; animation: fb-bob 3.2s ease-in-out infinite; transition: opacity 0.15s, transform 0.15s var(--ease); }
+.fb-fab:hover, .fb-fab:focus-visible { opacity: 1; }
+.fb-fab:active { transform: scale(0.9); }
+@keyframes fb-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.fb-form { display: flex; flex-direction: column; gap: 10px; }
+.fb-text { width: 100%; min-height: 120px; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--chrome-rule); background: var(--chrome); color: inherit; font: inherit; font-size: 16px; line-height: 1.45; }
+.fb-text:focus { outline: none; border-color: var(--signal); }
+.fb-actions { display: flex; justify-content: flex-end; }
+.fb-err { color: var(--bad); font-size: 13px; margin: 0; }
+.fb-done { font-size: 16px; margin: 12px 0; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .edge-flow { display: none; }
+  .fb-fab { animation: none; }
   .toast { animation: none; } /* its keyframes end invisible; the store removes it on a timer */
   .edge-line { stroke-dashoffset: 0; }
 }

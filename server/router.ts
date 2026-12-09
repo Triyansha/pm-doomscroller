@@ -39,6 +39,7 @@ export const ROUTES: Route[] = [
   { pattern: '/api/run', methods: ['GET'], load: () => import('./routes/run.js') },
   { pattern: '/api/runs/:id', methods: ['GET'], load: () => import('./routes/runs.js') },
   { pattern: '/api/submit', methods: ['POST'], load: () => import('./routes/submit.js') },
+  { pattern: '/api/feedback', methods: ['GET', 'POST'], load: () => import('./routes/feedback.js') },
   { pattern: '/api/submissions', methods: ['GET'], load: () => import('./routes/submissions.js') },
   { pattern: '/api/audit/pending', methods: ['GET'], load: () => import('./routes/audit/pending.js') },
   { pattern: '/api/audit/result', methods: ['POST'], load: () => import('./routes/audit/result.js') },

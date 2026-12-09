@@ -414,11 +414,13 @@ export async function collectingStep(ctx: RunCtx): Promise<RunStatus> {
     .select({ status: stories.status, attempts: stories.attempts })
     .from(stories)
     .where(and(eq(stories.runId, ctx.runId), inArray(stories.itemId, ids)));
-  const done = rows.filter((r) => r.status === 'pending_audit' || r.status === 'lint_failed');
+  // Past lint is handled: the audit worker may already have moved a passed story on to published,
+  // audit_failed or retired before this tick (a run once waited forever on that race).
+  const done = rows.filter((r) => r.status !== 'draft');
   const known = (await ctx.db.select({ id: items.id }).from(items).where(inArray(items.id, ids))).length;
   if (done.length < known) return 'collecting';
-  const passed = done.filter((r) => r.status === 'pending_audit').length;
+  const passed = done.filter((r) => r.status !== 'lint_failed').length;
   const retried = done.filter((r) => r.attempts >= 2).length;
-  await ctx.log(`collect: ${passed} passed, ${done.length - passed} lint_failed, ${retried} retried; ${passed} pending audit`);
+  await ctx.log(`collect: ${passed} passed, ${done.length - passed} lint_failed, ${retried} retried`);
   return 'done';
 }

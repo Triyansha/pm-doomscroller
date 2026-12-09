@@ -377,6 +377,18 @@ describe('collectingStep', () => {
     expect(await collectingStep(ctx)).toBe('done');
     expect((await runRow()).log).toMatch(/collect: 1 passed/);
   });
+  it('stories the audit already published or failed still count as handled (stuck-run bug 2026-12-09)', async () => {
+    const a = await addItem();
+    const b = await addItem();
+    script[a] = res(valid());
+    script[b] = res(valid());
+    expect(await collectingStep(ctx)).toBe('done');
+    // the audit worker moved both on before the run's last collect tick
+    const [sa, sb] = await db.select({ id: stories.id }).from(stories).where(eq(stories.runId, runId));
+    await db.update(stories).set({ status: 'published' }).where(eq(stories.id, sa!.id));
+    await db.update(stories).set({ status: 'audit_failed' }).where(eq(stories.id, sb!.id));
+    expect(await collectingStep(ctx)).toBe('done');
+  });
   it('a failed results download stays in collecting and retries next tick', async () => {
     const a = await addItem();
     script[a] = res(valid());

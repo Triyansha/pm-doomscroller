@@ -3,7 +3,8 @@ import { MODEL_HAIKU, MODEL_SONNET } from '../shared/pricing.js';
 export type BudgetDecision = {
   forecast: number;
   level: 0 | 1 | 2 | 3;
-  stories: 5 | 3 | 0;
+  /** 5 / 3 / 0 for the twice-daily run; the backfill (tools/backfill.ts) sets its own N. */
+  stories: number;
   tenSlideModel: typeof MODEL_SONNET | typeof MODEL_HAIKU;
   generate: boolean;
   reason: string;

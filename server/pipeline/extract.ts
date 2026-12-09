@@ -25,6 +25,7 @@ import { MIN_FINGERPRINT_WORDS, TEXT_TTL_MS, refingerprintItem } from './dedupe.
 import { platformOf } from './platform.js';
 import { robotsAllows } from './robots.js';
 import { triagePending } from './triage.js';
+import { inWindow, type ItemWindow } from './window.js';
 import { checkEmbedPolicy, EMBED_RECHECK_MS } from './embed-policy.js';
 
 export { platformOf, type Platform } from './platform.js';
@@ -215,7 +216,7 @@ export const REJECT_REASONS: Record<NoTextReason, string> = {
 };
 
 /** Pending: not yet extracted (extract_mode null) and still `new` (duplicates are never extracted). */
-const pending = and(isNull(items.extractMode), eq(items.status, 'new'));
+const pendingFor = (w?: ItemWindow) => and(isNull(items.extractMode), eq(items.status, 'new'), w ? inWindow(w) : undefined);
 
 /** Runs `fn` over `xs` with at most `n` in flight; results keep the input order. */
 async function pool<T, R>(xs: T[], n: number, fn: (x: T) => Promise<R>): Promise<R[]> {
@@ -290,7 +291,8 @@ async function apply(ctx: RunCtx, item: Item, r: ExtractResult): Promise<void> {
  * concurrency-safe); a failed write is logged and doesn't stop the chunk. Safe to repeat: a
  * written item is no longer pending.
  */
-export async function extractPending(ctx: RunCtx, deps: ExtractDeps = {}): Promise<{ done: number; remaining: number }> {
+export async function extractPending(ctx: RunCtx, deps: ExtractDeps = {}, window?: ItemWindow): Promise<{ done: number; remaining: number }> {
+  const pending = pendingFor(window);
   const rows = await ctx.db
     .select({ item: items, source: sources })
     .from(items)

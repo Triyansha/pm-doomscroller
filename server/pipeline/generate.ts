@@ -46,6 +46,7 @@ import { medianRunCost, remainingRuns } from '../forecast.js';
 import { SCHEMA_VERSION, storyJsonSchema } from '../../shared/schema.js';
 import { buildSystemPrompt, buildUserMessage, lengthPlan, MAX_RELATED, readGuideVersion, STORY_TOOL, type PromptItem, type RelatedCandidate } from './prompt.js';
 import { selectItems } from './select.js';
+import { inWindow, type ItemWindow } from './window.js';
 import { StoredTriageSchema, type StoredTriage } from './triage.js';
 
 export { STORY_TOOL };
@@ -140,6 +141,45 @@ export async function decideForRun(ctx: RunCtx): Promise<{ decision: BudgetDecis
     `(mtd ${usd(mtd)}, estimates l0 ${usd(estimates.l0)} / l1 ${usd(estimates.l1)} / l2 ${usd(estimates.l2)} over ${cands.length} candidates, ` +
     `${left} runs left x median ${usd(median)}): ${decision.reason}`;
   return { decision, note };
+}
+
+/**
+ * The backfill's budget decision for one chunk (tools/backfill.ts). The same guard as decideForRun
+ * (decideBudget over the month's spend, the remaining slots and their median), with the chunk's own
+ * story count: N is the largest count whose N most expensive candidates still fit `perRunCap`, never
+ * more than `quota`. The estimate is passed as every level's estimate, so the guard never degrades
+ * the model: it either allows N Sonnet stories or generates nothing (monthly cap).
+ */
+export async function decideForBackfill(
+  ctx: RunCtx, o: { window: ItemWindow; quota: number; perRunCap: number },
+): Promise<{ decision: BudgetDecision; note: string; n: number }> {
+  const { byId, slugs } = await sourceInfo(ctx.db);
+  const systemChars = prefixChars(buildSystemPrompt('.', slugs).text);
+  const rows = await ctx.db.select().from(items).where(and(eq(items.status, 'triaged'), inWindow(o.window)));
+  const costs: number[] = [];
+  for (const r of rows) {
+    const t = parseTriage(r.triage);
+    if (!t) continue;
+    const c: EstimateCand = { length: t.length, userChars: buildUserMessage(promptItem(r, byId.get(r.sourceId)), t, []).length + RELATED_ALLOWANCE };
+    costs.push(itemCost(MODEL_SONNET, c, systemChars));
+  }
+  costs.sort((a, b) => b - a);
+  let n = 0;
+  let est = 0;
+  while (n < Math.min(o.quota, costs.length) && est + costs[n]! <= o.perRunCap) est += costs[n++]!;
+  const mtd = await monthToDate(ctx.db, ctx.now);
+  const left = remainingRuns(ctx.now);
+  const median = await medianRunCost(ctx.db, ctx.runId);
+  const d = decideBudget({ mtd, estimates: { l0: est, l1: est, l2: est }, remainingRuns: left, medianRunCost: median, perRunCap: o.perRunCap });
+  const usd = (x: number) => `$${x.toFixed(2)}`;
+  const generate = d.generate && n > 0;
+  const decision: BudgetDecision = generate
+    ? { ...d, stories: n }
+    : { ...d, generate: false, stories: 0, level: 3, reason: d.generate ? 'no generation: no triaged candidates in the window, or none fits the per-run cap' : d.reason };
+  const note =
+    `backfill budget: ${generate ? `${n} stories` : 'no generation'} (quota ${o.quota}, ${costs.length} candidates, worst case ${usd(est)} vs per-run cap ${usd(o.perRunCap)}; ` +
+    `mtd ${usd(mtd)}, ${left} runs left x median ${usd(median)}, forecast ${usd(d.forecast)}): ${decision.reason}`;
+  return { decision, note, n };
 }
 
 // ---------- generation ----------

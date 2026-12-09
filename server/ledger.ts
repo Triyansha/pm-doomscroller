@@ -1,4 +1,4 @@
-import { and, gte, lt, sql } from 'drizzle-orm';
+import { and, eq, gte, lt, sql } from 'drizzle-orm';
 import type { Db } from './db/client.js';
 import { costLedger } from './db/schema.js';
 import { PRICE_VERSION, priceUsage, type ModelId, type Usage } from '../shared/pricing.js';
@@ -63,6 +63,15 @@ export async function monthToDate(db: Db, now: Date): Promise<number> {
     .from(costLedger)
     .where(and(gte(costLedger.at, start), lt(costLedger.at, next)));
   return Number(rows[0]?.total ?? 0);
+}
+
+/** Total USD recorded for one run so far. */
+export async function runCost(db: Db, runId: string): Promise<number> {
+  const [r] = await db
+    .select({ total: sql<number>`coalesce(sum(${costLedger.usd}), 0)::float8` })
+    .from(costLedger)
+    .where(eq(costLedger.runId, runId));
+  return Number(r?.total ?? 0);
 }
 
 /** USD per ledger kind in the LA calendar month containing `now`; kinds with no rows are absent. */

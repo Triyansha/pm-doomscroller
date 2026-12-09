@@ -266,7 +266,7 @@ async function collectBatchInto(ctx: RunCtx, out: CollectCounts): Promise<Collec
     const v = validateResult(entry, validationCtx(item, shared));
     await db.transaction(async (tx) => {
       const r = entry?.result;
-      if (r) await recordUsage(tx, { runId: ctx.runId, model, kind: attempt === 1 ? 'story' : 'retry', batch: true, usage: r.usage, requestId: r.requestId });
+      if (r) await recordUsage(tx, { runId: ctx.runId, model, kind: ctx.ledgerKind ?? (attempt === 1 ? 'story' : 'retry'), batch: true, usage: r.usage, requestId: r.requestId });
       const meta = { runId: ctx.runId, generatorVersion: gv };
       if (v.ok) await persistCandidate(tx, item, v.story, v.report, attempt, meta);
       else if (attempt === 1) await writeStoryRow(tx, item.id, v.json, { status: 'draft', report: v.report, attempts: 1, ...meta });

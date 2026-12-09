@@ -10,6 +10,7 @@ import type { Llm } from './llm.js';
 import type { LookupFn } from './http.js';
 import { laSlot } from '../shared/schedule.js';
 import { zeroCounts } from './counts.js';
+import type { LedgerKind } from './ledger.js';
 export { bumpCounts } from './counts.js';
 import { fetchStep } from './pipeline/fetch.js';
 import { triageStep } from './pipeline/extract.js';
@@ -37,6 +38,8 @@ export type RunCtx = {
   log: (line: string) => Promise<void>;
   /** DNS resolver for safeFetch's address checks (server/http.ts); tests inject a fake. Default: the system resolver. */
   lookup?: LookupFn;
+  /** Overrides the ledger kind of every API call the run's steps record (the backfill tags all its spend `backfill`). */
+  ledgerKind?: LedgerKind;
   /** Keeps fire-and-forget work (the audit dispatch) alive after the response (Vercel); absent → awaited inline. */
   waitUntil?: (p: Promise<unknown>) => void;
 };

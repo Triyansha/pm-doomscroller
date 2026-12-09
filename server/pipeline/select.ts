@@ -16,6 +16,7 @@ import { items, stories, submissions } from '../db/schema.js';
 import type { BudgetDecision } from '../budget.js';
 import type { RunCtx } from '../run.js';
 import { bumpCounts } from '../counts.js';
+import { inWindow, type ItemWindow } from './window.js';
 import { StoredTriageSchema, totalScore, type StoredTriage } from './triage.js';
 
 export const MAX_PER_SUBJECT = 2;
@@ -25,7 +26,8 @@ export const SUBMISSION_MIN = 10;
 
 type Cand = { id: string; total: number; score: number; subjects: string[]; submission: boolean; at: number };
 
-export async function selectItems(ctx: RunCtx, decision: BudgetDecision): Promise<string[]> {
+/** `opts.window`: only items published in it are eligible (the backfill, one chunk at a time). */
+export async function selectItems(ctx: RunCtx, decision: BudgetDecision, opts: { window?: ItemWindow } = {}): Promise<string[]> {
   if (!decision.generate || decision.stories <= 0) return [];
   const { db } = ctx;
 
@@ -60,7 +62,7 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision): Promis
   };
 
   const rows = await db.select({ id: items.id, triage: items.triage, publishedAt: items.publishedAt, fetchedAt: items.fetchedAt })
-    .from(items).where(eq(items.status, 'triaged'));
+    .from(items).where(and(eq(items.status, 'triaged'), opts.window ? inWindow(opts.window) : undefined));
   const cands = rows.map(toCand).filter((c): c is Cand => !!c).sort(rank);
 
   const used = new Map<string, number>();

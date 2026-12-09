@@ -25,7 +25,9 @@ import { zodToJsonSchema } from 'zod-to-json-schema';
 import { items, sources } from '../db/schema.js';
 import { fenceSource } from './fence.js';
 import { recordUsage } from '../ledger.js';
+import type { LlmRequest, LlmResult } from '../llm.js';
 import type { RunCtx } from '../run.js';
+import { inWindow, type ItemWindow } from './window.js';
 import { bumpCounts } from '../counts.js';
 import { CompetencySchema } from '../../shared/schema.js';
 import { MODEL_HAIKU } from '../../shared/pricing.js';
@@ -130,20 +132,31 @@ export function triageUser(item: Item, publisher: string): string {
 
 const failure = (runId: string, attempts: number, why: string) => ({ failed: why.slice(0, 300), attempts, failedRun: runId });
 
-async function triageOne(ctx: RunCtx, item: Item, publisher: string, system: string, slugs: Set<string>): Promise<void> {
+/** The emit_triage request for one item (standard call, or one entry of the backfill's triage batch). */
+export const triageRequest = (item: Item, publisher: string, system: string): LlmRequest => ({
+  model: MODEL_HAIKU,
+  system: [{ text: system, cache: true }],
+  user: triageUser(item, publisher),
+  maxTokens: TRIAGE_MAX_TOKENS,
+  tool: { name: TRIAGE_TOOL, inputSchema: triageInputSchema() },
+});
+
+/**
+ * Records one triage answer: the ledger row (the run's ledgerKind, else `triage`) and the item's
+ * status/triage. `answer` is the model's result, or { error } for a failed call. Never throws for a
+ * bad answer: it stores the failure (the retry policy in the header).
+ */
+export async function applyTriage(
+  ctx: RunCtx, item: Item, answer: LlmResult | { error: string }, slugs: Set<string>, batch: boolean,
+): Promise<void> {
   const prior = (item.triage as { attempts?: number } | null)?.attempts ?? 0;
   const set = async (status: string, triage: unknown) => {
     await ctx.db.update(items).set({ status, triage }).where(eq(items.id, item.id));
   };
   try {
-    const res = await ctx.llm.create({
-      model: MODEL_HAIKU,
-      system: [{ text: system, cache: true }],
-      user: triageUser(item, publisher),
-      maxTokens: TRIAGE_MAX_TOKENS,
-      tool: { name: TRIAGE_TOOL, inputSchema: triageInputSchema() },
-    });
-    await recordUsage(ctx.db, { runId: ctx.runId, model: MODEL_HAIKU, kind: 'triage', batch: false, usage: res.usage, requestId: res.requestId });
+    if ('error' in answer) return await set('triage_failed', failure(ctx.runId, prior + 1, answer.error));
+    const res = answer;
+    await recordUsage(ctx.db, { runId: ctx.runId, model: MODEL_HAIKU, kind: ctx.ledgerKind ?? 'triage', batch, usage: res.usage, requestId: res.requestId });
     if (res.toolInput === undefined) return await set('triage_failed', failure(ctx.runId, prior + 1, `no tool output (stop: ${res.stopReason})`));
     const parsed = TriageSchema.safeParse(res.toolInput);
     if (!parsed.success) return await set('triage_failed', failure(ctx.runId, prior + 1, parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')));
@@ -161,20 +174,33 @@ async function triageOne(ctx: RunCtx, item: Item, publisher: string, system: str
   }
 }
 
-/** Triages the given items (6 at a time). Returns how many were handled. Never throws for one item's failure. */
-export async function triageItems(ctx: RunCtx, list: Item[]): Promise<number> {
-  if (!list.length) return 0;
+async function triageOne(ctx: RunCtx, item: Item, publisher: string, system: string, slugs: Set<string>): Promise<void> {
+  let answer: LlmResult | { error: string };
+  try {
+    answer = await ctx.llm.create(triageRequest(item, publisher, system));
+  } catch (e) {
+    answer = { error: e instanceof Error ? e.message : String(e) };
+  }
+  await applyTriage(ctx, item, answer, slugs, false);
+}
+
+/** The system prompt and the source names and company slugs triage needs (read once per call). */
+export async function triageContext(ctx: RunCtx): Promise<{ system: string; names: Map<string, string>; slugs: Set<string> }> {
   const srcRows = await ctx.db.select({ id: sources.id, name: sources.name, companySlug: sources.companySlug }).from(sources);
   const names = new Map(srcRows.map((s) => [s.id, s.name]));
   const slugList = [...new Set(srcRows.map((s) => s.companySlug).filter((s): s is string => !!s))].sort();
-  let system: string;
   try {
-    system = systemText(slugList);
+    return { system: systemText(slugList), names, slugs: new Set(slugList) };
   } catch (e) {
     await ctx.log(`triage: ${e instanceof Error ? e.message : String(e)}`);
     throw e;
   }
-  const slugs = new Set(slugList);
+}
+
+/** Triages the given items (6 at a time). Returns how many were handled. Never throws for one item's failure. */
+export async function triageItems(ctx: RunCtx, list: Item[]): Promise<number> {
+  if (!list.length) return 0;
+  const { system, names, slugs } = await triageContext(ctx);
   let next = 0;
   const worker = async () => {
     while (next < list.length) {
@@ -187,8 +213,9 @@ export async function triageItems(ctx: RunCtx, list: Item[]): Promise<number> {
 }
 
 /** Items waiting for triage: extracted and new, or failed once in an earlier run. */
-const pendingWhere = (runId: string) =>
+export const pendingWhere = (runId: string, window?: ItemWindow) =>
   and(
+    window ? inWindow(window) : undefined,
     isNotNull(items.extractMode),
     or(
       eq(items.status, 'new'),
@@ -201,10 +228,10 @@ const pendingWhere = (runId: string) =>
   );
 
 /** One chunk of triage for the `triaging` step. `remaining` counts items still pending afterwards. */
-export async function triagePending(ctx: RunCtx): Promise<{ done: number; remaining: number }> {
-  const batch = await ctx.db.select().from(items).where(pendingWhere(ctx.runId)).orderBy(asc(items.fetchedAt)).limit(TRIAGE_ITEMS_PER_STEP);
+export async function triagePending(ctx: RunCtx, window?: ItemWindow): Promise<{ done: number; remaining: number }> {
+  const batch = await ctx.db.select().from(items).where(pendingWhere(ctx.runId, window)).orderBy(asc(items.fetchedAt)).limit(TRIAGE_ITEMS_PER_STEP);
   const done = await triageItems(ctx, batch);
-  const [r] = await ctx.db.select({ n: sql<number>`count(*)::int` }).from(items).where(pendingWhere(ctx.runId));
+  const [r] = await ctx.db.select({ n: sql<number>`count(*)::int` }).from(items).where(pendingWhere(ctx.runId, window));
   if (done) {
     await bumpCounts(ctx, { triaged: done });
     await ctx.log(`triage: ${done} items`);

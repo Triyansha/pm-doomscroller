@@ -53,8 +53,8 @@ type FetchCounts = {
   fetchCursor: string | null;
 };
 
-type Source = typeof sources.$inferSelect;
-type FeedOutcome =
+export type Source = typeof sources.$inferSelect;
+export type FeedOutcome =
   | { source: Source; kind: 'not_modified' }
   | { source: Source; kind: 'ok'; feed: Parser.Output<Record<string, unknown>>; etag: string | null; lastModified: string | null }
   | { source: Source; kind: 'failed'; reason: string }
@@ -151,7 +151,8 @@ async function withTimeout<T>(ms: number, work: (signal: AbortSignal) => Promise
   }
 }
 
-async function fetchFeed(ctx: RunCtx, source: Source, timeoutMs: number): Promise<FeedOutcome> {
+/** One feed GET (conditional on the source's ETag), parsed. Needs only the fetcher and resolver, so a read-only estimate can use it. */
+export async function fetchFeed(ctx: Pick<RunCtx, 'fetcher' | 'lookup'>, source: Source, timeoutMs: number): Promise<FeedOutcome> {
   if (isForbiddenFeed(source.feedUrl!)) return { source, kind: 'refused', reason: REFUSED_REASON };
   try {
     return await withTimeout(timeoutMs, async (signal) => {
@@ -215,7 +216,7 @@ type FeedItem = Parser.Item & Record<string, unknown>;
 const str = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() ? v : undefined);
 
 /** Candidate rows for a feed's items published inside the window (undated items are kept). */
-function candidates(ctx: RunCtx, source: Source, feed: Parser.Output<Record<string, unknown>>, since: Date): ItemCandidate[] {
+export function candidates(ctx: Pick<RunCtx, 'now'>, source: Source, feed: Parser.Output<Record<string, unknown>>, since: Date): ItemCandidate[] {
   const out: ItemCandidate[] = [];
   for (const it of feed.items as FeedItem[]) {
     const url = str(it.link) ?? (str(it.guid)?.startsWith('http') ? it.guid : undefined);

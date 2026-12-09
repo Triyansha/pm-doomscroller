@@ -1,6 +1,6 @@
 // The month forecast inputs (TD section 9), shared by the run's budget guard (pipeline/generate.ts)
 // and the cost sheet (routes/cost.ts).
-import { desc, eq, ne, sql } from 'drizzle-orm';
+import { and, desc, eq, ne, notLike, sql } from 'drizzle-orm';
 import type { Db } from './db/client.js';
 import { costLedger, runs } from './db/schema.js';
 import { laParts, nextRunAt } from '../shared/schedule.js';
@@ -24,7 +24,8 @@ export async function medianRunCost(db: Db, runId?: string): Promise<number> {
     .select({ usd: sql<number>`sum(${costLedger.usd})::float8` })
     .from(costLedger)
     .innerJoin(runs, eq(runs.id, costLedger.runId))
-    .where(runId ? ne(costLedger.runId, runId) : undefined)
+    // Backfill sub-runs (run_key backfill-…) are one-off and not slot-sized: they must not move the per-slot median.
+    .where(and(notLike(runs.runKey, 'backfill-%'), runId ? ne(costLedger.runId, runId) : undefined))
     .groupBy(costLedger.runId, runs.startedAt)
     .orderBy(desc(runs.startedAt))
     .limit(MEDIAN_RUNS);

@@ -139,6 +139,19 @@ describe('staleBanner', () => {
     expect(await staleBanner(db, new Date('2027-07-01T17:01:00Z'))).toBeUndefined();
   });
 
+  it('backfill runs do not count: only backfill runs is still a fresh deploy (quiet)', async () => {
+    await insertRun('backfill-2027-06', '2027-07-01T05:00:00Z');
+    expect(await staleBanner(db, new Date('2027-07-01T17:01:00Z'))).toBeUndefined();
+  });
+
+  it('a backfill story published after the slot does not mark the slot published or the last good run', async () => {
+    await insertRun('2027-06-30-18', '2027-07-01T01:00:00Z');
+    await publish('y', '2027-07-01T01:30:00Z'); // yesterday 18:30 LA, a daily story
+    const [bf] = await db.insert(runs).values({ runKey: 'backfill-2027-06', trigger: 'manual', status: 'done', startedAt: new Date('2027-07-01T05:00:00Z') }).returning();
+    await db.insert(stories).values({ json: story('bf'), status: 'published', publishedAt: new Date('2027-07-01T16:00:00Z'), runId: bf!.id });
+    expect(await staleBanner(db, new Date('2027-07-01T17:01:00Z'))).toBe("The 8 a.m. run hasn't finished. Last good run: yesterday 6 p.m.");
+  });
+
   it('says so when nothing has ever published', async () => {
     await insertRun('2027-07-01-08', '2027-07-01T15:00:00Z');
     expect(await staleBanner(db, new Date('2027-07-01T17:01:00Z'))).toBe("The 8 a.m. run hasn't finished. Last good run: none yet.");

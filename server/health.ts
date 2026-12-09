@@ -4,11 +4,14 @@
 // at least one story has published_at at or after that slot's start. We read stories, not runs.counts:
 // a story is the thing the owner sees, and it also covers the audit finishing long after the run is done.
 // If it is not published the banner shows, whether the run failed, is still going, or never existed
-// (crons off: that is what the banner is for). The one exception is a database with zero runs ever
-// (a fresh deploy), which stays quiet.
-import { and, count, eq, gte, max } from 'drizzle-orm';
+// (crons off: that is what the banner is for). The one exception is a database with zero daily runs
+// ever (a fresh deploy, even one that already ran the backfill), which stays quiet. Backfill runs
+// (run_key backfill-…) and their stories never count: a backfill story published by the audit says
+// nothing about whether the daily slot ran.
+import { and, count, eq, gte, isNull, like, max, notInArray, notLike, or } from 'drizzle-orm';
 import type { Db } from './db/client.js';
 import { runs, stories } from './db/schema.js';
+import { BACKFILL_KEY_PREFIX } from './run.js';
 import { laParts, laSlot } from '../shared/schedule.js';
 
 export const STALE_AFTER_MS = 2 * 3_600_000;
@@ -35,12 +38,14 @@ function dayLabel(slot: Date, now: Date): string {
 }
 
 export async function staleBanner(db: Db, now: Date): Promise<string | undefined> {
-  const [{ n } = { n: 0 }] = await db.select({ n: count() }).from(runs);
+  const [{ n } = { n: 0 }] = await db.select({ n: count() }).from(runs).where(notLike(runs.runKey, `${BACKFILL_KEY_PREFIX}%`));
   if (!n) return undefined;
   const slot = slotAtOrBefore(new Date(now.getTime() - STALE_AFTER_MS));
-  const [fresh] = await db.select({ id: stories.id }).from(stories).where(and(eq(stories.status, 'published'), gte(stories.publishedAt, slot))).limit(1);
+  const backfillRuns = db.select({ id: runs.id }).from(runs).where(like(runs.runKey, `${BACKFILL_KEY_PREFIX}%`));
+  const live = and(eq(stories.status, 'published'), or(isNull(stories.runId), notInArray(stories.runId, backfillRuns)));
+  const [fresh] = await db.select({ id: stories.id }).from(stories).where(and(live, gte(stories.publishedAt, slot))).limit(1);
   if (fresh) return undefined;
-  const [last] = await db.select({ at: max(stories.publishedAt) }).from(stories).where(eq(stories.status, 'published'));
+  const [last] = await db.select({ at: max(stories.publishedAt) }).from(stories).where(live);
   const good = last?.at ? slotAtOrBefore(last.at) : null;
   return `The ${clock(slot)} run hasn't finished. Last good run: ${good ? `${dayLabel(good, now)} ${clock(good)}` : 'none yet.'}`;
 }

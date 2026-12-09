@@ -88,4 +88,18 @@ describe('GET /api/cost', () => {
     const { body } = await get();
     expect(body.lastRunNote).toBe('Last run: wrote 3 stories instead of 5 (budget guard).');
   });
+
+  it('the runs list and the last-run note ignore backfill runs, even newer ones', async () => {
+    await tenRuns();
+    await db.insert(costLedger).values(row(10, 'hosting', '2026-12-02T10:00:00Z'));
+    await db.update(runs).set({ budget: { forecast: 99, level: 1, stories: 3, tenSlideModel: MODEL_SONNET, generate: true, reason: 'x' } }).where(eq(runs.runKey, 'nov-9'));
+    await db.insert(runs).values({
+      runKey: 'backfill-2026-01', trigger: 'manual', status: 'done', startedAt: new Date('2026-12-06T15:00:00Z'),
+      budget: { forecast: 99, level: 2, stories: 0, tenSlideModel: MODEL_SONNET, generate: false, reason: 'backfill' },
+    });
+    const { body } = await get();
+    expect(body.runs.map((r) => r.runKey)).not.toContain('backfill-2026-01');
+    expect(body.runs[0]).toMatchObject({ runKey: 'nov-9' });
+    expect(body.lastRunNote).toBe('Last run: wrote 3 stories instead of 5 (budget guard).');
+  });
 });

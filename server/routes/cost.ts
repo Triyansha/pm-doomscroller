@@ -3,16 +3,17 @@
 //   mtd       spend in the LA calendar month
 //   forecast  mtd + remainingRuns x median of the last 10 runs (the same inputs as decideBudget)
 //   byLine    month-to-date USD per ledger kind
-//   runs      the last 10 runs, newest first, with their ledger total and published count
+//   runs      the last 10 daily runs (no backfill runs), newest first, with their ledger total and published count
 //   nextRunPlan  only when forecast > cap: a level-free sentence (the real level is decided at run time)
 //   lastRunNote  with it, the latest run's stored budget decision in plain words (history, not a promise)
-import { desc, eq, sql } from 'drizzle-orm';
+import { desc, eq, notLike, sql } from 'drizzle-orm';
 import { requireOwner } from '../auth.js';
 import { MONTHLY_CAP, type BudgetDecision } from '../budget.js';
 import { costLedger, runs } from '../db/schema.js';
 import { medianRunCost, remainingRuns, MEDIAN_RUNS } from '../forecast.js';
 import { json, withDeps, type Deps } from '../http.js';
 import { monthByKind, monthToDate } from '../ledger.js';
+import { BACKFILL_KEY_PREFIX } from '../run.js';
 import { COST_LINES, type CostPayload } from '../../shared/cost.js';
 
 export const OVER_CAP_PLAN =
@@ -52,6 +53,8 @@ export function makeCost(d: Partial<Deps> = {}) {
       })
       .from(runs)
       .leftJoin(costLedger, eq(costLedger.runId, runs.id))
+      // Daily runs only: backfill sub-runs are one-off (their spend still shows in byLine as `backfill`).
+      .where(notLike(runs.runKey, `${BACKFILL_KEY_PREFIX}%`))
       .groupBy(runs.id, runs.budget)
       .orderBy(desc(runs.startedAt))
       .limit(MEDIAN_RUNS);

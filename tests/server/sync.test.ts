@@ -10,6 +10,7 @@ import { materialize, type UserEvent, type UserState } from '../../shared/events
 import { localToEvents } from '../../prototype/src/sync';
 import type { AppState } from '../../prototype/src/store';
 import { makeTestDb } from '../helpers/db';
+import { loadStories } from '../../server/state';
 import type { Db } from '../../server/db/client';
 
 const KEY = 'test-owner-key-0123456789';
@@ -157,6 +158,27 @@ describe('GET /api/state and /api/export', () => {
     expect(body.events).toEqual([batch[1], batch[0]]);
     const denied = await makeExport(deps())(new Request('https://app.test/api/export'));
     expect(denied.status).toBe(401);
+  });
+});
+
+describe('loadStories', () => {
+  it('selects only the story facts materialize needs, and the folded state is unchanged against full stories', async () => {
+    const facts = await loadStories(db);
+    const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
+    expect([...facts].sort(byId)).toEqual(
+      STORIES.map((s) => ({ id: s.id, subjects: s.subjects, competencies: s.competencies, slides: s.slides.map((x) => ({ id: x.id })) })).sort(byId),
+    );
+    // A log that finishes a story (every slide done), bookmarks, calls and dwells.
+    const events: UserEvent[] = [
+      ev('seen', at(0), { storyId: story.id }),
+      ev('bookmark', at(1), { storyId: story.id, payload: { on: true } }),
+      ...story.slides.map((x, i) => ev('slide_done', at(2 + i), { storyId: story.id, slideId: x.id, payload: { idx: i } })),
+      ev('call', at(90), { storyId: story.id, slideId: story.slides[1].id, payload: { pick: 0, correct: true } }),
+      ev('dwell', at(91), { storyId: story.id, payload: { ms: 60_000 } }),
+    ];
+    const full = materialize(events, { tz: TZ, now: NOW, stories: STORIES });
+    expect(Object.keys(full.finished)).toEqual([story.id]);
+    expect(materialize(events, { tz: TZ, now: NOW, stories: facts })).toEqual(full);
   });
 });
 

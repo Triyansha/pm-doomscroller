@@ -34,3 +34,22 @@ describe('hasUnlockMarker', () => {
     expect(hasUnlockMarker('pmds_unlocked=10')).toBe(false);
   });
 });
+
+describe('fetchFeed timeout', () => {
+  it('the first feed load allows 20 s (headers and body); timeline keeps 5 s', async () => {
+    const { vi } = await import('vitest');
+    const { fetchFeed, fetchTimeline } = await import('../../prototype/src/api');
+    const timeout = vi.spyOn(AbortSignal, 'timeout');
+    const fetchStub = vi.fn(async () => new Response('{}', { status: 500 }));
+    vi.stubGlobal('fetch', fetchStub);
+    try {
+      await fetchFeed();
+      expect(timeout).toHaveBeenLastCalledWith(20_000);
+      await fetchTimeline('exa');
+      expect(timeout).toHaveBeenLastCalledWith(5_000);
+    } finally {
+      vi.unstubAllGlobals();
+      timeout.mockRestore();
+    }
+  });
+});

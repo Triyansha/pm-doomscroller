@@ -38,8 +38,14 @@ export type FeedResult =
   | { kind: 'locked' } // 401: no owner cookie on this browser
   | { kind: 'failed' }; // network error, timeout, 5xx, empty, or no api/ behind this server (vite dev)
 
+/**
+ * The first feed load's budget. AbortSignal.timeout covers the body too, and the feed body grows
+ * with every published story, so a slow phone link needs far longer than the other calls' 5 s.
+ */
+export const FEED_TIMEOUT_MS = 20_000;
+
 /** GET /api/feed. Never throws; what to show on failure is gateDecision's call (gate.ts). */
-export async function fetchFeed(timeoutMs = 5000): Promise<FeedResult> {
+export async function fetchFeed(timeoutMs = FEED_TIMEOUT_MS): Promise<FeedResult> {
   try {
     const r = await fetch('/api/feed', { credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs) });
     if (r.status === 401) return { kind: 'locked' };

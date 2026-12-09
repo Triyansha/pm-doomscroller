@@ -1,8 +1,8 @@
 // The server side of sync: store user events, fold them into UserState, cache it in user_state.
 // The event log is the truth; user_state is a cache any later fold can rebuild.
-import { asc, eq } from 'drizzle-orm';
+import { asc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { materialize, type UserEvent, type UserState } from '../shared/events.js';
+import { materialize, type StoryFacts, type UserEvent, type UserState } from '../shared/events.js';
 import type { Db } from './db/client.js';
 import { stories, userEvents, userState } from './db/schema.js';
 
@@ -70,10 +70,26 @@ export async function loadEvents(db: Db, userId: string): Promise<UserEvent[]> {
   });
 }
 
-/** Every story row (any status: progress on a later-retired story still counts). */
-export async function loadStories(db: Db) {
-  const rows = await db.select({ json: stories.json }).from(stories);
-  return rows.map((r) => r.json);
+/**
+ * Every story row (any status: progress on a later-retired story still counts), as only the facts
+ * materialize() and weeklyMetrics() read. Runs on every POST /api/events, GET /api/state and
+ * GET /api/metrics, so it never selects the full story JSON.
+ */
+export async function loadStories(db: Db): Promise<StoryFacts[]> {
+  const rows = await db
+    .select({
+      id: sql<string>`${stories.json}->>'id'`,
+      subjects: sql<StoryFacts['subjects'] | null>`${stories.json}->'subjects'`,
+      competencies: sql<StoryFacts['competencies'] | null>`${stories.json}->'competencies'`,
+      slideIds: sql<string[] | null>`jsonb_path_query_array(${stories.json}, '$.slides[*].id')`,
+    })
+    .from(stories);
+  return rows.map((r) => ({
+    id: r.id,
+    subjects: r.subjects ?? [],
+    competencies: r.competencies ?? [],
+    slides: (r.slideIds ?? []).map((id) => ({ id })),
+  }));
 }
 
 export async function computeState(db: Db, userId: string, now: Date): Promise<UserState> {

@@ -61,10 +61,16 @@ export type UserState = {
 
 export type SelfCheck = { explain: boolean; alternative: boolean; evidence: boolean; mindChange: boolean; ts: string };
 
+/**
+ * The story fields materialize() reads: id, subjects, competencies and the slide ids. A full Story
+ * satisfies it; the server loads only these (server/state.ts loadStories) instead of every story's JSON.
+ */
+export type StoryFacts = Pick<Story, 'id' | 'subjects' | 'competencies'> & { slides: Pick<Story['slides'][number], 'id'>[] };
+
 export type MaterializeOpts = {
   tz: string;
   now: Date;
-  stories: Pick<Story, 'id' | 'subjects' | 'competencies' | 'slides'>[];
+  stories: StoryFacts[];
   // Start from this state instead of a blank one: the client folds its unsent outbox onto the last
   // state the server returned. Exact when every event is newer than base.lastEventTs and none is
   // already in base (the outbox guarantees both, barring clock skew between devices); the server

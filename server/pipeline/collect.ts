@@ -340,7 +340,11 @@ async function collectBatchInto(ctx: RunCtx, out: CollectCounts): Promise<Collec
   const prep = await prepareGeneration(db);
   const reqs: { customId: string; params: LlmRequest }[] = [];
   const retryItems: Record<string, RetryItem> = {};
-  for (const id of drafts) {
+  // Best-ranked first (selected_rank ascending, unranked last), so the cap loop below pops the
+  // lowest-ranked draft first.
+  const rankOf = (id: string) => itemRows.get(id)!.selectedRank ?? Number.POSITIVE_INFINITY;
+  const byRank = [...drafts].sort((x, y) => rankOf(x) - rankOf(y) || (x < y ? -1 : x > y ? 1 : 0));
+  for (const id of byRank) {
     const item = itemRows.get(id)!;
     const g = gen[id]!;
     const triage = parseTriage(item.triage);

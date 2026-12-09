@@ -8,6 +8,9 @@ import { collectBatch, collectingStep, MAX_REPORT_LINE_CHARS, MAX_TOKENS_CAP, re
 import { persistCandidate, themeFor, THEME_SLUGS, uniqueStoryId } from '../../server/pipeline/publish';
 import type { LlmRequest, LlmResult } from '../../server/llm';
 import { makeFeed } from '../../server/routes/feed';
+import { runCost } from '../../server/ledger';
+import { requestWorstCase } from '../../server/pipeline/generate';
+import { PER_RUN_CAP } from '../../server/budget';
 import { MODEL_SONNET, priceUsage, type Usage } from '../../shared/pricing';
 import type { Story } from '../../shared/schema';
 import { makeTestDb } from '../helpers/db';
@@ -106,6 +109,32 @@ describe('collectBatch', () => {
     expect(retryBatches()).toHaveLength(0);
     expect((await storyOf(a))!.status).toBe('lint_failed');
     expect(JSON.stringify((await storyOf(b))!.lintReport)).toContain('retry-cap');
+  });
+  it('a partial retry-cap drop gives up the lowest-ranked draft first (selected_rank, not insertion order)', async () => {
+    // Probe: three identical failing drafts with no spend, to price one retry request's worst case.
+    for (let i = 0; i < 3; i++) script[await addItem({ maxTokens: 10000 })] = res(bad());
+    expect(await collectBatch(ctx)).toMatchObject({ retried: 3 });
+    const probeReqs = retryBatches()[0]![1];
+    const w = Math.max(...probeReqs.map((r) => requestWorstCase(r.params, { batch: true })));
+    const phaseA = await runCost(db, runId);
+    // The real run: room for two retries, not three. Inserted a, b, c; ranked a 3rd, b 1st, c 2nd.
+    const [r1] = await db.insert(runs).values({ runKey: `r-${++n}`, trigger: 'manual', status: 'collecting', startedAt: NOW, batchId: 'b1' }).returning();
+    runId = r1!.id;
+    ctx = makeRunCtx({ db, llm, fetcher: fetch, runId, now: NOW });
+    const a = await addItem({ maxTokens: 10000 });
+    const b = await addItem({ maxTokens: 10000 });
+    const c = await addItem({ maxTokens: 10000 });
+    for (const [id, rank] of [[a, 3], [b, 1], [c, 2]] as const) {
+      script[id] = res(bad());
+      await db.update(items).set({ selectedRank: rank }).where(eq(items.id, id));
+    }
+    const extra = PER_RUN_CAP - phaseA - 2.5 * w;
+    await db.insert(costLedger).values({ runId, provider: 'anthropic', model: MODEL_SONNET, kind: 'story', batch: true, usd: extra.toFixed(4) });
+    expect(await collectBatch(ctx)).toEqual({ passed: 0, retried: 2, discarded: 1 });
+    expect((await storyOf(a))!.status).toBe('lint_failed');
+    expect(JSON.stringify((await storyOf(a))!.lintReport)).toContain('retry-cap');
+    const sent = retryBatches()[1]![1].map((r) => r.customId).sort();
+    expect(sent).toEqual([retryCustomId(b), retryCustomId(c)].sort());
   });
   it('a refusal is a failure: retried with the category in the report, Sonnet retry asks for medium effort', async () => {
     const a = await addItem({ maxTokens: 10000 });

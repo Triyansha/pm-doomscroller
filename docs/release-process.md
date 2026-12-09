@@ -15,7 +15,8 @@ New stories from the 8 a.m. / 6 p.m. runs, the backfill and story repairs are da
    - prints what changed and puts the preview unlock link on the clipboard.
 3. **Owner reviews** at https://pm-doomscroller-git-build-v1-triya2.vercel.app on the phone (sign in to
    Vercel if asked), and leaves notes with the 🐣 button or in chat. Claude fixes them and repeats step 2.
-4. **Owner ships: `! npm run ship -- <commit>`** with the commit `npm run preview` printed. Refuses if
+4. **Owner approves in chat** ("looks good, ship it"); Claude then runs `npm run ship -- <commit>` with the
+   commit `npm run preview` printed. Claude never ships a build the owner has not approved. Refuses if
    `build/v1` moved since that commit, or if any check above fails. Then it:
    - fast-forwards `main` (which Vercel publishes),
    - smoke-tests the live app, and asks Vercel to roll back to the previous release if that fails,
@@ -26,8 +27,8 @@ uploading a PDF) is real. That is why migrations must only add.
 
 ## Permissions
 
-- Claude may push `build/v1` (`Bash(git push origin build/v1)` allow rule).
-- Only the owner publishes: remove any allow rule for `git push origin build/v1:main`, and ship with
-  `! npm run ship -- <commit>`.
+- Claude may push `build/v1`, and may publish `build/v1:main` through `npm run ship` (owner decision
+  2026-12-09: the allow rule for `git push origin build/v1:main` stays), but only after the owner
+  approves that exact preview build in chat.
 - Emergency (the live app is broken and a review would take too long): Claude asks in chat, says what
   breaks and what the fix is, and the owner decides whether to ship without a preview review.

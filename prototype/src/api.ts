@@ -7,12 +7,12 @@
 // stories (fetchPrivateStories).
 import type { Story } from './types';
 import type { WeeklyMetrics } from '../../shared/metrics';
+import type { CostPayload } from '../../shared/cost';
 import type { PdfJobStatus, PdfJobView } from '../../shared/pdf-job';
 import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../shared/pdf-upload';
 
 export type JobState = PdfJobStatus;
 export type Job = PdfJobView;
-export interface LedgerRow { cat: string; usd: number; run?: string; note: string; real?: boolean }
 
 /** A non-2xx answer from the server (so the server was reached). */
 export class ApiError extends Error {
@@ -109,8 +109,23 @@ export interface ReaderPayload {
 }
 export const fetchReader = (sourceUrl: string) => j<ReaderPayload>(`/api/reader?url=${encodeURIComponent(sourceUrl)}`);
 
-/** The cost sheet's real rows. TODO(Task 31): read the cost ledger from the cloud API. */
-export const fetchLedger = async (): Promise<LedgerRow[]> => [];
+/** GET /api/cost: month-to-date spend, forecast, spend by line and recent runs, all from the ledger. Null when unreachable. */
+export async function fetchCost(): Promise<CostPayload | null> {
+  try {
+    return await j<CostPayload>('/api/cost');
+  } catch {
+    return null;
+  }
+}
+
+/** GET /api/runs/:id: one run's log, discarded stories (with their rules) and budget decision. */
+export interface RunDetail {
+  run: { id: string; runKey: string; status: string; counts: Record<string, number> };
+  log: string;
+  discarded: { itemId: string | null; storyId: string | null; status: string; rules: string[] }[];
+  budget: { level: number; stories: number; forecast: number; generate: boolean; reason: string } | null;
+}
+export const fetchRunDetail = (id: string) => j<RunDetail>(`/api/runs/${encodeURIComponent(id)}`);
 
 export const listJobs = () => j<{ jobs: Job[] }>('/api/pdf').then((r) => r.jobs.filter(Boolean));
 export const retryJob = (hash: string) => j<{ job: Job }>(`/api/pdf/${hash}/retry`, { method: 'POST' });

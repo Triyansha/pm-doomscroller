@@ -49,14 +49,29 @@ function laMonthStart(y: number, m: number): Date {
   throw new Error(`Cannot resolve LA month start for ${y}-${m}`);
 }
 
+/** [start, next start) of the LA calendar month containing `now`. */
+export function monthBounds(now: Date): { start: Date; next: Date } {
+  const { y, m } = laParts(now);
+  return { start: laMonthStart(y, m), next: laMonthStart(m === 12 ? y + 1 : y, m === 12 ? 1 : m + 1) };
+}
+
 /** Total USD spent in the LA calendar month containing `now`. */
 export async function monthToDate(db: Db, now: Date): Promise<number> {
-  const { y, m } = laParts(now);
-  const start = laMonthStart(y, m);
-  const next = laMonthStart(m === 12 ? y + 1 : y, m === 12 ? 1 : m + 1);
+  const { start, next } = monthBounds(now);
   const rows = await db
     .select({ total: sql<number>`coalesce(sum(${costLedger.usd}), 0)::float8` })
     .from(costLedger)
     .where(and(gte(costLedger.at, start), lt(costLedger.at, next)));
   return Number(rows[0]?.total ?? 0);
+}
+
+/** USD per ledger kind in the LA calendar month containing `now`; kinds with no rows are absent. */
+export async function monthByKind(db: Db, now: Date): Promise<Record<string, number>> {
+  const { start, next } = monthBounds(now);
+  const rows = await db
+    .select({ kind: costLedger.kind, total: sql<number>`sum(${costLedger.usd})::float8` })
+    .from(costLedger)
+    .where(and(gte(costLedger.at, start), lt(costLedger.at, next)))
+    .groupBy(costLedger.kind);
+  return Object.fromEntries(rows.map((r) => [r.kind, Number(r.total)]));
 }

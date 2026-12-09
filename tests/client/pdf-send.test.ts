@@ -2,7 +2,7 @@
 // first leg of the Blob client upload; a 409 (shared/pdf-upload.ts) means "skip the upload and
 // send the metadata". The intake no longer takes the file inline (no fileBase64).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError, deletePdf, fetchLedger, fetchPrivateStories, sendPdf, type BlobPut } from '../../prototype/src/api';
+import { ApiError, deletePdf, fetchCost, fetchPrivateStories, sendPdf, type BlobPut } from '../../prototype/src/api';
 import { PDF_UPLOAD_CONFLICT } from '../../shared/pdf-upload';
 
 const HASH = 'ab'.repeat(32);
@@ -124,9 +124,12 @@ describe('fetchPrivateStories (PDF stories arrive through /api/feed)', () => {
   });
 });
 
-describe('fetchLedger (Task 31)', () => {
-  it('makes no call and returns no rows (the old /api/ledger is gone)', async () => {
-    expect(await fetchLedger()).toEqual([]);
-    expect(calls).toHaveLength(0);
+describe('fetchCost (Task 31)', () => {
+  it('reads /api/cost, and is null when the server is unreachable', async () => {
+    const body = { mtd: 1, forecast: 2, cap: 100, byLine: {}, runs: [] };
+    answers.push(() => json(body));
+    expect(await fetchCost()).toEqual(body);
+    expect(calls[0]).toMatchObject({ url: '/api/cost', method: 'GET' });
+    expect(await fetchCost()).toBeNull(); // no answer queued: fetch throws
   });
 });

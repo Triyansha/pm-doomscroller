@@ -42,7 +42,7 @@ import { monthToDate } from '../ledger.js';
 import type { LlmRequest } from '../llm.js';
 import type { RunCtx, RunStatus } from '../run.js';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage, supportsEffort, type ModelId } from '../../shared/pricing.js';
-import { laParts, nextRunAt } from '../../shared/schedule.js';
+import { medianRunCost, remainingRuns } from '../forecast.js';
 import { SCHEMA_VERSION, storyJsonSchema } from '../../shared/schema.js';
 import { buildSystemPrompt, buildUserMessage, lengthPlan, MAX_RELATED, readGuideVersion, STORY_TOOL, type PromptItem, type RelatedCandidate } from './prompt.js';
 import { selectItems } from './select.js';
@@ -53,7 +53,6 @@ export { STORY_TOOL };
 export const CHARS_PER_TOKEN = 3.5;
 /** Room for up to 10 related candidates in the estimate (about 150 chars each). */
 export const RELATED_ALLOWANCE = 1_500;
-export const MEDIAN_RUNS = 10;
 
 const PAYWALL: Record<string, 'free' | 'partial' | 'paid'> = { none: 'free', partial: 'partial', full: 'paid' };
 
@@ -82,33 +81,6 @@ export function estimateLevels(cands: EstimateCand[], systemChars: number): { l0
   const sonnet = cands.map((c) => itemCost(MODEL_SONNET, c, systemChars));
   const l2 = cands.map((c) => itemCost(c.length === 10 ? MODEL_HAIKU : MODEL_SONNET, c, systemChars));
   return { l0: top([...sonnet], 5), l1: top([...sonnet], 3), l2: top(l2, 3) };
-}
-
-/** 08:00 and 18:00 LA slots still to come in the LA month of `now`, strictly after `now`. */
-export function remainingRuns(now: Date): number {
-  const { year, month } = laParts(now);
-  let n = 0;
-  for (let t = new Date(nextRunAt(now)); ; t = new Date(nextRunAt(t))) {
-    const p = laParts(t);
-    if (p.year !== year || p.month !== month) return n;
-    n++;
-  }
-}
-
-/** Median total USD per run over the last MEDIAN_RUNS runs with ledger rows (excluding `runId`); 0 without history. */
-export async function medianRunCost(db: Db, runId: string): Promise<number> {
-  const rows = await db
-    .select({ usd: sql<number>`sum(${costLedger.usd})::float8` })
-    .from(costLedger)
-    .innerJoin(runs, eq(runs.id, costLedger.runId))
-    .where(ne(costLedger.runId, runId))
-    .groupBy(costLedger.runId, runs.startedAt)
-    .orderBy(desc(runs.startedAt))
-    .limit(MEDIAN_RUNS);
-  const v = rows.map((r) => Number(r.usd)).sort((a, b) => a - b);
-  if (!v.length) return 0;
-  const mid = Math.floor(v.length / 2);
-  return v.length % 2 ? v[mid]! : (v[mid - 1]! + v[mid]!) / 2;
 }
 
 export const parseTriage = (raw: unknown): StoredTriage | null => {
@@ -351,3 +323,6 @@ export async function selectingStep(ctx: RunCtx): Promise<RunStatus> {
   }
   return 'submitted';
 }
+
+// Task 31 moved these to server/forecast.ts (shared with GET /api/cost); re-exported for existing callers.
+export { MEDIAN_RUNS, medianRunCost, remainingRuns } from '../forecast.js';

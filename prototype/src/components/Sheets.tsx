@@ -20,7 +20,7 @@ import {
 import { parsePdf } from '../pdf';
 import { failureReason, rejectionMessage, sendErrorMessage } from '../pdf-reasons';
 import { sourceHref } from '../source-url';
-import { listJobs, retryJob, sendPdf, deletePdf, fetchReader, ApiError, type ReaderPayload, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow, fetchMetrics } from '../api';
+import { listJobs, retryJob, sendPdf, deletePdf, fetchReader, ApiError, type ReaderPayload, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchCost, fetchRunDetail, type RunDetail, fetchMetrics } from '../api';
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
@@ -31,7 +31,7 @@ import { BADGES, COMPETENCY_BADGE_AT } from '../../../shared/rules';
 import type { WeeklyMetrics } from '../../../shared/metrics';
 import { isOfflineSubmit, onFlushed, pending } from '../sync';
 import { nextRunLabel } from '../../../shared/schedule';
-import { COST_LEDGER, BUDGET } from '../data/cost';
+import type { CostPayload, CostLine } from '../../../shared/cost';
 import { SKILL_LABEL } from '../data/skills';
 
 const STEPS: { key: JobState; label: string }[] = [
@@ -579,61 +579,126 @@ export function ShortcutSheet({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function CostSheet({ onClose }: { onClose: () => void }) {
-  const [real, setReal] = useState<LedgerRow[]>([]);
+const LINE_LABEL: Record<CostLine, string> = {
+  story: 'Story writing',
+  triage: 'Triage and scoring',
+  retry: 'Retries',
+  pdf: 'PDF stories',
+  backfill: 'Backfill',
+  hosting: 'Hosting',
+};
+
+function RunDetailView({ id, runKey, onBack }: { id: string; runKey: string; onBack: () => void }) {
+  const [d, setD] = useState<RunDetail | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    fetchLedger().then(setReal);
+    fetchRunDetail(id).then(setD, () => setFailed(true));
+  }, [id]);
+  return (
+    <div className="run-detail">
+      <button className="chip" onClick={onBack}>Back to the spend</button>
+      <h3 className="sh3">Run {runKey}</h3>
+      {failed && <p className="cost-fore">Could not load this run.</p>}
+      {!d && !failed && <p className="cost-fore">Loading.</p>}
+      {d && (
+        <>
+          <p className="cost-fore">
+            {d.run.status}, ${Number(d.run.counts.usd ?? 0).toFixed(2)} spent, {d.run.counts.published ?? 0} published
+          </p>
+          <h4 className="sh3">Budget decision</h4>
+          <p className="cost-fore">
+            {d.budget ? `Level ${d.budget.level}, ${d.budget.stories} stories. ${d.budget.reason}` : 'No decision recorded yet.'}
+          </p>
+          <h4 className="sh3">Discarded stories</h4>
+          {d.discarded.length === 0 ? (
+            <p className="cost-fore">None.</p>
+          ) : (
+            <ul className="log">
+              {d.discarded.map((x, i) => (
+                <li key={x.storyId ?? i}>
+                  <span className="log-st">{x.status.replace('_', ' ')}</span>
+                  <span className="log-url">{x.rules.join(', ') || 'no rule recorded'}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <h4 className="sh3">Log</h4>
+          <pre className="run-log">{d.log || 'Empty.'}</pre>
+        </>
+      )}
+    </div>
+  );
+}
+
+export function CostSheet({ onClose }: { onClose: () => void }) {
+  const [cost, setCost] = useState<CostPayload | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [open, setOpen] = useState<{ id: string; runKey: string } | null>(null);
+  useEffect(() => {
+    fetchCost().then((c) => (c ? setCost(c) : setFailed(true)));
   }, []);
-  const rows: LedgerRow[] = [...real, ...COST_LEDGER];
-  const total = rows.reduce((a, r) => a + r.usd, 0);
-  const byCat = rows.reduce<Record<string, number>>((a, r) => ((a[r.cat] = (a[r.cat] || 0) + r.usd), a), {});
-  const day = new Date().getDate();
-  const dim = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
-  const forecast = (total / Math.max(day, 1)) * dim;
-  const pct = Math.min(1, total / BUDGET);
+  if (!cost) {
+    return (
+      <Sheet title="This month's spend" onClose={onClose}>
+        <p className="cost-fore">{failed ? 'Could not load the spend.' : 'Loading.'}</p>
+      </Sheet>
+    );
+  }
+  const pct = Math.min(1, cost.mtd / cost.cap);
   return (
     <Sheet title="This month's spend" onClose={onClose}>
-      <div className="cost-top">
-        <div className="cost-num">
-          <span>${total.toFixed(2)}</span>
-          <small>of ${BUDGET} budget</small>
-        </div>
-        <div className="meter" role="meter" aria-valuemin={0} aria-valuemax={BUDGET} aria-valuenow={+total.toFixed(2)} aria-label="Monthly spend against budget">
-          <span style={{ transform: `scaleX(${pct})` }} />
-          <i style={{ left: `${Math.min(100, (forecast / BUDGET) * 100)}%` }} title="Forecast" />
-        </div>
-        <p className="cost-fore">
-          Forecast for the month: <strong>${forecast.toFixed(2)}</strong>
-          {forecast > BUDGET ? ' (over budget: the next run drops to the cheaper model)' : ''}
-        </p>
-      </div>
-      <table className="cost-table">
-        <thead>
-          <tr>
-            <th>Line</th>
-            <th className="num">Month to date</th>
-          </tr>
-        </thead>
-        <tbody>
-          {Object.entries(byCat).map(([k, v]) => (
-            <tr key={k}>
-              <td>{k}</td>
-              <td className="num">${v.toFixed(2)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <h3 className="sh3">Recent runs</h3>
-      <ul className="log">
-        {rows.filter((r) => r.run).slice(0, 8).map((r, i) => (
-          <li key={i}>
-            <span className="log-st">{r.run}</span>
-            <span className="log-url">{r.real ? 'Real: ' : ''}{r.note}</span>
-            <span className="num">${r.usd.toFixed(2)}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="sim-note">Rows marked Real are your PDF stories, costed by Claude Code at API prices. The rest are simulated. The full build writes one ledger row per API call (tokens × published price) and per hosting invoice, so this sheet shows real spend.</p>
+      {open ? (
+        <RunDetailView id={open.id} runKey={open.runKey} onBack={() => setOpen(null)} />
+      ) : (
+        <>
+          <div className="cost-top">
+            <div className="cost-num">
+              <span>${cost.mtd.toFixed(2)}</span>
+              <small>of ${cost.cap} budget</small>
+            </div>
+            <div className="meter" role="meter" aria-valuemin={0} aria-valuemax={cost.cap} aria-valuenow={+cost.mtd.toFixed(2)} aria-label="Monthly spend against budget">
+              <span style={{ transform: `scaleX(${pct})` }} />
+              <i style={{ left: `${Math.min(100, (cost.forecast / cost.cap) * 100)}%` }} title="Forecast" />
+            </div>
+            <p className="cost-fore">
+              Forecast for the month: <strong>${cost.forecast.toFixed(2)}</strong>
+              {cost.nextRunPlan ? `. ${cost.nextRunPlan}.` : ''}
+            </p>
+          </div>
+          <table className="cost-table">
+            <thead>
+              <tr>
+                <th>Line</th>
+                <th className="num">Month to date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(Object.keys(LINE_LABEL) as CostLine[]).map((k) => (
+                <tr key={k}>
+                  <td>{LINE_LABEL[k]}</td>
+                  <td className="num">${cost.byLine[k].toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h3 className="sh3">Recent runs</h3>
+          {cost.runs.length === 0 ? (
+            <p className="cost-fore">No runs yet.</p>
+          ) : (
+            <ul className="log">
+              {cost.runs.map((r) => (
+                <li key={r.id}>
+                  <button className="story-row" onClick={() => setOpen({ id: r.id, runKey: r.runKey })}>
+                    <span className="log-st">{r.runKey}</span>
+                    <span className="log-url">{r.published} published</span>
+                    <span className="num">${r.usd.toFixed(2)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
     </Sheet>
   );
 }

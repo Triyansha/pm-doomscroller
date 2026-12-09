@@ -48,14 +48,13 @@ const row = async (id: string) => (await db.select().from(items).where(eq(items.
 describe('lengthFromTriage', () => {
   it('0 on alternative skips even at total 15', () => expect(lengthFromTriage(tri([3, 3, 0, 3, 3, 3]))).toBeNull());
   it('0 on decision skips', () => expect(lengthFromTriage(tri([0, 3, 3, 3, 3, 3]))).toBeNull());
-  it('total 12 gives 10 slides', () => expect(lengthFromTriage(tri([2, 2, 2, 2, 2, 2]))).toBe(10));
+  it('total 12 gives 50 (every story aims for 40-50 slides)', () => expect(lengthFromTriage(tri([2, 2, 2, 2, 2, 2]))).toBe(50));
   it('total 9 skips', () => expect(lengthFromTriage(tri([2, 2, 1, 2, 1, 1]))).toBeNull());
-  it('total 14+ gives 25, or 50 when the model suggests 50', () => {
-    expect(lengthFromTriage(tri([3, 3, 2, 2, 2, 2]))).toBe(25);
-    expect(lengthFromTriage(tri([3, 3, 2, 2, 2, 2], { length: 50 }))).toBe(50);
-    expect(lengthFromTriage(tri([3, 3, 2, 2, 2, 2], { length: 10 }))).toBe(25);
+  it('a passing total gives 50 whatever length the model suggests', () => {
+    expect(lengthFromTriage(tri([3, 3, 2, 2, 2, 2]))).toBe(50);
+    expect(lengthFromTriage(tri([3, 3, 2, 2, 2, 2], { length: 10 }))).toBe(50);
+    expect(lengthFromTriage(tri([2, 2, 2, 2, 2, 2], { length: 10 }))).toBe(50);
   });
-  it('a suggested 50 does not lift a 10-13 total', () => expect(lengthFromTriage(tri([2, 2, 2, 2, 2, 2], { length: 50 }))).toBe(10));
 });
 
 describe('triageItems', () => {
@@ -68,7 +67,7 @@ describe('triageItems', () => {
     });
     expect(await triageItems(ctx, [a, b])).toBe(2);
     expect(await row(a.id)).toMatchObject({ status: 'triaged', triage: { subjects: ['netflix'], mentions: [], length: 50, total: 14 } });
-    expect(await row(b.id)).toMatchObject({ status: 'triaged', triage: { length: 10 } });
+    expect(await row(b.id)).toMatchObject({ status: 'triaged', triage: { length: 50 } });
     expect(await db.select().from(costLedger)).toHaveLength(2);
     expect((await db.select().from(costLedger))[0]).toMatchObject({ kind: 'triage', batch: false, model: 'claude-haiku-5-5' });
     expect(ctx.llm.calls[0]!.tool?.name).toBe('emit_triage');

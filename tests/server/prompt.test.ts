@@ -62,10 +62,9 @@ describe('guide helpers', () => {
 });
 
 describe('lengthPlan', () => {
-  it('maps 10/25/50 to bands and max tokens', () => {
-    expect(lengthPlan(10)).toMatchObject({ band: '8–12', maxTokens: 6000 });
-    expect(lengthPlan(25)).toMatchObject({ band: '20–30', maxTokens: 10000 });
-    expect(lengthPlan(50)).toMatchObject({ band: '40–60', maxTokens: 20000 });
+  it('every stored length maps to the 40-60 band (owner ruling 2026-12-09)', () => {
+    for (const l of [10, 25, 50] as const) expect(lengthPlan(l)).toMatchObject({ band: '40–60', maxTokens: 20000 });
+    expect(lengthPlan(10).note).toContain('40–50');
   });
 });
 

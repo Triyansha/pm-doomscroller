@@ -127,3 +127,21 @@ describe('weeklyMetrics', () => {
     expect(m.bookmarks).toEqual({ made: 2, revisited: 1 });
   });
 });
+
+describe('stories are never dropped from the feed (owner, 2026-12-09)', () => {
+  it('rank keeps seen, half-read and finished stories', () => {
+    const all = [story('a', 'netflix', 'strategy'), story('b', 'figma', 'pricing'), story('c', 'notion', 'growth'), story('d', 'stripe', 'strategy')];
+    const s = state({ seenStories: { a: '2026-12-01', b: '2026-12-01' }, doneSlides: { b: ['s1'] }, finished: { c: '2026-12-02' } });
+    expect(rank(all, s, new Date('2026-12-09')).map((x) => x.id).sort()).toEqual(['a', 'b', 'c', 'd']);
+  });
+  it('a story scrolled past but not finished ranks above a finished one', () => {
+    const all = [story('fin', 'netflix', 'strategy'), story('past', 'figma', 'pricing')];
+    const s = state({ seenStories: { fin: '2026-12-01', past: '2026-12-01' }, finished: { fin: '2026-12-02' } });
+    expect(rank(all, s, new Date('2026-12-09')).map((x) => x.id)).toEqual(['past', 'fin']);
+  });
+  it('late arrivals never remove existing stories', () => {
+    const order = [story('a', 'netflix', 'strategy'), story('b', 'figma', 'pricing')];
+    const out = insertAfterCurrent(order, 'a', [story('n', 'notion', 'growth')], state(), new Date('2026-12-09'));
+    expect(out.map((x) => x.id)).toEqual(['a', 'n', 'b']);
+  });
+});

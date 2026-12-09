@@ -73,7 +73,7 @@ export const PDF_PUBLISHER = 'Your PDF';
 /** PDF text the writer sees (~34K tokens); the whole stored text is used for number grounding. */
 export const PDF_PROMPT_CHARS = 120_000;
 /** Length when triage fails. */
-export const DEFAULT_LENGTH = 25;
+export const DEFAULT_LENGTH = 50;
 /** Minimum gap between two batchStatus polls of one job (the app polls GET /api/pdf every 2.5 s). */
 export const BATCH_POLL_MS = 20_000;
 /** The step route re-triggers itself while waiting on a batch only this long after the submit; then polls and the cron take over. */
@@ -220,8 +220,8 @@ async function readStep({ ctx, job, item }: StepIn): Promise<Outcome> {
     if (parsed.success) {
       const slugs = new Set(slugList);
       const t = { ...parsed.data, subjects: parsed.data.subjects.filter((s) => slugs.has(s)), mentions: parsed.data.mentions.filter((s) => slugs.has(s)) };
-      // The owner asked for this story: a low score means a short story, never a skip.
-      length = lengthFromTriage(t) ?? 10;
+      // The owner asked for this story: a low score never skips it; same 40–50 aim as every story.
+      length = lengthFromTriage(t) ?? 50;
       triage = { ...t, total: totalScore(t), length };
     } else ctx.log?.(`pdf job ${job.id}: triage output unusable (stop: ${res.stopReason}); ${DEFAULT_LENGTH} slides`);
   } catch (e) {

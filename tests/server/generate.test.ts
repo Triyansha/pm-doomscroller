@@ -57,14 +57,14 @@ describe('submitGeneration', () => {
     expect(req!.params.system[0]!.cache).toBe(true);
     expect(req!.params.system[0]!.text).toBe(buildSystemPrompt('.', ['exa']).text);
   });
-  it('a 50-slide item gets maxTokens 20000', async () => {
+  it('every item gets maxTokens 20000, including legacy 10/25 triage rows', async () => {
     const a = await add(50);
     const b = await add(10);
     const c = await add(25);
     const batchId = (await submitGeneration(ctx, [a, b, c], dec()))!;
     const reqs = llm.batches[batchId]!;
     expect(reqs.map((r) => r.customId)).toEqual([a, b, c]);
-    expect(reqs.map((r) => r.params.maxTokens)).toEqual([20000, 6000, 10000]);
+    expect(reqs.map((r) => r.params.maxTokens)).toEqual([20000, 20000, 20000]);
     for (const r of reqs) {
       expect(r.params.tool).toEqual({ name: STORY_TOOL, inputSchema: storyJsonSchema() });
       expect(r.params.webSearch).toBeUndefined();
@@ -87,7 +87,7 @@ describe('submitGeneration', () => {
     expect(r.batchId).toBe(batchId);
     const g = (r.counts as { generation: { items: Record<string, { generatorVersion: string; model: string; maxTokens: number }> } }).generation;
     const { version } = buildSystemPrompt('.', ['exa']);
-    expect(g.items[a]).toEqual({ model: MODEL_SONNET, maxTokens: 10000, generatorVersion: `${MODEL_SONNET}@${version}/guide@v0/schema@${SCHEMA_VERSION}` });
+    expect(g.items[a]).toEqual({ model: MODEL_SONNET, maxTokens: 20000, generatorVersion: `${MODEL_SONNET}@${version}/guide@v0/schema@${SCHEMA_VERSION}` });
   });
   it('is a no-op when the run already has a batch', async () => {
     const a = await add(25);
@@ -174,11 +174,11 @@ describe('budget inputs', () => {
     const cost = (model: typeof MODEL_SONNET | typeof MODEL_HAIKU, user: number, out: number) =>
       priceUsage(model, { input_tokens: Math.ceil(user / 3.5), cache_creation_input_tokens: Math.ceil(sys / 3.5), output_tokens: out }, { batch: true });
     const e = estimateLevels(c, sys);
-    const s50 = cost(MODEL_SONNET, 7_000, 20000), s25 = cost(MODEL_SONNET, 7_000, 10000);
-    const s10 = cost(MODEL_SONNET, 7_000, 6000), s10b = cost(MODEL_SONNET, 3_500, 6000);
+    const s50 = cost(MODEL_SONNET, 7_000, 20000), s25 = cost(MODEL_SONNET, 7_000, 20000);
+    const s10 = cost(MODEL_SONNET, 7_000, 20000), s10b = cost(MODEL_SONNET, 3_500, 20000);
     expect(e.l0).toBeCloseTo(s50 + s25 + s10 + s10b, 6);
     expect(e.l1).toBeCloseTo(s50 + s25 + s10, 6);
-    expect(e.l2).toBeCloseTo(s50 + s25 + cost(MODEL_HAIKU, 7_000, 6000), 6);
+    expect(e.l2).toBeCloseTo(s50 + s25 + cost(MODEL_HAIKU, 7_000, 20000), 6);
     expect(estimateLevels([], sys)).toEqual({ l0: 0, l1: 0, l2: 0 });
   });
   it('the cached prefix counts the tool schema', () => {

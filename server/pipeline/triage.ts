@@ -64,15 +64,14 @@ export type StoredTriage = z.infer<typeof StoredTriageSchema>;
 export const totalScore = (t: Pick<Triage, 'scores'>) => Object.values(t.scores).reduce((a, b) => a + b, 0);
 
 /**
- * Story length from the triage (TD §4.4). Total ≥ 14: 50 when the model suggests 50 (long or
- * dense material), else 25. 10–13: 10. Under 10, or a 0 on decision or alternative: null (skip).
+ * Story length from the triage (TD §4.4, owner ruling 2026-12-09). Total ≥ 10: 50 (every story aims
+ * for 40–50 slides). Under 10, or a 0 on decision or alternative: null (skip).
  */
 export function lengthFromTriage(t: Pick<Triage, 'scores' | 'length'>): 10 | 25 | 50 | null {
   if (t.scores.decision === 0 || t.scores.alternative === 0) return null;
   const total = totalScore(t);
-  if (total >= 14) return t.length === 50 ? 50 : 25;
-  if (total >= 10) return 10;
-  return null;
+  // Owner ruling 2026-12-09: every story that passes aims for 40–50 slides.
+  return total >= 10 ? 50 : null;
 }
 
 export const TRIAGE_ITEMS_PER_STEP = 12;

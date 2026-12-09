@@ -40,6 +40,7 @@ const TABLE: [string, string, string, Record<string, string>][] = [
   ['GET', '/api/story/exa-pricing', '/api/story/:id', { id: 'exa-pricing' }],
   ['GET', '/api/company/netflix/timeline', '/api/company/:slug/timeline', { slug: 'netflix' }],
   ['GET', '/api/state', '/api/state', {}],
+  ['GET', '/api/metrics', '/api/metrics', {}],
   ['POST', '/api/events', '/api/events', {}],
   ['GET', '/api/export', '/api/export', {}],
   ['GET', '/api/unlock', '/api/unlock', {}],

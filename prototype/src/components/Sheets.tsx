@@ -20,12 +20,15 @@ import {
 import { parsePdf } from '../pdf';
 import { failureReason, rejectionMessage, sendErrorMessage } from '../pdf-reasons';
 import { sourceHref } from '../source-url';
-import { listJobs, retryJob, sendPdf, deletePdf, fetchReader, ApiError, type ReaderPayload, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
+import { listJobs, retryJob, sendPdf, deletePdf, fetchReader, ApiError, type ReaderPayload, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow, fetchMetrics } from '../api';
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
 import { LEVELS, TZ, levelOf, useStore } from '../store';
 import { localDay } from '../../../shared/events';
+import { rankReason, skillStats } from '../../../shared/rank';
+import { BADGES, COMPETENCY_BADGE_AT } from '../../../shared/rules';
+import type { WeeklyMetrics } from '../../../shared/metrics';
 import { isOfflineSubmit, onFlushed, pending } from '../sync';
 import { nextRunLabel } from '../../../shared/schedule';
 import { COST_LEDGER, BUDGET } from '../data/cost';
@@ -682,22 +685,57 @@ function TimeBlock() {
   );
 }
 
+const pct = (n: number | null) => (n === null ? 'none yet' : `${Math.round(n * 100)}%`);
+const one = (n: number | null) => (n === null ? 'none yet' : String(Math.round(n * 10) / 10));
+
+/** PRD §2.1 weekly metrics, folded from the event log by GET /api/metrics. Offline: says so. */
+function WeekBlock() {
+  const [m, setM] = useState<WeeklyMetrics | null | undefined>(undefined);
+  useEffect(() => {
+    let live = true;
+    fetchMetrics().then((r) => live && setM(r));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const rows: [string, string][] = m
+    ? [
+        ['Return days', `${m.returnDays} of 7`],
+        ['Cases per day', one(m.casesPerDay)],
+        ['Slides per session', one(m.slidesPerSession)],
+        ['Self-check pass rate', m.selfCheck.total ? `${pct(m.selfCheck.rate)} (${m.selfCheck.passed} of ${m.selfCheck.total})` : 'none yet'],
+        ['Bookmarks revisited', m.bookmarks.made ? `${m.bookmarks.revisited} of ${m.bookmarks.made}` : 'none yet'],
+        ['Time in app', `${mins(m.timeMs)} min`],
+      ]
+    : [];
+  return (
+    <section aria-labelledby="week-h">
+      <h3 className="sh3" id="week-h">This week</h3>
+      {m ? (
+        <dl className="week-metrics">
+          {rows.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="empty">{m === undefined ? 'Loading your week.' : 'Your weekly numbers need a connection.'}</p>
+      )}
+    </section>
+  );
+}
+
 export function ProfileSheet({ stories, onClose, onOpenStory }: { stories: Story[]; onClose: () => void; onOpenStory: (id: string, slide?: number) => void }) {
   const { s, reset } = useStore();
   const lv = levelOf(s.xp);
   const streak = s.streak;
-  const skills = Object.entries(SKILL_LABEL).map(([k, label]) => ({ k, label, v: s.affinity.skill[k] || 0 }));
-  const max = Math.max(4, ...skills.map((x) => x.v));
+  const stats = skillStats(stories, s);
+  const skills = Object.entries(SKILL_LABEL).map(([k, label]) => ({ k, label, finished: stats[k]?.finished ?? 0, answered: stats[k]?.answered ?? 0, accuracy: stats[k]?.accuracy ?? null }));
   const saved = s.bookmarks.map((b) => stories.find((x) => x.id === b)).filter(Boolean) as Story[];
   const inProgress = stories.filter((x) => s.doneSlides[x.id]?.length && !s.finished[x.id]);
-  const BADGES: Record<string, string> = {
-    'first-case': 'First full case',
-    'three-cases': 'Three deep dives',
-    'long-haul': 'Went the distance',
-    collector: 'Five saves',
-    oracle: 'Three correct calls',
-    contrarian: 'Argued the other side',
-  };
+  const badges = Object.entries(BADGES).filter(([k]) => !k.startsWith('comp-') || s.achievements.includes(k));
   return (
     <Sheet title="Your progress" onClose={onClose}>
       <div className="prof-top">
@@ -724,15 +762,20 @@ export function ProfileSheet({ stories, onClose, onOpenStory }: { stories: Story
         </div>
         <span className="muted">{lv.next ? `${lv.next.xp - s.xp} xp to ${lv.next.name}` : 'Top level'}</span>
       </div>
+      <p className="sheet-lede rank-reason">{rankReason(s, stories)}</p>
+      <WeekBlock />
       <TimeBlock />
       <h3 className="sh3">Skill map</h3>
-      <p className="sheet-lede">Grows with what you finish. The feed leans toward your thin spots and the companies you linger on.</p>
+      <p className="sheet-lede">Cases you have finished and how often your call-it answers land, per skill. A badge comes at {COMPETENCY_BADGE_AT} cases.</p>
       <ul className="skills">
         {skills.map((x) => (
           <li key={x.k}>
             <span>{x.label}</span>
-            <span className="skill-bar" aria-hidden="true">
-              <span style={{ transform: `scaleX(${x.v / max})` }} />
+            <span className="skill-bar" role="img" aria-label={`${x.finished} of ${COMPETENCY_BADGE_AT} cases for the badge`}>
+              <span style={{ transform: `scaleX(${Math.min(1, x.finished / COMPETENCY_BADGE_AT)})` }} />
+            </span>
+            <span className="skill-num">
+              {x.finished} {x.finished === 1 ? 'case' : 'cases'}, {x.accuracy === null ? 'no calls yet' : `${Math.round(x.accuracy * 100)}% calls right`}
             </span>
           </li>
         ))}
@@ -772,7 +815,7 @@ export function ProfileSheet({ stories, onClose, onOpenStory }: { stories: Story
       )}
       <h3 className="sh3">Badges</h3>
       <ul className="badges">
-        {Object.entries(BADGES).map(([k, label]) => (
+        {badges.map(([k, label]) => (
           <li key={k} className={s.achievements.includes(k) ? 'got' : ''}>
             <Medal size={18} weight={s.achievements.includes(k) ? 'fill' : 'regular'} aria-hidden="true" />
             <span>{label}</span>

@@ -5,7 +5,8 @@ import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, Sub
 import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
-import { fetchPrivateStories } from './api';
+import { fetchNewStories } from './api';
+import { insertAfterCurrent, rank } from '../../shared/rank';
 import { companyBySlug } from './data/companies';
 import { COST_LEDGER, BUDGET } from './data/cost';
 import { levelOf, useStore } from './store';
@@ -22,24 +23,6 @@ type Overlay =
   | { k: 'keys' }
   | null;
 
-// Personalization (prototype): rank once per session so the feed never reshuffles under your thumb.
-// Unfinished > unseen > finished; companies and skills you dwell on rise; your thinnest skill gets a nudge.
-function rank(stories: Story[], s: ReturnType<typeof useStore>['s']): Story[] {
-  const skills = s.affinity.skill;
-  const thin = Object.keys(skills).length ? Object.entries(skills).sort((a, b) => a[1] - b[1])[0]?.[0] : null;
-  const score = (st: Story) => {
-    let v = 0;
-    if (s.doneSlides[st.id]?.length && !s.finished[st.id]) v += 50;
-    if (!s.seenStories[st.id]) v += 20;
-    if (s.finished[st.id]) v -= 40;
-    st.subjects.forEach((c) => (v += Math.min(10, s.affinity.company[c] || 0)));
-    st.competencies.forEach((c) => (v += Math.min(6, (skills[c] || 0) * 0.5)));
-    if (thin && st.competencies.includes(thin as never)) v += 4;
-    return v;
-  };
-  return [...stories].map((st, i) => ({ st, v: score(st) - i * 0.01 })).sort((a, b) => b.v - a.v).map((x) => x.st);
-}
-
 /**
  * `audit`: the ?audit=<storyId> mode (audit.ts, main.tsx): `stories` is the one pending story from
  * /api/audit/pending and the app makes no background calls of its own (no private-story poll).
@@ -47,22 +30,28 @@ function rank(stories: Story[], s: ReturnType<typeof useStore>['s']): Story[] {
 export default function App({ stories, offline = false, audit = false, stale }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string }) {
   const store = useStore();
   const { s, toasts, toggleBookmark } = store;
-  const [ordered] = useState(() => rank(stories, s));
-  // Stories written from your PDFs after the app opened. They arrive in /api/feed as private
-  // stories; the ones already in `stories` (the feed the app opened with) are not repeated. Newest
-  // first, at the top of the feed, with a toast for each new one.
+  // F6: ranked once, when the app opens. Stories that arrive later never reshuffle it.
+  const [ordered, setOrdered] = useState(() => rank(stories, s, new Date()));
+  const sRef = useRef(s);
+  sRef.current = s;
+  const activeRef = useRef<string | null>(null);
+  // Stories that arrive in /api/feed after the app opened; the ones already in `stories` are not
+  // repeated. Written from your PDFs (private): newest first at the top of the feed, with a toast,
+  // because you just sent the file. Daily stories: ranked and inserted right after the story on
+  // screen, never above it (insertAfterCurrent).
   const [userStories, setUserStories] = useState<Story[]>([]);
   const seenUser = useRef<Set<string>>(new Set(stories.map((x) => x.id)));
   // An hour of slack for a phone clock that runs ahead of the server's.
   const since = useRef(new Date(Date.now() - 60 * 60_000));
   const loadUser = useCallback(async () => {
-    const fresh = (await fetchPrivateStories(since.current)).filter((x) => !seenUser.current.has(x.id));
-    if (!fresh.length) return;
-    fresh.forEach((x) => {
-      seenUser.current.add(x.id);
-      store.notify(`New story from your PDF: ${x.slides[0].h}`);
-    });
-    setUserStories((prev) => [...fresh, ...prev]);
+    const got = (await fetchNewStories(since.current)).filter((x) => !seenUser.current.has(x.id));
+    if (!got.length) return;
+    got.forEach((x) => seenUser.current.add(x.id));
+    const pdf = got.filter((x) => x.private === true);
+    const daily = got.filter((x) => x.private !== true);
+    pdf.forEach((x) => store.notify(`New story from your PDF: ${x.slides[0].h}`));
+    if (pdf.length) setUserStories((prev) => [...pdf, ...prev]);
+    if (daily.length) setOrdered((prev) => insertAfterCurrent(prev, activeRef.current, daily, sRef.current, new Date()));
   }, [store]);
   useEffect(() => {
     if (audit) return;
@@ -77,10 +66,11 @@ export default function App({ stories, offline = false, audit = false, stale }: 
       document.removeEventListener('visibilitychange', onShow);
     };
   }, [loadUser, audit]);
-  const allStories = useMemo(() => [...userStories, ...stories], [userStories, stories]);
+  const allStories = useMemo(() => [...userStories, ...ordered], [userStories, ordered]);
   const [filter, setFilter] = useState<string | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [active, setActive] = useState<string>(() => s.position?.story && stories.some((x) => x.id === s.position!.story) ? s.position.story : ordered[0].id);
+  activeRef.current = active;
   const feed = useRef<HTMLDivElement>(null);
   const navs = useRef<Record<string, StoryNav | null>>({});
   const resumed = useRef(false);

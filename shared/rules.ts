@@ -40,7 +40,7 @@ export function levelOf(xp: number) {
   return { i, name: LEVELS[i].name, next, pct: next ? (xp - LEVELS[i].xp) / (next.xp - LEVELS[i].xp) : 1 };
 }
 
-const COMPETENCY_LABEL: Record<Competency, string> = {
+export const COMPETENCY_LABEL: Record<Competency, string> = {
   strategy: 'Strategy',
   'product-sense': 'Product sense',
   pricing: 'Pricing',

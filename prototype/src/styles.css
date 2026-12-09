@@ -492,6 +492,12 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .muted { color: var(--chrome-muted); font-size: 12px; }
 .skills li { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; padding: 4px 0; font-size: 13.5px; }
 .skill-bar { height: 8px; border-radius: 999px; background: var(--chrome); overflow: hidden; display: block; }
+.skill-num { grid-column: 2; font-size: 13px; color: var(--chrome-muted); margin-top: -2px; }
+.rank-reason { color: var(--chrome-text, inherit); font-size: 15px; margin: 4px 0 8px; }
+.week-metrics { margin: 0 0 12px; display: grid; gap: 0; }
+.week-metrics > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--chrome-rule); font-size: 14px; min-height: 44px; align-items: center; box-sizing: border-box; }
+.week-metrics dt { color: var(--chrome-muted); }
+.week-metrics dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 .skill-bar > span { display: block; height: 100%; background: var(--signal); transform-origin: left; transition: transform 0.6s var(--ease); }
 .badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .badges li { display: flex; gap: 8px; align-items: center; padding: 10px; border: 1px solid var(--chrome-rule); border-radius: 10px; font-size: 13px; color: var(--chrome-muted); }

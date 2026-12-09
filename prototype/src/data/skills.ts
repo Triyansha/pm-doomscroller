@@ -8,4 +8,6 @@ export const SKILL_LABEL: Record<string, string> = {
   technical: 'Technical',
   'ai-product': 'AI product',
   estimation: 'Estimation',
+  leadership: 'Leadership',
+  critique: 'Critique',
 };

@@ -30,6 +30,7 @@ export const ROUTES: Route[] = [
   { pattern: '/api/story/:id', methods: ['GET'], load: () => import('./routes/story.js') },
   { pattern: '/api/company/:slug/timeline', methods: ['GET'], load: () => import('./routes/company/timeline.js') },
   { pattern: '/api/state', methods: ['GET'], load: () => import('./routes/state.js') },
+  { pattern: '/api/metrics', methods: ['GET'], load: () => import('./routes/metrics.js') },
   { pattern: '/api/events', methods: ['POST'], load: () => import('./routes/events.js') },
   { pattern: '/api/export', methods: ['GET'], load: () => import('./routes/export.js') },
   { pattern: '/api/unlock', methods: ['GET'], load: () => import('./routes/unlock.js') },

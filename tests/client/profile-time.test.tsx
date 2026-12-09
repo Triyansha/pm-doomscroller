@@ -36,3 +36,15 @@ describe('Profile Time block', () => {
     expect(t.querySelectorAll('svg rect')).toHaveLength(7);
   });
 });
+
+describe('Profile personalisation', () => {
+  it('shows the rank reason, per-skill finished count with call accuracy, and Slide n of N', async () => {
+    const el = document.body.appendChild(document.createElement('div'));
+    await act(async () => createRoot(el).render(<StoreProvider stories={[story]}><Probe /><ProfileSheet stories={[story]} onClose={() => {}} onOpenStory={() => {}} /></StoreProvider>));
+    expect(el.querySelector('.rank-reason')!.textContent).toMatch(/newest|expect more/);
+    expect(el.textContent).toContain('0 cases, no calls yet');
+    expect(el.textContent).toContain('Your weekly numbers need a connection.'); // fetch is stubbed offline
+    await act(async () => rec('slide_done', { storyId: story.id, slideId: story.slides[0]!.id, payload: { idx: 0 } }));
+    expect(el.textContent).toContain(`Slide 1 of ${story.slides.length}`);
+  });
+});

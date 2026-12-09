@@ -51,6 +51,7 @@ export async function fetchFeed(timeoutMs = 5000): Promise<FeedResult> {
   }
 }
 
+import type { WeeklyMetrics } from '../../shared/metrics';
 import type { TimelineNode } from '../../shared/timeline';
 
 /** GET /api/company/:slug/timeline (TD §4.10). Never throws: null means offline or an error, so the page uses the bundled events. */
@@ -75,6 +76,24 @@ export async function fetchPrivateStories(since?: Date): Promise<Story[]> {
     return (b.stories ?? []).filter((s) => s.private === true);
   } catch {
     return [];
+  }
+}
+
+/** Every story published after `since` in GET /api/feed (daily and private). Never throws: a failure is an empty list. */
+export async function fetchNewStories(since: Date): Promise<Story[]> {
+  try {
+    return (await j<{ stories?: Story[] }>(`/api/feed?since=${encodeURIComponent(since.toISOString())}`)).stories ?? [];
+  } catch {
+    return [];
+  }
+}
+
+/** GET /api/metrics (PRD §2.1, folded from the event log on the server). Never throws: null when offline. */
+export async function fetchMetrics(): Promise<WeeklyMetrics | null> {
+  try {
+    return await j<WeeklyMetrics>('/api/metrics');
+  } catch {
+    return null;
   }
 }
 

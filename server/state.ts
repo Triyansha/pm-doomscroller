@@ -71,7 +71,7 @@ export async function loadEvents(db: Db, userId: string): Promise<UserEvent[]> {
 }
 
 /** Every story row (any status: progress on a later-retired story still counts). */
-async function loadStories(db: Db) {
+export async function loadStories(db: Db) {
   const rows = await db.select({ json: stories.json }).from(stories);
   return rows.map((r) => r.json);
 }

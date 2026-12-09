@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MODEL_HAIKU } from '../../shared/pricing.js';
+import { MODEL_HAIKU, MODEL_SONNET, supportsForcedToolChoice } from '../../shared/pricing.js';
 import type { LlmRequest } from '../../server/llm.js';
 
 const create = vi.fn();
@@ -83,6 +83,79 @@ describe('anthropicLlm', () => {
     create.mockResolvedValue(message);
     await anthropicLlm('k').create({ ...req, webSearch: undefined });
     expect(create.mock.calls[0][0].tool_choice).toEqual({ type: 'tool', name: 'emit' });
+  });
+
+  it('Haiku keeps forced choice, no instruction block, no output_config', async () => {
+    create.mockResolvedValue(message);
+    await anthropicLlm('k').create({ ...req, webSearch: undefined });
+    const p = create.mock.calls[0][0];
+    expect(p.tool_choice).toEqual({ type: 'tool', name: 'emit' });
+    expect(p.system).toHaveLength(2);
+    expect(p.output_config).toBeUndefined();
+  });
+
+  it('knows which models accept forced tool_choice', () => {
+    expect(supportsForcedToolChoice(MODEL_SONNET)).toBe(false);
+    expect(supportsForcedToolChoice(MODEL_HAIKU)).toBe(true);
+  });
+
+  it('Sonnet: auto + disable_parallel_tool_use + an uncached instruction block after the cached prefix', async () => {
+    create.mockResolvedValue(message);
+    await anthropicLlm('k').create({ ...req, model: MODEL_SONNET, webSearch: undefined });
+    const p = create.mock.calls[0][0];
+    expect(p.tool_choice).toEqual({ type: 'auto', disable_parallel_tool_use: true });
+    expect(p.system).toEqual([
+      { type: 'text', text: 'sys A', cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: 'sys B' },
+      { type: 'text', text: 'Answer only by calling the emit tool exactly once. Do not reply with plain text.' },
+    ]);
+    expect(p.tools).toEqual([{ name: 'emit', input_schema: { type: 'object' } }]);
+    expect(p.thinking).toBeUndefined();
+  });
+
+  it('Sonnet with web search: still auto + instruction, never forced', async () => {
+    create.mockResolvedValue(message);
+    await anthropicLlm('k').create({ ...req, model: MODEL_SONNET });
+    const p = create.mock.calls[0][0];
+    expect(p.tool_choice).toEqual({ type: 'auto', disable_parallel_tool_use: true });
+    expect(p.system.at(-1).text).toContain('emit tool exactly once');
+  });
+
+  it('passes effort as output_config.effort', async () => {
+    create.mockResolvedValue(message);
+    await anthropicLlm('k').create({ ...req, model: MODEL_SONNET, effort: 'medium' });
+    expect(create.mock.calls[0][0].output_config).toEqual({ effort: 'medium' });
+  });
+
+  it('a Sonnet batch request has no forced choice', async () => {
+    bCreate.mockResolvedValue({ id: 'b1' });
+    await anthropicLlm('k').submitBatch([{ customId: 'c1', params: { ...req, model: MODEL_SONNET, webSearch: undefined, effort: 'medium' } }]);
+    const p = bCreate.mock.calls[0][0].requests[0].params;
+    expect(p.tool_choice).toEqual({ type: 'auto', disable_parallel_tool_use: true });
+    expect(p.system.at(-1)).toEqual({ type: 'text', text: 'Answer only by calling the emit tool exactly once. Do not reply with plain text.' });
+    expect(p.output_config).toEqual({ effort: 'medium' });
+  });
+
+  it('finds the tool_use block among (empty) thinking blocks', async () => {
+    create.mockResolvedValue({
+      ...message,
+      content: [{ type: 'thinking', thinking: '', signature: 'sig' }, { type: 'tool_use', id: 't1', name: 'emit', input: { a: 2 } }],
+    });
+    const r = await anthropicLlm('k').create({ ...req, model: MODEL_SONNET, webSearch: undefined });
+    expect(r.toolInput).toEqual({ a: 2 });
+    expect(r.text).toBeUndefined();
+  });
+
+  it('maps a refusal to no tool input with the category as stopDetail', async () => {
+    create.mockResolvedValue({
+      ...message, stop_reason: 'refusal', stop_details: { type: 'refusal', category: 'cyber', explanation: 'long text' },
+    });
+    const r = await anthropicLlm('k').create(req);
+    expect(r.stopReason).toBe('refusal');
+    expect(r.toolInput).toBeUndefined();
+    expect(r.stopDetail).toBe('refusal: cyber');
+    create.mockResolvedValue({ ...message, stop_reason: 'refusal', stop_details: null });
+    expect((await anthropicLlm('k').create(req)).stopDetail).toBe('refusal: unspecified');
   });
 
   it('ignores partial tool input after max_tokens and tool_use blocks of another name', async () => {

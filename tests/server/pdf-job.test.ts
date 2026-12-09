@@ -113,12 +113,12 @@ describe('stepJob', () => {
     // reading: one Haiku triage call picked the length (50 → 20K tokens)
     expect(llm.calls).toHaveLength(1);
     expect(llm.calls[0]!.model).toBe(MODEL_HAIKU);
-    // writing: ONE batch request, Sonnet, forced emit_story, no web search
+    // writing: ONE batch request, Sonnet, emit_story at medium effort, no web search
     const batches = Object.values(llm.batches);
     expect(batches).toHaveLength(1);
     const [req] = batches[0]!;
     expect(req!.customId).toBe(batchCustomId(jobId, 1));
-    expect(req!.params).toMatchObject({ model: MODEL_SONNET, maxTokens: 20000, tool: { name: 'emit_story' } });
+    expect(req!.params).toMatchObject({ model: MODEL_SONNET, maxTokens: 20000, effort: 'medium', tool: { name: 'emit_story' } });
     expect(req!.params.webSearch).toBeUndefined();
     expect(req!.params.user).toContain('<source>');
     expect(req!.params.user).toContain('Your PDF');

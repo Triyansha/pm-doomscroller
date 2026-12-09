@@ -64,11 +64,12 @@ describe('submitGeneration', () => {
     const batchId = (await submitGeneration(ctx, [a, b, c], dec()))!;
     const reqs = llm.batches[batchId]!;
     expect(reqs.map((r) => r.customId)).toEqual([a, b, c]);
-    expect(reqs.map((r) => r.params.maxTokens)).toEqual([20000, 4000, 10000]);
+    expect(reqs.map((r) => r.params.maxTokens)).toEqual([20000, 6000, 10000]);
     for (const r of reqs) {
       expect(r.params.tool).toEqual({ name: STORY_TOOL, inputSchema: storyJsonSchema() });
       expect(r.params.webSearch).toBeUndefined();
       expect(r.params.model).toBe(MODEL_SONNET);
+      expect(r.params.effort).toBe('medium');
     }
   });
   it('at level 2 only 10-slide cases use the Haiku model', async () => {
@@ -76,6 +77,8 @@ describe('submitGeneration', () => {
     const b = await add(25);
     const batchId = (await submitGeneration(ctx, [a, b], dec({ level: 2, stories: 3, tenSlideModel: MODEL_HAIKU })))!;
     expect(llm.batches[batchId]!.map((r) => r.params.model)).toEqual([MODEL_HAIKU, MODEL_SONNET]);
+    // effort is a Sonnet setting; the Haiku request leaves it off
+    expect(llm.batches[batchId]!.map((r) => r.params.effort)).toEqual([undefined, 'medium']);
   });
   it('stores batch_id and the per-item generator_version on the run', async () => {
     const a = await add(25);
@@ -172,10 +175,10 @@ describe('budget inputs', () => {
       priceUsage(model, { input_tokens: Math.ceil(user / 3.5), cache_creation_input_tokens: Math.ceil(sys / 3.5), output_tokens: out }, { batch: true });
     const e = estimateLevels(c, sys);
     const s50 = cost(MODEL_SONNET, 7_000, 20000), s25 = cost(MODEL_SONNET, 7_000, 10000);
-    const s10 = cost(MODEL_SONNET, 7_000, 4000), s10b = cost(MODEL_SONNET, 3_500, 4000);
+    const s10 = cost(MODEL_SONNET, 7_000, 6000), s10b = cost(MODEL_SONNET, 3_500, 6000);
     expect(e.l0).toBeCloseTo(s50 + s25 + s10 + s10b, 6);
     expect(e.l1).toBeCloseTo(s50 + s25 + s10, 6);
-    expect(e.l2).toBeCloseTo(s50 + s25 + cost(MODEL_HAIKU, 7_000, 4000), 6);
+    expect(e.l2).toBeCloseTo(s50 + s25 + cost(MODEL_HAIKU, 7_000, 6000), 6);
     expect(estimateLevels([], sys)).toEqual({ l0: 0, l1: 0, l2: 0 });
   });
   it('the cached prefix counts the tool schema', () => {

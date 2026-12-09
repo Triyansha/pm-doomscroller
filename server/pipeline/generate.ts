@@ -41,7 +41,7 @@ import { decideBudget, PER_RUN_CAP, type BudgetDecision } from '../budget.js';
 import { monthToDate } from '../ledger.js';
 import type { LlmRequest } from '../llm.js';
 import type { RunCtx, RunStatus } from '../run.js';
-import { MODEL_HAIKU, MODEL_SONNET, priceUsage, type ModelId } from '../../shared/pricing.js';
+import { MODEL_HAIKU, MODEL_SONNET, priceUsage, supportsEffort, type ModelId } from '../../shared/pricing.js';
 import { laParts, nextRunAt } from '../../shared/schedule.js';
 import { SCHEMA_VERSION, storyJsonSchema } from '../../shared/schema.js';
 import { buildSystemPrompt, buildUserMessage, lengthPlan, MAX_RELATED, readGuideVersion, STORY_TOOL, type PromptItem, type RelatedCandidate } from './prompt.js';
@@ -226,15 +226,23 @@ export async function prepareGeneration(db: Db): Promise<GenerationPrep> {
 
 /**
  * The emit_story request for one item: cached system prompt, the item's user message with its
- * related candidates, forced tool. Used by the batch submit and by Task 18's standard-API retry.
+ * related candidates, the emit_story tool (forced where the model allows it, server/llm.ts) and
+ * medium effort on Sonnet (thinking is always on there; medium keeps output tokens down).
+ * Used by the batch submit and by Task 18's standard-API retry.
  */
 export async function buildStoryRequest(
   db: Db, prep: GenerationPrep, row: ItemRow, triage: StoredTriage, model: ModelId, maxTokens: number,
 ): Promise<LlmRequest> {
   const user = buildUserMessage(promptItem(row, prep.byId.get(row.sourceId)), triage, await relatedCandidates(db, triage));
   // No webSearch: a batch cannot continue a pause_turn.
-  return { model, system: [{ text: prep.system.text, cache: true }], user, maxTokens, tool: { name: STORY_TOOL, inputSchema: prep.inputSchema } };
+  return {
+    model, system: [{ text: prep.system.text, cache: true }], user, maxTokens, tool: { name: STORY_TOOL, inputSchema: prep.inputSchema },
+    ...(supportsEffort(model) ? { effort: STORY_EFFORT } : {}),
+  };
 }
+
+/** Story effort on models that take it. */
+export const STORY_EFFORT = 'medium' as const;
 
 export type GenerationItem = { model: ModelId; maxTokens: number; generatorVersion: string };
 
@@ -242,7 +250,7 @@ export const generatorVersion = (model: string, promptVersion: string, guideVers
   `${model}@${promptVersion}/guide@${guideVersion}/schema@${SCHEMA_VERSION}`;
 
 /**
- * Submits one batch request per item (custom_id = item id, forced emit_story, no web search) and
+ * Submits one batch request per item (custom_id = item id, emit_story tool, no web search) and
  * stores the batch id on runs.batch_id with each item's generator_version in runs.counts.generation.
  * A run that already has a batch returns it without submitting again; a run that started a submit
  * (submittingAt) but has no batch_id throws instead of risking a second batch. Items that would

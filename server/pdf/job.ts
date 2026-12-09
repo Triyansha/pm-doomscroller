@@ -4,7 +4,7 @@
 //   queued   → reading   chunk the text and pick the length with one Haiku triage (Task 15's
 //                        prompt and schema, for a single item). A triage error falls back to 25
 //                        slides; it never fails the job (the owner asked for this story).
-//   reading  → writing   submit ONE Message Batch request (Sonnet 5.5, forced emit_story, cached
+//   reading  → writing   submit ONE Message Batch request (Sonnet 5.5, emit_story via auto + instruction, cached
 //                        system prompt, the PDF text fenced as <source>). Controller ruling: a
 //                        40–60 slide story needs ~20K output tokens, which streamed on the
 //                        standard API takes longer than the 280 s lease and the 300 s function
@@ -51,7 +51,7 @@ import { fileRouteFor, pdfItemFor } from './intake.js';
 import {
   allowedUrlsFor, libraryGrounding, publishedIds, retryMaxTokens, rulesOf, validateResult, withReport, type ValidationCtx,
 } from '../pipeline/collect.js';
-import { generatorVersion, prepareGeneration, relatedCandidates } from '../pipeline/generate.js';
+import { generatorVersion, prepareGeneration, relatedCandidates, STORY_EFFORT } from '../pipeline/generate.js';
 import { buildUserMessage, lengthPlan } from '../pipeline/prompt.js';
 import { themeFor, uniqueStoryId } from '../pipeline/publish.js';
 import {
@@ -229,7 +229,10 @@ async function storyRequest(db: Db, job: PdfJob, item: ItemRow, meta: JobMeta, m
   ].join('\n');
   const user = note + buildUserMessage(ref, triage, related, '.', PDF_PROMPT_CHARS);
   return {
-    params: { model: MODEL_SONNET, system: [{ text: prep.system.text, cache: true }], user, maxTokens, tool: { name: 'emit_story', inputSchema: prep.inputSchema } },
+    params: {
+      model: MODEL_SONNET, system: [{ text: prep.system.text, cache: true }], user, maxTokens,
+      tool: { name: 'emit_story', inputSchema: prep.inputSchema }, effort: STORY_EFFORT,
+    },
     gv: generatorVersion(MODEL_SONNET, prep.system.version, prep.guideV),
   };
 }

@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import type { ModelId, Usage } from '../shared/pricing.js';
+import { supportsForcedToolChoice, type ModelId, type Usage } from '../shared/pricing.js';
 
 export type LlmRequest = {
   model: ModelId;
@@ -8,12 +8,16 @@ export type LlmRequest = {
   maxTokens: number;
   tool?: { name: string; inputSchema: object };
   webSearch?: { maxUses: number };
+  /** output_config.effort. Only for models that take it (supportsEffort). */
+  effort?: 'low' | 'medium' | 'high';
 };
 
 export type LlmResult = {
   toolInput?: unknown;
   text?: string;
   stopReason: string;
+  /** Short, log-safe detail on the stop, e.g. "refusal: cyber". Never model text. */
+  stopDetail?: string;
   usage: Usage;
   requestId: string;
   webUrls: string[];
@@ -35,23 +39,37 @@ const MAX_CONTINUATIONS = 5;
 
 type Params = Anthropic.MessageCreateParamsNonStreaming;
 
+/** Last system block when the tool cannot be forced. Not cached, so the cached prefix is unchanged. */
+export const toolInstruction = (name: string) => `Answer only by calling the ${name} tool exactly once. Do not reply with plain text.`;
+
 function toParams(p: LlmRequest): Params {
   const tools: Anthropic.ToolUnion[] = [];
   if (p.tool) tools.push({ name: p.tool.name, input_schema: p.tool.inputSchema as Anthropic.Tool.InputSchema });
   if (p.webSearch) tools.push({ type: WEB_SEARCH_TYPE, name: 'web_search', max_uses: p.webSearch.maxUses });
-  // A forced tool would stop the model searching first, so with web search the choice is auto.
-  const toolChoice = p.tool ? (p.webSearch ? { type: 'auto' as const } : { type: 'tool' as const, name: p.tool.name }) : undefined;
+  const system: Anthropic.TextBlockParam[] = p.system.map((s) => ({
+    type: 'text' as const,
+    text: s.text,
+    ...(s.cache ? { cache_control: { type: 'ephemeral' as const } } : {}),
+  }));
+  let toolChoice: Anthropic.ToolChoice | undefined;
+  if (p.tool) {
+    if (!supportsForcedToolChoice(p.model)) {
+      // Forced choice is a 400 on this model: auto, at most one call, and an instruction naming the tool.
+      toolChoice = { type: 'auto', disable_parallel_tool_use: true };
+      system.push({ type: 'text', text: toolInstruction(p.tool.name) });
+    } else if (p.webSearch) {
+      // A forced tool would stop the model searching first, so with web search the choice is auto.
+      toolChoice = { type: 'auto' };
+    } else toolChoice = { type: 'tool', name: p.tool.name };
+  }
   return {
     model: p.model,
     max_tokens: p.maxTokens,
-    system: p.system.map((s) => ({
-      type: 'text' as const,
-      text: s.text,
-      ...(s.cache ? { cache_control: { type: 'ephemeral' as const } } : {}),
-    })),
+    system,
     messages: [{ role: 'user', content: p.user }],
     ...(tools.length ? { tools } : {}),
     ...(toolChoice ? { tool_choice: toolChoice } : {}),
+    ...(p.effort ? { output_config: { effort: p.effort } } : {}),
   };
 }
 
@@ -94,6 +112,7 @@ function toResult(m: Anthropic.Message, toolName?: string): LlmResult {
     ...(toolInput !== undefined ? { toolInput } : {}),
     ...(text !== undefined ? { text } : {}),
     stopReason: m.stop_reason ?? 'unknown',
+    ...(m.stop_reason === 'refusal' ? { stopDetail: `refusal: ${m.stop_details?.category ?? 'unspecified'}` } : {}),
     usage: mapUsage(m),
     requestId: reqIdOf(m),
     webUrls,
@@ -102,7 +121,7 @@ function toResult(m: Anthropic.Message, toolName?: string): LlmResult {
 
 export function anthropicLlm(apiKey: string): Llm {
   const client = new Anthropic({ apiKey });
-  // customId -> forced tool name, so batch results pick the right tool_use block.
+  // customId -> requested tool name, so batch results pick the right tool_use block.
   const batchTools = new Map<string, string | undefined>();
 
   // Streaming avoids the SDK's non-streaming timeout guard for large max_tokens.

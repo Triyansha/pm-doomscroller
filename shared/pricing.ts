@@ -2,6 +2,18 @@ export const MODEL_SONNET = 'claude-sonnet-5-5' as const;
 export const MODEL_HAIKU = 'claude-haiku-5-5' as const;
 export type ModelId = typeof MODEL_SONNET | typeof MODEL_HAIKU;
 
+/**
+ * Models that accept a forced tool_choice ({type:'tool'} / {type:'any'}). Sonnet 5.5 (like Opus 5.5
+ * and Fable 5.1) returns 400 for it on Messages, count_tokens and Batches, so it gets tool_choice
+ * auto plus an instruction naming the tool (server/llm.ts).
+ */
+const FORCED_TOOL_CHOICE: ReadonlySet<string> = new Set<ModelId>([MODEL_HAIKU]);
+export const supportsForcedToolChoice = (model: ModelId): boolean => FORCED_TOOL_CHOICE.has(model);
+
+/** Models that take output_config.effort. Haiku is left out: not confirmed for it, and it never thinks here. */
+const EFFORT: ReadonlySet<string> = new Set<ModelId>([MODEL_SONNET]);
+export const supportsEffort = (model: ModelId): boolean => EFFORT.has(model);
+
 export const PRICE_VERSION = '2026-12-06';
 
 export type Usage = {

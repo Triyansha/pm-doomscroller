@@ -63,7 +63,7 @@ describe('guide helpers', () => {
 
 describe('lengthPlan', () => {
   it('maps 10/25/50 to bands and max tokens', () => {
-    expect(lengthPlan(10)).toMatchObject({ band: '8–12', maxTokens: 4000 });
+    expect(lengthPlan(10)).toMatchObject({ band: '8–12', maxTokens: 6000 });
     expect(lengthPlan(25)).toMatchObject({ band: '20–30', maxTokens: 10000 });
     expect(lengthPlan(50)).toMatchObject({ band: '40–60', maxTokens: 20000 });
   });

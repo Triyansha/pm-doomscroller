@@ -88,6 +88,8 @@ export function validateResult(entry: Pick<BatchEntry, 'result' | 'error'> | und
   const r = entry.result;
   if (r.stopReason === 'max_tokens')
     return failed(r.toolInput ?? {}, [{ rule: 'max-tokens', text: 'the output hit max_tokens before the emit_story call was complete; write fewer or tighter slides inside the band' }]);
+  if (r.stopReason === 'refusal')
+    return failed({}, [{ rule: 'no-tool-call', text: `the model declined to write this story (${r.stopDetail ?? 'refusal'}); keep to the source's facts and the guide` }]);
   if (r.toolInput === undefined) return failed({}, [{ rule: 'no-tool-call', text: `no complete emit_story call (stop reason: ${r.stopReason})` }]);
   const p = parseStory(r.toolInput);
   if (!p.ok) return failed(r.toolInput, p.issues.map((text) => ({ rule: 'schema', text })));

@@ -96,6 +96,15 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe('collectBatch', () => {
+  it('a refusal is a failure: retried with the category in the report, Sonnet retry asks for medium effort', async () => {
+    const a = await addItem({ maxTokens: 10000 });
+    script[a] = res(undefined, { stopReason: 'refusal', stopDetail: 'refusal: general_harms' });
+    expect(await collectBatch(ctx)).toEqual({ passed: 0, retried: 1, discarded: 0 });
+    const [[, reqs]] = retryBatches() as [[string, { customId: string; params: LlmRequest }[]]];
+    expect(reqs[0]!.params.user).toContain('refusal: general_harms');
+    expect(reqs[0]!.params.maxTokens).toBe(10000);
+    expect(reqs[0]!.params.effort).toBe('medium');
+  });
   it('collect treats max_tokens stop as lint failure', async () => {
     const a = await addItem({ maxTokens: 10000 });
     const b = await addItem({ maxTokens: 20000 });

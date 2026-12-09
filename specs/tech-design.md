@@ -370,7 +370,7 @@ Build time, per company in `library/companies/` [LI §1.8]:
 - **Untrusted source text:** sources are data, not instructions. The generator has no tools with side effects, its only output is the schema-validated `emit_story` call, and URLs in the output must pass the grounding check (§4.7).
 - **Reader mode is owner-only.** Extracted text is never served to anyone but the owner (valid `pmds_owner` cookie) and expires after 30 days. If the app ever gets a second user, mode B is turned off for everyone except owner-authorised sources [EP §3].
 - **Iframes:** `sandbox="allow-scripts allow-same-origin allow-popups"` (as in the prototype), and a 4 s load fallback.
-- **App CSP:** `frame-src` limited to iframe-mode sources; scripts from self only. The app sends `X-Frame-Options: SAMEORIGIN` (as built, not DENY, because the in-app reader frames same-origin routes). Private PDF routes send `X-Frame-Options: SAMEORIGIN` and `Content-Disposition: inline` only to the owner (valid `pmds_owner` cookie).
+- **App CSP and headers (v1, as built):** `vercel.json` sends on every path `X-Frame-Options: SAMEORIGIN` (not DENY, because the in-app reader frames same-origin routes), `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin` and `Content-Security-Policy: frame-ancestors 'self'`. The private PDF file route sets the same `X-Frame-Options`/`nosniff` values itself, plus `Content-Disposition: inline`, only to the owner (valid `pmds_owner` cookie). **Deferred past v1:** the full CSP (`script-src 'self'`, `frame-src` limited to iframe-mode sources); it needs the iframe-mode source list kept in step with the library, and a wrong list blanks embedded sources.
 
 ---
 

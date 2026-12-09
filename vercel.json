@@ -11,6 +11,17 @@
     { "path": "/api/run", "schedule": "0 1 * * *" },
     { "path": "/api/run", "schedule": "0 2 * * *" }
   ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "same-origin" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/router?__path=$1" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }

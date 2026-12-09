@@ -192,3 +192,19 @@ describe('api/router.ts (the one Vercel function)', () => {
     expect(res.status).toBe(401);
   });
 });
+
+describe('vercel.json security headers', () => {
+  it('every path gets SAMEORIGIN framing, nosniff, same-origin referrer and frame-ancestors self, matching the PDF file route', async () => {
+    const { readFileSync } = await import('node:fs');
+    const cfg = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')) as {
+      headers?: { source: string; headers: { key: string; value: string }[] }[];
+    };
+    const all = cfg.headers?.find((h) => h.source === '/(.*)');
+    expect(Object.fromEntries((all?.headers ?? []).map((h) => [h.key, h.value]))).toEqual({
+      'X-Frame-Options': 'SAMEORIGIN',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'same-origin',
+      'Content-Security-Policy': "frame-ancestors 'self'",
+    });
+  });
+});

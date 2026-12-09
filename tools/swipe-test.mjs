@@ -27,6 +27,9 @@ async function testStory(W, H, id) {
   const p = await ctx.newPage();
   const cdp = await ctx.newCDPSession(p);
   await p.goto(url, { waitUntil: 'networkidle' });
+  // the feed draws only stories near the one on screen: scroll to this one first, then wait for it to mount
+  await p.waitForSelector(`.feed-item[data-id="${id}"]`);
+  await p.evaluate((id) => { const it = document.querySelector(`.feed-item[data-id="${id}"]`); document.querySelector('.feed').scrollTo({ top: it.offsetTop, behavior: 'instant' }); }, id);
   await p.waitForSelector(`.feed-item[data-id="${id}"] .track`);
   const info = () => p.evaluate((id) => {
     const it = document.querySelector(`.feed-item[data-id="${id}"]`); const tr = it.querySelector('.track'); const r = tr.getBoundingClientRect();

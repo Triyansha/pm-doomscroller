@@ -28,6 +28,11 @@ jobs:
       - run: npm run typecheck
       - name: contrast gate (chrome and every Hallmark theme, text 4.5, marks and focus 3)
         run: node tools/contrast.mjs --all
+      - name: accent text and strokes use --accent-fg (no raw --accent as text)
+        run: |
+          if grep -nE '(^|[ ;{])(color|stroke): var\(--accent(-2)?(, [^)]*)?\)' prototype/src/styles.css; then
+            echo "::error::text/stroke colours must use var(--accent-fg) or var(--accent-2-fg); --accent is a fill (contrast, PRD A2)"; exit 1
+          fi
       - run: npm test
       - run: npm run lint:stories
       - run: npm --prefix prototype run build

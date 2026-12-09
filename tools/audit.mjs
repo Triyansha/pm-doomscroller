@@ -13,6 +13,8 @@ const only = arg('story', null);
 const asJson = argv.includes('--json');
 // --font-stress: force a wide fallback font so Linux-CI-like (or low-end phone) metrics can be tested on a Mac
 const fontStress = argv.includes('--font-stress');
+// --inject-css <css>: add a stylesheet to every page (used to prove the gates fail, e.g. a clipped slide)
+const injectCss = arg('inject-css', '');
 const VERT_TOL = 4;
 const COMPACT_H = 760; // styles.css: @media (max-height: 760px)
 
@@ -37,6 +39,7 @@ for (const [W, H] of sizes) {
     await p.emulateMedia({ reducedMotion: 'reduce' }); // settle entry animations so geometry is stable
     p.on('pageerror', (e) => errs.push(String(e)));
     await p.goto(url, { waitUntil: 'networkidle' });
+    if (injectCss) await p.addStyleTag({ content: injectCss });
     if (fontStress) { await p.addStyleTag({ content: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' }); await p.waitForTimeout(300); }
     if (big) {
       await p.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
@@ -69,7 +72,7 @@ for (const [W, H] of sizes) {
           const slide = it.querySelectorAll('.slide')[sl];
           const inner = slide.querySelector('.slide-inner');
           const ox = getComputedStyle(inner).overflowX;
-          const out = { clientH: inner.clientHeight, vertical: inner.scrollHeight - inner.clientHeight, sideways: ['clip', 'hidden'].includes(ox) ? 0 : inner.scrollWidth - inner.clientWidth, overlaps: [], offscreen: [] };
+          const out = { clientH: inner.clientHeight, overflowY: getComputedStyle(inner).overflowY, vertical: inner.scrollHeight - inner.clientHeight, sideways: ['clip', 'hidden'].includes(ox) ? 0 : inner.scrollWidth - inner.clientWidth, overlaps: [], offscreen: [] };
           // sideways also: any descendant poking past the slide's right edge
           const sr = inner.getBoundingClientRect();
           let worst = 0;
@@ -94,6 +97,8 @@ for (const [W, H] of sizes) {
         // up to one extra screenful of the slide; taller phones must fit without scrolling.
         const vLimit = H <= COMPACT_H ? Math.max(VERT_TOL, r.clientH) : VERT_TOL;
         if (!big && r.vertical > vLimit) issues.push({ ...base, kind: 'vertical', px: r.vertical });
+        // Overflow is only acceptable when the reader can scroll to it: a clipped or hidden slide-inner loses content.
+        if (r.vertical > VERT_TOL && !['auto', 'scroll'].includes(r.overflowY)) issues.push({ ...base, kind: 'vertical', px: r.vertical, detail: `content is cut off (overflow-y: ${r.overflowY}), not scrollable` });
         if (r.sideways > 1) issues.push({ ...base, kind: 'sideways', px: r.sideways });
         else if (r.poke > 1) issues.push({ ...base, kind: 'sideways', px: r.poke });
         for (const sc of r.scrollers) issues.push({ ...base, kind: 'sideways', px: 0, detail: 'overflow-x auto/scroll on ' + sc });

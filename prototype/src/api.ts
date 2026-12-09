@@ -64,6 +64,18 @@ export async function fetchPrivateStories(since?: Date): Promise<Story[]> {
   }
 }
 
+/** GET /api/reader: the owner-only sanitised reader view of a story's source (PRD R1 mode B). 403 = external only, 410 = text expired. */
+export interface ReaderPayload {
+  title: string;
+  author?: string;
+  publisher: string;
+  date: string | null;
+  canonical: string;
+  html: string;
+  paywall?: 'partial' | 'paid';
+}
+export const fetchReader = (sourceUrl: string) => j<ReaderPayload>(`/api/reader?url=${encodeURIComponent(sourceUrl)}`);
+
 /** The cost sheet's real rows. TODO(Task 31): read the cost ledger from the cloud API. */
 export const fetchLedger = async (): Promise<LedgerRow[]> => [];
 

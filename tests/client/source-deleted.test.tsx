@@ -1,15 +1,20 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import validStory from '../fixtures/stories/valid.json';
 import { ReaderSheet } from '../../prototype/src/components/Sheets';
 import { Cite } from '../../prototype/src/components/Slides';
 import { sourceHref } from '../../prototype/src/source-url';
+import { StoreProvider } from '../../prototype/src/store';
 import type { Story } from '../../prototype/src/types';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+beforeEach(() => {
+  vi.stubGlobal('open', vi.fn(() => ({})));
+});
 afterEach(() => {
+  vi.unstubAllGlobals();
   document.body.innerHTML = '';
 });
 
@@ -19,7 +24,7 @@ const withSource = (source: Partial<Story['source']>): Story => ({ ...base, sour
 
 async function render(node: React.ReactNode) {
   const el = document.body.appendChild(document.createElement('div'));
-  await act(async () => createRoot(el).render(node));
+  await act(async () => createRoot(el).render(<StoreProvider stories={[base]}>{node}</StoreProvider>));
   return el;
 }
 

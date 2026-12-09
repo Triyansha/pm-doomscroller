@@ -43,6 +43,7 @@
     "@vercel/blob": "^2.9.0",
     "@vercel/functions": "^3.12.2",
     "defuddle": "^0.19.13",
+    "dompurify": "^3.5.1",
     "drizzle-orm": "^0.45.4",
     "jsdom": "^25.0.1",
     "pdfjs-dist": "^4.10.38",

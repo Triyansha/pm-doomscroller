@@ -32,6 +32,7 @@ export const ROUTES: Route[] = [
   { pattern: '/api/events', methods: ['POST'], load: () => import('./routes/events.js') },
   { pattern: '/api/export', methods: ['GET'], load: () => import('./routes/export.js') },
   { pattern: '/api/unlock', methods: ['GET'], load: () => import('./routes/unlock.js') },
+  { pattern: '/api/reader', methods: ['GET'], load: () => import('./routes/reader.js') },
   { pattern: '/api/run', methods: ['GET'], load: () => import('./routes/run.js') },
   { pattern: '/api/runs/:id', methods: ['GET'], load: () => import('./routes/runs.js') },
   { pattern: '/api/submit', methods: ['POST'], load: () => import('./routes/submit.js') },

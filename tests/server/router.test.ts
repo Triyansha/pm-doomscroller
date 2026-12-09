@@ -43,6 +43,7 @@ const TABLE: [string, string, string, Record<string, string>][] = [
   ['GET', '/api/export', '/api/export', {}],
   ['GET', '/api/unlock', '/api/unlock', {}],
   ['GET', '/api/run', '/api/run', {}],
+  ['GET', '/api/reader', '/api/reader', {}],
   ['GET', `/api/runs/${JOB}`, '/api/runs/:id', { id: JOB }],
   ['POST', '/api/submit', '/api/submit', {}],
   ['GET', '/api/submissions', '/api/submissions', {}],

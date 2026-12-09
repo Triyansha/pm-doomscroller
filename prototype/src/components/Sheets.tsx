@@ -20,7 +20,7 @@ import {
 import { parsePdf } from '../pdf';
 import { failureReason, rejectionMessage, sendErrorMessage } from '../pdf-reasons';
 import { sourceHref } from '../source-url';
-import { listJobs, retryJob, sendPdf, deletePdf, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
+import { listJobs, retryJob, sendPdf, deletePdf, fetchReader, ApiError, type ReaderPayload, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
@@ -220,22 +220,81 @@ export function CompanySheet({ slug, stories, onClose, onOpenStory }: { slug: st
   );
 }
 
+/** How long an iframe may take to fire `load` before the open-original fallback shows (PRD R1 AC2). */
+export const FRAME_FALLBACK_MS = 4000;
+
+type ReaderState = { s: 'loading' } | { s: 'ok'; data: ReaderPayload } | { s: 'external'; auto: boolean };
+
+/**
+ * "Read the full original" under the source's policy (PRD R1): iframe (mode A), reader (mode B,
+ * owner-only sanitised text from /api/reader) or external (mode C: a new tab plus an
+ * `opened_external` event). A reader source whose text is gone (410) or link-out only (403)
+ * falls back to external.
+ */
 export function ReaderSheet({ story, onClose }: { story: Story; onClose: () => void }) {
   const src = story.source;
-  const [loaded, setLoaded] = useState(false);
+  const { record } = useStore();
   const href = sourceHref(src.url);
   const sameOrigin = href !== null && new URL(href).origin === location.origin;
+  const policy = src.embedPolicy;
+  const [loaded, setLoaded] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const [rd, setRd] = useState<ReaderState>(
+    policy === 'reader' && href ? { s: 'loading' } : { s: 'external', auto: false });
+  const recorded = useRef(false);
+
+  useEffect(() => {
+    if (policy !== 'reader' || !href) return;
+    let live = true;
+    fetchReader(src.url).then(
+      (data) => live && setRd({ s: 'ok', data }),
+      (e) => live && setRd({ s: 'external', auto: e instanceof ApiError && (e.status === 403 || e.status === 410) }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [policy, href, src.url]);
+
+  useEffect(() => {
+    if (policy !== 'iframe' || !href || loaded) return;
+    const t = setTimeout(() => setSlow(true), FRAME_FALLBACK_MS);
+    return () => clearTimeout(t);
+  }, [policy, href, loaded]);
+
+  const external = !!href && (policy === 'external' || (policy === 'reader' && rd.s === 'external'));
+  const auto = policy === 'external' || (rd.s === 'external' && rd.auto);
+  const logEvent = useCallback(() => {
+    if (recorded.current) return;
+    recorded.current = true;
+    record('opened_external', { storyId: story.id, payload: { url: src.url } });
+  }, [record, story.id, src.url]);
+  useEffect(() => {
+    if (!external || !auto || !href || recorded.current) return;
+    // a popup blocker returns null: the button below then opens it and records the event
+    if (window.open(href, '_blank')) logEvent();
+  }, [external, auto, href, logEvent]);
+
+  const data = rd.s === 'ok' ? rd.data : null;
+  const paywall = data?.paywall ?? (src.paywall && src.paywall !== 'free' ? src.paywall : undefined);
+  const host = href ? new URL(href).hostname.replace('www.', '') : '';
+  const readOn = (cls: string) =>
+    href && (
+      <a className={cls} href={href} target="_blank" rel="noopener noreferrer" onClick={logEvent}>
+        Read on {policy === 'reader' ? src.publisher : host} <ArrowSquareOut size={13} aria-hidden="true" />
+      </a>
+    );
   return (
     <Sheet title={src.title} onClose={onClose} wide>
       <div className="reader-bar">
+        {policy === 'reader' && src.publisherSlug && <Logo slug={src.publisherSlug} size={20} />}
         <span>
           {src.publisher}
-          {src.author ? `, ${src.author}` : ''}
+          {(data?.author ?? src.author) ? `, ${data?.author ?? src.author}` : ''}
         </span>
-        <time>{fmt(src.date)}</time>
-        {src.paywall && src.paywall !== 'free' && <span className="tag">{src.paywall === 'partial' ? 'Partly paywalled' : 'Paywalled'}</span>}
+        <time>{fmt((data?.date ?? src.date).slice(0, 10))}</time>
+        {paywall && <span className="tag">{paywall === 'partial' ? 'Partly paywalled' : 'Paywalled'}</span>}
         {href && (
-          <a className="pill" href={href} target="_blank" rel="noreferrer">
+          <a className="pill" href={href} target="_blank" rel="noopener noreferrer" onClick={external ? logEvent : undefined}>
             Open original <ArrowSquareOut size={13} aria-hidden="true" />
           </a>
         )}
@@ -245,18 +304,31 @@ export function ReaderSheet({ story, onClose }: { story: Story; onClose: () => v
           <WarningCircle size={22} aria-hidden="true" />
           <p>Source deleted. The quotes in this story are all that is kept.</p>
         </div>
-      ) : src.embedPolicy === 'iframe' ? (
+      ) : policy === 'iframe' ? (
         <div className="reader-frame">
-          {!loaded && <p className="empty">Loading the original…</p>}
+          {!loaded && !slow && <p className="empty">Loading the original…</p>}
+          {slow && !loaded && (
+            <div className="reader-blocked reader-slow">
+              <WarningCircle size={22} aria-hidden="true" />
+              <p>The original is slow to load, or {src.publisher} blocks being framed.</p>
+              {readOn('pill pill-solid')}
+            </div>
+          )}
           <iframe src={href} title={src.title} onLoad={() => setLoaded(true)} {...(sameOrigin ? {} : { sandbox: 'allow-scripts allow-same-origin allow-popups' })} />
         </div>
+      ) : data ? (
+        <article className="reader-text">
+          {readOn('pill pill-solid reader-cta')}
+          <div className="reader-body" dangerouslySetInnerHTML={{ __html: data.html }} />
+          {readOn('pill pill-solid reader-cta')}
+        </article>
+      ) : rd.s === 'loading' ? (
+        <p className="empty">Loading the text…</p>
       ) : (
         <div className="reader-blocked">
           <WarningCircle size={22} aria-hidden="true" />
           <p>{src.publisher} doesn't allow its pages inside other apps, so this one opens in your browser. Your place in the feed is saved.</p>
-          <a className="pill pill-solid" href={href} target="_blank" rel="noreferrer">
-            Read on {new URL(href).hostname.replace('www.', '')} <ArrowSquareOut size={13} aria-hidden="true" />
-          </a>
+          {readOn('pill pill-solid')}
         </div>
       )}
     </Sheet>

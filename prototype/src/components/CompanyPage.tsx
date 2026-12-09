@@ -8,6 +8,7 @@ import { sourceHref } from '../source-url';
 import { Logo } from './Logo';
 import { ReaderSheet } from './Sheets';
 import { normalizeUrl, useStore } from '../store';
+import { useDialog } from '../dialog';
 
 // A company as a map: the company at the top, a timeline spine running down through everything the library
 // holds on it (PRD-v2 C2). Data comes from GET /api/company/:slug/timeline; offline or on an error the page
@@ -66,12 +67,7 @@ export function CompanyPage({
   const readingRef = useRef(false);
   readingRef.current = reading !== null;
 
-  useEffect(() => {
-    ref.current?.focus();
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && !readingRef.current && onClose();
-    window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
+  useDialog(ref, () => !readingRef.current && onClose());
 
   useEffect(() => {
     let live = true;

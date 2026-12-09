@@ -12,6 +12,7 @@ import { spendLabel } from './components/spend';
 import type { CostPayload } from '../../shared/cost';
 import { levelOf, useStore } from './store';
 import { shouldApplyRemotePosition } from './resume';
+import { scrollBehavior } from './motion';
 import type { Story } from './types';
 
 type Overlay =
@@ -99,7 +100,7 @@ export default function App({ stories, offline = false, audit = false, stale }: 
 
   const scrollToStory = useCallback((id: string, smooth = true) => {
     const el = feed.current?.querySelector(`[data-id="${id}"]`) as HTMLElement | null;
-    if (el && feed.current) feed.current.scrollTo({ top: el.offsetTop, behavior: smooth ? 'smooth' : 'auto' });
+    if (el && feed.current) feed.current.scrollTo({ top: el.offsetTop, behavior: scrollBehavior(smooth) });
   }, []);
 
   // resume where you stopped

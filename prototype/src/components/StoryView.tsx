@@ -5,6 +5,7 @@ import { SlideBody, type Where } from './Slides';
 import { CompanyChip, Logo } from './Logo';
 import { useStore } from '../store';
 import { themeStyle } from '../theme';
+import { scrollBehavior } from '../motion';
 import { companyBySlug } from '../data/companies';
 
 export interface StoryNav {
@@ -50,7 +51,7 @@ export function StoryView({
     const el = track.current;
     if (!el) return;
     const clamped = Math.max(0, Math.min(story.slides.length - 1, i));
-    el.scrollTo({ left: clamped * el.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    el.scrollTo({ left: clamped * el.clientWidth, behavior: scrollBehavior(smooth) });
   }, [story.slides.length]);
 
   // restore reading position once
@@ -167,6 +168,7 @@ export function StoryView({
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${story.slides.length}: ${sl.h}`}
             aria-hidden={Math.abs(i - idx) > 1}
+            {...(Math.abs(i - idx) > 1 ? { inert: '' } : {})}
           >
             <div
               className="slide-inner"

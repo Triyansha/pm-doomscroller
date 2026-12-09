@@ -17,6 +17,7 @@ import {
   ArrowRight,
   Trash,
 } from '@phosphor-icons/react';
+import { useDialog } from '../dialog';
 import { parsePdf } from '../pdf';
 import { failureReason, rejectionMessage, sendErrorMessage } from '../pdf-reasons';
 import { sourceHref } from '../source-url';
@@ -146,16 +147,7 @@ export function PdfJobList({ jobs, onOpenStory, onRetry, onDelete }: {
 
 export function Sheet({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const prev = document.activeElement as HTMLElement | null;
-    ref.current?.focus();
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', k);
-    return () => {
-      window.removeEventListener('keydown', k);
-      prev?.focus?.();
-    };
-  }, [onClose]);
+  useDialog(ref, onClose);
   return (
     <div className="sheet-scrim" onClick={onClose}>
       <div className={`sheet${wide ? ' sheet-wide' : ''}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref} onClick={(e) => e.stopPropagation()}>

@@ -1,6 +1,8 @@
 // Layout audit: visits every slide of every story at each phone size, in a normal pass and a 200%-text pass.
+// Also opens the Profile sheet (Time, This week, skills, badges) and the Cost sheet at each size and in the 200% pass
+// (not in --story mode: those are per-story audits for the worker).
 // Usage: node tools/audit.mjs [--url http://localhost:5180/] [--sizes 390x844,360x640] [--story id] [--json]
-// Exits 1 on any issue. --json prints { storyId, slideIndex, kind, px }[] (kind: vertical|sideways|overlap).
+// Exits 1 on any issue. At heights <= 760 a slide may scroll vertically (up to one more screenful); taller must fit. --json prints { storyId, slideIndex, kind, px }[] (kind: vertical|sideways|overlap).
 import { chromium } from 'playwright-core';
 
 const argv = process.argv.slice(2);
@@ -12,6 +14,7 @@ const asJson = argv.includes('--json');
 // --font-stress: force a wide fallback font so Linux-CI-like (or low-end phone) metrics can be tested on a Mac
 const fontStress = argv.includes('--font-stress');
 const VERT_TOL = 4;
+const COMPACT_H = 760; // styles.css: @media (max-height: 760px)
 
 const launch = { channel: 'chrome', headless: true };
 if (process.env.CHROME_PATH) { delete launch.channel; launch.executablePath = process.env.CHROME_PATH; }
@@ -27,6 +30,9 @@ for (const [W, H] of sizes) {
   for (const big of [false, true]) {
     const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true });
     await ctx.addCookies([UNLOCKED]); // act as the owner's unlocked browser: no api/ behind vite preview
+    // No api/ behind vite preview: give the two sheets realistic payloads so their real layouts are measured
+    await ctx.route('**/api/metrics', (r) => r.fulfill({ json: { days: [], returnDays: 5, finishedCases: 9, casesPerDay: 1.8, sessions: 12, slidesPerSession: 14.5, selfCheck: { passed: 3, total: 4, rate: 0.75 }, bookmarks: { made: 6, revisited: 2 }, timeMs: 7_380_000 } }));
+    await ctx.route('**/api/cost', (r) => r.fulfill({ json: { mtd: 12.4, forecast: 31.75, cap: 100, byLine: { story: 8.12, triage: 1.3, retry: 0.44, pdf: 1.9, backfill: 0.2, hosting: 0.44 }, runs: [{ id: 'r1', runKey: '2026-12-07-am', usd: 1.37, published: 4 }, { id: 'r2', runKey: '2026-12-06-pm', usd: 0.9, published: 3 }], nextRunPlan: 'The forecast is over the budget, so the next run will take fewer stories and skip the backfill.', lastRunNote: 'The last run kept to the plan.' } }));
     const p = await ctx.newPage();
     await p.emulateMedia({ reducedMotion: 'reduce' }); // settle entry animations so geometry is stable
     p.on('pageerror', (e) => errs.push(String(e)));
@@ -63,7 +69,7 @@ for (const [W, H] of sizes) {
           const slide = it.querySelectorAll('.slide')[sl];
           const inner = slide.querySelector('.slide-inner');
           const ox = getComputedStyle(inner).overflowX;
-          const out = { vertical: inner.scrollHeight - inner.clientHeight, sideways: ['clip', 'hidden'].includes(ox) ? 0 : inner.scrollWidth - inner.clientWidth, overlaps: [], offscreen: [] };
+          const out = { clientH: inner.clientHeight, vertical: inner.scrollHeight - inner.clientHeight, sideways: ['clip', 'hidden'].includes(ox) ? 0 : inner.scrollWidth - inner.clientWidth, overlaps: [], offscreen: [] };
           // sideways also: any descendant poking past the slide's right edge
           const sr = inner.getBoundingClientRect();
           let worst = 0;
@@ -84,13 +90,42 @@ for (const [W, H] of sizes) {
         const tag = `${W}x${H}${big ? '@200%' : ''}`;
         const base = { storyId: id, slideIndex: sl, size: tag };
         // 200% pass: vertical scroll inside a slide is allowed; sideways never is.
-        if (!big && r.vertical > VERT_TOL) issues.push({ ...base, kind: 'vertical', px: r.vertical });
+        // Phones 760px tall or less keep their type size (>= 12px) and scroll inside the slide instead (PRD A2 AC6),
+        // up to one extra screenful of the slide; taller phones must fit without scrolling.
+        const vLimit = H <= COMPACT_H ? Math.max(VERT_TOL, r.clientH) : VERT_TOL;
+        if (!big && r.vertical > vLimit) issues.push({ ...base, kind: 'vertical', px: r.vertical });
         if (r.sideways > 1) issues.push({ ...base, kind: 'sideways', px: r.sideways });
         else if (r.poke > 1) issues.push({ ...base, kind: 'sideways', px: r.poke });
         for (const sc of r.scrollers) issues.push({ ...base, kind: 'sideways', px: 0, detail: 'overflow-x auto/scroll on ' + sc });
         // diagram nodes are absolutely placed; 200% text is only judged on sideways overflow
         if (!big) for (const o of r.overlaps) issues.push({ ...base, kind: 'overlap', px: 0, detail: o });
         if (!big) for (const o of r.offscreen) issues.push({ ...base, kind: 'overlap', px: 0, detail: 'offscreen ' + o });
+      }
+    }
+    // The two sheets that hold real data: Profile (Time block, weekly metrics, skill map, badges) and Cost.
+    if (!only) {
+      for (const [name, opener] of [['profile', '.bar-stat.xp'], ['cost', '.bar-stat:not(.xp)']]) {
+        await p.evaluate(() => document.querySelector('.feed').scrollTo({ top: 0 }));
+        await p.click(opener);
+        await p.waitForSelector('.sheet .sheet-body');
+        await p.waitForTimeout(500); // payloads arrive
+        if (big) await p.evaluate(() => { const els = [...document.querySelectorAll('.sheet *')]; const fs = els.map((e) => parseFloat(getComputedStyle(e).fontSize)); els.forEach((e, i) => e.style.setProperty('font-size', fs[i] * 2 + 'px', 'important')); });
+        await p.waitForTimeout(250);
+        const r = await p.evaluate(() => {
+          const sheet = document.querySelector('.sheet'), body = sheet.querySelector('.sheet-body'), sr = sheet.getBoundingClientRect();
+          let worst = 0, who = '';
+          sheet.querySelectorAll('*').forEach((e) => { const b = e.getBoundingClientRect(); if (b.width && b.right - sr.right > worst && !e.closest('.sr-only')) { worst = b.right - sr.right; who = e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]; } });
+          const head = sheet.querySelector('.sheet-head').getBoundingClientRect();
+          return { sideways: body.scrollWidth - body.clientWidth, poke: Math.round(worst), who, headVisible: head.top >= -1 && head.bottom <= innerHeight + 1, reachable: body.scrollHeight <= body.clientHeight || getComputedStyle(body).overflowY === 'auto', chars: body.textContent.length };
+        });
+        const base = { storyId: `sheet:${name}`, slideIndex: -1, size: `${W}x${H}${big ? '@200%' : ''}` };
+        if (r.chars < 40) issues.push({ ...base, kind: 'overlap', px: 0, detail: `${name} sheet rendered no content` });
+        if (r.sideways > 1) issues.push({ ...base, kind: 'sideways', px: r.sideways });
+        else if (r.poke > 1) issues.push({ ...base, kind: 'sideways', px: r.poke, detail: r.who });
+        if (!r.headVisible) issues.push({ ...base, kind: 'vertical', px: 0, detail: 'sheet title and Close are off screen' });
+        if (!r.reachable) issues.push({ ...base, kind: 'vertical', px: 0, detail: 'sheet body does not scroll' });
+        await p.keyboard.press('Escape');
+        await p.waitForTimeout(150);
       }
     }
     await ctx.close();

@@ -26,12 +26,14 @@ jobs:
       - name: one Vercel function (api/router.ts only; Hobby allows 12)
         run: node tools/check-function-count.mjs
       - run: npm run typecheck
+      - name: contrast gate (chrome + every Hallmark theme: text 4.5:1, marks and focus 3:1)
+        run: node tools/contrast.mjs --all
       - run: npm test
       - run: npm run lint:stories
       - run: npm --prefix prototype run build
   layout:
-    timeout-minutes: 25
-    # Layout audit + swipe test at 390x844 and 360x640, against the built app in Google Chrome.
+    timeout-minutes: 40
+    # Layout audit + swipe test + accessibility gate at 390x844 and 360x640, against the built app in Google Chrome.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,6 +60,10 @@ jobs:
         run: node tools/audit.mjs --url http://localhost:4173/ --sizes 390x844,360x640
       - name: swipe test
         run: node tools/swipe-test.mjs --url http://localhost:4173/ --sizes 390x844,360x640
+      # Task 33 (PRD A2): axe (WCAG 2.2 AA) on every slide and sheet, 44px targets, focus ring, 12px text,
+      # slide names, reduced motion, focus traps and focus return. Same Chrome, same harness as the audit.
+      - name: accessibility gate (WCAG 2.2 AA)
+        run: node tools/a11y.mjs --url http://localhost:4173/ --sizes 390x844,360x640
       # Task 25: the + sheet's PDF tab end to end in Chrome, against the real router and handlers on
       # a local server (tests/e2e/server.ts: pglite, in-memory Blob, LLM_FAKE=1). The e2e bundle
       # differs from the deployed one only by the upload seam (PMDS_E2E=1, see prototype/src/api.ts).

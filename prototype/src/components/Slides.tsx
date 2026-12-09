@@ -296,11 +296,13 @@ function PathsView({ story, slide }: SlideProps & { slide: PathsSlide }) {
               <Icon size={13} weight="bold" aria-hidden="true" /> {label}
             </div>
             {(['a', 'b'] as const).map((side) => (
-              <ul key={side} role="cell">
-                {(slide[side][key] as string[]).map((t, i) => (
-                  <li key={i}>{t}</li>
-                ))}
-              </ul>
+              <div key={side} role="cell" className="paths-cell">
+                <ul>
+                  {(slide[side][key] as string[]).map((t, i) => (
+                    <li key={i}>{t}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         ))}

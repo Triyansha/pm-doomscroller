@@ -3,7 +3,7 @@
 // one step per advanceRun() call, so no single Vercel invocation needs to outlive 300 s and a
 // run interrupted mid-way resumes on the next cron tick. Step modules (Tasks 13–18) plug into
 // the StepRegistry (defaultSteps below).
-import { and, asc, desc, eq, inArray, lt, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, lt, notLike, sql } from 'drizzle-orm';
 import type { Db } from './db/client.js';
 import { runs, stories } from './db/schema.js';
 import type { Llm } from './llm.js';
@@ -151,12 +151,16 @@ export async function startRun(db: Db, trigger: RunTrigger, now: Date): Promise<
   return rows[0] ? { runId: rows[0].id } : null;
 }
 
+/** run_key prefix of the one-off backfill runs (tools/backfill.ts): only that tool advances them, never the daily paths. */
+export const BACKFILL_KEY_PREFIX = 'backfill-';
+const notBackfill = notLike(runs.runKey, `${BACKFILL_KEY_PREFIX}%`);
+
 /** Oldest run that stopped before submitting (time budget or crash), for the next tick to resume. */
 export async function resumableRun(db: Db): Promise<string | null> {
   const [r] = await db
     .select({ id: runs.id })
     .from(runs)
-    .where(inArray(runs.status, PRE_SUBMIT))
+    .where(and(inArray(runs.status, PRE_SUBMIT), notBackfill))
     .orderBy(asc(runs.startedAt))
     .limit(1);
   return r?.id ?? null;
@@ -303,7 +307,7 @@ export type CollectOpts = {
  */
 export async function collectIfEnded(o: CollectOpts): Promise<{ runId: string; status: RunStatus }[]> {
   // Cheap check first, so the common feed request opens no transaction.
-  const [any] = await o.db.select({ id: runs.id }).from(runs).where(inArray(runs.status, POST_SUBMIT)).limit(1);
+  const [any] = await o.db.select({ id: runs.id }).from(runs).where(and(inArray(runs.status, POST_SUBMIT), notBackfill)).limit(1);
   if (!any) return [];
   const llm = o.getLlm();
   const claimed = await o.db.transaction(async (tx) => {
@@ -314,7 +318,7 @@ export async function collectIfEnded(o: CollectOpts): Promise<{ runId: string; s
     return tx
       .update(runs)
       .set({ leaseUntil: leaseExpiry })
-      .where(and(inArray(runs.status, POST_SUBMIT), leaseFree))
+      .where(and(inArray(runs.status, POST_SUBMIT), notBackfill, leaseFree))
       .returning({ id: runs.id, status: runs.status, startedAt: runs.startedAt, lease: runs.leaseUntil });
   });
   claimed.sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime());

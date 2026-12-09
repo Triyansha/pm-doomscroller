@@ -62,7 +62,7 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision, opts: {
   };
 
   const rows = await db.select({ id: items.id, triage: items.triage, publishedAt: items.publishedAt, fetchedAt: items.fetchedAt })
-    .from(items).where(and(eq(items.status, 'triaged'), opts.window ? inWindow(opts.window) : undefined));
+    .from(items).where(and(eq(items.status, 'triaged'), opts.window ? inWindow(opts.window) : eq(items.backfill, false)));
   const cands = rows.map(toCand).filter((c): c is Cand => !!c).sort(rank);
 
   const used = new Map<string, number>();

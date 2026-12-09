@@ -20,7 +20,7 @@ import { bumpCounts } from '../counts.js';
 import { BATCH_GIVE_UP_MS, type RunCtx, type RunStatus } from '../run.js';
 import { MODEL_HAIKU, priceUsage } from '../../shared/pricing.js';
 import { extractPending, purgeExpiredText } from './extract.js';
-import { applyTriage, pendingWhere, triageContext, triageRequest, TRIAGE_MAX_TOKENS } from './triage.js';
+import { applyTriage, pendingWhere, triageContext, triageInputSchema, triageRequest, TRIAGE_MAX_TOKENS } from './triage.js';
 import { CHARS_PER_TOKEN } from './generate.js';
 import type { ItemWindow } from './window.js';
 
@@ -69,7 +69,7 @@ export async function triageBatchStep(ctx: RunCtx, window: ItemWindow, perRunCap
     }
     const entries = new Map((await ctx.llm.batchResults(st.batchId)).map((e) => [e.customId, e]));
     const ids = st.ids ?? [];
-    const still = await ctx.db.select().from(items).where(and(inArray(items.id, ids), pendingWhere(ctx.runId)));
+    const still = await ctx.db.select().from(items).where(and(inArray(items.id, ids), pendingWhere(ctx.runId, window)));
     const { slugs } = await triageContext(ctx);
     for (const item of still) {
       const e = entries.get(item.id);
@@ -92,7 +92,9 @@ export async function triageBatchStep(ctx: RunCtx, window: ItemWindow, perRunCap
 
   const { system, names } = await triageContext(ctx);
   const reqs: { customId: string; params: LlmRequest }[] = batch.map((it) => ({ customId: it.id, params: triageRequest(it, names.get(it.sourceId) ?? 'unknown', system) }));
-  const worst = reqs.reduce((a, r) => a + triageItemUsd(system.length, r.params.user.length), 0);
+  // the cached prefix is the system prompt plus the emit_triage tool schema (same basis as the plan's unit cost)
+  const prefix = system.length + JSON.stringify(triageInputSchema()).length;
+  const worst = reqs.reduce((a, r) => a + triageItemUsd(prefix, r.params.user.length), 0);
   const spent = await runCost(ctx.db, ctx.runId);
   if (spent + worst > perRunCap) {
     const msg = `triage worst case $${worst.toFixed(2)} for ${reqs.length} items plus $${spent.toFixed(2)} already spent is over the $${perRunCap} per-run cap; use a smaller window`;

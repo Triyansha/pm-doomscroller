@@ -48,7 +48,7 @@ import { selectItems } from '../server/pipeline/select.js';
 import { MAX_TRIAGE_CHARS, systemText, triageInputSchema } from '../server/pipeline/triage.js';
 import { backfillTriagingStep, triageItemUsd } from '../server/pipeline/triage-batch.js';
 import { buildSystemPrompt } from '../server/pipeline/prompt.js';
-import type { ItemWindow } from '../server/pipeline/window.js';
+import { markBackfillItems, type ItemWindow } from '../server/pipeline/window.js';
 import { parseCompanyFile, parseFrontmatter, parsePublicationFile } from '../server/library/parse.js';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage } from '../shared/pricing.js';
 import { normalizeUrl } from '../shared/url.js';
@@ -171,6 +171,8 @@ export type Estimate = {
   found: Record<ItemType, number>;
   undatedOrOutOfRange: { feedUndated: number; libraryUndated: number };
   alreadyHandled: number;
+  /** Of toTriageTotal: items already stored (e.g. the library seed) that are still `new`. */
+  storedPending: number;
   contentDuplicates: number;
   toTriage: Record<ItemType, number>;
   toTriageTotal: number;
@@ -271,6 +273,7 @@ export async function estimateBackfill(db: Db, deps: EstimateDeps, opts: Backfil
   const toTriage: Record<ItemType, number> = { ...found };
   const plan: PlanItem[] = [];
   let alreadyHandled = 0;
+  let storedPending = 0;
   let contentDuplicates = 0;
   const units = await ro((tx) => unitCosts(tx));
 
@@ -304,6 +307,7 @@ export async function estimateBackfill(db: Db, deps: EstimateDeps, opts: Backfil
       const st = stored.get(u);
       if (st) {
         if (!pendingStatus(st)) { alreadyHandled++; continue; }
+        storedPending++;
       } else if (c.contentHash && knownHashes.has(c.contentHash)) { contentDuplicates++; continue; }
       toTriage[c.type]++;
       plan.push({ at: c.at, pending: true });
@@ -317,6 +321,7 @@ export async function estimateBackfill(db: Db, deps: EstimateDeps, opts: Backfil
       if (all.has(x.u)) continue;
       if (!pendingStatus({ status: x.status, attempts: (x.triage as { attempts?: number } | null)?.attempts ?? 0 })) continue;
       found['stored, untriaged']++;
+      storedPending++;
       toTriage['stored, untriaged']++;
       plan.push({ at: x.at!, pending: true });
     }
@@ -346,6 +351,7 @@ export async function estimateBackfill(db: Db, deps: EstimateDeps, opts: Backfil
     found,
     undatedOrOutOfRange: { feedUndated, libraryUndated: libUndated },
     alreadyHandled,
+    storedPending,
     contentDuplicates,
     toTriage,
     toTriageTotal,
@@ -377,6 +383,7 @@ export function formatEstimate(e: Estimate): string {
   L.push('', 'After dedupe (against the items already stored)');
   row('already triaged / storied / duplicate', e.alreadyHandled);
   row('same content as a stored item', e.contentDuplicates);
+  row('already stored, still pending', e.storedPending);
   for (const k of Object.keys(e.toTriage) as ItemType[]) row(`to triage: ${k}`, e.toTriage[k]);
   row('to triage: total', e.toTriageTotal);
   L.push('', 'Items per month (pending + already handled)');
@@ -487,10 +494,15 @@ function chunkSteps(s: Scope): StepRegistry {
 }
 
 /** Steps of the ingest run: every registry feed at its full depth since `from`, then done. */
-function ingestSteps(from: Date): StepRegistry {
+function ingestSteps(from: Date, end: Date): StepRegistry {
   const never = async (): Promise<RunStatus> => { throw new Error('ingest run has no such step'); };
   return {
-    fetching: async (ctx) => ((await fetchFeeds(ctx, from)).more ? 'fetching' : 'triaging'),
+    fetching: async (ctx) => {
+      const r = await fetchFeeds(ctx, from);
+      // Keep the daily runs away from everything in the range (also what this chunk just inserted).
+      await markBackfillItems(ctx.db, { from, to: end });
+      return r.more ? 'fetching' : 'triaging';
+    },
     triaging: async () => 'done',
     selecting: never,
     submitted: never,
@@ -506,8 +518,14 @@ async function waiting(db: Db, runId: string): Promise<boolean> {
   return r.status === 'submitted' || r.status === 'collecting' || !!(r.counts as { triageBatch?: { batchId?: string } } | null)?.triageBatch?.batchId;
 }
 
+/** Did the run write any story row (whatever its status)? */
+async function hasStories(db: Db, runId: string): Promise<boolean> {
+  const [r] = await db.select({ id: stories.id }).from(stories).where(eq(stories.runId, runId)).limit(1);
+  return !!r;
+}
+
 /** Creates (or reopens a failed, batch-free) run row and drives it to a terminal status. */
-async function drive(d: Required<Pick<RunDeps, 'db' | 'llm' | 'fetcher' | 'now' | 'sleep' | 'log' | 'maxTicksPerRun'>> & Pick<RunDeps, 'lookup'>, key: string, win: { from: Date; to: Date }, steps: StepRegistry, startAt: RunStatus): Promise<ChunkResult> {
+async function drive(d: Required<Pick<RunDeps, 'db' | 'llm' | 'fetcher' | 'now' | 'sleep' | 'log' | 'maxTicksPerRun'>> & Pick<RunDeps, 'lookup'>, key: string, win: { from: Date; to: Date }, steps: StepRegistry, startAt: RunStatus, reopenEmpty = false): Promise<ChunkResult> {
   const { db } = d;
   const [have] = await db.select().from(runs).where(eq(runs.runKey, key));
   let runId: string;
@@ -519,13 +537,18 @@ async function drive(d: Required<Pick<RunDeps, 'db' | 'llm' | 'fetcher' | 'now' 
     d.log(`${key}: started`);
   } else {
     runId = have.id;
-    if (have.status === 'done') return { key, status: 'skipped', note: 'already finished' };
+    if (have.status === 'done') {
+      if (!reopenEmpty || (await hasStories(db, runId))) return { key, status: 'skipped', note: 'already finished' };
+      // Finished without a single story (budget refusal, quota 0, nothing passed triage): try again, with a fresh decision.
+      await db.update(runs).set({ status: startAt, error: null, finishedAt: null, leaseUntil: null, budget: null }).where(eq(runs.id, runId));
+      d.log(`${key}: reopened, it finished with no stories`);
+    } else
     if (have.status === 'failed') {
       const c = have.counts as { generation?: { submittingAt?: string }; triageBatch?: unknown; retry?: unknown } | null;
       if (have.batchId || c?.generation?.submittingAt || c?.triageBatch || c?.retry) {
         return { key, status: 'left-for-owner', note: `failed with a batch in flight or started (${have.error ?? 'no error'}); check the Anthropic console, then decide` };
       }
-      await db.update(runs).set({ status: startAt, error: null, finishedAt: null, leaseUntil: null }).where(eq(runs.id, runId));
+      await db.update(runs).set({ status: startAt, error: null, finishedAt: null, leaseUntil: null, budget: null }).where(eq(runs.id, runId));
       d.log(`${key}: reopened after failure (${have.error ?? 'no error'})`);
     } else d.log(`${key}: resuming at ${have.status}`);
   }
@@ -544,10 +567,11 @@ async function drive(d: Required<Pick<RunDeps, 'db' | 'llm' | 'fetcher' | 'now' 
 
 /** Overlap with a finished backfill run's window (so a rerun with a different split still skips finished months). */
 async function finishedOverlap(db: Db, w: { from: Date; to: Date }): Promise<string | null> {
-  const rows = await db.select({ key: runs.runKey, counts: runs.counts }).from(runs).where(and(like(runs.runKey, `${RUN_PREFIX}%`), notLike(runs.runKey, `${RUN_PREFIX}ingest-%`), eq(runs.status, 'done')));
+  const rows = await db.select({ id: runs.id, key: runs.runKey, counts: runs.counts }).from(runs).where(and(like(runs.runKey, `${RUN_PREFIX}%`), notLike(runs.runKey, `${RUN_PREFIX}ingest-%`), eq(runs.status, 'done')));
   for (const r of rows) {
     const b = (r.counts as { backfill?: { from: string; to: string } } | null)?.backfill;
-    if (b && new Date(b.from) < w.to && new Date(b.to) > w.from) return r.key;
+    // A month that finished with no stories is not covered: it is tried again.
+    if (b && new Date(b.from) < w.to && new Date(b.to) > w.from && (await hasStories(db, r.id))) return r.key;
   }
   return null;
 }
@@ -576,8 +600,11 @@ export async function runBackfill(deps: RunDeps, opts: BackfillOpts): Promise<Ba
   const perRunCap = opts.perRunCap ?? PER_RUN_CAP;
   const results: ChunkResult[] = [];
   if (deps.seed) await deps.seed(d.db);
+  // The seeded library items (and anything already stored) in the range belong to the backfill from here on.
+  const flagged = await markBackfillItems(d.db, { from: r.from, to: r.end });
+  d.log(`flagged ${flagged} stored items in the range as backfill items (the daily runs skip them)`);
 
-  const ingest = await drive(d, `${RUN_PREFIX}ingest-${opts.from}`, { from: r.from, to: r.end }, ingestSteps(r.from), 'fetching');
+  const ingest = await drive(d, `${RUN_PREFIX}ingest-${opts.from}`, { from: r.from, to: r.end }, ingestSteps(r.from, r.end), 'fetching');
   results.push(ingest);
   if (ingest.status !== 'done' && ingest.status !== 'skipped') return { runs: results, generated: await generatedSoFar(d.db) };
 
@@ -588,7 +615,7 @@ export async function runBackfill(deps: RunDeps, opts: BackfillOpts): Promise<Ba
     const win = { from: c.start, to: c.end };
     const overlap = await finishedOverlap(d.db, win);
     if (overlap) { results.push({ key: c.key, status: 'skipped', note: `window already covered by finished run ${overlap}` }); d.log(`${c.key}: skipped, ${overlap} already finished`); continue; }
-    const res = await drive(d, c.key, win, chunkSteps({ window: win, cap: opts.cap, rangeEnd: r.end, perRunCap }), 'triaging');
+    const res = await drive(d, c.key, win, chunkSteps({ window: win, cap: opts.cap, rangeEnd: r.end, perRunCap }), 'triaging', true);
     results.push(res);
     if (res.status === 'failed' || res.status === 'left-for-owner') { d.log(`stopping: ${c.key} ${res.status}`); break; }
   }
@@ -599,7 +626,10 @@ export async function runBackfill(deps: RunDeps, opts: BackfillOpts): Promise<Ba
 
 function arg(argv: string[], name: string): string | undefined {
   const i = argv.indexOf(name);
-  return i >= 0 ? argv[i + 1] : undefined;
+  if (i < 0) return undefined;
+  const v = argv[i + 1];
+  if (v === undefined || v.startsWith('--')) throw new Error(`${name} needs a value`);
+  return v;
 }
 
 export async function main(argv: string[]): Promise<number> {

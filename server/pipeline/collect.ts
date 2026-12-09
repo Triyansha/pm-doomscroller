@@ -40,7 +40,9 @@ import LIBRARY_URLS from '../generated/library-urls.json' with { type: 'json' };
 import type { Db } from '../db/client.js';
 import { items, runs, sources, stories } from '../db/schema.js';
 import type { BatchEntry, LlmRequest } from '../llm.js';
-import { recordUsage } from '../ledger.js';
+import { recordUsage, runCost } from '../ledger.js';
+import { PER_RUN_CAP } from '../budget.js';
+import { priceUsage } from '../../shared/pricing.js';
 import { dispatchAuditWorkflow } from '../audit-dispatch.js';
 import { BATCH_GIVE_UP_MS, type RunCtx, type RunStatus } from '../run.js';
 import { bumpCounts } from '../counts.js';
@@ -48,7 +50,7 @@ import { lintStory, type LintIssue, type LintReport } from '../../shared/lint.js
 import { parseStory, type EmbedPolicy, type Story } from '../../shared/schema.js';
 import { normalizeUrl, urlsIn } from '../../shared/url-normalize.js';
 import {
-  buildStoryRequest, generatorVersion, parseTriage, prepareGeneration, sourceTextOf, type GenerationItem,
+  buildStoryRequest, CHARS_PER_TOKEN, generatorVersion, parseTriage, prefixChars, prepareGeneration, sourceTextOf, type GenerationItem,
 } from './generate.js';
 import { persistCandidate, writeStoryRow } from './publish.js';
 
@@ -352,6 +354,30 @@ async function collectBatchInto(ctx: RunCtx, out: CollectCounts): Promise<Collec
     const req = await buildStoryRequest(db, prep, item, triage, g.model, maxTokens);
     reqs.push({ customId: retryCustomId(id), params: { ...req, user: withReport(req.user, report) } });
     retryItems[id] = { model: g.model, maxTokens, generatorVersion: generatorVersion(g.model, prep.system.version, prep.guideV) };
+  }
+  // Per-run hard cap (TD §9) on the retry batch too: worst case of the retry requests plus what the run
+  // has spent; the lowest-ranked drafts (the end of the run's order) are given up as lint_failed until it fits.
+  const prefix = prefixChars(prep.system.text);
+  const idOf = (r: { customId: string }) => r.customId.slice('retry-'.length);
+  const usdOf = (r: { customId: string; params: LlmRequest }) => {
+    const it = retryItems[idOf(r)]!;
+    return priceUsage(it.model, {
+      input_tokens: Math.ceil(r.params.user.length / CHARS_PER_TOKEN),
+      cache_creation_input_tokens: Math.ceil(prefix / CHARS_PER_TOKEN),
+      output_tokens: it.maxTokens,
+    }, { batch: true });
+  };
+  let worst = reqs.reduce((a, r) => a + usdOf(r), 0);
+  const room = PER_RUN_CAP - (await runCost(db, ctx.runId));
+  while (reqs.length && worst > room) {
+    const r = reqs.pop()!;
+    const id = idOf(r);
+    worst -= usdOf(r);
+    const report = failed({}, [{ rule: 'retry-cap', text: `a retry would pass the $${PER_RUN_CAP} per-run cap` }]).report;
+    await discard(db, ctx.runId, id, {}, report, gen[id]!.generatorVersion);
+    Reflect.deleteProperty(retryItems, id);
+    out.discarded++;
+    await ctx.log(`collect: lint_failed item ${id} (${itemRows.get(id)!.title}): retry-cap (worst case would pass the $${PER_RUN_CAP} per-run cap)`);
   }
   if (!reqs.length) return out;
   const submittingAt = ctx.now.toISOString();

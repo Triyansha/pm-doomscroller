@@ -68,6 +68,8 @@ export const items = pgTable(
     triage: jsonb('triage'),
     status: text('status').notNull().default('new'), // new | duplicate | near_duplicate | triaged | selected | skipped | storied
     dupOf: uuid('dup_of'),
+    /** Set by the backfill (tools/backfill.ts) on every item in its date range: the twice-daily runs neither triage nor select these. */
+    backfill: boolean('backfill').notNull().default(false),
     /** Run that picked this item (Task 16 selection). Null until selected; makes selection idempotent per run. */
     selectedRunId: uuid('selected_run_id'),
     /** Position within that run's selection (0 = first), so a replay returns the original order. */

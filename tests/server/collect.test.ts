@@ -96,6 +96,17 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe('collectBatch', () => {
+  it('the retry batch respects the per-run cap: drafts that would pass it are lint_failed (retry-cap), none submitted', async () => {
+    await db.insert(costLedger).values({ runId, provider: 'anthropic', model: MODEL_SONNET, kind: 'story', batch: true, tokensIn: 1, tokensOut: 1, usd: '4.9900', priceVersion: 'x' });
+    const a = await addItem({ maxTokens: 10000 });
+    const b = await addItem({ maxTokens: 10000 });
+    script[a] = res(bad());
+    script[b] = res(bad());
+    expect(await collectBatch(ctx)).toEqual({ passed: 0, retried: 0, discarded: 2 });
+    expect(retryBatches()).toHaveLength(0);
+    expect((await storyOf(a))!.status).toBe('lint_failed');
+    expect(JSON.stringify((await storyOf(b))!.lintReport)).toContain('retry-cap');
+  });
   it('a refusal is a failure: retried with the category in the report, Sonnet retry asks for medium effort', async () => {
     const a = await addItem({ maxTokens: 10000 });
     script[a] = res(undefined, { stopReason: 'refusal', stopDetail: 'refusal: general_harms' });

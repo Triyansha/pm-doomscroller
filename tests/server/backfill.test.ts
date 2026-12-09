@@ -6,10 +6,14 @@ import { costLedger, items, runs, sources, stories } from '../../server/db/schem
 import type { Db } from '../../server/db/client';
 import type { BatchEntry, Llm, LlmRequest, LlmResult } from '../../server/llm';
 import { medianRunCost } from '../../server/forecast';
+import { collectIfEnded, makeRunCtx, resumableRun } from '../../server/run';
+import { selectItems } from '../../server/pipeline/select';
+import { triagePending } from '../../server/pipeline/triage';
+import { markBackfillItems } from '../../server/pipeline/window';
 import { MODEL_SONNET } from '../../shared/pricing';
 import type { Story } from '../../shared/schema';
 import {
-  estimateBackfill, formatEstimate, generatedSoFar, libraryItems, planChunks, rangeOf, runBackfill, type PlanItem,
+  estimateBackfill, formatEstimate, generatedSoFar, libraryItems, main, planChunks, rangeOf, runBackfill, type PlanItem,
 } from '../../tools/backfill';
 import { makeTestDb } from '../helpers/db';
 import VALID from '../fixtures/stories/valid.json';
@@ -29,7 +33,7 @@ const result = (toolInput: unknown, usage = { input_tokens: 3000, output_tokens:
 });
 
 /** Fake LLM for the backfill: triage batches answer with a passing triage, story batches with the valid story. */
-function backfillLlm(): Llm & { batches: { tool: string; ids: string[] }[]; creates: number } {
+function backfillLlm(triageAnswer: (id: string) => BatchEntry | 'omit' | undefined = () => undefined): Llm & { batches: { tool: string; ids: string[] }[]; creates: number } {
   const batches: { tool: string; ids: string[] }[] = [];
   const byId = new Map<string, string>();
   let creates = 0;
@@ -46,10 +50,12 @@ function backfillLlm(): Llm & { batches: { tool: string; ids: string[] }[]; crea
     async batchStatus() { return 'ended'; },
     async batchResults(id): Promise<BatchEntry[]> {
       const b = batches[Number(id.split('_')[1]) - 1]!;
-      return b.ids.map((customId) =>
-        b.tool === 'emit_triage'
-          ? { customId, result: result(TRIAGE) }
-          : { customId, result: result(VALID, { input_tokens: 9000, output_tokens: 5000 }) });
+      return b.ids.flatMap((customId): BatchEntry[] => {
+        if (b.tool !== 'emit_triage') return [{ customId, result: result(VALID, { input_tokens: 9000, output_tokens: 5000 }) }];
+        const o = triageAnswer(customId);
+        if (o === 'omit') return [];
+        return [o ?? { customId, result: result(TRIAGE) }];
+      });
     },
   };
 }
@@ -74,7 +80,7 @@ async function addItem(publishedAt: string | null, extra: Partial<typeof items.$
 }
 const count = async (t: Parameters<Db['select']>[0] extends never ? never : typeof items | typeof runs | typeof costLedger | typeof stories | typeof sources) =>
   (await db.select({ n: sql<number>`count(*)::int` }).from(t))[0]!.n;
-const deps = (llm: Llm) => ({ db, llm, fetcher: fetch, now: () => NOW, sleep: async () => {} });
+const deps = (llm: Llm) => ({ db, llm, fetcher: fetch, now: () => NOW, sleep: async () => {}, maxTicksPerRun: 300 });
 
 describe('dry run', () => {
   it('dry run estimates without ledger rows', async () => {
@@ -260,5 +266,111 @@ describe('real run (fake LLM, pglite)', () => {
     await mk('2027-06-30-08', '0.5000', '2027-06-30T15:00:00Z');
     await mk('backfill-2027-01', '4.9000', '2027-07-01T15:00:00Z');
     expect(await medianRunCost(db)).toBeCloseTo(0.5);
+  });
+});
+
+describe('the daily paths leave the backfill alone', () => {
+  it('a backfill run in flight is not advanced or collected by the daily paths', async () => {
+    const mk = async (key: string, status: string, batchId?: string) =>
+      (await db.insert(runs).values({ runKey: key, trigger: 'manual', status, startedAt: NOW, batchId }).returning())[0]!;
+    const sub = await mk('backfill-2027-01', 'submitted', 'batch_1');
+    const trg = await mk('backfill-2027-02', 'triaging');
+    const llm = backfillLlm();
+    const out = await collectIfEnded({ db, getLlm: () => llm, fetcher: fetch, now: NOW });
+    expect(out).toEqual([]);
+    expect(await resumableRun(db)).toBeNull();
+    expect(llm.batches).toHaveLength(0);
+    expect((await db.select().from(runs).where(eq(runs.id, sub.id)))[0]!.status).toBe('submitted');
+    expect((await db.select().from(runs).where(eq(runs.id, trg.id)))[0]!.status).toBe('triaging');
+    // a daily run beside them is still picked up
+    const daily = await mk('2027-07-01-08', 'selecting');
+    expect(await resumableRun(db)).toBe(daily.id);
+  });
+
+  it('daily triage and selection ignore backfill-marked items; a window sees them', async () => {
+    const [run] = await db.insert(runs).values({ runKey: '2027-07-01-08', trigger: 'cron', status: 'triaging', startedAt: NOW }).returning();
+    const llm = backfillLlm();
+    const ctx = makeRunCtx({ db, llm, fetcher: fetch, runId: run!.id, now: NOW });
+    const marked = await addItem('2027-01-10T00:00:00Z');
+    expect(await markBackfillItems(db, { from: new Date('2027-01-01T00:00:00Z'), to: new Date('2027-02-01T00:00:00Z') })).toBe(1);
+    expect(await markBackfillItems(db, { from: new Date('2027-01-01T00:00:00Z'), to: new Date('2027-02-01T00:00:00Z') })).toBe(0);
+    const plain = await addItem('2027-06-20T00:00:00Z');
+    // the daily triage (no window) would call the LLM for `plain` only; it is not marked
+    const calls: string[] = [];
+    ctx.llm = { ...llm, create: async (p) => { calls.push(p.user); return result(TRIAGE) as never; } };
+    const r = await triagePending(ctx);
+    expect(calls).toHaveLength(1);
+    expect(r.remaining).toBe(0);
+    const rows = await db.select().from(items);
+    expect(rows.find((i) => i.id === marked.id)!.status).toBe('new');
+    expect(rows.find((i) => i.id === plain.id)!.status).toBe('triaged');
+    // selection: a triaged backfill item is not picked by the daily pass
+    await db.update(items).set({ status: 'triaged', triage: { ...TRIAGE, total: 16 } }).where(eq(items.id, marked.id));
+    const decision = { forecast: 0, level: 0 as const, stories: 5, tenSlideModel: MODEL_SONNET, generate: true, reason: 'x' };
+    expect(await selectItems(ctx, decision)).toEqual([plain.id]);
+  });
+
+  it('runBackfill flags the stored items of the range as backfill items', async () => {
+    const stored = await addItem('2027-01-10T00:00:00Z');
+    await runBackfill(deps(backfillLlm()), { from: FROM, to: TO, cap: 0 });
+    expect((await db.select().from(items).where(eq(items.id, stored.id)))[0]!.backfill).toBe(true);
+  });
+});
+
+describe('batch triage failures and reruns of empty months', () => {
+  it('an errored, refused or missing triage answer becomes triage_failed (one retry later), never a crash', async () => {
+    const a = await addItem('2027-01-05T00:00:00Z');
+    const b = await addItem('2027-01-06T00:00:00Z');
+    const c = await addItem('2027-01-07T00:00:00Z');
+    const d = await addItem('2027-01-08T00:00:00Z');
+    const llm = backfillLlm((id) => {
+      if (id === a.id) return { customId: id, error: 'overloaded_error: try later' };
+      if (id === b.id) return { customId: id, result: { stopReason: 'refusal', stopDetail: 'refusal: x', usage: { input_tokens: 100, output_tokens: 5 }, requestId: 'r', webUrls: [] } };
+      if (id === c.id) return 'omit';
+      return undefined;
+    });
+    const res = await runBackfill(deps(llm), { from: FROM, to: '2027-01-31', cap: 10 });
+    expect(res.runs.every((r) => r.status === 'done')).toBe(true);
+    const by = async (id: string) => (await db.select().from(items).where(eq(items.id, id)))[0]!;
+    for (const x of [a, b, c]) {
+      const row = await by(x.id);
+      expect(row.status).toBe('triage_failed');
+      expect((row.triage as { attempts: number }).attempts).toBe(1);
+    }
+    expect((await by(d.id)).status).not.toBe('triage_failed');
+    // only the refusal produced a priced answer
+    expect((await db.select().from(costLedger).where(eq(costLedger.kind, 'backfill'))).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('an orphan triage batch (submit started, no batch id) fails the run without submitting again', async () => {
+    await addItem('2027-01-05T00:00:00Z');
+    await db.insert(runs).values({ runKey: 'backfill-2027-01', trigger: 'manual', status: 'triaging', startedAt: NOW, counts: { triageBatch: { submittingAt: NOW.toISOString() } } });
+    const llm = backfillLlm();
+    const res = await runBackfill(deps(llm), { from: FROM, to: '2027-01-31', cap: 10 });
+    expect(res.runs.at(-1)).toMatchObject({ key: 'backfill-2027-01', status: 'failed' });
+    expect(res.runs.at(-1)!.note).toMatch(/possible orphan triage batch/);
+    expect(llm.batches).toHaveLength(0);
+  });
+
+  it('a month that finished with no stories (budget refusal) is not skipped forever: it runs again with a fresh decision', async () => {
+    for (const d of ['2027-01-05', '2027-01-12']) await addItem(`${d}T00:00:00Z`);
+    const [r] = await db.insert(runs).values({ runKey: '2027-07-01-08', trigger: 'cron', status: 'done', startedAt: NOW }).returning();
+    const [led] = await db.insert(costLedger).values({ runId: r!.id, provider: 'anthropic', model: MODEL_SONNET, kind: 'story', batch: true, tokensIn: 1, tokensOut: 1, usd: '99.9900', priceVersion: 'x', at: NOW }).returning();
+    const llm = backfillLlm();
+    const first = await runBackfill(deps(llm), { from: FROM, to: '2027-01-31', cap: 10 });
+    expect(first.generated).toBe(0);
+    const jan = (await db.select().from(runs).where(eq(runs.runKey, 'backfill-2027-01')))[0]!;
+    expect(jan.status).toBe('done');
+    expect((jan.budget as { generate: boolean }).generate).toBe(false);
+    await db.delete(costLedger).where(eq(costLedger.id, led!.id)); // budget freed
+    const second = await runBackfill(deps(llm), { from: FROM, to: '2027-01-31', cap: 10 });
+    expect(second.runs.at(-1)).toMatchObject({ key: 'backfill-2027-01', status: 'done' });
+    expect(second.generated).toBe(2);
+  });
+});
+
+describe('cli', () => {
+  it('a flag is not taken as the value of the previous flag', async () => {
+    await expect(main(['--from', '--cap', '5', '--dry-run'])).rejects.toThrow(/--from needs a value/);
   });
 });

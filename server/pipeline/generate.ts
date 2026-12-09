@@ -123,7 +123,7 @@ async function sourceInfo(db: Db): Promise<{ byId: Map<string, SourceRow>; slugs
 export async function decideForRun(ctx: RunCtx): Promise<{ decision: BudgetDecision; note: string }> {
   const { byId, slugs } = await sourceInfo(ctx.db);
   const systemChars = prefixChars(buildSystemPrompt('.', slugs).text);
-  const rows = await ctx.db.select().from(items).where(eq(items.status, 'triaged'));
+  const rows = await ctx.db.select().from(items).where(and(eq(items.status, 'triaged'), eq(items.backfill, false)));
   const cands: EstimateCand[] = [];
   for (const r of rows) {
     const t = parseTriage(r.triage);

@@ -1,0 +1,1 @@
+ALTER TABLE "items" ADD COLUMN "backfill" boolean DEFAULT false NOT NULL;

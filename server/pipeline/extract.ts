@@ -216,7 +216,7 @@ export const REJECT_REASONS: Record<NoTextReason, string> = {
 };
 
 /** Pending: not yet extracted (extract_mode null) and still `new` (duplicates are never extracted). */
-const pendingFor = (w?: ItemWindow) => and(isNull(items.extractMode), eq(items.status, 'new'), w ? inWindow(w) : undefined);
+const pendingFor = (w?: ItemWindow) => and(isNull(items.extractMode), eq(items.status, 'new'), w ? inWindow(w) : eq(items.backfill, false));
 
 /** Runs `fn` over `xs` with at most `n` in flight; results keep the input order. */
 async function pool<T, R>(xs: T[], n: number, fn: (x: T) => Promise<R>): Promise<R[]> {

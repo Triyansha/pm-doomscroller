@@ -215,7 +215,7 @@ export async function triageItems(ctx: RunCtx, list: Item[]): Promise<number> {
 /** Items waiting for triage: extracted and new, or failed once in an earlier run. */
 export const pendingWhere = (runId: string, window?: ItemWindow) =>
   and(
-    window ? inWindow(window) : undefined,
+    window ? inWindow(window) : eq(items.backfill, false), // the daily runs leave the backfill's items alone
     isNotNull(items.extractMode),
     or(
       eq(items.status, 'new'),

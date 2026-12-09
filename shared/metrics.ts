@@ -49,16 +49,19 @@ export function weeklyMetrics(events: UserEvent[], now: Date, tz: string, storie
   }
   close();
 
-  const checks = Object.values(st.selfchecks).filter((c) => inWeek.has(localDay(c.ts, tz)));
+  // PRD §2.1: of finished stories, the share with all four boxes ticked
+  const checks = Object.entries(st.selfchecks).filter(([sid, c]) => st.finished[sid] && inWeek.has(localDay(c.ts, tz))).map(([, c]) => c);
   const passed = checks.filter((c) => c.explain && c.alternative && c.evidence && c.mindChange).length;
 
   // bookmarks: the first time a story was bookmarked in the week; revisited when the story is seen,
   // read or resumed on a later local day at least 2 days on
   const saved = new Map<string, string>();
   for (const e of week) if (e.type === 'bookmark' && e.payload?.on === true && e.storyId && !saved.has(e.storyId)) saved.set(e.storyId, localDay(e.ts, tz));
+  const reopens = new Map<string, number[]>(); // storyId -> day numbers of seen/slide_done/position
+  for (const e of log)
+    if (e.storyId && saved.has(e.storyId) && ['seen', 'slide_done', 'position'].includes(e.type)) (reopens.get(e.storyId) ?? reopens.set(e.storyId, []).get(e.storyId)!).push(dayNum(localDay(e.ts, tz)));
   let revisited = 0;
-  for (const [sid, day] of saved)
-    if (log.some((e) => e.storyId === sid && ['seen', 'slide_done', 'position'].includes(e.type) && dayNum(localDay(e.ts, tz)) - dayNum(day) >= 2)) revisited++;
+  for (const [sid, day] of saved) if (reopens.get(sid)?.some((d) => d - dayNum(day) >= 2)) revisited++;
 
   const timeMs = week.reduce((a, e) => a + (e.type === 'dwell' && typeof e.payload?.ms === 'number' && e.payload.ms > 0 ? e.payload.ms : 0), 0);
 

@@ -55,6 +55,7 @@ describe('insertAfterCurrent', () => {
     const order = ['a', 'b', 'c', 'd'].map((x) => story(x, x, 'gtm'));
     const out = insertAfterCurrent(order, 'b', [story('n1', 'n', 'gtm'), story('c', 'c', 'gtm')], state(), NOW);
     expect(ids(out)).toEqual(['a', 'b', 'n1', 'c', 'd']);
+    expect(ids(insertAfterCurrent(order, 'pdf', [story('y', 'y', 'gtm')], state(), NOW))).toEqual(['y', 'a', 'b', 'c', 'd']);
     expect(ids(insertAfterCurrent(order, null, [story('z', 'z', 'gtm')], state(), NOW))).toEqual(['a', 'b', 'c', 'd', 'z']);
   });
 });
@@ -121,7 +122,8 @@ describe('weeklyMetrics', () => {
     expect(m.casesPerDay).toBe(1);
     expect(m.sessions).toBe(2); // sessions with a slide_done; the lone `seen` on the 7th is not one
     expect(m.slidesPerSession).toBe(1.5);
-    expect(m.selfCheck).toEqual({ passed: 1, total: 2, rate: 0.5 });
+    // U is not finished, so its self-check counts in neither numerator nor denominator
+    expect(m.selfCheck).toEqual({ passed: 1, total: 1, rate: 1 });
     expect(m.bookmarks).toEqual({ made: 2, revisited: 1 });
   });
 });

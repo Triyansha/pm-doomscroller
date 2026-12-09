@@ -6,6 +6,7 @@
 // POST /api/pdf/:hash/retry; DELETE /api/pdf/:hash. PDF stories arrive in /api/feed as private
 // stories (fetchPrivateStories).
 import type { Story } from './types';
+import type { WeeklyMetrics } from '../../shared/metrics';
 import type { PdfJobStatus, PdfJobView } from '../../shared/pdf-job';
 import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../shared/pdf-upload';
 
@@ -51,7 +52,6 @@ export async function fetchFeed(timeoutMs = 5000): Promise<FeedResult> {
   }
 }
 
-import type { WeeklyMetrics } from '../../shared/metrics';
 import type { TimelineNode } from '../../shared/timeline';
 
 /** GET /api/company/:slug/timeline (TD §4.10). Never throws: null means offline or an error, so the page uses the bundled events. */

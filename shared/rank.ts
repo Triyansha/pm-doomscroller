@@ -77,6 +77,8 @@ const sameRun = (a: RankStory | undefined, b: RankStory | undefined) => !!a && !
  */
 export function rank<T extends RankStory>(stories: T[], s: UserState, now: Date): T[] {
   const thin = thinSkill(s, stories);
+  // PRD P1 AC3: the thin skill is the lowest affinity (or lowest call-it accuracy), and at least one
+  // story in every 5 trains it.
   const isThin = (st: RankStory) => !!thin && (st.competencies as string[]).includes(thin) && !s.finished[st.id];
   const left = stories.map((st, i) => ({ st, v: score(st, s, now, thin) - i * 0.01 })).sort((a, b) => b.v - a.v).map((x) => x.st);
   const out: T[] = [];
@@ -105,8 +107,9 @@ export function insertAfterCurrent<T extends RankStory>(order: T[], currentId: s
   if (!fresh.length) return order;
   const have = new Set(order.map((x) => x.id));
   const add = rank(fresh.filter((x) => !have.has(x.id)), s, now);
+  // A current story that is not in `order` (a private PDF story, shown above it) anchors at the start.
   const at = currentId ? order.findIndex((x) => x.id === currentId) : -1;
-  const i = at < 0 ? order.length : at + 1;
+  const i = at >= 0 ? at + 1 : currentId ? 0 : order.length;
   return [...order.slice(0, i), ...add, ...order.slice(i)];
 }
 

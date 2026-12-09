@@ -23,6 +23,11 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 | # | Item | Type | Size | From | Decided |
 |---|------|------|------|------|---------|
 
+## For tonight's review
+| # | Item | Type | Size | From |
+|---|------|------|------|------|
+| R1 | Mind-map slide heading "The whole argument on one map" sounds AI-written; use plain wording like "What you'll see in this deep dive". Owner: *"That is very AI."* Affects netflix-discover, netflix-wbd, agent-commerce, plus a writing-guide rule for new stories | tweak | S | 🐣 2026-12-09 11:03, netflix-discover slide 2 |
+
 ## Next
 | # | Item | Type | Size | From | Decided |
 |---|------|------|------|------|---------|

@@ -18,8 +18,9 @@ import {
   Trash,
 } from '@phosphor-icons/react';
 import { parsePdf } from '../pdf';
+import { failureReason, rejectionMessage, sendErrorMessage } from '../pdf-reasons';
 import { sourceHref } from '../source-url';
-import { listJobs, retryJob, sendPdf, deletePdf, ApiError, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
+import { listJobs, retryJob, sendPdf, deletePdf, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
@@ -120,9 +121,12 @@ export function PdfJobList({ jobs, onOpenStory, onRetry, onDelete }: {
                   </button>
                 )}
                 {j.state === 'failed' && (
-                  <button className="pill" onClick={() => void onRetry(j.hash).catch(() => {})}>
-                    Try again
-                  </button>
+                  <>
+                    <span className="job-reason">{failureReason(j.error)}</span>
+                    <button className="pill" onClick={() => void onRetry(j.hash).catch(() => {})}>
+                      Try again
+                    </button>
+                  </>
                 )}
                 <button className="pill pill-quiet" onClick={() => (setConfirming(j.hash), setFailed(null))} aria-label={`Delete ${j.title}`}>
                   Delete
@@ -340,7 +344,7 @@ export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; on
       const r = await sendPdf(picked);
       setPdfMsg(
         r.kind === 'rejected'
-          ? { ok: false, text: r.reason }
+          ? { ok: false, text: rejectionMessage(r.reason) }
           : r.kind === 'duplicate'
             ? { ok: false, text: `Already sent: ${picked.title}. Its progress is below.` }
             : { ok: true, text: `Sent. Writing a story from ${picked.title}. This can take a few minutes.` },
@@ -348,10 +352,7 @@ export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; on
       if (r.kind !== 'rejected') setPicked(null);
       refresh();
     } catch (e) {
-      setPdfMsg({
-        ok: false,
-        text: e instanceof ApiError && e.status === 401 ? 'This browser is locked. Open your unlock link again, then retry.' : "Couldn't send that PDF. Check your connection and try again.",
-      });
+      setPdfMsg({ ok: false, text: sendErrorMessage(e) });
     } finally {
       setBusy(false);
     }

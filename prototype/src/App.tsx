@@ -66,8 +66,15 @@ export default function App({ stories, offline = false, audit = false, stale }: 
   useEffect(() => {
     if (audit) return;
     loadUser();
-    const t = setInterval(loadUser, 15000);
-    return () => clearInterval(t);
+    // no polling while the app is in the background; catch up as soon as it is visible again
+    const visible = () => document.visibilityState === 'visible';
+    const t = setInterval(() => visible() && loadUser(), 15000);
+    const onShow = () => visible() && loadUser();
+    document.addEventListener('visibilitychange', onShow);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', onShow);
+    };
   }, [loadUser, audit]);
   const allStories = useMemo(() => [...userStories, ...stories], [userStories, stories]);
   const [filter, setFilter] = useState<string | null>(null);

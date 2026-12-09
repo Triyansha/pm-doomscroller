@@ -43,7 +43,7 @@ after(async () => {
 });
 
 test('PDF tab: choose text.pdf → Send → Ready → Open the story shows slide 1; Delete asks first', { timeout: 120_000 }, async () => {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 640 } }); // the smallest audited size
   // The only seam: the e2e bundle uploads through this instead of Vercel Blob (prototype/src/api.ts).
   await ctx.addInitScript(() => {
     (window as unknown as { __pmdsUpload: unknown }).__pmdsUpload = async (pathname: string, file: Blob) => {
@@ -92,6 +92,11 @@ test('PDF tab: choose text.pdf → Send → Ready → Open the story shows slide
   await page.click('button[aria-label="Add an article or publication"]');
   await page.click('role=tab[name="PDF"]');
   await page.locator('.jobs > li button:has-text("Delete")').click();
+  // every pill in the confirm step is a 44x44 hit target at least
+  for (const b of await page.locator('.pdf-confirm button').all()) {
+    const box = (await b.boundingBox())!;
+    assert.ok(box.height >= 44 && box.width >= 44, `pill ${await b.textContent()} is ${box.width}x${box.height}`);
+  }
   await page.locator('.pdf-confirm button:has-text("Delete")').click();
   await page.locator('.jobs').waitFor({ state: 'detached', timeout: 10_000 });
   assert.equal(dialogs, 0);

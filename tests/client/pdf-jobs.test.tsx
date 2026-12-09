@@ -52,6 +52,22 @@ describe('PdfJobList', () => {
     expect(onOpenStory).toHaveBeenCalledWith('pdf-cdcdcdcdcd');
   });
 
+  it('failed: shows a plain reason next to Try again, never the raw error', async () => {
+    const el = await list([view({ state: 'failed', note: 'Could not make a story', error: 'failed the editorial checks: banned-phrase, no-numbers' })]);
+    const actions = el.querySelector('.job-actions')!;
+    expect(actions.textContent).toContain("It didn't pass the editorial checks");
+    expect(actions.textContent).toContain('Try again');
+    expect(el.textContent).not.toMatch(/banned-phrase|failed the editorial checks/);
+  });
+
+  it('every action pill is at least 44 px tall and wide (styles.css)', async () => {
+    const css = (await import('node:fs')).readFileSync(`${process.cwd()}/prototype/src/styles.css`, 'utf8');
+    const rule = css.match(/\.jobs \.pill \{([^}]*)\}/)![1]!;
+    expect(rule).toMatch(/min-height:\s*44px/);
+    expect(rule).toMatch(/min-width:\s*44px/);
+    expect(rule).not.toMatch(/(^|[^-])height:\s*36px/);
+  });
+
   it('failed: Try again retries by hash', async () => {
     const onRetry = vi.fn(async () => {});
     const el = await list([view({ state: 'failed', note: 'Could not make a story', error: 'step error: x' })], { onRetry });

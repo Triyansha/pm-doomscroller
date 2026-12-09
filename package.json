@@ -15,7 +15,9 @@
     "swipe": "node tools/swipe-test.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx server/db/migrate.ts",
-    "fixtures:pdf": "node tools/make-pdf-fixtures.mjs"
+    "fixtures:pdf": "node tools/make-pdf-fixtures.mjs",
+    "preview": "bash tools/preview.sh",
+    "ship": "bash tools/ship.sh"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.2",

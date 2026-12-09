@@ -10,8 +10,9 @@ The single list of what's planned. Owner decides; Claude keeps it current.
    with your words quoted, and you give each a verdict: **now / next / later / no**.
 3. **Backlog**: every decided item gets a row below: problem, your quotes, size (S/M/L), status, decided date.
 4. **Build, sized to the work**
-   - **S (small)**: fixed in batches → tests → deploy → "what changed" note.
-   - **M / L (medium, large)**: short design you approve → plan → build with a review after every step.
+   - **S (small)**: fixed in batches → tests → preview for your review → you ship.
+   - **M / L (medium, large)**: short design you approve → plan → build with a review after every step → preview for your review → you ship.
+   - Every code change goes through `docs/release-process.md`: you see it on a preview before it goes live.
 5. **Close the loop**: shipped items move to *Shipped*; their feedback notes are marked `shipped`.
 
 **Rules**

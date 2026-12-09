@@ -248,7 +248,7 @@ export function ReaderSheet({ story, onClose }: { story: Story; onClose: () => v
     let live = true;
     fetchReader(src.url).then(
       (data) => live && setRd({ s: 'ok', data }),
-      (e) => live && setRd({ s: 'external', auto: e instanceof ApiError && (e.status === 403 || e.status === 410) }),
+      (e) => live && setRd({ s: 'external', auto: e instanceof ApiError && [403, 404, 410].includes(e.status) }),
     );
     return () => {
       live = false;

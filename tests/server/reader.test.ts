@@ -119,4 +119,21 @@ describe('GET /api/reader', () => {
     expect((await reader('url=https%3A%2F%2Fnope.test%2Fx')).status).toBe(404);
     expect((await reader('')).status).toBe(400);
   });
+
+  it('strips javascript: hrefs, svg with script and srcset; images get no-referrer', async () => {
+    const t = '<a href="javascript:alert(1)">x</a><svg><script>alert(1)</script><circle onload="a()"/></svg><img src="https://e.test/a.png" srcset="https://e.test/b.png 2x">';
+    const i = await add({ imageReuse: 'press-kit' }, { text: t });
+    const { html } = await (await reader(`item=${i.id}`)).json();
+    expect(html).not.toMatch(/javascript:|<svg|<script|srcset|alert/i);
+    expect(html).toContain('referrerpolicy="no-referrer"');
+  });
+
+  it('private pdf items return 403 by ?item and ?url, never their text', async () => {
+    const i = await add({ origin: 'pdf', visibility: 'private', kind: 'private_pdf' }, { origin: 'pdf', kind: 'pdf', text: 'SECRET PDF TEXT' });
+    for (const qs of [`item=${i.id}`, `url=${encodeURIComponent(i.url)}`]) {
+      const res = await reader(qs);
+      expect(res.status).toBe(403);
+      expect(await res.text()).not.toContain('SECRET');
+    }
+  });
 });

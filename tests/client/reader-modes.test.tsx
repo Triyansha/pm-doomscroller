@@ -46,7 +46,7 @@ describe('reader modes', () => {
     expect(open).not.toHaveBeenCalled();
   });
 
-  it.each([403, 410])('reader: a %s falls back to a new tab', async (status) => {
+  it.each([403, 404, 410])('reader: a %s falls back to a new tab', async (status) => {
     vi.stubGlobal('fetch', reply(status, { error: 'x' }));
     const el = await render(story({ embedPolicy: 'reader' }));
     expect(open).toHaveBeenCalledWith('https://acme.test/post', '_blank');

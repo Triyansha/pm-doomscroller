@@ -26,6 +26,7 @@ type Source = typeof sources.$inferSelect;
 /** Why an item may not be read in-app (client opens it externally), or null when it may. */
 export function readerBlock(source: Source, item: Item): string | null {
   const platform = platformOf(source, item.url);
+  if (item.origin === 'pdf' || item.kind === 'pdf' || source.origin === 'pdf' || source.visibility === 'private' || source.kind === 'private_pdf') return 'private pdf';
   if (platform === 'stratechery') return 'link-out only';
   if (source.embedPolicy !== 'reader') return 'source policy is not reader';
   if (platform === 'substack' && (item.paywalled || source.paywall === 'full')) return 'paywalled preview only';
@@ -53,6 +54,7 @@ async function getPurify() {
     const [{ JSDOM }, { default: createDOMPurify }] = await Promise.all([import('jsdom'), import('dompurify')]);
     const p = createDOMPurify(new JSDOM('').window as unknown as Window & typeof globalThis);
     p.addHook('afterSanitizeAttributes', (node) => {
+      if (node.tagName === 'IMG') node.setAttribute('referrerpolicy', 'no-referrer');
       if (node.tagName === 'A') {
         node.setAttribute('rel', 'noopener noreferrer');
         node.setAttribute('target', '_blank');
@@ -67,8 +69,9 @@ export async function sanitizeReaderHtml(text: string, allowImages: boolean): Pr
   const p = await getPurify();
   return p.sanitize(toHtml(text), {
     ALLOWED_TAGS: ['p', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'blockquote', 'pre', 'code', 'em', 'strong', 'b', 'i', 'a', 'hr', 'sup', 'sub', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'figure', 'figcaption', ...(allowImages ? ['img'] : [])],
-    ALLOWED_ATTR: ['href', 'title', 'alt', ...(allowImages ? ['src'] : [])],
+    ALLOWED_ATTR: ['href', 'title', 'alt', 'referrerpolicy', ...(allowImages ? ['src'] : [])],
     ALLOW_DATA_ATTR: false,
+    FORBID_ATTR: ['srcset', 'style'],
     ALLOWED_URI_REGEXP: /^https?:/i,
   });
 }

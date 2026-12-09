@@ -17,7 +17,7 @@
 //     { duplicate } or ingests the stored blob after re-hashing it (a mismatch is rejected and the
 //     blob cleared, so the next attempt uploads afresh).
 //  2. Metadata: { hash, name, title?, pages?, text?, pdfDate?, file? } → { job } | { duplicate }
-//     | { rejected }. A new { job } gets its first step kicked at once (server/pdf/job.ts). `text`, `pages` and `title` from the client are ignored: the server
+//     | { rejected }, or 409 MONTHLY_CAP_NOTE once the month's spend reached MONTHLY_CAP. A new { job } gets its first step kicked at once (server/pdf/job.ts). `text`, `pages` and `title` from the client are ignored: the server
 //     re-extracts from the stored file. `file` (base64) is accepted for small files only (Vercel
 //     caps bodies at 4.5 MB) and is stored privately by the server.
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
@@ -26,7 +26,7 @@ import { requireOwner } from '../../auth.js';
 import { error, json } from '../../http.js';
 import { withPdfDeps, type PdfDeps } from '../../pdf/deps.js';
 import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../../shared/pdf-upload.js';
-import { kickStep, latestJobViews, pdfLlm, resumableJobs, stepOrigin, tryStepJob } from '../../pdf/job.js';
+import { kickStep, latestJobViews, monthlyCapReached, MONTHLY_CAP_NOTE, pdfLlm, resumableJobs, stepOrigin, tryStepJob } from '../../pdf/job.js';
 import { safeErr } from '../../pdf/safe-err.js';
 import { BLOB_PATH_RE, HASH_RE, intakePdf, PDF_MAX_BYTES, PdfConflictError, PdfInputError, pdfKnown } from '../../pdf/intake.js';
 
@@ -95,6 +95,8 @@ export function makePdf(d: Partial<PdfDeps> = {}) {
     if (auth instanceof Response) return auth;
     const body = MetaSchema.safeParse(raw);
     if (!body.success) return error(400, 'body must be { hash, name } or { name, file }');
+    // Up front: no story job can run this month, so take nothing in (the steps re-check per call).
+    if (await monthlyCapReached(deps.getDb(), deps.now())) return error(409, MONTHLY_CAP_NOTE);
     let bytes: Uint8Array | undefined;
     if (body.data.file !== undefined) {
       if (!/^[A-Za-z0-9+/]*={0,2}$/.test(body.data.file)) return error(400, 'file must be base64');

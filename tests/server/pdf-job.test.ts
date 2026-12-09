@@ -4,7 +4,7 @@ import { eq, sql } from 'drizzle-orm';
 import { costLedger, items, pdfJobs, sources, stories } from '../../server/db/schema';
 import type { Db } from '../../server/db/client';
 import type { LlmResult } from '../../server/llm';
-import { batchCustomId, MAX_DB_FAILURES, PDF_PUBLISHER, PdfJobDbError, resumeJobs, stepJob, stepOrigin, tryStepJob, type JobMeta, type PdfJobCtx } from '../../server/pdf/job';
+import { batchCustomId, MAX_DB_FAILURES, MONTHLY_CAP_NOTE, PDF_PUBLISHER, PdfJobDbError, resumeJobs, stepJob, stepOrigin, tryStepJob, type JobMeta, type PdfJobCtx } from '../../server/pdf/job';
 import { fileRouteFor } from '../../server/pdf/intake';
 import { safeErr } from '../../server/pdf/safe-err';
 import { triageUser } from '../../server/pipeline/triage';
@@ -308,6 +308,39 @@ describe('stepJob', () => {
   });
 });
 
+const spend = (usd: number) => db.insert(costLedger).values({ provider: 'anthropic', model: MODEL_SONNET, kind: 'story', batch: true, usd: usd.toFixed(4) });
+
+describe('monthly cap', () => {
+  it('the note reads as the owner sees it', () => {
+    expect(MONTHLY_CAP_NOTE).toBe('Monthly budget reached ($100); try next month.');
+  });
+
+  it('over the cap at triage: no LLM call, the job fails with the budget note', async () => {
+    await spend(99.9999);
+    expect(await stepJob(ctx(), jobId)).toBe('failed');
+    expect(llm.calls).toHaveLength(0);
+    expect(Object.keys(llm.batches)).toHaveLength(0);
+    expect(await job()).toMatchObject({ status: 'failed', error: MONTHLY_CAP_NOTE, stepNote: MONTHLY_CAP_NOTE });
+  });
+
+  it('over the cap at the story batch: triage ran, no batch is submitted, the job fails with the budget note', async () => {
+    expect(await stepJob(ctx(), jobId)).toBe('reading');
+    await spend(99.9);
+    expect(await stepJob(ctx(), jobId)).toBe('failed');
+    expect(llm.calls).toHaveLength(1);
+    expect(Object.keys(llm.batches)).toHaveLength(0);
+    expect(await job()).toMatchObject({ status: 'failed', error: MONTHLY_CAP_NOTE, stepNote: MONTHLY_CAP_NOTE });
+    expect((await meta()).submitting).toBeUndefined();
+  });
+
+  it('under the cap: triage and the story batch proceed', async () => {
+    await spend(90);
+    expect(await steps(2)).toEqual(['reading', 'writing']);
+    expect(llm.calls).toHaveLength(1);
+    expect(Object.keys(llm.batches)).toHaveLength(1);
+  });
+});
+
 describe('/api/pdf routes', () => {
   const owner = (path: string, init: RequestInit = {}) => new Request(`https://app.test${path}`, { ...init, headers: { cookie: COOKIE, ...(init.headers ?? {}) } });
 
@@ -400,6 +433,21 @@ describe('/api/pdf routes', () => {
     expect(fetches.map((f) => f.url)).toEqual([`https://app.test/api/pdf/jobs/${jobId}/step`]);
     // a job that is not failed is not restarted
     expect((await retry(owner(`/api/pdf/${HASH}/retry?hash=${HASH}`, { method: 'POST' }))).status).toBe(409);
+  });
+
+  it('intake and retry refuse with 409 and the budget note once the month reached the cap', async () => {
+    await spend(100);
+    await db.update(pdfJobs).set({ status: 'failed', error: 'x' }).where(eq(pdfJobs.id, jobId));
+    const r1 = await makePdf(deps())(owner('/api/pdf', { method: 'POST', body: JSON.stringify({ hash: HASH, name: 'a.pdf' }) }));
+    expect(r1.status).toBe(409);
+    expect(await r1.json()).toEqual({ error: MONTHLY_CAP_NOTE });
+    const r2 = await makePdfRetry(deps())(owner(`/api/pdf/${HASH}/retry?hash=${HASH}`, { method: 'POST' }));
+    expect(r2.status).toBe(409);
+    expect(await r2.json()).toEqual({ error: MONTHLY_CAP_NOTE });
+    expect(await job()).toMatchObject({ status: 'failed', error: 'x' });
+    expect(await db.select().from(pdfJobs)).toHaveLength(1);
+    await settle();
+    expect(fetches).toHaveLength(0);
   });
 
   it('the intake POST kicks the first step', async () => {

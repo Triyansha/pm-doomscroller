@@ -43,7 +43,8 @@ import { and, desc, eq, inArray, isNotNull, not, sql, type SQL } from 'drizzle-o
 import type { Db } from '../db/client.js';
 import { costLedger, items, pdfJobs, sources, stories } from '../db/schema.js';
 import type { BatchEntry, Llm, LlmRequest } from '../llm.js';
-import { recordUsage } from '../ledger.js';
+import { monthToDate, recordUsage } from '../ledger.js';
+import { MONTHLY_CAP } from '../budget.js';
 import { BATCH_GIVE_UP_MS, LEASE_SECONDS } from '../run.js';
 import { fakePdfLlm } from './fake-llm.js';
 import { safeErr } from './safe-err.js';
@@ -51,7 +52,7 @@ import { fileRouteFor, pdfItemFor } from './intake.js';
 import {
   allowedUrlsFor, libraryGrounding, publishedIds, retryMaxTokens, rulesOf, validateResult, withReport, type ValidationCtx,
 } from '../pipeline/collect.js';
-import { generatorVersion, prepareGeneration, relatedCandidates, STORY_EFFORT } from '../pipeline/generate.js';
+import { generatorVersion, prepareGeneration, relatedCandidates, requestWorstCase, STORY_EFFORT } from '../pipeline/generate.js';
 import { buildUserMessage, lengthPlan } from '../pipeline/prompt.js';
 import { themeFor, uniqueStoryId } from '../pipeline/publish.js';
 import {
@@ -170,6 +171,20 @@ type StepIn = {
 
 const fail = (error: string, meta?: JobMeta): Outcome => ({ next: 'failed', error, ...(meta ? { meta } : {}) });
 
+/** The job failure (and the intake/retry 409) once the month's spend leaves no room for a call. */
+export const MONTHLY_CAP_NOTE = `Monthly budget reached ($${MONTHLY_CAP}); try next month.`;
+const capFail = (meta?: JobMeta): Outcome => ({ ...fail(MONTHLY_CAP_NOTE, meta), note: MONTHLY_CAP_NOTE });
+
+/** True when this call's worst case would take the LA month's spend past MONTHLY_CAP. */
+export async function overMonthlyCap(db: Db, now: Date, worstCase = 0): Promise<boolean> {
+  return (await monthToDate(db, now)) + worstCase > MONTHLY_CAP;
+}
+
+/** The intake and retry routes' up-front check: the month has already reached MONTHLY_CAP. */
+export async function monthlyCapReached(db: Db, now: Date): Promise<boolean> {
+  return (await monthToDate(db, now)) >= MONTHLY_CAP;
+}
+
 /** The PDF text the writer sees: whole up to PDF_PROMPT_CHARS, else cut at a line break near the cap. */
 export function pdfPromptText(text: string): string {
   if (text.length <= PDF_PROMPT_CHARS) return text;
@@ -186,16 +201,19 @@ async function readStep({ ctx, job, item }: StepIn): Promise<Outcome> {
   const chars = pdfPromptText(text).length;
   let triage: StoredTriage | null = null;
   let length: 10 | 25 | 50 = DEFAULT_LENGTH;
+  const srcRows = await ctx.db.select({ slug: sources.companySlug }).from(sources);
+  const slugList = [...new Set(srcRows.map((s) => s.slug).filter((s): s is string => !!s))].sort();
+  const triageReq: LlmRequest = {
+    model: MODEL_HAIKU,
+    system: [{ text: systemText(slugList), cache: true }],
+    user: triageUser(item, PDF_PUBLISHER),
+    maxTokens: TRIAGE_MAX_TOKENS,
+    tool: { name: TRIAGE_TOOL, inputSchema: triageInputSchema() },
+  };
+  // The monthly cap is a refusal, not a triage error: no fallback length, the job fails.
+  if (await overMonthlyCap(ctx.db, ctx.now, requestWorstCase(triageReq, { batch: false }))) return capFail();
   try {
-    const srcRows = await ctx.db.select({ slug: sources.companySlug }).from(sources);
-    const slugList = [...new Set(srcRows.map((s) => s.slug).filter((s): s is string => !!s))].sort();
-    const res = await ctx.llm.create({
-      model: MODEL_HAIKU,
-      system: [{ text: systemText(slugList), cache: true }],
-      user: triageUser(item, PDF_PUBLISHER),
-      maxTokens: TRIAGE_MAX_TOKENS,
-      tool: { name: TRIAGE_TOOL, inputSchema: triageInputSchema() },
-    });
+    const res = await ctx.llm.create(triageReq);
     // A real spend: recorded now, whatever happens to this step.
     await recordUsage(ctx.db, { pdfJobId: job.id, model: MODEL_HAIKU, kind: 'pdf', batch: false, usage: res.usage, requestId: res.requestId });
     const parsed = TriageSchema.safeParse(res.toolInput);
@@ -247,6 +265,8 @@ async function submitPass(s: StepIn, pass: 1 | 2, report?: LintReport): Promise<
   const maxTokens = report ? retryMaxTokens(base, report) : base;
   const { params, gv } = await storyRequest(ctx.db, job, item, meta, maxTokens);
   const req = report ? { ...params, user: withReport(params.user, report) } : params;
+  // Checked before the orphan-guard marker, so a refused pass leaves no submit marker behind.
+  if (await overMonthlyCap(ctx.db, ctx.now, requestWorstCase(req, { batch: true }))) return capFail(meta);
   const at = ctx.now.toISOString();
   const marked: JobMeta = { ...meta, submitting: { pass, at }, ...(report ? { report } : {}) };
   await s.saveMeta(marked);

@@ -66,11 +66,22 @@ export type EstimateCand = { length: 10 | 25 | 50; userChars: number };
  * tool schema) written to cache, the user message as plain input, max_tokens of output.
  */
 export function itemCost(model: ModelId, c: EstimateCand, prefixChars: number): number {
+  return worstCaseCost(model, { prefixChars, userChars: c.userChars, maxTokens: lengthPlan(c.length).maxTokens }, { batch: true });
+}
+
+/** Worst-case cost of one call, priced as itemCost: the prefix written to cache, the user message as input, max_tokens out. */
+export function worstCaseCost(model: ModelId, c: { prefixChars: number; userChars: number; maxTokens: number }, o: { batch: boolean }): number {
   return priceUsage(model, {
     input_tokens: Math.ceil(c.userChars / CHARS_PER_TOKEN),
-    cache_creation_input_tokens: Math.ceil(prefixChars / CHARS_PER_TOKEN),
-    output_tokens: lengthPlan(c.length).maxTokens,
-  }, { batch: true });
+    cache_creation_input_tokens: Math.ceil(c.prefixChars / CHARS_PER_TOKEN),
+    output_tokens: c.maxTokens,
+  }, o);
+}
+
+/** Worst-case cost of one LlmRequest (system prompt + tool schema as the cached prefix). */
+export function requestWorstCase(req: LlmRequest, o: { batch: boolean }): number {
+  const prefix = req.system.reduce((n, x) => n + x.text.length, 0) + (req.tool ? JSON.stringify(req.tool.inputSchema).length : 0);
+  return worstCaseCost(req.model, { prefixChars: prefix, userChars: req.user.length, maxTokens: req.maxTokens }, o);
 }
 
 /** Chars of the cached prefix: the system prompt plus the emit_story input schema. */

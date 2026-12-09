@@ -28,6 +28,7 @@ export interface Route {
 export const ROUTES: Route[] = [
   { pattern: '/api/feed', methods: ['GET'], load: () => import('./routes/feed.js') },
   { pattern: '/api/story/:id', methods: ['GET'], load: () => import('./routes/story.js') },
+  { pattern: '/api/company/:slug/timeline', methods: ['GET'], load: () => import('./routes/company/timeline.js') },
   { pattern: '/api/state', methods: ['GET'], load: () => import('./routes/state.js') },
   { pattern: '/api/events', methods: ['POST'], load: () => import('./routes/events.js') },
   { pattern: '/api/export', methods: ['GET'], load: () => import('./routes/export.js') },

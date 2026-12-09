@@ -1,16 +1,32 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { ArrowLeft, ArrowSquareOut, Cards, Newspaper, Target, BookmarkSimple } from '@phosphor-icons/react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowSquareOut, Cards, CheckCircle, Newspaper, Target, BookmarkSimple } from '@phosphor-icons/react';
 import type { Story } from '../types';
+import type { TimelineNode } from '../../../shared/timeline';
 import { companyBySlug } from '../data/companies';
+import { fetchTimeline } from '../api';
+import { sourceHref } from '../source-url';
 import { Logo } from './Logo';
-import { useStore } from '../store';
+import { ReaderSheet } from './Sheets';
+import { normalizeUrl, useStore } from '../store';
 
 // A company as a map: the company at the top, a timeline spine running down through everything the library
-// holds on it — our stories (open the slides), its own dated decisions and independent coverage (open the source).
+// holds on it (PRD-v2 C2). Data comes from GET /api/company/:slug/timeline; offline or on an error the page
+// falls back to the bundled events (companies.generated.ts) merged with the stories the feed already has.
 
-type Item =
-  | { kind: 'story'; date: string; title: string; story: Story; by: string; role: 'subject' | 'mention' | 'publisher' }
-  | { kind: 'decision' | 'coverage'; date: string; title: string; url: string; by: string };
+type Item = {
+  kind: TimelineNode['kind'];
+  date: string | null;
+  title: string;
+  by: string;
+  url: string;
+  storyId?: string;
+  embedPolicy?: TimelineNode['embedPolicy'];
+  role?: 'subject' | 'mention' | 'publisher';
+};
+
+// Scroll position per company, kept while the app runs, so coming back (Back from a story or the reader)
+// lands where you were (C2 AC4).
+const scrollMemo = new Map<string, number>();
 
 const fmt = (d: string) =>
   /^\d{4}-\d{2}-\d{2}$/.test(d)
@@ -18,6 +34,17 @@ const fmt = (d: string) =>
     : /^\d{4}-\d{2}$/.test(d)
       ? new Date(d + '-15T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
       : d;
+
+const KIND_LABEL: Record<Item['kind'], string> = { story: 'Story', decision: 'Decision', coverage: 'Coverage', article: 'Article' };
+
+/** A node the reader sheet can show: it only reads the source, never slides. */
+const asStory = (it: Item): Story =>
+  ({
+    id: `node:${it.url}`,
+    subjects: [],
+    slides: [],
+    source: { url: it.url, title: it.title, publisher: it.by, date: it.date ?? '', embedPolicy: it.embedPolicy },
+  }) as unknown as Story;
 
 export function CompanyPage({
   slug,
@@ -31,38 +58,100 @@ export function CompanyPage({
   onOpenStory: (id: string) => void;
 }) {
   const c = companyBySlug(slug);
-  const { s } = useStore();
   const ref = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const pinned = useRef(true); // true until the reader scrolls: then the page stops repositioning itself
+  const [reading, setReading] = useState<Item | null>(null);
+  const [remote, setRemote] = useState<TimelineNode[] | null>(null);
+  const readingRef = useRef(false);
+  readingRef.current = reading !== null;
+
   useEffect(() => {
     ref.current?.focus();
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && !readingRef.current && onClose();
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
 
-  const { dated, undated } = useMemo(() => {
+  useEffect(() => {
+    let live = true;
+    setRemote(null);
+    fetchTimeline(slug).then((n) => live && setRemote(n));
+    return () => {
+      live = false;
+    };
+  }, [slug]);
+
+  const storyById = useMemo(() => new Map(stories.map((x) => [x.id, x])), [stories]);
+
+  const all = useMemo<Item[]>(() => {
+    if (remote) {
+      return remote.map((n) => ({
+        kind: n.kind, date: n.date, title: n.title, by: n.publisher, url: n.url, storyId: n.storyId, embedPolicy: n.embedPolicy,
+        role: n.storyId ? roleOf(storyById.get(n.storyId), slug) : undefined,
+      }));
+    }
     const items: Item[] = [];
     for (const st of stories) {
-      const role = st.subjects.includes(slug) ? 'subject' : st.source.publisherSlug === slug ? 'publisher' : st.mentions?.includes(slug) ? 'mention' : null;
-      if (role) items.push({ kind: 'story', date: st.source.date, title: st.slides[0].h, story: st, by: st.source.publisher, role });
+      const role = roleOf(st, slug);
+      if (role) items.push({ kind: 'story', date: st.source.date || null, title: st.slides[0].h, by: st.source.publisher, url: st.source.url, storyId: st.id, role });
     }
-    const storyUrls = new Set(stories.map((x) => x.source.url));
+    // dedupe by normalised URL: a story replaces the decision or coverage node of its own source (TD §4.10)
+    const seen = new Set(stories.map((x) => normalizeUrl(x.source.url) ?? x.source.url));
     for (const e of c?.events || []) {
-      if (storyUrls.has(e.url)) continue;
-      items.push({ kind: e.kind, date: e.date, title: e.title, url: e.url, by: e.kind === 'decision' ? c?.name || slug : e.publisher || 'Independent' });
+      const key = normalizeUrl(e.url) ?? e.url;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      items.push({ kind: e.kind, date: e.date || null, title: e.title, url: e.url, by: e.kind === 'decision' ? c?.name || slug : e.publisher || 'Independent' });
     }
-    const dated = items.filter((i) => i.date).sort((a, b) => a.date.localeCompare(b.date));
-    const undated = items.filter((i) => !i.date);
-    return { dated, undated };
-  }, [stories, slug, c]);
+    return items;
+  }, [remote, stories, storyById, slug, c]);
+
+  const { dated, undated } = useMemo(
+    () => ({
+      dated: all.filter((i) => i.date).sort((a, b) => a.date!.localeCompare(b.date!)),
+      undated: all.filter((i) => !i.date),
+    }),
+    [all],
+  );
+
+  // Open on the newest node, or back where you were (C2 AC1, AC4). Repeats when the API data replaces the
+  // bundled fallback, until the reader scrolls.
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (!el || !pinned.current) return;
+    const saved = scrollMemo.get(slug);
+    if (saved !== undefined) el.scrollTop = saved;
+    else el.querySelector('.sp-row:last-child')?.scrollIntoView?.({ block: 'center' });
+  }, [slug, dated]);
 
   const counts = {
-    story: dated.concat(undated).filter((i) => i.kind === 'story').length,
-    decision: dated.filter((i) => i.kind === 'decision').length,
-    coverage: dated.concat(undated).filter((i) => i.kind === 'coverage').length,
+    story: all.filter((i) => i.kind === 'story').length,
+    decision: all.filter((i) => i.kind === 'decision').length,
+    coverage: all.filter((i) => i.kind === 'coverage' || i.kind === 'article').length,
+  };
+  const primary = (c?.links || []).filter((l) => l.label !== '_publisher');
+
+  const open = (it: Item) => {
+    if (it.storyId) return onOpenStory(it.storyId);
+    if (it.embedPolicy) return setReading(it);
+    const href = sourceHref(it.url);
+    if (href) window.open(href, '_blank', 'noopener,noreferrer');
+  };
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    pinned.current = false;
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const nodes = [...(scroller.current?.querySelectorAll<HTMLElement>('.sp-node') ?? [])];
+    if (!nodes.length) return;
+    const at = nodes.indexOf(document.activeElement as HTMLElement);
+    const next = e.key === 'ArrowDown' ? (at < 0 ? 0 : Math.min(at + 1, nodes.length - 1)) : at < 0 ? nodes.length - 1 : Math.max(at - 1, 0);
+    e.preventDefault();
+    nodes[next]!.focus();
+    nodes[next]!.scrollIntoView?.({ block: 'nearest' });
   };
 
   let lastYear = '';
+  const node = (it: Item) => <Node it={it} story={it.storyId ? storyById.get(it.storyId) : undefined} onOpen={open} />;
   return (
     <div className="cpage" role="dialog" aria-modal="true" aria-label={`${c?.name || slug}: everything in your library`} tabIndex={-1} ref={ref}>
       <header className="cpage-bar">
@@ -71,7 +160,14 @@ export function CompanyPage({
         </button>
         <span className="cpage-title">{c?.name || slug}</span>
       </header>
-      <div className="cpage-scroll">
+      <div
+        className="cpage-scroll"
+        ref={scroller}
+        onKeyDown={onKeyDown}
+        onWheel={() => (pinned.current = false)}
+        onTouchStart={() => (pinned.current = false)}
+        onScroll={(e) => scrollMemo.set(slug, e.currentTarget.scrollTop)}
+      >
         <div className="cpage-hero">
           <div className="cpage-mark">
             <Logo slug={slug} size={44} />
@@ -86,6 +182,17 @@ export function CompanyPage({
                 </a>
               )}
             </p>
+          )}
+          {primary.length > 0 && (
+            <ul className="cpage-sources" aria-label="Primary sources">
+              {primary.map((l) => (
+                <li key={l.url}>
+                  <a className="pill" href={l.url} target="_blank" rel="noreferrer">
+                    {l.label.replace(/\s*\(.*$/, '')} <ArrowSquareOut size={12} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           )}
           <ul className="cpage-legend" aria-label="Legend">
             <li className="lg-story">
@@ -102,17 +209,17 @@ export function CompanyPage({
 
         <ol className="spine" aria-label="Timeline, oldest first">
           {dated.map((it, i) => {
-            const y = it.date.slice(0, 4);
+            const y = it.date!.slice(0, 4);
             const showYear = y !== lastYear;
             lastYear = y;
             return (
-              <li key={i} className={`sp-row ${i % 2 ? 'right' : 'left'}${showYear ? ' has-year' : ''}`}>
+              <li key={`${i}:${it.storyId ?? it.url}`} className={`sp-row ${i % 2 ? 'right' : 'left'}${showYear ? ' has-year' : ''}`}>
                 {showYear && <span className="sp-year">{y}</span>}
                 <span className={`sp-dot k-${it.kind}`} aria-hidden="true" />
                 <svg className="sp-branch" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
                   <path d="M0 20 C 40 20, 50 6, 100 6" className={`k-${it.kind}`} />
                 </svg>
-                <Node it={it} done={it.kind === 'story' && !!s.finished[it.story.id]} saved={it.kind === 'story' && s.bookmarks.includes(it.story.id)} onOpenStory={onOpenStory} />
+                {node(it)}
               </li>
             );
           })}
@@ -120,48 +227,55 @@ export function CompanyPage({
 
         {undated.length > 0 && (
           <section className="cpage-more">
-            <h2>Ongoing reading</h2>
+            <h2>Undated</h2>
             <ul>
               {undated.map((it, i) => (
-                <li key={i}>
-                  <Node it={it} onOpenStory={onOpenStory} />
-                </li>
+                <li key={`${i}:${it.storyId ?? it.url}`}>{node(it)}</li>
               ))}
             </ul>
           </section>
         )}
-        <p className="sim-note">Built from your library: stories in the feed plus the dated decisions and coverage in library/companies/{slug}.md. In v2 this page also draws the concept links from the knowledge graph.</p>
+        <p className="sim-note">Built from your library: stories in the feed plus the decisions, coverage and newly read articles on {c?.name || slug}. In v2 this page also draws the concept links from the knowledge graph.</p>
       </div>
+      {reading && <ReaderSheet story={asStory(reading)} onClose={() => setReading(null)} />}
     </div>
   );
 }
 
-function Node({ it, done, saved, onOpenStory }: { it: Item; done?: boolean; saved?: boolean; onOpenStory: (id: string) => void }) {
-  if (it.kind === 'story') {
-    return (
-      <button className="sp-node k-story" onClick={() => onOpenStory(it.story.id)} aria-label={`Open the slides: ${it.title}`}>
-        <span className="sp-meta">
-          <Cards size={13} weight="fill" aria-hidden="true" />
-          <time>{fmt(it.date)}</time>
-          {saved && <BookmarkSimple size={12} weight="fill" aria-label="Saved" />}
-        </span>
-        <strong>{it.title}</strong>
-        <span className="sp-by">
-          {it.by}, {it.story.slides.length} slides{done ? ', finished' : ''}
-          {it.role === 'mention' ? ', mentions it' : ''}
-        </span>
-      </button>
-    );
-  }
+function roleOf(st: Story | undefined, slug: string): Item['role'] | undefined {
+  if (!st) return undefined;
+  return st.subjects.includes(slug) ? 'subject' : st.source.publisherSlug === slug ? 'publisher' : st.mentions?.includes(slug) ? 'mention' : undefined;
+}
+
+function Node({ it, story, onOpen }: { it: Item; story?: Story; onOpen: (it: Item) => void }) {
+  const { s } = useStore();
+  const n = story?.slides.length;
+  const done = !!(story && s.finished[story.id]);
+  const saved = !!(story && s.bookmarks.includes(story.id));
+  const started = !!story && !done && ((s.doneSlides[story.id]?.length ?? 0) > 0 || (s.slidePos[story.id] ?? 0) > 0);
+  const label = it.kind === 'story' && n ? `Story, ${n} slides` : KIND_LABEL[it.kind];
+  const progress = started && n ? `Slide ${Math.min((s.slidePos[story!.id] ?? 0) + 1, n)} of ${n}` : '';
+  const Icon = it.kind === 'story' ? Cards : it.kind === 'decision' ? Target : Newspaper;
   return (
-    <a className={`sp-node k-${it.kind}`} href={it.url} target="_blank" rel="noreferrer">
+    <button className={`sp-node k-${it.kind}`} onClick={() => onOpen(it)} aria-label={`${it.kind === 'story' ? 'Open the slides' : 'Open the source'}: ${it.title}. ${label}${done ? ', finished' : ''}${progress ? `, ${progress}` : ''}. ${it.by}${it.date ? `, ${fmt(it.date)}` : ''}`}>
       <span className="sp-meta">
-        {it.kind === 'decision' ? <Target size={13} weight="bold" aria-hidden="true" /> : <Newspaper size={13} aria-hidden="true" />}
+        <Icon size={13} weight={it.kind === 'story' ? 'fill' : it.kind === 'decision' ? 'bold' : 'regular'} aria-hidden="true" />
         {it.date && <time>{fmt(it.date)}</time>}
-        <ArrowSquareOut size={12} aria-hidden="true" />
+        {saved && <BookmarkSimple size={12} weight="fill" aria-hidden="true" />}
+        {it.kind !== 'story' && <ArrowSquareOut size={12} aria-hidden="true" />}
       </span>
       <strong>{it.title}</strong>
-      <span className="sp-by">{it.by}</span>
-    </a>
+      <span className="sp-tag">{label}</span>
+      {done && (
+        <span className="sp-state">
+          <CheckCircle size={13} weight="fill" aria-hidden="true" /> Finished
+        </span>
+      )}
+      {progress && <span className="sp-state">{progress}</span>}
+      <span className="sp-by">
+        {it.by}
+        {it.role === 'mention' ? ', mentions it' : ''}
+      </span>
+    </button>
   );
 }

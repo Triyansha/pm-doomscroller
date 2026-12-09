@@ -51,6 +51,20 @@ export async function fetchFeed(timeoutMs = 5000): Promise<FeedResult> {
   }
 }
 
+import type { TimelineNode } from '../../shared/timeline';
+
+/** GET /api/company/:slug/timeline (TD §4.10). Never throws: null means offline or an error, so the page uses the bundled events. */
+export async function fetchTimeline(slug: string, timeoutMs = 5000): Promise<TimelineNode[] | null> {
+  try {
+    const r = await fetch(`/api/company/${encodeURIComponent(slug)}/timeline`, { credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs) });
+    if (!r.ok || !r.headers.get('content-type')?.includes('application/json')) return null;
+    const b: unknown = await r.json();
+    return Array.isArray(b) ? b : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The owner's private stories (written from their PDFs) in GET /api/feed, published after
  * `since` when given. Never throws: a failure is an empty list.

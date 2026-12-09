@@ -554,3 +554,10 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
   .cue-quote blockquote { font-size: clamp(16px, 4.6vw, 19px); line-height: 1.25; }
   .cue-compare { margin: 2px 0 6px; gap: 16px; }
 }
+.cpage-sources { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 100%; }
+.cpage-sources li { min-width: 0; }
+.cpage-sources .pill { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.sp-node { min-height: 44px; cursor: pointer; font: inherit; }
+.sp-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; }
+.sp-state { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--ok); }
+.sp-node:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }

@@ -38,6 +38,7 @@ const call = async (method: string, path: string, init: RequestInit = {}) => {
 const TABLE: [string, string, string, Record<string, string>][] = [
   ['GET', '/api/feed', '/api/feed', {}],
   ['GET', '/api/story/exa-pricing', '/api/story/:id', { id: 'exa-pricing' }],
+  ['GET', '/api/company/netflix/timeline', '/api/company/:slug/timeline', { slug: 'netflix' }],
   ['GET', '/api/state', '/api/state', {}],
   ['POST', '/api/events', '/api/events', {}],
   ['GET', '/api/export', '/api/export', {}],

@@ -1,5 +1,6 @@
-// Private PDF intake (prototype): parsed on this device with pdf.js, stored in IndexedDB, deduped by SHA-256.
-// SIMULATED: nothing is uploaded. The full build stores the file privately and ingests its text in the next run.
+// The PDF tab's preview: the chosen file is read on this device with pdf.js (title, pages, words,
+// a text preview) and hashed with SHA-256, the key the upload and the server use (api.ts sendPdf).
+// The server re-extracts the text from the stored file; nothing here is trusted by it.
 import * as pdfjs from 'pdfjs-dist';
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
@@ -12,10 +13,8 @@ export interface PdfDoc {
   pages: number;
   bytes: number;
   preview: string; // first ~600 characters of extracted text
-  text: string; // full extracted text (sent to the story writer)
   pdfDate?: string; // YYYY-MM-DD from the PDF's metadata, if present
   words: number;
-  at: string;
 }
 
 async function sha256(buf: ArrayBuffer) {
@@ -48,49 +47,8 @@ export async function parsePdf(file: File): Promise<PdfDoc & { blob: Blob }> {
     pages: doc.numPages,
     bytes: file.size,
     preview: clean.slice(0, 600),
-    text: text.slice(0, 400000),
     pdfDate: cd ? `${cd[1]}-${cd[2]}-${cd[3]}` : undefined,
     words: clean ? clean.split(' ').length : 0,
-    at: new Date().toISOString(),
     blob: new Blob([buf], { type: 'application/pdf' }),
   };
-}
-
-// ---- IndexedDB (localStorage is too small for files) ----
-const DB = 'pmds-files';
-function open(): Promise<IDBDatabase> {
-  return new Promise((res, rej) => {
-    const r = indexedDB.open(DB, 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('pdfs', { keyPath: 'hash' });
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
-}
-export async function savePdf(d: PdfDoc & { blob: Blob }): Promise<'saved' | 'duplicate'> {
-  const db = await open();
-  const existing = await new Promise((res) => {
-    const g = db.transaction('pdfs').objectStore('pdfs').get(d.hash);
-    g.onsuccess = () => res(g.result);
-    g.onerror = () => res(null);
-  });
-  if (existing) return 'duplicate';
-  await new Promise<void>((res, rej) => {
-    const t = db.transaction('pdfs', 'readwrite');
-    t.objectStore('pdfs').put(d);
-    t.oncomplete = () => res();
-    t.onerror = () => rej(t.error);
-  });
-  return 'saved';
-}
-export async function listPdfs(): Promise<(PdfDoc & { blob: Blob })[]> {
-  try {
-    const db = await open();
-    return await new Promise((res) => {
-      const g = db.transaction('pdfs').objectStore('pdfs').getAll();
-      g.onsuccess = () => res((g.result || []).sort((a, b) => b.at.localeCompare(a.at)));
-      g.onerror = () => res([]);
-    });
-  } catch {
-    return [];
-  }
 }

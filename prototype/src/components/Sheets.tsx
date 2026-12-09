@@ -15,10 +15,11 @@ import {
   FilePdf,
   PaperPlaneTilt,
   ArrowRight,
+  Trash,
 } from '@phosphor-icons/react';
 import { parsePdf } from '../pdf';
 import { sourceHref } from '../source-url';
-import { listJobs, retryJob, sendPdf, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
+import { listJobs, retryJob, sendPdf, deletePdf, ApiError, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchLedger, type LedgerRow } from '../api';
 import type { Story } from '../types';
 import { COMPANIES, companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
@@ -39,6 +40,100 @@ function stepClass(state: JobState, i: number) {
   if (state === 'failed') return i === 0 ? 'done' : 'fail';
   const at = STEPS.findIndex((x) => x.key === state);
   return i < at || state === 'ready' ? 'done' : i === at ? 'now' : '';
+}
+/** The tracker line when the server sent no step note. PDF stories are written in a batch: minutes, not seconds. */
+const STEP_NOTE: Record<JobState, string> = {
+  queued: 'Sent',
+  reading: 'Reading your PDF',
+  writing: 'Writing your story (this can take a few minutes)',
+  checking: 'Checking it against the editorial rules',
+  ready: 'Ready in your feed',
+  failed: 'Could not make a story',
+};
+
+/** "Your PDFs": one five-step tracker per file, with Open the story, Try again and Delete (confirmed here, in the sheet). */
+export function PdfJobList({ jobs, onOpenStory, onRetry, onDelete }: {
+  jobs: Job[];
+  onOpenStory: (storyId: string) => void;
+  onRetry: (hash: string) => Promise<unknown>;
+  onDelete: (hash: string) => Promise<unknown>;
+}) {
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
+  const remove = async (hash: string) => {
+    setDeleting(true);
+    setFailed(null);
+    try {
+      await onDelete(hash);
+      setConfirming(null);
+    } catch {
+      setFailed(hash);
+    } finally {
+      setDeleting(false);
+    }
+  };
+  if (jobs.length === 0) return <p className="empty">Nothing sent yet.</p>;
+  return (
+    <ul className="jobs">
+      {jobs.map((j) => {
+        const note = j.note || STEP_NOTE[j.state];
+        return (
+          <li key={j.hash}>
+            <div className="job-head">
+              <FilePdf size={20} weight="duotone" aria-hidden="true" />
+              <strong>{j.title}</strong>
+            </div>
+            <ol className={`steps st-${j.state}`} aria-label={`Progress: ${note}`}>
+              {STEPS.map((st, i) => (
+                <li key={st.key} className={stepClass(j.state, i)}>
+                  <span className="step-dot" aria-hidden="true" />
+                  <span>{st.label}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="job-note" aria-live="polite">
+              {j.state === 'failed' ? <WarningCircle size={14} /> : j.state === 'ready' ? <CheckCircle size={14} weight="fill" /> : <span className="spinner" aria-hidden="true" />}
+              {note}
+              {j.state === 'ready' && j.slides ? `: ${j.slides} slides` : ''}
+            </p>
+            {confirming === j.hash ? (
+              <div className="pdf-confirm" role="group" aria-label={`Delete ${j.title}?`}>
+                <p>Delete this PDF? The file is removed for good. Stories made from it stay in your feed, marked "source deleted".</p>
+                {failed === j.hash && (
+                  <p className="st-invalid" aria-live="polite">Couldn't delete it. Try again in a moment.</p>
+                )}
+                <div className="job-actions">
+                  <button className="pill" onClick={() => (setConfirming(null), setFailed(null))} disabled={deleting}>
+                    Cancel
+                  </button>
+                  <button className="pill pill-danger" onClick={() => remove(j.hash)} disabled={deleting}>
+                    <Trash size={14} aria-hidden="true" /> {deleting ? 'Deleting…' : 'Delete'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="job-actions">
+                {j.state === 'ready' && j.storyId && (
+                  <button className="pill pill-solid" onClick={() => onOpenStory(j.storyId!)}>
+                    Open the story <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                  </button>
+                )}
+                {j.state === 'failed' && (
+                  <button className="pill" onClick={() => void onRetry(j.hash).catch(() => {})}>
+                    Try again
+                  </button>
+                )}
+                <button className="pill pill-quiet" onClick={() => (setConfirming(j.hash), setFailed(null))} aria-label={`Delete ${j.title}`}>
+                  Delete
+                </button>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
 }
 
 export function Sheet({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
@@ -243,11 +338,20 @@ export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; on
     setBusy(true);
     try {
       const r = await sendPdf(picked);
-      setPdfMsg(r.duplicate ? { ok: false, text: `Already sent: ${picked.title}. Its progress is below.` } : { ok: true, text: `Sent. Writing a story from ${picked.title}.` });
-      setPicked(null);
+      setPdfMsg(
+        r.kind === 'rejected'
+          ? { ok: false, text: r.reason }
+          : r.kind === 'duplicate'
+            ? { ok: false, text: `Already sent: ${picked.title}. Its progress is below.` }
+            : { ok: true, text: `Sent. Writing a story from ${picked.title}. This can take a few minutes.` },
+      );
+      if (r.kind !== 'rejected') setPicked(null);
       refresh();
-    } catch {
-      setPdfMsg({ ok: false, text: "Couldn't reach the story writer on your Mac. Is the dev server running?" });
+    } catch (e) {
+      setPdfMsg({
+        ok: false,
+        text: e instanceof ApiError && e.status === 401 ? 'This browser is locked. Open your unlock link again, then retry.' : "Couldn't send that PDF. Check your connection and try again.",
+      });
     } finally {
       setBusy(false);
     }
@@ -359,48 +463,12 @@ export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; on
               {pdfMsg.text}
             </p>
           )}
-          {offline && <p className="empty">The story writer runs on your Mac's dev server and isn't reachable from here.</p>}
+          {offline && <p className="empty">Can't reach the server right now. Your PDFs will show here once it's back.</p>}
           <h3 className="sh3">Your PDFs</h3>
-          {jobs.length === 0 ? (
-            <p className="empty">Nothing sent yet.</p>
-          ) : (
-            <ul className="jobs">
-              {jobs.map((j) => (
-                <li key={j.hash}>
-                  <div className="job-head">
-                    <FilePdf size={20} weight="duotone" aria-hidden="true" />
-                    <strong>{j.title}</strong>
-                  </div>
-                  <ol className={`steps st-${j.state}`} aria-label={`Progress: ${j.note}`}>
-                    {STEPS.map((st, i) => (
-                      <li key={st.key} className={stepClass(j.state, i)}>
-                        <span className="step-dot" aria-hidden="true" />
-                        <span>{st.label}</span>
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="job-note" aria-live="polite">
-                    {j.state === 'failed' ? <WarningCircle size={14} /> : j.state === 'ready' ? <CheckCircle size={14} weight="fill" /> : <span className="spinner" aria-hidden="true" />}
-                    {j.note}
-                    {j.state === 'ready' && j.slides ? `: ${j.slides} slides` : ''}
-                  </p>
-                  {j.state === 'ready' && j.storyId && (
-                    <button className="pill pill-solid" onClick={() => onOpenStory(j.storyId!)}>
-                      Open the story <ArrowRight size={14} weight="bold" aria-hidden="true" />
-                    </button>
-                  )}
-                  {j.state === 'failed' && (
-                    <button className="pill" onClick={() => retryJob(j.hash).then(refresh)}>
-                      Try again
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
+          <PdfJobList jobs={jobs} onOpenStory={onOpenStory} onRetry={(h) => retryJob(h).then(refresh)} onDelete={(h) => deletePdf(h).then(refresh)} />
         </>
       )}
-      <p className="sim-note">{tab === 'pdf' ? 'Prototype: your PDF is stored privately on your Mac and Claude writes the story there, using the same writing brief and checks as every other story. The full build does this in the cloud.' : 'Simulated in the prototype: links are kept on this device and no run picks them up yet. In the full build the cloud job reads this registry at 8 a.m. and 6 p.m. Pacific.'}</p>
+      <p className="sim-note">{tab === 'pdf' ? 'Your PDF is stored privately and only you see the story. Claude writes it with the same writing guide and checks as every other story.' : 'Simulated in the prototype: links are kept on this device and no run picks them up yet. In the full build the cloud job reads this registry at 8 a.m. and 6 p.m. Pacific.'}</p>
     </Sheet>
   );
 }

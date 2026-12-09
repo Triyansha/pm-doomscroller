@@ -12,6 +12,7 @@ import { MAX_TOKENS_CAP } from '../../server/pipeline/collect';
 import { makePdf, makePdfList } from '../../server/routes/pdf/index';
 import { makePdfStep } from '../../server/routes/pdf/step';
 import { makePdfRetry } from '../../server/routes/pdf/retry';
+import { makePdfDelete } from '../../server/routes/pdf/hash';
 import { MODEL_HAIKU, MODEL_SONNET, type Usage } from '../../shared/pricing';
 import type { Story } from '../../shared/schema';
 import type { PdfJobView } from '../../shared/pdf-job';
@@ -335,6 +336,15 @@ describe('/api/pdf routes', () => {
     await settle();
     expect((await job()).status).toBe('queued');
     expect(llm.calls).toHaveLength(0);
+  });
+
+  it('a deleted PDF drops off the list (no "Deleted PDF" row left behind)', async () => {
+    answer(1, res(valid()));
+    await steps(4);
+    const del = await makePdfDelete(deps())(owner(`/api/pdf/${HASH}`, { method: 'DELETE' }));
+    expect(del.status).toBe(200);
+    const body = (await (await makePdfList(deps())(owner('/api/pdf'))).json()) as { jobs: PdfJobView[] };
+    expect(body.jobs).toEqual([]);
   });
 
   it('GET /api/pdf is owner only', async () => {

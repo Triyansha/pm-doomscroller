@@ -39,7 +39,7 @@
 // `pending_audit` rows and the feed carries no per-story audit note, so auditing published
 // stories needs a flag plus a client note (Task 25 or later). The writer and renderer are the
 // same as for feed stories, which the audit does cover.
-import { and, desc, eq, inArray, not, sql, type SQL } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNotNull, not, sql, type SQL } from 'drizzle-orm';
 import type { Db } from '../db/client.js';
 import { costLedger, items, pdfJobs, sources, stories } from '../db/schema.js';
 import type { BatchEntry, Llm, LlmRequest } from '../llm.js';
@@ -581,13 +581,17 @@ export async function jobViews(db: Db, where?: SQL): Promise<PdfJobView[]> {
   }));
 }
 
-/** Latest job per file, newest first (the GET /api/pdf list). */
+/**
+ * Latest job per file, newest first (the GET /api/pdf list). A deleted PDF (its item gone,
+ * DELETE /api/pdf/:hash) drops off: its jobs stay for the cost ledger, but there is nothing left
+ * to open, retry or delete.
+ */
 export async function latestJobViews(db: Db, limit = 50): Promise<PdfJobView[]> {
   const latest = db
     .selectDistinctOn([pdfJobs.fileHash], { id: pdfJobs.id })
     .from(pdfJobs)
     .orderBy(pdfJobs.fileHash, desc(pdfJobs.createdAt));
-  const views = await jobViews(db, inArray(pdfJobs.id, latest));
+  const views = await jobViews(db, and(inArray(pdfJobs.id, latest), isNotNull(items.id)));
   return views.slice(0, limit);
 }
 

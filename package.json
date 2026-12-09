@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
+    "test:e2e": "tsx --test tests/e2e/pdf.spec.ts",
     "lint:stories": "tsx tools/lint-stories.ts",
     "build:companies": "tsx tools/build-companies.mjs && tsx tools/build-library-urls.mjs",
     "build:library-urls": "tsx tools/build-library-urls.mjs",
@@ -28,6 +29,7 @@
     "@types/ws": "^8.18.2",
     "drizzle-kit": "^0.31.11",
     "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.49.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tsx": "4.19.2",

@@ -5,7 +5,7 @@ import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, SubmitSheet } from
 import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
-import { fetchUserStories } from './api';
+import { fetchPrivateStories } from './api';
 import { companyBySlug } from './data/companies';
 import { COST_LEDGER, BUDGET } from './data/cost';
 import { levelOf, useStore } from './store';
@@ -41,21 +41,27 @@ function rank(stories: Story[], s: ReturnType<typeof useStore>['s']): Story[] {
 
 /**
  * `audit`: the ?audit=<storyId> mode (audit.ts, main.tsx): `stories` is the one pending story from
- * /api/audit/pending and the app makes no background calls of its own (no /api/stories poll).
+ * /api/audit/pending and the app makes no background calls of its own (no private-story poll).
  */
 export default function App({ stories, offline = false, audit = false, stale }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string }) {
   const store = useStore();
   const { s, toasts } = store;
   const [ordered] = useState(() => rank(stories, s));
-  // stories written from your PDFs (prototype: served by the Mac's dev server); newest first, at the top of the feed
+  // Stories written from your PDFs after the app opened. They arrive in /api/feed as private
+  // stories; the ones already in `stories` (the feed the app opened with) are not repeated. Newest
+  // first, at the top of the feed, with a toast for each new one.
   const [userStories, setUserStories] = useState<Story[]>([]);
-  const seenUser = useRef<Set<string> | null>(null);
+  const seenUser = useRef<Set<string>>(new Set(stories.map((x) => x.id)));
+  // An hour of slack for a phone clock that runs ahead of the server's.
+  const since = useRef(new Date(Date.now() - 60 * 60_000));
   const loadUser = useCallback(async () => {
-    const list = (await fetchUserStories()).sort((a, b) => b.id.localeCompare(a.id));
-    if (seenUser.current) list.filter((x) => !seenUser.current!.has(x.id)).forEach((x) => store.notify(`New story from your PDF: ${x.slides[0].h}`));
-    seenUser.current = new Set(list.map((x) => x.id));
-    setUserStories(list);
-    return list;
+    const fresh = (await fetchPrivateStories(since.current)).filter((x) => !seenUser.current.has(x.id));
+    if (!fresh.length) return;
+    fresh.forEach((x) => {
+      seenUser.current.add(x.id);
+      store.notify(`New story from your PDF: ${x.slides[0].h}`);
+    });
+    setUserStories((prev) => [...fresh, ...prev]);
   }, [store]);
   useEffect(() => {
     if (audit) return;

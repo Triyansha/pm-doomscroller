@@ -8,3 +8,4 @@ guide/aced-raw/
 prototype/.private/
 .vercel/
 prototype/dist/
+prototype/dist-e2e/

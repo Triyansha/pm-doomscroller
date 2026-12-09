@@ -58,6 +58,13 @@ jobs:
         run: node tools/audit.mjs --url http://localhost:4173/ --sizes 390x844,360x640
       - name: swipe test
         run: node tools/swipe-test.mjs --url http://localhost:4173/ --sizes 390x844,360x640
+      # Task 25: the + sheet's PDF tab end to end in Chrome, against the real router and handlers on
+      # a local server (tests/e2e/server.ts: pglite, in-memory Blob, LLM_FAKE=1). The e2e bundle
+      # differs from the deployed one only by the upload seam (PMDS_E2E=1, see prototype/src/api.ts).
+      - name: PDF tab e2e
+        run: |
+          PMDS_E2E=1 npm --prefix prototype run build -- --outDir dist-e2e
+          npm run test:e2e
       - name: stop the preview server
         if: always()
         run: pkill -f "vite preview" || true

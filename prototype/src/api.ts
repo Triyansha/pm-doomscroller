@@ -1,30 +1,37 @@
-// Fetch helpers. Every /api route is a Vercel function in api/ (owner cookie auth; in dev, Vite
-// proxies /api to `vercel dev`). PDF jobs: GET /api/pdf, POST /api/pdf/:hash/retry (Task 24; the
-// job view is shared/pdf-job.ts, which Task 25 wires in). /api/stories and /api/ledger are gone:
-// PDF stories arrive in /api/feed, so those two calls fall back to empty lists. Every call sends
-// the same-origin cookie.
+// Fetch helpers. Every /api route is served by the one Vercel function api/router.ts (owner
+// cookie auth; in dev, Vite proxies /api to `vercel dev`). Every call sends the same-origin cookie.
+//
+// PDFs (Task 25, on the Task 23-24 endpoints): sendPdf uploads the file privately to Vercel Blob
+// and then posts its metadata; GET /api/pdf lists the jobs (shared/pdf-job.ts);
+// POST /api/pdf/:hash/retry; DELETE /api/pdf/:hash. PDF stories arrive in /api/feed as private
+// stories (fetchPrivateStories).
 import type { Story } from './types';
+import type { PdfJobStatus, PdfJobView } from '../../shared/pdf-job';
+import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../shared/pdf-upload';
 
-export type JobState = 'queued' | 'reading' | 'writing' | 'checking' | 'ready' | 'failed';
-export interface Job {
-  hash: string;
-  title: string;
-  pages: number;
-  words: number;
-  state: JobState;
-  note: string;
-  createdAt: string;
-  storyId?: string;
-  slides?: number;
-  costUsd?: number;
-}
+export type JobState = PdfJobStatus;
+export type Job = PdfJobView;
 export interface LedgerRow { cat: string; usd: number; run?: string; note: string; real?: boolean }
 
+/** A non-2xx answer from the server (so the server was reached). */
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+async function fail(r: Response): Promise<never> {
+  const msg = await r.json().then((b: { error?: string }) => b.error ?? '', () => '');
+  throw new ApiError(r.status, msg || `${r.status}`);
+}
 async function j<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, { ...init, credentials: 'same-origin' });
-  if (!r.ok) throw new Error(`${r.status}`);
+  if (!r.ok) await fail(r);
   return r.json() as Promise<T>;
 }
+const postJson = <T>(url: string, body: unknown) =>
+  j<T>(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+
 export type FeedResult =
   | { kind: 'ok'; stories: Story[]; nextRun: string; stale?: string }
   | { kind: 'locked' } // 401: no owner cookie on this browser
@@ -44,37 +51,84 @@ export async function fetchFeed(timeoutMs = 5000): Promise<FeedResult> {
   }
 }
 
-export const listJobs = () => j<{ jobs: Job[] }>('/api/pdf').then((r) => r.jobs.filter(Boolean));
-export const fetchUserStories = () => j<{ stories: Story[] }>('/api/stories').then((r) => r.stories).catch(() => [] as Story[]);
-export const fetchLedger = () => j<{ rows: LedgerRow[] }>('/api/ledger').then((r) => r.rows.map((x) => ({ ...x, real: true }))).catch(() => [] as LedgerRow[]);
-export const retryJob = (hash: string) => j<{ job: Job }>(`/api/pdf/${hash}/retry`, { method: 'POST' });
-
-function b64(blob: Blob): Promise<string> {
-  return new Promise((res, rej) => {
-    const fr = new FileReader();
-    fr.onload = () => res(String(fr.result).split(',')[1] || '');
-    fr.onerror = () => rej(fr.error);
-    fr.readAsDataURL(blob);
-  });
+/**
+ * The owner's private stories (written from their PDFs) in GET /api/feed, published after
+ * `since` when given. Never throws: a failure is an empty list.
+ */
+export async function fetchPrivateStories(since?: Date): Promise<Story[]> {
+  try {
+    const b = await j<{ stories?: Story[] }>(since ? `/api/feed?since=${encodeURIComponent(since.toISOString())}` : '/api/feed');
+    return (b.stories ?? []).filter((s) => s.private === true);
+  } catch {
+    return [];
+  }
 }
-export async function sendPdf(d: { hash: string; name: string; title: string; pages: number; words: number; text: string; pdfDate?: string; blob: Blob }) {
-  const fileBase64 = await b64(d.blob);
-  return j<{ job: Job; duplicate?: boolean }>('/api/pdf', {
+
+/** The cost sheet's real rows. TODO(Task 31): read the cost ledger from the cloud API. */
+export const fetchLedger = async (): Promise<LedgerRow[]> => [];
+
+export const listJobs = () => j<{ jobs: Job[] }>('/api/pdf').then((r) => r.jobs.filter(Boolean));
+export const retryJob = (hash: string) => j<{ job: Job }>(`/api/pdf/${hash}/retry`, { method: 'POST' });
+/** DELETE /api/pdf/:hash: the file, its text and registry rows; stories made from it stay, marked "source deleted". */
+export const deletePdf = (hash: string) => j<{ deleted: boolean; stories: number }>(`/api/pdf/${hash}`, { method: 'DELETE' });
+
+/** Stores `file` privately at `pathname` in Vercel Blob with a client token from POST /api/pdf. */
+export type BlobPut = (pathname: string, file: Blob, token: string) => Promise<unknown>;
+
+const blobPut: BlobPut = async (pathname, file, token) => {
+  const { put } = await import('@vercel/blob/client');
+  return put(pathname, file, { access: 'private', token, contentType: 'application/pdf' });
+};
+
+// Set by vite.config.ts (true only in the PMDS_E2E=1 build) and vitest.config.ts (false). In every
+// other build the test hook below is dead code and the minifier drops it.
+declare const __PMDS_E2E__: boolean;
+/** The e2e's upload seam (tests/e2e/pdf.spec.ts): the browser cannot reach Vercel Blob there. */
+const e2ePut = (): BlobPut | undefined => (__PMDS_E2E__ ? (window as { __pmdsUpload?: BlobPut }).__pmdsUpload : undefined);
+
+const isConflict = (b: unknown): b is PdfUploadConflict =>
+  !!b && typeof b === 'object' && Object.values(PDF_UPLOAD_CONFLICT).includes((b as { code?: unknown }).code as never);
+
+export type SendResult = { kind: 'job' } | { kind: 'duplicate' } | { kind: 'rejected'; reason: string };
+
+/**
+ * Sends a PDF (shared/pdf-upload.ts):
+ *  1. asks POST /api/pdf for a client token for pdf/<sha256>.pdf (the first leg of
+ *     @vercel/blob/client's upload(), done here so its status is visible: upload() turns every
+ *     non-2xx into the same "Failed to retrieve the client token" error);
+ *  2. a 409 { code: 'known' | 'blob_exists' } means the file is already stored: skip the upload;
+ *     otherwise put() the file straight to Blob (private), past Vercel's 4.5 MB body limit;
+ *  3. POSTs the metadata { hash, name, pdfDate } → { job } | { duplicate } | { rejected }.
+ * Throws ApiError for any other server answer, or the upload's own error.
+ */
+export async function sendPdf(d: { hash: string; name: string; pdfDate?: string; blob: Blob }, put: BlobPut = e2ePut() ?? blobPut): Promise<SendResult> {
+  const pathname = `pdf/${d.hash}.pdf`;
+  const r = await fetch('/api/pdf', {
     method: 'POST',
+    credentials: 'same-origin',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ hash: d.hash, name: d.name, title: d.title, pages: d.pages, words: d.words, text: d.text, pdfDate: d.pdfDate, fileBase64 }),
+    body: JSON.stringify({ type: 'blob.generate-client-token', payload: { pathname, multipart: false, clientPayload: null } }),
   });
+  if (r.status === 409) {
+    const body: unknown = await r.clone().json().catch(() => null);
+    if (!isConflict(body)) await fail(r);
+  } else if (!r.ok) {
+    await fail(r);
+  } else {
+    const { clientToken } = (await r.json()) as { clientToken: string };
+    await put(pathname, d.blob, clientToken);
+  }
+  const out = await postJson<{ job: unknown } | { duplicate: unknown } | { rejected: string }>('/api/pdf', {
+    hash: d.hash,
+    name: d.name,
+    ...(d.pdfDate ? { pdfDate: d.pdfDate } : {}),
+  });
+  if ('rejected' in out) return { kind: 'rejected', reason: out.rejected };
+  return 'duplicate' in out ? { kind: 'duplicate' } : { kind: 'job' };
 }
 
 export interface SubmitResult { status: 'queued' | 'duplicate' | 'invalid' | 'rejected' | 'ingested'; reason: string; id: string }
 export interface SubmissionRow { id: string; url: string | null; kind: string; status: SubmitResult['status']; reason: string | null; commitSha: string | null; createdAt: string }
-
-/** A non-2xx answer from the server (so the server was reached). */
-export class ApiError extends Error {
-  constructor(public status: number, message: string) {
-    super(message);
-  }
-}
 
 /**
  * What to do when POST /api/submit throws. Only a network failure (fetch rejects with a TypeError,

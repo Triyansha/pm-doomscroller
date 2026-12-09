@@ -7,7 +7,7 @@
 // worker's vite preview proxies /api to APP_URL). The token is dropped from the address bar before
 // the story renders, so it never reaches a Referer header or the history.
 //
-// The page is read-only: StoreProvider readOnly records no events, never syncs, and the /api/stories
+// The page is read-only: StoreProvider readOnly records no events, never syncs, and the private-story
 // poll is off, so an audit never writes owner events, XP or positions.
 import type { Story } from './types';
 

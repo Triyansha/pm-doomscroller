@@ -7,6 +7,8 @@ const proto = (p: string) => fileURLToPath(new URL(`./prototype/node_modules/${p
 
 export default defineConfig({
   esbuild: { jsx: 'automatic' },
+  // prototype/src/api.ts's e2e upload seam is off in unit tests (vite.config.ts sets it per build)
+  define: { __PMDS_E2E__: 'false' },
   resolve: {
     alias: [
       { find: /^react$/, replacement: proto('react') },

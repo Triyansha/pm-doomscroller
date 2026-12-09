@@ -12,8 +12,14 @@ const auditApi = process.env.AUDIT_API_ORIGIN;
 // `claude -p`; Task 24 moved it to the cloud job in server/pdf/job.ts.)
 const devApi = process.env.VITE_API_PROXY || 'http://localhost:3000';
 
+// PMDS_E2E=1 builds the e2e bundle (tests/e2e/pdf.spec.ts, into dist-e2e): sendPdf then uploads
+// through window.__pmdsUpload instead of Vercel Blob. Never set for a deployed build, where the
+// constant is false and the hook is dropped from the bundle.
+const e2e = process.env.PMDS_E2E === '1';
+
 // https://vite.dev/config/
 export default defineConfig({
+  define: { __PMDS_E2E__: JSON.stringify(e2e) },
   preview: auditApi ? { proxy: { '/api': { target: auditApi, changeOrigin: true, secure: true } } } : {},
   plugins: [react()],
   // shared/ (the zod Story contract) lives at the repo root, outside this Vite root.

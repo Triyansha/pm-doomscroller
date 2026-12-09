@@ -38,7 +38,7 @@ import { and, arrayOverlaps, eq, inArray, or, sql, type SQL } from 'drizzle-orm'
 import type { Db } from '../db/client.js';
 import { items, runs, sources, stories } from '../db/schema.js';
 import { decideBudget, PER_RUN_CAP, type BudgetDecision } from '../budget.js';
-import { monthToDate } from '../ledger.js';
+import { monthToDate, runCost } from '../ledger.js';
 import type { LlmRequest } from '../llm.js';
 import type { RunCtx, RunStatus } from '../run.js';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage, supportsEffort, type ModelId } from '../../shared/pricing.js';
@@ -325,7 +325,7 @@ export async function submitGeneration(
   }
   if (dropped.length) {
     const n = await releaseItems(ctx.db, ctx.runId, dropped);
-    await ctx.log(`generate: worst case over the $${perRunCap} per-run cap; dropped and released ${n} lowest-ranked items (${dropped.join(', ')}), $${total.toFixed(2)} left`);
+    await ctx.log(`generate: worst case over the $${perRunCap.toFixed(2)} per-run cap; dropped and released ${n} lowest-ranked items (${dropped.join(', ')}), $${total.toFixed(2)} left`);
   }
   if (!reqs.length) return null;
 
@@ -367,7 +367,8 @@ export async function selectingStep(ctx: RunCtx): Promise<RunStatus> {
     return 'done';
   }
   // A throw fails the run; the run-failure hook (server/run.ts onRunFailed) releases its items.
-  const batchId = await submitGeneration(ctx, ids, decision);
+  // The per-run cap covers the whole run: what the run already spent (triage) comes off it, as in the backfill.
+  const batchId = await submitGeneration(ctx, ids, decision, PER_RUN_CAP - (await runCost(ctx.db, ctx.runId)));
   if (!batchId) {
     await ctx.log('no generation: nothing fits the per-run cap');
     return 'done';

@@ -216,6 +216,15 @@ describe('decideForRun', () => {
 });
 
 describe('selectingStep', () => {
+  it("the daily submit's per-run cap is what the run has left after its own spend (triage)", async () => {
+    await add(25, { status: 'triaged' });
+    await db.insert(costLedger).values({ runId, provider: 'anthropic', model: MODEL_HAIKU, kind: 'triage', usd: '4.9900' });
+    expect(await selectingStep(ctx)).toBe('done');
+    expect(Object.keys(llm.batches)).toHaveLength(0);
+    const r = await run();
+    expect(r.batchId).toBeNull();
+    expect(r.log).toContain('over the $0.01 per-run cap');
+  });
   it('decides the budget, selects, submits and moves to submitted', async () => {
     const a = await add(25, { status: 'triaged' });
     expect(await selectingStep(ctx)).toBe('submitted');

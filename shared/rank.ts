@@ -101,7 +101,8 @@ export function rank<T extends RankStory>(stories: T[], s: UserState, now: Date)
 /**
  * Where stories that arrive after the feed was ranked go: ranked among themselves and placed right
  * after the story on screen, never above it. The existing order is never reshuffled. With no
- * current story (or one not in the list) they go to the end.
+ * current story they go to the end; with a current story that is not in the list (a private PDF
+ * story shown above it) they go to the start.
  */
 export function insertAfterCurrent<T extends RankStory>(order: T[], currentId: string | null, fresh: T[], s: UserState, now: Date): T[] {
   if (!fresh.length) return order;

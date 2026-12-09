@@ -58,6 +58,8 @@ Keep the env file out of git (`.env*` is ignored). Migrations are additive, so a
 
 The app is private. There is no sign-in. Open `https://<app>/api/unlock?key=<OWNER_KEY>` once in each browser: it sets a one-year cookie and redirects to `/`. Without the cookie every request gets "This is a private app". Bookmark the link only in your own password manager or private notes; never paste the key into chat, an issue, a commit or a doc.
 
+The key travels in the query string, so **`/api/unlock?key=…` appears in Vercel's request logs** (anyone with access to the Vercel project can read it there). Keep the project's members to yourself, and rotate `OWNER_KEY` if the logs are ever shared; rotating it signs every browser out.
+
 ## Backfill
 
 `tools/backfill.ts` is a one-off script that fills the feed with up to 300 stories from the last 12 months. It runs on your machine against the production database, in monthly sub-runs that are each capped at $5.
@@ -69,9 +71,19 @@ npx tsx --env-file=<your env file> tools/backfill.ts --from 2025-12-07 --to 2026
 
 A real run needs `--yes`. It is resumable: rerun the same command and finished sub-runs are skipped. The last dry run found 1,985 items, $10.60 expected and $28.73 worst case. The real run waits for owner approval.
 
+## Go-live order
+
+Do these in order, once, when `build/v1` is merged to `main`:
+
+1. **Apply migrations** to the production database (`npm run db:migrate` with the production `DATABASE_URL`; see "Database migrations"). They are additive, so they go before the code that needs them.
+2. **Set the environment** in Vercel (production): every variable in the table below, with `LIBRARY_BRANCH=main`, `APP_ORIGIN` = the production URL and an `OWNER_KEY` of at least 32 random bytes; and the GitHub secrets `AUDIT_SECRET` and `APP_URL` (the production URL).
+3. **Deploy** production from `main` (crons are in `vercel.json`, so they go live with this deploy).
+4. **Run the backfill before the first cron slot** (08:00 or 18:00 Los Angeles). Besides writing stories it flags every stored item in its range as a backfill item, which the daily runs skip; a daily run that starts before the flagging would triage and spend on those old items.
+5. **Dispatch the audit worker until nothing is pending.** Backfill stories wait as `pending_audit`; run `gh workflow run audit-worker.yml` (or "Run workflow" in the Actions tab) and repeat until `GET /api/audit/pending` (bearer `AUDIT_SECRET`) returns no stories. The scheduled fallback (03:17 and 15:17 UTC) would get there too, but slowly.
+
 ## Cost guard
 
-Every Anthropic call is priced and written to `cost_ledger`. Before a run spends, it forecasts month-to-date plus this run plus the remaining runs against a **$100/month** cap and a **$5/run** cap (`server/budget.ts`). If the forecast is over, it writes fewer stories, then cheaper ones, then skips writing (ingest and triage only). The cost sheet in the app shows spend, forecast and the last run's decision.
+Every Anthropic call is priced and written to `cost_ledger`. Before a run spends, it forecasts month-to-date plus this run plus the remaining runs against a **$100/month** cap and a **$5/run** cap (`server/budget.ts`). If the forecast is over, it writes fewer stories, then cheaper ones, then skips writing (ingest and triage only). PDF stories check the monthly cap before each call (worst case) and are refused with "Monthly budget reached ($100); try next month." once it is reached. The cost sheet in the app shows spend, forecast and the last run's decision.
 
 ## Environment variables (names only; never commit values)
 
@@ -81,13 +93,13 @@ Set in Vercel (production, preview, development) unless noted:
 |---|---|
 | `DATABASE_URL` and the other Neon vars the Vercel integration adds (`POSTGRES_*`, `PG*`, `NEON_*`) | Neon Postgres (only `DATABASE_URL` is read by the code) |
 | `ANTHROPIC_API_KEY` | triage, stories, PDF stories (set a $100/month limit in the Anthropic console too) |
-| `OWNER_KEY` | the unlock key |
+| `OWNER_KEY` | the unlock key: at least 32 random bytes (e.g. `openssl rand -hex 32`); it also signs the owner cookie |
 | `CRON_SECRET` | authenticates `/api/run` |
 | `AUDIT_SECRET` | authenticates the audit worker's callbacks (same value as the GitHub secret) |
 | `BLOB_READ_WRITE_TOKEN` | private Vercel Blob store for PDFs |
 | `GITHUB_TOKEN` | fine-grained token for library write-back (contents) and audit dispatch (actions) |
-| `LIBRARY_BRANCH` | branch that library write-back commits to |
-| `APP_ORIGIN` | the app's own origin, for the reader and self-triggers |
+| `LIBRARY_BRANCH` | branch that library write-back commits to: set it to `main`. Each write-back commit redeploys production; that is accepted |
+| `APP_ORIGIN` | the app's own origin, for the reader and self-triggers: the production URL (`https://pm-doomscroller.vercel.app`), no trailing slash |
 | `SIMHASH_MAX_DISTANCE` | optional: near-duplicate threshold (default 3) |
 | `GITHUB_REPO`, `AUDIT_DISPATCH_REF` | optional overrides for write-back and audit dispatch |
 | `VERCEL_AUTOMATION_BYPASS_SECRET` | optional: lets the audit reach a protected preview |

@@ -33,6 +33,7 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 | R4 | Home button that jumps back to the top of the feed, to find a story scrolled past | feature | S | 🐣 2026-12-09 13:49, openai-gpt61-sol-pricing slide 1 |
 | R5 | Replace the "Are you ready for the debate?" ending with something else, maybe a short product-focused quiz at the end. Owner wants to brainstorm | feature | M | 🐣 2026-12-09 14:06, reddit-login-wall slide 44 |
 | R6 | 44 stories failed the phone layout check (audit_failed); find the common cause | bug | ? | audit results 2026-12-09 |
+| R8 | Evening run 2026-12-09 stalled in triaging: page extraction (many 10 s timeouts) used the whole 240 s budget and no cron tick comes until morning. Restarted by hand. Fix idea: a follow-up tick ~15 min after each slot, or keep extraction from eating the triage budget | bug | S | run log 2026-12-09-18 |
 | R7 | 16 stories still fail after repair (mostly word limits); 26 can't be repaired slide by slide | bug | ? | repair run 2026-12-09 |
 
 ## Next

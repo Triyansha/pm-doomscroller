@@ -83,6 +83,7 @@ a { color: inherit; }
 .company-chip::before { content: ""; position: absolute; inset: 8px 0; z-index: -1; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--rule); }
 .company-chip:hover::before { border-color: var(--accent); }
 .count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; font-family: var(--ui); }
+.read-mark { flex: none; display: inline-flex; align-items: center; gap: 3px; font-family: var(--ui); font-size: 12px; color: var(--muted); opacity: 0.85; }
 
 .track { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .track::-webkit-scrollbar { display: none; }

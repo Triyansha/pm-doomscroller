@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
-import { BookmarkSimple, BookOpenText, CaretLeft, CaretRight, TreeStructure } from '@phosphor-icons/react';
+import { BookmarkSimple, BookOpenText, CaretLeft, CaretRight, Check, TreeStructure } from '@phosphor-icons/react';
 import type { Story } from '../types';
 import { SlideBody, type Where } from './Slides';
 import { CompanyChip, Logo } from './Logo';
@@ -155,6 +155,13 @@ export function StoryView({
             <CompanyChip key={c} slug={c} onOpen={onCompany} />
           ))}
         </div>
+        {/* a story you have finished before: a quiet check beside the counter (owner request 2026-12-10, backlog X3) */}
+        {s.finished[story.id] && (
+          <span className="read-mark" title="You've read this story">
+            <Check size={11} weight="bold" aria-hidden="true" />
+            <span>Read</span>
+          </span>
+        )}
         <span className="count" aria-live="polite">
           {idx + 1}/{story.slides.length}
         </span>

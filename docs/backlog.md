@@ -23,6 +23,8 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 ## Now
 | # | Item | Type | Size | From | Decided |
 |---|------|------|------|------|---------|
+| X3 | "Read" mark (check + Read, muted) by the slide counter on stories you finished | feature | S | owner 2026-12-10 | owner: only finished stories; on preview, owner tests before main |
+| X4 | App icon C (mind-map node): favicon.svg + iPhone home-screen icon + 192/512 install icons | feature | S | owner 2026-12-10 | owner picked C; on preview, owner tests before main |
 
 ## For tonight's review
 | # | Item | Type | Size | From |
@@ -31,9 +33,6 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 ## Next
 | # | Item | Type | Size | From | Decided |
 |---|------|------|------|------|---------|
-| X3 | Subtle "read before" mark on stories you've already read (finished, or opened and swiped through) | feature | S | owner 2026-12-10 | 2026-12-10; owner tests on preview before main |
-| X4 | App icon: pick one of 5 storyboarded options (claude.ai/artifact/92dYsxPwiTJqJwtW2oYKY4), then ship it at every size, including the iPhone home-screen icon (apple-touch-icon PNG) the app lacks today | feature | S | owner 2026-12-10 | waiting on the owner's pick; tests on preview before main |
-| X5 | Streak rule check: today a day counts only when a story is finished (40–50 slides). Owner to decide whether reading N slides should also count | question | S | gamification check 2026-12-10 | open |
 | X1 | End-of-story quiz replaces "Are you ready for the debate?": 2–3 questions in mixed styles (multiple choice, flashcards), fun; needs a short design first since it changes how stories are written (was R5) | feature | M | 🐣 14:06 | 2026-12-09, owner: "exactly a 2-3 question quiz in different styles… keep it fun" |
 | X2 | 16 stories still failing after repair, 26 not repairable slide by slide (was R7) | bug | ? | repair run | 2026-12-09 |
 
@@ -48,6 +47,7 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 ## No
 | # | Item | Why | Decided |
 |---|------|-----|---------|
+| X5 | Count reading N slides toward the streak | owner keeps the rule: a day counts when a story is finished | 2026-12-10 |
 | R3 | Tap a technical term for a definition | owner: "ignore" | 2026-12-09 |
 
 ## Shipped

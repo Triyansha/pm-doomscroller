@@ -10,6 +10,7 @@ import { StoryView } from '../../prototype/src/components/StoryView';
 import { StoreProvider } from '../../prototype/src/store';
 import { pending } from '../../prototype/src/sync';
 import type { Story } from '../../prototype/src/types';
+import { blankUserState } from '../../shared/events';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const alpha = { ...(validStory as unknown as Story), related: ['beta', 'gone'] } as Story;
@@ -164,5 +165,17 @@ describe('keys', () => {
     expect(pending().length).toBe(n);
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     expect(scrollTo).not.toHaveBeenCalled();
+  });
+});
+
+describe('read mark (backlog X3)', () => {
+  it('shows a quiet "Read" only on a story you have finished', async () => {
+    const { el } = await renderStory(0);
+    expect(el.querySelector('.read-mark')).toBeNull();
+    document.body.innerHTML = '';
+    localStorage.setItem('pmds:remote', JSON.stringify({ ...blankUserState(), finished: { [alpha.id]: '2026-12-09T22:05:51.878Z' } }));
+    const r = await renderStory(0);
+    expect(r.el.querySelector('.read-mark')?.textContent).toBe('Read');
+    expect(r.el.querySelector('.read-mark')?.getAttribute('title')).toBe("You've read this story");
   });
 });

@@ -2,6 +2,16 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-10 08:58 PST — fd9408b
+- ci: allow a manual CI run (bot commits do not trigger one)
+- chore: regenerate company data from library/companies and library/publications
+- feat: follow TLDR AI, Product, Hardware (robotics) and Fintech by the articles they link to
+- fix: more room above the top bar in the home-screen app; cost moves into Profile
+- fix: layout fixes for blocked stories, iPhone notch, home button, catch-up cron
+- docs: backlog R8, evening run stalled in triaging
+- docs: backlog items from today's feedback for tonight's review
+- docs: changelog for release d846f79
+
 ## 2026-12-09 16:57 PST — d846f79
 - test: swipe test scrolls to a story before waiting for it to draw
 - docs: owner approves in chat, Claude ships

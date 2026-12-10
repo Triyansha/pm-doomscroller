@@ -2,6 +2,8 @@ name: CI
 on:
   push:
   pull_request:
+  # manual start: the company-data bot's commits do not trigger workflows (GITHUB_TOKEN rule)
+  workflow_dispatch:
 jobs:
   check:
     runs-on: ubuntu-latest

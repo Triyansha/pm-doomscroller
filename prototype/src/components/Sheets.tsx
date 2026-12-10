@@ -16,6 +16,7 @@ import {
   PaperPlaneTilt,
   ArrowRight,
   Trash,
+  Coins,
 } from '@phosphor-icons/react';
 import { useDialog } from '../dialog';
 import { parsePdf } from '../pdf';
@@ -784,7 +785,7 @@ function WeekBlock() {
   );
 }
 
-export function ProfileSheet({ stories, onClose, onOpenStory }: { stories: Story[]; onClose: () => void; onOpenStory: (id: string, slide?: number) => void }) {
+export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost }: { stories: Story[]; onClose: () => void; onOpenStory: (id: string, slide?: number) => void; onOpenCost?: () => void }) {
   const { s, reset } = useStore();
   const lv = levelOf(s.xp);
   const streak = s.streak;
@@ -820,6 +821,13 @@ export function ProfileSheet({ stories, onClose, onOpenStory }: { stories: Story
         <span className="muted">{lv.next ? `${lv.next.xp - s.xp} xp to ${lv.next.name}` : 'Top level'}</span>
       </div>
       <p className="sheet-lede rank-reason">{rankReason(s, stories)}</p>
+      {/* the spend page moved here from the top bar (owner feedback 2026-12-09) */}
+      {onOpenCost && (
+        <button className="pill cost-link" onClick={onOpenCost}>
+          <Coins size={16} weight="bold" aria-hidden="true" />
+          Spending this month
+        </button>
+      )}
       <WeekBlock />
       <TimeBlock />
       <h3 className="sh3">Skill map</h3>

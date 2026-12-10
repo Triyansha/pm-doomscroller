@@ -185,7 +185,7 @@ const [DW, DH] = sizes[sizes.length - 1];
   await p.evaluate(() => { document.querySelector('.feed').scrollTo({ top: 0 }); });
   const dialogs = [
     { name: 'companies', open: (p) => p.click('button[aria-label="Companies and filters"]') },
-    { name: 'cost', open: (p) => p.click('.bar-stat:not(.xp)') },
+    { name: 'cost', open: async (p) => { await p.click('.bar-stat.xp'); await p.click('.cost-link'); } }, // from inside Profile
     { name: 'profile', open: (p) => p.click('.bar-stat.xp') },
     { name: 'submit', open: (p) => p.click('button[aria-label="Add an article or publication"]') },
     { name: 'shortcuts', open: async (p) => { await p.focus('button[aria-label="Companies and filters"]'); await p.keyboard.press('?'); }, opener: 'button[aria-label="Companies and filters"]' },

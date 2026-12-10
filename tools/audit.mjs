@@ -115,9 +115,10 @@ for (const [W, H] of sizes) {
     }
     // The two sheets that hold real data: Profile (Time block, weekly metrics, skill map, badges) and Cost.
     if (!only) {
-      for (const [name, opener] of [['profile', '.bar-stat.xp'], ['cost', '.bar-stat:not(.xp)']]) {
+      // Cost opens from inside the Profile sheet (its top-bar button was removed 2026-12-09).
+      for (const [name, opener] of [['profile', ['.bar-stat.xp']], ['cost', ['.bar-stat.xp', '.cost-link']]]) {
         await p.evaluate(() => document.querySelector('.feed').scrollTo({ top: 0 }));
-        await p.click(opener);
+        for (const sel of opener) await p.click(sel);
         await p.waitForSelector('.sheet .sheet-body');
         await p.waitForTimeout(500); // payloads arrive
         if (big) await p.evaluate(() => { const els = [...document.querySelectorAll('.sheet *')]; const fs = els.map((e) => parseFloat(getComputedStyle(e).fontSize)); els.forEach((e, i) => e.style.setProperty('font-size', fs[i] * 2 + 'px', 'important')); });

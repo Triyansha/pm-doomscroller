@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { List, Plus, Flame, Coins, Funnel, House, X } from '@phosphor-icons/react';
+import { List, Plus, Flame, Funnel, House, X } from '@phosphor-icons/react';
 import { StoryView, type StoryNav } from './components/StoryView';
 import { FeedbackButton, FeedbackSheet } from './components/Feedback';
 import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, SubmitSheet } from './components/Sheets';
 import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
-import { fetchCost, fetchNewStories } from './api';
+import { fetchNewStories } from './api';
 import { insertAfterCurrent, newestFirst } from '../../shared/rank';
 import { companyBySlug } from './data/companies';
-import { spendLabel } from './components/spend';
-import type { CostPayload } from '../../shared/cost';
 import { levelOf, useStore } from './store';
 import { shouldApplyRemotePosition } from './resume';
 import { scrollBehavior } from './motion';
@@ -197,12 +195,6 @@ export default function App({ stories, offline = false, audit = false, stale }: 
 
   const storyOf = useCallback((id: string) => allStories.find((x) => x.id === id) ?? null, [allStories]);
 
-  const [cost, setCost] = useState<CostPayload | null>(null);
-  const costOpen = overlay?.k === 'cost';
-  useEffect(() => {
-    if (!costOpen) void fetchCost().then(setCost);
-  }, [costOpen]);
-  const spend = spendLabel(cost);
   const lv = levelOf(s.xp);
   const streak = s.streak;
   const close = useCallback(() => setOverlay(null), []);
@@ -243,10 +235,6 @@ export default function App({ stories, offline = false, audit = false, stale }: 
           </span>
         )}
         <span className="bar-gap" />
-        <button className="bar-stat" onClick={() => setOverlay({ k: 'cost' })} aria-label={spend.name}>
-          <Coins size={14} weight={spend.duotone ? 'duotone' : 'bold'} aria-hidden="true" />
-          <span>{spend.text}</span>
-        </button>
         <button className="bar-stat xp" onClick={() => setOverlay({ k: 'profile' })} aria-label={`Progress: ${streak} day streak, ${s.xp} xp, level ${lv.name}`}>
           <Flame size={14} weight="fill" aria-hidden="true" />
           <span>{streak}</span>
@@ -299,7 +287,7 @@ export default function App({ stories, offline = false, audit = false, stale }: 
       {overlay?.k === 'submit' && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
       {overlay?.k === 'cost' && <CostSheet onClose={close} />}
       {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={close} />}
-      {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} />}
+      {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} onOpenCost={() => setOverlay({ k: 'cost' })} />}
       {overlay?.k === 'companies' && (
         <CompaniesMenu filter={filter} setFilter={setFilter} onOpen={(slug) => setOverlay({ k: 'company', slug })} onClose={close} />
       )}

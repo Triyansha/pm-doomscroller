@@ -24,7 +24,7 @@ require_staging_pushed() {
 # Waits for the CI workflow on a commit; fails unless it passed.
 wait_ci() {
   local sha=$1 i st concl
-  for i in $(seq 1 90); do
+  for i in $(seq 1 150); do
     st=$(gh run list -R "$REPO" --workflow ci.yml --commit "$sha" -L 1 --json status,conclusion --jq '.[0] | "\(.status) \(.conclusion)"' 2>/dev/null || true)
     case "$st" in
       "completed success") say "CI passed for ${sha:0:7}"; return 0 ;;
@@ -32,7 +32,7 @@ wait_ci() {
     esac
     sleep 10
   done
-  die "CI did not finish within 15 min for ${sha:0:7}"
+  die "CI did not finish within 25 min for ${sha:0:7}"
 }
 
 # Waits for Vercel's commit status on a commit (preview or production build).

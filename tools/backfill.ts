@@ -29,6 +29,7 @@
 //    `triaged` items); an already-triaged item is never triaged again; a sub-run whose window
 //    overlaps an already finished backfill run is skipped; a `failed` sub-run with no batch in
 //    flight is reopened, one with a batch in flight is left for the owner.
+import { digestTag } from '../server/pipeline/digest.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -252,6 +253,7 @@ export async function estimateBackfill(db: Db, deps: EstimateDeps, opts: Backfil
     while (next < srcs.length) {
       const s: Source = { ...srcs[next++]!, etag: null, lastModified: null }; // full feed, not a 304
       if (isForbiddenFeed(s.feedUrl!)) { feeds.refused++; continue; }
+      if (digestTag(s.feedUrl)) continue; // digest newsletters (TLDR) feed the live runs only: their issues are not stories
       const o = await fetchFeed({ fetcher: deps.fetcher, lookup: deps.lookup }, s, 10_000);
       if (o.kind !== 'ok') { feeds.failed++; failures.push(`${s.slug}: ${o.kind === 'failed' ? o.reason : o.kind}`); continue; }
       feeds.fetched++;

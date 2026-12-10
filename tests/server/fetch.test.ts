@@ -59,6 +59,26 @@ const allItems = () => db.select().from(items);
 const sourceRow = async (id: string) => (await db.select().from(sources).where(eq(sources.id, id)))[0]!;
 
 describe('fetchFeeds', () => {
+  it('a digest newsletter (TLDR) stores the articles it links to, never its issues', async () => {
+    await addSource('tldr-ai', 'https://tldr.tech/api/rss/ai');
+    const feed = `<?xml version="1.0"?><rss version="2.0"><channel><title>TLDR AI</title>
+      <item><title>Nano Banana 3, Muse Ember 1.1</title><link>https://tldr.tech/ai/2027-06-30</link><pubDate>Wed, 30 Jun 2027 00:00:00 GMT</pubDate></item>
+    </channel></rss>`;
+    const issue = fs.readFileSync(fileURLToPath(new URL('../fixtures/digest/tldr-ai-issue.html', import.meta.url)), 'utf8');
+    const { fetcher } = fakeFetcher({
+      'https://tldr.tech/api/rss/ai': xml(feed),
+      'https://tldr.tech/ai/2027-06-30': () => new Response(issue, { status: 200, headers: { 'content-type': 'text/html' } }),
+    });
+    const r = await fetchFeeds(await newRun(fetcher), SINCE);
+    expect(r.newItems).toBe(3);
+    const got = await allItems();
+    expect(got.map((i) => i.normalizedUrl)).not.toContain('https://tldr.tech/ai/2027-06-30');
+    const nano = got.find((i) => i.title === 'Nano Banana 3')!;
+    expect(nano).toMatchObject({ origin: 'discovered', status: 'new' });
+    expect(nano.url).toBe('https://blog.example.com/models/nano-banana-3/');
+    expect(await sourceRow(nano.sourceId!)).toMatchObject({ origin: 'discovered', domain: 'example.com', slug: 'found-example-com' });
+  });
+
   it('never polls a feed whose address is private (sources can come from pasted URLs)', async () => {
     await addSource('inside', 'https://inside.example.com/feed.xml');
     const { fetcher, requests } = fakeFetcher({ 'https://inside.example.com/feed.xml': xml(fixture('valid.xml')) });

@@ -17,6 +17,7 @@ import { normalizeUrl, registrableDomain } from '../../shared/url.js';
 import { FEED_UA } from '../ua.js';
 import { platformOf } from './platform.js';
 import { dedupeItem, fingerprint, TEXT_TTL_MS, type DedupeResult, type ItemCandidate } from './dedupe.js';
+import { digestTag, expandDigest } from './digest.js';
 
 export { FEED_UA };
 export const FEED_TIMEOUT_MS = 10_000;
@@ -279,7 +280,7 @@ async function ingest(ctx: RunCtx, cands: ItemCandidate[], t: Tally): Promise<vo
 const slugPart = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** The source a submitted link belongs to: same host first, then same registrable domain, else a new `user` source. */
-async function sourceForUrl(ctx: RunCtx, url: string): Promise<string> {
+async function sourceForUrl(ctx: RunCtx, url: string, origin: 'user' | 'discovered' = 'user'): Promise<string> {
   const host = new URL(url).hostname.replace(/^www\./, '');
   const reg = registrableDomain(url);
   const rows = await ctx.db.select({ id: sources.id, domain: sources.domain }).from(sources).where(isNotNull(sources.domain));
@@ -287,10 +288,10 @@ async function sourceForUrl(ctx: RunCtx, url: string): Promise<string> {
     rows.find((r) => r.domain!.replace(/^www\./, '').toLowerCase() === host) ??
     rows.find((r) => registrableDomain(`https://${r.domain}`) === reg);
   if (hit) return hit.id;
-  const slug = `user-${slugPart(reg)}`;
+  const slug = `${origin === 'user' ? 'user' : 'found'}-${slugPart(reg)}`;
   await ctx.db
     .insert(sources)
-    .values({ slug, name: reg, kind: 'publisher', homepageUrl: `https://${reg}`, domain: reg, origin: 'user' })
+    .values({ slug, name: reg, kind: 'publisher', homepageUrl: `https://${reg}`, domain: reg, origin })
     .onConflictDoNothing({ target: sources.slug });
   const [s] = await ctx.db.select({ id: sources.id }).from(sources).where(eq(sources.slug, slug));
   return s!.id;
@@ -404,7 +405,12 @@ export async function fetchFeeds(ctx: RunCtx, since: Date, opts: FetchOpts = {})
   const refused: string[] = [];
   let fetched = 0;
   for (const o of outcomes) {
-    if (o.kind === 'ok') await ingest(ctx, candidates(ctx, o.source, o.feed, since), t);
+    if (o.kind === 'ok') {
+      const cands = candidates(ctx, o.source, o.feed, since);
+      // a digest newsletter (TLDR): the articles it links to are the candidates, not its issues (digest.ts)
+      const tag = digestTag(o.source.feedUrl);
+      await ingest(ctx, tag ? await expandDigest({ ...ctx, sourceFor: (u) => sourceForUrl(ctx, u, 'discovered'), log: ctx.log }, tag, cands) : cands, t);
+    }
     // Items first, then the source's ETag: a crash in between refetches the feed rather than missing it.
     await recordOutcome(ctx, o);
     if (o.kind === 'failed') failed.push(`${o.source.slug}: ${o.reason}`);

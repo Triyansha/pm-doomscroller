@@ -34,6 +34,10 @@ Newsletters, essays and podcasts written by operators and analysts. These are th
 - [A Smart Bear (Jason Cohen)](#a-smart-bear-jason-cohen)
 - [Exponential View (Azeem Azhar)](#exponential-view-azeem-azhar)
 - [Platformer (Casey Newton)](#platformer-casey-newton)
+- [TLDR AI](#tldr-ai)
+- [TLDR Product](#tldr-product)
+- [TLDR Hardware](#tldr-hardware)
+- [TLDR Fintech](#tldr-fintech)
 
 ## Lenny's Newsletter
 
@@ -542,3 +546,46 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 - [Was 2026 'peak newsletter'?](https://www.platformer.news/peak-newsletter-substack-beehiiv/) · 2026-12-01 *(from publisher feed)*
 - [The AI backlash needs a plan](https://www.platformer.news/thursday-newsletter-7/) · 2026-11-06 *(from publisher feed)*
 
+## TLDR AI
+
+| Field | Value |
+|---|---|
+| Homepage | https://tldr.tech/ai |
+| RSS/Atom feed | https://tldr.tech/api/rss/ai |
+| Paywall | Free |
+| Embedding | Not embedded: a digest. Each run opens the newest issues and takes the articles TLDR links to (links tagged `utm_source=tldrai`); sponsors are skipped (server/pipeline/digest.ts). Added at the owner's request, 2026-12-09. |
+| Image reuse | Not used: stories come from the linked articles, credited to their own publishers. |
+| Strongest PM topics | AI launches, models, research and agent tooling |
+
+## TLDR Product
+
+| Field | Value |
+|---|---|
+| Homepage | https://tldr.tech/product |
+| RSS/Atom feed | https://tldr.tech/api/rss/product |
+| Paywall | Free |
+| Embedding | Not embedded: a digest. Each run opens the newest issues and takes the articles TLDR links to (links tagged `utm_source=tldrproduct`); sponsors are skipped (server/pipeline/digest.ts). Added at the owner's request, 2026-12-09. |
+| Image reuse | Not used: stories come from the linked articles, credited to their own publishers. |
+| Strongest PM topics | Product management craft, roadmapping, AI in product teams |
+
+## TLDR Hardware
+
+| Field | Value |
+|---|---|
+| Homepage | https://tldr.tech/hardware |
+| RSS/Atom feed | https://tldr.tech/api/rss/hardware |
+| Paywall | Free |
+| Embedding | Not embedded: a digest. Each run opens the newest issues and takes the articles TLDR links to (links tagged `utm_source=tldrhardware`); sponsors are skipped (server/pipeline/digest.ts). Added at the owner's request, 2026-12-09. |
+| Image reuse | Not used: stories come from the linked articles, credited to their own publishers. |
+| Strongest PM topics | Robotics, semiconductors and hardware engineering |
+
+## TLDR Fintech
+
+| Field | Value |
+|---|---|
+| Homepage | https://tldr.tech/fintech |
+| RSS/Atom feed | https://tldr.tech/api/rss/fintech |
+| Paywall | Free |
+| Embedding | Not embedded: a digest. Each run opens the newest issues and takes the articles TLDR links to (links tagged `utm_source=tldrfintech`); sponsors are skipped (server/pipeline/digest.ts). Added at the owner's request, 2026-12-09. |
+| Image reuse | Not used: stories come from the linked articles, credited to their own publishers. |
+| Strongest PM topics | Payments, banking, crypto and fintech strategy |

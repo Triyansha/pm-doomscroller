@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { List, Plus, Flame, Coins, Funnel, X } from '@phosphor-icons/react';
+import { List, Plus, Flame, Coins, Funnel, House, X } from '@phosphor-icons/react';
 import { StoryView, type StoryNav } from './components/StoryView';
 import { FeedbackButton, FeedbackSheet } from './components/Feedback';
 import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, SubmitSheet } from './components/Sheets';
@@ -224,6 +224,10 @@ export default function App({ stories, offline = false, audit = false, stale }: 
       <header className="bar">
         <button className="icon-btn" onClick={() => setOverlay({ k: 'companies' })} aria-label="Companies and filters">
           <List size={20} />
+        </button>
+        {/* Home: back to the newest story at the top of the feed (owner feedback 2026-12-09, backlog R4) */}
+        <button className="icon-btn" onClick={() => feed.current?.scrollTo({ top: 0, behavior: scrollBehavior(true) })} aria-label="Back to the newest story">
+          <House size={20} />
         </button>
         <span className="brand">PM Doomscroller</span>
         {filter && (

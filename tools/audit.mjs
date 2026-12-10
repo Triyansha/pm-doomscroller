@@ -70,6 +70,9 @@ for (const [W, H] of sizes) {
       for (let sl = 0; sl < count; sl++) {
         await p.evaluate(([si, sl]) => { const tr = document.querySelectorAll('.feed-item[data-id]')[si].querySelector('.track'); tr.scrollTo({ left: sl * tr.clientWidth, behavior: 'instant' }); }, [si, sl]);
         await p.waitForTimeout(sl === 0 ? 250 : 60);
+        // A slide's first diagram or quote can start a web-font load; measure after fonts settle and the
+        // layout effects (diagram placement, slide fit steps) have run on the final metrics.
+        await p.evaluate(() => document.fonts.ready.then(() => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)))));
         const r = await p.evaluate(([si, sl]) => {
           const it = document.querySelectorAll('.feed-item[data-id]')[si];
           const slide = it.querySelectorAll('.slide')[sl];

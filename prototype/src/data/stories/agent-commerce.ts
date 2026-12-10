@@ -47,7 +47,7 @@ export const story: Story = {
     {
       id: 'map',
       kind: 'mindmap',
-      h: 'The whole argument on one map',
+      h: "What you'll see in this deep dive",
       p: 'Read the branches in order and you have the case. Tap one to go deeper.',
       center: 'Whoever builds your cart owns your intent',
       branches: [

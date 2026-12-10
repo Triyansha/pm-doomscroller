@@ -45,7 +45,7 @@ export const story: Story = {
     {
       id: 'core-map',
       kind: 'mindmap',
-      h: 'The whole argument on one map',
+      h: "What you'll see in this deep dive",
       p: 'Read the branches in order and you have the case. Tap one to go deeper.',
       center: 'Let the LLM draft; let code decide',
       branches: [

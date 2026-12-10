@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
 import { BookmarkSimple, BookOpenText, CaretLeft, CaretRight, TreeStructure } from '@phosphor-icons/react';
 import type { Story } from '../types';
 import { SlideBody, type Where } from './Slides';
@@ -170,13 +170,13 @@ export function StoryView({
             aria-hidden={Math.abs(i - idx) > 1}
             {...(Math.abs(i - idx) > 1 ? { inert: '' } : {})}
           >
-            <div
-              className="slide-inner"
+            <FitInner
+              live={Math.abs(i - idx) <= 2}
               onPointerDown={(e) => (down.current = { x: e.clientX, y: e.clientY })}
               onClick={(e) => onEdgeTap(e, sl.kind)}
             >
               {Math.abs(i - idx) <= 2 ? <SlideBody story={story} slide={sl} index={i} jump={jump} where={whereOf(i)} openStory={openStory} related={related} goTo={go} /> : <h2 className="s-h">{sl.h}</h2>}
-            </div>
+            </FitInner>
             {/* footers far from the current slide stay empty (same height): 45 full footers per story made scrolling heavy */}
             {Math.abs(i - idx) > 2 ? <footer className="slide-foot" aria-hidden="true" /> : <footer className="slide-foot">
               <button className="pub" onClick={() => (pub.publisherSlug ? onCompany(pub.publisherSlug) : onRead(story))} aria-label={`Publisher: ${pub.publisher}`}>
@@ -223,5 +223,41 @@ export function StoryView({
         </button>
       </div>
     </section>
+  );
+}
+
+/** Most fit steps (styles.css .slide-inner[data-fit]); each tightens spacing and type, never below 14px body text. */
+const MAX_FIT = 3;
+
+/**
+ * The slide's scroll box. When its content is taller than the box (long text, or a device whose fonts run
+ * larger, like Linux CI), it steps through data-fit="1" to "3" (the last hides the decorative icon) until the content fits or the steps run out;
+ * phones 760px tall or less may still scroll inside the slide after that (PRD A2 AC6).
+ */
+function FitInner({ live, children, ...rest }: { live: boolean; children: ReactNode } & HTMLAttributes<HTMLDivElement>) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !live) return;
+    const fit = () => {
+      el.dataset.fit = '0';
+      for (let f = 1; f <= MAX_FIT && el.scrollHeight - el.clientHeight > 2; f++) el.dataset.fit = String(f);
+    };
+    fit();
+    let alive = true;
+    document.fonts?.ready.then(() => alive && fit());
+    // the box keeps its size when the content grows (fonts, images, a diagram laying out), so watch the content too
+    const ro = new ResizeObserver(() => fit());
+    ro.observe(el);
+    for (const c of Array.from(el.children)) ro.observe(c);
+    return () => {
+      alive = false;
+      ro.disconnect();
+    };
+  }, [live]);
+  return (
+    <div ref={ref} className="slide-inner" {...rest}>
+      {children}
+    </div>
   );
 }

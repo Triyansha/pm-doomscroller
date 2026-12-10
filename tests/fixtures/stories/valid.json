@@ -24,7 +24,7 @@
     {
       "id": "map",
       "kind": "mindmap",
-      "h": "The whole argument on one map",
+      "h": "What you'll see in this deep dive",
       "center": "Whoever builds the cart owns the intent",
       "branches": [
         { "label": "Why cheap", "gist": "A low fee keeps shoppers from leaving for another checkout.", "type": "mechanism", "target": "why", "links": [2] },

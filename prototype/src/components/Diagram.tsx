@@ -59,7 +59,8 @@ export function Diagram({
     type Item = { id: string; w: number; h: number; x: number; y: number; pin: boolean };
     // Push overlapping nodes apart (along the axis of least overlap) until none touch, keeping them inside the box.
     // Returns true when the layout is clean. Every node takes part; pinned ones just move less.
-    const relax = (items: Item[], W: number, H: number, gap: number) => {
+    // yOnly: separate along the vertical axis only (for rows too wide to sit side by side).
+    const relax = (items: Item[], W: number, H: number, gap: number, yOnly = false) => {
       for (let it = 0; it < 300; it++) {
         let moved = false;
         for (let i = 0; i < items.length; i++)
@@ -72,7 +73,7 @@ export function Diagram({
             moved = true;
             const wa = a.pin ? 0.25 : b.pin ? 0.75 : 0.5;
             const wb = 1 - wa;
-            if (ox < oy) {
+            if (ox < oy && !yOnly) {
               const d = (a.x < b.x ? -1 : 1) * ox;
               a.x += d * wa;
               b.x -= d * wb;
@@ -108,13 +109,31 @@ export function Diagram({
       // If the nodes do not fit with the normal gap, try tighter gaps, then the compact node style, and re-measure.
       let items: Item[] = [];
       let clean = false;
-      for (const tight of [false, true]) {
-        el.classList.toggle('diagram-tight', tight);
+      // Then, for rows too wide for the phone: narrower wrapping boxes, and last, stacking crowded nodes vertically.
+      const tiers = [
+        { tight: false, narrow: false, yOnly: false },
+        { tight: true, narrow: false, yOnly: false },
+        { tight: false, narrow: true, yOnly: false },
+        { tight: false, narrow: true, yOnly: true },
+      ];
+      for (const t of tiers) {
+        el.classList.toggle('diagram-tight', t.tight);
+        el.classList.toggle('diagram-narrow', t.narrow);
         for (const gap of [8, 4, 1]) {
           items = read(W, H);
-          if (relax(items, W, H, gap) && !touching(items)) { clean = true; break; }
+          if (relax(items, W, H, gap, t.yOnly) && !touching(items)) { clean = true; break; }
         }
         if (clean) break;
+      }
+      // Still crowded (many long labels on a small phone): give the diagram more height, up to twice its box.
+      // Only on phones 760px tall or less, where a slide may scroll; the extra height is kept, never shrunk back.
+      if (!clean && window.innerHeight <= 760) {
+        for (const grow of [1.3, 1.6, 2]) {
+          const H2 = Math.round(H * grow);
+          el.style.minHeight = `${H2}px`;
+          items = read(W, H2);
+          if (relax(items, W, H2, 4, true) && !touching(items)) { clean = true; break; }
+        }
       }
       const next: Record<string, Box> = {};
       const np: Record<string, { x: number; y: number }> = {};

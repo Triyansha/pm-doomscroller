@@ -23,22 +23,21 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 ## Now
 | # | Item | Type | Size | From | Decided |
 |---|------|------|------|------|---------|
+| N1 | Layout fixes so the 47 blocked stories can go live: slides that overflow step down in spacing/type (never under 14px body), crowded diagrams wrap narrower or stack; the layout check waits for fonts before measuring (was R6) | bug | M | audit results | 2026-12-09 |
+| N2 | iPhone home-screen app: notch space added on top of the bar (was taken from it), smaller empty band at the bottom (was R2) | bug | S | 🐣 13:42 | 2026-12-09 |
+| N3 | Catch-up cron an hour after each slot so a run that runs out of time finishes the same evening (was R8) | bug | S | run log | 2026-12-09 |
+| N4 | Map heading: "What you'll see in this deep dive"; writing-brief rule against "… on one map"; live stories renamed on ship (was R1) | tweak | S | 🐣 11:03 | 2026-12-09, owner: yes |
+| N5 | 🏠 home button in the top bar, back to the newest story (was R4) | feature | S | 🐣 13:49 | 2026-12-09, owner: yes |
 
 ## For tonight's review
 | # | Item | Type | Size | From |
 |---|------|------|------|------|
-| R1 | Mind-map slide heading "The whole argument on one map" sounds AI-written; use plain wording like "What you'll see in this deep dive". Owner: *"That is very AI."* Affects netflix-discover, netflix-wbd, agent-commerce, plus a writing-guide rule for new stories | tweak | S | 🐣 2026-12-09 11:03, netflix-discover slide 2 |
-| R2 | iPhone home-screen app: top menu hidden under the notch, extra empty space at the bottom. Must look right both from the home-screen icon and in Safari (safe-area insets, standalone mode) | bug | S | 🐣 2026-12-09 13:42, linear-ci-bottleneck slide 11 |
-| R3 | Tap a technical term (e.g. "CI") to see a short definition. Open question: where to draw the line on which words get one | feature | M | 🐣 2026-12-09 13:36, linear-ci-bottleneck slide 7 |
-| R4 | Home button that jumps back to the top of the feed, to find a story scrolled past | feature | S | 🐣 2026-12-09 13:49, openai-gpt61-sol-pricing slide 1 |
-| R5 | Replace the "Are you ready for the debate?" ending with something else, maybe a short product-focused quiz at the end. Owner wants to brainstorm | feature | M | 🐣 2026-12-09 14:06, reddit-login-wall slide 44 |
-| R6 | 44 stories failed the phone layout check (audit_failed); find the common cause | bug | ? | audit results 2026-12-09 |
-| R8 | Evening run 2026-12-09 stalled in triaging: page extraction (many 10 s timeouts) used the whole 240 s budget and no cron tick comes until morning. Restarted by hand. Fix idea: a follow-up tick ~15 min after each slot, or keep extraction from eating the triage budget | bug | S | run log 2026-12-09-18 |
-| R7 | 16 stories still fail after repair (mostly word limits); 26 can't be repaired slide by slide | bug | ? | repair run 2026-12-09 |
 
 ## Next
 | # | Item | Type | Size | From | Decided |
 |---|------|------|------|------|---------|
+| X1 | End-of-story quiz replaces "Are you ready for the debate?": 2–3 questions in mixed styles (multiple choice, flashcards), fun; needs a short design first since it changes how stories are written (was R5) | feature | M | 🐣 14:06 | 2026-12-09, owner: "exactly a 2-3 question quiz in different styles… keep it fun" |
+| X2 | 16 stories still failing after repair, 26 not repairable slide by slide (was R7) | bug | ? | repair run | 2026-12-09 |
 
 ## Later
 | # | Item | Type | Size | From | Decided |
@@ -51,6 +50,7 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 ## No
 | # | Item | Why | Decided |
 |---|------|-----|---------|
+| R3 | Tap a technical term for a definition | owner: "ignore" | 2026-12-09 |
 
 ## Shipped
 | # | Item | Shipped |

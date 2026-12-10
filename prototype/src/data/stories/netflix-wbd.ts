@@ -45,7 +45,7 @@ export const story: Story = {
     {
       id: 'map',
       kind: 'mindmap',
-      h: 'The whole argument on one map',
+      h: "What you'll see in this deep dive",
       p: 'Read the branches in order for the case to buy, then the case to stop. Tap one to go deeper.',
       center: 'Netflix should own IP, but not at any price',
       branches: [

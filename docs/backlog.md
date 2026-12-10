@@ -23,11 +23,6 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 ## Now
 | # | Item | Type | Size | From | Decided |
 |---|------|------|------|------|---------|
-| N1 | Layout fixes so the 47 blocked stories can go live: slides that overflow step down in spacing/type (never under 14px body), crowded diagrams wrap narrower or stack; the layout check waits for fonts before measuring (was R6) | bug | M | audit results | 2026-12-09 |
-| N2 | iPhone home-screen app: notch space added on top of the bar (was taken from it), smaller empty band at the bottom (was R2) | bug | S | 🐣 13:42 | 2026-12-09 |
-| N3 | Catch-up cron an hour after each slot so a run that runs out of time finishes the same evening (was R8) | bug | S | run log | 2026-12-09 |
-| N4 | Map heading: "What you'll see in this deep dive"; writing-brief rule against "… on one map"; live stories renamed on ship (was R1) | tweak | S | 🐣 11:03 | 2026-12-09, owner: yes |
-| N5 | 🏠 home button in the top bar, back to the newest story (was R4) | feature | S | 🐣 13:49 | 2026-12-09, owner: yes |
 
 ## For tonight's review
 | # | Item | Type | Size | From |
@@ -58,3 +53,10 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 | S1 | Every story (PDFs too) aims for 40–50 slides | 2026-12-09 |
 | S2 | Stories never leave the feed until finished (pinned by tests) | 2026-12-09 |
 | S3 | 🐣 feedback button + this process | 2026-12-09 |
+| S4 | Layout fixes: reduced-motion transition bug, slide fit steps, diagram tiers; 47 blocked stories re-checked | 2026-12-10 (fd9408b) |
+| S5 | iPhone home-screen app: notch space + 10px, thinner bottom band | 2026-12-10 (fd9408b) |
+| S6 | Catch-up crons so a run that runs out of time finishes the same evening | 2026-12-10 (fd9408b) |
+| S7 | Map heading "What you'll see in this deep dive" (310 live stories renamed) + writing rule | 2026-12-10 (fd9408b) |
+| S8 | 🏠 home button; cost moved from the top bar into Profile | 2026-12-10 (fd9408b) |
+| S9 | TLDR AI, Product, Hardware (robotics), Fintech followed by the articles they link to | 2026-12-10 (fd9408b) |
+| S10 | Repo made public (GitHub Actions minutes); new commits use the no-reply email | 2026-12-10 |

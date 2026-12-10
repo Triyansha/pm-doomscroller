@@ -28,6 +28,12 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 | # | Item | Type | Size | From |
 |---|------|------|------|------|
 | R1 | Mind-map slide heading "The whole argument on one map" sounds AI-written; use plain wording like "What you'll see in this deep dive". Owner: *"That is very AI."* Affects netflix-discover, netflix-wbd, agent-commerce, plus a writing-guide rule for new stories | tweak | S | 🐣 2026-12-09 11:03, netflix-discover slide 2 |
+| R2 | iPhone home-screen app: top menu hidden under the notch, extra empty space at the bottom. Must look right both from the home-screen icon and in Safari (safe-area insets, standalone mode) | bug | S | 🐣 2026-12-09 13:42, linear-ci-bottleneck slide 11 |
+| R3 | Tap a technical term (e.g. "CI") to see a short definition. Open question: where to draw the line on which words get one | feature | M | 🐣 2026-12-09 13:36, linear-ci-bottleneck slide 7 |
+| R4 | Home button that jumps back to the top of the feed, to find a story scrolled past | feature | S | 🐣 2026-12-09 13:49, openai-gpt61-sol-pricing slide 1 |
+| R5 | Replace the "Are you ready for the debate?" ending with something else, maybe a short product-focused quiz at the end. Owner wants to brainstorm | feature | M | 🐣 2026-12-09 14:06, reddit-login-wall slide 44 |
+| R6 | 44 stories failed the phone layout check (audit_failed); find the common cause | bug | ? | audit results 2026-12-09 |
+| R7 | 16 stories still fail after repair (mostly word limits); 26 can't be repaired slide by slide | bug | ? | repair run 2026-12-09 |
 
 ## Next
 | # | Item | Type | Size | From | Decided |

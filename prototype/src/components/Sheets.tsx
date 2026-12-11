@@ -830,7 +830,7 @@ export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost, onOpen
         </button>
       )}
       {onOpenTesters && (
-        <button className="pill cost-link" onClick={onOpenTesters}>
+        <button className="pill cost-link testers-link" onClick={onOpenTesters}>
           <UsersThree size={16} weight="bold" aria-hidden="true" />
           Beta testers
         </button>

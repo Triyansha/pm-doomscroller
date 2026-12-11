@@ -116,7 +116,7 @@ for (const [W, H] of sizes) {
     // The two sheets that hold real data: Profile (Time block, weekly metrics, skill map, badges) and Cost.
     if (!only) {
       // Cost opens from inside the Profile sheet (its top-bar button was removed 2026-12-09).
-      for (const [name, opener] of [['profile', ['.bar-stat.xp']], ['cost', ['.bar-stat.xp', '.cost-link']]]) {
+      for (const [name, opener] of [['profile', ['.bar-stat.xp']], ['cost', ['.bar-stat.xp', '.cost-link:not(.testers-link)']]]) {
         await p.evaluate(() => document.querySelector('.feed').scrollTo({ top: 0 }));
         for (const sel of opener) await p.click(sel);
         await p.waitForSelector('.sheet .sheet-body');

@@ -11,16 +11,18 @@ import './styles.css';
 const ROLE_KEY = 'pmds:role';
 function lastRole(): 'owner' | 'tester' {
   try {
-    return localStorage.getItem(ROLE_KEY) === 'owner' || import.meta.env.DEV ? 'owner' : 'tester';
+    // a tester's first open is always online (the invite link), so 'tester' is stored before any
+    // offline open; unknown means the owner. The server refuses owner-only calls from testers anyway.
+    return localStorage.getItem(ROLE_KEY) === 'tester' ? 'tester' : 'owner';
   } catch {
-    return 'tester';
+    return 'owner';
   }
 }
 function rememberRole(role: 'owner' | 'tester') {
   try {
     localStorage.setItem(ROLE_KEY, role);
   } catch {
-    /* private mode: offline falls back to the tester view */
+    /* private mode: nothing stored */
   }
 }
 

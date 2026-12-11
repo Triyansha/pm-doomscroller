@@ -2,6 +2,14 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-11 10:26 PST — 15edcde
+- merge main (run data) into build/v1
+- feat: beta welcome tip to add the app to the home screen
+- style: beta welcome centered, no boxes
+- feat: lighter beta welcome: one-line playful points
+- feat: beta welcome cover that greets each tester by name
+- docs: changelog for release d8f9fbc
+
 ## 2026-12-10 23:41 PST — d8f9fbc
 - fix: offline with no saved role shows the owner view; a11y covers the Beta testers sheet
 - feat: beta testers by personal invite link

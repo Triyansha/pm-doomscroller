@@ -1,10 +1,16 @@
 // Beta welcome (owner request 2026-12-11): a cover page that says what the app is. A tester sees it
 // every time they sign in with an invite link (/api/join redirects to /?welcome=1), and on any
-// open before they've tapped "Start scrolling" once. The owner can see it at /?welcome=1.
+// open before they've tapped "Let's scroll" once. The owner can see it at /?welcome=1.
 import { useEffect, useRef } from 'react';
-import { ArrowFatUp, Flame, HandSwipeLeft } from '@phosphor-icons/react';
 
 const SEEN_KEY = 'pmds:welcomed';
+
+const STEPS: [string, string][] = [
+  ['👆', 'Swipe up for the next story'],
+  ['👉', 'Swipe sideways through slides'],
+  ['🔥', 'Play the quizzes, keep your streak'],
+  ['🐣', 'Tap the duckling to tell us anything'],
+];
 
 function seen(): boolean {
   try {
@@ -48,53 +54,24 @@ export function Welcome({ name, onStart }: { name?: string; onStart: () => void 
         </p>
         <h1 id="welcome-title" className="welcome-h">
           {name ? <span className="welcome-hi">Welcome {name}!</span> : null}
-          Doomscroll, but you come out a sharper PM.
+          Doomscrolling, but make it PM.
         </h1>
-        <p className="welcome-lede">The day's top product and tech stories, each turned into a short deck you swipe through. New ones land at 8 a.m. and 6 p.m. Pacific.</p>
+        <p className="welcome-lede">Top tech stories as bite-size decks.</p>
 
-        <ol className="welcome-steps">
-          <li>
-            <span className="welcome-ico" aria-hidden="true">
-              <ArrowFatUp size={20} weight="fill" />
-            </span>
-            <span>
-              <strong>Swipe up for the next story</strong>
-              Newest first, a few minutes each.
-            </span>
-          </li>
-          <li>
-            <span className="welcome-ico" aria-hidden="true">
-              <HandSwipeLeft size={20} weight="fill" />
-            </span>
-            <span>
-              <strong>Swipe sideways through the slides</strong>
-              A mind map of the big idea, the numbers, and what a PM would do with it.
-            </span>
-          </li>
-          <li>
-            <span className="welcome-ico" aria-hidden="true">
-              <Flame size={20} weight="fill" />
-            </span>
-            <span>
-              <strong>Play as you go</strong>
-              Quick checks earn XP and keep your streak alive.
-            </span>
-          </li>
-          <li className="welcome-duck">
-            <span className="welcome-ico" aria-hidden="true">
-              🐣
-            </span>
-            <span>
-              <strong>Tell the duckling anything</strong>
-              Tap the duckling in the bottom-left corner to send a note: a confusing slide, a bug, an idea. It's saved with the slide you're on, and every note gets read.
-            </span>
-          </li>
-        </ol>
+        <ul className="welcome-steps">
+          {STEPS.map(([ico, text]) => (
+            <li key={text} className={ico === '🐣' ? 'welcome-duck' : undefined}>
+              <span className="welcome-ico" aria-hidden="true">
+                {ico}
+              </span>
+              {text}
+            </li>
+          ))}
+        </ul>
 
         <button ref={start} className="pill pill-solid welcome-go" onClick={onStart}>
-          Start scrolling
+          Let's scroll
         </button>
-        <p className="welcome-fine">You're one of a few early testers. Thank you for helping shape it.</p>
       </div>
     </div>
   );

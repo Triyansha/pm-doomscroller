@@ -60,13 +60,13 @@ describe('beta welcome', () => {
     expect(shouldWelcome({ param: false, role: 'owner', seen: false })).toBe(false);
   });
 
-  it('greets the tester, explains the app and the duckling, and Start scrolling closes it for good', async () => {
+  it('greets the tester, explains the app and the duckling, and the start button closes it for good', async () => {
     const el = await renderApp('tester', true);
     const dlg = el.querySelector('.welcome')!;
     expect(dlg.textContent).toContain('Welcome Ana!');
-    expect(dlg.textContent).toContain('Tell the duckling anything');
+    expect(dlg.textContent).toContain('Tap the duckling to tell us anything');
     expect(el.querySelector('[aria-label="Send feedback"]')).toBeNull();
-    await act(async () => fireEvent.click([...el.querySelectorAll('button')].find((b) => b.textContent === 'Start scrolling')!));
+    await act(async () => fireEvent.click([...el.querySelectorAll('button')].find((b) => b.textContent === "Let's scroll")!));
     expect(el.querySelector('.welcome')).toBeNull();
     expect(el.querySelector('[aria-label="Send feedback"]')).not.toBeNull();
     expect(localStorage.getItem('pmds:welcomed')).toBe('1');

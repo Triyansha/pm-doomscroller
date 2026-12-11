@@ -15,7 +15,9 @@ import type { Db } from '../../server/db/client';
 import type { Story } from '../../shared/schema';
 
 const NOW = new Date('2027-07-01T15:10:00Z');
-const lib = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
+// The curated part of a library file: runs append a '## User submissions' section to the real files,
+// and these tests add their own, so any existing one is cut off.
+const lib = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8').split(/\n## User submissions\n/)[0]!;
 const ENV = { GITHUB_TOKEN: 't', GITHUB_REPO: 'o/r', LIBRARY_BRANCH: 'main' };
 
 /** An in-memory GitHub contents API. */

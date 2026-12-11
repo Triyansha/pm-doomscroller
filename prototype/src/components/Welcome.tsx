@@ -72,6 +72,10 @@ export function Welcome({ name, onStart }: { name?: string; onStart: () => void 
         <button ref={start} className="pill pill-solid welcome-go" onClick={onStart}>
           Let's scroll
         </button>
+        {/* hidden once it's opened from the home screen (styles.css) */}
+        <p className="welcome-fine welcome-install">
+          Tip: open this link in your phone's browser, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. It'll sit on your phone like an app.
+        </p>
       </div>
     </div>
   );

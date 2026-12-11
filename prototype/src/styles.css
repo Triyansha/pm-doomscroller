@@ -589,6 +589,9 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .welcome-ico { flex: none; font-size: 22px; line-height: 1; }
 .welcome-steps li.welcome-duck { color: var(--signal); }
 .welcome-duck .welcome-ico { animation: fb-bob 3.2s ease-in-out infinite; }
+.welcome-fine { margin: 20px 0 0; max-width: 300px; font-size: 13px; line-height: 1.45; color: var(--chrome-muted); }
+.welcome-fine strong { color: var(--chrome-ink); font-weight: 600; }
+@media (display-mode: standalone) { .welcome-install { display: none; } }
 .welcome-go { width: 100%; max-width: 320px; justify-content: center; height: 52px; font-size: 16px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; /* 0s, not 0.01ms: a near-zero transition makes layout reads (slide fit, diagram placement) return the old size */ scroll-behavior: auto !important; }

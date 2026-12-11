@@ -595,3 +595,5 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 | Link | Feed | Paywall | Embedding | Image reuse | Added |
 |---|---|---|---|---|---|
 | [Paul Graham: Essays](https://paulgraham.com) | http://www.aaronsw.com/2002/feeds/pgessays.rss | none | iframe | unknown | 2026-12-11 |
+| [cnbc.com](https://cnbc.com) | Not found | none | reader | unknown | 2026-12-11 |
+| [techcrunch.com](https://techcrunch.com) | Not found | none | reader | unknown | 2026-12-11 |

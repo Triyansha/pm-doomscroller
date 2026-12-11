@@ -1,5 +1,5 @@
 // GET /api/join?t=<invite token>: a beta tester's personal link (docs/superpowers/specs/2026-12-10-beta-invites-design.md).
-// Sets the tester cookie for a year and redirects to /. Unknown or revoked → 401 after a 1 s delay.
+// Sets the tester cookie for a year and redirects to /?welcome=1 (the beta welcome cover). Unknown or revoked → 401 after a 1 s delay.
 import { REVOKED_MESSAGE, TESTER_COOKIE, UNLOCKED_COOKIE, testerByToken } from '../auth.js';
 import { error, withDeps, type Deps } from '../http.js';
 
@@ -15,7 +15,7 @@ export function makeJoin(d: Partial<Deps> = {}) {
       return error(401, row ? REVOKED_MESSAGE : 'This invite link is not valid');
     }
     const attrs = `Max-Age=${ONE_YEAR}; Path=/; Secure; SameSite=Lax`;
-    const headers = new Headers({ location: '/', 'cache-control': 'no-store' });
+    const headers = new Headers({ location: '/?welcome=1', 'cache-control': 'no-store' });
     headers.append('set-cookie', `${TESTER_COOKIE}=${token}; ${attrs}; HttpOnly`);
     headers.append('set-cookie', `${UNLOCKED_COOKIE}=1; ${attrs}`);
     return new Response(null, { status: 302, headers });

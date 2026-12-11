@@ -3,6 +3,7 @@ import { TestersSheet } from './components/TestersSheet';
 import { List, Plus, Flame, Funnel, House, X } from '@phosphor-icons/react';
 import { StoryView, type StoryNav } from './components/StoryView';
 import { FeedbackButton, FeedbackSheet } from './components/Feedback';
+import { Welcome, markWelcomed } from './components/Welcome';
 import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, SubmitSheet } from './components/Sheets';
 import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
@@ -34,8 +35,10 @@ type Overlay =
 /** Stories drawn on each side of the one on screen; the rest of the feed is empty placeholders. */
 const FEED_WINDOW = 2;
 
-export default function App({ stories, offline = false, audit = false, stale, role = 'owner' }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string; role?: 'owner' | 'tester' }) {
+export default function App({ stories, offline = false, audit = false, stale, role = 'owner', welcome: showWelcome = false, viewerName }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string; role?: 'owner' | 'tester'; welcome?: boolean; viewerName?: string }) {
   const owner = role === 'owner';
+  // beta welcome cover (components/Welcome.tsx); the feed waits behind it
+  const [welcome, setWelcome] = useState(showWelcome && !audit);
   const store = useStore();
   const { s, toasts, toggleBookmark } = store;
   // F6: ranked once, when the app opens. Stories that arrive later never reshuffle it.
@@ -258,7 +261,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
             {/* only the stories near the one on screen are drawn; the rest are empty, same-height placeholders */}
             {Math.abs(i - activeIndex) <= FEED_WINDOW && <StoryView
               story={st}
-              active={active === st.id && !overlay}
+              active={active === st.id && !overlay && !welcome}
               initialSlide={s.slidePos[st.id] || 0}
               onCompany={(slug) => setOverlay({ k: 'company', slug })}
               onRead={(story) => setOverlay({ k: 'reader', story })}
@@ -270,14 +273,16 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         ))}
         <div className="feed-end feed-item">
           <p>You're caught up. New stories land at 8 a.m. and 6 p.m. Pacific.</p>
-          <button className="pill" onClick={() => setOverlay({ k: 'submit' })}>
-            Add a source for the next run
-          </button>
+          {owner && (
+            <button className="pill" onClick={() => setOverlay({ k: 'submit' })}>
+              Add a source for the next run
+            </button>
+          )}
         </div>
       </main>
 
       {/* sits under every sheet (z-index), so the story's own self-check sheet covers it too */}
-      <FeedbackButton hidden={!!overlay} onOpen={() => setOverlay({ k: 'feedback' })} />
+      <FeedbackButton hidden={!!overlay || welcome} onOpen={() => setOverlay({ k: 'feedback' })} />
 
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => (
@@ -290,7 +295,16 @@ export default function App({ stories, offline = false, audit = false, stale, ro
       {overlay?.k === 'company' && <CompanyPage slug={overlay.slug} stories={allStories} onClose={close} onOpenStory={(id) => openStory(id)} />}
       {overlay?.k === 'reader' && <ReaderSheet story={overlay.story} onClose={close} />}
       {overlay?.k === 'keys' && <ShortcutSheet onClose={close} />}
-      {overlay?.k === 'submit' && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
+      {welcome && (
+        <Welcome
+          name={viewerName}
+          onStart={() => {
+            markWelcomed();
+            setWelcome(false);
+          }}
+        />
+      )}
+      {overlay?.k === 'submit' && owner && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
       {overlay?.k === 'cost' && owner && <CostSheet onClose={close} />}
       {overlay?.k === 'testers' && owner && <TestersSheet onClose={close} />}
       {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={close} />}

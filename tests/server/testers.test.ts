@@ -68,6 +68,7 @@ describe('beta testers', () => {
     const ok = await makeJoin(deps())(req(`/api/join?t=${token}`));
     expect(ok.status).toBe(302);
     expect(ok.headers.get('set-cookie')).toContain(`pmds_tester=${token}`);
+    expect(ok.headers.get('location')).toBe('/?welcome=1');
     const bad = await makeJoin(deps())(req('/api/join?t=not-a-real-token-at-all-xx'));
     expect(bad.status).toBe(401);
     expect(bad.headers.get('set-cookie')).toBeNull();

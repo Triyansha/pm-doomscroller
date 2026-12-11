@@ -570,10 +570,33 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .fb-err { color: var(--bad); font-size: 13px; margin: 0; }
 .fb-done { font-size: 16px; margin: 12px 0; }
 
+/* ---------- beta welcome (components/Welcome.tsx) ---------- */
+.welcome { position: fixed; inset: 0; z-index: 30; overflow-y: auto; background: radial-gradient(120% 70% at 85% 0%, color-mix(in oklch, var(--signal) 16%, transparent), transparent 60%), var(--chrome); color: var(--chrome-ink); animation: fadein 0.25s both; }
+.welcome-inner { max-width: 480px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: calc(var(--top-gap) + 28px) 20px calc(env(safe-area-inset-bottom) + 24px); }
+.welcome-inner > * { animation: up 0.5s var(--ease) both; }
+.welcome-inner > :nth-child(2) { animation-delay: 0.06s; }
+.welcome-inner > :nth-child(3) { animation-delay: 0.12s; }
+.welcome-inner > :nth-child(4) { animation-delay: 0.18s; }
+.welcome-inner > :nth-child(n+5) { animation-delay: 0.26s; }
+.welcome-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.welcome-eyebrow img { border-radius: 6px; }
+.welcome-beta { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--signal); border: 1px solid color-mix(in oklch, var(--signal) 55%, transparent); border-radius: 999px; padding: 2px 8px; }
+.welcome-h { margin: 28px 0 12px; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(36px, 10.5vw, 50px); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; }
+.welcome-hi { display: block; color: var(--signal); }
+.welcome-lede { margin: 0 0 24px; font-size: 16px; line-height: 1.45; color: var(--chrome-muted); }
+.welcome-steps { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 8px; }
+.welcome-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; padding: 12px; border-radius: 14px; background: var(--chrome-2); border: 1px solid var(--chrome-rule); font-size: 14px; line-height: 1.4; color: var(--chrome-muted); }
+.welcome-steps strong { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 600; color: var(--chrome-ink); }
+.welcome-ico { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in oklch, var(--signal) 14%, transparent); color: var(--signal); font-size: 22px; line-height: 1; }
+.welcome-steps li.welcome-duck { border-color: color-mix(in oklch, var(--signal) 50%, transparent); background: color-mix(in oklch, var(--signal) 8%, var(--chrome-2)); }
+.welcome-duck .welcome-ico { animation: fb-bob 3.2s ease-in-out infinite; }
+.welcome-go { margin-top: auto; width: 100%; justify-content: center; height: 52px; font-size: 16px; font-weight: 600; }
+.welcome-fine { margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--chrome-muted); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; /* 0s, not 0.01ms: a near-zero transition makes layout reads (slide fit, diagram placement) return the old size */ scroll-behavior: auto !important; }
   .edge-flow { display: none; }
-  .fb-fab { animation: none; }
+  .fb-fab, .welcome-duck .welcome-ico { animation: none; }
   .toast { animation: none; } /* its keyframes end invisible; the store removes it on a timer */
   .edge-line { stroke-dashoffset: 0; }
 }

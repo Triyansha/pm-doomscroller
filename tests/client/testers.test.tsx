@@ -9,6 +9,7 @@ import validStory from '../fixtures/stories/valid.json';
 import App from '../../prototype/src/App';
 import { StoreProvider } from '../../prototype/src/store';
 import { TestersSheet, spent } from '../../prototype/src/components/TestersSheet';
+import { shouldWelcome } from '../../prototype/src/components/Welcome';
 import type { Story } from '../../prototype/src/types';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -26,10 +27,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function renderApp(role: 'owner' | 'tester') {
+async function renderApp(role: 'owner' | 'tester', welcome = false) {
   vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline'); }));
   const el = document.body.appendChild(document.createElement('div'));
-  await act(async () => createRoot(el).render(<StoreProvider stories={[alpha]}><App stories={[alpha]} role={role} /></StoreProvider>));
+  await act(async () => createRoot(el).render(<StoreProvider stories={[alpha]}><App stories={[alpha]} role={role} welcome={welcome} viewerName="Ana" /></StoreProvider>));
   return el;
 }
 
@@ -48,6 +49,33 @@ describe('tester view', () => {
     await act(async () => fireEvent.click(el.querySelector('.bar-stat.xp')!));
     expect(document.body.textContent).toContain('Spending this month');
     expect(document.body.textContent).toContain('Beta testers');
+  });
+});
+
+describe('beta welcome', () => {
+  it('shows after an invite link, and for a tester until they start once', () => {
+    expect(shouldWelcome({ param: true, role: 'owner', seen: true })).toBe(true);
+    expect(shouldWelcome({ param: false, role: 'tester', seen: false })).toBe(true);
+    expect(shouldWelcome({ param: false, role: 'tester', seen: true })).toBe(false);
+    expect(shouldWelcome({ param: false, role: 'owner', seen: false })).toBe(false);
+  });
+
+  it('greets the tester, explains the app and the duckling, and Start scrolling closes it for good', async () => {
+    const el = await renderApp('tester', true);
+    const dlg = el.querySelector('.welcome')!;
+    expect(dlg.textContent).toContain('Welcome Ana!');
+    expect(dlg.textContent).toContain('Tell the duckling anything');
+    expect(el.querySelector('[aria-label="Send feedback"]')).toBeNull();
+    await act(async () => fireEvent.click([...el.querySelectorAll('button')].find((b) => b.textContent === 'Start scrolling')!));
+    expect(el.querySelector('.welcome')).toBeNull();
+    expect(el.querySelector('[aria-label="Send feedback"]')).not.toBeNull();
+    expect(localStorage.getItem('pmds:welcomed')).toBe('1');
+    expect(shouldWelcome({ param: false, role: 'tester' })).toBe(false);
+  });
+
+  it('a tester has no Add a source button at the end of the feed', async () => {
+    const el = await renderApp('tester');
+    expect(el.textContent).not.toContain('Add a source for the next run');
   });
 });
 

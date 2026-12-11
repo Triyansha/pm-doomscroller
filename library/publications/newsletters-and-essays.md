@@ -589,3 +589,9 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 | Embedding | Not embedded: a digest. Each run opens the newest issues and takes the articles TLDR links to (links tagged `utm_source=tldrfintech`); sponsors are skipped (server/pipeline/digest.ts). Added at the owner's request, 2026-12-09. |
 | Image reuse | Not used: stories come from the linked articles, credited to their own publishers. |
 | Strongest PM topics | Payments, banking, crypto and fintech strategy |
+
+## User submissions
+
+| Link | Feed | Paywall | Embedding | Image reuse | Added |
+|---|---|---|---|---|---|
+| [Paul Graham: Essays](https://paulgraham.com) | http://www.aaronsw.com/2002/feeds/pgessays.rss | none | iframe | unknown | 2026-12-11 |

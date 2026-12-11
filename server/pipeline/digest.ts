@@ -16,6 +16,8 @@ import { fingerprint, type ItemCandidate } from './dedupe.js';
 export const DIGEST_ISSUES_PER_RUN = 2;
 /** Most picks taken from one issue (a TLDR issue has ~10-18). */
 export const DIGEST_LINKS_PER_ISSUE = 20;
+/** Issues are dated by day at 00:00 UTC; the fetch window for a digest opens this much earlier. */
+export const DIGEST_LOOKBACK_MS = 36 * 3_600_000;
 const ISSUE_TIMEOUT_MS = 10_000;
 const ISSUE_MAX_BYTES = 2 * 1024 * 1024;
 const BLURB_CHARS = 300;

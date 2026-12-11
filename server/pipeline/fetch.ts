@@ -17,7 +17,7 @@ import { normalizeUrl, registrableDomain } from '../../shared/url.js';
 import { FEED_UA } from '../ua.js';
 import { platformOf } from './platform.js';
 import { dedupeItem, fingerprint, TEXT_TTL_MS, type DedupeResult, type ItemCandidate } from './dedupe.js';
-import { digestTag, expandDigest } from './digest.js';
+import { DIGEST_LOOKBACK_MS, digestTag, expandDigest } from './digest.js';
 
 export { FEED_UA };
 export const FEED_TIMEOUT_MS = 10_000;
@@ -406,9 +406,11 @@ export async function fetchFeeds(ctx: RunCtx, since: Date, opts: FetchOpts = {})
   let fetched = 0;
   for (const o of outcomes) {
     if (o.kind === 'ok') {
-      const cands = candidates(ctx, o.source, o.feed, since);
-      // a digest newsletter (TLDR): the articles it links to are the candidates, not its issues (digest.ts)
+      // a digest newsletter (TLDR): the articles it links to are the candidates, not its issues (digest.ts).
+      // Its issues are dated by day (00:00 UTC, i.e. before the run that follows), so the window opens
+      // DIGEST_LOOKBACK_MS earlier; links already stored are dropped as duplicates.
       const tag = digestTag(o.source.feedUrl);
+      const cands = candidates(ctx, o.source, o.feed, tag ? new Date(since.getTime() - DIGEST_LOOKBACK_MS) : since);
       await ingest(ctx, tag ? await expandDigest({ ...ctx, sourceFor: (u) => sourceForUrl(ctx, u, 'discovered'), log: ctx.log }, tag, cands) : cands, t);
     }
     // Items first, then the source's ETag: a crash in between refetches the feed rather than missing it.

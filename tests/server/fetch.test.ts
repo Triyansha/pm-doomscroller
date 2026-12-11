@@ -79,6 +79,23 @@ describe('fetchFeeds', () => {
     expect(await sourceRow(nano.sourceId!)).toMatchObject({ origin: 'discovered', domain: 'example.com', slug: 'found-example-com' });
   });
 
+  it('a digest issue dated midnight UTC before the last run is still opened (TLDR dates issues by day)', async () => {
+    await addSource('tldr-ai', 'https://tldr.tech/api/rss/ai');
+    // the run window starts 2027-06-30 01:00 UTC (6 p.m. LA); the issue is stamped that day's 00:00 UTC
+    const feed = `<?xml version="1.0"?><rss version="2.0"><channel><title>TLDR AI</title>
+      <item><title>Nano Banana 3, Muse Ember 1.1</title><link>https://tldr.tech/ai/2027-06-30</link><pubDate>Wed, 30 Jun 2027 00:00:00 GMT</pubDate></item>
+      <item><title>Old issue</title><link>https://tldr.tech/ai/2027-06-01</link><pubDate>Tue, 01 Jun 2027 00:00:00 GMT</pubDate></item>
+    </channel></rss>`;
+    const issue = fs.readFileSync(fileURLToPath(new URL('../fixtures/digest/tldr-ai-issue.html', import.meta.url)), 'utf8');
+    const { fetcher, requests } = fakeFetcher({
+      'https://tldr.tech/api/rss/ai': xml(feed),
+      'https://tldr.tech/ai/2027-06-30': () => new Response(issue, { status: 200, headers: { 'content-type': 'text/html' } }),
+    });
+    const r = await fetchFeeds(await newRun(fetcher), new Date('2027-06-30T01:00:00Z'));
+    expect(r.newItems).toBe(3);
+    expect(requests.map(String).join(' ')).not.toMatch(/2027-06-01/);
+  });
+
   it('never polls a feed whose address is private (sources can come from pasted URLs)', async () => {
     await addSource('inside', 'https://inside.example.com/feed.xml');
     const { fetcher, requests } = fakeFetcher({ 'https://inside.example.com/feed.xml': xml(fixture('valid.xml')) });

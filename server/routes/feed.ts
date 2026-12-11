@@ -1,6 +1,7 @@
-// GET /api/feed?since=<iso>: published stories (the owner's private ones included), newest first.
+// GET /api/feed?since=<iso>: published stories, newest first. The owner's private (PDF) stories are
+// included for the owner only; a beta tester never sees them. `viewer` tells the app who is signed in.
 import { and, desc, eq, gt, sql } from 'drizzle-orm';
-import { requireOwner } from '../auth.js';
+import { requireUser } from '../auth.js';
 import { stories } from '../db/schema.js';
 import { error, json, withDeps, type Deps } from '../http.js';
 import { staleBanner } from '../health.js';
@@ -8,16 +9,20 @@ import { collectIfEnded } from '../run.js';
 import { nextRunAt } from '../../shared/schedule.js';
 import type { Story } from '../../shared/schema.js';
 
+/** Not an owner's private story (json.private): what a beta tester may see. */
+export const publicOnly = sql`coalesce((${stories.json}->>'private')::boolean, false) = false`;
+
 export interface FeedResponse {
   stories: Story[];
   nextRun: string;
   stale?: string; // staleBanner (server/health.ts), absent when the latest slot published
+  viewer: { role: 'owner' | 'tester'; name?: string };
 }
 
 export function makeFeed(d: Partial<Deps> = {}) {
   const deps = withDeps(d);
   return async function GET(req: Request): Promise<Response> {
-    const auth = await requireOwner(req);
+    const auth = await requireUser(req, deps.getDb, deps.now());
     if (auth instanceof Response) return auth;
     const sinceRaw = new URL(req.url).searchParams.get('since');
     const since = sinceRaw ? new Date(sinceRaw) : null;
@@ -32,13 +37,14 @@ export function makeFeed(d: Partial<Deps> = {}) {
       .getDb()
       .select({ json: stories.json })
       .from(stories)
-      .where(and(eq(stories.status, 'published'), since ? gt(stories.publishedAt, since) : undefined))
+      .where(and(eq(stories.status, 'published'), since ? gt(stories.publishedAt, since) : undefined, auth.role === 'tester' ? publicOnly : undefined))
       .orderBy(sql`${stories.publishedAt} DESC NULLS LAST`, desc(stories.id));
     const stale = await staleBanner(deps.getDb(), deps.now()).catch((e: unknown) => {
       console.error('feed: staleBanner failed', e);
       return undefined;
     });
-    const body: FeedResponse = { stories: rows.map((r) => r.json), nextRun: nextRunAt(deps.now()), ...(stale ? { stale } : {}) };
+    const viewer = auth.role === 'tester' ? { role: 'tester' as const, name: auth.name } : { role: 'owner' as const };
+    const body: FeedResponse = { stories: rows.map((r) => r.json), nextRun: nextRunAt(deps.now()), viewer, ...(stale ? { stale } : {}) };
     return json(body);
   };
 }

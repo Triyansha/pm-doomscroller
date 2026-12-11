@@ -1,9 +1,9 @@
 // POST /api/feedback { text, context? } -> { id }; GET /api/feedback?since=<iso> -> { items }.
-// Owner only. Notes from the floating feedback button; reviewed with Claude at the end of the day
+// POST: the owner or a beta tester (stored with user_id); GET: owner only. Notes from the floating feedback button; reviewed with Claude at the end of the day
 // and turned into docs/backlog.md entries.
 import { and, desc, gt } from 'drizzle-orm';
 import { z } from 'zod';
-import { requireOwner } from '../auth.js';
+import { requireOwner, requireUser } from '../auth.js';
 import { feedback } from '../db/schema.js';
 import { error, json, withDeps, type Deps } from '../http.js';
 
@@ -23,7 +23,7 @@ const BodySchema = z.object({ text: z.string().trim().min(1).max(MAX_FEEDBACK_CH
 export function makeFeedback(d: Partial<Deps> = {}) {
   const deps = withDeps(d);
   async function POST(req: Request): Promise<Response> {
-    const auth = await requireOwner(req);
+    const auth = await requireUser(req, deps.getDb, deps.now());
     if (auth instanceof Response) return auth;
     if (Number(req.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) return error(413, 'request body too large');
     const raw = await req.text();
@@ -39,7 +39,7 @@ export function makeFeedback(d: Partial<Deps> = {}) {
     const [row] = await deps
       .getDb()
       .insert(feedback)
-      .values({ text: body.data.text, context: body.data.context ?? null, createdAt: deps.now() })
+      .values({ text: body.data.text, context: body.data.context ?? null, createdAt: deps.now(), userId: auth.userId })
       .returning({ id: feedback.id });
     return json({ id: row!.id }, { status: 201 });
   }

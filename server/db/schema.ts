@@ -232,4 +232,17 @@ export const feedback = pgTable('feedback', {
   /** new | triaged | shipped | declined (docs/backlog.md tracks the decision). */
   status: text('status').notNull().default('new'),
   createdAt: ts('created_at').notNull().defaultNow(),
+  /** Who sent it: 'owner' or 'tester:<uuid>'; null on notes from before beta testers. */
+  userId: text('user_id'),
+});
+
+/** Beta testers (docs/superpowers/specs/2026-12-10-beta-invites-design.md): read-and-play users who
+ *  sign in once by a personal invite link. Only sha256(token) is stored; the token is never kept. */
+export const testers = pgTable('testers', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  name: text('name').notNull(),
+  tokenHash: text('token_hash').notNull().unique(),
+  createdAt: ts('created_at').notNull().defaultNow(),
+  revokedAt: ts('revoked_at'),
+  lastSeenAt: ts('last_seen_at'),
 });

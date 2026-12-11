@@ -4,7 +4,7 @@
 // Inserts with ON CONFLICT (id) DO NOTHING, so a resent batch is harmless, then re-folds the whole
 // log and upserts the user_state cache.
 import { z } from 'zod';
-import { requireOwner } from '../auth.js';
+import { requireUser } from '../auth.js';
 import { error, json, withDeps, type Deps } from '../http.js';
 import type { UserEvent } from '../../shared/events.js';
 import { MAX_BATCH, UserEventSchema, computeState, insertEvents, saveState } from '../state.js';
@@ -17,7 +17,7 @@ const BodySchema = z.object({ events: z.array(z.unknown()) });
 export function makeEvents(d: Partial<Deps> = {}) {
   const deps = withDeps(d);
   return async function POST(req: Request): Promise<Response> {
-    const auth = await requireOwner(req);
+    const auth = await requireUser(req, deps.getDb, deps.now());
     if (auth instanceof Response) return auth;
     let raw: unknown;
     try {

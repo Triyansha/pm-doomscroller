@@ -14,7 +14,7 @@
 // The text is sanitised on jsdom with DOMPurify; images are kept only when the source's
 // image_reuse is press-kit or credit-only (TD §4.3). Cache-Control: private, no-store.
 import { eq } from 'drizzle-orm';
-import { requireOwner } from '../auth.js';
+import { requireUser } from '../auth.js';
 import { items, sources } from '../db/schema.js';
 import { error, json, withDeps, type Deps } from '../http.js';
 import { platformOf } from '../pipeline/platform.js';
@@ -81,7 +81,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function makeReader(d: Partial<Deps> = {}) {
   const deps = withDeps(d);
   return async function GET(req: Request): Promise<Response> {
-    const auth = await requireOwner(req);
+    const auth = await requireUser(req, deps.getDb, deps.now());
     if (auth instanceof Response) return auth;
     const q = new URL(req.url).searchParams;
     const id = q.get('item');
@@ -99,6 +99,8 @@ export function makeReader(d: Partial<Deps> = {}) {
     const [row] = await deps.getDb().select({ item: items, source: sources }).from(items).innerJoin(sources, eq(items.sourceId, sources.id)).where(where).limit(1);
     if (!row) return error(404, 'item not found');
     const { item, source } = row;
+    // the owner's private PDFs are never read by a beta tester
+    if (auth.role === 'tester' && (source.visibility === 'private' || item.origin === 'pdf')) return error(404, 'item not found');
 
     if (readerBlock(source, item)) return error(403, 'external only');
     if (item.text === null || !item.textExpiresAt || item.textExpiresAt <= deps.now()) return error(410, 'text expired');

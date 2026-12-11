@@ -33,9 +33,12 @@ async function j<T>(url: string, init?: RequestInit): Promise<T> {
 const postJson = <T>(url: string, body: unknown) =>
   j<T>(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
+/** Who is signed in (GET /api/feed): the owner, or a beta tester by invite link. */
+export type Viewer = { role: 'owner' | 'tester'; name?: string };
+
 export type FeedResult =
-  | { kind: 'ok'; stories: Story[]; nextRun: string; stale?: string }
-  | { kind: 'locked' } // 401: no owner cookie on this browser
+  | { kind: 'ok'; stories: Story[]; nextRun: string; stale?: string; viewer: Viewer }
+  | { kind: 'locked'; message?: string } // 401: no owner or tester cookie on this browser, or the invite was turned off
   | { kind: 'failed' }; // network error, timeout, 5xx, empty, or no api/ behind this server (vite dev)
 
 /**
@@ -48,11 +51,11 @@ export const FEED_TIMEOUT_MS = 20_000;
 export async function fetchFeed(timeoutMs = FEED_TIMEOUT_MS): Promise<FeedResult> {
   try {
     const r = await fetch('/api/feed', { credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs) });
-    if (r.status === 401) return { kind: 'locked' };
+    if (r.status === 401) return { kind: 'locked', message: await r.json().then((b: { error?: string }) => b.error, () => undefined) };
     if (!r.ok || !r.headers.get('content-type')?.includes('application/json')) return { kind: 'failed' };
-    const b = (await r.json()) as { stories?: Story[]; nextRun?: string; stale?: string };
+    const b = (await r.json()) as { stories?: Story[]; nextRun?: string; stale?: string; viewer?: Viewer };
     if (!Array.isArray(b.stories) || !b.stories.length) return { kind: 'failed' };
-    return { kind: 'ok', stories: b.stories, nextRun: String(b.nextRun ?? ''), stale: b.stale };
+    return { kind: 'ok', stories: b.stories, nextRun: String(b.nextRun ?? ''), stale: b.stale, viewer: b.viewer?.role === 'tester' ? b.viewer : { role: 'owner' } };
   } catch {
     return { kind: 'failed' };
   }
@@ -228,3 +231,22 @@ export async function postSubmit(url: string): Promise<SubmitResult> {
 }
 /** GET /api/submissions: the last 100, newest first. */
 export const listSubmissions = () => j<{ submissions: SubmissionRow[] }>('/api/submissions').then((r) => r.submissions);
+
+// Beta testers (owner only; server/routes/testers.ts).
+export interface TesterRow {
+  id: string;
+  name: string;
+  createdAt: string;
+  revokedAt: string | null;
+  lastSeenAt: string | null;
+  weekMs: number;
+  totalMs: number;
+  finished: number;
+  activeDays: number;
+}
+export interface TesterDay { date: string; ms: number; finished: number }
+export const listTesters = () => j<{ testers: TesterRow[] }>('/api/testers').then((b) => b.testers);
+export const addTester = (name: string) => postJson<{ id: string; link: string }>('/api/testers', { name });
+export const newTesterLink = (id: string) => postJson<{ link: string }>(`/api/testers/${encodeURIComponent(id)}`, { action: 'link' }).then((b) => b.link);
+export const turnOffTester = (id: string) => j<{ ok: true }>(`/api/testers/${encodeURIComponent(id)}`, { method: 'DELETE' });
+export const testerDays = (id: string) => j<{ days: TesterDay[] }>(`/api/testers/${encodeURIComponent(id)}`).then((b) => b.days);

@@ -17,6 +17,7 @@ import {
   ArrowRight,
   Trash,
   Coins,
+  UsersThree,
 } from '@phosphor-icons/react';
 import { useDialog } from '../dialog';
 import { parsePdf } from '../pdf';
@@ -785,7 +786,7 @@ function WeekBlock() {
   );
 }
 
-export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost }: { stories: Story[]; onClose: () => void; onOpenStory: (id: string, slide?: number) => void; onOpenCost?: () => void }) {
+export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost, onOpenTesters }: { stories: Story[]; onClose: () => void; onOpenStory: (id: string, slide?: number) => void; onOpenCost?: () => void; onOpenTesters?: () => void }) {
   const { s, reset } = useStore();
   const lv = levelOf(s.xp);
   const streak = s.streak;
@@ -826,6 +827,12 @@ export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost }: { st
         <button className="pill cost-link" onClick={onOpenCost}>
           <Coins size={16} weight="bold" aria-hidden="true" />
           Spending this month
+        </button>
+      )}
+      {onOpenTesters && (
+        <button className="pill cost-link" onClick={onOpenTesters}>
+          <UsersThree size={16} weight="bold" aria-hidden="true" />
+          Beta testers
         </button>
       )}
       <WeekBlock />

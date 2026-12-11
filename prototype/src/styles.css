@@ -639,3 +639,21 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 
 .run-log { white-space: pre-wrap; word-break: break-word; font-size: 12px; color: var(--chrome-muted); margin: 0; }
 .log li > .story-row { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; width: 100%; text-align: left; }
+
+/* Beta testers sheet (owner only; components/TestersSheet.tsx) */
+.tester-form { margin: 4px 0 12px; }
+.tester-link { display: flex; flex-direction: column; gap: 8px; padding: 12px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--signal); font-size: 14px; line-height: 1.4; }
+.tester-link p { margin: 0; }
+.tester-link code { display: block; font-size: 12px; overflow-wrap: anywhere; word-break: break-all; color: var(--chrome-muted); user-select: all; }
+.tester-link .pill { align-self: flex-start; color: inherit; }
+.testers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tester { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--chrome-rule); }
+.tester.off .tester-name { color: var(--chrome-muted); }
+.tester-main { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; min-height: 44px; cursor: pointer; }
+.tester-name { font-family: var(--ui); font-size: 16px; font-weight: 600; margin: 0; }
+.tester-stat { font-size: 13px; color: var(--chrome-muted); }
+.tester-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tester-actions .pill, .tester-back { color: inherit; background: transparent; }
+.tester-back { margin-bottom: 8px; }
+.pill.pill-danger { border-color: #d9534f; color: #d9534f; }
+.tester-note { margin-top: 14px; }

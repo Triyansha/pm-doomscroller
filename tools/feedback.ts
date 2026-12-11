@@ -4,7 +4,7 @@
 // Prints note text and context only; no secrets.
 import { desc, eq, gte, inArray } from 'drizzle-orm';
 import { getDb } from '../server/db/client.js';
-import { feedback } from '../server/db/schema.js';
+import { feedback, testers } from '../server/db/schema.js';
 
 const args = process.argv.slice(2);
 const db = getDb();
@@ -24,10 +24,13 @@ if (mark >= 0) {
     .from(feedback)
     .where(since ? gte(feedback.createdAt, since) : all ? undefined : eq(feedback.status, 'new'))
     .orderBy(desc(feedback.createdAt));
+  // who sent it: the owner, or a beta tester by name (user_id 'tester:<uuid>')
+  const names = new Map((await db.select({ id: testers.id, name: testers.name }).from(testers)).map((t) => [`tester:${t.id}`, t.name]));
+  const who = (u: string | null) => (!u || u === 'owner' ? 'you' : `tester ${names.get(u) ?? u}`);
   for (const r of rows) {
     const c = (r.context ?? {}) as Record<string, unknown>;
     const where = [c.screen, c.storyId && `story ${c.storyId}`, c.slideIndex !== undefined && `slide ${Number(c.slideIndex) + 1}`].filter(Boolean).join(' · ');
-    console.log(`${r.id}  ${r.createdAt.toISOString()}  [${r.status}]  ${where}\n    ${r.text.replace(/\n/g, '\n    ')}`);
+    console.log(`${r.id}  ${r.createdAt.toISOString()}  [${r.status}]  ${who(r.userId)}  ${where}\n    ${r.text.replace(/\n/g, '\n    ')}`);
   }
   console.log(`${rows.length} note(s)`);
 }

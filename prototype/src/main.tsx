@@ -8,6 +8,22 @@ import { auditRequest, fetchAuditStory, withoutAuditToken } from './audit';
 import { STORIES } from './data/stories';
 import './styles.css';
 
+const ROLE_KEY = 'pmds:role';
+function lastRole(): 'owner' | 'tester' {
+  try {
+    return localStorage.getItem(ROLE_KEY) === 'owner' || import.meta.env.DEV ? 'owner' : 'tester';
+  } catch {
+    return 'tester';
+  }
+}
+function rememberRole(role: 'owner' | 'tester') {
+  try {
+    localStorage.setItem(ROLE_KEY, role);
+  } catch {
+    /* private mode: offline falls back to the tester view */
+  }
+}
+
 const root = createRoot(document.getElementById('root')!);
 
 // Private app: the owner opens /?key=<OWNER_KEY> once per browser; /api/unlock sets the cookie.
@@ -39,20 +55,24 @@ if (key) {
   fetchFeed().then((feed) => {
     const gate = gateDecision({ feed: feed.kind, markerPresent: hasUnlockMarker(document.cookie), dev: import.meta.env.DEV });
     if (gate === 'private') {
+      const off = feed.kind === 'locked' && feed.message === 'This invite was turned off';
       root.render(
         <main className="private-card">
-          <p>This is a private app.</p>
+          <p>{off ? 'This invite was turned off. Ask for a new link if you think that is a mistake.' : 'This is a private app.'}</p>
         </main>,
       );
       return;
     }
+    // The role from the last good feed, so an offline tester never sees the owner's controls.
+    const role = feed.kind === 'ok' ? feed.viewer.role : lastRole();
+    if (feed.kind === 'ok') rememberRole(role);
     // 'offline': the owner's unlocked browser (or vite dev, which has no api/) can't reach the feed,
     // so the bundled stories render with a quiet chip.
     const stories = feed.kind === 'ok' ? feed.stories : STORIES;
     root.render(
       <StrictMode>
         <StoreProvider stories={stories}>
-          <App stories={stories} offline={gate === 'offline'} stale={feed.kind === 'ok' ? feed.stale : undefined} />
+          <App stories={stories} offline={gate === 'offline'} stale={feed.kind === 'ok' ? feed.stale : undefined} role={role} />
         </StoreProvider>
       </StrictMode>,
     );

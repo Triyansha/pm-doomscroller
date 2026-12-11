@@ -78,6 +78,13 @@
       "when": 1796841386421,
       "tag": "0010_feedback",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796970886086,
+      "tag": "0011_beta_testers",
+      "breakpoints": true
     }
   ]
 }

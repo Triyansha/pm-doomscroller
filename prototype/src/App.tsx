@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { TestersSheet } from './components/TestersSheet';
 import { List, Plus, Flame, Funnel, House, X } from '@phosphor-icons/react';
 import { StoryView, type StoryNav } from './components/StoryView';
 import { FeedbackButton, FeedbackSheet } from './components/Feedback';
@@ -20,6 +21,7 @@ type Overlay =
   | { k: 'reader'; story: Story }
   | { k: 'submit' }
   | { k: 'cost' }
+  | { k: 'testers' }
   | { k: 'profile' }
   | { k: 'companies' }
   | { k: 'keys' }
@@ -32,7 +34,8 @@ type Overlay =
 /** Stories drawn on each side of the one on screen; the rest of the feed is empty placeholders. */
 const FEED_WINDOW = 2;
 
-export default function App({ stories, offline = false, audit = false, stale }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string }) {
+export default function App({ stories, offline = false, audit = false, stale, role = 'owner' }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string; role?: 'owner' | 'tester' }) {
+  const owner = role === 'owner';
   const store = useStore();
   const { s, toasts, toggleBookmark } = store;
   // F6: ranked once, when the app opens. Stories that arrive later never reshuffle it.
@@ -240,9 +243,12 @@ export default function App({ stories, offline = false, audit = false, stale }: 
           <span>{streak}</span>
           <span className="ring" style={{ ['--p' as string]: lv.pct }} aria-hidden="true" />
         </button>
-        <button className="icon-btn" onClick={() => setOverlay({ k: 'submit' })} aria-label="Add an article or publication">
-          <Plus size={20} />
-        </button>
+        {/* beta testers read and play only (docs/superpowers/specs/2026-12-10-beta-invites-design.md) */}
+        {owner && (
+          <button className="icon-btn" onClick={() => setOverlay({ k: 'submit' })} aria-label="Add an article or publication">
+            <Plus size={20} />
+          </button>
+        )}
       </header>
       {stale && !audit && <StaleBanner message={stale} />}
 
@@ -285,9 +291,10 @@ export default function App({ stories, offline = false, audit = false, stale }: 
       {overlay?.k === 'reader' && <ReaderSheet story={overlay.story} onClose={close} />}
       {overlay?.k === 'keys' && <ShortcutSheet onClose={close} />}
       {overlay?.k === 'submit' && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
-      {overlay?.k === 'cost' && <CostSheet onClose={close} />}
+      {overlay?.k === 'cost' && owner && <CostSheet onClose={close} />}
+      {overlay?.k === 'testers' && owner && <TestersSheet onClose={close} />}
       {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={close} />}
-      {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} onOpenCost={() => setOverlay({ k: 'cost' })} />}
+      {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} onOpenCost={owner ? () => setOverlay({ k: 'cost' }) : undefined} onOpenTesters={owner ? () => setOverlay({ k: 'testers' }) : undefined} />}
       {overlay?.k === 'companies' && (
         <CompaniesMenu filter={filter} setFilter={setFilter} onOpen={(slug) => setOverlay({ k: 'company', slug })} onClose={close} />
       )}

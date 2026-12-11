@@ -4,7 +4,7 @@
 // hold it. Duplicates, near-duplicates and skipped (rejected) items are left out. Deduped by
 // normalised URL: a story replaces the item node of its own source.
 import { and, eq, notInArray, or, sql } from 'drizzle-orm';
-import { requireOwner } from '../../auth.js';
+import { requireUser } from '../../auth.js';
 import { items, sources, stories } from '../../db/schema.js';
 import { error, json, withDeps, type Deps } from '../../http.js';
 import { normalizeUrl } from '../../../shared/url.js';
@@ -29,7 +29,7 @@ function slugOf(req: Request): string {
 export function makeTimeline(d: Partial<Deps> = {}) {
   const deps = withDeps(d);
   return async function GET(req: Request): Promise<Response> {
-    const auth = await requireOwner(req);
+    const auth = await requireUser(req, deps.getDb, deps.now());
     if (auth instanceof Response) return auth;
     const slug = slugOf(req);
     if (!slug) return error(400, 'missing company slug');
@@ -52,7 +52,8 @@ export function makeTimeline(d: Partial<Deps> = {}) {
     const nodes: TimelineNode[] = [];
     for (const { json: st } of storyRows) {
       // a private PDF story is the owner's own and shows only under its subject
-      if (st.private && !st.subjects.includes(slug)) continue;
+      // (and a beta tester never sees it)
+      if (st.private && (auth.role === 'tester' || !st.subjects.includes(slug))) continue;
       seen.add(normalizeUrl(st.source.url) ?? st.source.url);
       nodes.push({ date: day(st.source.date), title: st.slides[0]?.h ?? st.source.title, publisher: st.source.publisher, kind: 'story', url: st.source.url, storyId: st.id });
     }

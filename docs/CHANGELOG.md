@@ -2,6 +2,18 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-10 23:41 PST — d8f9fbc
+- fix: offline with no saved role shows the owner view; a11y covers the Beta testers sheet
+- feat: beta testers by personal invite link
+- docs: beta testers by personal invite link (design and plan)
+- fix: TLDR issues dated midnight UTC were outside every run's window
+- test: writeback tests start from the curated library, not run-added submissions
+- merge: run data from main (library writeback 2026-12-10-18)
+- feat: "Read" mark on finished stories; new app icon (mind-map node) at every size
+- docs: backlog X3 read-before mark, X4 app icon, X5 streak rule
+- docs: backlog, shipped fd9408b
+- docs: changelog for release fd9408b
+
 ## 2026-12-10 08:58 PST — fd9408b
 - ci: allow a manual CI run (bot commits do not trigger one)
 - chore: regenerate company data from library/companies and library/publications

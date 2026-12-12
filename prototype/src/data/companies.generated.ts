@@ -570,6 +570,192 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "clay",
+  "name": "Clay",
+  "mission": "We help every company grow to its full potential.",
+  "missionUrl": "https://www.clay.com/about",
+  "links": [
+   {
+    "label": "Blog (product, company, GTM how-tos)",
+    "url": "https://www.clay.com/blog"
+   },
+   {
+    "label": "Changelog",
+    "url": "https://www.clay.com/changelog"
+   },
+   {
+    "label": "Funding / liquidity announcements",
+    "url": "https://www.clay.com/blog/series-d"
+   },
+   {
+    "label": "Pricing",
+    "url": "https://www.clay.com/pricing"
+   },
+   {
+    "label": "Pricing rationale (published internal memo)",
+    "url": "https://www.clay.com/blog/clay-pricing-memo-internal"
+   },
+   {
+    "label": "Docs / Clay University",
+    "url": "https://www.clay.com/university"
+   },
+   {
+    "label": "Conference recap",
+    "url": "https://www.clay.com/blog/sculpt-2026-recap"
+   },
+   {
+    "label": "About / mission",
+    "url": "https://www.clay.com/about"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-05",
+    "title": "Employee tender at $1.5B, led by Sequoia",
+    "url": "https://techcrunch.com/2025/05/08/clay-authorizes-employee-tender-at-a-1-5b-valuation-led-by-sequoia/",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-08-05",
+    "title": "$100M Series C at $3.1B post-money, led by CapitalG,",
+    "url": "https://techcrunch.com/2025/08/05/clay-confirms-it-closed-100m-round-at-3-1b-valuation/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-01-28",
+    "title": "Second employee tender in nine months,",
+    "url": "https://www.clay.com/blog/tender-offer-2026",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03-11",
+    "title": "Largest pricing change since launch",
+    "url": "https://www.clay.com/blog/introducing-clays-new-pricing",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-11",
+    "title": "Introduced Clay Workflows,",
+    "url": "https://www.clay.com/blog/introducing-workflows",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09-10",
+    "title": "$115M Series D at $7.1B, led by Wellington,",
+    "url": "https://www.clay.com/blog/series-d",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-08",
+    "title": "Sculpt 2026 launches",
+    "url": "https://www.clay.com/blog/sculpt-2026-recap",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-12-08",
+    "title": "Flex plan at $50/month,",
+    "url": "https://www.clay.com/blog/introducing-flex",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "cognition",
+  "name": "Cognition (Devin, Windsurf)",
+  "mission": "Our goal is a world where software is good by default, delightful, and everywhere.",
+  "missionUrl": "https://cognition.ai/blog/1b-run-rate",
+  "links": [
+   {
+    "label": "Blog (company, product, research in one stream)",
+    "url": "https://cognition.ai/blog"
+   },
+   {
+    "label": "Windsurf blog (product)",
+    "url": "https://windsurf.com/blog"
+   },
+   {
+    "label": "Research / models",
+    "url": "https://cognition.ai/blog/swe-2"
+   },
+   {
+    "label": "Devin docs / release notes",
+    "url": "https://docs.devin.ai/release-notes/overview"
+   },
+   {
+    "label": "Pricing",
+    "url": "https://devin.ai/pricing"
+   },
+   {
+    "label": "Funding announcements",
+    "url": "https://cognition.ai/blog/cognition-at-78b"
+   },
+   {
+    "label": "Official revenue disclosure",
+    "url": "https://cognition.ai/blog/1b-run-rate"
+   },
+   {
+    "label": "Windsurf changelog",
+    "url": "https://windsurf.com/changelog"
+   }
+  ],
+  "events": [
+   {
+    "date": "2024-12-10",
+    "title": "Devin generally available at $500/month for teams,",
+    "url": "https://cognition.ai/blog/devin-generally-available",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-07-14",
+    "title": "Signed a definitive agreement to acquire Windsurf,",
+    "url": "https://cognition.ai/blog/windsurf",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-09-08",
+    "title": "Raised over $400M at a $10.2B post-money valuation, led by Founders Fund",
+    "url": "https://cognition.ai/blog/funding-growth-and-the-next-frontier-of-ai-coding-agents",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-04-14",
+    "title": "New self-serve plans; previously free products become paid",
+    "url": "https://cognition.ai/blog/new-self-serve-plans-for-devin",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-04-15",
+    "title": "Windsurf 2.0 brings Devin into the IDE",
+    "url": "https://windsurf.com/blog/windsurf-2-0",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-05-27",
+    "title": "Raised over $1B at $26B, led by Lux Capital, General Catalyst and 8VC",
+    "url": "https://cognition.ai/blog/series-d",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-06-04",
+    "title": "AI Productivity Guarantee for enterprise customers",
+    "url": "https://cognition.ai/blog/ai-guarantee",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09-08",
+    "title": "Raised over $2B at $48B, led by Andreessen Horowitz and Accel",
+    "url": "https://cognition.ai/blog/series-e",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-12-03",
+    "title": "Raised over $3B at $78B, led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir",
+    "url": "https://cognition.ai/blog/cognition-at-78b",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
   "slug": "cohere",
   "name": "Cohere",
   "mission": "We believe AI's highest purpose is to enhance human wellbeing. We're committed to realizing that potential by empowering businesses to scale innovation, boost productivity, and drive progress that reaches everyone.",
@@ -1102,6 +1288,84 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "fal",
+  "name": "fal",
+  "mission": "Our mission is to amplify and expand human creativity.",
+  "missionUrl": "https://fal.ai/about",
+  "links": [
+   {
+    "label": "Company blog (company, funding, trust and safety)",
+    "url": "https://fal.ai/blog"
+   },
+   {
+    "label": "Technical and model blog",
+    "url": "https://blog.fal.ai/"
+   },
+   {
+    "label": "Docs changelog",
+    "url": "https://fal.ai/docs/changelog"
+   },
+   {
+    "label": "Funding announcements",
+    "url": "https://fal.ai/blog/series-e-f"
+   },
+   {
+    "label": "Pricing",
+    "url": "https://fal.ai/pricing"
+   },
+   {
+    "label": "Model gallery",
+    "url": "https://fal.ai/models"
+   },
+   {
+    "label": "About / mission",
+    "url": "https://fal.ai/about"
+   },
+   {
+    "label": "Partnerships",
+    "url": "https://blog.fal.ai/fal-and-aws-building-for-the-next-phase-of-generative-media/"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-07",
+    "title": "$125M Series C at $1.5B, led by Meritech",
+    "url": "https://techcrunch.com/2025/10/21/sources-multimodal-ai-startup-fal-ai-already-raised-at-4b-valuation/",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-12-09",
+    "title": "$140M Series D with Sequoia, Kleiner Perkins and NVIDIA joining,",
+    "url": "https://blog.fal.ai/our-series-d-scaling-fal",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-04",
+    "title": "$350M Series E at $8B, led by Sequoia",
+    "url": "https://siliconangle.com/2026/11/03/generative-media-inference-startup-fal-raises-1-3b-at-a-16b-valuation/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-05-19",
+    "title": "Strategic partnership with AWS",
+    "url": "https://blog.fal.ai/fal-and-aws-building-for-the-next-phase-of-generative-media/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-27",
+    "title": "Released H3 Max, a model post-trained by fal Research on MiniMax H3,",
+    "url": "https://blog.fal.ai/introducing-h3-max-by-fal/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-03",
+    "title": "Announced Series E and $1.3B Series F at $16B, led by Bessemer,",
+    "url": "https://fal.ai/blog/series-e-f",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
   "slug": "figma",
   "name": "Figma",
   "mission": "Our vision is to make design accessible to all because we know that nothing great is made alone.",
@@ -1195,6 +1459,164 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "figure-ai",
+  "name": "Figure AI",
+  "mission": "to bring a commercially viable humanoid to market",
+  "missionUrl": "https://www.figure.ai/company",
+  "links": [
+   {
+    "label": "News (product, research, company)",
+    "url": "https://www.figure.ai/news"
+   },
+   {
+    "label": "Research / model posts",
+    "url": "https://www.figure.ai/news/helix-02"
+   },
+   {
+    "label": "Manufacturing update",
+    "url": "https://www.figure.ai/news/ramping-figure-03-production"
+   },
+   {
+    "label": "Deployment: BMW",
+    "url": "https://www.figure.ai/news/f-03-at-bmw"
+   },
+   {
+    "label": "Funding announcement",
+    "url": "https://www.figure.ai/news/series-c"
+   },
+   {
+    "label": "Data program (Index)",
+    "url": "https://www.figure.ai/news/introducing-index"
+   },
+   {
+    "label": "Policy: share transfers",
+    "url": "https://www.figure.ai/news/notice-regarding-unauthorized-attempts-to-sell-figure-stock"
+   },
+   {
+    "label": "Company / mission",
+    "url": "https://www.figure.ai/company"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-09-16",
+    "title": "Series C of more than $1B committed at a $39B post-money valuation, led by Parkway Venture Capital",
+    "url": "https://www.figure.ai/news/series-c",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-10-09",
+    "title": "Introduced Figure 03,",
+    "url": "https://www.figure.ai/news/introducing-figure-03",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-11-19",
+    "title": "Reported Figure 02's BMW results",
+    "url": "https://www.figure.ai/news/production-at-bmw",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-01-27",
+    "title": "Launched Helix 02 with full-body autonomy",
+    "url": "https://www.figure.ai/news/helix-02",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-04-29",
+    "title": "Ramped Figure 03 production to one robot per hour at BotQ",
+    "url": "https://www.figure.ai/news/ramping-figure-03-production",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-05-26",
+    "title": "Signed Catalyst Brands (JCPenney, Aéropostale, Brooks Brothers)",
+    "url": "https://www.figure.ai/news/figure-signs-agreement-with-catalyst-brands",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-25",
+    "title": "Launched Index, a paid consumer app for collecting robot-training video",
+    "url": "https://www.figure.ai/news/introducing-index",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09-03",
+    "title": "Partnership with Nscale for up to 100,000 GPUs on NVIDIA Vera Rubin",
+    "url": "https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "gamma",
+  "name": "Gamma",
+  "mission": "We envision a future where it's easy for anyone to share their ideas beautifully and quickly",
+  "missionUrl": "https://careers.gamma.app/",
+  "links": [
+   {
+    "label": "Blog (\"Insights\")",
+    "url": "https://gamma.app/insights"
+   },
+   {
+    "label": "Developer changelog",
+    "url": "https://developers.gamma.app/changelog"
+   },
+   {
+    "label": "Product launch: Gamma 5",
+    "url": "https://gamma.app/insights/introducing-gamma-5-your-story-your-style-your-tools"
+   },
+   {
+    "label": "Growth essay",
+    "url": "https://gamma.app/insights/how-we-built-a-usd100m-business-differently"
+   },
+   {
+    "label": "Careers / mission",
+    "url": "https://careers.gamma.app/"
+   },
+   {
+    "label": "Funding press release",
+    "url": "https://www.businesswire.com/news/home/20251110805751/en"
+   },
+   {
+    "label": "About",
+    "url": "https://gamma.app/about"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-11-10",
+    "title": "$68M Series B at a $2.1B valuation, led by Andreessen Horowitz,",
+    "url": "https://www.businesswire.com/news/home/20251110805751/en",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03-17",
+    "title": "Launched Gamma Imagine",
+    "url": "https://secure.businesswire.com/news/home/20260317085752/en/Gamma-Launches-Gamma-Imagine-to-Bring-AI-Native-Design-to-the-Masses",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-05",
+    "title": "Exposed the Gamma 5 agent through the API and MCP,",
+    "url": "https://developers.gamma.app/changelog",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-06",
+    "title": "Shipped Gamma 5 to every plan",
+    "url": "https://gamma.app/insights/introducing-gamma-5-your-story-your-style-your-tools",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-22",
+    "title": "API keys on every plan, including Free",
+    "url": "https://developers.gamma.app/changelog",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
   "slug": "google-deepmind",
   "name": "Google DeepMind",
   "mission": "Our mission is to build AI responsibly to benefit humanity",
@@ -1269,6 +1691,174 @@ export const GENERATED: Company[] = [
     "date": "2026-11-12",
     "title": "Hydrogen and Neon fill out the tiers, and the Genie 4 world model ships in the Gemini API",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "granola",
+  "name": "Granola",
+  "mission": "We want to make it easy to put your company's context to work for you.",
+  "missionUrl": "https://www.granola.ai/blog/series-c",
+  "links": [
+   {
+    "label": "Blog (product, company, plus many SEO guides)",
+    "url": "https://www.granola.ai/blog"
+   },
+   {
+    "label": "Product updates / changelog",
+    "url": "https://www.granola.ai/updates"
+   },
+   {
+    "label": "Docs / API",
+    "url": "https://docs.granola.ai"
+   },
+   {
+    "label": "Funding announcement (Series C)",
+    "url": "https://www.granola.ai/blog/series-c"
+   },
+   {
+    "label": "Pricing",
+    "url": "https://www.granola.ai/pricing"
+   },
+   {
+    "label": "Product philosophy: no meeting bot",
+    "url": "https://www.granola.ai/blog/why-granola-doesnt-use-a-bot"
+   },
+   {
+    "label": "MCP connector",
+    "url": "https://www.granola.ai/blog/granola-mcp-claude-chatgpt-cursor"
+   },
+   {
+    "label": "About",
+    "url": "https://www.granola.ai/about"
+   }
+  ],
+  "events": [
+   {
+    "date": "2024-10-23",
+    "title": "$20M Series A led by Spark Capital",
+    "url": "https://www.granola.ai/blog/series-a",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-05-14",
+    "title": "$43M Series B at a $250M valuation, led by NFDG,",
+    "url": "https://techcrunch.com/2025/05/14/ai-note-taking-app-granola-raises-43m-at-250m-valuation-launches-collaborative-features",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-09-30",
+    "title": "Recipes in a rebuilt Granola Chat,",
+    "url": "https://www.granola.ai/blog/say-hello-to-recipes",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03-25",
+    "title": "$125M Series C at $1.5B, led by Index Ventures,",
+    "url": "https://www.granola.ai/blog/series-c",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-06-01",
+    "title": "Published its case for not using a meeting bot",
+    "url": "https://www.granola.ai/blog/why-granola-doesnt-use-a-bot",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-11",
+    "title": "Introduced the agent brief,",
+    "url": "https://www.granola.ai/blog/introducing-your-agent-brief",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "harvey",
+  "name": "Harvey",
+  "mission": "We're helping the world's best teams transform the way they work.",
+  "missionUrl": "https://www.harvey.ai/company",
+  "links": [
+   {
+    "label": "Blog (product, research, company news, customer stories)",
+    "url": "https://www.harvey.ai/blog"
+   },
+   {
+    "label": "Research / engineering posts",
+    "url": "https://www.harvey.ai/blog/applying-the-harvey-tenet-training-recipe-to-us-open-weight-models"
+   },
+   {
+    "label": "Funding announcements",
+    "url": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence"
+   },
+   {
+    "label": "Company page (customer counts)",
+    "url": "https://www.harvey.ai/company"
+   },
+   {
+    "label": "Pricing FAQ",
+    "url": "https://www.harvey.ai/pricing"
+   },
+   {
+    "label": "Monthly product roundup",
+    "url": "https://www.harvey.ai/blog/the-brief-november-2026"
+   },
+   {
+    "label": "Partnership: LexisNexis",
+    "url": "https://www.harvey.ai/blog/lexisnexis-harvey-strategic-alliance"
+   },
+   {
+    "label": "Careers / values",
+    "url": "https://www.harvey.ai/careers"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-02-12",
+    "title": "$300M Series D at a $3B valuation, led by Sequoia",
+    "url": "https://fortune.com/2025/02/12/legal-ai-startup-harvey-300-million-series-d-funding-3-billion-valuation-sequoia/",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-06-18",
+    "title": "Strategic alliance with LexisNexis",
+    "url": "https://www.lexisnexis.com/community/pressroom/b/news/posts/lexisnexis-and-harvey-announce-strategic-alliance-to-integrate-trusted-high-quality-ai-technology-and-legal-content-and-develop-advanced-workflows",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-12-04",
+    "title": "Confirmed $160M at an $8B valuation, led by a16z",
+    "url": "https://techcrunch.com/2025/12/04/legal-ai-startup-harvey-confirms-8b-valuation",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03-25",
+    "title": "$200M at an $11B valuation, co-led by GIC and Sequoia",
+    "url": "https://www.harvey.ai/blog/harvey-raises-growth-round-at-dollar11-billion-valuation-co-led-by-gic-and-sequoia",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-20",
+    "title": "Harvey Tenet research preview",
+    "url": "https://www.harvey.ai/blog/post-training-update-harvey-tenet",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09-09",
+    "title": "$550M at a $15.5B valuation, co-led by Diffusion and Lightspeed",
+    "url": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-24",
+    "title": "Applied the Tenet recipe to US open-weight models",
+    "url": "https://www.harvey.ai/blog/applying-the-harvey-tenet-training-recipe-to-us-open-weight-models",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-12-02",
+    "title": "Launched a US case law citator and brief cite check",
+    "url": "https://www.harvey.ai/blog/us-case-law-citator-and-brief-cite-check",
     "kind": "decision"
    }
   ]
@@ -1441,6 +2031,182 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "kalshi",
+  "name": "Kalshi",
+  "mission": "the ability to price uncertainty and trade on the future should be available to everyone.",
+  "missionUrl": "https://news.kalshi.com/p/kalshi-series-g-40-billion-valuation",
+  "links": [
+   {
+    "label": "Kalshi News (company-run; mostly market odds and news, plus official announcements)",
+    "url": "https://news.kalshi.com/"
+   },
+   {
+    "label": "Announcements tag",
+    "url": "https://news.kalshi.com/t/announcements"
+   },
+   {
+    "label": "Funding announcement",
+    "url": "https://news.kalshi.com/p/kalshi-series-g-40-billion-valuation"
+   },
+   {
+    "label": "Product launches",
+    "url": "https://news.kalshi.com/p/kalshi-single-stock-perpetual-futures"
+   },
+   {
+    "label": "Policy: trader protections",
+    "url": "https://news.kalshi.com/p/kalshi-expands-protections-for-18-to-20-year-old-traders"
+   },
+   {
+    "label": "Market integrity",
+    "url": "https://news.kalshi.com/p/kalshi-and-the-nba-are-partnering"
+   },
+   {
+    "label": "Main site / blog",
+    "url": "https://kalshi.com/blog"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-12",
+    "title": "$1B Series E at an $11B valuation, led by Paradigm,",
+    "url": "https://sacra.com/c/kalshi/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-04-06",
+    "title": "Won the Third Circuit appeal against New Jersey,",
+    "url": "https://www.theblock.co/news/regulation/2026-04-06-kalshi-wins-appeal-new-jersey-sports-event-contracts-396437",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-05-07",
+    "title": "$1B Series F at a $22B valuation, led by Coatue",
+    "url": "https://builtin.com/articles/kalshi-raises-1b-22b-valuation-20260507",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09-22",
+    "title": "Published a rebuttal to wash-trading claims about its perpetual futures",
+    "url": "https://news.kalshi.com/p/the-facts-behind-kalshi-s-perpetuals-volume",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-26",
+    "title": "Partnership with the NBA",
+    "url": "https://news.kalshi.com/p/kalshi-and-the-nba-are-partnering",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-29",
+    "title": "$1B Series G at a $40B post-money valuation, co-led by Wellington and Sequoia",
+    "url": "https://news.kalshi.com/p/kalshi-series-g-40-billion-valuation",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-05",
+    "title": "Single-stock perpetual futures",
+    "url": "https://news.kalshi.com/p/kalshi-single-stock-perpetual-futures",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-12",
+    "title": "Reported talks to raise at a $65B valuation",
+    "url": "https://wmbdradio.com/2026/11/12/kalshi-in-talks-to-raise-money-at-65-billion-valuation-bloomberg-news-reports/",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "legora",
+  "name": "Legora",
+  "mission": "Legora’s mission is to empower exceptional lawyers.",
+  "missionUrl": "https://legora.com/about",
+  "links": [
+   {
+    "label": "Blog (product, customers, funding)",
+    "url": "https://legora.com/blog"
+   },
+   {
+    "label": "Newsroom (press releases)",
+    "url": "https://legora.com/newsroom"
+   },
+   {
+    "label": "Funding announcements",
+    "url": "https://legora.com/blog/series-e"
+   },
+   {
+    "label": "Product: Legora aOS",
+    "url": "https://legora.com/product/aos"
+   },
+   {
+    "label": "About (mission, customer counts)",
+    "url": "https://legora.com/about"
+   },
+   {
+    "label": "Product launches",
+    "url": "https://legora.com/blog/introducing-fact-intelligence"
+   },
+   {
+    "label": "Legal engineering (services model)",
+    "url": "https://legora.com/blog/legal-engineering-decoded"
+   },
+   {
+    "label": "Careers / mission",
+    "url": "https://legora.com/careers"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-03",
+    "title": "Opened its first US office, in New York",
+    "url": "https://legora.com/blog/series-d",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-10-30",
+    "title": "$150M Series C at $1.8B, led by Bessemer",
+    "url": "https://legora.com/blog/series-c",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03-10",
+    "title": "$550M Series D at $5.55B, led by Accel",
+    "url": "https://legora.com/blog/series-d",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-05-07",
+    "title": "Launched Legora aOS, an \"agentic operating system for legal work\"",
+    "url": "https://legora.com/newsroom/legora-introduces-the-legora-aos-the-agentic-operating-system-for-legal-work",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-21",
+    "title": "$550M Series E at an $8.8B post-money valuation, led by Atreides",
+    "url": "https://legora.com/blog/series-e",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-12-02",
+    "title": "Full-scale operations in Japan",
+    "url": "https://legora.com/newsroom/legora-begins-full-scale-operations-in-japan-with-a-dedicated-team-on-the-ground",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-12-08",
+    "title": "Expanded Google Cloud partnership",
+    "url": "https://legora.com/newsroom/legora-and-google-cloud-bring-gemini-4-models-and-workspace-integration-to-legal-teams",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-12-10",
+    "title": "Legora for Good",
+    "url": "https://legora.com/newsroom/legora-launches-legora-for-good",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
   "slug": "linear",
   "name": "Linear",
   "mission": "Linear’s mission is to inspire and accelerate builders.",
@@ -1515,6 +2281,174 @@ export const GENERATED: Company[] = [
     "date": "2026-08-26",
     "title": "$99M tender at $2.5B instead of a new round",
     "url": "https://linear.app/now/sharing-growth-with-the-people-building-linear",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "lovable",
+  "name": "Lovable",
+  "mission": "to create a world where the people closest to a problem have the power to solve it.",
+  "missionUrl": "https://lovable.dev/blog/series-c",
+  "links": [
+   {
+    "label": "Blog (announcements, engineering, customer stories in one stream)",
+    "url": "https://lovable.dev/blog"
+   },
+   {
+    "label": "Engineering deep dives",
+    "url": "https://lovable.dev/blog/how-we-built-lovable-and-why-we-keep-rebuilding-it"
+   },
+   {
+    "label": "Changelog / docs",
+    "url": "https://docs.lovable.dev/changelog"
+   },
+   {
+    "label": "Pricing",
+    "url": "https://lovable.dev/pricing"
+   },
+   {
+    "label": "Funding announcements",
+    "url": "https://lovable.dev/blog/series-c"
+   },
+   {
+    "label": "Official usage disclosure",
+    "url": "https://lovable.dev/blog/two-years-of-lovable"
+   },
+   {
+    "label": "Incident postmortem",
+    "url": "https://lovable.dev/blog/our-response-to-the-april-2026-incident"
+   },
+   {
+    "label": "Security / trust",
+    "url": "https://lovable.dev/blog/find-it-fix-it-ship-it"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-07-17",
+    "title": "$200M Series A at $1.8B, led by Accel,",
+    "url": "https://lovable.dev/blog/200m-series-a-fundraise",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-07-23",
+    "title": "Passed $100M ARR and made Lovable Agent the default",
+    "url": "https://lovable.dev/blog/agent",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-09-29",
+    "title": "Launched Lovable Cloud and AI,",
+    "url": "https://lovable.dev/blog/lovable-cloud",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-12-18",
+    "title": "$330M Series B at $6.6B, led by CapitalG and Menlo Ventures' Anthology fund,",
+    "url": "https://lovable.dev/blog/series-b",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-04-22",
+    "title": "Public response to the April 2026 data-exposure incident",
+    "url": "https://lovable.dev/blog/our-response-to-the-april-2026-incident",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-06-13",
+    "title": "One credit balance for building and running apps",
+    "url": "https://lovable.dev/blog/simplifying-billing",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-12",
+    "title": "$400M Series C at $13.3B, led by Menlo Ventures and the Scaleup Europe Fund (EQT)",
+    "url": "https://lovable.dev/blog/series-c",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09",
+    "title": "Partner Program (09-09) and free chat (09-24)",
+    "url": "https://lovable.dev/blog/introducing-lovable-partner-program",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-14",
+    "title": "Growth tools",
+    "url": "https://lovable.dev/blog/introducing-growth-tools",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "mercor",
+  "name": "Mercor",
+  "mission": "Mercor's mission is to organize human intelligence for the AI economy.",
+  "missionUrl": "https://www.mercor.com/mission/",
+  "links": [
+   {
+    "label": "Blog (company, research, enterprise, experts)",
+    "url": "https://www.mercor.com/blog/"
+   },
+   {
+    "label": "Newsroom",
+    "url": "https://www.mercor.com/newsroom/"
+   },
+   {
+    "label": "Mission",
+    "url": "https://www.mercor.com/mission/"
+   },
+   {
+    "label": "Funding: Series D",
+    "url": "https://www.mercor.com/blog/series-d/"
+   },
+   {
+    "label": "Security incident update",
+    "url": "https://www.mercor.com/blog/update-on-mercor-security-incident/"
+   },
+   {
+    "label": "Acquisition: Deeptune",
+    "url": "https://www.mercor.com/blog/mercor-to-acquire-deeptune/"
+   },
+   {
+    "label": "Research: Mercor Safety Index",
+    "url": "https://www.mercor.com/blog/mercor-safety-index/"
+   },
+   {
+    "label": "Enterprise offering",
+    "url": "https://www.mercor.com/enterprise/"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-02-20",
+    "title": "$100M Series B at a $2B valuation, led by Felicis",
+    "url": "https://www.mercor.com/blog/series-b/",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-10-27",
+    "title": "$350M Series C at a $10B valuation, led by Felicis,",
+    "url": "https://techcrunch.com/2025/10/27/mercor-quintuples-valuation-to-10b-with-350m-series-c/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03",
+    "title": "Hit by the LiteLLM supply-chain attack",
+    "url": "https://fortune.com/2026/04/02/mercor-ai-startup-security-incident-10-billion/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-07-09",
+    "title": "Agreed to acquire Deeptune,",
+    "url": "https://www.mercor.com/blog/mercor-to-acquire-deeptune/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-10",
+    "title": "$750M Series D at a $20B valuation,",
+    "url": "https://www.mercor.com/blog/series-d/",
     "kind": "decision"
    }
   ]
@@ -2220,6 +3154,168 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "openevidence",
+  "name": "OpenEvidence",
+  "mission": "Our mission is to help doctors save lives and improve patient care.",
+  "missionUrl": "https://www.openevidence.com/about",
+  "links": [
+   {
+    "label": "Announcements (company news, partnerships, launches)",
+    "url": "https://www.openevidence.com/announcements"
+   },
+   {
+    "label": "About / mission / content partners",
+    "url": "https://www.openevidence.com/about"
+   },
+   {
+    "label": "Enterprise launch",
+    "url": "https://openevidence.com/announcements/openevidence-expands-enterprise-deployment-and-ehr-integration-to-every-us-health-system-and-practice"
+   },
+   {
+    "label": "Product launch: Learn",
+    "url": "https://openevidence.com/announcements/announcing-learn"
+   },
+   {
+    "label": "Product launch: Access Intelligence",
+    "url": "https://openevidence.com/announcements/introducing-openevidence-access-intelligence-bringing-affordability-and-access-to-the-point-of-care"
+   },
+   {
+    "label": "Funding announcement (Series D)",
+    "url": "https://www.businesswire.com/news/home/20260121029132/en"
+   },
+   {
+    "label": "Health-system partnership example",
+    "url": "https://openevidence.com/announcements/openevidence-and-nyu-langone-health-partner-to-bring-patient-aware-intelligence-to-12-million-visits-in-new-york-city"
+   },
+   {
+    "label": "Product (free for verified clinicians)",
+    "url": "https://www.openevidence.com/"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-10",
+    "title": "$200M at a $6B valuation, led by GV",
+    "url": "https://techcrunch.com/2026/01/21/openevidence-hits-12b-valuation-with-new-round-led-by-thrive-dst/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-01-21",
+    "title": "$250M Series D at $12B, co-led by Thrive Capital and DST",
+    "url": "https://techcrunch.com/2026/01/21/openevidence-hits-12b-valuation-with-new-round-led-by-thrive-dst/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09",
+    "title": "Reported $250M at about $15B, co-led by a16z",
+    "url": "https://sacra.com/c/openevidence/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-04",
+    "title": "Launched Learn, a free medical education platform",
+    "url": "https://openevidence.com/announcements/announcing-learn",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-11",
+    "title": "Launched Access Intelligence",
+    "url": "https://openevidence.com/announcements/introducing-openevidence-access-intelligence-bringing-affordability-and-access-to-the-point-of-care",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-12-03",
+    "title": "Made enterprise deployment and EHR integration free for every US health system and practice",
+    "url": "https://openevidence.com/announcements/openevidence-expands-enterprise-deployment-and-ehr-integration-to-every-us-health-system-and-practice",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "openrouter",
+  "name": "OpenRouter",
+  "mission": "Our mission is to increase AI neurodiversity",
+  "missionUrl": "https://openrouter.ai/about",
+  "links": [
+   {
+    "label": "Blog (announcements, insights, tutorials, case studies)",
+    "url": "https://openrouter.ai/blog"
+   },
+   {
+    "label": "Announcements",
+    "url": "https://openrouter.ai/blog/announcements/"
+   },
+   {
+    "label": "Model and app rankings",
+    "url": "https://openrouter.ai/rankings"
+   },
+   {
+    "label": "Usage research",
+    "url": "https://openrouter.ai/blog/insights/the-2025-state-of-ai-report/"
+   },
+   {
+    "label": "Funding announcement",
+    "url": "https://openrouter.ai/blog/announcements/series-b/"
+   },
+   {
+    "label": "Acquisition announcement (OpenRouter)",
+    "url": "https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/"
+   },
+   {
+    "label": "Acquisition announcement (Stripe)",
+    "url": "https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter"
+   },
+   {
+    "label": "Pricing / fees",
+    "url": "https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-04-14",
+    "title": "Revealed the \"stealth\" models Quasar Alpha and Optimus Alpha,",
+    "url": "https://openrouter.ai/blog/announcements/quasar-alpha-and-optimus-alpha-reveal/",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-06-09",
+    "title": "Simplified the platform fee",
+    "url": "https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-07-10",
+    "title": "Tightened the free tier",
+    "url": "https://openrouter.ai/blog/announcements/updates-to-our-free-tier-sustaining-accessible-ai-for-everyone/",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-12-04",
+    "title": "Published the \"State of AI\" 100-trillion-token study with a16z,",
+    "url": "https://openrouter.ai/blog/insights/the-2025-state-of-ai-report/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-05-28",
+    "title": "$113M Series B led by CapitalG,",
+    "url": "https://openrouter.ai/blog/announcements/series-b/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-19",
+    "title": "Agreed to be acquired by Stripe,",
+    "url": "https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-12-08",
+    "title": "First usage report under Stripe,",
+    "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
   "slug": "paramount",
   "name": "Paramount Skydance",
   "mission": "",
@@ -2312,6 +3408,92 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "physical-intelligence",
+  "name": "Physical Intelligence",
+  "mission": "Physical Intelligence is bringing general-purpose AI into the physical world.",
+  "missionUrl": "https://www.pi.website/",
+  "links": [
+   {
+    "label": "Blog (models, company news)",
+    "url": "https://www.pi.website/blog"
+   },
+   {
+    "label": "Research pages",
+    "url": "https://www.pi.website/research/memory"
+   },
+   {
+    "label": "Open-source code + weights",
+    "url": "https://github.com/Physical-Intelligence/openpi"
+   },
+   {
+    "label": "Pi API (product)",
+    "url": "https://www.pi.website/blog/api-beta"
+   },
+   {
+    "label": "Partner deployments",
+    "url": "https://www.pi.website/blog/partner"
+   },
+   {
+    "label": "Homepage (mission, investors)",
+    "url": "https://www.pi.website/"
+   },
+   {
+    "label": "X / Twitter",
+    "url": "https://x.com/physical_int"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-02-04",
+    "title": "Open-sourced π0 weights and code",
+    "url": "https://www.pi.website/blog/openpi",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-04-22",
+    "title": "π0.5, a model aimed at open-world generalization",
+    "url": "https://www.pi.website/blog/pi05",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-11-17",
+    "title": "π*0.6, \"a VLA that learns from experience\"",
+    "url": "https://www.pi.website/blog/pistar06",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-11",
+    "title": "$600M Series B at about $5.6B, led by CapitalG",
+    "url": "https://www.therobotreport.com/physical-intelligence-raises-600m-advance-robot-foundation-models/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-02-24",
+    "title": "\"The Physical Intelligence Layer\"",
+    "url": "https://www.pi.website/blog/partner",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03-27",
+    "title": "Reported talks to raise about $1B at more than $11B",
+    "url": "https://news.bloomberglaw.com/artificial-intelligence/ai-robotics-lab-in-talks-to-nab-1-billion-at-11-billion-value",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-04-16",
+    "title": "π0.7, \"a steerable model with emergent capabilities\"",
+    "url": "https://www.pi.website/blog/pi07",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-13",
+    "title": "Pi API beta (\"New Frontier Models for Every Robot\")",
+    "url": "https://www.pi.website/blog/api-beta",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
   "slug": "pinterest",
   "name": "Pinterest",
   "mission": "bringing everyone the inspiration to create a life they love",
@@ -2393,6 +3575,199 @@ export const GENERATED: Company[] = [
     "url": "https://www.engadget.com/social-media/pinterest-has-its-own-ai-assistant-now-160000183.html",
     "kind": "coverage",
     "publisher": "Engadget"
+   }
+  ]
+ },
+ {
+  "slug": "ramp",
+  "name": "Ramp",
+  "mission": "Save companies time and money",
+  "missionUrl": "https://ramp.com/blog/ramp-at-60-billion",
+  "links": [
+   {
+    "label": "Engineering blog (Ramp Builders)",
+    "url": "https://builders.ramp.com/"
+   },
+   {
+    "label": "Company blog / news",
+    "url": "https://ramp.com/blog/news"
+   },
+   {
+    "label": "Latest milestone post",
+    "url": "https://ramp.com/blog/ramp-at-60-billion"
+   },
+   {
+    "label": "Leadership change",
+    "url": "https://ramp.com/blog/welcoming-my-co-founder-karim-as-co-ceo-of-ramp"
+   },
+   {
+    "label": "Product launch: Inspect",
+    "url": "https://ramp.com/blog/introducing-inspect"
+   },
+   {
+    "label": "Product launch: Router",
+    "url": "https://ramp.com/blog/router-launch"
+   },
+   {
+    "label": "Developer docs / API",
+    "url": "https://docs.ramp.com"
+   },
+   {
+    "label": "About / values",
+    "url": "https://ramp.com/about-us"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-07",
+    "title": "$500M at $22.5B, led by Iconiq Growth,",
+    "url": "https://finance.yahoo.com/news/ramp-says-hit-1b-annualized-172312880.html",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-09-09",
+    "title": "Announced $1B in annualized revenue",
+    "url": "https://finance.yahoo.com/news/ramp-says-hit-1b-annualized-172312880.html",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-01-12",
+    "title": "Explained why it built its own background coding agent,",
+    "url": "https://builders.ramp.com/post/why-we-built-our-background-agent",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-06-04",
+    "title": "$750M at $44B",
+    "url": "https://techcrunch.com/2026/10/15/ramp-reaches-60b-valuation-as-it-pushes-deeper-into-ai",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-06-25",
+    "title": "Eric Glyman and Karim Atiyeh became co-CEOs; Rahul Sengottuvelu (Applied AI) became CTO",
+    "url": "https://ramp.com/blog/welcoming-my-co-founder-karim-as-co-ceo-of-ramp",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-19",
+    "title": "Launched Ramp Router,",
+    "url": "https://ramp.com/blog/router-launch",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09-15",
+    "title": "Launched in the United Kingdom",
+    "url": "https://ramp.com/blog/uk-launch-en-us",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-15",
+    "title": "$1.85B at $60B, led by Dragoneer with Thrive, Founders Fund, Sands and Avenir",
+    "url": "https://ramp.com/blog/ramp-at-60-billion",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-27",
+    "title": "Opened early access to Inspect,",
+    "url": "https://ramp.com/blog/introducing-inspect",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "replit",
+  "name": "Replit",
+  "mission": "our mission is to make turning an idea into working software as intuitive as drawing a picture or writing a story.",
+  "missionUrl": "https://replit.com/about",
+  "logo": "/logos/replit.svg",
+  "links": [
+   {
+    "label": "Blog (product, engineering, company)",
+    "url": "https://replit.com/blog"
+   },
+   {
+    "label": "Engineering deep dives",
+    "url": "https://replit.com/blog/architecture-behind-secure-agent-work"
+   },
+   {
+    "label": "Funding announcements",
+    "url": "https://replit.com/blog/replit-raises-400-million-dollars"
+   },
+   {
+    "label": "Docs",
+    "url": "https://docs.replit.com"
+   },
+   {
+    "label": "Pricing",
+    "url": "https://replit.com/pricing"
+   },
+   {
+    "label": "Pricing changes",
+    "url": "https://replit.com/blog/effort-based-pricing"
+   },
+   {
+    "label": "About / mission",
+    "url": "https://replit.com/about"
+   },
+   {
+    "label": "Acquisitions",
+    "url": "https://replit.com/blog/replit-acquires-atta"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-06-18",
+    "title": "Effort-based pricing for Replit Agent,",
+    "url": "https://replit.com/blog/effort-based-pricing",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-07-21",
+    "title": "Separate development and production databases,",
+    "url": "https://replit.com/blog/introducing-a-safer-way-to-vibe-code-with-replit-databases",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-09-10",
+    "title": "Agent 3 and a $250M round at $3B",
+    "url": "https://replit.com/blog/introducing-agent-3-our-most-autonomous-agent-yet",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-09-30",
+    "title": "Acquired OpenInt,",
+    "url": "https://replit.com/blog/replit-acquires-openint",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03-11",
+    "title": "$400M at $9B (\"a 3x increase in just six months\") alongside Agent 4",
+    "url": "https://replit.com/blog/replit-raises-400-million-dollars",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-05-21",
+    "title": "Replit Enterprise made self-serve",
+    "url": "https://replit.com/blog/enterprise-self-serve",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-18",
+    "title": "Free Mode,",
+    "url": "https://replit.com/blog/replit-introduces-free-mode",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09-25",
+    "title": "Acquired Atta",
+    "url": "https://replit.com/blog/replit-acquires-atta",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-17",
+    "title": "Replit Missions,",
+    "url": "https://replit.com/blog/introducing-replit-missions",
+    "kind": "decision"
    }
   ]
  },
@@ -2674,6 +4049,96 @@ export const GENERATED: Company[] = [
     "url": "https://www.lennysnewsletter.com/p/shopifys-growth-archie-abrams",
     "kind": "coverage",
     "publisher": "Lenny's Podcast"
+   }
+  ]
+ },
+ {
+  "slug": "sierra",
+  "name": "Sierra",
+  "mission": "Sierra helps businesses build better, more human customer experiences with AI.",
+  "missionUrl": "https://sierra.ai/about",
+  "links": [
+   {
+    "label": "Blog (product, engineering, company news, customer stories in one stream)",
+    "url": "https://sierra.ai/blog"
+   },
+   {
+    "label": "Engineering deep dives",
+    "url": "https://sierra.ai/blog/constellation-of-models"
+   },
+   {
+    "label": "Research / benchmarks",
+    "url": "https://sierra.ai/blog/bench-advancing-agent-benchmarking-to-knowledge-and-voice"
+   },
+   {
+    "label": "Pricing philosophy",
+    "url": "https://sierra.ai/blog/outcome-based-pricing-for-ai-agents"
+   },
+   {
+    "label": "Funding announcements",
+    "url": "https://sierra.ai/blog/series-f-30b"
+   },
+   {
+    "label": "Official revenue disclosure",
+    "url": "https://sierra.ai/blog/our-customers-ambition-is-accelerating-our-growth"
+   },
+   {
+    "label": "Open standard",
+    "url": "https://sierra.ai/blog/releasing-poppy"
+   },
+   {
+    "label": "About",
+    "url": "https://sierra.ai/about"
+   }
+  ],
+  "events": [
+   {
+    "date": "2024-12-10",
+    "title": "Published its outcome-based pricing model,",
+    "url": "https://sierra.ai/blog/outcome-based-pricing-for-ai-agents",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-11-05",
+    "title": "Agent OS 2.0, Agent Studio 2.0 and the Agent Data Platform,",
+    "url": "https://sierra.ai/blog/agent-os-2-0",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-11-21",
+    "title": "$100M ARR, seven quarters after launch",
+    "url": "https://sierra.ai/blog/100m-arr",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-05-04",
+    "title": "$950M at a valuation of over $15B, led by Tiger Global and GV",
+    "url": "https://sierra.ai/blog/better-customer-experiences-built-on-sierra",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03",
+    "title": "Expansion by acquisition",
+    "url": "https://sierra.ai/blog/sierra-acquires-opera-tech-in-japan",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-06",
+    "title": "Personal Agent Protocol, an open standard developed with Meta",
+    "url": "https://sierra.ai/blog/introducing-personal-agent-protocol",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-30",
+    "title": "$400M+ ARR, adding $150M+ in Q3",
+    "url": "https://sierra.ai/blog/our-customers-ambition-is-accelerating-our-growth",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-23",
+    "title": "Raising $1.75B at a $30B valuation, led by Greenoaks and Lightspeed",
+    "url": "https://sierra.ai/blog/series-f-30b",
+    "kind": "decision"
    }
   ]
  },
@@ -2968,6 +4433,194 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "suno",
+  "name": "Suno",
+  "mission": "Suno can bring the joy of musical expression to everyone, everywhere.",
+  "missionUrl": "https://suno.com/about",
+  "logo": "/logos/suno.svg",
+  "links": [
+   {
+    "label": "Blog (product, company, partnerships)",
+    "url": "https://suno.com/blog"
+   },
+   {
+    "label": "About / mission",
+    "url": "https://suno.com/about"
+   },
+   {
+    "label": "Funding announcement (Series D)",
+    "url": "https://suno.com/blog/series-d-announcement"
+   },
+   {
+    "label": "Label partnership (WMG)",
+    "url": "https://suno.com/blog/wmg-partnership"
+   },
+   {
+    "label": "Policy: downloads and Terms of Service",
+    "url": "https://suno.com/blog/suno-updates-tos"
+   },
+   {
+    "label": "Pricing",
+    "url": "https://suno.com/pricing"
+   },
+   {
+    "label": "Model launch (v6)",
+    "url": "https://suno.com/blog/introducing-v6"
+   },
+   {
+    "label": "Help center",
+    "url": "https://help.suno.com"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-06-30",
+    "title": "Acquired WavTool,",
+    "url": "https://suno.com/blog/suno-acquires-wavtool",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-09-25",
+    "title": "Launched Suno Studio,",
+    "url": "https://suno.com/blog/suno-studio",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-11-19",
+    "title": "$250M Series C at $2.45B post-money, led by Menlo Ventures",
+    "url": "https://suno.com/blog/series-c-announcement",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-11-25",
+    "title": "Partnership with Warner Music Group",
+    "url": "https://suno.com/blog/wmg-partnership",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-06-03",
+    "title": "Series D of over $400M at $5.4B post-money, led by Bond Capital",
+    "url": "https://suno.com/blog/series-d-announcement",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-10",
+    "title": "New download limits and Terms of Service,",
+    "url": "https://suno.com/blog/suno-updates-tos",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-12",
+    "title": "Global partnership with BMG,",
+    "url": "https://suno.com/blog/suno-partnership-bmg",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-09-09",
+    "title": "Launched v6,",
+    "url": "https://suno.com/blog/introducing-v6",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
+  "slug": "supabase",
+  "name": "Supabase",
+  "mission": "We're on a mission to build the best developer platform",
+  "missionUrl": "https://supabase.com/careers",
+  "logo": "/logos/supabase.svg",
+  "links": [
+   {
+    "label": "Blog (engineering, product, company)",
+    "url": "https://supabase.com/blog"
+   },
+   {
+    "label": "Changelog",
+    "url": "https://supabase.com/changelog"
+   },
+   {
+    "label": "Funding announcements",
+    "url": "https://supabase.com/blog/supabase-series-f"
+   },
+   {
+    "label": "Docs",
+    "url": "https://supabase.com/docs"
+   },
+   {
+    "label": "Pricing",
+    "url": "https://supabase.com/pricing"
+   },
+   {
+    "label": "Company / metrics page",
+    "url": "https://supabase.com/company"
+   },
+   {
+    "label": "Acquisitions",
+    "url": "https://supabase.com/blog/supabase-is-acquiring-turso"
+   },
+   {
+    "label": "Platform partners offering",
+    "url": "https://supabase.com/blog/introducing-supabase-for-platforms"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-04-04",
+    "title": "Official Supabase MCP server,",
+    "url": "https://supabase.com/blog/mcp-server",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-04-22",
+    "title": "$200M Series D at a reported $2B, led by Accel",
+    "url": "https://techcrunch.com/2025/04/22/vibe-coding-helps-supabase-nab-200m-at-2b-valuation-just-seven-months-after-its-last-raise/",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-06-10",
+    "title": "Announced Multigres, \"Vitess for Postgres\",",
+    "url": "https://supabase.com/blog/multigres-vitess-for-postgres",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-09-29",
+    "title": "Became the backend for Lovable Cloud",
+    "url": "https://supabase.com/blog/lovable-cloud-launch",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-10-03",
+    "title": "$100M Series E at $5B pre-money, led by Accel and Peak XV,",
+    "url": "https://supabase.com/blog/supabase-series-e",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-12-05",
+    "title": "Launched Supabase for Platforms,",
+    "url": "https://supabase.com/blog/introducing-supabase-for-platforms",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-04-14",
+    "title": "Handed the Stripe Sync Engine it built over to Stripe",
+    "url": "https://supabase.com/blog/stripe-sync-engine-transfer",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-06-04",
+    "title": "$500M Series F at $10B pre-money, led by GIC,",
+    "url": "https://supabase.com/blog/supabase-series-f",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-02",
+    "title": "Agreed to acquire Turso,",
+    "url": "https://supabase.com/blog/supabase-is-acquiring-turso",
+    "kind": "decision"
+   }
+  ]
+ },
+ {
   "slug": "uber",
   "name": "Uber",
   "mission": "We reimagine the way the world moves for the better",
@@ -3176,6 +4829,108 @@ export const GENERATED: Company[] = [
   "mission": "",
   "missionUrl": "",
   "links": []
+ },
+ {
+  "slug": "wispr-flow",
+  "name": "Wispr Flow",
+  "mission": "Our mission is to make interacting with your devices as effortless as talking to a close friend.",
+  "missionUrl": "https://wisprflow.ai/about",
+  "links": [
+   {
+    "label": "Blog (product, company, research)",
+    "url": "https://wisprflow.ai/blog"
+   },
+   {
+    "label": "Strategy essay",
+    "url": "https://wisprflow.ai/post/the-master-plan"
+   },
+   {
+    "label": "Research",
+    "url": "https://wisprflow.ai/research/voice-arena"
+   },
+   {
+    "label": "Funding announcements",
+    "url": "https://wisprflow.ai/post/series-b"
+   },
+   {
+    "label": "Pricing",
+    "url": "https://wisprflow.ai/pricing"
+   },
+   {
+    "label": "Lab (research group)",
+    "url": "https://wisprflow.ai/post/wispr-labs"
+   },
+   {
+    "label": "Security / trust",
+    "url": "https://wisprflow.ai/post/new-independent-audit"
+   },
+   {
+    "label": "About (mission)",
+    "url": "https://wisprflow.ai/about"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-06-02",
+    "title": "Flow launched on iPhone",
+    "url": "https://wisprflow.ai/post/flow-on-iphone",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-06-24",
+    "title": "$30M Series A led by Menlo Ventures",
+    "url": "https://wisprflow.ai/post/wispr-raises-series-a",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-08-06",
+    "title": "HIPAA-ready on Growth and Enterprise plans",
+    "url": "https://wisprflow.ai/post/hipaa-is-here",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-11-20",
+    "title": "$25M led by Notable Capital",
+    "url": "https://wisprflow.ai/new-funding",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-12-15",
+    "title": "Acquired Yapify",
+    "url": "https://wisprflow.ai/post/wispr-flow-acquires-yapify",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-02-23",
+    "title": "Flow launched on Android",
+    "url": "https://wisprflow.ai/post/flow-on-android",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-03-27",
+    "title": "Redid its security audit after its compliance vendor (Delve) \"cut corners on verification\"",
+    "url": "https://wisprflow.ai/post/new-independent-audit",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-05",
+    "title": "Wispr Notetaker, its first product beyond dictation",
+    "url": "https://wisprflow.ai/post/wispr-flow-notetaker",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-17",
+    "title": "$280M Series B at a $2B valuation, led by Menlo Ventures and Notable Capital",
+    "url": "https://wisprflow.ai/post/series-b",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-24",
+    "title": "Canto-2, \"our most accurate model yet\"",
+    "url": "https://wisprflow.ai/post/introducing-canto-2",
+    "kind": "decision"
+   }
+  ]
  },
  {
   "slug": "xai",

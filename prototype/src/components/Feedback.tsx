@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Sheet } from './Sheets';
 
-export type FeedbackContext = { screen: string; storyId?: string; slideId?: string; slideIndex?: number; theme?: string };
+/** section: on a company page with a business model, the section in view ("Money map"). */
+export type FeedbackContext = { screen: string; storyId?: string; slideId?: string; slideIndex?: number; theme?: string; section?: string };
 
 const DRAFT_KEY = 'pmds-feedback-draft';
 const readDraft = () => {
@@ -58,7 +59,7 @@ export function FeedbackSheet({ context, onClose }: { context: FeedbackContext; 
     return () => clearTimeout(t);
   }, [state, onClose]);
 
-  const where = context.storyId ? `story slide ${(context.slideIndex ?? 0) + 1}` : context.screen.startsWith('company:') ? `the ${context.screen.slice(8)} page` : context.screen;
+  const where = context.storyId ? `story slide ${(context.slideIndex ?? 0) + 1}` : context.screen.startsWith('company:') ? `the ${context.screen.slice(8)} page${context.section ? `, ${context.section}` : ''}` : context.screen;
   const submit = async () => {
     const v = text.trim();
     if (!v || state === 'sending') return;

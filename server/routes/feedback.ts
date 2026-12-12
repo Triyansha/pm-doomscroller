@@ -16,6 +16,8 @@ const ContextSchema = z
     slideId: z.string().max(80).optional(),
     slideIndex: z.number().int().min(0).max(999).optional(),
     theme: z.string().max(40).optional(),
+    /** Company pages: the business-model section in view ("Money map"). */
+    section: z.string().max(60).optional(),
   })
   .strip();
 const BodySchema = z.object({ text: z.string().trim().min(1).max(MAX_FEEDBACK_CHARS), context: ContextSchema.optional() });

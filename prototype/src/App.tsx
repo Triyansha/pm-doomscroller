@@ -8,6 +8,7 @@ import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, Sub
 import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
+import { sectionInView } from './components/BusinessModel';
 import { fetchNewStories, laneOf, type Lane } from './api';
 import { insertAfterCurrent } from '../../shared/rank';
 import { companyBySlug } from './data/companies';
@@ -17,7 +18,7 @@ import { scrollBehavior } from './motion';
 import type { Story } from './types';
 
 type Overlay =
-  | { k: 'feedback'; from?: string } // from: the company page it was opened on, which stays open under it
+  | { k: 'feedback'; from?: string; section?: string } // from: the company page it was opened on, which stays open under it; section: the part of it in view
   | { k: 'company'; slug: string }
   | { k: 'reader'; story: Story }
   | { k: 'submit' }
@@ -252,7 +253,8 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   // On a company page (owner, 2026-12-12) the note is about that page, not the story behind it.
   const fromCompany = overlay?.k === 'feedback' ? overlay.from : undefined;
   const companySlug = overlay?.k === 'company' ? overlay.slug : fromCompany;
-  const feedbackContext = fromCompany ? { screen: `company:${fromCompany}` } : {
+  const section = overlay?.k === 'feedback' ? overlay.section : undefined;
+  const feedbackContext = fromCompany ? { screen: `company:${fromCompany}`, ...(section ? { section } : {}) } : {
     screen: filter ? `feed:${filter}` : 'feed',
     storyId: activeStory?.id,
     slideId: activeStory && slideIndex !== undefined ? activeStory.slides[slideIndex]?.id : undefined,
@@ -346,7 +348,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
       {/* sits under every sheet (z-index), so the story's own self-check sheet covers it too */}
       <FeedbackButton hidden={!!overlay || welcome} onOpen={() => setOverlay({ k: 'feedback' })} />
       {/* company pages get their own duckling, above the page (owner, 2026-12-12) */}
-      {overlay?.k === 'company' && <FeedbackButton hidden={false} className="fb-fab on-page" onOpen={() => setOverlay({ k: 'feedback', from: overlay.slug })} />}
+      {overlay?.k === 'company' && <FeedbackButton hidden={false} className="fb-fab on-page" onOpen={() => setOverlay({ k: 'feedback', from: overlay.slug, section: sectionInView(document.querySelector<HTMLElement>('.cpage-scroll')) })} />}
 
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => (

@@ -29,6 +29,13 @@ describe('api/feedback', () => {
     expect(row).toMatchObject({ text: 'this chart is confusing', status: 'new', context: { screen: 'feed', storyId: 's1', slideIndex: 3 } });
     expect(row!.context).not.toHaveProperty('secret');
   });
+  it('keeps the section in view of a company page', async () => {
+    const h = makeFeedback({ getDb: () => db, now: () => new Date('2026-12-12T20:00:00Z') });
+    expect((await h.POST(post({ text: 'the map is busy', context: { screen: 'company:amazon', section: 'Money map' } }))).status).toBe(201);
+    const [row] = await db.select().from(feedback);
+    expect(row!.context).toEqual({ screen: 'company:amazon', section: 'Money map' });
+    expect((await h.POST(post({ text: 'x', context: { screen: 'company:amazon', section: 'x'.repeat(61) } }))).status).toBe(400);
+  });
   it('refuses empty, too-long and non-JSON bodies', async () => {
     const h = makeFeedback({ getDb: () => db });
     expect((await h.POST(post({ text: '   ' }))).status).toBe(400);

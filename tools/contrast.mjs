@@ -69,6 +69,15 @@ for (const bn of ['chrome', 'chrome-2']) {
   check('chrome', 'bad', c.bad, bn, bg, 4.5, 'error text');
   check('chrome', 'focus', c.focus, bn, bg, 3, 'focus ring');
 }
+// business-model cards and logo tiles (company pages, round 3)
+for (const bn of ['bm-card', 'bm-tile']) {
+  check('chrome', 'chrome-ink', c['chrome-ink'], bn, c[bn], 4.5, 'text and marks on a business-model card or tile');
+  check('chrome', 'chrome-muted', c['chrome-muted'], bn, c[bn], 4.5, 'secondary text and monograms on a card or tile');
+  check('chrome', 'focus', c.focus, bn, c[bn], 3, 'focus ring on a card');
+}
+check('chrome', 'signal', c.signal, 'bm-card', c['bm-card'], 4.5, 'See N stories on a card');
+check('chrome', 'ok', c.ok, 'bm-card', c['bm-card'], 4.5, 'share up on a card');
+check('chrome', 'bm-bet', c['bm-bet'], 'bm-card', c['bm-card'], 4.5, 'Why we call it a bet');
 check('chrome', '#111', parse('#111'), 'signal', c.signal, 4.5, 'text on solid signal buttons');
 check('chrome', 'chrome', c.chrome, 'chrome-ink', c['chrome-ink'], 4.5, 'toast text');
 check('chrome', 'chrome-ink', c['chrome-ink'], 'chrome', c.chrome, 3, 'cost meter marker');

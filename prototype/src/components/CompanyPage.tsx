@@ -9,10 +9,14 @@ import { Logo } from './Logo';
 import { ReaderSheet } from './Sheets';
 import { normalizeUrl, useStore } from '../store';
 import { useDialog } from '../dialog';
+import { BUSINESS } from '../data/business.generated';
+import { BusinessModel, type StoryLinkProps } from './BusinessModel';
 
 // A company as a map: the company at the top, a timeline spine running down through everything the library
 // holds on it (PRD-v2 C2). Data comes from GET /api/company/:slug/timeline; offline or on an error the page
 // falls back to the bundled events (companies.generated.ts) merged with the stories the feed already has.
+// A company with a business model (library/business/<slug>.json, plan 2026-12-12) opens with it at the top;
+// its "See N stories" links filter this timeline. Without one the page is unchanged.
 
 type Item = {
   kind: TimelineNode['kind'];
@@ -59,6 +63,11 @@ export function CompanyPage({
   onOpenStory: (id: string) => void;
 }) {
   const c = companyBySlug(slug);
+  const model = BUSINESS[slug];
+  // "See N stories" on a business line: the timeline shows only that line's stories
+  const [only, setOnly] = useState<{ ids: Set<string>; label: string; line: string } | null>(null);
+  const storiesRef = useRef<HTMLElement>(null);
+  const jump = useRef(false);
   const ref = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const pinned = useRef(true); // true until the reader scrolls: then the page stops repositioning itself
@@ -72,6 +81,7 @@ export function CompanyPage({
   useEffect(() => {
     let live = true;
     setRemote(null);
+    setOnly(null);
     fetchTimeline(slug).then((n) => live && setRemote(n));
     return () => {
       live = false;
@@ -103,12 +113,13 @@ export function CompanyPage({
     return items;
   }, [remote, stories, storyById, slug, c]);
 
+  const shown = useMemo(() => (only ? all.filter((i) => i.storyId && only.ids.has(i.storyId)) : all), [all, only]);
   const { dated, undated } = useMemo(
     () => ({
-      dated: all.filter((i) => i.date).sort((a, b) => a.date!.localeCompare(b.date!)),
-      undated: all.filter((i) => !i.date),
+      dated: shown.filter((i) => i.date).sort((a, b) => a.date!.localeCompare(b.date!)),
+      undated: shown.filter((i) => !i.date),
     }),
-    [all],
+    [shown],
   );
 
   // Open on the newest node, or back where you were (C2 AC1, AC4). Repeats when the API data replaces the
@@ -118,8 +129,27 @@ export function CompanyPage({
     if (!el || !pinned.current) return;
     const saved = scrollMemo.get(slug);
     if (saved !== undefined) el.scrollTop = saved;
-    else el.querySelector('.sp-row:last-child')?.scrollIntoView?.({ block: 'center' });
-  }, [slug, dated]);
+    else if (!model) el.querySelector('.sp-row:last-child')?.scrollIntoView?.({ block: 'center' }); // a business model opens at the top
+  }, [slug, dated, model]);
+
+  // after "See N stories": bring the filtered timeline into view
+  useEffect(() => {
+    if (!jump.current) return;
+    jump.current = false;
+    storiesRef.current?.scrollIntoView?.({ block: 'start' });
+    storiesRef.current?.focus({ preventScroll: true });
+  }, [only]);
+
+  const storyIds = useMemo(() => new Set(all.flatMap((i) => (i.storyId ? [i.storyId] : []))), [all]);
+  const links: StoryLinkProps = {
+    count: (ids) => ids.filter((id) => storyIds.has(id)).length,
+    onSee: (ids, label, line) => {
+      pinned.current = false;
+      jump.current = true;
+      setOnly({ ids: new Set(ids), label, line });
+    },
+    active: only?.line,
+  };
 
   const counts = {
     story: all.filter((i) => i.kind === 'story').length,
@@ -164,6 +194,24 @@ export function CompanyPage({
         onTouchStart={() => (pinned.current = false)}
         onScroll={(e) => scrollMemo.set(slug, e.currentTarget.scrollTop)}
       >
+        {model && <BusinessModel model={model} links={links} />}
+        {model ? (
+          <section className="cpage-stories" data-sec="Stories" aria-labelledby="cpage-stories-h" ref={storiesRef} tabIndex={-1}>
+            <h2 id="cpage-stories-h">Stories</h2>
+            {primary.length > 0 && <PrimarySources primary={primary} />}
+            <Legend counts={counts} />
+            {only && (
+              <div className="cpage-filter">
+                <span aria-live="polite">
+                  Showing {shown.length} {shown.length === 1 ? 'story' : 'stories'} about {only.label}
+                </span>
+                <button type="button" onClick={() => setOnly(null)}>
+                  Show all
+                </button>
+              </div>
+            )}
+          </section>
+        ) : (
         <div className="cpage-hero">
           <div className="cpage-mark">
             <Logo slug={slug} size={44} />
@@ -179,29 +227,10 @@ export function CompanyPage({
               )}
             </p>
           )}
-          {primary.length > 0 && (
-            <ul className="cpage-sources" aria-label="Primary sources">
-              {primary.map((l) => (
-                <li key={l.url}>
-                  <a className="pill" href={l.url} target="_blank" rel="noreferrer">
-                    {l.label.replace(/\s*\(.*$/, '')} <ArrowSquareOut size={12} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          <ul className="cpage-legend" aria-label="Legend">
-            <li className="lg-story">
-              <Cards size={14} weight="fill" aria-hidden="true" /> {counts.story} stories with slides
-            </li>
-            <li className="lg-decision">
-              <Target size={14} weight="bold" aria-hidden="true" /> {counts.decision} decisions
-            </li>
-            <li className="lg-coverage">
-              <Newspaper size={14} aria-hidden="true" /> {counts.coverage} outside reads
-            </li>
-          </ul>
+          {primary.length > 0 && <PrimarySources primary={primary} />}
+          <Legend counts={counts} />
         </div>
+        )}
 
         <ol className="spine" aria-label="Timeline, oldest first">
           {dated.map((it, i) => {
@@ -235,6 +264,36 @@ export function CompanyPage({
       </div>
       {reading && <ReaderSheet story={asStory(reading)} onClose={() => setReading(null)} />}
     </div>
+  );
+}
+
+function PrimarySources({ primary }: { primary: { label: string; url: string }[] }) {
+  return (
+    <ul className="cpage-sources" aria-label="Primary sources">
+      {primary.map((l) => (
+        <li key={l.url}>
+          <a className="pill" href={l.url} target="_blank" rel="noreferrer">
+            {l.label.replace(/\s*\(.*$/, '')} <ArrowSquareOut size={12} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Legend({ counts }: { counts: { story: number; decision: number; coverage: number } }) {
+  return (
+    <ul className="cpage-legend" aria-label="Legend">
+      <li className="lg-story">
+        <Cards size={14} weight="fill" aria-hidden="true" /> {counts.story} stories with slides
+      </li>
+      <li className="lg-decision">
+        <Target size={14} weight="bold" aria-hidden="true" /> {counts.decision} decisions
+      </li>
+      <li className="lg-coverage">
+        <Newspaper size={14} aria-hidden="true" /> {counts.coverage} outside reads
+      </li>
+    </ul>
   );
 }
 

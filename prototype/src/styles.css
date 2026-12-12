@@ -565,6 +565,7 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 
 /* floating feedback button (owner request 2026-12-09): small, half see-through, bobbing gently
    bottom-left (the story arrows are bottom-right), above the slide footer */
+.fb-fab.on-page { z-index: 19; bottom: calc(16px + env(safe-area-inset-bottom)); } /* above a company page (18) */
 .fb-fab { position: fixed; left: 10px; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 15; /* under sheets (20) and company pages (18) */ width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; font-size: 22px; line-height: 1; background: color-mix(in oklch, var(--paper-2, var(--chrome-2)) 88%, transparent); border: 1px solid var(--rule, var(--chrome-rule)); box-shadow: 0 2px 10px rgb(0 0 0 / 0.16); opacity: 0.85; animation: fb-bob 3.2s ease-in-out infinite; transition: opacity 0.15s, transform 0.15s var(--ease); }
 .fb-fab:hover, .fb-fab:focus-visible { opacity: 1; }
 .fb-fab:active { transform: scale(0.9); }

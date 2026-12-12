@@ -151,3 +151,25 @@ describe('Companies | Blogs filter (owner, 2026-12-12)', () => {
     expect(ids()).toHaveLength(2);
   });
 });
+
+describe('duckling on the company page (owner, 2026-12-12)', () => {
+  it('shows on a company page and saves the note against that company, then returns to it', async () => {
+    const posts: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit = {}) => {
+      if (url === '/api/feedback' && init.method === 'POST') { posts.push(init.body as string); return new Response('{}', { status: 201 }); }
+      throw new TypeError('offline');
+    }));
+    const el = document.body.appendChild(document.createElement('div'));
+    await act(async () => createRoot(el).render(<StoreProvider stories={[alpha]}><App stories={[alpha]} /></StoreProvider>));
+    await act(async () => fireEvent.click(el.querySelector('.company-chip')!));
+    const duck = document.querySelector('.fb-fab.on-page') as HTMLElement;
+    expect(duck).not.toBeNull();
+    await act(async () => fireEvent.click(duck));
+    expect(document.body.textContent).toContain(`the ${alpha.subjects[0]} page`);
+    await act(async () => fireEvent.change(document.querySelector('#fb-text')!, { target: { value: 'Explain the ads line better' } }));
+    await act(async () => fireEvent.submit(document.querySelector('.fb-form')!));
+    await settle();
+    expect(JSON.parse(posts[0]!).context).toEqual({ screen: `company:${alpha.subjects[0]}` });
+    expect(document.querySelector('.cpage')).not.toBeNull(); // the company page stayed open under the sheet
+  });
+});

@@ -17,7 +17,7 @@ import { scrollBehavior } from './motion';
 import type { Story } from './types';
 
 type Overlay =
-  | { k: 'feedback' }
+  | { k: 'feedback'; from?: string } // from: the company page it was opened on, which stays open under it
   | { k: 'company'; slug: string }
   | { k: 'reader'; story: Story }
   | { k: 'submit' }
@@ -249,7 +249,10 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   // Feedback is saved with where the owner was: the story and slide on screen.
   const activeStory = visible.find((x) => x.id === active);
   const slideIndex = activeStory ? s.slidePos[activeStory.id] || 0 : undefined;
-  const feedbackContext = {
+  // On a company page (owner, 2026-12-12) the note is about that page, not the story behind it.
+  const fromCompany = overlay?.k === 'feedback' ? overlay.from : undefined;
+  const companySlug = overlay?.k === 'company' ? overlay.slug : fromCompany;
+  const feedbackContext = fromCompany ? { screen: `company:${fromCompany}` } : {
     screen: filter ? `feed:${filter}` : 'feed',
     storyId: activeStory?.id,
     slideId: activeStory && slideIndex !== undefined ? activeStory.slides[slideIndex]?.id : undefined,
@@ -342,6 +345,8 @@ export default function App({ stories, offline = false, audit = false, stale, ro
 
       {/* sits under every sheet (z-index), so the story's own self-check sheet covers it too */}
       <FeedbackButton hidden={!!overlay || welcome} onOpen={() => setOverlay({ k: 'feedback' })} />
+      {/* company pages get their own duckling, above the page (owner, 2026-12-12) */}
+      {overlay?.k === 'company' && <FeedbackButton hidden={false} className="fb-fab on-page" onOpen={() => setOverlay({ k: 'feedback', from: overlay.slug })} />}
 
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => (
@@ -351,7 +356,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         ))}
       </div>
 
-      {overlay?.k === 'company' && <CompanyPage slug={overlay.slug} stories={allStories} onClose={close} onOpenStory={(id) => openStory(id)} />}
+      {companySlug && <CompanyPage slug={companySlug} stories={allStories} onClose={close} onOpenStory={(id) => openStory(id)} />}
       {overlay?.k === 'reader' && <ReaderSheet story={overlay.story} onClose={close} />}
       {overlay?.k === 'keys' && <ShortcutSheet onClose={close} />}
       {welcome && (
@@ -366,7 +371,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
       {overlay?.k === 'submit' && owner && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
       {overlay?.k === 'cost' && owner && <CostSheet onClose={close} />}
       {overlay?.k === 'testers' && owner && <TestersSheet onClose={close} />}
-      {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={close} />}
+      {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={fromCompany ? () => setOverlay({ k: 'company', slug: fromCompany }) : close} />}
       {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} onOpenCost={owner ? () => setOverlay({ k: 'cost' }) : undefined} onOpenTesters={owner ? () => setOverlay({ k: 'testers' }) : undefined} />}
       {overlay?.k === 'companies' && (
         <CompaniesMenu filter={filter} setFilter={setFilter} onOpen={(slug) => setOverlay({ k: 'company', slug })} onClose={close} />

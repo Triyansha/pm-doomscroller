@@ -37,10 +37,10 @@ export async function sendFeedback(text: string, context: FeedbackContext, f: ty
   }
 }
 
-export function FeedbackButton({ onOpen, hidden }: { onOpen: () => void; hidden: boolean }) {
+export function FeedbackButton({ onOpen, hidden, className = 'fb-fab' }: { onOpen: () => void; hidden: boolean; className?: string }) {
   if (hidden) return null;
   return (
-    <button className="fb-fab" onClick={onOpen} aria-label="Send feedback" title="Send feedback">
+    <button className={className} onClick={onOpen} aria-label="Send feedback" title="Send feedback">
       <span aria-hidden="true">🐣</span>
     </button>
   );
@@ -58,7 +58,7 @@ export function FeedbackSheet({ context, onClose }: { context: FeedbackContext; 
     return () => clearTimeout(t);
   }, [state, onClose]);
 
-  const where = context.storyId ? `story slide ${(context.slideIndex ?? 0) + 1}` : context.screen;
+  const where = context.storyId ? `story slide ${(context.slideIndex ?? 0) + 1}` : context.screen.startsWith('company:') ? `the ${context.screen.slice(8)} page` : context.screen;
   const submit = async () => {
     const v = text.trim();
     if (!v || state === 'sending') return;

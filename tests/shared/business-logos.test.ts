@@ -21,7 +21,7 @@ describe('business logos', () => {
   });
 
   it('the bundle carries the models and the Simple Icons paths they reference, and nothing fetched at runtime', () => {
-    expect(Object.keys(BUSINESS).sort()).toEqual(['amazon', 'exa']);
+    expect(Object.keys(BUSINESS)).toEqual(expect.arrayContaining(['amazon', 'exa']));
     for (const m of Object.values(BUSINESS)) expect(BusinessModelSchema.safeParse(m).success).toBe(true);
     const used = collectLogoSlugs(BUSINESS);
     expect(Object.keys(SI_LOGOS).sort()).toEqual(used);

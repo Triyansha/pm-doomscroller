@@ -1,146 +1,590 @@
 {
   "slug": "exa",
   "name": "Exa",
+  "mono": "Ex",
   "kind": "private",
   "checked": "2026-12-12",
-  "sub": "Checked after the Series D, Dec 2026.",
-  "explainer": "Exa is a search engine for AI, not people. Apps and agents query it through an API and get back ranked web pages and their full text, ready for a model. More than 8,000 companies build on it, Exa says. For a PM, it shows usage pricing when your customer is software.",
-  "how": "Per search, per page fetched and per agent task, with no seats. Big customers prepay credits or sign custom contracts.",
+  "sub": "list prices, Dec 2026",
+  "explainer": "Exa sells web search as an API, built for AI agents and apps rather than people. It runs its own index and charges per request, with higher prices for deeper search. It passed $100M in annualized revenue in Oct 2026. For a PM, it shows how to price for a machine buyer: one index, many tiers.",
+  "how": "Charges per request on prepaid credits, with a price per search depth, plus metered agents and custom enterprise deals.",
   "mix": {
-    "title": "What it sells",
-    "sub": "by list price; revenue split not published",
-    "note": "Exa does not publish revenue by product, so these are not ranked by share. Prices from exa.ai/pricing, read Dec 12, 2026."
+    "title": "How it charges",
+    "sub": "list prices, no revenue split published",
+    "note": "Exa does not publish revenue by product, so there are no shares. Prices are list prices; enterprise deals are custom."
   },
   "rows": [
     {
-      "id": "search-api", "name": "Search API", "mono": "S", "price": { "amount": "$4 to $7", "unit": "per 1k requests" },
-      "text": "Web search built for models: up to 100 ranked results per query. The flagship.",
-      "details": [{ "k": "Charges", "v": "Per request" }, { "k": "Share", "v": "Not published" }],
-      "storyIds": ["exa-pricing", "exa-a16z"], "src": [0]
+      "id": "search",
+      "name": "Search API",
+      "mono": "Se",
+      "price": {
+        "amount": "$4 to $7",
+        "unit": "per 1k requests"
+      },
+      "text": "Real-time web search for AI products, with token-efficient page contents. Lite and Auto tiers on the same index.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per request, prepaid credits; $1 per 1k extra results"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "exa-pricing",
+        "exa-series-c-own-index"
+      ],
+      "src": [
+        0,
+        7
+      ]
     },
     {
-      "id": "contents", "name": "Contents", "mono": "C", "price": { "amount": "$1", "unit": "per 1k pages" },
-      "text": "Full text of web pages, ready to feed into a model.",
-      "details": [{ "k": "Charges", "v": "Per page" }],
-      "storyIds": [], "src": [0]
+      "id": "deep-search",
+      "name": "Deep search",
+      "mono": "Ds",
+      "price": {
+        "amount": "$12 to $15",
+        "unit": "per 1k requests"
+      },
+      "text": "Multi-step search with structured outputs, for harder research tasks. Slower and dearer than Search.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per request, by depth"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "exa-pricing"
+      ],
+      "src": [
+        0,
+        7
+      ]
     },
     {
-      "id": "deep-search", "name": "Deep Search", "mono": "D", "price": { "amount": "$12 to $15", "unit": "per 1k" },
-      "text": "Slower search that reasons over results, for example reconciling conflicting facts.",
-      "details": [{ "k": "Charges", "v": "Per request" }],
-      "storyIds": [], "src": [0]
+      "id": "answer-contents",
+      "name": "Answer and Contents",
+      "mono": "Ac",
+      "price": {
+        "amount": "$1 to $5",
+        "unit": "per 1k pages or requests"
+      },
+      "text": "Page text and summaries, and cited answers, sold on top of search.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Contents $1 per 1k pages; Answer $5 per 1k requests"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        7,
+        9
+      ]
     },
     {
-      "id": "agent", "name": "Agent", "mono": "A", "price": { "amount": "$0.012 to $1", "unit": "per task" },
-      "text": "Runs many searches in parallel to answer a research question. Priced by effort level.",
-      "details": [{ "k": "Charges", "v": "Per task, by effort" }],
-      "storyIds": [], "src": [0]
+      "id": "agent",
+      "name": "Exa Agent",
+      "mono": "Ag",
+      "price": {
+        "amount": "$0.012 to $1.00",
+        "unit": "per request, or $0.10 per unit"
+      },
+      "text": "An agent that runs research tasks end to end, billed by effort level or metered compute.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Fixed effort levels, or metered compute plus $0.005 per search"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "exa-menlo-series-d-agent-search"
+      ],
+      "src": [
+        0,
+        7
+      ]
     },
     {
-      "id": "websets", "name": "Websets", "mono": "W", "price": { "amount": "$0.10", "unit": "per compute unit" },
-      "text": "Builds lists of companies, people or pages that match criteria, plus $5 per 1k searches.",
-      "details": [{ "k": "Charges", "v": "Compute units plus searches" }],
-      "storyIds": [], "src": [0]
+      "id": "websets",
+      "name": "Websets",
+      "mono": "Ws",
+      "price": {
+        "amount": "$0.10",
+        "unit": "per compute unit + $5 per 1k"
+      },
+      "text": "Builds verified datasets of people, companies or pages from plain-language criteria.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage-based, shared credit balance, no required subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "quote"
+      },
+      "text": "Custom contracts for larger buyers: volume discounts, higher limits, zero data retention and SSO.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated, volume discounts"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        9
+      ]
     }
   ],
+  "pricing": {
+    "title": "List prices",
+    "sub": "Dec 2026, prepaid credits",
+    "columns": [
+      "Product",
+      "Price"
+    ],
+    "rows": [
+      [
+        "Search, Lite",
+        "$4 per 1k requests"
+      ],
+      [
+        "Search, Auto",
+        "$7 per 1k requests"
+      ],
+      [
+        "Deep and Deep-Lite",
+        "$12 per 1k requests"
+      ],
+      [
+        "Contents",
+        "$1 per 1k pages"
+      ],
+      [
+        "Answer",
+        "$5 per 1k requests"
+      ],
+      [
+        "Monitors",
+        "$2 per 1k"
+      ],
+      [
+        "Agent",
+        "$0.10 per compute unit + $0.005 per search"
+      ],
+      [
+        "Websets",
+        "$0.10 per compute unit + $5 per 1k searches"
+      ]
+    ],
+    "note": "Each search price includes up to 10 results. Extra results cost $1 per 1k.",
+    "src": [
+      0,
+      7,
+      9
+    ]
+  },
   "numbers": {
     "stats": [
-      { "value": ">$100M ARR", "note": "Per lead investor Menlo, Dec 2026. Not audited", "tag": "investor", "src": [2] },
-      { "value": "$7B valuation", "note": "Series D, $500M, Dec 9, 2026", "tag": "company", "src": [1] },
-      { "value": "8,000 companies", "note": "and 1M+ developers build on Exa, Dec 2026", "tag": "company", "src": [1] }
+      {
+        "value": "$100M+ annualized revenue",
+        "note": "Passed in Oct 2026. Says it grew ~10x a year for three years.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "$7B valuation",
+        "note": "$500M Series D led by Menlo Ventures, Dec 2026.",
+        "tag": "investor",
+        "by": "Fortune report, via press",
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "value": "200k+ teams",
+        "note": "Sending 2 billion requests a month.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      }
     ],
     "full": {
-      "sub": "Revenue over time, funding, who pays",
+      "sub": "revenue, funding and customers",
       "chart": {
         "title": "Annualized revenue",
-        "sub": "log scale, estimates",
-        "label": "Estimated annualized revenue, log scale: about 1.9 million dollars at end of 2024, 10 million in September 2025, 14 million at end of 2025 and 100 million in September 2026, all Sacra estimates; over 100 million in December 2026 per lead investor Menlo.",
+        "sub": "$M",
+        "label": "Annualized revenue rose from ~$1.9M at the end of 2024 to $100M+ by Oct 2026, mostly Sacra estimates, last point from Exa.",
         "points": [
-          { "date": "2024-12", "value": 1.9, "label": "$1.9M", "tag": "estimate", "by": "Sacra", "src": [6] },
-          { "date": "2025-09", "value": 10, "label": "$10M", "tag": "estimate", "by": "Sacra", "src": [6] },
-          { "date": "2025-12", "value": 14, "label": "$14M", "tag": "estimate", "by": "Sacra", "src": [6] },
-          { "date": "2026-09", "value": 100, "label": "$100M", "tag": "estimate", "by": "Sacra", "src": [6] },
-          { "date": "2026-12", "value": 100, "label": ">$100M", "tag": "investor", "by": "Menlo", "floor": true, "src": [2] }
+          {
+            "date": "2024-12",
+            "value": 1.9,
+            "label": "$1.9M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              6
+            ]
+          },
+          {
+            "date": "2025-09",
+            "value": 10,
+            "label": "$10M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              6
+            ]
+          },
+          {
+            "date": "2025-12",
+            "value": 14,
+            "label": "$14M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              6
+            ]
+          },
+          {
+            "date": "2026-10",
+            "value": 100,
+            "label": "$100M+",
+            "tag": "company",
+            "src": [
+              1
+            ]
+          }
         ]
       },
       "groups": [
         {
-          "title": "Funding", "sub": "~$857M raised, Series A to D",
+          "title": "Funding",
+          "sub": "latest rounds",
           "stats": [
-            { "value": "Series D, $500M at $7B", "note": "Dec 9, 2026, led by Menlo Ventures", "tag": "company", "src": [1] },
-            { "value": "Series C, $250M at $2.2B", "note": "May 2026, led by Andreessen Horowitz", "tag": "company", "src": [3, 4] },
-            { "value": "Series B, $85M at $700M", "note": "Sep 2025, led by Benchmark", "tag": "company", "src": [5] },
-            { "value": "Series A, $22M", "note": "Jul 2024, led by Lightspeed. Valuation not published", "tag": "estimate", "by": "Sacra", "src": [6] }
+            {
+              "value": "$500M Series D",
+              "note": "At $7B, led by Menlo Ventures, with TCV, Tiger Global, Evantic and Sapphire.",
+              "tag": "investor",
+              "by": "Fortune report, via press",
+              "src": [
+                4,
+                8
+              ]
+            },
+            {
+              "value": "$250M Series C",
+              "note": "At $2.2B, May 2026, led by a16z.",
+              "tag": "company",
+              "src": [
+                2
+              ]
+            }
           ]
         },
         {
-          "title": "Who pays", "sub": "developers to enterprises",
+          "title": "Who pays",
+          "sub": "as described by Exa",
           "stats": [
-            { "value": "About half the Fortune 100", "note": "Per Menlo Ventures, Dec 2026", "tag": "investor", "src": [2] },
-            { "value": "Cursor, Cognition, HubSpot, Notion", "note": "Also OpenRouter and Monday.com", "tag": "estimate", "by": "Sacra", "src": [6] },
-            { "value": "Headcount", "note": "Not disclosed" }
+            {
+              "value": "AI products and agents",
+              "note": "Teams call the API for search; coding tools and research agents drove growth.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                6
+              ]
+            },
+            {
+              "value": "Enterprise buyers",
+              "note": "Custom plans with zero data retention and SSO.",
+              "tag": "company",
+              "src": [
+                9
+              ]
+            }
           ]
         }
       ]
     }
   },
   "quarter": {
-    "title": "What changed in Q4 2026 so far",
-    "sub": "No earnings: checked for rounds, estimates and pricing",
+    "title": "What changed lately",
+    "sub": "Oct to Dec 2026, private company",
     "items": [
-      { "kind": "fund", "text": "Raised $500M Series D at a $7B valuation, led by Menlo Ventures (Dec 9). 3.2x the May price.", "src": [1, 3] },
-      { "kind": "up", "text": "Passed $100M ARR, says lead investor Menlo. Not audited.", "src": [2] },
-      { "kind": "grow", "text": "8,000 companies and 1M+ developers build on Exa, says Exa. Up from 5,000 and 400,000.", "src": [1, 3] },
-      { "kind": "new", "text": "Exa Decisions, Connect generally available, and Flights and Finance datasets.", "src": [2] }
+      {
+        "kind": "fund",
+        "text": "Exa raised a $500M Series D at a $7B valuation, led by Menlo Ventures. That is roughly triple the $2.2B set seven months earlier.",
+        "src": [
+          4,
+          8
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Exa passed $100M in annualized revenue in Oct 2026, with 2 billion requests a month from 200k+ teams.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Search now starts at $4 per 1k requests on a Lite tier, against $7 on Auto, on the same index.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Websets moved to usage-based pricing: $0.10 per compute unit plus $5 per 1k searches. Older Starter and Pro plans keep per-match prices until a team switches.",
+        "src": [
+          3,
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Agent requests are priced by effort level, from $0.012 to $1.00, or metered with a default cap of $5 or $20 a run.",
+        "src": [
+          7
+        ]
+      }
     ]
   },
   "map": {
-    "sub": "what gets billed on top of a search",
+    "sub": "add-ons and legacy plans, by the line they feed",
     "groups": [
       {
-        "name": "Add-ons to a search", "feeds": ["Search API"],
-        "how": "Smaller endpoints that make each search worth more.",
+        "name": "Search add-ons",
+        "feeds": [
+          "Search API",
+          "Answer and Contents"
+        ],
+        "how": "Extra meters billed on top of a search request.",
         "items": [
-          { "name": "Answer", "what": "Short answer with citations instead of a list of links.", "earn": "$5 per 1k", "mono": "An", "src": [0] },
-          { "name": "Monitors", "what": "Repeats a search on a schedule and reports what is new.", "earn": "$2 per 1k", "mono": "Mo", "src": [0] },
-          { "name": "AI page summaries", "what": "Summary of each result page.", "earn": "$1 per 1k pages", "mono": "Su", "src": [0] }
+          {
+            "name": "Extra results",
+            "what": "Results beyond the first 10 on any search.",
+            "earn": "$1 per 1k results",
+            "mono": "+R",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Page summaries",
+            "what": "AI summaries of page text, added to a search.",
+            "earn": "$1 per 1k pages",
+            "mono": "Su",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Monitors",
+            "what": "Standing searches that watch the web for changes.",
+            "earn": "$2 per 1k",
+            "mono": "Mo",
+            "src": [
+              9
+            ]
+          }
         ]
       },
       {
-        "name": "Data it resells", "feeds": ["Search API"],
-        "how": "Third-party data sold through Exa’s API, billed on top of a search.",
+        "name": "Inside Agent",
+        "feeds": [
+          "Exa Agent"
+        ],
+        "how": "Meters that make up a metered agent run.",
         "items": [
-          { "name": "Connect", "what": "Premium vendor data through one API, for example Fiber.ai.", "earn": "Fiber.ai at $0.02 per credit", "mono": "Cx", "src": [0] },
-          { "name": "Contact enrichment", "what": "Finds work emails and phone numbers for people in results.", "earn": "$0.02 per email, $0.07 per phone", "mono": "CE", "src": [0] }
+          {
+            "name": "Agent compute units",
+            "what": "The compute an agent uses to reason and check results.",
+            "earn": "$0.10 per unit",
+            "mono": "AC",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Contact enrichment",
+            "what": "Finds an email or phone number for a person found by an agent.",
+            "earn": "$0.02 per email, $0.07 per phone",
+            "mono": "@",
+            "src": [
+              7
+            ]
+          }
         ]
       },
       {
-        "name": "Plans", "feeds": [],
-        "how": "How customers pay. The free tier is the way in for developers.",
+        "name": "Plans",
+        "feeds": [
+          "Enterprise",
+          "Search API"
+        ],
+        "how": "How buyers pay: pay as you go, or a larger contract.",
         "items": [
-          { "name": "Starter", "what": "$10 of free credits each month, no card needed.", "earn": "Free", "mono": "St", "src": [0] },
-          { "name": "Growth", "what": "Prepaid credits, billed annually. Price not listed.", "earn": "Prepaid", "mono": "Gr", "src": [0] },
-          { "name": "Enterprise", "what": "Volume discounts, invoiced after use.", "earn": "Custom", "mono": "En", "src": [0] }
+          {
+            "name": "Growth",
+            "what": "Annual prepayment plan for teams that outgrow pay as you go.",
+            "earn": "Annual prepay",
+            "mono": "Gr",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Enterprise",
+            "what": "Custom quote with volume discounts, zero data retention and SSO.",
+            "earn": "Custom",
+            "mono": "En",
+            "src": [
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Legacy Websets plans",
+        "feeds": [
+          "Websets"
+        ],
+        "how": "Older plans kept until a team switches to usage-based billing.",
+        "items": [
+          {
+            "name": "Starter",
+            "what": "Per-match pricing, ~$0.061 a match.",
+            "earn": "Per match",
+            "mono": "St",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Pro",
+            "what": "Per-match pricing, ~$0.045 a match.",
+            "earn": "Per match",
+            "mono": "Pr",
+            "src": [
+              3
+            ]
+          }
         ]
       }
     ]
   },
   "bets": {
-    "sub": "our call",
+    "sub": "our call, none yet reported separately",
     "items": [
-      { "id": "decisions", "name": "Exa Decisions", "mono": "De", "stage": "not published", "text": "Answers narrow questions about web data (does this shop deliver next day?) more cheaply than frontier models. Built on a model from TypeSafe AI.", "why": "Moves Exa from search into answers, against the model labs.", "charges": "Usage-based", "storyIds": [], "src": [2] },
-      { "id": "own-data", "name": "Your own data", "mono": "Yd", "stage": "not published", "text": "Customers bring private data into Exa search results. Launched in June 2026.", "why": "Turns a web index into an enterprise search product.", "charges": "Enterprise", "storyIds": [], "src": [2] },
-      { "id": "library", "name": "Exa Library", "mono": "Li", "stage": "not published", "text": "Curated datasets for agents: 37M+ scheduled flights, 2B+ financial documents, weather, transit, sports, local places.", "why": "Sells data, not just search. The Series D is earmarked partly for more datasets.", "charges": "Usage-based", "storyIds": [], "src": [2] }
+      {
+        "id": "monitors",
+        "name": "Monitors",
+        "mono": "Mo",
+        "stage": "new meter",
+        "text": "Standing searches that watch the web for changes and report back.",
+        "why": "A recurring job, not a one-off query. Exa does not report its revenue.",
+        "charges": "$2 per 1k",
+        "storyIds": [],
+        "src": [
+          9
+        ]
+      },
+      {
+        "id": "enrichment",
+        "name": "Contact enrichment",
+        "mono": "@",
+        "stage": "new meter",
+        "text": "Emails and phone numbers for people an agent finds, with partner data billed on top.",
+        "why": "Moves Exa from search toward sales data, a new buyer. No revenue shown.",
+        "charges": "$0.02 per email, $0.07 per phone",
+        "storyIds": [],
+        "src": [
+          7
+        ]
+      }
     ]
   },
-  "asOf": "From Exa’s pricing page, funding coverage, Sacra estimates and its lead investor. Refreshed Dec 2026 after the Series D. Checked every quarter.",
+  "asOf": "From Exa's pricing docs and revenue post, Sacra estimates and press on the Series D. List prices change often. Revenue is annualized and not audited. Next refresh after new pricing or funding news.",
   "sources": [
-    { "title": "Exa pricing page (read Dec 12, 2026)", "url": "https://exa.ai/pricing" },
-    { "title": "SiliconANGLE, Exa raises $500M Series D (Dec 9, 2026)", "url": "https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/" },
-    { "title": "Unite.AI, Series D, Menlo ARR quote and Fortune 100 share (Dec 2026)", "url": "https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/" },
-    { "title": "SiliconANGLE, Exa raises $250M at $2.2B (May 20, 2026)", "url": "https://siliconangle.com/2026/05/20/exa-labs-raises-250m-2-2b-valuation-ai-search-tools" },
-    { "title": "Exa blog, announcing Series C", "url": "https://exa.ai/blog/announcing-series-c" },
-    { "title": "Bloomberg, Benchmark leads Series B (Sep 3, 2025)", "url": "https://www.bloomberg.com/news/articles/2025-09-03/benchmark-bets-big-on-exa-which-wants-to-be-google-for-the-ai-era" },
-    { "title": "Sacra, Exa revenue estimates, rounds and customers", "url": "https://sacra.com/c/exa/" }
+    {
+      "title": "Exa docs, Pricing (Dec 2026)",
+      "url": "https://exa.ai/docs/admin/pricing"
+    },
+    {
+      "title": "Exa, Exa crosses $100M in annualized revenue (Oct 2026)",
+      "url": "https://exa.ai/blog/100m-run-rate"
+    },
+    {
+      "title": "Exa on X, Series C announcement (May 20, 2026)",
+      "url": "https://x.com/ExaAILabs/status/2057132080317042697"
+    },
+    {
+      "title": "Exa docs, Websets pricing (2026)",
+      "url": "https://exa.ai/docs/websets/pricing"
+    },
+    {
+      "title": "AI Weekly, Exa hits $7B valuation with $500M Series D (Dec 2026)",
+      "url": "https://aiweekly.co/alerts/exa-hits-7b-valuation-with-500m-series-d-for-agent-search"
+    },
+    {
+      "title": "Menlo Ventures, Search is different in the AI era: our investment in Exa (Dec 2026)",
+      "url": "https://menlovc.com/perspective/search-is-different-in-the-ai-era-our-investment-in-exa/"
+    },
+    {
+      "title": "Sacra, Exa revenue, valuation and funding (2026)",
+      "url": "https://sacra.com/c/exa/"
+    },
+    {
+      "title": "Reachkit, Exa pricing and review (2026)",
+      "url": "https://reachkit.ai/directory/tools/exa"
+    },
+    {
+      "title": "Dataconomy, Exa raises $500 million at $7 billion valuation (Dec 9, 2026)",
+      "url": "https://dataconomy.com/2026/12/09/exa-raises-500-million-at-7-billion-valuation-for-ai-agent/"
+    },
+    {
+      "title": "Crustdata, Exa pricing and review (2026)",
+      "url": "https://crustdata.com/reviews/exa"
+    }
   ]
 }

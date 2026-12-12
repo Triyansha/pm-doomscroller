@@ -71,3 +71,11 @@ describe('applyRequizSafe', () => {
     expect(newErrors(base, story)).toEqual([]);
   });
 });
+
+describe('requiz never stacks a second final round', () => {
+  it('adds no final round to a story that already ends in callits', () => {
+    const once = applyRequiz(base, { quizzes: [], finalRound: [{ id: 'final-1', ...q('Final round') }], lines: [] });
+    expect(finalRoundSize(once)).toBe(0);
+    expect(applyRequiz(once, { quizzes: [], finalRound: [{ id: 'f2', ...q('again') }], lines: [] }).slides).toHaveLength(once.slides.length);
+  });
+});

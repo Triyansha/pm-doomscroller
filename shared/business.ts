@@ -34,7 +34,7 @@ export const RowSchema = z.object({
   /** Approximate share of revenue, public companies. */
   share: z.number().min(0).max(100).optional(),
   /** List price, private companies (revenue split not published). */
-  price: z.object({ amount: z.string().min(1).max(24), unit: z.string().min(1).max(32) }).optional(),
+  price: z.object({ amount: z.string().min(1).max(32), unit: z.string().min(1).max(40) }).optional(),
   /** One line on what the business is. */
   text: z.string().min(1).max(220),
   details: z.array(DetailSchema).max(6).default([]),
@@ -185,7 +185,8 @@ export const BusinessModelSchema = BusinessModelBase.superRefine((m, ctx) => {
   if (words(m.explainer) > EXPLAINER_MAX_WORDS) issue(['explainer'], `explainer is ${words(m.explainer)} words, at most ${EXPLAINER_MAX_WORDS}`);
   m.rows.forEach((r, i) => {
     cite(['rows', i], r.src, true, `row "${r.name}"`);
-    if (m.kind === 'public' && r.share === undefined) issue(['rows', i, 'share'], `row "${r.name}" of a public company needs a share`);
+    // A public company that reports no split (e.g. Figma, one segment) lists its products by price, like a private one.
+    if (m.kind === 'public' && !byPrice(m) && r.share === undefined) issue(['rows', i, 'share'], `row "${r.name}" needs a share (give every row a share, or none and list them by price)`);
     if (m.kind === 'private' && r.share !== undefined) issue(['rows', i, 'share'], `row "${r.name}": a private company publishes no shares`);
   });
   const total = m.rows.reduce((a, r) => a + (r.share ?? 0), 0);
@@ -220,8 +221,13 @@ export type BusinessMapGroup = z.infer<typeof MapGroupSchema>;
 export const FIRST_SCREEN_SHARE = 5;
 export const FIRST_SCREEN_MAX = 4;
 export const FIRST_SCREEN_PRIVATE = 3;
+/** Rows listed by price, not share: every private company, and a public one that reports no split. */
+export function byPrice(m: Pick<BusinessModel, 'kind' | 'rows'>): boolean {
+  return m.kind === 'private' || m.rows.every((r) => r.share === undefined);
+}
+
 export function splitRows(m: Pick<BusinessModel, 'kind' | 'rows'>): { top: BusinessRow[]; rest: BusinessRow[] } {
-  if (m.kind === 'private') {
+  if (byPrice(m)) {
     const live = m.rows.filter((r) => r.state?.kind !== 'shut');
     const top = live.slice(0, FIRST_SCREEN_PRIVATE);
     return { top, rest: m.rows.filter((r) => !top.includes(r)) };

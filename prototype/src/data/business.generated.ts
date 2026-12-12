@@ -38,7 +38,10 @@ export const BUSINESS: Record<string, BusinessModel> = {
       "v": "Core"
      }
     ],
-    "storyIds": [],
+    "storyIds": [
+     "amazon-alexa-for-shopping",
+     "agent-commerce"
+    ],
     "src": [
      0,
      2
@@ -86,7 +89,11 @@ export const BUSINESS: Record<string, BusinessModel> = {
       "v": "Core"
      }
     ],
-    "storyIds": [],
+    "storyIds": [
+     "amazon-trainium-native-pytorch",
+     "trainium3-cost-per-token",
+     "amazon-annapurna-merchant-silicon"
+    ],
     "src": [
      0,
      1,
@@ -136,7 +143,9 @@ export const BUSINESS: Record<string, BusinessModel> = {
       "v": "Core"
      }
     ],
-    "storyIds": [],
+    "storyIds": [
+     "alexa-plus-prime-bundle"
+    ],
     "src": [
      0,
      4
@@ -678,7 +687,9 @@ export const BUSINESS: Record<string, BusinessModel> = {
      "text": "The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.",
      "why": "Its job is to make the device business pay, which is not yet shown.",
      "charges": "Bundled in Prime, or $19.99 a month",
-     "storyIds": [],
+     "storyIds": [
+      "alexa-plus-prime-bundle"
+     ],
      "src": [
       4,
       5
@@ -775,146 +786,246 @@ export const BUSINESS: Record<string, BusinessModel> = {
  "exa": {
   "slug": "exa",
   "name": "Exa",
+  "mono": "Ex",
   "kind": "private",
   "checked": "2026-12-12",
-  "sub": "Checked after the Series D, Dec 2026.",
-  "explainer": "Exa is a search engine for AI, not people. Apps and agents query it through an API and get back ranked web pages and their full text, ready for a model. More than 8,000 companies build on it, Exa says. For a PM, it shows usage pricing when your customer is software.",
-  "how": "Per search, per page fetched and per agent task, with no seats. Big customers prepay credits or sign custom contracts.",
+  "sub": "list prices, Dec 2026",
+  "explainer": "Exa sells web search as an API, built for AI agents and apps rather than people. It runs its own index and charges per request, with higher prices for deeper search. It passed $100M in annualized revenue in Oct 2026. For a PM, it shows how to price for a machine buyer: one index, many tiers.",
+  "how": "Charges per request on prepaid credits, with a price per search depth, plus metered agents and custom enterprise deals.",
   "mix": {
-   "title": "What it sells",
-   "sub": "by list price; revenue split not published",
-   "note": "Exa does not publish revenue by product, so these are not ranked by share. Prices from exa.ai/pricing, read Dec 12, 2026."
+   "title": "How it charges",
+   "sub": "list prices, no revenue split published",
+   "note": "Exa does not publish revenue by product, so there are no shares. Prices are list prices; enterprise deals are custom."
   },
   "rows": [
    {
-    "id": "search-api",
+    "id": "search",
     "name": "Search API",
-    "mono": "S",
+    "mono": "Se",
     "price": {
      "amount": "$4 to $7",
      "unit": "per 1k requests"
     },
-    "text": "Web search built for models: up to 100 ranked results per query. The flagship.",
+    "text": "Real-time web search for AI products, with token-efficient page contents. Lite and Auto tiers on the same index.",
     "details": [
      {
       "k": "Charges",
-      "v": "Per request"
+      "v": "Per request, prepaid credits; $1 per 1k extra results"
      },
      {
-      "k": "Share",
-      "v": "Not published"
+      "k": "Stage",
+      "v": "Core"
      }
     ],
     "storyIds": [
      "exa-pricing",
-     "exa-a16z"
+     "exa-series-c-own-index"
     ],
     "src": [
-     0
-    ]
-   },
-   {
-    "id": "contents",
-    "name": "Contents",
-    "mono": "C",
-    "price": {
-     "amount": "$1",
-     "unit": "per 1k pages"
-    },
-    "text": "Full text of web pages, ready to feed into a model.",
-    "details": [
-     {
-      "k": "Charges",
-      "v": "Per page"
-     }
-    ],
-    "storyIds": [],
-    "src": [
-     0
+     0,
+     7
     ]
    },
    {
     "id": "deep-search",
-    "name": "Deep Search",
-    "mono": "D",
+    "name": "Deep search",
+    "mono": "Ds",
     "price": {
      "amount": "$12 to $15",
-     "unit": "per 1k"
+     "unit": "per 1k requests"
     },
-    "text": "Slower search that reasons over results, for example reconciling conflicting facts.",
+    "text": "Multi-step search with structured outputs, for harder research tasks. Slower and dearer than Search.",
     "details": [
      {
       "k": "Charges",
-      "v": "Per request"
+      "v": "Per request, by depth"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "exa-pricing"
+    ],
+    "src": [
+     0,
+     7
+    ]
+   },
+   {
+    "id": "answer-contents",
+    "name": "Answer and Contents",
+    "mono": "Ac",
+    "price": {
+     "amount": "$1 to $5",
+     "unit": "per 1k pages or requests"
+    },
+    "text": "Page text and summaries, and cited answers, sold on top of search.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Contents $1 per 1k pages; Answer $5 per 1k requests"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
      }
     ],
     "storyIds": [],
     "src": [
-     0
+     7,
+     9
     ]
    },
    {
     "id": "agent",
-    "name": "Agent",
-    "mono": "A",
+    "name": "Exa Agent",
+    "mono": "Ag",
     "price": {
-     "amount": "$0.012 to $1",
-     "unit": "per task"
+     "amount": "$0.012 to $1.00",
+     "unit": "per request, or $0.10 per unit"
     },
-    "text": "Runs many searches in parallel to answer a research question. Priced by effort level.",
+    "text": "An agent that runs research tasks end to end, billed by effort level or metered compute.",
     "details": [
      {
       "k": "Charges",
-      "v": "Per task, by effort"
+      "v": "Fixed effort levels, or metered compute plus $0.005 per search"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
      }
     ],
-    "storyIds": [],
+    "storyIds": [
+     "exa-menlo-series-d-agent-search"
+    ],
     "src": [
-     0
+     0,
+     7
     ]
    },
    {
     "id": "websets",
     "name": "Websets",
-    "mono": "W",
+    "mono": "Ws",
     "price": {
      "amount": "$0.10",
-     "unit": "per compute unit"
+     "unit": "per compute unit + $5 per 1k"
     },
-    "text": "Builds lists of companies, people or pages that match criteria, plus $5 per 1k searches.",
+    "text": "Builds verified datasets of people, companies or pages from plain-language criteria.",
     "details": [
      {
       "k": "Charges",
-      "v": "Compute units plus searches"
+      "v": "Usage-based, shared credit balance, no required subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
      }
     ],
     "storyIds": [],
     "src": [
+     3,
      0
+    ]
+   },
+   {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "mono": "En",
+    "price": {
+     "amount": "Custom",
+     "unit": "quote"
+    },
+    "text": "Custom contracts for larger buyers: volume discounts, higher limits, zero data retention and SSO.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Negotiated, volume discounts"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     9
     ]
    }
   ],
+  "pricing": {
+   "title": "List prices",
+   "sub": "Dec 2026, prepaid credits",
+   "columns": [
+    "Product",
+    "Price"
+   ],
+   "rows": [
+    [
+     "Search, Lite",
+     "$4 per 1k requests"
+    ],
+    [
+     "Search, Auto",
+     "$7 per 1k requests"
+    ],
+    [
+     "Deep and Deep-Lite",
+     "$12 per 1k requests"
+    ],
+    [
+     "Contents",
+     "$1 per 1k pages"
+    ],
+    [
+     "Answer",
+     "$5 per 1k requests"
+    ],
+    [
+     "Monitors",
+     "$2 per 1k"
+    ],
+    [
+     "Agent",
+     "$0.10 per compute unit + $0.005 per search"
+    ],
+    [
+     "Websets",
+     "$0.10 per compute unit + $5 per 1k searches"
+    ]
+   ],
+   "note": "Each search price includes up to 10 results. Extra results cost $1 per 1k.",
+   "src": [
+    0,
+    7,
+    9
+   ]
+  },
   "numbers": {
    "stats": [
     {
-     "value": ">$100M ARR",
-     "note": "Per lead investor Menlo, Dec 2026. Not audited",
-     "tag": "investor",
-     "src": [
-      2
-     ]
-    },
-    {
-     "value": "$7B valuation",
-     "note": "Series D, $500M, Dec 9, 2026",
+     "value": "$100M+ annualized revenue",
+     "note": "Passed in Oct 2026. Says it grew ~10x a year for three years.",
      "tag": "company",
      "src": [
       1
      ]
     },
     {
-     "value": "8,000 companies",
-     "note": "and 1M+ developers build on Exa, Dec 2026",
+     "value": "$7B valuation",
+     "note": "$500M Series D led by Menlo Ventures, Dec 2026.",
+     "tag": "investor",
+     "by": "Fortune report, via press",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "value": "200k+ teams",
+     "note": "Sending 2 billion requests a month.",
      "tag": "company",
      "src": [
       1
@@ -922,11 +1033,11 @@ export const BUSINESS: Record<string, BusinessModel> = {
     }
    ],
    "full": {
-    "sub": "Revenue over time, funding, who pays",
+    "sub": "revenue, funding and customers",
     "chart": {
      "title": "Annualized revenue",
-     "sub": "log scale, estimates",
-     "label": "Estimated annualized revenue, log scale: about 1.9 million dollars at end of 2024, 10 million in September 2025, 14 million at end of 2025 and 100 million in September 2026, all Sacra estimates; over 100 million in December 2026 per lead investor Menlo.",
+     "sub": "$M",
+     "label": "Annualized revenue rose from ~$1.9M at the end of 2024 to $100M+ by Oct 2026, mostly Sacra estimates, last point from Exa.",
      "points": [
       {
        "date": "2024-12",
@@ -959,24 +1070,12 @@ export const BUSINESS: Record<string, BusinessModel> = {
        ]
       },
       {
-       "date": "2026-09",
+       "date": "2026-10",
        "value": 100,
-       "label": "$100M",
-       "tag": "estimate",
-       "by": "Sacra",
+       "label": "$100M+",
+       "tag": "company",
        "src": [
-        6
-       ]
-      },
-      {
-       "date": "2026-12",
-       "value": 100,
-       "label": ">$100M",
-       "tag": "investor",
-       "by": "Menlo",
-       "floor": true,
-       "src": [
-        2
+        1
        ]
       }
      ]
@@ -984,59 +1083,35 @@ export const BUSINESS: Record<string, BusinessModel> = {
     "groups": [
      {
       "title": "Funding",
-      "sub": "~$857M raised, Series A to D",
+      "sub": "latest rounds",
       "stats": [
        {
-        "value": "Series D, $500M at $7B",
-        "note": "Dec 9, 2026, led by Menlo Ventures",
-        "tag": "company",
+        "value": "$500M Series D",
+        "note": "At $7B, led by Menlo Ventures, with TCV, Tiger Global, Evantic and Sapphire.",
+        "tag": "investor",
+        "by": "Fortune report, via press",
         "src": [
-         1
+         4,
+         8
         ]
        },
        {
-        "value": "Series C, $250M at $2.2B",
-        "note": "May 2026, led by Andreessen Horowitz",
+        "value": "$250M Series C",
+        "note": "At $2.2B, May 2026, led by a16z.",
         "tag": "company",
         "src": [
-         3,
-         4
-        ]
-       },
-       {
-        "value": "Series B, $85M at $700M",
-        "note": "Sep 2025, led by Benchmark",
-        "tag": "company",
-        "src": [
-         5
-        ]
-       },
-       {
-        "value": "Series A, $22M",
-        "note": "Jul 2024, led by Lightspeed. Valuation not published",
-        "tag": "estimate",
-        "by": "Sacra",
-        "src": [
-         6
+         2
         ]
        }
       ]
      },
      {
       "title": "Who pays",
-      "sub": "developers to enterprises",
+      "sub": "as described by Exa",
       "stats": [
        {
-        "value": "About half the Fortune 100",
-        "note": "Per Menlo Ventures, Dec 2026",
-        "tag": "investor",
-        "src": [
-         2
-        ]
-       },
-       {
-        "value": "Cursor, Cognition, HubSpot, Notion",
-        "note": "Also OpenRouter and Monday.com",
+        "value": "AI products and agents",
+        "note": "Teams call the API for search; coding tools and research agents drove growth.",
         "tag": "estimate",
         "by": "Sacra",
         "src": [
@@ -1044,9 +1119,12 @@ export const BUSINESS: Record<string, BusinessModel> = {
         ]
        },
        {
-        "value": "Headcount",
-        "note": "Not disclosed",
-        "src": []
+        "value": "Enterprise buyers",
+        "note": "Custom plans with zero data retention and SSO.",
+        "tag": "company",
+        "src": [
+         9
+        ]
        }
       ]
      }
@@ -1054,135 +1132,494 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   },
   "quarter": {
-   "title": "What changed in Q4 2026 so far",
-   "sub": "No earnings: checked for rounds, estimates and pricing",
+   "title": "What changed lately",
+   "sub": "Oct to Dec 2026, private company",
    "items": [
     {
      "kind": "fund",
-     "text": "Raised $500M Series D at a $7B valuation, led by Menlo Ventures (Dec 9). 3.2x the May price.",
+     "text": "Exa raised a $500M Series D at a $7B valuation, led by Menlo Ventures. That is roughly triple the $2.2B set seven months earlier.",
      "src": [
-      1,
-      3
-     ]
-    },
-    {
-     "kind": "up",
-     "text": "Passed $100M ARR, says lead investor Menlo. Not audited.",
-     "src": [
-      2
+      4,
+      8
      ]
     },
     {
      "kind": "grow",
-     "text": "8,000 companies and 1M+ developers build on Exa, says Exa. Up from 5,000 and 400,000.",
+     "text": "Exa passed $100M in annualized revenue in Oct 2026, with 2 billion requests a month from 200k+ teams.",
      "src": [
-      1,
-      3
+      1
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Search now starts at $4 per 1k requests on a Lite tier, against $7 on Auto, on the same index.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Websets moved to usage-based pricing: $0.10 per compute unit plus $5 per 1k searches. Older Starter and Pro plans keep per-match prices until a team switches.",
+     "src": [
+      3,
+      0
      ]
     },
     {
      "kind": "new",
-     "text": "Exa Decisions, Connect generally available, and Flights and Finance datasets.",
+     "text": "Agent requests are priced by effort level, from $0.012 to $1.00, or metered with a default cap of $5 or $20 a run.",
      "src": [
-      2
+      7
      ]
     }
    ]
   },
   "map": {
-   "sub": "what gets billed on top of a search",
+   "sub": "add-ons and legacy plans, by the line they feed",
    "groups": [
     {
-     "name": "Add-ons to a search",
+     "name": "Search add-ons",
      "feeds": [
-      "Search API"
+      "Search API",
+      "Answer and Contents"
      ],
-     "how": "Smaller endpoints that make each search worth more.",
+     "how": "Extra meters billed on top of a search request.",
      "items": [
       {
-       "name": "Answer",
-       "what": "Short answer with citations instead of a list of links.",
-       "earn": "$5 per 1k",
-       "mono": "An",
+       "name": "Extra results",
+       "what": "Results beyond the first 10 on any search.",
+       "earn": "$1 per 1k results",
+       "mono": "+R",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Page summaries",
+       "what": "AI summaries of page text, added to a search.",
+       "earn": "$1 per 1k pages",
+       "mono": "Su",
        "src": [
         0
        ]
       },
       {
        "name": "Monitors",
-       "what": "Repeats a search on a schedule and reports what is new.",
+       "what": "Standing searches that watch the web for changes.",
        "earn": "$2 per 1k",
        "mono": "Mo",
        "src": [
-        0
-       ]
-      },
-      {
-       "name": "AI page summaries",
-       "what": "Summary of each result page.",
-       "earn": "$1 per 1k pages",
-       "mono": "Su",
-       "src": [
-        0
+        9
        ]
       }
      ]
     },
     {
-     "name": "Data it resells",
+     "name": "Inside Agent",
      "feeds": [
-      "Search API"
+      "Exa Agent"
      ],
-     "how": "Third-party data sold through Exa’s API, billed on top of a search.",
+     "how": "Meters that make up a metered agent run.",
      "items": [
       {
-       "name": "Connect",
-       "what": "Premium vendor data through one API, for example Fiber.ai.",
-       "earn": "Fiber.ai at $0.02 per credit",
-       "mono": "Cx",
+       "name": "Agent compute units",
+       "what": "The compute an agent uses to reason and check results.",
+       "earn": "$0.10 per unit",
+       "mono": "AC",
        "src": [
-        0
+        7
        ]
       },
       {
        "name": "Contact enrichment",
-       "what": "Finds work emails and phone numbers for people in results.",
+       "what": "Finds an email or phone number for a person found by an agent.",
        "earn": "$0.02 per email, $0.07 per phone",
-       "mono": "CE",
+       "mono": "@",
        "src": [
-        0
+        7
        ]
       }
      ]
     },
     {
      "name": "Plans",
-     "feeds": [],
-     "how": "How customers pay. The free tier is the way in for developers.",
+     "feeds": [
+      "Enterprise",
+      "Search API"
+     ],
+     "how": "How buyers pay: pay as you go, or a larger contract.",
      "items": [
       {
-       "name": "Starter",
-       "what": "$10 of free credits each month, no card needed.",
-       "earn": "Free",
-       "mono": "St",
-       "src": [
-        0
-       ]
-      },
-      {
        "name": "Growth",
-       "what": "Prepaid credits, billed annually. Price not listed.",
-       "earn": "Prepaid",
+       "what": "Annual prepayment plan for teams that outgrow pay as you go.",
+       "earn": "Annual prepay",
        "mono": "Gr",
        "src": [
-        0
+        7
        ]
       },
       {
        "name": "Enterprise",
-       "what": "Volume discounts, invoiced after use.",
+       "what": "Custom quote with volume discounts, zero data retention and SSO.",
        "earn": "Custom",
        "mono": "En",
+       "src": [
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Legacy Websets plans",
+     "feeds": [
+      "Websets"
+     ],
+     "how": "Older plans kept until a team switches to usage-based billing.",
+     "items": [
+      {
+       "name": "Starter",
+       "what": "Per-match pricing, ~$0.061 a match.",
+       "earn": "Per match",
+       "mono": "St",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Pro",
+       "what": "Per-match pricing, ~$0.045 a match.",
+       "earn": "Per match",
+       "mono": "Pr",
+       "src": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, none yet reported separately",
+   "items": [
+    {
+     "id": "monitors",
+     "name": "Monitors",
+     "mono": "Mo",
+     "stage": "new meter",
+     "text": "Standing searches that watch the web for changes and report back.",
+     "why": "A recurring job, not a one-off query. Exa does not report its revenue.",
+     "charges": "$2 per 1k",
+     "storyIds": [],
+     "src": [
+      9
+     ]
+    },
+    {
+     "id": "enrichment",
+     "name": "Contact enrichment",
+     "mono": "@",
+     "stage": "new meter",
+     "text": "Emails and phone numbers for people an agent finds, with partner data billed on top.",
+     "why": "Moves Exa from search toward sales data, a new buyer. No revenue shown.",
+     "charges": "$0.02 per email, $0.07 per phone",
+     "storyIds": [],
+     "src": [
+      7
+     ]
+    }
+   ]
+  },
+  "asOf": "From Exa's pricing docs and revenue post, Sacra estimates and press on the Series D. List prices change often. Revenue is annualized and not audited. Next refresh after new pricing or funding news.",
+  "sources": [
+   {
+    "title": "Exa docs, Pricing (Dec 2026)",
+    "url": "https://exa.ai/docs/admin/pricing"
+   },
+   {
+    "title": "Exa, Exa crosses $100M in annualized revenue (Oct 2026)",
+    "url": "https://exa.ai/blog/100m-run-rate"
+   },
+   {
+    "title": "Exa on X, Series C announcement (May 20, 2026)",
+    "url": "https://x.com/ExaAILabs/status/2057132080317042697"
+   },
+   {
+    "title": "Exa docs, Websets pricing (2026)",
+    "url": "https://exa.ai/docs/websets/pricing"
+   },
+   {
+    "title": "AI Weekly, Exa hits $7B valuation with $500M Series D (Dec 2026)",
+    "url": "https://aiweekly.co/alerts/exa-hits-7b-valuation-with-500m-series-d-for-agent-search"
+   },
+   {
+    "title": "Menlo Ventures, Search is different in the AI era: our investment in Exa (Dec 2026)",
+    "url": "https://menlovc.com/perspective/search-is-different-in-the-ai-era-our-investment-in-exa/"
+   },
+   {
+    "title": "Sacra, Exa revenue, valuation and funding (2026)",
+    "url": "https://sacra.com/c/exa/"
+   },
+   {
+    "title": "Reachkit, Exa pricing and review (2026)",
+    "url": "https://reachkit.ai/directory/tools/exa"
+   },
+   {
+    "title": "Dataconomy, Exa raises $500 million at $7 billion valuation (Dec 9, 2026)",
+    "url": "https://dataconomy.com/2026/12/09/exa-raises-500-million-at-7-billion-valuation-for-ai-agent/"
+   },
+   {
+    "title": "Crustdata, Exa pricing and review (2026)",
+    "url": "https://crustdata.com/reviews/exa"
+   }
+  ]
+ },
+ "figma": {
+  "slug": "figma",
+  "name": "Figma",
+  "logo": "si:figma",
+  "kind": "public",
+  "checked": "2026-12-12",
+  "sub": "Quarter to Sep 30, reported Nov 4",
+  "explainer": "Figma sells collaborative design software to product teams, charged per seat each month. Now it also meters AI use through credits. Revenue was $1.056B in FY2025, up 41%, and Q3 2026 grew 43%. For a PM, it is a live case of adding usage pricing on top of a seat business, while spending margin to get AI adopted.",
+  "how": "Charges per seat by role (Full, Dev, Collab), then sells extra AI credits once a seat's monthly allowance runs out.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "how Figma charges, FY2025 revenue $1.056B",
+   "note": "Figma does not report revenue by product. Rows below are how it charges. By billing address, ~47% of FY2025 revenue was US and ~53% international."
+  },
+  "rows": [
+   {
+    "id": "full-seats",
+    "name": "Full seats",
+    "mono": "Fu",
+    "text": "Designers and builders who edit in Figma Design, FigJam, Slides and Make. The core of the business.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per seat per month: $16 Professional, $55 Organization, $90 Enterprise"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Revenue up 43% to $391.4M, led by seat expansion",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "figma-prototypes-prds",
+     "figma-design-systems-roi",
+     "figma-materializer-instances",
+     "figma-3d-launch-video",
+     "figma-figcache-build",
+     "figma-pgkeeper-bouncer"
+    ],
+    "src": [
+     0,
+     6
+    ]
+   },
+   {
+    "id": "dev-collab-seats",
+    "name": "Dev and Collab seats",
+    "mono": "Dv",
+    "text": "Cheaper seats for developers who inspect designs and for people who comment and review.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per seat per month: Dev $12 to $35, Collab $3 to $5"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "figma-code-connect-mcp",
+     "coinbase-code-connect-agents"
+    ],
+    "src": [
+     6
+    ]
+   },
+   {
+    "id": "ai-credits",
+    "name": "AI credits",
+    "mono": "AI",
+    "text": "Monthly credits come with each seat. Teams buy more when they run out, to use Make, the agent and other AI tools.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Add-on packs: 5,000 credits for $150 pay-as-you-go or $120 a month"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Non-GAAP gross margin 82%, with AI inference costs rising",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "figma-ai-credits",
+     "figma-editing-model"
+    ],
+    "src": [
+     5,
+     6,
+     0
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "$391.4M",
+     "note": "Q3 2026 revenue, up 43%",
+     "tag": "filing",
+     "src": [
+      0
+     ]
+    },
+    {
+     "value": "131%",
+     "note": "Net dollar retention, Sep 30, 2026",
+     "tag": "filing",
+     "src": [
+      1
+     ]
+    },
+    {
+     "value": "1,717",
+     "note": "Paid customers above $100k ARR, from 1,262",
+     "tag": "filing",
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Nov 4",
+   "items": [
+    {
+     "kind": "up",
+     "text": "Revenue grew 43% to $391.4M, led by seat expansion.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Net dollar retention reached 131%, and customers above $100k ARR rose to 1,717 from 1,262.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Non-GAAP gross margin was 82% as AI inference costs rose.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Figma agent became generally available on Oct 6, 2026, and Figma bought Payload for Make.",
+     "src": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "Products and AI tools, by the line they feed",
+   "groups": [
+    {
+     "name": "Seat products",
+     "feeds": [
+      "Full seats",
+      "Dev and Collab seats"
+     ],
+     "how": "Tools sold inside the seat price. They give people a reason to hold a Full seat.",
+     "items": [
+      {
+       "name": "Figma Design",
+       "what": "The collaborative design canvas where the company started.",
+       "earn": "Seat fee",
+       "mono": "Fd",
+       "src": []
+      },
+      {
+       "name": "Dev Mode",
+       "what": "Lets developers inspect designs and pull code from them.",
+       "earn": "Dev seat fee",
+       "mono": "Dm",
+       "src": [
+        6
+       ]
+      },
+      {
+       "name": "FigJam",
+       "what": "Whiteboard for workshops and planning.",
+       "earn": "Seat fee",
+       "mono": "FJ",
+       "src": []
+      },
+      {
+       "name": "Figma Slides",
+       "what": "Presentation tool built on the same canvas.",
+       "earn": "Seat fee",
+       "mono": "Sl",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "AI tools",
+     "feeds": [
+      "AI credits"
+     ],
+     "how": "Features that spend credits. Paid by seat allowances first, then add-on packs.",
+     "items": [
+      {
+       "name": "Figma Make",
+       "what": "Turns a prompt into a working app. Overage use rose after credit limits began on Mar 18, 2026.",
+       "earn": "Credits",
+       "mono": "Mk",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "Figma agent",
+       "what": "Edits designs from instructions and learns a team's rules. Generally available Oct 6, 2026.",
+       "earn": "Credits",
+       "mono": "Ag",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "Figma Weave",
+       "what": "Node-based canvas for AI image, video and motion, from the Weavy acquisition. Its design agents left beta in Q3.",
+       "earn": "Credits",
+       "mono": "We",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "MCP server",
+       "what": "Lets coding agents read design context from Figma. Usage grew 3x quarter on quarter in Q3.",
+       "earn": "Drives seats and credits",
+       "mono": "MC",
        "src": [
         0
        ]
@@ -1192,78 +1629,928 @@ export const BUSINESS: Record<string, BusinessModel> = {
    ]
   },
   "bets": {
-   "sub": "our call",
+   "sub": "our call, inside AI credits",
    "items": [
     {
-     "id": "decisions",
-     "name": "Exa Decisions",
-     "mono": "De",
-     "stage": "not published",
-     "text": "Answers narrow questions about web data (does this shop deliver next day?) more cheaply than frontier models. Built on a model from TypeSafe AI.",
-     "why": "Moves Exa from search into answers, against the model labs.",
-     "charges": "Usage-based",
-     "storyIds": [],
+     "id": "code-layers",
+     "name": "Code Layers",
+     "mono": "CL",
+     "stage": "open beta",
+     "text": "Working code that runs on the design canvas, so designers and developers edit the same thing.",
+     "why": "In beta. It burns credits, but Figma reports no revenue for it.",
+     "charges": "Credits",
+     "storyIds": [
+      "figma-code-layers",
+      "figma-code-canvas"
+     ],
+     "src": [
+      8
+     ]
+    },
+    {
+     "id": "make-backend",
+     "name": "Make with Payload",
+     "mono": "Pl",
+     "stage": "new",
+     "text": "Figma bought Payload, a CMS, so Make can build sites with a real backend and data.",
+     "why": "New, and it moves Figma further from design into app hosting.",
+     "charges": "Credits, plan not published",
+     "storyIds": [
+      "figma-payload-make",
+      "figma-make-kits-attachments",
+      "figma-make-local-code"
+     ],
+     "src": [
+      9
+     ]
+    },
+    {
+     "id": "agent",
+     "name": "Figma agent",
+     "mono": "Ag",
+     "stage": "just launched",
+     "text": "An in-canvas agent that follows team guidelines. Generally available since Oct 6, 2026.",
+     "why": "Figma chose to pay inference costs before launch, trading margin for use.",
+     "charges": "Credits",
+     "storyIds": [
+      "figma-agent-guidelines",
+      "figma-editing-model",
+      "figma-agent-sandbox-security",
+      "figma-agentic-security-review",
+      "figma-security-agents"
+     ],
+     "src": [
+      8,
+      0
+     ]
+    }
+   ]
+  },
+  "asOf": "From Figma's FY2025 and Q3 2026 filings and results, its pricing blog and press. Seat prices come from a third-party teardown and may change. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Figma Q3 2026 results, Form 8-K (Nov 4, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001579878/000162828026070133/q326pressrelease.htm"
+   },
+   {
+    "title": "Figma Form 10-Q for the quarter ended Sep 30, 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001579878/000162828026070272/fig-20260930.htm"
+   },
+   {
+    "title": "Figma Q4 and FY2025 results, Form 8-K (Feb 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1579878/000162828026009024/fy25pressrelease.htm"
+   },
+   {
+    "title": "Figma Form 10-K, FY2025 (filed Feb 18, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1579878/000162828026009228/fig-20251231.htm"
+   },
+   {
+    "title": "CNBC, Figma Q3 earnings report (Nov 4, 2026)",
+    "url": "https://www.cnbc.com/2026/11/04/figma-fig-q3-earnings-report-2026.html"
+   },
+   {
+    "title": "Figma blog, Updates to AI credits in Figma",
+    "url": "https://www.figma.com/blog/updates-to-ai-credits-in-figma/"
+   },
+   {
+    "title": "Subscription Playbook, Figma pricing teardown (2026)",
+    "url": "https://www.subscriptionplaybook.com/pricing-teardowns/figma/"
+   },
+   {
+    "title": "Figma Q2 2026 results, Form 8-K (Aug 5, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001579878/000162828026053331/q226pressrelease.htm"
+   },
+   {
+    "title": "Benzinga, Figma Q3 2026 earnings call transcript (Nov 2026)",
+    "url": "https://www.benzinga.com/news/26/11/62900371/figma-q3-2026-earnings-call-transcript"
+   },
+   {
+    "title": "CMSWire, What Figma's Payload deal really means",
+    "url": "https://www.cmswire.com/digital-experience/when-cms-meets-ux-design-what-figmas-payload-deal-really-means/"
+   }
+  ]
+ },
+ "netflix": {
+  "slug": "netflix",
+  "name": "Netflix",
+  "logo": "si:netflix",
+  "kind": "public",
+  "checked": "2026-12-12",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Netflix sells a monthly streaming subscription to over 325M paying members in most countries, and now sells ads on a cheaper tier. Almost all revenue is subscriptions, split by region. For a PM, it is the clearest case of engagement data driving price rises, plus a live ad business being built in-house.",
+  "how": "Charges a monthly fee by plan and country, raises prices when engagement allows, and adds ads, extra-member fees and live events on top.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 streaming revenue, $45.2B",
+   "note": "Netflix reports one segment, split by region. Ads (over $1.5B in 2025, ~3%) and extra-member fees sit inside these regions, not on their own line."
+  },
+  "rows": [
+   {
+    "id": "ucan",
+    "name": "US and Canada",
+    "mono": "US",
+    "share": 44,
+    "text": "Biggest region. Highest prices, and the home market for the ad tier and live sport.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Monthly plan: $8.99 with ads, $19.99 Standard, $26.99 Premium (US)"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": "emea",
+    "name": "Europe, Middle East and Africa",
+    "mono": "EM",
+    "share": 32,
+    "text": "Second largest region. Local-language shows and partnerships such as TF1 in France.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Monthly plan, priced by country"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     6
+    ]
+   },
+   {
+    "id": "latam",
+    "name": "Latin America",
+    "mono": "LA",
+    "share": 12,
+    "text": "Large member base, lower price per member.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Monthly plan, priced by country"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1
+    ]
+   },
+   {
+    "id": "apac",
+    "name": "Asia-Pacific",
+    "mono": "AP",
+    "share": 12,
+    "text": "Fastest-growing base of members, including India, with the lowest prices.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Monthly plan, from ~$1 a month in the lowest-priced markets"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     3
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "$45.2B",
+     "note": "FY2025 revenue, up 16%. 2026 forecast $51.1B.",
+     "tag": "filing",
+     "src": [
+      2,
+      0
+     ]
+    },
+    {
+     "value": "325M+",
+     "note": "paid memberships, crossed in Q4 2025.",
+     "tag": "company",
      "src": [
       2
      ]
     },
     {
-     "id": "own-data",
-     "name": "Your own data",
-     "mono": "Yd",
-     "stage": "not published",
-     "text": "Customers bring private data into Exa search results. Launched in June 2026.",
-     "why": "Turns a web index into an enterprise search product.",
-     "charges": "Enterprise",
+     "value": "~$2.7B",
+     "note": "2026 ad revenue forecast, cut from ~$3B. FY2025 was over $1.5B.",
+     "tag": "company",
+     "src": [
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Oct 20",
+   "items": [
+    {
+     "kind": "up",
+     "text": "Operating margin rose to 34.6%, from 28.2% a year ago, helped by timing of expenses. Operating income was $4.5B, up 37%.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Revenue grew 12% to $12.9B. Subscription revenue added $1,057M, from more members and higher prices.",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Advertising revenue added $256M year on year. Churn improved in every region and globally.",
+     "src": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Netflix cut its 2026 ad revenue forecast to ~$2.7B, from ~$3B, citing a slower rollout of some ad product features.",
+     "src": [
+      5,
+      0
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Netflix is cutting ~1,000 jobs, ~6% of staff. The Q4 forecast of $13.4B revenue and 26% margin includes related costs.",
+     "src": [
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Advertising",
+     "feeds": [
+      "US and Canada",
+      "Europe, Middle East and Africa"
+     ],
+     "how": "A cheaper tier that carries ads, sold through Netflix's own ad tech.",
+     "items": [
+      {
+       "name": "Standard with Ads",
+       "what": "The cheapest US plan, $8.99 a month, with ads.",
+       "earn": "Subscription plus ads",
+       "mono": "Ad",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "Netflix Ads Suite",
+       "what": "Netflix's in-house ad-buying and measurement tools.",
+       "earn": "Ad sales",
+       "mono": "AS",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Live events",
+     "feeds": [
+      "US and Canada"
+     ],
+     "how": "Scheduled live tentpoles inside an on-demand service. Paid for by subscriptions and ads.",
+     "items": [
+      {
+       "name": "NFL games",
+       "what": "Includes the Melbourne game in Q3 2026.",
+       "earn": "Retention and ad inventory",
+       "mono": "NFL",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Extra fees and merchandise",
+     "feeds": [
+      "US and Canada",
+      "Europe, Middle East and Africa"
+     ],
+     "how": "Smaller lines the 10-Q names beside subscriptions and ads.",
+     "items": [
+      {
+       "name": "Extra member accounts",
+       "what": "Add a person outside the household, $2 to $10 a month.",
+       "earn": "Monthly fee",
+       "mono": "+1",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Consumer products and experiences",
+       "what": "Merchandise and in-person events tied to shows.",
+       "earn": "Product sales, tickets",
+       "mono": "CP",
+       "src": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, no reported line",
+   "items": [
+    {
+     "id": "live-events",
+     "name": "Live events",
+     "mono": "Lv",
+     "stage": "scaling",
+     "text": "NFL games and other scheduled tentpoles inside the on-demand service.",
+     "why": "Revenue is not reported. It is meant to lift retention and ad inventory.",
+     "charges": "Bundled in the plan, plus ads",
      "storyIds": [],
+     "src": [
+      0
+     ]
+    },
+    {
+     "id": "broadcaster-partners",
+     "name": "TF1 partnership",
+     "mono": "TF",
+     "stage": "launched 2026",
+     "text": "A French broadcaster's channels and programmes inside Netflix, adding viewing without buying a studio.",
+     "why": "Does not yet show in revenue, and no financial terms are published.",
+     "charges": "Bundled in the plan",
+     "storyIds": [],
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "asOf": "From Netflix's FY2025 10-K, Q4 2025 and Q3 2026 shareholder letters, the Q3 2026 10-Q and press. Shares are approx. and rounded. Next refresh after Q4 results.",
+  "sources": [
+   {
+    "title": "Netflix Q3 2026 shareholder letter (Oct 20, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000290/ex991_q326.htm"
+   },
+   {
+    "title": "Netflix 10-K for FY2025, streaming revenue by region (Jan 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm"
+   },
+   {
+    "title": "Netflix Q4 2025 shareholder letter (Jan 20, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm"
+   },
+   {
+    "title": "Netflix 10-Q for Q3 2026 (Oct 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000291/nflx-20260930.htm"
+   },
+   {
+    "title": "Streaming Price Tracker, Netflix plans and prices (Dec 2026)",
+    "url": "https://streamingpricetracker.com/netflix/"
+   },
+   {
+    "title": "Deadline, Netflix Q3 2026 earnings and layoffs (Oct 2026)",
+    "url": "https://deadline.com/2026/10/netflix-q3-2026-earnings-layoffs-streaming-1237168825/"
+   },
+   {
+    "title": "FourWeekMBA, Netflix revenue breakdown 2025",
+    "url": "https://fourweekmba.com/netflix-revenue-breakdown/"
+   }
+  ]
+ },
+ "openai": {
+  "slug": "openai",
+  "name": "OpenAI",
+  "kind": "private",
+  "checked": "2026-12-12",
+  "sub": "price lists, private company",
+  "explainer": "OpenAI builds the GPT models and sells them three ways: ChatGPT subscriptions for people, seats for companies, and API tokens for developers. Free users now see ads. Revenue run rate is almost $50B. For a PM, it is a live case of good, better, best packaging driven by model capability.",
+  "how": "Sells model access by subscription, by seat and by token, and now sells ads next to free answers.",
+  "mix": {
+   "title": "How it charges",
+   "sub": "price lists, no revenue split",
+   "note": "OpenAI is private and does not publish a revenue split. Shares are not shown."
+  },
+  "rows": [
+   {
+    "id": "chatgpt-subscriptions",
+    "name": "ChatGPT subscriptions",
+    "mono": "Ch",
+    "price": {
+     "amount": "$0 to $500",
+     "unit": "a month, by plan"
+    },
+    "text": "Consumer plans from free to Pro. More capable models and higher limits as you pay more.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Go $8, Plus $20, Pro $100, $200 or $500 a month"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "openai-chatgpt-go",
+     "openai-retire-gpt-4o"
+    ],
+    "src": [
+     3,
+     6,
+     0
+    ]
+   },
+   {
+    "id": "chatgpt-business",
+    "name": "ChatGPT Business and Enterprise",
+    "mono": "Bz",
+    "price": {
+     "amount": "$20 to $25",
+     "unit": "per user a month; Enterprise by quote"
+    },
+    "text": "Seats for teams and companies, with admin controls. Consumer reach pulls ChatGPT into the workplace.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per seat; Business $25 monthly or $20 annual"
+     },
+     {
+      "k": "Change",
+      "v": "Standard seat cut by $5 on Apr 2, 2026",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "openai-codex-staged-release",
+     "openai-symphony-orchestration"
+    ],
+    "src": [
+     7,
+     3,
+     0
+    ]
+   },
+   {
+    "id": "api",
+    "name": "API and developer platform",
+    "mono": "API",
+    "price": {
+     "amount": "$0.10 to $8",
+     "unit": "per 1M input tokens"
+    },
+    "text": "GPT models sold by the token to developers and companies. Named by role: Astra, Sol, Luna.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per token; Astra $8/$40, Sol $2/$10, Luna $0.10/$0.50 in/out per 1M"
+     },
+     {
+      "k": "Change",
+      "v": "Astra input and output cut 20% in GPT-6.2",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "openai-gpt56-price-performance",
+     "openai-gpt61-sol-pricing",
+     "openai-gpt63-astra-pricing",
+     "ramp-stopped-fine-tuning"
+    ],
+    "src": [
+     1
+    ]
+   },
+   {
+    "id": "ads",
+    "name": "ChatGPT Ads",
+    "mono": "Ad",
+    "price": {
+     "amount": "Advertiser bids",
+     "unit": "self-serve ad buying"
+    },
+    "text": "Ads shown on Free and Go plans only. Paid plans stay ad-free.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ads, bought by advertisers"
+     },
+     {
+      "k": "Aug 2026",
+      "v": "$1B annualized run rate, under 200 days after launch",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "openai-ads"
+    ],
+    "src": [
+     4,
+     5
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$50B annualized",
+     "note": "Company-wide run rate for Sep 2026, per Reuters. Not audited revenue.",
+     "tag": "estimate",
+     "by": "Reuters",
+     "src": [
+      0
+     ]
+    },
+    {
+     "value": "$852B",
+     "note": "Post-money valuation, $122B round in Mar 2026. Talks reported at ~$1.4T.",
+     "tag": "company",
      "src": [
       2
      ]
     },
     {
-     "id": "library",
-     "name": "Exa Library",
-     "mono": "Li",
-     "stage": "not published",
-     "text": "Curated datasets for agents: 37M+ scheduled flights, 2B+ financial documents, weather, transit, sports, local places.",
-     "why": "Sells data, not just search. The Series D is earmarked partly for more datasets.",
-     "charges": "Usage-based",
-     "storyIds": [],
+     "value": "50M+ consumers, 9M+ business",
+     "note": "Paying consumer subscribers and paying business users, Feb 27, 2026.",
+     "tag": "company",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "full": {
+    "sub": "private company, no public filings",
+    "chart": {
+     "title": "Revenue run rate",
+     "sub": "$M, annualized",
+     "label": "Annualized revenue run rate rose from over $25B at the end of Feb 2026 to almost $50B in Sep 2026.",
+     "points": [
+      {
+       "date": "2026-02",
+       "value": 25000,
+       "label": ">$25B",
+       "tag": "estimate",
+       "by": "Reuters",
+       "floor": true,
+       "src": [
+        0
+       ]
+      },
+      {
+       "date": "2026-09",
+       "value": 50000,
+       "label": "~$50B",
+       "tag": "estimate",
+       "by": "Reuters",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    "groups": [
+     {
+      "title": "Ads",
+      "sub": "new line",
+      "stats": [
+       {
+        "value": "$1B run rate",
+        "note": "Annualized, reached in under 200 days (Aug 31, 2026).",
+        "tag": "company",
+        "src": [
+         4,
+         5
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Aug to Nov 2026",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Annualized revenue reached almost $50B in Sep 2026, from over $25B at the end of Feb, per Reuters.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "ChatGPT Ads hit a $1B annualized run rate in under 200 days, and self-serve buying opened in Europe.",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "GPT-6.2 Astra cut to $8 input and $40 output per 1M tokens, from $10 and $50 for GPT-6, a 20% drop.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "ChatGPT Business standard seat cut by $5 on Apr 2, to $20 annual or $25 monthly.",
+     "src": [
+      7
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "OpenAI is reported to be seeking at least $30B at ~$1.4T, after $122B at $852B in March. IPO ruled out for 2026.",
      "src": [
       2
      ]
     }
    ]
   },
-  "asOf": "From Exa’s pricing page, funding coverage, Sacra estimates and its lead investor. Refreshed Dec 2026 after the Series D. Checked every quarter.",
+  "map": {
+   "sub": "products by the line they feed",
+   "diagram": {
+    "title": "What feeds what at OpenAI",
+    "label": "Free ChatGPT feeds Ads, subscriptions and Business seats. The same models also feed the API.",
+    "caption": "Free and Go users carry the ads. Heavy users upgrade. Workplace use pulls in seats.",
+    "nodes": [
+     {
+      "id": "free",
+      "label": "Free ChatGPT",
+      "sub": "1B+ weekly users",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "ads",
+      "label": "Ads",
+      "sub": "Free and Go only",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "subs",
+      "label": "Subscriptions",
+      "sub": "Go, Plus, Pro",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "biz",
+      "label": "Business",
+      "sub": "seats",
+      "col": 1,
+      "style": "line"
+     }
+    ],
+    "edges": [
+     {
+      "from": "free",
+      "to": "ads"
+     },
+     {
+      "from": "free",
+      "to": "subs"
+     },
+     {
+      "from": "free",
+      "to": "biz",
+      "label": "workplace use",
+      "faint": true
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "ChatGPT plans",
+     "feeds": [
+      "ChatGPT subscriptions",
+      "ChatGPT Ads"
+     ],
+     "how": "A ladder of plans. Free and Go carry ads; paid plans do not.",
+     "items": [
+      {
+       "name": "Free",
+       "what": "Entry plan with limits, supported by ads.",
+       "earn": "Ads",
+       "mono": "Fr",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "Go",
+       "what": "Low-cost middle rung at $8 a month. May include ads.",
+       "earn": "$8 a month, plus ads",
+       "mono": "Go",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Plus",
+       "what": "Standard paid plan for everyday users.",
+       "earn": "$20 a month",
+       "mono": "+",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Pro",
+       "what": "Highest limits, in three tiers.",
+       "earn": "$100, $200 or $500 a month",
+       "mono": "Pr",
+       "src": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Model family",
+     "feeds": [
+      "API",
+      "ChatGPT subscriptions"
+     ],
+     "how": "One family, named by role. Sold by the token in the API and bundled by plan in ChatGPT.",
+     "items": [
+      {
+       "name": "GPT-6 Astra",
+       "what": "Top model for the hardest work.",
+       "earn": "$8 in / $40 out per 1M tokens",
+       "mono": "As",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "GPT-6 Sol",
+       "what": "Everyday model, the default for paid use.",
+       "earn": "$2 in / $10 out per 1M tokens",
+       "mono": "So",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "GPT-6 Luna",
+       "what": "Efficient, cheap tier.",
+       "earn": "$0.10 in / $0.50 out per 1M tokens",
+       "mono": "Lu",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Work and commerce",
+     "feeds": [
+      "ChatGPT Business",
+      "ChatGPT Ads"
+     ],
+     "how": "Ways to make ChatGPT a place where work and buying happen.",
+     "items": [
+      {
+       "name": "Codex",
+       "what": "Coding agent, included with ChatGPT plans.",
+       "earn": "Bundled in plans",
+       "mono": "Cx",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Agentic checkout",
+       "what": "Buying inside ChatGPT, built on an open commerce protocol with Stripe.",
+       "earn": "Not published",
+       "mono": "Co",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call",
+   "items": [
+    {
+     "id": "sora-licensing",
+     "name": "Sora and IP licensing",
+     "mono": "So",
+     "stage": "early",
+     "text": "AI video, with a licence deal that lets Disney characters appear in it.",
+     "why": "A new kind of rights deal, and no reported revenue yet.",
+     "charges": "Licence, not published",
+     "storyIds": [
+      "disney-sora-license"
+     ],
+     "src": []
+    },
+    {
+     "id": "agentic-commerce",
+     "name": "Agentic commerce",
+     "mono": "Ac",
+     "stage": "early",
+     "text": "Checkout inside ChatGPT, using an open protocol built with Stripe.",
+     "why": "No disclosed revenue. It could add a take on purchases.",
+     "charges": "Not published",
+     "storyIds": [
+      "stripe-agentic-commerce-protocol"
+     ],
+     "src": []
+    },
+    {
+     "id": "compute",
+     "name": "Own chips and compute",
+     "mono": "Cp",
+     "stage": "build-out",
+     "text": "Custom inference chips and data centres, to lower the cost of each token.",
+     "why": "A cost bet, not a revenue line. Pays back only if usage keeps growing.",
+     "charges": "Not sold",
+     "storyIds": [],
+     "src": []
+    }
+   ]
+  },
+  "asOf": "From press reports, OpenAI posts and price pages to Dec 2026. OpenAI is private, so revenue figures are run rates, not audited. Prices change often.",
   "sources": [
    {
-    "title": "Exa pricing page (read Dec 12, 2026)",
-    "url": "https://exa.ai/pricing"
+    "title": "Thrad, How does ChatGPT make money? 2026 revenue breakdown (citing Reuters, Mar and Oct 2026)",
+    "url": "https://www.thrad.ai/content/chatgpt-revenue-streams-breakdown"
    },
    {
-    "title": "SiliconANGLE, Exa raises $500M Series D (Dec 9, 2026)",
-    "url": "https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/"
+    "title": "Puter, OpenAI API pricing, full breakdown (Nov 2026)",
+    "url": "https://developer.puter.com/tutorials/openai-api-pricing/"
    },
    {
-    "title": "Unite.AI, Series D, Menlo ARR quote and Fortune 100 share (Dec 2026)",
-    "url": "https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/"
+    "title": "TechCrunch, OpenAI reportedly in talks to raise $30B at $1.4T (Sep 29, 2026)",
+    "url": "https://techcrunch.com/2026/09/29/openai-reportedly-in-talks-to-raise-30b-round-at-1-4t-valuation/"
    },
    {
-    "title": "SiliconANGLE, Exa raises $250M at $2.2B (May 20, 2026)",
-    "url": "https://siliconangle.com/2026/05/20/exa-labs-raises-250m-2-2b-valuation-ai-search-tools"
+    "title": "Enrich Labs, ChatGPT pricing 2026 (Nov 2026)",
+    "url": "https://www.enrichlabs.ai/blog/chatgpt-pricing"
    },
    {
-    "title": "Exa blog, announcing Series C",
-    "url": "https://exa.ai/blog/announcing-series-c"
+    "title": "Digiday, ChatGPT ads business hits $1B run rate (Aug 31, 2026)",
+    "url": "https://digiday.com/media-buying/openais-chatgpt-ads-business-hits-1-billion-run-rate-as-europe-gets-self-serve-access/"
    },
    {
-    "title": "Bloomberg, Benchmark leads Series B (Sep 3, 2025)",
-    "url": "https://www.bloomberg.com/news/articles/2025-09-03/benchmark-bets-big-on-exa-which-wants-to-be-google-for-the-ai-era"
+    "title": "OpenAI, ChatGPT Ads reaches $1B annualized revenue run rate (Aug 2026)",
+    "url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/"
    },
    {
-    "title": "Sacra, Exa revenue estimates, rounds and customers",
-    "url": "https://sacra.com/c/exa/"
+    "title": "nocode.mba, ChatGPT pricing in 2026",
+    "url": "https://www.nocode.mba/articles/chatgpt-pricing"
+   },
+   {
+    "title": "Beam, ChatGPT Enterprise pricing guide (2026)",
+    "url": "https://www.beam.cloud/blog/chatgpt-enterprise-pricing"
    }
   ]
  }
@@ -1296,6 +2583,14 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
  "awslambda": {
   "title": "AWS Lambda",
   "path": "M4.9855 0c-.2941.0031-.5335.2466-.534.5482L4.446 5.456c0 .1451.06.2835.159.3891a.5322.5322 0 0 0 .3806.1562h3.4282l8.197 17.6805a.5365.5365 0 0 0 .4885.3181h5.811c.2969 0 .5426-.2448.5426-.5482V18.544c0-.3035-.2392-.5482-.5425-.5482h-2.0138L12.7394.3153C12.647.124 12.4564 0 12.2452 0h-7.254Zm.5397 1.0907h6.3678l8.16 17.6804a.5365.5365 0 0 0 .4885.3181h1.8178v3.8173H17.437L9.2402 5.226a.536.536 0 0 0-.4885-.318H5.5223Zm2.0137 8.2366c-.2098.0011-.3937.1193-.4857.3096L.6002 23.2133a.5506.5506 0 0 0 .0313.5282.5334.5334 0 0 0 .4544.25h6.169a.5468.5468 0 0 0 .497-.3096l3.38-7.166a.5405.5405 0 0 0-.0029-.4686L8.036 9.637a.5468.5468 0 0 0-.4942-.3096Zm.0057 1.8036 2.488 5.1522-3.1214 6.6206H1.9465Z"
+ },
+ "figma": {
+  "title": "Figma",
+  "path": "M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"
+ },
+ "netflix": {
+  "title": "Netflix",
+  "path": "M5.398 0v.006c3.028 8.556 5.37 15.175 8.348 23.596 2.344.058 4.85.398 4.854.398-2.8-7.924-5.923-16.747-8.487-24zm8.489 0v9.63L18.6 22.951c-.043-7.86-.004-15.913.002-22.95zM5.398 1.05V24c1.873-.225 2.81-.312 4.715-.398v-9.22z"
  },
  "ring": {
   "title": "Ring",

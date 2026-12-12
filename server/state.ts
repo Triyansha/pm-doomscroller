@@ -82,13 +82,14 @@ export async function loadStories(db: Db): Promise<StoryFacts[]> {
       subjects: sql<StoryFacts['subjects'] | null>`${stories.json}->'subjects'`,
       competencies: sql<StoryFacts['competencies'] | null>`${stories.json}->'competencies'`,
       slideIds: sql<string[] | null>`jsonb_path_query_array(${stories.json}, '$.slides[*].id')`,
+      slideKinds: sql<string[] | null>`jsonb_path_query_array(${stories.json}, '$.slides[*].kind')`,
     })
     .from(stories);
   return rows.map((r) => ({
     id: r.id,
     subjects: r.subjects ?? [],
     competencies: r.competencies ?? [],
-    slides: (r.slideIds ?? []).map((id) => ({ id })),
+    slides: (r.slideIds ?? []).map((id, i) => ({ id, kind: r.slideKinds?.[i] })),
   }));
 }
 

@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { splitRows, togetherShare, type BusinessBet, type BusinessDiagram, type BusinessMapGroup, type BusinessModel as Model, type BusinessRow, type BusinessStat, type Tag } from '../../../shared/business';
+import { byPrice, splitRows, togetherShare, type BusinessBet, type BusinessDiagram, type BusinessMapGroup, type BusinessModel as Model, type BusinessRow, type BusinessStat, type Tag } from '../../../shared/business';
 import { SI_LOGOS } from '../data/business.generated';
 import { Logo } from './Logo';
 
@@ -507,6 +507,7 @@ function MapGroup({ g }: { g: BusinessMapGroup }) {
 // ---------- the section ----------
 export function BusinessModel({ model: m, links }: { model: Model; links: StoryLinkProps }) {
   const priv = m.kind === 'private';
+  const priced = byPrice(m);
   const { top, rest } = splitRows(m);
   const groups = [...m.map.groups.filter((g) => !g.shut), ...m.map.groups.filter((g) => g.shut)];
   const q = m.quarter.items;
@@ -539,7 +540,7 @@ export function BusinessModel({ model: m, links }: { model: Model; links: StoryL
         </div>
         <div className="bm-rows">
           {top.map((r) => (
-            <Row key={r.id} r={r} priv={priv} links={links} />
+            <Row key={r.id} r={r} priv={priced} links={links} />
           ))}
         </div>
         {rest.length > 0 && (
@@ -551,15 +552,15 @@ export function BusinessModel({ model: m, links }: { model: Model; links: StoryL
                 ))}
               </span>
               <span className="bm-fold-t">
-                {rest.length} {priv ? (rest.length === 1 ? 'more product' : 'more products') : rest.length === 1 ? 'smaller line' : 'smaller lines'}
+                {rest.length} {priced ? (rest.length === 1 ? 'more product' : 'more products') : rest.length === 1 ? 'smaller line' : 'smaller lines'}
                 <small>{rest.map((r) => r.name).join(', ')}</small>
               </span>
-              {!priv && <span className="bm-fold-c">~{togetherShare(rest)}% together</span>}
+              {!priced && <span className="bm-fold-c">~{togetherShare(rest)}% together</span>}
               <Chev />
             </summary>
             <div className="bm-fold-body bm-rows">
               {rest.map((r) => (
-                <Row key={r.id} r={r} priv={priv} links={links} />
+                <Row key={r.id} r={r} priv={priced} links={links} />
               ))}
             </div>
           </details>

@@ -14,57 +14,219 @@
   },
   "rows": [
     {
-      "id": "online-stores", "name": "Online stores", "logo": "si:amazon", "share": 38,
+      "id": "online-stores",
+      "name": "Online stores",
+      "logo": "si:amazon",
+      "share": 38,
       "text": "Amazon’s own inventory, devices included, sold to shoppers. Biggest line, thinnest margin.",
-      "details": [{ "k": "Charges", "v": "Retail margin" }, { "k": "Q3 2026", "v": "~34% of sales, from ~37%", "tone": "down" }, { "k": "Stage", "v": "Core" }],
-      "storyIds": [], "src": [0, 2]
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Retail margin"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~34% of sales, from ~37%",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "amazon-alexa-for-shopping",
+        "agent-commerce"
+      ],
+      "src": [
+        0,
+        2
+      ]
     },
     {
-      "id": "seller-services", "name": "Seller services", "mono": "Ss", "share": 24,
+      "id": "seller-services",
+      "name": "Seller services",
+      "mono": "Ss",
+      "share": 24,
       "text": "Commissions, storage and shipping paid by independent sellers.",
-      "details": [{ "k": "Charges", "v": "Take rate, fulfilment fees" }, { "k": "Stage", "v": "Core" }],
-      "storyIds": [], "src": [0]
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Take rate, fulfilment fees"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
     },
     {
-      "id": "aws", "name": "AWS", "logo": "si:amazonwebservices", "share": 18,
+      "id": "aws",
+      "name": "AWS",
+      "logo": "si:amazonwebservices",
+      "share": 18,
       "text": "Cloud and AI computing for companies. 57% of FY2025 operating income.",
-      "details": [{ "k": "Charges", "v": "Usage-based, commit discounts" }, { "k": "Q3 2026", "v": "~23% of sales, from ~18%. Grew 39%", "tone": "up" }, { "k": "Stage", "v": "Core" }],
-      "storyIds": [], "src": [0, 1, 2]
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage-based, commit discounts"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~23% of sales, from ~18%. Grew 39%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "amazon-trainium-native-pytorch",
+        "trainium3-cost-per-token",
+        "amazon-annapurna-merchant-silicon"
+      ],
+      "src": [
+        0,
+        1,
+        2
+      ]
     },
     {
-      "id": "advertising", "name": "Advertising", "mono": "Ad", "share": 10,
+      "id": "advertising",
+      "name": "Advertising",
+      "mono": "Ad",
+      "share": 10,
       "text": "Sponsored listings, plus ads on Prime Video, Twitch and Fire TV.",
-      "details": [{ "k": "Charges", "v": "Ads, bought by brands and sellers" }, { "k": "Q3 2026", "v": "Grew 11%", "tone": "up" }, { "k": "Stage", "v": "Growing" }],
-      "storyIds": [], "src": [0, 2]
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, bought by brands and sellers"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Grew 11%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
     },
     {
-      "id": "subscriptions", "name": "Subscriptions", "mono": "Pr", "share": 7,
+      "id": "subscriptions",
+      "name": "Subscriptions",
+      "mono": "Pr",
+      "share": 7,
       "text": "Prime ($14.99 a month or $139 a year in the US), Audible, Music, Kindle Unlimited and others.",
-      "details": [{ "k": "Charges", "v": "Subscription" }, { "k": "Stage", "v": "Core" }],
-      "storyIds": [], "src": [0, 4]
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "alexa-plus-prime-bundle"
+      ],
+      "src": [
+        0,
+        4
+      ]
     },
     {
-      "id": "physical-stores", "name": "Physical stores", "mono": "WF", "share": 3,
+      "id": "physical-stores",
+      "name": "Physical stores",
+      "mono": "WF",
+      "share": 3,
       "text": "Whole Foods Market. Amazon Go and Fresh stores closed in Jan 2026.",
-      "details": [{ "k": "Charges", "v": "Retail margin" }, { "k": "Stage", "v": "Core" }],
-      "storyIds": [], "src": [0, 7]
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Retail margin"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        7
+      ]
     },
     {
-      "id": "other", "name": "Other", "mono": "+", "share": 1,
+      "id": "other",
+      "name": "Other",
+      "mono": "+",
+      "share": 1,
       "text": "Co-branded credit cards, health care, licensing and shipping services. Most early bets sit here.",
-      "details": [{ "k": "Charges", "v": "Mixed" }],
-      "storyIds": [], "src": [0]
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Mixed"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
     }
   ],
   "quarter": {
     "title": "What changed in Q3 2026",
     "sub": "Quarter to Sep 30, reported Oct 29",
     "items": [
-      { "kind": "up", "text": "AWS is now ~23% of sales, from ~18% a year ago. It grew 39%, its fastest in nearly five years.", "src": [2, 3] },
-      { "kind": "down", "text": "Online stores fell to ~34% of sales, from ~37%. Up 2%, held back by Prime Day moving into Q2.", "src": [2] },
-      { "kind": "price", "text": "Alexa+ is now free in the US on compatible Fire TV devices, without Prime.", "src": [3] },
-      { "kind": "new", "text": "Bedrock Managed Agents in preview. Alexa+ in Australia, India and Japan. 34 new devices.", "src": [3] },
-      { "kind": "bet", "text": "Amazon Leo signs AT&T as a reseller, service due later in 2026. Zoox charges for rides in Las Vegas.", "src": [3] }
+      {
+        "kind": "up",
+        "text": "AWS is now ~23% of sales, from ~18% a year ago. It grew 39%, its fastest in nearly five years.",
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Online stores fell to ~34% of sales, from ~37%. Up 2%, held back by Prime Day moving into Q2.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Alexa+ is now free in the US on compatible Fire TV devices, without Prime.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Bedrock Managed Agents in preview. Alexa+ in Australia, India and Japan. 34 new devices.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "Amazon Leo signs AT&T as a reseller, service due later in 2026. Zoox charges for rides in Las Vegas.",
+        "src": [
+          3
+        ]
+      }
     ]
   },
   "map": {
@@ -74,91 +236,412 @@
       "label": "Devices, sold near cost, feed three reported lines: Online stores, Prime in Subscriptions, and Advertising. Prime also feeds Advertising through Prime Video ads.",
       "caption": "Devices are mostly sold near cost to pull people into Prime, shopping and ads. Prime Video then carries ads by default.",
       "nodes": [
-        { "id": "devices", "label": "Devices", "sub": "sold near cost", "col": 0, "style": "src" },
-        { "id": "stores", "label": "Online stores", "sub": "~38% of sales", "col": 1 },
-        { "id": "prime", "label": "Prime", "sub": "in Subscriptions, ~7%", "col": 1 },
-        { "id": "ads", "label": "Advertising", "sub": "~10% of sales", "col": 1 }
+        {
+          "id": "devices",
+          "label": "Devices",
+          "sub": "sold near cost",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "stores",
+          "label": "Online stores",
+          "sub": "~38% of sales",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "prime",
+          "label": "Prime",
+          "sub": "in Subscriptions, ~7%",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "ads",
+          "label": "Advertising",
+          "sub": "~10% of sales",
+          "col": 1,
+          "style": "line"
+        }
       ],
       "edges": [
-        { "from": "devices", "to": "stores" },
-        { "from": "devices", "to": "prime" },
-        { "from": "devices", "to": "ads" },
-        { "from": "prime", "to": "ads", "label": "Prime Video ads", "faint": true }
+        {
+          "from": "devices",
+          "to": "stores"
+        },
+        {
+          "from": "devices",
+          "to": "prime"
+        },
+        {
+          "from": "devices",
+          "to": "ads"
+        },
+        {
+          "from": "prime",
+          "to": "ads",
+          "label": "Prime Video ads",
+          "faint": true
+        }
       ]
     },
     "groups": [
       {
-        "name": "Devices", "feeds": ["Prime", "shopping", "ads"],
+        "name": "Devices",
+        "feeds": [
+          "Prime",
+          "shopping",
+          "ads"
+        ],
         "how": "Mostly sold near cost to pull people into Prime, shopping and ads. Some add a subscription.",
         "items": [
-          { "name": "Echo", "what": "Smart speakers and displays for homes.", "earn": "Near cost, drives Alexa+ and shopping", "mono": "E" },
-          { "name": "Kindle", "what": "E-readers for book buyers.", "earn": "Hardware and ebooks", "mono": "K" },
-          { "name": "Fire TV", "what": "Streaming sticks and TVs.", "earn": "Ads and Prime Video", "mono": "TV" },
-          { "name": "Fire and Alexa tablets", "what": "Low-priced tablets for families.", "earn": "Near cost", "mono": "Ft" },
-          { "name": "Echo Frames", "what": "Glasses with Alexa built in, from $269.99.", "earn": "Hardware", "mono": "EF", "src": [13] },
-          { "name": "Ring", "what": "Video doorbells and security cameras.", "earn": "Hardware and subscription", "logo": "si:ring" },
-          { "name": "Blink", "what": "Low-cost home cameras.", "earn": "Hardware and subscription", "mono": "B" },
-          { "name": "eero", "what": "Mesh home wifi.", "earn": "Hardware and subscription", "mono": "e" },
-          { "name": "Bee", "what": "AI wristband that summarises your conversations. Bought in 2025, when it cost $49.99 plus $19 a month.", "earn": "Hardware and subscription", "mono": "Be", "src": [12] }
+          {
+            "name": "Echo",
+            "what": "Smart speakers and displays for homes.",
+            "earn": "Near cost, drives Alexa+ and shopping",
+            "mono": "E",
+            "src": []
+          },
+          {
+            "name": "Kindle",
+            "what": "E-readers for book buyers.",
+            "earn": "Hardware and ebooks",
+            "mono": "K",
+            "src": []
+          },
+          {
+            "name": "Fire TV",
+            "what": "Streaming sticks and TVs.",
+            "earn": "Ads and Prime Video",
+            "mono": "TV",
+            "src": []
+          },
+          {
+            "name": "Fire and Alexa tablets",
+            "what": "Low-priced tablets for families.",
+            "earn": "Near cost",
+            "mono": "Ft",
+            "src": []
+          },
+          {
+            "name": "Echo Frames",
+            "what": "Glasses with Alexa built in, from $269.99.",
+            "earn": "Hardware",
+            "mono": "EF",
+            "src": [
+              13
+            ]
+          },
+          {
+            "name": "Ring",
+            "what": "Video doorbells and security cameras.",
+            "earn": "Hardware and subscription",
+            "logo": "si:ring",
+            "src": []
+          },
+          {
+            "name": "Blink",
+            "what": "Low-cost home cameras.",
+            "earn": "Hardware and subscription",
+            "mono": "B",
+            "src": []
+          },
+          {
+            "name": "eero",
+            "what": "Mesh home wifi.",
+            "earn": "Hardware and subscription",
+            "mono": "e",
+            "src": []
+          },
+          {
+            "name": "Bee",
+            "what": "AI wristband that summarises your conversations. Bought in 2025, when it cost $49.99 plus $19 a month.",
+            "earn": "Hardware and subscription",
+            "mono": "Be",
+            "src": [
+              12
+            ]
+          }
         ]
       },
       {
-        "name": "Prime perks", "feeds": ["Subscriptions"],
+        "name": "Prime perks",
+        "feeds": [
+          "Subscriptions"
+        ],
         "how": "Reasons to keep paying for Prime. Paid by the Prime fee, add-ons and ads.",
         "items": [
-          { "name": "Prime Video and Amazon MGM Studios", "what": "Films, series and live sport such as Thursday Night Football and the NBA. MGM passed $1.2B box office in 2026.", "earn": "Prime, ads and add-ons", "mono": "PV", "src": [3] },
-          { "name": "Amazon Music", "what": "Music streaming, basic tier in Prime.", "earn": "Prime and subscription", "mono": "M" },
-          { "name": "Audible", "what": "Audiobooks, and since 2025 the home of Wondery’s narrative podcasts.", "earn": "Subscription", "logo": "si:audible", "src": [9] },
-          { "name": "Kindle Unlimited", "what": "Ebook subscription.", "earn": "Subscription", "mono": "KU" },
-          { "name": "Luna", "what": "Cloud games. Free with Prime since its Oct 2025 relaunch; Luna Premium is $9.99 a month.", "earn": "Prime and subscription", "logo": "si:amazonluna", "src": [11] },
-          { "name": "Amazon Now", "what": "Fast delivery in 450+ towns and cities. Orders up 10x.", "earn": "Delivery fees and retail", "mono": "N", "src": [3] },
-          { "name": "Grocery delivery", "what": "Fresh food and essentials, growing about 3x faster than the rest of the store.", "earn": "Retail margin", "mono": "G", "src": [3] }
+          {
+            "name": "Prime Video and Amazon MGM Studios",
+            "what": "Films, series and live sport such as Thursday Night Football and the NBA. MGM passed $1.2B box office in 2026.",
+            "earn": "Prime, ads and add-ons",
+            "mono": "PV",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Amazon Music",
+            "what": "Music streaming, basic tier in Prime.",
+            "earn": "Prime and subscription",
+            "mono": "M",
+            "src": []
+          },
+          {
+            "name": "Audible",
+            "what": "Audiobooks, and since 2025 the home of Wondery’s narrative podcasts.",
+            "earn": "Subscription",
+            "logo": "si:audible",
+            "src": [
+              9
+            ]
+          },
+          {
+            "name": "Kindle Unlimited",
+            "what": "Ebook subscription.",
+            "earn": "Subscription",
+            "mono": "KU",
+            "src": []
+          },
+          {
+            "name": "Luna",
+            "what": "Cloud games. Free with Prime since its Oct 2025 relaunch; Luna Premium is $9.99 a month.",
+            "earn": "Prime and subscription",
+            "logo": "si:amazonluna",
+            "src": [
+              11
+            ]
+          },
+          {
+            "name": "Amazon Now",
+            "what": "Fast delivery in 450+ towns and cities. Orders up 10x.",
+            "earn": "Delivery fees and retail",
+            "mono": "N",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Grocery delivery",
+            "what": "Fresh food and essentials, growing about 3x faster than the rest of the store.",
+            "earn": "Retail margin",
+            "mono": "G",
+            "src": [
+              3
+            ]
+          }
         ]
       },
       {
-        "name": "Places to show ads", "feeds": ["Advertising"],
+        "name": "Places to show ads",
+        "feeds": [
+          "Advertising"
+        ],
         "how": "Screens and feeds that carry ads, and tools that help brands buy them.",
         "items": [
-          { "name": "Prime Video ads", "what": "Ads by default on Prime Video. Members pay extra to remove them.", "earn": "Ads", "mono": "PV" },
-          { "name": "Twitch", "what": "Live streaming, mostly gaming.", "earn": "Ads and channel subscriptions", "logo": "si:twitch" },
-          { "name": "Alexa for Shopping", "what": "AI shopping assistant, used by 400M+ customers in Q3 2026.", "earn": "Sponsored answers", "logo": "si:amazonalexa", "src": [3] },
-          { "name": "Amazon Ads Agent", "what": "AI that builds ad campaigns. Full-Funnel Campaigns now open to all US advertisers.", "earn": "Helps ads", "mono": "AA" }
+          {
+            "name": "Prime Video ads",
+            "what": "Ads by default on Prime Video. Members pay extra to remove them.",
+            "earn": "Ads",
+            "mono": "PV",
+            "src": []
+          },
+          {
+            "name": "Twitch",
+            "what": "Live streaming, mostly gaming.",
+            "earn": "Ads and channel subscriptions",
+            "logo": "si:twitch",
+            "src": []
+          },
+          {
+            "name": "Alexa for Shopping",
+            "what": "AI shopping assistant, used by 400M+ customers in Q3 2026.",
+            "earn": "Sponsored answers",
+            "logo": "si:amazonalexa",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Amazon Ads Agent",
+            "what": "AI that builds ad campaigns. Full-Funnel Campaigns now open to all US advertisers.",
+            "earn": "Helps ads",
+            "mono": "AA",
+            "src": []
+          }
         ]
       },
       {
-        "name": "Seller and business tools", "feeds": ["Seller services", "Online stores"],
+        "name": "Seller and business tools",
+        "feeds": [
+          "Seller services",
+          "Online stores"
+        ],
         "how": "Services that make the marketplace bigger or stickier. Paid by fees and take rates.",
         "items": [
-          { "name": "Fulfillment by Amazon", "what": "Storage, packing and shipping for independent sellers.", "earn": "Fulfilment fees", "mono": "FBA" },
-          { "name": "Buy with Prime", "what": "Prime checkout and delivery on brands’ own websites.", "earn": "Fees", "mono": "BP" },
-          { "name": "Amazon Pay", "what": "Amazon checkout on other merchants’ sites.", "earn": "Payment fees", "logo": "si:amazonpay" },
-          { "name": "Amazon Lending", "what": "Business loans for US sellers, now through third-party lenders.", "earn": "Helps sellers", "mono": "L", "src": [15] },
-          { "name": "Amazon Haul", "what": "Low-price store, most items under $10, slower delivery.", "earn": "Take rate", "mono": "H", "src": [16] },
-          { "name": "Amazon Business", "what": "Store for companies. $60B annualized gross sales, 11M+ organisations (Q2 2026).", "earn": "Retail and take rate", "mono": "AB", "src": [6] },
-          { "name": "Just Walk Out", "what": "Checkout-free store technology licensed to others.", "earn": "Licence", "mono": "JW" }
+          {
+            "name": "Fulfillment by Amazon",
+            "what": "Storage, packing and shipping for independent sellers.",
+            "earn": "Fulfilment fees",
+            "mono": "FBA",
+            "src": []
+          },
+          {
+            "name": "Buy with Prime",
+            "what": "Prime checkout and delivery on brands’ own websites.",
+            "earn": "Fees",
+            "mono": "BP",
+            "src": []
+          },
+          {
+            "name": "Amazon Pay",
+            "what": "Amazon checkout on other merchants’ sites.",
+            "earn": "Payment fees",
+            "logo": "si:amazonpay",
+            "src": []
+          },
+          {
+            "name": "Amazon Lending",
+            "what": "Business loans for US sellers, now through third-party lenders.",
+            "earn": "Helps sellers",
+            "mono": "L",
+            "src": [
+              15
+            ]
+          },
+          {
+            "name": "Amazon Haul",
+            "what": "Low-price store, most items under $10, slower delivery.",
+            "earn": "Take rate",
+            "mono": "H",
+            "src": [
+              16
+            ]
+          },
+          {
+            "name": "Amazon Business",
+            "what": "Store for companies. $60B annualized gross sales, 11M+ organisations (Q2 2026).",
+            "earn": "Retail and take rate",
+            "mono": "AB",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Just Walk Out",
+            "what": "Checkout-free store technology licensed to others.",
+            "earn": "Licence",
+            "mono": "JW",
+            "src": []
+          }
         ]
       },
       {
-        "name": "Inside AWS", "feeds": ["AWS"],
+        "name": "Inside AWS",
+        "feeds": [
+          "AWS"
+        ],
         "how": "Named products inside the AWS line. AWS does not split their revenue.",
         "items": [
-          { "name": "Bedrock", "what": "Models from Anthropic, OpenAI and others through one API. Fortune 500 spend up nearly 7x.", "earn": "Usage-based", "mono": "Br", "src": [3] },
-          { "name": "AgentCore", "what": "Runs AI agents in production. Tens of thousands of customers.", "earn": "Usage-based", "mono": "AC" },
-          { "name": "Trainium", "what": "Amazon’s own AI training chips, rented out through AWS. We count it as a bet.", "earn": "Usage-based", "mono": "Tr" },
-          { "name": "Lambda", "what": "Run code without managing servers. Passed a $1B annualized run rate.", "earn": "Usage-based", "logo": "si:awslambda", "src": [3] },
-          { "name": "Amazon Quick", "what": "AI assistant for work, now inside Office apps.", "earn": "Per seat", "mono": "Q" },
-          { "name": "Kiro", "what": "AI coding agent for developers.", "earn": "Subscription", "mono": "Ki" }
+          {
+            "name": "Bedrock",
+            "what": "Models from Anthropic, OpenAI and others through one API. Fortune 500 spend up nearly 7x.",
+            "earn": "Usage-based",
+            "mono": "Br",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "AgentCore",
+            "what": "Runs AI agents in production. Tens of thousands of customers.",
+            "earn": "Usage-based",
+            "mono": "AC",
+            "src": []
+          },
+          {
+            "name": "Trainium",
+            "what": "Amazon’s own AI training chips, rented out through AWS. We count it as a bet.",
+            "earn": "Usage-based",
+            "mono": "Tr",
+            "src": []
+          },
+          {
+            "name": "Lambda",
+            "what": "Run code without managing servers. Passed a $1B annualized run rate.",
+            "earn": "Usage-based",
+            "logo": "si:awslambda",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Amazon Quick",
+            "what": "AI assistant for work, now inside Office apps.",
+            "earn": "Per seat",
+            "mono": "Q",
+            "src": []
+          },
+          {
+            "name": "Kiro",
+            "what": "AI coding agent for developers.",
+            "earn": "Subscription",
+            "mono": "Ki",
+            "src": []
+          }
         ]
       },
       {
-        "name": "Shut down", "shut": true,
+        "name": "Shut down",
+        "feeds": [],
         "how": "Kept because they show what Amazon tried and where the customers went.",
+        "shut": true,
         "items": [
-          { "name": "Amazon Go and Fresh stores", "what": "72 US stores closed in Jan 2026. Some will reopen as Whole Foods.", "earn": "Closed Jan 2026", "mono": "Go", "src": [7] },
-          { "name": "Prime Gaming", "what": "Free games for Prime members. Folded into Luna at the end of 2025.", "earn": "Closed end of 2025", "mono": "PG", "src": [11] },
-          { "name": "Wondery app and Wondery+", "what": "Podcast app and subscription. Shows moved to Audible.", "earn": "Closed 2025 to 2026", "mono": "W", "src": [9, 10] },
-          { "name": "Freevee", "what": "Free ad-supported streaming. Folded into Prime Video.", "earn": "Closed Aug 2025", "mono": "Fv", "src": [8] },
-          { "name": "Halo", "what": "Health-tracking band and subscription.", "earn": "Closed, no longer sold", "mono": "Ha" }
+          {
+            "name": "Amazon Go and Fresh stores",
+            "what": "72 US stores closed in Jan 2026. Some will reopen as Whole Foods.",
+            "earn": "Closed Jan 2026",
+            "mono": "Go",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Prime Gaming",
+            "what": "Free games for Prime members. Folded into Luna at the end of 2025.",
+            "earn": "Closed end of 2025",
+            "mono": "PG",
+            "src": [
+              11
+            ]
+          },
+          {
+            "name": "Wondery app and Wondery+",
+            "what": "Podcast app and subscription. Shows moved to Audible.",
+            "earn": "Closed 2025 to 2026",
+            "mono": "W",
+            "src": [
+              9,
+              10
+            ]
+          },
+          {
+            "name": "Freevee",
+            "what": "Free ad-supported streaming. Folded into Prime Video.",
+            "earn": "Closed Aug 2025",
+            "mono": "Fv",
+            "src": [
+              8
+            ]
+          },
+          {
+            "name": "Halo",
+            "what": "Health-tracking band and subscription.",
+            "earn": "Closed, no longer sold",
+            "mono": "Ha",
+            "src": []
+          }
         ]
       }
     ]
@@ -166,30 +649,133 @@
   "bets": {
     "sub": "our call, inside Other",
     "items": [
-      { "id": "leo", "name": "Amazon Leo", "mono": "Leo", "stage": "pre-revenue", "text": "Satellite internet for homes, businesses and governments, formerly Project Kuiper. AT&T will resell it to enterprises.", "why": "No paying customers yet, and the network is still being launched.", "charges": "Subscription, planned", "storyIds": [], "src": [3] },
-      { "id": "zoox", "name": "Zoox", "mono": "Zx", "stage": "not reported", "text": "Purpose-built driverless robotaxis. Paid rides in Las Vegas, testing in San Diego and Houston.", "why": "Charging in one city so far. A new industry for Amazon.", "charges": "Per ride", "storyIds": [], "src": [3] },
-      { "id": "alexa-plus", "name": "Alexa+", "logo": "si:amazonalexa", "stage": "bundled", "text": "The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.", "why": "Its job is to make the device business pay, which is not yet shown.", "charges": "Bundled in Prime, or $19.99 a month", "storyIds": [], "src": [4, 5] },
-      { "id": "health", "name": "Health", "mono": "Rx", "stage": "not reported", "text": "One Medical ($9 a month for Prime members) and Amazon Pharmacy (RxPass, $5 a month). Pharmacy customers up 60%+.", "why": "Small, regulated, and far from retail. Sits inside Other.", "charges": "Membership, per prescription", "storyIds": [], "src": [14, 3] }
+      {
+        "id": "leo",
+        "name": "Amazon Leo",
+        "mono": "Leo",
+        "stage": "pre-revenue",
+        "text": "Satellite internet for homes, businesses and governments, formerly Project Kuiper. AT&T will resell it to enterprises.",
+        "why": "No paying customers yet, and the network is still being launched.",
+        "charges": "Subscription, planned",
+        "storyIds": [],
+        "src": [
+          3
+        ]
+      },
+      {
+        "id": "zoox",
+        "name": "Zoox",
+        "mono": "Zx",
+        "stage": "not reported",
+        "text": "Purpose-built driverless robotaxis. Paid rides in Las Vegas, testing in San Diego and Houston.",
+        "why": "Charging in one city so far. A new industry for Amazon.",
+        "charges": "Per ride",
+        "storyIds": [],
+        "src": [
+          3
+        ]
+      },
+      {
+        "id": "alexa-plus",
+        "name": "Alexa+",
+        "logo": "si:amazonalexa",
+        "stage": "bundled",
+        "text": "The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.",
+        "why": "Its job is to make the device business pay, which is not yet shown.",
+        "charges": "Bundled in Prime, or $19.99 a month",
+        "storyIds": [
+          "alexa-plus-prime-bundle"
+        ],
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": "health",
+        "name": "Health",
+        "mono": "Rx",
+        "stage": "not reported",
+        "text": "One Medical ($9 a month for Prime members) and Amazon Pharmacy (RxPass, $5 a month). Pharmacy customers up 60%+.",
+        "why": "Small, regulated, and far from retail. Sits inside Other.",
+        "charges": "Membership, per prescription",
+        "storyIds": [],
+        "src": [
+          14,
+          3
+        ]
+      }
     ]
   },
   "asOf": "From Amazon’s FY2025 and Q3 2026 results, company news and press. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
   "sources": [
-    { "title": "Amazon Q4 2025 results, net sales by category (Feb 2026)", "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx" },
-    { "title": "Amazon 2025 Annual Report (10-K)", "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf" },
-    { "title": "Amazon Q3 2026 results and highlights (Oct 29, 2026)", "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx" },
-    { "title": "About Amazon, Q3 2026 earnings summary", "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report" },
-    { "title": "Alexa+ free for Prime members in the US", "url": "https://aboutamazon.com/news/devices/alexa-plus-available-free-prime-members-us" },
-    { "title": "TechCrunch, Alexa+ available to everyone in the US (Feb 2026)", "url": "https://techcrunch.com/2026/02/04/alexa-amazons-ai-assistant-is-now-available-to-everyone-in-the-u-s/" },
-    { "title": "Amazon Business reaches $60B annualized gross sales (Jul 2026)", "url": "https://press.aboutamazon.com/2026/7/amazon-business-reaches-60-billion-in-annualized-gross-sales-serving-over-11-million-organizations-worldwide" },
-    { "title": "TechCrunch, Amazon closing Go and Fresh stores (Jan 27, 2026)", "url": "https://techcrunch.com/2026/01/27/amazon-is-closing-its-physical-amazon-go-and-amazon-fresh-stores" },
-    { "title": "TechCrunch, Freevee app shutting in August (Jul 2025)", "url": "https://techcrunch.com/2025/07/02/amazon-is-shutting-down-its-freevee-app-in-august" },
-    { "title": "TechCrunch, Wondery restructured (Aug 2025)", "url": "https://techcrunch.com/2025/08/04/amazon-shuts-down-wondery-podcast-studio-cuts-110-jobs" },
-    { "title": "Variety, Wondery app and Wondery+ shutting", "url": "https://au.variety.com/2026/digital/news/amazon-shutting-down-wondery-app-wondery-plus-33818" },
-    { "title": "9to5Google, Luna relaunch with Prime (Oct 2025)", "url": "https://9to5google.com/2025/10/01/amazon-luna-prime-free-party-games-reboot/" },
-    { "title": "TechCrunch, Amazon acquires Bee (Jul 2025)", "url": "https://techcrunch.com/2025/07/22/amazon-acquires-bee-the-ai-wearable-that-records-everything-you-say/" },
-    { "title": "About Amazon, Echo Frames", "url": "https://aboutamazon.com/news/devices/introducing-next-generation-echo-frames-carrera-smart-glasses-with-alexa" },
-    { "title": "About Amazon, One Medical for Prime members", "url": "https://aboutamazon.com/news/retail/one-medical-amazon-prime-benefit" },
-    { "title": "Amazon Lending for sellers", "url": "https://sell.amazon.com/programs/amazon-lending" },
-    { "title": "About Amazon, Amazon Haul (2026)", "url": "https://www.aboutamazon.com/news/retail/amazon-haul-prime-day-deals-2026" }
+    {
+      "title": "Amazon Q4 2025 results, net sales by category (Feb 2026)",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx"
+    },
+    {
+      "title": "Amazon 2025 Annual Report (10-K)",
+      "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf"
+    },
+    {
+      "title": "Amazon Q3 2026 results and highlights (Oct 29, 2026)",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+    },
+    {
+      "title": "About Amazon, Q3 2026 earnings summary",
+      "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+    },
+    {
+      "title": "Alexa+ free for Prime members in the US",
+      "url": "https://aboutamazon.com/news/devices/alexa-plus-available-free-prime-members-us"
+    },
+    {
+      "title": "TechCrunch, Alexa+ available to everyone in the US (Feb 2026)",
+      "url": "https://techcrunch.com/2026/02/04/alexa-amazons-ai-assistant-is-now-available-to-everyone-in-the-u-s/"
+    },
+    {
+      "title": "Amazon Business reaches $60B annualized gross sales (Jul 2026)",
+      "url": "https://press.aboutamazon.com/2026/7/amazon-business-reaches-60-billion-in-annualized-gross-sales-serving-over-11-million-organizations-worldwide"
+    },
+    {
+      "title": "TechCrunch, Amazon closing Go and Fresh stores (Jan 27, 2026)",
+      "url": "https://techcrunch.com/2026/01/27/amazon-is-closing-its-physical-amazon-go-and-amazon-fresh-stores"
+    },
+    {
+      "title": "TechCrunch, Freevee app shutting in August (Jul 2025)",
+      "url": "https://techcrunch.com/2025/07/02/amazon-is-shutting-down-its-freevee-app-in-august"
+    },
+    {
+      "title": "TechCrunch, Wondery restructured (Aug 2025)",
+      "url": "https://techcrunch.com/2025/08/04/amazon-shuts-down-wondery-podcast-studio-cuts-110-jobs"
+    },
+    {
+      "title": "Variety, Wondery app and Wondery+ shutting",
+      "url": "https://au.variety.com/2026/digital/news/amazon-shutting-down-wondery-app-wondery-plus-33818"
+    },
+    {
+      "title": "9to5Google, Luna relaunch with Prime (Oct 2025)",
+      "url": "https://9to5google.com/2025/10/01/amazon-luna-prime-free-party-games-reboot/"
+    },
+    {
+      "title": "TechCrunch, Amazon acquires Bee (Jul 2025)",
+      "url": "https://techcrunch.com/2025/07/22/amazon-acquires-bee-the-ai-wearable-that-records-everything-you-say/"
+    },
+    {
+      "title": "About Amazon, Echo Frames",
+      "url": "https://aboutamazon.com/news/devices/introducing-next-generation-echo-frames-carrera-smart-glasses-with-alexa"
+    },
+    {
+      "title": "About Amazon, One Medical for Prime members",
+      "url": "https://aboutamazon.com/news/retail/one-medical-amazon-prime-benefit"
+    },
+    {
+      "title": "Amazon Lending for sellers",
+      "url": "https://sell.amazon.com/programs/amazon-lending"
+    },
+    {
+      "title": "About Amazon, Amazon Haul (2026)",
+      "url": "https://www.aboutamazon.com/news/retail/amazon-haul-prime-day-deals-2026"
+    }
   ]
 }

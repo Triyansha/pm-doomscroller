@@ -745,6 +745,9 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .bm-row-name { font-size: 15px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 .bm-row-sh { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; text-align: right; white-space: nowrap; }
 .bm-row-sh small { display: block; font-size: 12px; font-weight: 400; color: var(--chrome-muted); letter-spacing: 0; }
+/* a price can be long ("$0.012 to $1.00 per request"): let it wrap inside a capped column instead of pushing the row sideways */
+.bm-row-sh:has(small) { white-space: normal; max-width: 11ch; overflow-wrap: anywhere; }
+.bm-row-sh small { overflow-wrap: anywhere; }
 .bm-row-bar { grid-column: 2 / 4; height: 6px; border-radius: 3px; background: var(--bm-track); overflow: hidden; }
 .bm-row-bar i { display: block; height: 100%; border-radius: 3px; background: var(--bm-core); }
 .bm-row-bar i.hatch { background: var(--bm-hatch), color-mix(in oklch, var(--bm-core) 40%, var(--chrome)); }
@@ -834,8 +837,10 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .bm-stats { display: grid; }
 .bm-stat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 12px 0; border-top: 1px solid var(--chrome-rule); align-items: center; }
 .bm-stat:last-child { border-bottom: 1px solid var(--chrome-rule); }
-.bm-stat b { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; line-height: 1.15; min-width: 0; overflow-wrap: break-word; }
-.bm-stat > span:last-child { font-size: 12.5px; color: var(--chrome-muted); grid-column: 1; }
+.bm-stat b { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; line-height: 1.15; min-width: 0; overflow-wrap: anywhere; }
+.bm-stat > span:last-child { font-size: 12.5px; color: var(--chrome-muted); grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
+/* at large text sizes the tag drops under the value instead of squeezing it */
+@media (max-width: 420px) { .bm-stat .bm-tag { max-width: 40vw; white-space: normal; } }
 .bm-stat .bm-tag { grid-column: 2; grid-row: 1 / span 2; }
 .bm-stat.sm b { font-size: 15px; }
 .bm-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--chrome-muted); border: 1px solid color-mix(in oklch, var(--chrome-muted) 45%, transparent); white-space: nowrap; }

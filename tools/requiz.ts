@@ -68,7 +68,8 @@ export function rulesFromBrief(root: string): string {
 const esc = (s: string) => s.replace(/</g, '&lt;');
 
 /** How many final-round slides fit under the slide cap. */
-export const finalRoundSize = (st: Story) => Math.max(0, Math.min(FINAL_ROUND, LIMITS.slides[1] - st.slides.length));
+/** How many final-round slides to add: none when the story already ends in a callit run (a second run never stacks up). */
+export const finalRoundSize = (st: Story) => (st.slides.at(-2)?.kind === 'callit' ? 0 : Math.max(0, Math.min(FINAL_ROUND, LIMITS.slides[1] - st.slides.length)));
 
 export function buildRequizRequest(st: Story, rules: string): LlmRequest {
   const n = finalRoundSize(st);

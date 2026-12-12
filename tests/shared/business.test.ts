@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BusinessModelSchema, splitRows, togetherShare, type BusinessModel } from '../../shared/business';
 
-const load = (slug: string) => JSON.parse(readFileSync(new URL(`../../library/business/${slug}.json`, import.meta.url), 'utf8'));
+const load = (slug: string) => JSON.parse(readFileSync(new URL(`../fixtures/business/${slug}.json`, import.meta.url), 'utf8'));
 const amazon = () => load('amazon');
 const issues = (m: unknown) => {
   const r = BusinessModelSchema.safeParse(m);

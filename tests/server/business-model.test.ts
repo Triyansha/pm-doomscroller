@@ -15,8 +15,8 @@ import VALID from '../fixtures/stories/valid.json';
 import type { Story } from '../../shared/schema';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
-const amazon = JSON.parse(readFileSync(join(repo, 'library/business/amazon.json'), 'utf8'));
-const exa = JSON.parse(readFileSync(join(repo, 'library/business/exa.json'), 'utf8'));
+const amazon = JSON.parse(readFileSync(join(repo, 'tests/fixtures/business/amazon.json'), 'utf8'));
+const exa = JSON.parse(readFileSync(join(repo, 'tests/fixtures/business/exa.json'), 'utf8'));
 
 let db: Db;
 let root: string;
@@ -131,7 +131,10 @@ describe('generateBusinessModels', () => {
     const sum = await generateBusinessModels(deps(llm), { dryRun: false, maxUsd: 100, slugs: ['exa', 'figma', 'netflix'], today: '2026-12-12' });
     expect(sum.written).toEqual(['exa']);
     expect(sum.rejected).toEqual(['figma', 'netflix']);
-    expect(llm.calls.every((c) => c.webSearch?.maxUses === MAX_SEARCHES)).toBe(true);
+    const first = llm.calls.filter((c) => c.effort !== 'low');
+    expect(first.every((c) => c.webSearch?.maxUses === MAX_SEARCHES)).toBe(true);
+    // figma's invalid answer gets one fix request, without web search; here the fake has no answer for it
+    expect(llm.calls.filter((c) => c.effort === 'low').map((c) => c.webSearch)).toEqual([undefined]);
     const written = JSON.parse(readFileSync(join(root, 'library/business/exa.json'), 'utf8'));
     expect(written.rows[0].storyIds).toEqual(['exa-pricing']); // exa-a16z is not in this database
     expect(readFileSync(join(root, 'library/business/figma.json'), 'utf8')).toBe('{"keep":"the old file"}');
@@ -139,7 +142,25 @@ describe('generateBusinessModels', () => {
     expect(ledger).toHaveLength(3);
     expect(ledger.every((r) => r.kind === 'backfill' && r.batch === false)).toBe(true);
     expect(sum.usd).toBeGreaterThan(0.15); // three calls, five searches each
+    expect(logs.join('\n')).toContain('figma invalid (rows.0.src');
     expect(logs.join('\n')).toContain('figma left out, invalid: rows.0.src');
     expect(logs.join('\n')).not.toContain('Exa is a search engine'); // never model text
+  });
+
+  it('unpacks nested objects sent as JSON text, and a fix request repairs what is left', async () => {
+    const { buildFixRequest, checkModel, unstring } = await import('../../tools/business-model');
+    const md = (slug: string) => readFileSync(join(root, 'library/companies', `${slug}.md`), 'utf8');
+    const req = buildBusinessRequest({ slug: 'exa', name: 'Exa', companyMd: md('exa'), stories: await publishedStories(db, 'exa'), example: JSON.stringify(amazon), today: '2026-12-12' });
+    const stringy = { ...structuredClone(exa), numbers: JSON.stringify(exa.numbers) };
+    expect(checkModel(stringy, 'exa', new Set()).ok).toBe(true);
+    const bad = structuredClone(exa);
+    bad.rows[0].src = [];
+    const c = checkModel(bad, 'exa', new Set());
+    expect(c.ok).toBe(false);
+    const fixUser = buildFixRequest(req, unstring(bad), (c as { reason: string }).reason).user;
+    const llm = fakeLlm({ [req.user]: result(bad), [fixUser]: result(exa) });
+    const sum = await generateBusinessModels(deps(llm), { dryRun: false, maxUsd: 100, slugs: ['exa'], today: '2026-12-12' });
+    expect(sum.written).toEqual(['exa']);
+    expect(await db.select().from(costLedger)).toHaveLength(2);
   });
 });

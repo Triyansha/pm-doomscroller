@@ -7,15 +7,22 @@ import { BusinessModel, layoutDiagram, sectionInView, shareText, type StoryLinkP
 import { CompanyPage } from '../../prototype/src/components/CompanyPage';
 import { FeedbackSheet } from '../../prototype/src/components/Feedback';
 import { StoreProvider } from '../../prototype/src/store';
-import { BUSINESS } from '../../prototype/src/data/business.generated';
+import amazonFixture from '../fixtures/business/amazon.json';
+import exaFixture from '../fixtures/business/exa.json';
 import { clearOutbox } from '../../prototype/src/sync';
 import { STORIES } from '../../prototype/src/data/stories/index.eager';
 import { BusinessModelSchema, type BusinessModel as Model } from '../../shared/business';
 import type { Story } from '../../prototype/src/types';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-const amazon = BUSINESS.amazon!;
-const exa = BUSINESS.exa!;
+// fixed fixtures, so regenerating library/business never changes what these tests see
+const amazon = amazonFixture as unknown as Model;
+const exa = exaFixture as unknown as Model;
+// the company page reads the bundled models; give it the fixtures, not whatever was last generated
+vi.mock('../../prototype/src/data/business.generated', async (orig) => ({
+  ...(await orig<typeof import('../../prototype/src/data/business.generated')>()),
+  BUSINESS: { amazon: (await import('../fixtures/business/amazon.json')).default, exa: (await import('../fixtures/business/exa.json')).default },
+}));
 const stories = STORIES as unknown as Story[];
 
 beforeEach(() => {

@@ -207,3 +207,18 @@ describe('materialize', () => {
     expect(st.selfchecks.S).toEqual({ ...full(true), ts: at(2) });
   });
 });
+
+describe('a final round added later never takes a finish away (2026-12-12)', () => {
+  it('counts a story finished when every slide but the trailing callits is done, and keeps the streak day', () => {
+    const grown = [
+      { id: 'G', subjects: ['acme'], competencies: ['pricing' as const], slides: [{ id: 'g1', kind: 'text' }, { id: 'g2', kind: 'callit' }, { id: 'g3', kind: 'text' }, { id: 'f1', kind: 'callit' }, { id: 'f2', kind: 'callit' }, { id: 'op', kind: 'opinion' }] },
+    ] as Parameters<typeof materialize>[1]['stories'];
+    const done = ['g1', 'g2', 'g3', 'op'].map((s, i) => ev('slide_done', at(i), { storyId: 'G', slideId: s }));
+    const st = materialize(done, { tz: TZ, now: NOW, stories: grown });
+    expect(Object.keys(st.finished)).toEqual(['G']);
+    expect(st.streak).toBe(1);
+    // the body callit (g2) is still required
+    const skipped = materialize(done.filter((e) => e.slideId !== 'g2'), { tz: TZ, now: NOW, stories: grown });
+    expect(skipped.finished).toEqual({});
+  });
+});

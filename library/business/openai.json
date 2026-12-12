@@ -1,0 +1,506 @@
+{
+  "slug": "openai",
+  "name": "OpenAI",
+  "kind": "private",
+  "checked": "2026-12-12",
+  "sub": "price lists, private company",
+  "explainer": "OpenAI builds the GPT models and sells them three ways: ChatGPT subscriptions for people, seats for companies, and API tokens for developers. Free users now see ads. Revenue run rate is almost $50B. For a PM, it is a live case of good, better, best packaging driven by model capability.",
+  "how": "Sells model access by subscription, by seat and by token, and now sells ads next to free answers.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "price lists, no revenue split",
+    "note": "OpenAI is private and does not publish a revenue split. Shares are not shown."
+  },
+  "rows": [
+    {
+      "id": "chatgpt-subscriptions",
+      "name": "ChatGPT subscriptions",
+      "mono": "Ch",
+      "price": {
+        "amount": "$0 to $500",
+        "unit": "a month, by plan"
+      },
+      "text": "Consumer plans from free to Pro. More capable models and higher limits as you pay more.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Go $8, Plus $20, Pro $100, $200 or $500 a month"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "openai-chatgpt-go",
+        "openai-retire-gpt-4o"
+      ],
+      "src": [
+        3,
+        6,
+        0
+      ]
+    },
+    {
+      "id": "chatgpt-business",
+      "name": "ChatGPT Business and Enterprise",
+      "mono": "Bz",
+      "price": {
+        "amount": "$20 to $25",
+        "unit": "per user a month; Enterprise by quote"
+      },
+      "text": "Seats for teams and companies, with admin controls. Consumer reach pulls ChatGPT into the workplace.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat; Business $25 monthly or $20 annual"
+        },
+        {
+          "k": "Change",
+          "v": "Standard seat cut by $5 on Apr 2, 2026",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "openai-codex-staged-release",
+        "openai-symphony-orchestration"
+      ],
+      "src": [
+        7,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "api",
+      "name": "API and developer platform",
+      "mono": "API",
+      "price": {
+        "amount": "$0.10 to $8",
+        "unit": "per 1M input tokens"
+      },
+      "text": "GPT models sold by the token to developers and companies. Named by role: Astra, Sol, Luna.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per token; Astra $8/$40, Sol $2/$10, Luna $0.10/$0.50 in/out per 1M"
+        },
+        {
+          "k": "Change",
+          "v": "Astra input and output cut 20% in GPT-6.2",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "openai-gpt56-price-performance",
+        "openai-gpt61-sol-pricing",
+        "openai-gpt63-astra-pricing",
+        "ramp-stopped-fine-tuning"
+      ],
+      "src": [
+        1
+      ]
+    },
+    {
+      "id": "ads",
+      "name": "ChatGPT Ads",
+      "mono": "Ad",
+      "price": {
+        "amount": "Advertiser bids",
+        "unit": "self-serve ad buying"
+      },
+      "text": "Ads shown on Free and Go plans only. Paid plans stay ad-free.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, bought by advertisers"
+        },
+        {
+          "k": "Aug 2026",
+          "v": "$1B annualized run rate, under 200 days after launch",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "openai-ads"
+      ],
+      "src": [
+        4,
+        5
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$50B annualized",
+        "note": "Company-wide run rate for Sep 2026, per Reuters. Not audited revenue.",
+        "tag": "estimate",
+        "by": "Reuters",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "$852B",
+        "note": "Post-money valuation, $122B round in Mar 2026. Talks reported at ~$1.4T.",
+        "tag": "company",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "50M+ consumers, 9M+ business",
+        "note": "Paying consumer subscribers and paying business users, Feb 27, 2026.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      }
+    ],
+    "full": {
+      "sub": "private company, no public filings",
+      "chart": {
+        "title": "Revenue run rate",
+        "sub": "$M, annualized",
+        "label": "Annualized revenue run rate rose from over $25B at the end of Feb 2026 to almost $50B in Sep 2026.",
+        "points": [
+          {
+            "date": "2026-02",
+            "value": 25000,
+            "label": ">$25B",
+            "tag": "estimate",
+            "by": "Reuters",
+            "floor": true,
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 50000,
+            "label": "~$50B",
+            "tag": "estimate",
+            "by": "Reuters",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Ads",
+          "sub": "new line",
+          "stats": [
+            {
+              "value": "$1B run rate",
+              "note": "Annualized, reached in under 200 days (Aug 31, 2026).",
+              "tag": "company",
+              "src": [
+                4,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Aug to Nov 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Annualized revenue reached almost $50B in Sep 2026, from over $25B at the end of Feb, per Reuters.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "ChatGPT Ads hit a $1B annualized run rate in under 200 days, and self-serve buying opened in Europe.",
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "GPT-6.2 Astra cut to $8 input and $40 output per 1M tokens, from $10 and $50 for GPT-6, a 20% drop.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "ChatGPT Business standard seat cut by $5 on Apr 2, to $20 annual or $25 monthly.",
+        "src": [
+          7
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "OpenAI is reported to be seeking at least $30B at ~$1.4T, after $122B at $852B in March. IPO ruled out for 2026.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products by the line they feed",
+    "diagram": {
+      "title": "What feeds what at OpenAI",
+      "label": "Free ChatGPT feeds Ads, subscriptions and Business seats. The same models also feed the API.",
+      "caption": "Free and Go users carry the ads. Heavy users upgrade. Workplace use pulls in seats.",
+      "nodes": [
+        {
+          "id": "free",
+          "label": "Free ChatGPT",
+          "sub": "1B+ weekly users",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "ads",
+          "label": "Ads",
+          "sub": "Free and Go only",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "subs",
+          "label": "Subscriptions",
+          "sub": "Go, Plus, Pro",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "biz",
+          "label": "Business",
+          "sub": "seats",
+          "col": 1,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "free",
+          "to": "ads"
+        },
+        {
+          "from": "free",
+          "to": "subs"
+        },
+        {
+          "from": "free",
+          "to": "biz",
+          "label": "workplace use",
+          "faint": true
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "ChatGPT plans",
+        "feeds": [
+          "ChatGPT subscriptions",
+          "ChatGPT Ads"
+        ],
+        "how": "A ladder of plans. Free and Go carry ads; paid plans do not.",
+        "items": [
+          {
+            "name": "Free",
+            "what": "Entry plan with limits, supported by ads.",
+            "earn": "Ads",
+            "mono": "Fr",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Go",
+            "what": "Low-cost middle rung at $8 a month. May include ads.",
+            "earn": "$8 a month, plus ads",
+            "mono": "Go",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Plus",
+            "what": "Standard paid plan for everyday users.",
+            "earn": "$20 a month",
+            "mono": "+",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Pro",
+            "what": "Highest limits, in three tiers.",
+            "earn": "$100, $200 or $500 a month",
+            "mono": "Pr",
+            "src": [
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Model family",
+        "feeds": [
+          "API",
+          "ChatGPT subscriptions"
+        ],
+        "how": "One family, named by role. Sold by the token in the API and bundled by plan in ChatGPT.",
+        "items": [
+          {
+            "name": "GPT-6 Astra",
+            "what": "Top model for the hardest work.",
+            "earn": "$8 in / $40 out per 1M tokens",
+            "mono": "As",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "GPT-6 Sol",
+            "what": "Everyday model, the default for paid use.",
+            "earn": "$2 in / $10 out per 1M tokens",
+            "mono": "So",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "GPT-6 Luna",
+            "what": "Efficient, cheap tier.",
+            "earn": "$0.10 in / $0.50 out per 1M tokens",
+            "mono": "Lu",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Work and commerce",
+        "feeds": [
+          "ChatGPT Business",
+          "ChatGPT Ads"
+        ],
+        "how": "Ways to make ChatGPT a place where work and buying happen.",
+        "items": [
+          {
+            "name": "Codex",
+            "what": "Coding agent, included with ChatGPT plans.",
+            "earn": "Bundled in plans",
+            "mono": "Cx",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Agentic checkout",
+            "what": "Buying inside ChatGPT, built on an open commerce protocol with Stripe.",
+            "earn": "Not published",
+            "mono": "Co",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "sora-licensing",
+        "name": "Sora and IP licensing",
+        "mono": "So",
+        "stage": "early",
+        "text": "AI video, with a licence deal that lets Disney characters appear in it.",
+        "why": "A new kind of rights deal, and no reported revenue yet.",
+        "charges": "Licence, not published",
+        "storyIds": [
+          "disney-sora-license"
+        ],
+        "src": []
+      },
+      {
+        "id": "agentic-commerce",
+        "name": "Agentic commerce",
+        "mono": "Ac",
+        "stage": "early",
+        "text": "Checkout inside ChatGPT, using an open protocol built with Stripe.",
+        "why": "No disclosed revenue. It could add a take on purchases.",
+        "charges": "Not published",
+        "storyIds": [
+          "stripe-agentic-commerce-protocol"
+        ],
+        "src": []
+      },
+      {
+        "id": "compute",
+        "name": "Own chips and compute",
+        "mono": "Cp",
+        "stage": "build-out",
+        "text": "Custom inference chips and data centres, to lower the cost of each token.",
+        "why": "A cost bet, not a revenue line. Pays back only if usage keeps growing.",
+        "charges": "Not sold",
+        "storyIds": [],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From press reports, OpenAI posts and price pages to Dec 2026. OpenAI is private, so revenue figures are run rates, not audited. Prices change often.",
+  "sources": [
+    {
+      "title": "Thrad, How does ChatGPT make money? 2026 revenue breakdown (citing Reuters, Mar and Oct 2026)",
+      "url": "https://www.thrad.ai/content/chatgpt-revenue-streams-breakdown"
+    },
+    {
+      "title": "Puter, OpenAI API pricing, full breakdown (Nov 2026)",
+      "url": "https://developer.puter.com/tutorials/openai-api-pricing/"
+    },
+    {
+      "title": "TechCrunch, OpenAI reportedly in talks to raise $30B at $1.4T (Sep 29, 2026)",
+      "url": "https://techcrunch.com/2026/09/29/openai-reportedly-in-talks-to-raise-30b-round-at-1-4t-valuation/"
+    },
+    {
+      "title": "Enrich Labs, ChatGPT pricing 2026 (Nov 2026)",
+      "url": "https://www.enrichlabs.ai/blog/chatgpt-pricing"
+    },
+    {
+      "title": "Digiday, ChatGPT ads business hits $1B run rate (Aug 31, 2026)",
+      "url": "https://digiday.com/media-buying/openais-chatgpt-ads-business-hits-1-billion-run-rate-as-europe-gets-self-serve-access/"
+    },
+    {
+      "title": "OpenAI, ChatGPT Ads reaches $1B annualized revenue run rate (Aug 2026)",
+      "url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/"
+    },
+    {
+      "title": "nocode.mba, ChatGPT pricing in 2026",
+      "url": "https://www.nocode.mba/articles/chatgpt-pricing"
+    },
+    {
+      "title": "Beam, ChatGPT Enterprise pricing guide (2026)",
+      "url": "https://www.beam.cloud/blog/chatgpt-enterprise-pricing"
+    }
+  ]
+}

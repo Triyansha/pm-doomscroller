@@ -65,7 +65,18 @@ export type SelfCheck = { explain: boolean; alternative: boolean; evidence: bool
  * The story fields materialize() reads: id, subjects, competencies and the slide ids. A full Story
  * satisfies it; the server loads only these (server/state.ts loadStories) instead of every story's JSON.
  */
-export type StoryFacts = Pick<Story, 'id' | 'subjects' | 'competencies'> & { slides: Pick<Story['slides'][number], 'id'>[] };
+export type StoryFacts = Pick<Story, 'id' | 'subjects' | 'competencies'> & { slides: { id: string; kind?: string }[] };
+
+/**
+ * The slides a reader must have done for a story to count as finished: all of them except the final
+ * round, the callits that run up to the closing slide. A final round added to a story the reader had
+ * already finished must not take the finish (and the streak day) away (2026-12-12, tools/requiz.ts).
+ */
+export function slidesToFinish(slides: StoryFacts['slides']): { id: string }[] {
+  let end = slides.length - 1; // the closing slide stays required
+  while (end > 0 && slides[end - 1]!.kind === 'callit') end--;
+  return [...slides.slice(0, end), ...slides.slice(slides.length - 1)];
+}
 
 export type MaterializeOpts = {
   tz: string;
@@ -186,7 +197,7 @@ export function materialize(events: UserEvent[], opts: MaterializeOpts): UserSta
         earn(xpFor(e), t);
         bump(sid, AFFINITY.slide, t);
         const story = byId.get(sid);
-        if (story && !st.finished[sid] && story.slides.length > 0 && story.slides.every((x) => done.includes(x.id))) {
+        if (story && !st.finished[sid] && story.slides.length > 0 && slidesToFinish(story.slides).every((x) => done.includes(x.id))) {
           st.finished[sid] = e.ts;
           finishDays.add(localDay(new Date(t), tz));
           earn(XP.finished, t);

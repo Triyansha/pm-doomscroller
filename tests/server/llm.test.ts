@@ -113,11 +113,11 @@ describe('anthropicLlm', () => {
     expect(p.thinking).toBeUndefined();
   });
 
-  it('Sonnet with web search: still auto + instruction, never forced', async () => {
+  it('Sonnet with web search: auto + instruction, never forced, and no disable_parallel_tool_use (a 400 with web search)', async () => {
     create.mockResolvedValue(message);
     await anthropicLlm('k').create({ ...req, model: MODEL_SONNET });
     const p = create.mock.calls[0][0];
-    expect(p.tool_choice).toEqual({ type: 'auto', disable_parallel_tool_use: true });
+    expect(p.tool_choice).toEqual({ type: 'auto' });
     expect(p.system.at(-1).text).toContain('emit tool exactly once');
   });
 

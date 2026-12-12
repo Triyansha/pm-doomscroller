@@ -55,7 +55,9 @@ function toParams(p: LlmRequest): Params {
   if (p.tool) {
     if (!supportsForcedToolChoice(p.model)) {
       // Forced choice is a 400 on this model: auto, at most one call, and an instruction naming the tool.
-      toolChoice = { type: 'auto', disable_parallel_tool_use: true };
+      // With web search (dynamic filtering runs as programmatic tool calling) disable_parallel_tool_use
+      // is a 400 too, so the instruction alone keeps it to one emit call.
+      toolChoice = p.webSearch ? { type: 'auto' } : { type: 'auto', disable_parallel_tool_use: true };
       system.push({ type: 'text', text: toolInstruction(p.tool.name) });
     } else if (p.webSearch) {
       // A forced tool would stop the model searching first, so with web search the choice is auto.

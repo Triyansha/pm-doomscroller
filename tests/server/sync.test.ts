@@ -166,7 +166,7 @@ describe('loadStories', () => {
     const facts = await loadStories(db);
     const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
     expect([...facts].sort(byId)).toEqual(
-      STORIES.map((s) => ({ id: s.id, subjects: s.subjects, competencies: s.competencies, slides: s.slides.map((x) => ({ id: x.id })) })).sort(byId),
+      STORIES.map((s) => ({ id: s.id, subjects: s.subjects, competencies: s.competencies, slides: s.slides.map((x) => ({ id: x.id, kind: x.kind })) })).sort(byId),
     );
     // A log that finishes a story (every slide done), bookmarks, calls and dwells.
     const events: UserEvent[] = [

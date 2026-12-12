@@ -245,6 +245,72 @@ const [DW, DH] = sizes[sizes.length - 1];
   await ctx.close();
 }
 
+// ---------------- company page with a business model (plan 2026-12-12) ----------------
+// Amazon's model is bundled (business.generated.ts), so it renders with no API. Every size: axe, 44px targets,
+// 12px text (SVG labels excepted: the diagram and chart are role=img with a full description), and a visible,
+// unobscured focus ring on every control, with the rows, folds and money-map groups open.
+async function openBusinessPage(p, slug = 'Amazon') {
+  await p.evaluate(() => { document.querySelector('.feed')?.scrollTo({ top: 0 }); });
+  await p.click('button[aria-label="Companies and filters"]');
+  await p.click(`button[aria-label="About ${slug}: its posts and coverage"]`);
+  await p.waitForSelector('.cpage .bm', { timeout: 5000 });
+  await p.evaluate(() => document.querySelectorAll('.cpage .bm details').forEach((d) => (d.open = true)));
+  await p.waitForTimeout(250);
+}
+for (const [W, H] of sizes) {
+  const size = `${W}x${H}`;
+  const { ctx, p } = await boot(W, H);
+  try {
+    await openBusinessPage(p);
+    const scope = 'business model';
+    await axe(p, size, scope, '.cpage');
+    await targets(p, size, scope, '.cpage');
+    const small = await p.evaluate((min) => {
+      const out = [];
+      const w = document.createTreeWalker(document.querySelector('.cpage .bm'), NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        const e = n.parentElement;
+        if (!n.textContent.trim() || !e || e.closest('svg') || !window.__a11y.visible(e)) continue;
+        const fs = parseFloat(getComputedStyle(e).fontSize);
+        if (fs < min - 0.01) out.push(`${fs}px ${window.__a11y.label(e)}`);
+      }
+      return out;
+    }, MIN_TEXT);
+    for (const d of small) add('text-size', size, `${scope}: ${d}`);
+    // focus ring on every control in the model: walk it with real Tab presses (Tab scrolls each into view)
+    const n = await p.evaluate(() => document.querySelectorAll('.cpage .bm :is(summary, button, a[href])').length);
+    await p.evaluate(() => document.querySelector('.cpage').focus());
+    const reached = new Set();
+    for (let i = 0; i < n + 12; i++) {
+      await p.keyboard.press('Tab');
+      const r = await p.evaluate(() => {
+        const e = document.activeElement;
+        if (!e || !e.closest('.cpage .bm')) return { outside: true };
+        const { rgba, ratio, backdrop, label, over } = window.__a11y;
+        const cs = getComputedStyle(e);
+        const rect = e.getBoundingClientRect();
+        const hit = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, rect.left + rect.width / 2)), Math.min(innerHeight - 1, Math.max(0, rect.top + Math.min(rect.height, 44) / 2)));
+        const covered = rect.width > 0 && hit && !(hit === e || e.contains(hit) || hit.contains(e));
+        const bg = backdrop(e.parentElement);
+        const idx = [...document.querySelectorAll('.cpage .bm :is(summary, button, a[href])')].indexOf(e);
+        return { idx, name: label(e), none: cs.outlineStyle === 'none' || parseFloat(cs.outlineWidth) < 2, r: ratio(over(rgba(cs.outlineColor), bg), bg), covered, hitName: hit && label(hit) };
+      });
+      if (r.outside) { if (reached.size) break; continue; } // past the model: into the stories
+      reached.add(r.idx);
+      if (r.none) add('focus-visible', size, `${scope}: ${r.name}: no visible focus ring`);
+      else if (r.r < 3) add('focus-contrast', size, `${scope}: ${r.name}: focus ring ${r.r.toFixed(2)}:1 (< 3:1)`);
+      if (r.covered) add('focus-obscured', size, `${scope}: ${r.name}: covered by ${r.hitName}`);
+    }
+    if (reached.size < n) add('focus', size, `${scope}: Tab reached ${reached.size} of ${n} controls`);
+    // Tab stays inside the company page (it is a modal dialog)
+    const trapped = await p.evaluate(() => document.querySelector('.cpage').contains(document.activeElement));
+    if (!trapped) add('dialog-trap', size, `${scope}: focus left the company page`);
+  } catch (e) {
+    add('dialog-open', size, `business model: ${String(e).split('\n')[0]}`);
+  }
+  await ctx.close();
+}
+
 // ---------------- reduced motion ----------------
 {
   const [W, H] = sizes[0];

@@ -140,6 +140,42 @@ for (const [W, H] of sizes) {
         await p.waitForTimeout(150);
       }
     }
+    // A company page with a business model (plan 2026-12-12): Amazon (public, map diagram) and Exa (private,
+    // numbers and chart), bundled so no API is needed. Folded as it opens, then every row, fold and money-map
+    // group open: nothing may poke past the page's right edge or make it scroll sideways.
+    if (!only) {
+      for (const name of ['Amazon', 'Exa']) {
+        await p.keyboard.press('Escape').catch(() => {});
+        await p.evaluate(() => document.querySelector('.feed')?.scrollTo({ top: 0 }));
+        await p.click('button[aria-label="Companies and filters"]');
+        await p.click(`button[aria-label="About ${name}: its posts and coverage"]`);
+        await p.waitForSelector('.cpage .bm');
+        await p.waitForTimeout(300);
+        if (big) await p.evaluate(() => { const els = [...document.querySelectorAll('.cpage *')]; const fs = els.map((e) => parseFloat(getComputedStyle(e).fontSize)); els.forEach((e, i) => e.style.setProperty('font-size', fs[i] * 2 + 'px', 'important')); });
+        for (const open of [false, true]) {
+          if (open) await p.evaluate(() => document.querySelectorAll('.cpage details').forEach((d) => (d.open = true)));
+          await p.waitForTimeout(200);
+          const r = await p.evaluate(() => {
+            const page = document.querySelector('.cpage'), sc = page.querySelector('.cpage-scroll'), pr = page.getBoundingClientRect();
+            let worst = 0, who = '';
+            sc.querySelectorAll('*').forEach((e) => { if (e.closest('.sr-only, .cpage-sources, .spine') || e.closest('svg') && e.tagName !== 'svg') return; /* an SVG clips its own content: the svg box is what is measured */ const b = e.getBoundingClientRect(); if (b.width && b.right - pr.right > worst) { worst = b.right - pr.right; who = e.tagName.toLowerCase() + '.' + String(e.className?.baseVal ?? e.className).split(' ')[0]; } });
+            // the business model's own content must stay inside its 16px gutters
+            const bm = page.querySelector('.bm').getBoundingClientRect();
+            let gut = 0, gwho = '';
+            page.querySelectorAll('.bm .bm-blk > *, .bm .bm-head > *').forEach((e) => { const b = e.getBoundingClientRect(); const o = Math.max(bm.left + 16 - b.left, b.right - (bm.right - 16)); if (b.width && o > gut) { gut = o; gwho = e.tagName.toLowerCase() + '.' + String(e.className?.baseVal ?? e.className).split(' ')[0]; } });
+            const ox = getComputedStyle(sc).overflowX;
+            return { sideways: ['clip', 'hidden'].includes(ox) ? 0 : sc.scrollWidth - sc.clientWidth, poke: Math.round(worst), who, gut: Math.round(gut), gwho, chars: page.querySelector('.bm').textContent.length };
+          });
+          const base = { storyId: `company:${name.toLowerCase()}${open ? ':open' : ''}`, slideIndex: -1, size: `${W}x${H}${big ? '@200%' : ''}` };
+          if (r.chars < 400) issues.push({ ...base, kind: 'overlap', px: 0, detail: 'business model rendered no content' });
+          if (r.sideways > 1) issues.push({ ...base, kind: 'sideways', px: r.sideways });
+          if (r.poke > 1) issues.push({ ...base, kind: 'sideways', px: r.poke, detail: r.who });
+          if (!big && r.gut > 1) issues.push({ ...base, kind: 'sideways', px: r.gut, detail: `outside the 16px gutter: ${r.gwho}` });
+        }
+        await p.keyboard.press('Escape');
+        await p.waitForTimeout(150);
+      }
+    }
     await ctx.close();
   }
 }

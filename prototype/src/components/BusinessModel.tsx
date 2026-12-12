@@ -231,7 +231,7 @@ const monthIdx = (d: string) => Number(d.slice(0, 4)) * 12 + Number(d.slice(5, 7
 const monthLabel = (d: string) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(2, 4)}`;
 
 function Chart({ chart }: { chart: NonNullable<NonNullable<Model['numbers']>['full']>['chart'] & object }) {
-  const W = 338, H = 156, L = 34, R = 10, T = 18, B = 26;
+  const W = 338, H = 156, L = 42, R = 10, T = 18, B = 26;
   const pts = chart.points;
   const lo = Math.min(...pts.map((p) => p.value)), hi = Math.max(...pts.map((p) => p.value));
   const log = hi / lo >= 20;

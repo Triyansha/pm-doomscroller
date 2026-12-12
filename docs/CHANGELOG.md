@@ -2,6 +2,23 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-12 15:13 PST — 989e1f8
+- feat: pilot business models (Amazon, Figma, Netflix, OpenAI, Exa); finishing a story survives an added final round
+- merge feature/new-companies into build/v1
+- chore: refresh the 390px build screenshots
+- feat(business): tools/business-model.ts generator with dry run, caps and validation
+- test(layout,a11y): audit and a11y gates open a company page with a business model
+- feat(company): business-model section on company pages (round 3)
+- feat(business): bundle library/business models with inlined Simple Icons 13.21.0 paths
+- feat(business): BusinessModelSchema with source refines; Amazon and Exa fixtures from round 3
+- chore: regenerate company data from library/companies and library/publications
+- library: 20 fast-growing startups (owner-approved 2026-12-12), no new blogs; plan for the company business-model page
+- fix: a11y gate no longer opens the removed self-check; requiz can resume past a finished batch; research: business-model mockups (rounds 1-3), sources proposal, quiz sample
+- feat: feedback duckling on company pages, notes saved against the company
+- feat: scenario quizzes and a final round, heading/hook rules, Companies | Blogs filter
+- fix: newest arrivals on top, open at the top when they're unseen; invite carries the tester's name
+- docs: changelog for release 15edcde
+
 ## 2026-12-11 10:26 PST — 15edcde
 - merge main (run data) into build/v1
 - feat: beta welcome tip to add the app to the home screen

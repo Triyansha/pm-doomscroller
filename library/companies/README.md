@@ -1,8 +1,8 @@
 # Company library
 
-There is one Markdown file per company. Each file gives the mission, why the company matters to a PM, dated decisions worth studying, direct primary-source links (engineering blog, newsroom, investor relations, filings) and independent coverage. Every file is checked as of **2026-12-06**.
+There is one Markdown file per company. Each file gives the mission, why the company matters to a PM, dated decisions worth studying, direct primary-source links (engineering blog, newsroom, investor relations, filings) and independent coverage. Every file is checked as of **2026-12-06**, except the 20 fast-growing startups added on **2026-12-12**, which were checked that day: Clay, Cognition, fal, Figure AI, Gamma, Granola, Harvey, Kalshi, Legora, Lovable, Mercor, OpenEvidence, OpenRouter, Physical Intelligence, Ramp, Replit, Sierra, Suno, Supabase and Wispr Flow.
 
-There are **35 companies**: 19 public companies and 16 private companies or subsidiaries. The status, ticker and sector values below come from each file's frontmatter. The logo column shows whether `prototype/public/logos/` holds a mark for the company.
+There are **55 companies**: 19 public companies and 36 private companies or subsidiaries. The status, ticker and sector values below come from each file's frontmatter. The logo column shows whether `prototype/public/logos/` holds a mark for the company.
 
 ## Index
 
@@ -14,17 +14,28 @@ There are **35 companies**: 19 public companies and 16 private companies or subs
 | [Anthropic](anthropic.md) | Public · NASDAQ: ANT (listed 2026-11-19) | ai-lab, models, api, developer-tools | Yes (`anthropic.svg`) | Same model, two products split by safeguards; frontier models metered apart from subscriptions |
 | [Anysphere (Cursor, now Grok Build)](anysphere-cursor.md) | Subsidiary of SpaceX (NASDAQ: SPCX), part of SpaceX Super Intelligence | developer-tools, ai-coding, agents | Yes (`cursor.svg`) | From wrapper to model company to acquired asset in about two years |
 | [Apple](apple.md) | Public · NASDAQ: AAPL | consumer-hardware, platforms, app-store, services, consumer-ai | Yes (`apple.svg`) | The hardware-plus-services flywheel |
+| [Clay](clay.md) | Private | sales-tech, go-to-market, data-enrichment, agents, saas | **No**, letter mark | Created the "GTM engineer" role; repriced on purpose, knowing it would cost revenue |
+| [Cognition (Devin, Windsurf)](cognition.md) | Private | ai-coding, agents, developer-tools, enterprise-ai, models | **No**, letter mark | An autonomous agent instead of a copilot; bought Windsurf to add an IDE |
 | [Cohere](cohere.md) | Private | ai-lab, models, api, enterprise-ai, sovereign-ai | Yes (`cohere.svg`) | An enterprise-only, sovereign-AI focus as deliberate positioning |
 | [Databricks](databricks.md) | Private | data-platform, analytics, ai-infrastructure, enterprise-saas | Yes (`databricks.svg`) | Discloses like a public company while staying private; buys its way to business users |
 | [DoorDash](doordash.md) | Public · NASDAQ: DASH | marketplace, delivery, local-commerce, grocery, advertising, autonomy | Yes (`doordash.svg`) | Membership lowers fees per order; growth by acquisition (Wolt, Deliveroo, Instacart) |
 | [Duolingo](duolingo.md) | Public · NASDAQ: DUOL | edtech, consumer-subscription, gamification, consumer-ai | Yes (`duolingo.svg`) | Choosing users over revenue, on purpose; gamification at scale |
 | [ElevenLabs](elevenlabs.md) | Private | voice-ai, models, api, agents, creative-tools | Yes (`elevenlabs.svg`) | Three businesses on one model stack |
 | [Exa](exa.md) | Private | ai-search, api, developer-tools, agents | Yes (`exa.svg`) | The customer is an agent, not a person |
+| [fal](fal.md) | Private | ai-infrastructure, inference, generative-media, api, developer-platform | **No**, letter mark | The inference layer behind other companies' AI image and video features |
 | [Figma](figma.md) | Public · NYSE: FIG | design-tools, collaboration, saas, ai-apps | Yes (`figma.svg`) | Moving from seat pricing to seats plus AI credits |
+| [Figure AI](figure-ai.md) | Private | robotics, humanoids, ai-models, hardware, manufacturing | **No**, letter mark | Hardware hype vs. real deployments; builds its own factory and data app |
+| [Gamma](gamma.md) | Private | productivity, ai-apps, presentations, saas | **No**, letter mark | Capital-efficient product-led growth: $100M ARR, profitable, about 50 staff |
 | [Google DeepMind](google-deepmind.md) | Unit of Alphabet (no separate listing) | ai-lab, models, api, science, consumer-ai | Yes (`deepmind.svg`) | Distribution is the moat |
+| [Granola](granola.md) | Private | productivity, ai-apps, meetings, enterprise-ai | **No**, letter mark | Escaping a commodity feature: from notetaker to company context for agents |
+| [Harvey](harvey.md) | Private | legal-ai, vertical-ai, enterprise-ai, agents | **No**, letter mark | Vertical AI sold to the most conservative buyers |
 | [Hugging Face](hugging-face.md) | Private; NVIDIA acquisition pending | ml-platform, open-source, developer-tools, inference, robotics | Yes (`huggingface.svg`) | The neutral-hub business model, now under a hardware owner |
 | [Instacart (Maplebear Inc.)](instacart.md) | Public · NASDAQ: CART; DoorDash acquisition pending | marketplace, grocery, delivery, retail-media, enterprise-software | Yes (`instacart.svg`) | Retail media as a second business model |
+| [Kalshi](kalshi.md) | Private | fintech, prediction-markets, exchange, sports, derivatives | **No**, letter mark | Sports as the wedge into a regulated exchange; regulation is both moat and main risk |
+| [Legora](legora.md) | Private | legal-ai, vertical-ai, enterprise-ai, agents | **No**, letter mark | Harvey's Europe-born rival: a two-player vertical race |
 | [Linear](linear.md) | Private | productivity, developer-tools, project-management, agents | Yes (`linear.svg`) | An opinionated method instead of configurability |
+| [Lovable](lovable.md) | Private | ai-coding, app-builder, no-code, agents, developer-tools | **No**, letter mark | Fastest ARR ramp on record with a tiny team; the user is not an engineer |
+| [Mercor](mercor.md) | Private | ai-data, marketplace, evals, future-of-work | **No**, letter mark | A labor marketplace whose buyer is an AI lab; read gross vs. net revenue |
 | [Meta Platforms](meta.md) | Public · NASDAQ: META | social, advertising, ai-models, consumer-ai, ar-vr, messaging | Yes (`meta.svg`) | Ads-auction economics funding open models and AI products |
 | [Microsoft](microsoft.md) | Public · NASDAQ: MSFT | cloud, productivity-software, ai-platforms, developer-tools, gaming, devices | Yes (`microsoft.svg`) | Copilot as a per-seat AI upsell on an installed base |
 | [Mistral AI](mistral-ai.md) | Private | ai-lab, models, api, open-weights, sovereign-ai, compute | Yes (`mistralai.svg`) | Positioning as Europe's open-weights, sovereign lab |
@@ -32,20 +43,29 @@ There are **35 companies**: 19 public companies and 16 private companies or subs
 | [Notion](notion.md) | Private | productivity, collaboration, saas, ai-agents | Yes (`notion.svg`) | Bundle first, meter later |
 | [NVIDIA](nvidia.md) | Public · NASDAQ: NVDA | semiconductors, ai-infrastructure, data-center, developer-platform | Yes (`nvidia.svg`) | Selling the full stack, not the chip; owning the ecosystem |
 | [OpenAI](openai.md) | Private | ai-lab, models, api, consumer-ai, ads | Yes (`openai.svg`) | The model lineup maps onto pricing tiers; ads for free users |
+| [OpenEvidence](openevidence.md) | Private | healthcare-ai, ai-search, advertising, enterprise-ai | **No**, letter mark | Free to doctors, paid for by pharma ads: a consumer-style go-to-market in healthcare |
+| [OpenRouter](openrouter.md) | Subsidiary of Stripe (private), acquired November 2026 | ai-infrastructure, api, developer-tools, marketplace | **No**, letter mark | A marketplace in the middle of the model market; neutrality under a new owner |
 | [Perplexity](perplexity.md) | Private | ai-search, consumer-ai, agents, browser, api | Yes (`perplexity.svg`) | The product moved from answers to actions |
+| [Physical Intelligence](physical-intelligence.md) | Private | robotics, ai-lab, models, open-source, api | **No**, letter mark | A pre-revenue research bet: one model for any robot, open weights, then an API |
 | [Pinterest](pinterest.md) | Public · NYSE: PINS | social, visual-search, advertising, shopping, consumer-ai | Yes (`pinterest.svg`) | High-intent discovery that has to convert |
+| [Ramp](ramp.md) | Private | fintech, corporate-cards, spend-management, ai-agents | **No**, letter mark | $2B+ annualized revenue while cash-flow positive; internal AI tools shipped as products |
+| [Replit](replit.md) | Private | developer-tools, ai-coding, agents, app-builder, enterprise-ai | Yes (`replit.svg`) | Pivoted from education IDE to agent app builder; compare with Lovable |
 | [Robinhood](robinhood.md) | Public · NASDAQ: HOOD | fintech, brokerage, crypto, prediction-markets, subscription | Yes (`robinhood.svg`) | Zero commission, with revenue from elsewhere |
 | [Scale AI](scale-ai.md) | Private | ai-data, evals, enterprise-ai, defense, government | **No**, letter mark | A customer-concentration shock |
 | [Shopify](shopify.md) | Public · NASDAQ: SHOP (also TSX) | commerce-platform, saas, payments, agentic-commerce, developer-platform | Yes (`shopify.svg`) | "Arming the rebels": a platform for merchants, now for agents |
+| [Sierra](sierra.md) | Private | customer-service, agents, enterprise-ai, voice-ai | **No**, letter mark | Outcome-based pricing; agents replacing a whole software category |
 | [Snap Inc.](snap.md) | Public · NYSE: SNAP | social, messaging, camera, augmented-reality, advertising, subscription | Yes (`snap.svg`) | Camera-first, friends-first design |
 | [Spotify](spotify.md) | Public · NYSE: SPOT | streaming, audio, subscription, advertising, creator-economy | Yes (`spotify.svg`) | The freemium funnel at global scale |
 | [Stripe](stripe.md) | Private | fintech, payments, developer-platform, stablecoins, agentic-commerce | Yes (`stripe.svg`) | Its annual letter works like a private company's 10-K |
+| [Suno](suno.md) | Private | ai-music, creative-tools, consumer-subscription, consumer-ai | Yes (`suno.svg`) | Consumer AI subscriptions; licensing with some labels while others sue |
+| [Supabase](supabase.md) | Private | developer-platform, database, open-source, ai-infrastructure | Yes (`supabase.svg`) | The default backend for AI app builders; open source as distribution |
 | [Uber](uber.md) | Public · NYSE: UBER | marketplace, mobility, delivery, autonomy, advertising | Yes (`uber.svg`) | Marketplace balancing with dynamic pricing; autonomy partners |
 | [Vercel](vercel.md) | Private | developer-platform, cloud, ai-infrastructure, open-source | Yes (`vercel.svg`) | Open source as the top of the funnel |
+| [Wispr Flow](wispr-flow.md) | Private | voice-ai, consumer-ai, productivity, interfaces | **No**, letter mark | Voice as the new input interface; competing with free OS dictation |
 | [xAI (now SpaceX Super Intelligence)](xai.md) | Subsidiary of SpaceX (NASDAQ: SPCX) | ai-lab, models, api, consumer-ai, compute | Yes (`xai.svg`) | Revenue is mostly compute, not chat |
 
 Logo notes:
-- **33 of 35 companies have a mark.** Amazon and Scale AI fall back to the letter mark. Amazon is absent from Simple Icons 16.40.0, svgl and Lobe Icons (`research/logos-and-icons.md` §2). Do not use the AWS mark for Amazon.
+- **36 of 55 companies have a mark.** Amazon and Scale AI fall back to the letter mark. Of the 20 startups added on 2026-12-12, only Replit, Suno and Supabase are in Simple Icons 13.21.0; the other 17 have `logo: none` and fall back to the letter mark (checked 2026-12-12; Codeium is in Simple Icons but is Windsurf's old brand, so it is not used for Cognition). Amazon is absent from Simple Icons 16.40.0, svgl and Lobe Icons (`research/logos-and-icons.md` §2). Do not use the AWS mark for Amazon.
 - **Some frontmatter `logo:` values don't match the file on disk.**
   - `amazon.md` says `simple-icons:amazon`, but no such icon exists.
   - `openai.md` says `simple-icons:openai`, but the file came from Lobe Icons.
@@ -75,6 +95,10 @@ Logo notes:
 | **Cohere agreed to acquire Aleph Alpha.** The deal is **pending** regulatory approval. Cohere also acquired Reliant AI on 2026-05-19. | 2026-09-16 | [cohere.md](cohere.md) |
 | **Databricks raised $5B at a $190B valuation** and is still private. It also acquired Panther (agreed 2026-06-16) and Row Zero (2026-09-24). | 2026-08-13 | [databricks.md](databricks.md) |
 | **Vercel acquired Better Auth.** | 2026-07-07 | [vercel.md](vercel.md) |
+| **Stripe acquired OpenRouter.** Announced 2026-08-19, terms not disclosed (press reported $7B+). Stripe's blog says the deal completed in November 2026. OpenRouter says it keeps the same name, product and roadmap. | 2026-08-19 / 2026-11 | [openrouter.md](openrouter.md) |
+| **Supabase agreed to acquire Turso** (SQLite). Terms not disclosed; close not confirmed. | 2026-10-02 | [supabase.md](supabase.md) |
+| **Mercor agreed to acquire Deeptune** (reinforcement-learning environments). | 2026-07-09 | [mercor.md](mercor.md) |
+| **Replit acquired Atta** (business analysis and charting). | 2026-09-25 | [replit.md](replit.md) |
 | **Notion named its first board.** It is still private, with no S-1. | 2026-06-08 | [notion.md](notion.md) |
 
 Still private with IPO talk but no filing: Cohere, ElevenLabs, Mistral AI, Notion, Perplexity, Vercel, Databricks.

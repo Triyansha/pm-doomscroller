@@ -43,6 +43,7 @@ The single list of what's planned. Owner decides; Claude keeps it current.
 | L2 | Time-in-app can double-count with two tabs open | bug | S | build review | 2026-12-09 |
 | L3 | Cache the feed on the phone if first load gets slow | tweak | M | build review | 2026-12-09 |
 | L4 | Full content-security policy | tweak | S | build review | 2026-12-09 |
+| L5 | Refresh business models after each earnings season (Feb, May, Aug, Nov): `tools/business-model.ts --dry-run`, then `--yes --slugs …`, `npm run build:companies`, preview, ship. Owner says "refresh business models". An automatic quarterly job is v2 | chore | S | business-model plan | 2026-12-12 |
 
 ## No
 | # | Item | Why | Decided |

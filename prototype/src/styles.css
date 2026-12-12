@@ -69,6 +69,12 @@ a { color: inherit; }
 /* 44px hit area; negative margins keep the banner one slim line (32px). */
 .stale-banner .icon-btn { width: 44px; height: 44px; flex: none; margin: -6px -6px -6px 0; }
 @media (max-width: 400px) { .offline-chip { padding: 0 6px; } }
+/* the name hides rather than shrink to "P…" when the bar is crowded (owner, 2026-12-12: filter button added) */
+@media (max-width: 380px) { .brand { display: none; } }
+.bar:has(.offline-chip) .brand, .bar:has(.filter-chip) .brand { display: none; }
+.lanes-btn { position: relative; }
+.lanes-btn.on { color: var(--signal); }
+.lanes-dot { position: absolute; top: 10px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 2px var(--chrome); }
 .lanes { flex: none; display: flex; justify-content: center; gap: 4px; padding: 0 10px; background: var(--chrome); border-bottom: 1px solid var(--chrome-rule); }
 .lane { position: relative; isolation: isolate; height: 44px; padding: 0 14px; font-size: 13px; font-weight: 500; color: var(--chrome-muted); }
 .lane::before { content: ""; position: absolute; inset: 8px 0; z-index: -1; border-radius: 999px; transition: background-color 0.15s; }

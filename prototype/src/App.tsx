@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TestersSheet } from './components/TestersSheet';
-import { List, Plus, Flame, Funnel, House, X } from '@phosphor-icons/react';
+import { List, Plus, Flame, Funnel, House, SlidersHorizontal, X } from '@phosphor-icons/react';
 import { StoryView, type StoryNav } from './components/StoryView';
 import { FeedbackButton, FeedbackSheet } from './components/Feedback';
 import { Welcome, markWelcomed } from './components/Welcome';
@@ -115,6 +115,8 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const [filter, setFilter] = useState<string | null>(null);
   // Companies | Blogs filter on top of the feed (owner, 2026-12-12), remembered on this device
   const [lane, setLaneState] = useState<Lane | null>(readLane);
+  // the row stays hidden until the filter button opens it (owner, 2026-12-12: don't eat screen space)
+  const [lanesOpen, setLanesOpen] = useState(false);
   const setLane = useCallback((l: Lane | null) => {
     setLaneState(l);
     writeLane(l);
@@ -288,6 +290,18 @@ export default function App({ stories, offline = false, audit = false, stale, ro
           </span>
         )}
         <span className="bar-gap" />
+        {!audit && (
+          <button
+            className={`icon-btn lanes-btn${lane ? ' on' : ''}`}
+            onClick={() => setLanesOpen((o) => !o)}
+            aria-expanded={lanesOpen}
+            aria-controls="lanes"
+            aria-label={lane ? `Filter: ${lane === 'company' ? 'Companies' : 'Blogs'}. Change filter` : 'Filter: companies or blogs'}
+          >
+            <SlidersHorizontal size={20} weight={lane ? 'bold' : 'regular'} aria-hidden="true" />
+            {lane && <span className="lanes-dot" aria-hidden="true" />}
+          </button>
+        )}
         <button className="bar-stat xp" onClick={() => setOverlay({ k: 'profile' })} aria-label={`Progress: ${streak} day streak, ${s.xp} xp, level ${lv.name}`}>
           <Flame size={14} weight="fill" aria-hidden="true" />
           <span>{streak}</span>
@@ -301,8 +315,8 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         )}
       </header>
       {stale && !audit && <StaleBanner message={stale} />}
-      {!audit && (
-        <nav className="lanes" aria-label="Show stories from">
+      {!audit && lanesOpen && (
+        <nav className="lanes" id="lanes" aria-label="Show stories from">
           {LANES.map(([l, label]) => (
             <button
               key={label}
@@ -310,6 +324,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
               aria-pressed={lane === l}
               onClick={() => {
                 setLane(l);
+                setLanesOpen(false);
                 feed.current?.scrollTo({ top: 0, behavior: scrollBehavior(false) });
               }}
             >

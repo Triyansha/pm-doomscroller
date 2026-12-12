@@ -140,15 +140,26 @@ describe('Companies | Blogs filter (owner, 2026-12-12)', () => {
     const el = document.body.appendChild(document.createElement('div'));
     await act(async () => createRoot(el).render(<StoreProvider stories={[co, blog]}><App stories={[co, blog]} /></StoreProvider>));
     const ids = () => [...el.querySelectorAll('.feed-item[data-id]')].map((x) => (x as HTMLElement).dataset.id);
-    const tap = (label: string) => act(async () => fireEvent.click([...el.querySelectorAll('.lanes button')].find((b) => b.textContent === label)!));
+    const btn = () => el.querySelector<HTMLButtonElement>('.lanes-btn')!;
+    // the row is hidden until the filter button opens it, and closes after a pick
+    const tap = async (label: string) => {
+      await act(async () => fireEvent.click(btn()));
+      await act(async () => fireEvent.click([...el.querySelectorAll('.lanes button')].find((b) => b.textContent === label)!));
+    };
+    expect(el.querySelector('.lanes')).toBeNull();
+    expect(btn().getAttribute('aria-expanded')).toBe('false');
     expect(ids()).toEqual(['co-story', 'blog-story']);
     await tap('Companies');
+    expect(el.querySelector('.lanes')).toBeNull();
+    expect(btn().classList.contains('on')).toBe(true);
+    expect(btn().getAttribute('aria-label')).toContain('Companies');
     expect(ids()).toEqual(['co-story']);
     expect(localStorage.getItem('pmds:lane')).toBe('company');
     await tap('Blogs');
     expect(ids()).toEqual(['blog-story']);
     await tap('All');
     expect(ids()).toHaveLength(2);
+    expect(btn().classList.contains('on')).toBe(false);
   });
 });
 

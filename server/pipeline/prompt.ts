@@ -149,7 +149,7 @@ const GLOSSARY = [
   '- mindmap-target: a branch points to a slide id that does not exist.',
   '- cue: a text slide after slide 1 without an icon and a hook.',
   '- cue-stack: more than one of quote, compare and big on one slide.',
-  '- hook-repeat: the hook repeats the heading.',
+  '- hook-repeat: the hook repeats the heading (or reuses most of its meaning words). The hook is the PM "so what", not the heading again.',
   '- dup-id: a slide id used twice.',
   `- last-opinion: the last slide is not the opinion, or it has fewer than ${L.debate[0]} or more than ${L.debate[1]} debate prompts.`,
   `- callit: a callit without exactly ${L.callitOptions} options and exactly 1 correct one.`,

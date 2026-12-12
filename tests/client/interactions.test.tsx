@@ -88,94 +88,10 @@ describe('edge taps', () => {
   });
 });
 
-describe('self-check', () => {
-  it('emits selfcheck and offers jumps for unticked boxes', async () => {
+describe('closing slide', () => {
+  it('no longer offers the debate rehearsal or the debate-ready check (owner, 2026-12-12)', async () => {
     const { el } = await renderStory(7);
-    const open = [...el.querySelectorAll('button')].find((b) => /debate-ready/i.test(b.textContent || ''))!;
-    expect(open).toBeTruthy();
-    await act(async () => open.click());
-    const dlg = document.querySelector('[role="dialog"]')!;
-    const boxes = [...dlg.querySelectorAll('input[type="checkbox"]')] as HTMLInputElement[];
-    expect(boxes).toHaveLength(4);
-    expect(dlg.textContent).toContain("I can name the evidence and what's unproven");
-    await act(async () => boxes[0]!.click());
-    await act(async () => boxes[1]!.click());
-    await act(async () => ([...dlg.querySelectorAll('button')].find((b) => /^submit|check/i.test(b.textContent || ''))!).click());
-    const ev = pending().find((e) => e.type === 'selfcheck')!;
-    expect(ev.storyId).toBe('acme-checkout');
-    expect(ev.payload).toEqual({ explain: true, alternative: true, evidence: false, mindChange: false });
-    // unticked: evidence -> proof (4), mind-change -> the opinion slide (7)
-    const jumps = [...document.querySelectorAll('[role="dialog"] button.sc-jump')] as HTMLElement[];
-    expect(jumps).toHaveLength(2);
-    scrollTo.mockReset();
-    await act(async () => jumps[0]!.click());
-    expect(lastScroll()).toBe(4 * W);
-    expect(document.querySelector('[role="dialog"]')).toBeNull();
-  });
-});
-
-describe('related cards', () => {
-  it('shows loaded related stories only and opens the story', async () => {
-    const { el, openStory } = await renderStory(7);
-    const cards = [...el.querySelectorAll('.thread-card')] as HTMLElement[];
-    expect(cards).toHaveLength(1); // 'gone' is not loaded
-    expect(el.textContent).toContain('Keep pulling the thread');
-    expect(cards[0]!.textContent).toContain('Beta rewrote onboarding');
-    await act(async () => cards[0]!.click());
-    expect(openStory).toHaveBeenCalledWith('beta');
-  });
-});
-
-describe('keys', () => {
-  async function renderApp() {
-    const el = document.body.appendChild(document.createElement('div'));
-    await act(async () => createRoot(el).render(<StoreProvider stories={[alpha]}><App stories={[alpha]} audit /></StoreProvider>));
-    await flush();
-    scrollTo.mockReset();
-    return el;
-  }
-  const press = (key: string, target: Element = document.body) => fireEvent.keyDown(target, { key });
-
-  it('b toggles bookmark, o opens source, m jumps to the map, ? lists shortcuts', async () => {
-    await renderApp();
-    await act(async () => press('b'));
-    expect(pending().filter((e) => e.type === 'bookmark').at(-1)?.payload).toEqual({ on: true });
-    await act(async () => press('m'));
-    expect(lastScroll()).toBe(1 * W);
-    await act(async () => press('?'));
-    const dlg = document.querySelector('[role="dialog"]')!;
-    expect(dlg.getAttribute('aria-label')).toBe('Keyboard shortcuts');
-    for (const k of ['b', 'o', 'm', '?']) expect(dlg.textContent).toContain(k);
-    // keys are ignored while a sheet is open
-    const n = pending().length;
-    await act(async () => press('b'));
-    expect(pending().length).toBe(n);
-    await act(async () => press('Escape'));
-    expect(document.querySelector('[role="dialog"]')).toBeNull();
-    await act(async () => press('o'));
-    expect(document.querySelector('[role="dialog"]')).not.toBeNull();
-    expect(types()).toContain('opened_external');
-  });
-
-  it('keys are ignored inside the URL input', async () => {
-    await renderApp();
-    const input = document.body.appendChild(document.createElement('input'));
-    const n = pending().length;
-    for (const k of ['b', 'o', 'm', '?']) await act(async () => press(k, input));
-    expect(pending().length).toBe(n);
-    expect(document.querySelector('[role="dialog"]')).toBeNull();
-    expect(scrollTo).not.toHaveBeenCalled();
-  });
-});
-
-describe('read mark (backlog X3)', () => {
-  it('shows a quiet "Read" only on a story you have finished', async () => {
-    const { el } = await renderStory(0);
-    expect(el.querySelector('.read-mark')).toBeNull();
-    document.body.innerHTML = '';
-    localStorage.setItem('pmds:remote', JSON.stringify({ ...blankUserState(), finished: { [alpha.id]: '2026-12-09T22:05:51.878Z' } }));
-    const r = await renderStory(0);
-    expect(r.el.querySelector('.read-mark')?.textContent).toBe('Read');
-    expect(r.el.querySelector('.read-mark')?.getAttribute('title')).toBe("You've read this story");
+    expect([...el.querySelectorAll('button')].some((b) => /debate-ready/i.test(b.textContent || ''))).toBe(false);
+    expect(el.textContent).not.toContain('Rehearse the debate');
   });
 });

@@ -8,7 +8,7 @@ import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, Sub
 import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
-import { fetchNewStories } from './api';
+import { fetchNewStories, laneOf, type Lane } from './api';
 import { insertAfterCurrent } from '../../shared/rank';
 import { companyBySlug } from './data/companies';
 import { levelOf, useStore } from './store';
@@ -32,6 +32,36 @@ type Overlay =
  * `audit`: the ?audit=<storyId> mode (audit.ts, main.tsx): `stories` is the one pending story from
  * /api/audit/pending and the app makes no background calls of its own (no private-story poll).
  */
+const LANES: [Lane | null, string][] = [
+  [null, 'All'],
+  ['company', 'Companies'],
+  ['blog', 'Blogs'],
+];
+const LANE_KEY = 'pmds:lane';
+function readLane(): Lane | null {
+  try {
+    const v = localStorage.getItem(LANE_KEY);
+    return v === 'company' || v === 'blog' ? v : null;
+  } catch {
+    return null;
+  }
+}
+function writeLane(l: Lane | null) {
+  try {
+    if (l) localStorage.setItem(LANE_KEY, l);
+    else localStorage.removeItem(LANE_KEY);
+  } catch {
+    /* private mode: not remembered */
+  }
+}
+/** A story's lane from the server, else (offline, bundled stories) 'company' when a company published it. */
+function storyLane(st: Story): Lane {
+  return laneOf(st.id, () => {
+    const c = st.source.publisherSlug ? companyBySlug(st.source.publisherSlug) : undefined;
+    return c && !c.links.some((l) => l.label === '_publisher') ? 'company' : 'blog';
+  });
+}
+
 /** Stories drawn on each side of the one on screen; the rest of the feed is empty placeholders. */
 const FEED_WINDOW = 2;
 
@@ -82,6 +112,12 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   }, [loadUser, audit]);
   const allStories = useMemo(() => [...userStories, ...ordered], [userStories, ordered]);
   const [filter, setFilter] = useState<string | null>(null);
+  // Companies | Blogs filter on top of the feed (owner, 2026-12-12), remembered on this device
+  const [lane, setLaneState] = useState<Lane | null>(readLane);
+  const setLane = useCallback((l: Lane | null) => {
+    setLaneState(l);
+    writeLane(l);
+  }, []);
   const [overlay, setOverlay] = useState<Overlay>(null);
   // Something new on top that you haven't seen: open there instead of where you left off (owner, 2026-12-12).
   const startTop = useRef(!audit && opensAtTop(ordered[0]?.id, s.seenStories));
@@ -91,10 +127,11 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const navs = useRef<Record<string, StoryNav | null>>({});
   const resumed = useRef(false);
 
-  const visible = useMemo(
-    () => (filter ? [...userStories, ...ordered].filter((x) => x.subjects.includes(filter) || x.mentions?.includes(filter) || x.source.publisherSlug === filter) : [...userStories, ...ordered]),
-    [ordered, filter, userStories],
-  );
+  const visible = useMemo(() => {
+    let all = [...userStories, ...ordered];
+    if (lane) all = all.filter((x) => storyLane(x) === lane);
+    return filter ? all.filter((x) => x.subjects.includes(filter) || x.mentions?.includes(filter) || x.source.publisherSlug === filter) : all;
+  }, [ordered, filter, userStories, lane]);
 
   // A slide jump into a story that is not drawn yet waits here until that story mounts (FEED_WINDOW).
   const pendingJump = useRef<{ id: string; slide: number } | null>(null);
@@ -259,6 +296,23 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         )}
       </header>
       {stale && !audit && <StaleBanner message={stale} />}
+      {!audit && (
+        <nav className="lanes" aria-label="Show stories from">
+          {LANES.map(([l, label]) => (
+            <button
+              key={label}
+              className={`lane${lane === l ? ' on' : ''}`}
+              aria-pressed={lane === l}
+              onClick={() => {
+                setLane(l);
+                feed.current?.scrollTo({ top: 0, behavior: scrollBehavior(false) });
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+      )}
 
       <main id="feed" className="feed" ref={feed} tabIndex={-1}>
         {visible.map((st, i) => (

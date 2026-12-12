@@ -164,7 +164,7 @@ export const story: Story = {
       kind: 'text',
       basis: 'reported',
       icon: 'compass',
-      hook: 'Your needs are the output, not the input',
+      hook: 'Whoever shapes your needs sees intent first',
       h: 'Requirements are an output, not an input',
       p: 'Seufert treats your needs and preferences "as inputs to commerce." Thompson says his were "themselves outputs of an agentic process." That flips where value sits. The agent that helps you decide what you need sees your intent before any store does. Checkout is just the receipt.',
       cite: { label: 'An Agentic Partner', url: ARTICLE },

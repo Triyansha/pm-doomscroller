@@ -48,13 +48,23 @@ export type FeedResult =
 export const FEED_TIMEOUT_MS = 20_000;
 
 /** GET /api/feed. Never throws; what to show on failure is gateDecision's call (gate.ts). */
+/** The feed filter each story belongs to (server/routes/feed.ts Lane), filled by every feed fetch. */
+export type Lane = 'company' | 'blog';
+const LANES = new Map<string, Lane>();
+const rememberLanes = (lanes: unknown) => {
+  if (lanes && typeof lanes === 'object') for (const [id, l] of Object.entries(lanes)) if (l === 'company' || l === 'blog') LANES.set(id, l);
+};
+/** A story's lane; one the server never tagged (the bundled offline stories) falls back to `guess`. */
+export const laneOf = (id: string, guess: () => Lane): Lane => LANES.get(id) ?? guess();
+
 export async function fetchFeed(timeoutMs = FEED_TIMEOUT_MS): Promise<FeedResult> {
   try {
     const r = await fetch('/api/feed', { credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs) });
     if (r.status === 401) return { kind: 'locked', message: await r.json().then((b: { error?: string }) => b.error, () => undefined) };
     if (!r.ok || !r.headers.get('content-type')?.includes('application/json')) return { kind: 'failed' };
-    const b = (await r.json()) as { stories?: Story[]; nextRun?: string; stale?: string; viewer?: Viewer };
+    const b = (await r.json()) as { stories?: Story[]; nextRun?: string; stale?: string; viewer?: Viewer; lanes?: unknown };
     if (!Array.isArray(b.stories) || !b.stories.length) return { kind: 'failed' };
+    rememberLanes(b.lanes);
     return { kind: 'ok', stories: b.stories, nextRun: String(b.nextRun ?? ''), stale: b.stale, viewer: b.viewer?.role === 'tester' ? b.viewer : { role: 'owner' } };
   } catch {
     return { kind: 'failed' };
@@ -91,7 +101,9 @@ export async function fetchPrivateStories(since?: Date): Promise<Story[]> {
 /** Every story published after `since` in GET /api/feed (daily and private). Never throws: a failure is an empty list. */
 export async function fetchNewStories(since: Date): Promise<Story[]> {
   try {
-    return (await j<{ stories?: Story[] }>(`/api/feed?since=${encodeURIComponent(since.toISOString())}`)).stories ?? [];
+    const b = await j<{ stories?: Story[]; lanes?: unknown }>(`/api/feed?since=${encodeURIComponent(since.toISOString())}`);
+    rememberLanes(b.lanes);
+    return b.stories ?? [];
   } catch {
     return [];
   }

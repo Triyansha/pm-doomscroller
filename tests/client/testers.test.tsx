@@ -131,3 +131,23 @@ describe('takeWelcomeParam', () => {
     expect(takeWelcomeParam()).toBe('');
   });
 });
+
+describe('Companies | Blogs filter (owner, 2026-12-12)', () => {
+  it('splits the feed into company reports and blogs, and remembers the choice', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline'); }));
+    const co = { ...alpha, id: 'co-story', source: { ...alpha.source, publisherSlug: 'figma', publisher: 'Figma Blog' } } as Story;
+    const blog = { ...alpha, id: 'blog-story', source: { ...alpha.source, publisherSlug: undefined, publisher: 'Not Boring' } } as Story;
+    const el = document.body.appendChild(document.createElement('div'));
+    await act(async () => createRoot(el).render(<StoreProvider stories={[co, blog]}><App stories={[co, blog]} /></StoreProvider>));
+    const ids = () => [...el.querySelectorAll('.feed-item[data-id]')].map((x) => (x as HTMLElement).dataset.id);
+    const tap = (label: string) => act(async () => fireEvent.click([...el.querySelectorAll('.lanes button')].find((b) => b.textContent === label)!));
+    expect(ids()).toEqual(['co-story', 'blog-story']);
+    await tap('Companies');
+    expect(ids()).toEqual(['co-story']);
+    expect(localStorage.getItem('pmds:lane')).toBe('company');
+    await tap('Blogs');
+    expect(ids()).toEqual(['blog-story']);
+    await tap('All');
+    expect(ids()).toHaveLength(2);
+  });
+});

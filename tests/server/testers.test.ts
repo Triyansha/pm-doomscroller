@@ -83,6 +83,9 @@ describe('beta testers', () => {
     expect(owner.body!.viewer).toEqual({ role: 'owner' });
     expect(tester.body!.viewer).toEqual({ role: 'tester', name: 'Priya' });
     expect(owner.body!.stories.map((s) => s.id)).toContain(secret);
+    // every story carries its Companies | Blogs lane (owner, 2026-12-12)
+    const lanes = (owner.body as unknown as { lanes: Record<string, string> }).lanes;
+    expect(owner.body!.stories.every((s) => lanes[s.id] === 'company' || lanes[s.id] === 'blog')).toBe(true);
     expect(tester.body!.stories.map((s) => s.id)).not.toContain(secret);
     expect(tester.body!.stories).toHaveLength(owner.body!.stories.length - 1);
     expect((await makeStory(deps())(req(`/api/story/${secret}`, cookie))).status).toBe(404);

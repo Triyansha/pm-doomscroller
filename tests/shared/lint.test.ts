@@ -219,3 +219,13 @@ describe('lintStory', () => {
     }
   });
 });
+
+describe('hook restates heading (owner, 2026-12-12)', () => {
+  it('flags a takeaway that says the heading again, and passes a real so-what', async () => {
+    const { restates } = await import('../../shared/lint');
+    expect(restates('Same-day shelf space is distribution', 'Launch day distribution')).toBe(false); // one shared word only
+    expect(restates('Limits are price too', 'Subscribers got price relief as limits')).toBe(true);
+    expect(restates('Bigger campuses lose scale efficiency', "Campuses don't scale linearly")).toBe(true);
+    expect(restates('Whoever shapes your needs sees intent first', 'Requirements are an output, not an input')).toBe(false);
+  });
+});

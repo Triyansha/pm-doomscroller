@@ -32,7 +32,6 @@ import { SKILL_LABEL } from '../data/skills';
 import { CueBlock, CueIconBadge } from './Cue';
 import { sourceHref } from '../source-url';
 import { Logo } from './Logo';
-import { SelfCheck } from './SelfCheck';
 
 export function Cite({ cite }: { cite?: { label: string; url: string } }) {
   if (!cite) return null;
@@ -311,7 +310,12 @@ function PathsView({ story, slide }: SlideProps & { slide: PathsSlide }) {
         {picked ? (
           <p>
             You backed <strong>{picked.pick === 0 ? 'A' : 'B'}</strong>.
-            {slide.chose && <> The company went with <strong>{slide.chose.toUpperCase()}</strong>. Now argue the one you did not pick.</>}
+            {slide.chose &&
+              (slide.chose === (picked.pick === 0 ? 'a' : 'b') ? (
+                <> Same call as the company. The next slides show whether it paid off.</>
+              ) : (
+                <> The company went with <strong>{slide.chose.toUpperCase()}</strong>. Keep your reasoning in mind and see if the next slides change it.</>
+              ))}
           </p>
         ) : (
           <>
@@ -450,7 +454,7 @@ function MetricView({ slide }: SlideProps & { slide: MetricSlide }) {
   );
 }
 
-function OpinionView({ story, slide, related, openStory, goTo }: SlideProps & { slide: OpinionSlide }) {
+function OpinionView({ story, slide, related, openStory }: SlideProps & { slide: OpinionSlide }) {
   const { s, commit } = useStore();
   const st = s.stances[story.id];
   return (
@@ -468,15 +472,8 @@ function OpinionView({ story, slide, related, openStory, goTo }: SlideProps & { 
           I'd argue against
         </button>
       </div>
-      <details className="debate">
-        <summary>Rehearse the debate</summary>
-        <ol>
-          {slide.debate.map((d, i) => (
-            <li key={i}>{d}</li>
-          ))}
-        </ol>
-      </details>
-      {goTo && <SelfCheck story={story} onJump={goTo} />}
+      {/* The debate rehearsal and the "Debate-ready?" self-check gave way to the final-round quiz
+          before this slide (owner, 2026-12-12; specs/story-writing-brief.md). */}
       {related && related.length > 0 && openStory && (
         <nav className="loops" aria-label="Keep pulling the thread">
           <span>Keep pulling the thread</span>

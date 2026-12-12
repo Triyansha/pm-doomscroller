@@ -20,6 +20,9 @@ You write one PM case story as a TypeScript data file for the PM Doomscroller fe
 - **Slide 1** (`text`): one heading (≤ 9 words) + one paragraph (≤ 40 words) stating the central idea. Give it a `hook` and an `icon`.
 - **Slide 2: the core-idea `mindmap`.** The `center` is the article's core idea as a short claim (≤ 10 words), e.g. "Whoever builds your cart owns your intent" — not a topic word like "Agentic commerce". 5–7 branches that together *explain the idea*: what problem it answers, the mechanism, the key evidence, the strongest counter-argument, the decision it forces, what it implies next. Each branch has a `label` (≤ 4 words), a `gist` (≤ 18 words, what that part of the idea says — someone reading only the map should get the argument), a `type`, and a `target` slide that goes deeper. Add 1–2 `links` where branches genuinely relate. A second, later mind map is fine for a big sub-argument. The map slide's heading `h` is plain and reader-facing: "What you'll see in this deep dive" (or a close plain variant). Never "… on one map", "… on one screen" or "the whole argument" phrasing; the owner reads it as AI-written (feedback 2026-12-09).
 - Then one sub-idea per slide. Heading ≤ 10 words. Paragraph ≤ 55 words, usually 25–45. Conversational, direct ("you").
+- **The heading and the hook are the two most important lines on a slide** (owner, 2026-12-12). They do different jobs and never say the same thing:
+  - **Heading** = the slide's summary *or* a curiosity opener. "Shopify cut checkout to one page" (summary) or "Why would Netflix hide its best show?" (opener). Never a topic label like "Native audio and video understanding" or "Launch day distribution".
+  - **Hook** = the "so what" for a PM: the lesson, the implication or the move you'd make. Heading "Subscribers got price relief as limits" → hook "Selling more room keeps power users paying", not "Limits are price too". If the hook reuses the heading's main words, rewrite it.
 - Connect the chain explicitly across slides: **feature → customer problem → company mission → broader strategy → operating choices**.
 - Cover reasoning, pros and cons, how the decision evolved, implications, evidence.
 
@@ -47,9 +50,18 @@ In `evidence` slides, every item's text must start with its attribution in the s
 - `flow` — a causal line diagram. 4–8 nodes (label ≤ 5 words), x 10–90, y 10–90, ≥ 22 units apart. `tone: 'accent'` main path, `'warn'` confounder/risk, `dashed` weak links. Edge labels ≤ 3 words.
 - `screenshot` — only real images whose reuse is permitted; otherwise an SVG reconstruction with `reconstruction: true`.
 - `evidence` 3–5 items.
-- `callit` 2–4 per story, placed before the reveal. `why` ≤ 45 words on every option.
+- `callit` 2–4 per story in the body, placed before the reveal, **plus the final round** (below). `why` ≤ 45 words on every option.
 - `metric` — a metric to challenge, with its counter-metric.
 - `opinion` — always last: a concrete stance (≤ 35 words), `mindChange`, 3–4 `debate` prompts.
+
+## Quizzes test PM judgement, not recall (owner, 2026-12-12)
+The owner found the quizzes "a very basic question a child could answer". Every `callit`:
+- **Puts the reader in the job.** The prompt is a realistic scenario with a decision to make: "You're the PM at Reddit and logins dropped 8% after the wall. Which metric do you check first, and why?" Not "What did Reddit launch?" and not anything answerable by rereading the previous slide.
+- **Has three plausible options a smart PM could pick.** The wrong ones are tempting mistakes real PMs make (the vanity metric, the obvious-but-wrong lever, the right idea at the wrong time), never jokes or straw men. Within a few words of each other in length; the correct one is never the longest or the most detailed, or it gives itself away.
+- **Explains every option in `why`**: why the right one wins *in this situation* and exactly what each wrong one misses. The reader should learn from a wrong answer.
+- Uses the story's facts as the setting, but the judgement is the point: metric choice, trade-off, sequencing, pricing, risk, what to test first, what would change your mind.
+
+**The final round.** The 3 slides just before the closing `opinion` are a final round of `callit` scenarios (heading like "Final round: you're the PM"; then plain headings) that test the whole story, harder than the body ones, each from a different angle (for example a metric call, a trade-off call and a "what would you do next" call). These replace the old debate rehearsal at the end; keep the `debate` prompts short, as they are no longer shown.
 
 ## Train the Aced moves
 For each competency on the story, include at least one slide that makes the reader *do* the move the course expects — e.g. strategy: the principle filter (2–3 principles from how the company makes money, strike options, defend the survivor), the biggest-threat drill (threat / response / evidence that would prove you wrong), "where it stood before, why now, who wins and loses, what it's testing, what success looks like in a year"; pricing: value metric, willingness to pay, tier fences, cannibalisation; metrics: north star that counts delivered value, a guardrail, "two metrics disagree" with a curveball; growth: the lever tree (traffic, trial start, trial-to-paid, retention) and segment-by-funnel diagnosis; product sense: the MVP prerequisite and the okay/good/great bar; AI product: retrieval choice, evals tied to a business metric, "who presses the button", cost per successful session. Prefer a `callit` or `paths` slide so the reader practises, not just reads.

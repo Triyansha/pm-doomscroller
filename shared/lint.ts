@@ -154,6 +154,21 @@ function numberInSource(core: string, src: string): boolean {
 const normUrl = (u: string) => u.trim().replace(/#.*$/, '').replace(/\/+$/, '');
 const bare = (s: string) => normalizeText(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
 
+// Content words: the words that carry meaning, with a crude plural/-ing/-ed fold so "limits" and "limit" match.
+const STOP = new Set('the a an of to and in on for is are was were it its this that with your you be by at as or from not but they their them our we his her so if do does did has have had can will just more most less than then into out up off over what who how why when'.split(' '));
+const stem = (w: string) => w.replace(/(ing|ed|es|s)$/, '');
+const contentWords = (s: string) => new Set(bare(s).split(' ').filter((w) => w.length > 2 && !STOP.has(w)).map(stem));
+/**
+ * The takeaway line (hook) restates the heading when most of its meaning words are the heading's
+ * (owner, 2026-12-12: the heading summarises or opens a question; the hook is the PM "so what").
+ */
+export function restates(hook: string, heading: string): boolean {
+  const h = contentWords(hook);
+  const t = contentWords(heading);
+  const shared = [...h].filter((w) => t.has(w)).length;
+  return shared >= 2 && shared / Math.min(h.size, t.size) >= 0.5;
+}
+
 // Keys whose string values are identifiers, enums or links, not reader-facing copy.
 const NON_COPY = new Set(['id', 'kind', 'type', 'basis', 'icon', 'tone', 'target', 'url', 'img', 'creditUrl', 'from', 'to', 'theme', 'chose']);
 
@@ -276,8 +291,8 @@ export function lintStory(story: Story, ctx: LintContext = {}): LintReport {
         if (s.hook && s.h) {
           const a = bare(s.hook);
           const b = bare(s.h);
-          if (a === b || (a.split(' ').length >= 3 && b.includes(a)) || (b.split(' ').length >= 3 && a.includes(b)))
-            err('hook-repeat', id, `hook repeats the heading: "${clip(s.hook)}"`);
+          if (a === b || (a.split(' ').length >= 3 && b.includes(a)) || (b.split(' ').length >= 3 && a.includes(b)) || restates(s.hook, s.h))
+            err('hook-repeat', id, `hook repeats the heading; it should be the PM "so what": "${clip(s.hook)}"`);
         }
         const cues = [s.quote && 'quote', s.compare && 'compare', (s.big || s.bigLabel) && 'big'].filter(Boolean);
         if (cues.length > 1) err('cue-stack', id, `one cue per slide; this has ${cues.join(' + ')}`);

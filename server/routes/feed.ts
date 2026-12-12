@@ -2,7 +2,7 @@
 // included for the owner only; a beta tester never sees them. `viewer` tells the app who is signed in.
 import { and, desc, eq, gt, sql } from 'drizzle-orm';
 import { requireUser } from '../auth.js';
-import { stories } from '../db/schema.js';
+import { items, sources, stories } from '../db/schema.js';
 import { error, json, withDeps, type Deps } from '../http.js';
 import { staleBanner } from '../health.js';
 import { collectIfEnded } from '../run.js';
@@ -12,8 +12,17 @@ import type { Story } from '../../shared/schema.js';
 /** Not an owner's private story (json.private): what a beta tester may see. */
 export const publicOnly = sql`coalesce((${stories.json}->>'private')::boolean, false) = false`;
 
+/**
+ * Which feed filter a story belongs to (owner, 2026-12-12): 'company' when its source is a company's
+ * own blog, newsroom or engineering blog; 'blog' for newsletters, essays, VC and strategy writing.
+ */
+export type Lane = 'company' | 'blog';
+const laneSql = sql<Lane>`case when ${sources.kind} = 'company' or ${sources.category} = 'company-engineering-and-product-blogs' then 'company' else 'blog' end`;
+
 export interface FeedResponse {
   stories: Story[];
+  /** story id -> Lane; stories without a source row (bundled, PDFs) are 'blog'. */
+  lanes: Record<string, Lane>;
   nextRun: string;
   stale?: string; // staleBanner (server/health.ts), absent when the latest slot published
   viewer: { role: 'owner' | 'tester'; name?: string };
@@ -35,8 +44,10 @@ export function makeFeed(d: Partial<Deps> = {}) {
     );
     const rows = await deps
       .getDb()
-      .select({ json: stories.json })
+      .select({ json: stories.json, lane: laneSql })
       .from(stories)
+      .leftJoin(items, eq(items.id, stories.itemId))
+      .leftJoin(sources, eq(sources.id, items.sourceId))
       .where(and(eq(stories.status, 'published'), since ? gt(stories.publishedAt, since) : undefined, auth.role === 'tester' ? publicOnly : undefined))
       .orderBy(sql`${stories.publishedAt} DESC NULLS LAST`, desc(stories.id));
     const stale = await staleBanner(deps.getDb(), deps.now()).catch((e: unknown) => {
@@ -44,7 +55,9 @@ export function makeFeed(d: Partial<Deps> = {}) {
       return undefined;
     });
     const viewer = auth.role === 'tester' ? { role: 'tester' as const, name: auth.name } : { role: 'owner' as const };
-    const body: FeedResponse = { stories: rows.map((r) => r.json), nextRun: nextRunAt(deps.now()), viewer, ...(stale ? { stale } : {}) };
+    const lanes: Record<string, Lane> = {};
+    for (const r of rows) lanes[r.json.id] = r.lane ?? 'blog';
+    const body: FeedResponse = { stories: rows.map((r) => r.json), lanes, nextRun: nextRunAt(deps.now()), viewer, ...(stale ? { stale } : {}) };
     return json(body);
   };
 }

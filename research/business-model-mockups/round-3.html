@@ -1,0 +1,988 @@
+<title>Company Business Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif&display=swap">
+<style>
+/* Hallmark · v2.0.0 · redesign: full · genre: modern-minimal (inferred: a product tool) · shape: app screen · theme: brand (the app's own chrome tokens, prototype/src/styles.css; the review sheet keeps round 2’s Instrument Serif and Geist) · posture: restrained, amber for stories only · signature: the money map, the small businesses drawn flowing into the lines that earn */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V3 · weakest: V, the sheet keeps round 2’s phone-plus-caption rows because the owner reviews them side by side; the phones themselves change composition (ranked rows, money map, folds) */
+/* Hallmark · waive 47b · three phone frames, each holding a working mockup of the company page · the owner reviews the app at phone size, so the frame is the review surface */
+/* Hallmark · dismissed F21 · the h4s it reads sit inside script strings; rendered, each phone runs h3 company then h4 sections */
+/* Hallmark · dismissed 30a · the hatching-chick emoji is the app's real feedback button (prototype/src/components/Feedback.tsx), asked for by name; it is the control's face, not an icon standing in for one */
+
+/* Layout: a review sheet. Intro, then one row per company (phone left, short notes right; stacked on phones), then the design system as hairline-separated specimens, then open questions.
+   Page tokens follow the viewer's theme, dark first like the app. Everything inside a phone or a specimen stage uses the app's chrome tokens (--c-*), fixed dark. */
+:root {
+  --bg: oklch(13% 0.008 260);
+  --panel: oklch(17% 0.01 260);
+  --fg: oklch(95% 0.005 260);
+  --muted: oklch(72% 0.01 260);
+  --rule: oklch(30% 0.012 260);
+  --mark: oklch(80% 0.16 75);
+  --frame: oklch(8% 0.005 260);
+  --shadow: oklch(5% 0.005 260 / 0.55);
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+
+  /* app chrome, verbatim from prototype/src/styles.css */
+  --c-chrome: oklch(15% 0.01 260);
+  --c-chrome-2: oklch(21% 0.012 260);
+  --c-ink: oklch(95% 0.005 260);
+  --c-muted: oklch(70% 0.01 260);
+  --c-rule: oklch(30% 0.012 260);
+  --c-signal: oklch(80% 0.16 75);
+  --c-ok: oklch(76% 0.15 155);
+  --c-focus: oklch(82% 0.16 75);
+  --c-on-signal: oklch(18% 0.01 260);
+  --c-scrim: oklch(5% 0.005 260 / 0.6);
+  --c-fab-shadow: oklch(5% 0.005 260 / 0.35);
+  /* round 1 and 2 tokens, kept */
+  --c-core: oklch(84% 0.01 260);
+  --c-bet: oklch(76% 0.11 250);
+  --c-hatch: repeating-linear-gradient(135deg, color-mix(in oklch, var(--c-muted) 30%, transparent) 0 2px, transparent 2px 6px);
+  /* round 3 tokens */
+  --c-ink-2: color-mix(in oklch, var(--c-ink) 84%, var(--c-muted));
+  --c-track: color-mix(in oklch, var(--c-ink) 8%, transparent);
+  --c-tile: oklch(26% 0.012 260);
+  --c-card: oklch(19% 0.011 260);
+
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --r-card: 14px; --r-tile: 8px; --r-inner: 6px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-micro: 120ms; --dur-short: 220ms;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: oklch(97% 0.005 260); --panel: oklch(99% 0.004 260); --fg: oklch(20% 0.012 260);
+    --muted: oklch(44% 0.014 260); --rule: oklch(87% 0.008 260); --mark: oklch(52% 0.13 65);
+    --frame: oklch(22% 0.01 260); --shadow: oklch(30% 0.01 260 / 0.25); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: oklch(97% 0.005 260); --panel: oklch(99% 0.004 260); --fg: oklch(20% 0.012 260);
+  --muted: oklch(44% 0.014 260); --rule: oklch(87% 0.008 260); --mark: oklch(52% 0.13 65);
+  --frame: oklch(22% 0.01 260); --shadow: oklch(30% 0.01 260 / 0.25); color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+i, em { font-style: normal; }
+body { background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; margin: 0; font-synthesis: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: var(--space-xl) var(--space-3xl); padding-left: max(var(--space-md), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-md), env(safe-area-inset-right, 0px)); display: grid; gap: var(--space-3xl); }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: var(--r-inner); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+
+/* ---------- intro ---------- */
+.intro { display: grid; gap: var(--space-lg); }
+.intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 76px); line-height: 1; letter-spacing: -0.01em; max-width: 16ch; }
+.intro .lede { color: var(--muted); font-size: 18px; max-width: 60ch; }
+.since { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-md) var(--space-xl); border-top: 1px solid var(--rule); padding-top: var(--space-lg); }
+.since h2 { grid-column: 1 / -1; font-size: 16px; font-weight: 600; }
+.since div { display: grid; gap: var(--space-2xs); align-content: start; }
+.since b { font-weight: 600; font-size: 15px; }
+.since span { color: var(--muted); font-size: 15px; }
+
+/* ---------- company rows ---------- */
+.co { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
+@media (max-width: 880px) { .co { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .co .phone { margin: 0 auto; } }
+.cap { display: grid; gap: var(--space-lg); min-width: 0; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--space-lg)); }
+@media (max-width: 880px) { .cap { position: static; } }
+.cap h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 52px); line-height: 1.02; }
+.cap .lede { color: var(--muted); max-width: 58ch; }
+.cap dl { margin: 0; display: grid; gap: var(--space-md); max-width: 60ch; }
+.cap dl div { display: grid; gap: var(--space-2xs); border-top: 1px solid var(--rule); padding-top: var(--space-sm); }
+.cap dt { font-size: 14px; font-weight: 600; }
+.cap dd { margin: 0; font-size: 15px; color: var(--muted); }
+.cap dd b { color: var(--fg); font-weight: 500; }
+.unv { font-size: 14px; color: var(--muted); max-width: 60ch; }
+
+/* ============ the app, inside a frame ============ */
+.phone { position: relative; background: var(--c-chrome); color: var(--c-ink); font-family: var(--ui); border: 10px solid var(--frame); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -30px var(--shadow); overflow: hidden; display: flex; flex-direction: column; width: 100%; max-width: 390px; height: 844px; border-radius: 46px; font-size: 14px; line-height: 1.45; }
+.phone :focus-visible, .stage :focus-visible { outline-color: var(--c-focus); }
+.status { height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-lg); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.batt { width: 22px; height: 11px; border-radius: 3px; border: 1.5px solid currentColor; }
+.cbar { height: 52px; flex: none; display: flex; align-items: center; gap: var(--space-2xs); padding: 0 var(--space-xs); border-bottom: 1px solid var(--c-rule); }
+.cbar b { font-weight: 600; font-size: 15px; flex: 1; }
+.icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 999px; flex: none; transition: background-color var(--dur-short) var(--ease); }
+.icon-btn:hover { background: color-mix(in oklch, currentColor 10%, transparent); }
+.icon-btn:active { background: color-mix(in oklch, currentColor 16%, transparent); }
+.scroll { flex: 1; overflow-y: auto; overflow-x: clip; scrollbar-width: none; padding-bottom: var(--space-3xl); scroll-behavior: smooth; }
+.scroll::-webkit-scrollbar { display: none; }
+.blk { padding: 0 var(--space-md); display: grid; gap: var(--space-sm); }
+.blk + .blk { margin-top: var(--space-xl); }
+
+/* header + explainer: the ten-second layer */
+.head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); align-items: center; padding: var(--space-md) var(--space-md) 0; }
+.head h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.head p { font-size: 13px; color: var(--c-muted); }
+.pill { justify-self: start; display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-xs); border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px dashed color-mix(in oklch, var(--c-ink) 40%, transparent); background: var(--c-hatch); }
+.explain { font-size: 15px; line-height: 1.55; color: var(--c-ink-2); margin-top: var(--space-md); }
+.how { display: grid; gap: var(--space-2xs); padding: var(--space-sm) 0 0; border-top: 1px solid var(--c-rule); margin-top: var(--space-md); }
+.how small { font-size: 12.5px; color: var(--c-muted); }
+.how p { font-size: 17px; line-height: 1.4; font-weight: 500; letter-spacing: -0.005em; }
+
+.bh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-xs); }
+.bh h4 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.bh small { font-size: 12.5px; color: var(--c-muted); text-align: right; }
+.note { font-size: 12.5px; color: var(--c-muted); line-height: 1.45; }
+
+/* logo tile */
+.tile { width: 32px; height: 32px; flex: none; display: inline-grid; place-items: center; border-radius: var(--r-tile); background: var(--c-tile); color: var(--c-ink); }
+.tile svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.tile.mono { color: var(--c-muted); font-size: 12px; font-weight: 600; letter-spacing: -0.02em; }
+.tile.t20 { width: 20px; height: 20px; border-radius: 5px; }
+.tile.t20 svg { width: 12px; height: 12px; }
+.tile.t20.mono { font-size: 9px; }
+.tile.t44 { width: 44px; height: 44px; border-radius: 12px; }
+.tile.t44 svg { width: 24px; height: 24px; }
+.stack { display: inline-flex; }
+.stack .tile { box-shadow: 0 0 0 2px var(--c-chrome); }
+.stack .tile + .tile { margin-left: calc(var(--space-2xs) * -1); }
+
+/* revenue row: the one card */
+.rows { display: grid; gap: var(--space-xs); }
+.row { border-radius: var(--r-card); background: var(--c-card); border: 1px solid transparent; transition: border-color var(--dur-short) var(--ease), background-color var(--dur-short) var(--ease); }
+.row > summary { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto 16px; gap: var(--space-2xs) var(--space-sm); align-items: center; padding: var(--space-sm); border-radius: var(--r-card); min-height: 44px; }
+.row > summary:hover { background: color-mix(in oklch, var(--c-ink) 4%, transparent); }
+.row > summary:active { background: color-mix(in oklch, var(--c-ink) 7%, transparent); }
+.row-name { font-size: 15px; font-weight: 600; min-width: 0; }
+.row-sh { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; text-align: right; white-space: nowrap; }
+.row-sh small { display: block; font-size: 11.5px; font-weight: 400; color: var(--c-muted); letter-spacing: 0; }
+.chev { width: 16px; height: 16px; color: var(--c-muted); transition: transform var(--dur-short) var(--ease); }
+details[open] > summary .chev { transform: rotate(90deg); }
+.row-bar { grid-column: 2 / 4; height: 6px; border-radius: 3px; background: var(--c-track); overflow: hidden; }
+.row-bar i { display: block; height: 100%; border-radius: 3px; background: var(--c-core); }
+.row-bar i.hatch { background: var(--c-hatch), color-mix(in oklch, var(--c-core) 40%, var(--c-chrome)); }
+.row-t { grid-column: 2 / 5; font-size: 13.5px; color: var(--c-ink-2); line-height: 1.4; }
+.row-state { grid-column: 2 / 5; justify-self: start; }
+.row-more { padding: 0 var(--space-sm) var(--space-sm) calc(32px + var(--space-sm) * 2); display: grid; gap: var(--space-sm); }
+.kv { margin: 0; display: grid; gap: var(--space-xs); border-top: 1px solid var(--c-rule); padding-top: var(--space-sm); }
+.kv div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-xs); font-size: 13px; }
+.kv dt { color: var(--c-muted); }
+.kv dd { margin: 0; }
+.kv .up { color: var(--c-ok); }
+.row.on { border-color: var(--c-signal); }
+.row.sun .row-sh { color: var(--c-ink-2); }
+.row.shut { background: transparent; border-color: var(--c-rule); }
+.row.shut .row-name { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--c-muted); }
+.row.shut .row-sh { color: var(--c-muted); }
+.inside { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); font-size: 12.5px; }
+.inside span { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.state { display: inline-flex; align-items: center; min-height: 22px; padding: 0 var(--space-xs); border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; border: 1px dashed color-mix(in oklch, var(--c-ink) 40%, transparent); background: var(--c-hatch); }
+.state.plain { background: none; border-style: solid; border-color: var(--c-rule); color: var(--c-muted); }
+
+/* fold: a quiet row that opens a deeper layer */
+.fold { border-top: 1px solid var(--c-rule); }
+.fold:last-child { border-bottom: 1px solid var(--c-rule); }
+.fold > summary { display: flex; align-items: center; gap: var(--space-sm); min-height: 52px; padding: var(--space-xs) 0; border-radius: var(--r-inner); }
+.fold > summary:hover .fold-t { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--c-muted); }
+.fold-t { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; }
+.fold-t small { display: block; font-weight: 400; font-size: 12.5px; color: var(--c-muted); }
+.fold-c { font-size: 12.5px; color: var(--c-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fold-body { padding: 0 0 var(--space-md); display: grid; gap: var(--space-xs); }
+.rows.flat .row { background: var(--c-card); }
+
+/* quarter strip */
+.qc { border-radius: var(--r-card); border: 1px solid var(--c-rule); }
+.qc > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: var(--space-2xs) var(--space-sm); align-items: center; padding: var(--space-sm); border-radius: var(--r-card); min-height: 44px; }
+.qc > summary:hover { background: color-mix(in oklch, var(--c-ink) 4%, transparent); }
+.qc-t { font-size: 14px; font-weight: 600; }
+.qc-c { font-size: 12.5px; color: var(--c-muted); white-space: nowrap; }
+.qc-lead { grid-column: 1 / -1; font-size: 13.5px; color: var(--c-ink-2); display: flex; gap: var(--space-xs); }
+.qc[open] .qc-lead { display: none; }
+.qc ul { list-style: none; margin: 0; padding: 0 var(--space-sm) var(--space-xs); }
+.qc li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-xs); padding: var(--space-xs) 0; border-top: 1px solid var(--c-rule); font-size: 13.5px; line-height: 1.4; }
+.qc li:first-child { border-top: 0; }
+.qk { width: 20px; height: 20px; display: grid; place-items: center; color: var(--c-muted); flex: none; }
+.qk.up { color: var(--c-ok); }
+.qk.bet { color: var(--c-bet); }
+.qk svg { width: 12px; height: 12px; }
+.qc li b { font-weight: 600; }
+
+/* money map */
+.mapfig { margin: 0; display: grid; gap: var(--space-xs); }
+.map-svg { display: block; width: 100%; height: auto; }
+.map-svg text { font-family: var(--ui); fill: var(--c-ink); font-size: 12px; font-weight: 600; }
+.map-svg text.s { fill: var(--c-muted); font-weight: 400; font-size: 10.5px; }
+.map-svg .box { fill: var(--c-card); stroke: var(--c-rule); }
+.map-svg .box.src { fill: var(--c-tile); stroke: none; }
+.map-svg .box.dash { stroke-dasharray: 3 3; fill: transparent; }
+.map-svg .edge { fill: none; stroke: var(--c-muted); stroke-width: 1.4; }
+.map-svg .edge.faint { stroke-dasharray: 2 3; }
+.map-svg .ah { fill: var(--c-muted); }
+.mapfig figcaption { font-size: 12.5px; color: var(--c-muted); }
+.mg > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) 16px; gap: var(--space-2xs) var(--space-sm); align-items: center; padding: var(--space-sm) 0; min-height: 52px; border-radius: var(--r-inner); }
+.mg { border-top: 1px solid var(--c-rule); }
+.mg:last-child { border-bottom: 1px solid var(--c-rule); }
+.mg-name { font-size: 14px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-xs); }
+.mg-name small { font-weight: 400; color: var(--c-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.mg-to { grid-column: 2 / 4; font-size: 12.5px; color: var(--c-muted); display: flex; align-items: center; gap: var(--space-2xs); flex-wrap: wrap; }
+.mg-to b { color: var(--c-ink); font-weight: 500; }
+.mg-to svg { width: 12px; height: 12px; flex: none; }
+.mg-how { grid-column: 2 / 4; font-size: 12.5px; color: var(--c-ink-2); line-height: 1.4; }
+.mg.on > summary .mg-name { color: var(--c-signal); }
+.mg.shutg .mg-name { color: var(--c-muted); }
+.items { list-style: none; margin: 0; padding: 0 0 var(--space-sm); display: grid; }
+.it { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-3xs) var(--space-xs); padding: var(--space-xs) 0; }
+.it + .it { border-top: 1px solid color-mix(in oklch, var(--c-rule) 60%, transparent); }
+.it b { font-size: 13.5px; font-weight: 600; }
+.it p { grid-column: 2; font-size: 12.5px; line-height: 1.4; color: var(--c-ink-2); }
+.it .earn { grid-column: 2; font-size: 12px; color: var(--c-muted); }
+.it.x b { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--c-muted); }
+
+/* bets */
+.bet-why { font-size: 13px; line-height: 1.4; }
+.bet-why b { color: var(--c-bet); font-weight: 600; }
+
+/* stats, tags, chart */
+.stats { display: grid; }
+.stat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3xs) var(--space-xs); padding: var(--space-sm) 0; border-top: 1px solid var(--c-rule); align-items: center; }
+.stat:last-child { border-bottom: 1px solid var(--c-rule); }
+.stat b { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.stat span { font-size: 12.5px; color: var(--c-muted); grid-column: 1; }
+.stat .tag { grid-column: 2; grid-row: 1 / span 2; }
+.stat.sm b { font-size: 15px; }
+.tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 var(--space-xs); border-radius: var(--r-inner); font-size: 11.5px; font-weight: 500; color: var(--c-muted); border: 1px solid color-mix(in oklch, var(--c-muted) 45%, transparent); white-space: nowrap; }
+.tag.rep { color: var(--c-ink); border-color: color-mix(in oklch, var(--c-ink) 40%, transparent); }
+.tag.inv { border-style: dashed; color: var(--c-ink); }
+.tag.est { border-style: dashed; background: var(--c-hatch); color: var(--c-ink); }
+.tiers { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); font-size: 13px; }
+.tiers li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--space-xs); align-items: center; }
+.estv { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.chart { display: block; width: 100%; height: auto; }
+.chart text { font-family: var(--ui); fill: var(--c-muted); font-size: 10.5px; }
+.chart .v { fill: var(--c-ink); font-weight: 600; font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; font-size: 12px; color: var(--c-muted); }
+.ptab { width: 100%; border-collapse: collapse; font-size: 12.5px; color: var(--c-ink); line-height: 1.35; }
+.ptab th, .ptab td { text-align: left; padding: var(--space-xs) var(--space-xs) var(--space-xs) 0; border-bottom: 1px solid var(--c-rule); vertical-align: top; }
+.ptab th { font-size: 12px; color: var(--c-muted); font-weight: 500; white-space: nowrap; }
+.ptab td:last-child, .ptab th:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.srcl { margin: 0; padding-left: var(--space-md); font-size: 12px; color: var(--c-muted); display: grid; gap: var(--space-2xs); }
+.srcl a { color: var(--c-ink); overflow-wrap: anywhere; text-underline-offset: 2px; }
+
+/* stories link + chips + timeline */
+.slink { justify-self: start; display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; margin: calc(var(--space-sm) * -1) 0; font-size: 13.5px; font-weight: 500; color: var(--c-signal); border-radius: var(--r-inner); white-space: nowrap; }
+.slink svg { width: 14px; height: 14px; }
+.slink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.slink.none { color: var(--c-muted); font-weight: 400; cursor: default; }
+.slink.none:hover { text-decoration: none; }
+.fchips { display: flex; gap: var(--space-2xs); overflow-x: auto; padding: 0 var(--space-md); margin: 0 calc(var(--space-md) * -1); scrollbar-width: none; }
+.fchips::-webkit-scrollbar { display: none; }
+.fchip { flex: none; position: relative; height: 44px; padding: 0 var(--space-sm); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; isolation: isolate; color: var(--c-muted); white-space: nowrap; }
+.fchip::before { content: ""; position: absolute; inset: 7px 0; z-index: -1; border-radius: 999px; border: 1px solid var(--c-rule); transition: background-color var(--dur-micro) var(--ease); }
+.fchip:hover::before { background: var(--c-chrome-2); }
+.fchip[aria-pressed="true"] { color: var(--c-on-signal); }
+.fchip[aria-pressed="true"]::before { background: var(--c-signal); border-color: transparent; }
+.spine { position: relative; list-style: none; margin: var(--space-xs) 0 0; padding: 0; }
+.spine::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(var(--c-signal), var(--c-rule) 120px); }
+.sp-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); margin-bottom: var(--space-sm); transition: opacity var(--dur-short) var(--ease); }
+.sp-row.has-year { padding-top: var(--space-xl); }
+.sp-year { position: absolute; top: var(--space-xs); left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 600; padding: var(--space-3xs) var(--space-sm); border-radius: 999px; background: var(--c-chrome-2); border: 1px solid var(--c-rule); z-index: 1; font-variant-numeric: tabular-nums; }
+.sp-dot { grid-column: 2; grid-row: 1; justify-self: center; width: 12px; height: 12px; margin-top: var(--space-md); border-radius: 50%; background: var(--c-signal); z-index: 1; }
+.sp-dot.dec { background: var(--c-chrome); border: 2px solid var(--c-ok); }
+.sp-node { grid-row: 1; display: grid; gap: var(--space-2xs); text-align: left; padding: var(--space-xs) var(--space-sm); border-radius: 12px; border: 1px solid var(--c-signal); background: color-mix(in oklch, var(--c-signal) 10%, var(--c-chrome-2)); font-size: 12px; line-height: 1.3; min-width: 0; }
+.sp-node.dec { border-color: var(--c-rule); background: var(--c-chrome-2); }
+.sp-row.l .sp-node { grid-column: 1; }
+.sp-row.r .sp-node { grid-column: 3; }
+.sp-node strong { font-size: 13px; font-weight: 600; overflow-wrap: break-word; }
+.sp-meta { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.sp-row.dim { opacity: 0.28; }
+
+/* feedback duckling + sheet */
+.fab { position: absolute; left: var(--space-xs); bottom: var(--space-lg); z-index: 15; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; font-size: 22px; line-height: 1; background: color-mix(in oklch, var(--c-chrome-2) 88%, transparent); border: 1px solid var(--c-rule); box-shadow: 0 2px 10px var(--c-fab-shadow); opacity: 0.85; animation: fb-bob 3.2s ease-in-out infinite; transition: opacity var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease); }
+.fab:hover, .fab:focus-visible { opacity: 1; }
+.fab:active { transform: scale(0.9); }
+.fab.demo { position: static; animation: none; }
+.fab.demo.h { opacity: 1; }
+.fab.demo.p { transform: scale(0.9); }
+.fab.demo.f { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+@keyframes fb-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.fbs { position: absolute; inset: 0; z-index: 20; background: var(--c-scrim); display: flex; align-items: flex-end; }
+.fbs[hidden] { display: none; }
+.sheet { width: 100%; background: var(--c-chrome-2); border-radius: 18px 18px 0 0; border: 1px solid var(--c-rule); border-bottom: 0; display: grid; gap: var(--space-sm); padding: var(--space-xs) var(--space-md) var(--space-lg); }
+.sheet-head { display: flex; align-items: center; gap: var(--space-xs); }
+.sheet-head h5 { flex: 1; margin: 0; font-size: 17px; font-weight: 600; }
+.ctx { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2xs) var(--space-sm); font-size: 13px; padding: var(--space-xs) var(--space-sm); border-radius: 10px; background: var(--c-chrome); }
+.ctx dt { color: var(--c-muted); }
+.ctx dd { margin: 0; font-weight: 500; }
+.fb-text { width: 100%; min-height: 96px; resize: none; padding: var(--space-xs) var(--space-sm); border-radius: 12px; border: 1px solid var(--c-rule); background: var(--c-chrome); color: inherit; font: inherit; font-size: 16px; line-height: 1.45; }
+.fb-text:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -1px; }
+.fb-row { display: flex; justify-content: flex-end; gap: var(--space-xs); }
+.btn { min-height: 44px; padding: 0 var(--space-md); border-radius: 999px; font-weight: 600; font-size: 14px; white-space: nowrap; transition: transform var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease); }
+.btn.pri { background: var(--c-signal); color: var(--c-on-signal); }
+.btn.pri:hover { background: color-mix(in oklch, var(--c-signal) 88%, var(--c-ink)); }
+.btn.sec { border: 1px solid var(--c-rule); }
+.btn.sec:hover { background: color-mix(in oklch, var(--c-ink) 6%, transparent); }
+.btn:active { transform: scale(0.97); }
+.fb-msg { font-size: 13px; color: var(--c-muted); }
+
+/* ============ design system ============ */
+.ds { display: grid; gap: var(--space-xl); }
+.ds-head { display: grid; gap: var(--space-sm); }
+.ds-head h2, .close h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 52px); line-height: 1.02; }
+.ds-head p { color: var(--muted); max-width: 64ch; }
+.spec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-lg) var(--space-xl); border-top: 1px solid var(--rule); padding-top: var(--space-lg); align-items: start; }
+@media (max-width: 880px) { .spec { grid-template-columns: minmax(0, 1fr); } }
+.spec-t { display: grid; gap: var(--space-xs); min-width: 0; }
+.spec-t h3 { font-size: 18px; font-weight: 600; }
+.spec-t p { color: var(--muted); font-size: 15px; }
+.spec-t ul { margin: 0; padding-left: var(--space-md); color: var(--muted); font-size: 14px; display: grid; gap: var(--space-2xs); }
+.spec-t code, .tok code { font-family: var(--mono); font-size: 12.5px; color: var(--fg); }
+.stage { background: var(--c-chrome); color: var(--c-ink); border-radius: var(--r-card); padding: var(--space-md); display: grid; gap: var(--space-md); min-width: 0; font-size: 14px; line-height: 1.45; }
+.specs { display: grid; gap: var(--space-xs); }
+.cap-s { font-size: 12px; color: var(--c-muted); }
+.srow { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+.srow figure { margin: 0; display: grid; gap: var(--space-xs); justify-items: center; }
+.tok-wrap { overflow-x: auto; }
+.tok { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+.tok th, .tok td { text-align: left; padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tok th { font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: var(--space-xs); border: 1px solid var(--rule); }
+.new { font-size: 12px; font-weight: 500; color: var(--mark); margin-left: var(--space-2xs); }
+
+/* closing */
+.close { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-xl); }
+.close h2 { margin-bottom: var(--space-sm); }
+.close p { color: var(--muted); max-width: 60ch; }
+.close ol { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm); color: var(--muted); }
+.close ol b { color: var(--fg); font-weight: 600; }
+.foot { grid-column: 1 / -1; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: var(--space-md); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M7 9l5-5 5 5M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-feeds" viewBox="0 0 12 12"><path d="M1.5 6h8M6.5 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 12 12"><path d="M6 2l4 6H2z" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 12 12"><path d="M6 10L2 4h8z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 12 12"><path d="M6 2v8M2 6h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 12 12"><path d="M2 2h4.5L10 5.5 5.5 10 2 6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="4.3" cy="4.3" r="0.9" fill="currentColor"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 12 12"><rect x="1.5" y="3" width="9" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="6" r="1.3" fill="currentColor"/></symbol>
+</svg>
+
+<main class="wrap">
+
+<header class="intro">
+  <h1>Company pages that read in ten seconds</h1>
+  <p class="lede">Round 3 of the business-model section for PM Doomscroller, shown for Amazon, Atlassian and Exa. The facts are round 2’s; the order, the cards and the depth are new. Every phone scrolls and taps.</p>
+  <section class="since" aria-labelledby="since-h">
+    <h2 id="since-h">What changed since round 2</h2>
+    <div><b>A plain explainer comes first</b><span>Three or four sentences on what the company does, for whom and why a PM should care, before any number.</span></div>
+    <div><b>The mix bar and the line cards are one list</b><span>Each reported line is a row with its logo, its share and a bar drawn to scale. Tap a row for pricing, the latest quarter and its stories.</span></div>
+    <div><b>Only the lines that matter show at first</b><span>The top four lines are open to read; smaller lines, the quarter’s changes, bets, the long tail and sources fold away.</span></div>
+    <div><b>A money map replaces the long-tail list</b><span>The 38 smaller Amazon businesses are grouped by the line they feed, with a small diagram of what feeds what.</span></div>
+    <div><b>Real logos, and fewer badges</b><span>Simple Icons marks where one exists, a monogram tile where not. Stage pills and price chips became plain text inside each row.</span></div>
+    <div><b>The feedback duckling is on the page</b><span>Bottom left in each phone. Tap it: the note is tagged with the company and the section you were reading.</span></div>
+  </section>
+</header>
+
+<section class="co" aria-labelledby="amzn-h">
+  <div class="phone" data-co="amzn" aria-label="Amazon company page mockup"></div>
+  <div class="cap">
+    <h2 id="amzn-h">Amazon</h2>
+    <p class="lede">The hardest case: seven reported lines, four bets and 38 smaller businesses. The first screen shows only what a PM needs to repeat in a meeting. The rest is one tap away and grouped by the money it feeds.</p>
+    <dl>
+      <div><dt>First screen</dt><dd>Explainer, how it makes money, then Online stores, Seller services, AWS and Advertising as ranked rows. AWS’s row carries the one fact that changes the picture: 57% of operating income.</dd></div>
+      <div><dt>One tap deeper</dt><dd>Three smaller lines, what changed in Q3 2026, the money map (devices feed Prime, shopping and ads), early bets, then shut-down businesses and sources.</dd></div>
+      <div><dt>Logos</dt><dd><b>Simple Icons:</b> Amazon, AWS, Alexa, Ring, Audible, Luna, Twitch, Amazon Pay, Lambda. <b>Monogram:</b> Prime, Prime Video, Music and Fire TV (their Simple Icons marks are wordmarks, unreadable at 18px), plus Seller services, Advertising, Whole Foods, Echo, Kindle, eero, Blink, Zoox, Leo and others with no published mark.</dd></div>
+    </dl>
+    <p class="unv">Still not re-verified from round 2: Buy with Prime, Amazon Pay, eero, Blink and Kindle Unlimited, shown without numbers.</p>
+  </div>
+</section>
+
+<section class="co" aria-labelledby="team-h">
+  <div class="phone" data-co="team" aria-label="Atlassian company page mockup"></div>
+  <div class="cap">
+    <h2 id="team-h">Atlassian</h2>
+    <p class="lede">Atlassian reports by where the software runs, not by product. So the rows are Cloud, Data Center, Marketplace and Server, and the products appear as logos inside the Cloud row and in the money map.</p>
+    <dl>
+      <div><dt>First screen</dt><dd>Explainer, per-seat pricing in one line, then all four lines. Data Center is hatched and says when it ends; Server stays at 0% with its name struck through.</dd></div>
+      <div><dt>One tap deeper</dt><dd>How Cloud is priced, the Q1 FY2027 changes, a three-step diagram of the move to Cloud, products by bundle, and the bets: Rovo, Dia and DX.</dd></div>
+      <div><dt>Logos</dt><dd><b>Simple Icons:</b> Atlassian, Jira, Confluence, Loom, Trello, Bitbucket, Statuspage, Opsgenie. <b>Monogram:</b> Rovo, Jira Service Management, Jira Product Discovery, Compass, Jira Align, Dia, DX.</dd></div>
+    </dl>
+    <p class="unv">Jira’s Standard price varies by region and team size ($7.91 to $9.05 per user per month on Atlassian’s pages), so the mockup says “from about $8”.</p>
+  </div>
+</section>
+
+<section class="co" aria-labelledby="exa-h">
+  <div class="phone" data-co="exa" aria-label="Exa company page mockup"></div>
+  <div class="cap">
+    <h2 id="exa-h">Exa</h2>
+    <p class="lede">A private company publishes no revenue split, so the first screen swaps the share bars for the three numbers we do have, each tagged with who said it. The tags are explained right under them, not in a legend at the bottom.</p>
+    <dl>
+      <div><dt>First screen</dt><dd>Explainer, per-search pricing in one line, three tagged numbers, then the products ranked by list price, since their revenue is unknown.</dd></div>
+      <div><dt>One tap deeper</dt><dd>What the tags mean, the full numbers (revenue estimates over time, funding, who pays), the quarter’s news, add-ons and plans, bets, sources.</dd></div>
+      <div><dt>Logos</dt><dd><b>Exa</b> from the app’s own <code>prototype/public/logos/exa.svg</code>. Exa’s products have no marks, so they get monograms.</dd></div>
+    </dl>
+    <p class="unv">Exa’s own Series D post was not fetched; its figures come from SiliconANGLE and Unite.AI. Sacra’s ARR figures are model estimates.</p>
+  </div>
+</section>
+
+<section class="ds" aria-labelledby="ds-h">
+  <div class="ds-head">
+    <h2 id="ds-h">The design system, round 3</h2>
+    <p>Built on the app’s chrome tokens, Geist and the 44px tap rule, reworked with Hallmark’s rules: one card recipe, a 4px spacing scale, one accent kept for stories, labels in sentence case, no pills where plain text will do. A card appears only where you can tap it.</p>
+  </div>
+  <div id="ds"></div>
+  <div class="tok-wrap">
+    <table class="tok">
+      <thead><tr><th>Token</th><th>Value</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:var(--c-chrome)"></span><code>--chrome</code></td><td><code>oklch(15% 0.01 260)</code></td><td>Page ground, kept</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-card)"></span><code>--card</code><span class="new">new</span></td><td><code>oklch(19% 0.011 260)</code></td><td>Revenue rows. A step under <code>--chrome-2</code> so a card reads as a surface without a border; the 21% grey was too close to the logo tiles</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-tile)"></span><code>--tile</code><span class="new">new</span></td><td><code>oklch(26% 0.012 260)</code></td><td>Logo and monogram tiles, the money-map source box. Lifts a mark off the card at 1.3:1, so the logo, not the tile, carries the contrast</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-chrome-2)"></span><code>--chrome-2</code></td><td><code>oklch(21% 0.012 260)</code></td><td>Sheets, the duckling, timeline nodes, kept</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-rule)"></span><code>--chrome-rule</code></td><td><code>oklch(30% 0.012 260)</code></td><td>Hairlines between folds, the quarter strip edge</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-ink-2)"></span><code>--ink-2</code><span class="new">new</span></td><td><code>ink 84% + muted</code></td><td>Explainer and row body text: one step quieter than names and shares so the eye lands on those first</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-track)"></span><code>--track</code><span class="new">new</span></td><td><code>ink at 8%</code></td><td>The empty part of each share bar, so a 1% line still reads as a full-width scale</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-core)"></span><code>--stage-core</code></td><td><code>oklch(84% 0.01 260)</code></td><td>Every share bar. One neutral, no longer stepped by rank: the length carries the rank</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-hatch), var(--c-chrome)"></span><code>--hatch</code></td><td><code>135deg stripes, muted 30%</code></td><td>Anything ending or uncertain: a sunsetting bar and pill, an estimate tag, the private pill</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-bet)"></span><code>--stage-bet</code></td><td><code>oklch(76% 0.11 250)</code></td><td>Only the “Why we call it a bet” label and bet updates. No longer on borders and pills</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-signal)"></span><code>--signal</code></td><td><code>oklch(80% 0.16 75)</code></td><td>Stories only: links, active chip, selected row, timeline</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-ok)"></span><code>--ok</code></td><td><code>oklch(76% 0.15 155)</code></td><td>Share up, in the quarter strip and a row’s last-quarter line</td></tr>
+        <tr><td><code>--space-*</code><span class="new">new</span></td><td><code>2 4 8 12 16 24 40 64 96</code></td><td>Every gap and padding. Sections 40 apart, cards 8 apart, card padding 12</td></tr>
+        <tr><td><code>--r-card / --r-tile</code><span class="new">new</span></td><td><code>14px / 8px</code></td><td>Row cards and the quarter strip / logo tiles (5px at 20px size)</td></tr>
+        <tr><td><code>type</code></td><td><code>24 / 17 / 15 / 13.5 / 12.5px</code></td><td>Company name; section heads and shares; explainer and row names; row body; notes. Geist 400 to 600, upright only</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="close" aria-label="Recommendation and open questions">
+  <div>
+    <h2>Proposed for build</h2>
+    <p>One template for all three kinds of company. Order: header, explainer, how it makes money, ranked lines (top four open), then folds for smaller lines, the latest quarter, the money map, bets and sources, then stories. The duckling floats over all of it and tags each note with the section in view.</p>
+  </div>
+  <div>
+    <h2>Questions for you</h2>
+    <ol>
+      <li><b>Who writes the explainer?</b> Generated with the business model and checked by hand, or written by you for the top 30 companies?</li>
+      <li><b>Top four, or top three?</b> Amazon’s fourth line is Advertising at ~10%. A rule like “lines over 5%, at most four” would hold for all three companies.</li>
+      <li><b>The money map diagram.</b> It helps Amazon and Atlassian. Should every company get one, or only those where one line clearly feeds another?</li>
+      <li><b>Quarter strip folded by default?</b> It now shows one headline change and folds the rest. Open it for 30 days after earnings instead?</li>
+      <li><b>Logos inside the app.</b> Simple Icons covers about half of Amazon’s and Atlassian’s lines. Ship monograms for the rest, or add marks from svgl or the companies' press kits?</li>
+      <li><b>Feedback context.</b> The duckling now saves the section in view. Should it also save which rows were open?</li>
+    </ol>
+  </div>
+  <p class="foot">Shares are approx., rounded from Amazon’s FY2025 net sales by category and Atlassian’s FY2026 revenue by deployment. Quarter figures use Amazon’s Q3 2026 and Atlassian’s Q1 FY2027 releases. Exa figures are as tagged. Story titles in the phones are labelled samples built from real events. Early-bet calls are our judgment. Logos are Simple Icons 13.21.0 (CC0 paths; the marks remain their owners' trademarks), inlined so the page loads nothing extra. Checked Dec 12, 2026.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var LOGOS = {"amazon":{"vb":"0 0 24 24","d":"M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"},"amazonalexa":{"vb":"0 0 24 24","d":"M12 0C5.37 0 0 5.37 0 12C0 18.09 4.53 23.11 10.4 23.9V21.5A1.59 1.59 0 0 0 9.32 19.97A8.41 8.41 0 0 1 3.6 11.8A8.37 8.37 0 0 1 12.09 3.6A8.4 8.4 0 0 1 20.4 12.31L20.39 12.38A8.68 8.68 0 0 1 20.36 12.76C20.36 12.83 20.35 12.9 20.34 12.96C20.34 13.04 20.33 13.12 20.32 13.19L20.3 13.29C19.27 20.07 10.45 23.87 10.4 23.9C10.92 23.97 11.46 24 12 24C18.63 24 24 18.63 24 12S18.63 0 12 0Z"},"amazonluna":{"vb":"0 0 24 24","d":"M21.757 15.4031a4.5796 4.5796 0 0 0-.8157-.3675h-.0038c-.0431-.015-.0863-.0244-.1294-.0375-.5081-.1556-2.4-.8494-3.4782-2.8126v.002l-1.9256-3.334c-.81-1.4212-.6732-3.6844-.585-4.5413a4.519 4.519 0 0 0 .0393-.3244.2659.2659 0 0 0 .0038-.0206h-.0019c.0056-.077.0113-.152.0113-.2307-.002-1.9388-1.5732-3.512-3.512-3.512s-3.512 1.5732-3.512 3.512c0 .0769.0075.1538.0113.2307h-.0038s.0019.0168.0056.045c.0075.09.0188.1762.032.2643.09.8363.2455 3.1876-.6057 4.624h.0018l-2.7582 4.7757v-.0037l-.0318.0581-.2588.45c-.0206.0375-.0356.0769-.0562.1144-.285.4931-.72 1.2057-1.1982 1.8507-.3994.54-1.0238 1.0725-1.637 1.4325l.0076.002c-.0563.028-.1144.0524-.1688.0862a2.3952 2.3952 0 0 0-.8625.8737c-.6694 1.1588-.2719 2.642.8869 3.3114.6056.3506 1.2975.4012 1.9182.2119l-.0038.0056c1.0688-.3732 2.237-.7014 2.8351-.8382 1.0032-.2288 2.4882-.285 3.332-.2963h.96c4.2845.0412 6.4558 1.8582 6.4558 1.8582l.0038-.0038c.1744.1387.3544.27.5531.3844 2.1451 1.2394 4.8902.5043 6.1277-1.6426 1.245-2.145.51-4.8901-1.637-6.1277zm-5.0308 2.267c-.4482.7743-1.0857 1.1568-2.1432 1.2375-1.0575.0806-1.2863.1425-3.2232.1425-1.937 0-2.2295-.06-3.2232-.1425-.992-.0825-1.695-.4632-2.1432-1.2376-.4482-.7744-.4107-1.6594 0-2.475.4106-.8157.6731-1.4457 1.4363-2.7676.7631-1.322 1.0669-1.8226 1.785-2.8145.72-.9919 1.2488-1.2375 2.1432-1.2375.8944 0 1.4644.3319 2.1432 1.2375.6788.9057.8719 1.2563 1.7138 2.7151s1.0556 1.952 1.5075 2.867c.4557.915.45 1.7006.0038 2.475z"},"amazonpay":{"vb":"0 0 24 24","d":"M14.3781 4.9945c-.3732-.3227-.953-.4843-1.7401-.4843-.3895 0-.779.0355-1.1684.1054-.3901.0706-.7172.1636-.9824.2797-.0993.0418-.166.0849-.1991.1304-.0331.0456-.05.1267-.05.2422v.3352c0 .1491.0537.224.1617.224a.337.337 0 0 0 .1061-.0187c.0374-.0125.0687-.0225.093-.0312.6385-.1904 1.247-.2859 1.8275-.2859.4968 0 .8451.0912 1.0442.274.1991.1823.2984.4969.2984.9444v.8201c-.5799-.141-1.1023-.211-1.5667-.211-.729 0-1.3088.1804-1.74.5406-.4308.3601-.6467.8432-.6467 1.448 0 .5642.1741 1.013.5224 1.3488.3477.3358.8201.503 1.4168.503.3564 0 .7147-.0705 1.0754-.2109.3608-.1404.6897-.3402.988-.5967l.0625.41c.025.1574.116.236.274.236h.5343c.1654 0 .249-.083.249-.2484V6.4987c-.0006-.6797-.1872-1.1809-.5599-1.5042zm-.6091 4.6c-.2734.2072-.5593.3645-.8576.4725-.2984.108-.5842.1617-.8576.1617-.3233 0-.5717-.085-.7459-.2547-.1741-.1698-.2609-.412-.2609-.7271 0-.721.4682-1.0817 1.4044-1.0817.2153 0 .4369.015.6647.0437.2278.0293.4456.0687.6529.118zM8.7726 6.402c-.1204-.402-.292-.744-.5161-1.0255-.2235-.2815-.4969-.4975-.8202-.6466-.3227-.1492-.6834-.2235-1.0816-.2235-.3727 0-.7378.07-1.0936.211-.3563.141-.6921.3483-1.0073.6216l-.0618-.3982c-.025-.1654-.1205-.2484-.2865-.2484h-.5468c-.1654 0-.2484.083-.2484.2484v8.3662c0 .166.083.2484.2484.2484h.7334c.166 0 .2484-.083.2484-.2484v-2.9086c.5387.4887 1.181.7334 1.9268.7334.4057 0 .7746-.0811 1.106-.2422.3314-.1616.6129-.3876.845-.6778.2323-.2896.4126-.6416.5406-1.0567.1286-.4144.1929-.8788.1929-1.3925.0012-.505-.0593-.9587-.1792-1.3606zM5.982 10.1369c-.5642 0-1.111-.1985-1.6409-.5967V6.0724c.5218-.3813 1.0773-.5717 1.666-.5717 1.1271 0 1.6907.7752 1.6907 2.3243-.0006 1.5417-.5723 2.3119-1.7158 2.3119zm13.0005 1.963l2.735-6.9612c.0575-.141.0868-.2403.0868-.2984 0-.0992-.058-.1491-.1741-.1491h-.696c-.1329 0-.2234.0212-.274.0624-.0499.0418-.0992.133-.1491.274l-1.6784 4.8228-1.7401-4.8228c-.05-.141-.0993-.2322-.1492-.274-.05-.0412-.141-.0624-.274-.0624h-.7459c-.116 0-.1741.0499-.1741.1491 0 .058.0287.1573.0868.2984l2.3992 5.917-.236.6341c-.141.3982-.2983.6716-.4724.8208-.1741.1491-.4188.2234-.7334.2234-.141 0-.2528-.0087-.3352-.025-.083-.0162-.1454-.025-.1866-.025-.1242 0-.1866.0787-.1866.236v.3233c0 .1161.0206.201.0624.2547.0412.0536.1074.0936.1991.118.2066.0574.4432.0873.7084.0873.4725 0 .8557-.1242 1.1497-.3732.2952-.2478.5543-.6585.7777-1.2302m2.7113 4.4233c-2.6276 1.9393-6.4369 2.9704-9.7174 2.9704-4.5975 0-8.7375-1.6996-11.8701-4.5283-.246-.2221-.0269-.5255.269-.3532 3.3798 1.9667 7.5597 3.1513 11.877 3.1513 2.9123 0 6.1136-.6042 9.0596-1.8537.4437-.1891.8163.2921.382.6135m1.0928-1.2483c.3364.4307-.3738 2.204-.691 2.996-.096.2396.11.3364.3271.1548 1.4094-1.179 1.7739-3.65 1.4855-4.0071-.2865-.3539-2.7506-.6585-4.2548.3976-.2316.1623-.1916.387.0649.3557.847-.101 2.7325-.3276 3.0683.103Z"},"amazonwebservices":{"vb":"0 0 24 24","d":"M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"},"atlassian":{"vb":"0 0 24 24","d":"M7.12 11.084a.683.683 0 00-1.16.126L.075 22.974a.703.703 0 00.63 1.018h8.19a.678.678 0 00.63-.39c1.767-3.65.696-9.203-2.406-12.52zM11.434.386a15.515 15.515 0 00-.906 15.317l3.95 7.9a.703.703 0 00.628.388h8.19a.703.703 0 00.63-1.017L12.63.38a.664.664 0 00-1.196.006z"},"audible":{"vb":"0 0 24 24","d":"M12.008 17.362L24 9.885v2.028l-11.992 7.509L0 11.912V9.886l12.008 7.477zm0-9.378c-2.709 0-5.085 1.363-6.448 3.47.111-.111.175-.175.286-.254 3.374-2.804 8.237-2.17 10.883 1.362l1.758-1.124c-1.394-2.044-3.786-3.454-6.48-3.454m0 3.47a4.392 4.392 0 0 0-3.548 1.821 3.597 3.597 0 0 1 2.139-.697c1.299 0 2.455.666 3.232 1.79l1.679-1.045c-.729-1.157-2.028-1.87-3.501-1.87M3.897 8.412c4.943-3.897 11.929-2.836 15.652 2.344l.031.032 1.822-1.125a11.214 11.214 0 0 0-9.394-5.085c-3.897 0-7.366 1.996-9.394 5.085.364-.412.824-.903 1.283-1.251"},"awslambda":{"vb":"0 0 24 24","d":"M4.9855 0c-.2941.0031-.5335.2466-.534.5482L4.446 5.456c0 .1451.06.2835.159.3891a.5322.5322 0 0 0 .3806.1562h3.4282l8.197 17.6805a.5365.5365 0 0 0 .4885.3181h5.811c.2969 0 .5426-.2448.5426-.5482V18.544c0-.3035-.2392-.5482-.5425-.5482h-2.0138L12.7394.3153C12.647.124 12.4564 0 12.2452 0h-7.254Zm.5397 1.0907h6.3678l8.16 17.6804a.5365.5365 0 0 0 .4885.3181h1.8178v3.8173H17.437L9.2402 5.226a.536.536 0 0 0-.4885-.318H5.5223Zm2.0137 8.2366c-.2098.0011-.3937.1193-.4857.3096L.6002 23.2133a.5506.5506 0 0 0 .0313.5282.5334.5334 0 0 0 .4544.25h6.169a.5468.5468 0 0 0 .497-.3096l3.38-7.166a.5405.5405 0 0 0-.0029-.4686L8.036 9.637a.5468.5468 0 0 0-.4942-.3096Zm.0057 1.8036 2.488 5.1522-3.1214 6.6206H1.9465Z"},"bitbucket":{"vb":"0 0 24 24","d":"M.778 1.213a.768.768 0 00-.768.892l3.263 19.81c.084.5.515.868 1.022.873H19.95a.772.772 0 00.77-.646l3.27-20.03a.768.768 0 00-.768-.891zM14.52 15.53H9.522L8.17 8.466h7.561z"},"confluence":{"vb":"0 0 24 24","d":"M.87 18.257c-.248.382-.53.875-.763 1.245a.764.764 0 0 0 .255 1.04l4.965 3.054a.764.764 0 0 0 1.058-.26c.199-.332.454-.763.733-1.221 1.967-3.247 3.945-2.853 7.508-1.146l4.957 2.337a.764.764 0 0 0 1.028-.382l2.364-5.346a.764.764 0 0 0-.382-1 599.851 599.851 0 0 1-4.965-2.361C10.911 10.97 5.224 11.185.87 18.257zM23.131 5.743c.249-.405.531-.875.764-1.25a.764.764 0 0 0-.256-1.034L18.675.404a.764.764 0 0 0-1.058.26c-.195.335-.451.763-.734 1.225-1.966 3.246-3.945 2.85-7.508 1.146L4.437.694a.764.764 0 0 0-1.027.382L1.046 6.422a.764.764 0 0 0 .382 1c1.039.49 3.105 1.467 4.965 2.361 6.698 3.246 12.392 3.029 16.738-4.04z"},"exa":{"vb":"0 0 24 24","d":"M3 0h19v1.791L13.892 12 22 22.209V24H3V0zm9.62 10.348l6.589-8.557H6.03l6.59 8.557zM5.138 3.935v7.17h5.52l-5.52-7.17zm5.52 8.96h-5.52v7.17l5.52-7.17zM6.03 22.21l6.59-8.557 6.589 8.557H6.03z"},"jira":{"vb":"0 0 24 24","d":"M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"},"loom":{"vb":"0 0 24 24","d":"M24 10.665h-7.018l6.078-3.509-1.335-2.312-6.078 3.509 3.508-6.077L16.843.94l-3.508 6.077V0h-2.67v7.018L7.156.94 4.844 2.275l3.509 6.077-6.078-3.508L.94 7.156l6.078 3.509H0v2.67h7.017L.94 16.844l1.335 2.313 6.077-3.508-3.509 6.077 2.312 1.335 3.509-6.078V24h2.67v-7.017l3.508 6.077 2.312-1.335-3.509-6.078 6.078 3.509 1.335-2.313-6.077-3.508h7.017v-2.67H24zm-12 4.966a3.645 3.645 0 1 1 0-7.29 3.645 3.645 0 0 1 0 7.29z"},"opsgenie":{"vb":"0 0 24 24","d":"M12.002 0a5.988 5.988 0 1 1 0 11.975 5.988 5.988 0 0 1 0-11.975zm9.723 13.026h-.03l-4.527-2.242a.671.671 0 0 0-.876.268 22.408 22.408 0 0 1-4.306 5.217 22.407 22.407 0 0 1-4.286-5.2.671.671 0 0 0-.876-.269l-4.535 2.226h-.03a.671.671 0 0 0-.248.902 28.85 28.85 0 0 0 4.55 5.933l-.002.001c.024.025.05.048.075.072.335.335.676.664 1.027.981.081.074.165.144.247.217.315.278.632.555.96.82.144.117.295.227.441.341.277.216.552.434.837.639.44.318.888.625 1.346.917a.963.963 0 0 0 1.007.017c.487-.312.962-.64 1.428-.98.068-.05.132-.103.2-.153.358-.266.713-.537 1.06-.82.234-.19.46-.39.688-.588.17-.147.34-.291.506-.442.295-.268.58-.545.864-.825.061-.06.127-.118.188-.179l-.004-.002a28.852 28.852 0 0 0 4.565-5.949.671.671 0 0 0-.269-.902z"},"ring":{"vb":"0 0 24 24","d":"M24 16.375a3.05 3.05 0 0 1-.246 1.231 3.114 3.114 0 0 1-1.672 1.66 3.068 3.068 0 0 1-1.225.247 3.695 3.695 0 0 1-.71-.073 4.05 4.05 0 0 1-.739-.218 3.184 3.184 0 0 1-.676-.37 2.02 2.02 0 0 1-.507-.515.46.46 0 0 1-.08-.275.442.442 0 0 1 .152-.346.504.504 0 0 1 .346-.138.553.553 0 0 1 .201.04.392.392 0 0 1 .186.17.046.046 0 0 0 .016.032l.064.065a1.806 1.806 0 0 0 .798.507 3.052 3.052 0 0 0 .943.154 2.12 2.12 0 0 0 .846-.17 2.189 2.189 0 0 0 1.16-1.16 2.115 2.115 0 0 0 .176-.841v-1.109a3.132 3.132 0 0 1-.985.637 3.089 3.089 0 0 1-1.193.234 3.046 3.046 0 0 1-1.231-.246 3.137 3.137 0 0 1-1.66-1.66 3.04 3.04 0 0 1-.247-1.232v-2.544a3.058 3.058 0 0 1 .247-1.225 3.154 3.154 0 0 1 .668-1 3.202 3.202 0 0 1 .986-.669 3.15 3.15 0 0 1 2.463 0 3.09 3.09 0 0 1 1.668 1.668 3.066 3.066 0 0 1 .246 1.225v5.92zm-.967-5.92a2.118 2.118 0 0 0-.17-.846 2.189 2.189 0 0 0-1.16-1.16 2.201 2.201 0 0 0-1.692 0 2.191 2.191 0 0 0-1.166 1.16 2.134 2.134 0 0 0-.168.845v2.531a2.133 2.133 0 0 0 .168.853 2.194 2.194 0 0 0 .468.693 2.171 2.171 0 0 0 .694.467 2.201 2.201 0 0 0 1.692 0 2.189 2.189 0 0 0 1.16-1.16 2.117 2.117 0 0 0 .174-.853zm-7.252 5.356a.435.435 0 0 1-.154.363.511.511 0 0 1-.66 0 .434.434 0 0 1-.153-.363v-5.356a2.118 2.118 0 0 0-.17-.846 2.189 2.189 0 0 0-1.16-1.16 2.201 2.201 0 0 0-1.692 0 2.19 2.19 0 0 0-1.16 1.16 2.127 2.127 0 0 0-.17.846v5.356a.434.434 0 0 1-.152.363.511.511 0 0 1-.661 0 .434.434 0 0 1-.153-.363v-5.356a3.058 3.058 0 0 1 .246-1.225 3.163 3.163 0 0 1 .67-1 3.202 3.202 0 0 1 .984-.669 3.15 3.15 0 0 1 2.464 0 3.091 3.091 0 0 1 1.667 1.668 3.066 3.066 0 0 1 .247 1.225zm-8.383 0a.435.435 0 0 1-.152.363.511.511 0 0 1-.662 0 .434.434 0 0 1-.152-.363V7.956a.435.435 0 0 1 .152-.363.512.512 0 0 1 .662 0 .436.436 0 0 1 .152.363zM4.982 8.44a.463.463 0 0 1-.145.338.483.483 0 0 1-.355.142.503.503 0 0 1-.339-.145l-.016-.017a.149.149 0 0 0-.032-.024.123.123 0 0 1-.033-.025 1.9 1.9 0 0 0-1.24-.43q-.871 0-1.363.595-.491.596-.492 1.693v5.243a.435.435 0 0 1-.153.363.525.525 0 0 1-.33.123.525.525 0 0 1-.33-.123.434.434 0 0 1-.153-.363v-5.243A4.362 4.362 0 0 1 .18 9.303a3.034 3.034 0 0 1 .53-1.031 2.546 2.546 0 0 1 .878-.706 2.763 2.763 0 0 1 1.231-.257 3.08 3.08 0 0 1 1.065.209 2.573 2.573 0 0 1 .934.58.48.48 0 0 1 .163.343zm2.76-3.128a.826.826 0 0 1-.826.827.826.826 0 0 1-.827-.827.826.826 0 0 1 .827-.826.826.826 0 0 1 .826.826Z"},"statuspage":{"vb":"0 0 24 24","d":"M12.008 9.597a5.623 5.623 0 1 1 0 11.245 5.623 5.623 0 0 1 0-11.245zM.154 8.717l3.02 3.574a.639.639 0 0 0 .913.068c4.885-4.379 10.97-4.379 15.84 0a.642.642 0 0 0 .916-.068l3.006-3.574a.646.646 0 0 0-.075-.906c-7.1-6.204-16.462-6.204-23.555 0a.65.65 0 0 0-.065.906z"},"trello":{"vb":"0 0 24 24","d":"M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"},"twitch":{"vb":"0 0 24 24","d":"M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"}};
+  function ic(id, cls) { return '<svg class="' + (cls || '') + '" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  function tile(slug, mono, size) {
+    var L = slug && LOGOS[slug], sz = size ? ' t' + size : '';
+    if (L) return '<span class="tile' + sz + '" aria-hidden="true"><svg viewBox="' + L.vb + '"><path d="' + L.d + '"' + (slug === 'exa' ? ' fill-rule="evenodd"' : '') + '/></svg></span>';
+    return '<span class="tile mono' + sz + '" aria-hidden="true">' + (mono || '') + '</span>';
+  }
+  var chev = ic('i-chev', 'chev');
+  var QK = { up: ['up', 'i-up', 'Share up'], down: ['', 'i-down', 'Share down'], new: ['', 'i-plus', 'Launched'], price: ['', 'i-tag', 'Price change'], bet: ['bet', 'i-ring', 'Bet update'], shut: ['', 'i-x', 'Shut down'], fund: ['', 'i-cash', 'Funding'], grow: ['up', 'i-up', 'Growing'] };
+
+  var DATA = {
+  amzn: {
+    name: 'Amazon', logo: 'amazon', sub: 'Public. Updated after Q3 2026 results.',
+    explain: 'Amazon runs an online store, and charges independent sellers to sell, store and ship through it. It also rents computing power to other companies through AWS: about 18% of sales, but 57% of operating income. Prime, ads and devices like Echo and Kindle tie the rest together and keep shoppers coming back. For a PM, it is the clearest case of one business feeding another.',
+    how: 'Sells things, takes a cut when others sell things, and rents out computing. Ads and Prime sit on top of all three.',
+    mixH: 'Where the money comes from', mixSub: 'share of FY2025 net sales, $716.9B',
+    rows: [
+      { n: 'Online stores', logo: 'amazon', sh: 38, t: 'Amazon’s own inventory, devices included, sold to shoppers. Biggest line, thinnest margin.', kv: [['Charges', 'Retail margin'], ['Q3 2026', '~34% of sales, from ~37%', 'dn'], ['Stage', 'Core']], f: 'store', k: 0, top: 1 },
+      { n: 'Seller services', mono: 'Ss', sh: 24, t: 'Commissions, storage and shipping paid by independent sellers.', kv: [['Charges', 'Take rate, fulfilment fees'], ['Stage', 'Core']], f: 'sell', k: 0, top: 1 },
+      { n: 'AWS', logo: 'amazonwebservices', sh: 18, t: 'Cloud and AI computing for companies. 57% of FY2025 operating income.', kv: [['Charges', 'Usage-based, commit discounts'], ['Q3 2026', '~23% of sales, from ~18%. Grew 39%', 'up'], ['Stage', 'Core']], f: 'aws', k: 2, top: 1 },
+      { n: 'Advertising', mono: 'Ad', sh: 10, t: 'Sponsored listings, plus ads on Prime Video, Twitch and Fire TV.', kv: [['Charges', 'Ads, bought by brands and sellers'], ['Q3 2026', 'Grew 11%', 'up'], ['Stage', 'Growing']], f: 'ads', k: 2, top: 1 },
+      { n: 'Subscriptions', mono: 'Pr', sh: 7, t: 'Prime ($14.99 a month or $139 a year in the US), Audible, Music, Kindle Unlimited and others.', kv: [['Charges', 'Subscription'], ['Stage', 'Core']], f: 'subs', k: 0 },
+      { n: 'Physical stores', mono: 'WF', sh: 3, t: 'Whole Foods Market. Amazon Go and Fresh stores closed in Jan 2026.', kv: [['Charges', 'Retail margin'], ['Stage', 'Core']], f: 'phys', k: 1 },
+      { n: 'Other', mono: '+', sh: 1, t: 'Co-branded credit cards, health care, licensing and shipping services. Most early bets sit here.', kv: [['Charges', 'Mixed']], f: 'bets', k: 0 }
+    ],
+    restLabel: '3 smaller lines', restSub: 'Subscriptions, Physical stores, Other',
+    note: 'Devices, Prime Video, Twitch and Audible have no reported line. Device sales sit inside Online stores.',
+    qc: { title: 'What changed in Q3 2026', sub: 'Quarter to Sep 30, reported Oct 29', items: [
+      ['up', 'AWS is now ~23% of sales, from ~18% a year ago. It grew 39%, its fastest in nearly five years.'],
+      ['down', 'Online stores fell to ~34% of sales, from ~37%. Up 2%, held back by Prime Day moving into Q2.'],
+      ['price', 'Alexa+ is now free in the US on compatible Fire TV devices, without Prime.'],
+      ['new', 'Bedrock Managed Agents in preview. Alexa+ in Australia, India and Japan. 34 new devices.'],
+      ['bet', 'Amazon Leo signs AT&amp;T as a reseller, service due later in 2026. Zoox charges for rides in Las Vegas.']
+    ] },
+    mapSub: '38 smaller businesses, by the line they feed',
+    diagram: 'amzn',
+    map: [
+      { g: 'Devices', f: 'dev', to: ['Prime', 'shopping', 'ads'], how: 'Mostly sold near cost to pull people into Prime, shopping and ads. Some add a subscription.', items: [
+        ['Echo', 'Smart speakers and displays for homes.', 'Near cost, drives Alexa+ and shopping', '', 'E'],
+        ['Kindle', 'E-readers for book buyers.', 'Hardware and ebooks', '', 'K'],
+        ['Fire TV', 'Streaming sticks and TVs.', 'Ads and Prime Video', '', 'TV'],
+        ['Fire and Alexa tablets', 'Low-priced tablets for families.', 'Near cost', '', 'Ft'],
+        ['Echo Frames', 'Glasses with Alexa built in, from $269.99.', 'Hardware', '', 'EF'],
+        ['Ring', 'Video doorbells and security cameras.', 'Hardware and subscription', 'ring'],
+        ['Blink', 'Low-cost home cameras.', 'Hardware and subscription', '', 'B'],
+        ['eero', 'Mesh home wifi.', 'Hardware and subscription', '', 'e'],
+        ['Bee', 'AI wristband that summarises your conversations. Bought in 2025, when it cost $49.99 plus $19 a month.', 'Hardware and subscription', '', 'Be']
+      ] },
+      { g: 'Prime perks', f: 'subs', to: ['Subscriptions'], how: 'Reasons to keep paying for Prime. Paid by the Prime fee, add-ons and ads.', items: [
+        ['Prime Video and Amazon MGM Studios', 'Films, series and live sport such as Thursday Night Football and the NBA. MGM passed $1.2B box office in 2026.', 'Prime, ads and add-ons', '', 'PV'],
+        ['Amazon Music', 'Music streaming, basic tier in Prime.', 'Prime and subscription', '', 'M'],
+        ['Audible', 'Audiobooks, and since 2025 the home of Wondery’s narrative podcasts.', 'Subscription', 'audible'],
+        ['Kindle Unlimited', 'Ebook subscription.', 'Subscription', '', 'KU'],
+        ['Luna', 'Cloud games. Free with Prime since its Oct 2025 relaunch; Luna Premium is $9.99 a month.', 'Prime and subscription', 'amazonluna'],
+        ['Amazon Now', 'Fast delivery in 450+ towns and cities. Orders up 10x.', 'Delivery fees and retail', '', 'N'],
+        ['Grocery delivery', 'Fresh food and essentials, growing about 3x faster than the rest of the store.', 'Retail margin', '', 'G']
+      ] },
+      { g: 'Places to show ads', f: 'ads', to: ['Advertising'], how: 'Screens and feeds that carry ads, and tools that help brands buy them.', items: [
+        ['Prime Video ads', 'Ads by default on Prime Video. Members pay extra to remove them.', 'Ads', '', 'PV'],
+        ['Twitch', 'Live streaming, mostly gaming.', 'Ads and channel subscriptions', 'twitch'],
+        ['Alexa for Shopping', 'AI shopping assistant, used by 400M+ customers in Q3 2026.', 'Sponsored answers', 'amazonalexa'],
+        ['Amazon Ads Agent', 'AI that builds ad campaigns. Full-Funnel Campaigns now open to all US advertisers.', 'Helps ads', '', 'AA']
+      ] },
+      { g: 'Seller and business tools', f: 'sell', to: ['Seller services', 'Online stores'], how: 'Services that make the marketplace bigger or stickier. Paid by fees and take rates.', items: [
+        ['Fulfillment by Amazon', 'Storage, packing and shipping for independent sellers.', 'Fulfilment fees', '', 'FBA'],
+        ['Buy with Prime', 'Prime checkout and delivery on brands’ own websites.', 'Fees', '', 'BP'],
+        ['Amazon Pay', 'Amazon checkout on other merchants’ sites.', 'Payment fees', 'amazonpay'],
+        ['Amazon Lending', 'Business loans for US sellers, now through third-party lenders.', 'Helps sellers', '', 'L'],
+        ['Amazon Haul', 'Low-price store, most items under $10, slower delivery.', 'Take rate', '', 'H'],
+        ['Amazon Business', 'Store for companies. $60B annualized gross sales, 11M+ organisations (Q2 2026).', 'Retail and take rate', '', 'AB'],
+        ['Just Walk Out', 'Checkout-free store technology licensed to others.', 'Licence', '', 'JW']
+      ] },
+      { g: 'Inside AWS', f: 'aws', to: ['AWS'], how: 'Named products inside the AWS line. AWS does not split their revenue.', items: [
+        ['Bedrock', 'Models from Anthropic, OpenAI and others through one API. Fortune 500 spend up nearly 7x.', 'Usage-based', '', 'Br'],
+        ['AgentCore', 'Runs AI agents in production. Tens of thousands of customers.', 'Usage-based', '', 'AC'],
+        ['Trainium', 'Amazon’s own AI training chips, rented out through AWS. We count it as a bet.', 'Usage-based', '', 'Tr'],
+        ['Lambda', 'Run code without managing servers. Passed a $1B annualized run rate.', 'Usage-based', 'awslambda'],
+        ['Amazon Quick', 'AI assistant for work, now inside Office apps.', 'Per seat', '', 'Q'],
+        ['Kiro', 'AI coding agent for developers.', 'Subscription', '', 'Ki']
+      ] },
+      { g: 'Shut down', shut: 1, how: 'Kept because they show what Amazon tried and where the customers went.', items: [
+        ['Amazon Go and Fresh stores', '72 US stores closed in Jan 2026. Some will reopen as Whole Foods.', 'Closed Jan 2026', '', 'Go'],
+        ['Prime Gaming', 'Free games for Prime members. Folded into Luna at the end of 2025.', 'Closed end of 2025', '', 'PG'],
+        ['Wondery app and Wondery+', 'Podcast app and subscription. Shows moved to Audible.', 'Closed 2025 to 2026', '', 'W'],
+        ['Freevee', 'Free ad-supported streaming. Folded into Prime Video.', 'Closed Aug 2025', '', 'Fv'],
+        ['Halo', 'Health-tracking band and subscription.', 'Closed 2023', '', 'Ha']
+      ] }
+    ],
+    betsSub: 'our call, inside Other',
+    bets: [
+      { n: 'Amazon Leo', mono: 'Leo', st: 'pre-revenue', t: 'Satellite internet for homes, businesses and governments, formerly Project Kuiper. AT&amp;T will resell it to enterprises.', w: 'No paying customers yet, and the network is still being launched.', c: 'Subscription, planned', f: 'bets', k: 0 },
+      { n: 'Zoox', mono: 'Zx', st: 'not reported', t: 'Purpose-built driverless robotaxis. Paid rides in Las Vegas, testing in San Diego and Houston.', w: 'Charging in one city so far. A new industry for Amazon.', c: 'Per ride', f: 'bets', k: 0 },
+      { n: 'Alexa+', logo: 'amazonalexa', st: 'bundled', t: 'The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.', w: 'Its job is to make the device business pay, which is not yet shown.', c: 'Bundled in Prime, or $19.99 a month', f: 'bets', k: 1 },
+      { n: 'Health', mono: 'Rx', st: 'not reported', t: 'One Medical ($9 a month for Prime members) and Amazon Pharmacy (RxPass, $5 a month). Pharmacy customers up 60%+.', w: 'Small, regulated, and far from retail. Sits inside Other.', c: 'Membership, per prescription', f: 'bets', k: 0 }
+    ],
+    chips: [['all', 'All'], ['aws', 'AWS'], ['ads', 'Advertising'], ['bets', 'Early bets'], ['dev', 'Devices'], ['phys', 'Stores']],
+    stories: [
+      ['2025', 'Jul', 'Amazon buys Bee, an AI wristband', 'dev'],
+      ['', 'Aug', 'Freevee shuts, shows move to Prime Video', 'ads', 1],
+      ['2026', 'Jan', 'Amazon closes all Go and Fresh stores', 'phys', 1],
+      ['', 'Feb', 'Alexa+ free for every Prime member in the US', 'bets'],
+      ['', 'Oct', 'AWS grows 39%, fastest in nearly five years', 'aws'],
+      ['', 'Oct', 'Ads grow 11% as Prime Day moves to Q2', 'ads']
+    ],
+    asof: 'From Amazon’s FY2025 and Q3 2026 results, company news and press. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.',
+    sources: [
+      ['Amazon Q4 2025 results, net sales by category (Feb 2026)', 'https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx'],
+      ['Amazon 2025 Annual Report (10-K)', 'https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf'],
+      ['Amazon Q3 2026 results and highlights (Oct 29, 2026)', 'https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx'],
+      ['About Amazon, Q3 2026 earnings summary', 'https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report'],
+      ['Alexa+ free for Prime members in the US', 'https://aboutamazon.com/news/devices/alexa-plus-available-free-prime-members-us'],
+      ['TechCrunch, Alexa+ available to everyone in the US (Feb 2026)', 'https://techcrunch.com/2026/02/04/alexa-amazons-ai-assistant-is-now-available-to-everyone-in-the-u-s/'],
+      ['Amazon Business reaches $60B annualized gross sales (Jul 2026)', 'https://press.aboutamazon.com/2026/7/amazon-business-reaches-60-billion-in-annualized-gross-sales-serving-over-11-million-organizations-worldwide'],
+      ['TechCrunch, Amazon closing Go and Fresh stores (Jan 27, 2026)', 'https://techcrunch.com/2026/01/27/amazon-is-closing-its-physical-amazon-go-and-amazon-fresh-stores'],
+      ['TechCrunch, Freevee app shutting in August (Jul 2025)', 'https://techcrunch.com/2025/07/02/amazon-is-shutting-down-its-freevee-app-in-august'],
+      ['TechCrunch, Wondery restructured (Aug 2025)', 'https://techcrunch.com/2025/08/04/amazon-shuts-down-wondery-podcast-studio-cuts-110-jobs'],
+      ['Variety, Wondery app and Wondery+ shutting', 'https://au.variety.com/2026/digital/news/amazon-shutting-down-wondery-app-wondery-plus-33818'],
+      ['9to5Google, Luna relaunch with Prime (Oct 2025)', 'https://9to5google.com/2025/10/01/amazon-luna-prime-free-party-games-reboot/'],
+      ['TechCrunch, Amazon acquires Bee (Jul 2025)', 'https://techcrunch.com/2025/07/22/amazon-acquires-bee-the-ai-wearable-that-records-everything-you-say/'],
+      ['About Amazon, Echo Frames', 'https://aboutamazon.com/news/devices/introducing-next-generation-echo-frames-carrera-smart-glasses-with-alexa'],
+      ['About Amazon, One Medical for Prime members', 'https://aboutamazon.com/news/retail/one-medical-amazon-prime-benefit'],
+      ['Amazon Lending for sellers', 'https://sell.amazon.com/programs/amazon-lending'],
+      ['About Amazon, Amazon Haul (2026)', 'https://www.aboutamazon.com/news/retail/amazon-haul-prime-day-deals-2026']
+    ]
+  },
+
+  team: {
+    name: 'Atlassian', logo: 'atlassian', sub: 'Public. Updated after Q1 FY2027 results.',
+    explain: 'Atlassian makes the software teams use to plan and track work: Jira for tasks, Confluence for documents, plus Loom and Trello. Teams pay per user, per month, and two-thirds of revenue comes from its cloud. It is retiring the self-hosted versions and has started billing heavy AI use. For a PM, it is a big company changing how it charges.',
+    how: 'Per user, per month for Jira, Confluence and their siblings, mostly in its cloud. Plus a cut of Marketplace app sales, and now metered AI.',
+    mixH: 'Where the money comes from', mixSub: 'share of FY2026 revenue, $6,572M',
+    rows: [
+      { n: 'Cloud', logo: 'atlassian', sh: 67, t: 'Jira, Confluence, Loom, Jira Service Management and Rovo, hosted by Atlassian. Sold per product or in Collections.', inside: [['jira', 'Jira'], ['confluence', 'Confluence'], ['loom', 'Loom'], ['trello', 'Trello'], ['', 'Rovo', 'Ro']], kv: [['Charges', 'Per seat, in tiers; AI use metered'], ['Q1 FY2027', '~73% of revenue, from ~70%. Up 31%', 'up'], ['Stage', 'Core']], f: 'cloud', k: 2, top: 1 },
+      { n: 'Data Center', mono: 'DC', sh: 28, sun: 'Sunsetting, read-only Mar 2029', t: 'Self-hosted versions for large and regulated customers. No new customers since Mar 30, 2026.', kv: [['Charges', 'Annual licence, by user tier'], ['Q1 FY2027', '~22% of revenue, from ~26%. Up 5%', 'dn']], f: 'dc', k: 1, top: 1 },
+      { n: 'Marketplace and other', mono: 'Mk', sh: 5, t: 'Atlassian’s cut of 6,000+ apps from 2,000+ partners, plus other revenue. $7B lifetime app sales since 2012.', kv: [['Charges', 'Take rate: 17% on Forge apps, 25% on Connect apps'], ['Stage', 'Core']], f: 'mkt', k: 1, top: 1 },
+      { n: 'Server', mono: 'Sv', sh: 0, shut: 1, t: 'One-off licences for self-hosting. Support ended Feb 15, 2024. Customers moved to Cloud or Data Center.', kv: [['Charged', 'Perpetual licence'], ['Status', 'Shut down 2024']], f: 'dc', k: 0, top: 1 }
+    ],
+    note: 'Atlassian reports revenue by where the software runs, not by product. Revenue by product is not published.',
+    pricing: '<table class="ptab"><thead><tr><th>Plan</th><th>Who it suits</th><th>Rovo credits</th></tr></thead><tbody>' +
+      '<tr><td>Free</td><td>Up to 10 users</td><td>none</td></tr>' +
+      '<tr><td>Standard</td><td>Per user per month, Jira from about $8</td><td>25 per user</td></tr>' +
+      '<tr><td>Premium</td><td>Per user, more admin and AI</td><td>70 per user</td></tr>' +
+      '<tr><td>Enterprise</td><td>By quote</td><td>150 per user</td></tr></tbody></table>' +
+      '<p class="note">Price per user falls as team size grows. Teamwork Collection includes 10x the Rovo credits of a single product. Credits are pooled across the organisation and reset monthly.</p>',
+    qc: { title: 'What changed in Q1 FY2027', sub: 'Quarter to Sep 30, 2026, and since', items: [
+      ['up', 'Cloud is now ~73% of revenue, from ~70% a year ago. Up 31% to $1.30B.'],
+      ['down', 'Data Center fell to ~22%, from ~26%. Up 5%; Atlassian expects it to shrink 16% this fiscal year.'],
+      ['price', 'Rovo AI and automation use above each plan’s allowance is billed from Dec 3, 2026.'],
+      ['price', 'Marketplace cut rose on Oct 1, 2026: 17% of Forge app sales, 25% of Connect app sales.'],
+      ['new', 'Agentic Multiplayer Protocol, a rebuilt MCP server (2M+ monthly users), a wider OpenAI deal.'],
+      ['grow', 'Teamwork Collection customers up 7x to 3,000+. Service Collection passed $1B ARR.']
+    ] },
+    mapSub: 'products by the bundle they are sold in',
+    diagram: 'team',
+    map: [
+      { g: 'Teamwork Collection', f: 'cloud', to: ['Cloud'], how: 'Atlassian’s flagship bundle. Per seat, with a bigger Rovo allowance.', items: [
+        ['Jira', 'Work tracking for software and business teams.', 'Per seat', 'jira'],
+        ['Confluence', 'Team wiki and documents.', 'Per seat', 'confluence'],
+        ['Loom', 'Recorded video messages, bought in 2023.', 'Per seat', 'loom'],
+        ['Trello', 'Simple boards for small teams.', 'Free, then per seat', 'trello'],
+        ['Jira Product Discovery', 'Idea capture and roadmaps for product managers.', 'Per seat', '', 'PD']
+      ] },
+      { g: 'Service Collection', f: 'cloud', to: ['Cloud'], how: 'Help desks and IT. 70,000+ customers, $1B+ ARR growing over 30% (Q1 FY2027).', items: [
+        ['Jira Service Management', 'IT and customer help desks.', 'Per agent', '', 'SM'],
+        ['Statuspage', 'Public status pages for outages.', 'Monthly plans', 'statuspage']
+      ] },
+      { g: 'Software teams', f: 'cloud', to: ['Cloud'], how: 'Tools for engineering teams, sold per user.', items: [
+        ['Bitbucket', 'Code hosting and pipelines. Its Data Center version is not being retired.', 'Per seat', 'bitbucket'],
+        ['Compass', 'Developer portal, and the new home for on-call alerts from Opsgenie.', 'Per seat', '', 'Cp']
+      ] },
+      { g: 'Enterprise and government', f: 'cloud', to: ['Cloud'], how: 'Ways to sell Cloud to customers who could not use it before.', items: [
+        ['Jira Align', 'Planning across many teams for large companies.', 'By quote', '', 'JA'],
+        ['Isolated Cloud', 'A dedicated cloud for one customer. Generally available in FY2026.', 'By quote', '', 'IC'],
+        ['Government Cloud', 'FedRAMP-authorised cloud. A GSA OneGov deal helps agencies leave Data Center.', 'By quote', '', 'GC']
+      ] },
+      { g: 'Marketplace apps', f: 'mkt', to: ['Marketplace'], how: 'Third-party apps sold through Atlassian, which keeps a share of each sale.', items: [
+        ['Forge apps', 'Apps built on Atlassian’s newer platform. 0% cut until a partner earns $1M lifetime.', '17% take rate', '', 'Fg'],
+        ['Connect apps', 'Apps built on the older platform.', '25% take rate', '', 'Cn']
+      ] },
+      { g: 'Shut down or sunsetting', shut: 1, how: 'Atlassian is retiring self-hosted products to move everyone to Cloud.', items: [
+        ['Server', 'Self-hosted, one-off licence.', 'Shut down Feb 2024', '', 'Sv', 1],
+        ['Opsgenie', 'On-call alerts. No new sales since Jun 4, 2025; ends Apr 5, 2027. Moves to Jira Service Management or Compass.', 'Sunsetting, ends 2027', 'opsgenie'],
+        ['Data Center', 'Read-only from Mar 28, 2029. Bitbucket, Bamboo and Jira Align excepted.', 'Sunsetting, ends 2029', '', 'DC']
+      ] }
+    ],
+    betsSub: 'our call',
+    bets: [
+      { n: 'Rovo', mono: 'Ro', st: 'not reported', t: 'AI search, chat and agents across Jira and Confluence. In use at 87% of enterprise Cloud customers.', w: 'A new way to charge, by use rather than seat. The CFO says it is not a near-term revenue driver.', c: 'Credits per seat, then usage-based', f: 'bets', k: 1 },
+      { n: 'Dia', mono: 'Di', st: 'not disclosed', t: 'AI web browser from The Browser Company, bought for about $610M in Oct 2025. Runs as a separate company.', w: 'A browser is outside the Jira and Confluence core, and its revenue is not disclosed.', c: 'Not disclosed', f: 'bets', k: 1 },
+      { n: 'DX', mono: 'DX', st: 'not disclosed', t: 'Measures developer productivity and AI’s return for engineering leaders. Agreed at about $1B in Sep 2025; 300+ customers then.', w: 'Sells to a new buyer, engineering leadership, on a new question: is AI paying off?', c: 'Per seat', f: 'bets', k: 1 }
+    ],
+    chips: [['all', 'All'], ['cloud', 'Cloud'], ['dc', 'Data Center'], ['mkt', 'Marketplace'], ['bets', 'Early bets']],
+    stories: [
+      ['2025', 'Sep', 'Atlassian agrees to buy The Browser Company for $610M', 'bets'],
+      ['', 'Sep', 'Data Center products to go read-only in 2029', 'dc', 1],
+      ['', 'Sep', 'Atlassian to buy DX for about $1B', 'bets'],
+      ['2026', 'Oct', 'Marketplace cut on Forge apps rises to 17%', 'mkt', 1],
+      ['', 'Nov', 'Cloud grows 31% while Data Center slows to 5%', 'cloud'],
+      ['', 'Dec', 'Rovo usage billing starts', 'bets']
+    ],
+    asof: 'From Atlassian’s FY2026 and Q1 FY2027 results, pricing and licensing pages, and press. Shares are approx. and rounded. Next refresh after Q2 earnings.',
+    sources: [
+      ['Atlassian Q4 and FY2026 results, revenue by deployment (Aug 2026)', 'https://investors.atlassian.com/news/news-details/2026/Atlassian-Announces-Fourth-Quarter-and-Fiscal-Year-2026-Results/default.aspx'],
+      ['Atlassian Q1 FY2027 results (Nov 2026)', 'https://investors.atlassian.com/news/news-details/2026/Atlassian-Announces-First-Quarter-Fiscal-Year-2027-Results/default.aspx'],
+      ['diginomica, Atlassian Q1 FY2027 analysis', 'https://diginomica.com/atlassian-q1-fy2027-why-cannon-brookes-wants-be-subway-station-not-control-tower'],
+      ['Atlassian, Data Center end of life', 'https://www.atlassian.com/licensing/data-center-end-of-life'],
+      ['Atlassian, Marketplace pricing, payment and billing FAQ', 'https://developer.atlassian.com/market/faqs/pricing-payment-billing'],
+      ['Atlassian, extended timelines for Marketplace revenue share', 'https://www.atlassian.com/blog/developer/extended-timelines-for-marketplace-revenue-share-changes'],
+      ['Atlassian, usage-based pricing', 'https://www.atlassian.com/licensing/usage-based-pricing'],
+      ['Atlassian Support, how Rovo credits work', 'https://support.atlassian.com/rovo/docs/rovo-usage-limits/'],
+      ['Atlassian, Jira pricing', 'https://www.atlassian.com/software/jira/pricing'],
+      ['TechCrunch, Atlassian to buy The Browser Company (Sep 2025)', 'https://techcrunch.com/2025/09/04/atlassian-to-buy-arc-developer-the-browser-company-for-610m'],
+      ['TechCrunch, Atlassian acquires DX (Sep 2025)', 'https://techcrunch.com/2025/09/18/atlassian-acquires-dx-a-developer-productivity-platform-for-1b'],
+      ['Atlassian, the evolution of IT operations (Opsgenie)', 'https://www.atlassian.com/blog/announcements/evolution-of-it-operations']
+    ]
+  },
+
+  exa: {
+    name: 'Exa', logo: 'exa', sub: 'Checked after the Series D, Dec 2026.', priv: 'Private, no audited numbers',
+    explain: 'Exa is a search engine for AI, not people. Apps and agents query it through an API and get back ranked web pages and their full text, ready for a model. More than 8,000 companies build on it, Exa says. For a PM, it shows usage pricing when your customer is software.',
+    how: 'Per search, per page fetched and per agent task, with no seats. Big customers prepay credits or sign custom contracts.',
+    est: 1,
+    mixH: 'What it sells', mixSub: 'by list price; revenue split not published',
+    rows: [
+      { n: 'Search API', mono: 'S', price: '$4 to $7', unit: 'per 1k requests', t: 'Web search built for models: up to 100 ranked results per query. The flagship.', kv: [['Charges', 'Per request'], ['Share', 'Not published']], f: 'api', k: 1, top: 1 },
+      { n: 'Contents', mono: 'C', price: '$1', unit: 'per 1k pages', t: 'Full text of web pages, ready to feed into a model.', kv: [['Charges', 'Per page']], f: 'api', k: 0, top: 1 },
+      { n: 'Deep Search', mono: 'D', price: '$12 to $15', unit: 'per 1k', t: 'Slower search that reasons over results, for example reconciling conflicting facts.', kv: [['Charges', 'Per request']], f: 'api', k: 0, top: 1 },
+      { n: 'Agent', mono: 'A', price: '$0.012 to $1', unit: 'per task', t: 'Runs many searches in parallel to answer a research question. Priced by effort level.', kv: [['Charges', 'Per task, by effort']], f: 'api', k: 0 },
+      { n: 'Websets', mono: 'W', price: '$0.10', unit: 'per compute unit', t: 'Builds lists of companies, people or pages that match criteria, plus $5 per 1k searches.', kv: [['Charges', 'Compute units plus searches']], f: 'api', k: 0 }
+    ],
+    restLabel: '2 more products', restSub: 'Agent, Websets',
+    note: 'Exa does not publish revenue by product, so these are not ranked by share. Prices from exa.ai/pricing, read Dec 12, 2026.',
+    qc: { title: 'What changed in Q4 2026 so far', sub: 'No earnings: checked for rounds, estimates and pricing', items: [
+      ['fund', 'Raised $500M Series D at a $7B valuation, led by Menlo Ventures (Dec 9). 3.2x the May price.'],
+      ['up', 'Passed $100M ARR, says lead investor Menlo. Not audited.'],
+      ['grow', '8,000 companies and 1M+ developers build on Exa, says Exa. Up from 5,000 and 400,000.'],
+      ['new', 'Exa Decisions, Connect generally available, and Flights and Finance datasets.']
+    ] },
+    mapSub: 'what gets billed on top of a search',
+    map: [
+      { g: 'Add-ons to a search', f: 'api', to: ['Search API'], how: 'Smaller endpoints that make each search worth more.', items: [
+        ['Answer', 'Short answer with citations instead of a list of links.', '$5 per 1k', '', 'An'],
+        ['Monitors', 'Repeats a search on a schedule and reports what is new.', '$2 per 1k', '', 'Mo'],
+        ['AI page summaries', 'Summary of each result page.', '$1 per 1k pages', '', 'Su']
+      ] },
+      { g: 'Data it resells', f: 'api', to: ['billed on top of search'], how: 'Third-party data sold through Exa’s API.', items: [
+        ['Connect', 'Premium vendor data through one API, for example Fiber.ai.', 'Fiber.ai at $0.02 per credit', '', 'Cx'],
+        ['Contact enrichment', 'Finds work emails and phone numbers for people in results.', '$0.02 per email, $0.07 per phone', '', 'CE']
+      ] },
+      { g: 'Plans', f: 'api', to: ['how customers pay'], how: 'The free tier is the way in for developers.', items: [
+        ['Starter', '$10 of free credits each month, no card needed.', 'Free', '', 'St'],
+        ['Growth', 'Prepaid credits, billed annually. Price not listed.', 'Prepaid', '', 'Gr'],
+        ['Enterprise', 'Volume discounts, invoiced after use.', 'Custom', '', 'En']
+      ] }
+    ],
+    betsSub: 'our call',
+    bets: [
+      { n: 'Exa Decisions', mono: 'De', st: 'not published', t: 'Answers narrow questions about web data (does this shop deliver next day?) more cheaply than frontier models. Built on a model from TypeSafe AI.', w: 'Moves Exa from search into answers, against the model labs.', c: 'Usage-based', f: 'bets', k: 1 },
+      { n: 'Your own data', mono: 'Yd', st: 'not published', t: 'Customers bring private data into Exa search results. Launched in June 2026.', w: 'Turns a web index into an enterprise search product.', c: 'Enterprise', f: 'bets', k: 1 },
+      { n: 'Exa Library', mono: 'Li', st: 'not published', t: 'Curated datasets for agents: 37M+ scheduled flights, 2B+ financial documents, weather, transit, sports, local places.', w: 'Sells data, not just search. The Series D is earmarked partly for more datasets.', c: 'Usage-based', f: 'bets', k: 0 }
+    ],
+    chips: [['all', 'All'], ['fund', 'Funding'], ['api', 'Search API'], ['bets', 'Early bets']],
+    stories: [
+      ['2025', 'Sep', 'Benchmark leads Exa’s $85M Series B at $700M', 'fund', 1],
+      ['2026', 'May', 'a16z leads $250M Series C at $2.2B', 'fund', 1],
+      ['', 'Jun', 'Exa lets customers search their own data next to the web', 'bets'],
+      ['', 'Dec', 'Menlo leads $500M Series D at $7B', 'fund', 1],
+      ['', 'Dec', 'Exa Decisions answers web questions for less', 'bets']
+    ],
+    asof: 'From Exa’s pricing page, funding coverage, Sacra estimates and its lead investor. Refreshed Dec 2026 after the Series D. Checked every quarter.',
+    sources: [
+      ['Exa pricing page (read Dec 12, 2026)', 'https://exa.ai/pricing'],
+      ['SiliconANGLE, Exa raises $500M Series D (Dec 9, 2026)', 'https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/'],
+      ['Unite.AI, Series D, Menlo ARR quote and Fortune 100 share (Dec 2026)', 'https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/'],
+      ['SiliconANGLE, Exa raises $250M at $2.2B (May 20, 2026)', 'https://siliconangle.com/2026/05/20/exa-labs-raises-250m-2-2b-valuation-ai-search-tools'],
+      ['Exa blog, announcing Series C', 'https://exa.ai/blog/announcing-series-c'],
+      ['Bloomberg, Benchmark leads Series B (Sep 3, 2025)', 'https://www.bloomberg.com/news/articles/2025-09-03/benchmark-bets-big-on-exa-which-wants-to-be-google-for-the-ai-era'],
+      ['Sacra, Exa revenue estimates, rounds and customers', 'https://sacra.com/c/exa/']
+    ]
+  }
+  };
+
+  function tag(kind, text) { return '<span class="tag ' + ({ rep: 'rep', co: '', inv: 'inv', est: 'est' }[kind]) + '">' + text + '</span>'; }
+  function storyLink(f, k) { return k ? '<button type="button" class="slink" data-f="' + f + '">See ' + k + (k === 1 ? ' story' : ' stories') + ic('i-chev') + '</button>' : '<span class="slink none">No stories yet</span>'; }
+  function kv(list) { return '<dl class="kv">' + list.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd' + (x[2] === 'up' ? ' class="up"' : '') + '>' + x[1] + '</dd></div>'; }).join('') + '</dl>'; }
+
+  function row(r, c) {
+    var right = c.est ? '<span class="row-sh">' + r.price + '<small>' + r.unit + '</small></span>' : '<span class="row-sh">' + (r.sh ? '~' + r.sh + '%' : '0%') + '</span>';
+    var bar = c.est ? '' : '<span class="row-bar" aria-hidden="true"><i class="' + (r.sun ? 'hatch' : '') + '" style="width:' + Math.max(r.sh, 0.6) + '%"></i></span>';
+    var inside = r.inside ? '<div class="inside">' + r.inside.map(function (x) { return '<span>' + tile(x[0], x[2], 20) + x[1] + '</span>'; }).join('') + '</div>' : '';
+    return '<details class="row' + (r.sun ? ' sun' : '') + (r.shut ? ' shut' : '') + '" data-l="' + r.f + '"><summary>' + tile(r.logo, r.mono) +
+      '<span class="row-name">' + r.n + '</span>' + right + chev + bar +
+      (r.sun ? '<span class="row-state"><span class="state">' + r.sun + '</span></span>' : '') +
+      '<span class="row-t">' + r.t + '</span></summary>' +
+      '<div class="row-more">' + inside + kv(r.kv) + storyLink(r.f, r.k) + '</div></details>';
+  }
+
+  function diagram(id) {
+    if (id === 'amzn') {
+      // devices on the left feed three reported lines on the right; Prime Video carries ads from Prime to Advertising
+      var g = '<defs><marker id="ah-' + id + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker></defs>';
+      g += '<rect class="box src" x="0" y="62" width="104" height="52" rx="8"/><text x="12" y="84">Devices</text><text class="s" x="12" y="100">sold near cost</text>';
+      [['Online stores', '~38% of sales', 4], ['Prime', 'in Subscriptions, ~7%', 68], ['Advertising', '~10% of sales', 132]].forEach(function (n) {
+        g += '<rect class="box" x="200" y="' + n[2] + '" width="138" height="40" rx="8"/><text x="212" y="' + (n[2] + 17) + '">' + n[0] + '</text><text class="s" x="212" y="' + (n[2] + 31) + '">' + n[1] + '</text>';
+      });
+      g += '<path class="edge" marker-end="url(#ah-' + id + ')" d="M104 80 C150 80 150 24 198 24"/>';
+      g += '<path class="edge" marker-end="url(#ah-' + id + ')" d="M104 88 L198 88"/>';
+      g += '<path class="edge" marker-end="url(#ah-' + id + ')" d="M104 96 C150 96 150 152 198 152"/>';
+      g += '<path class="edge faint" marker-end="url(#ah-' + id + ')" d="M318 108 L318 130"/><text class="s" x="312" y="124" text-anchor="end">Prime Video ads</text>';
+      return '<figure class="mapfig"><svg class="map-svg" viewBox="0 0 338 176" role="img" aria-label="Devices, sold near cost, feed three reported lines: Online stores, Prime in Subscriptions, and Advertising. Prime also feeds Advertising through Prime Video ads."><title>What feeds what at Amazon</title>' + g + '</svg>' +
+        '<figcaption>Devices are mostly sold near cost to pull people into Prime, shopping and ads. Prime Video then carries ads by default.</figcaption></figure>';
+    }
+    if (id === 'team') {
+      var h = '<defs><marker id="ah-' + id + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker></defs>';
+      [['Server', 'ended Feb 2024', 0, 'dash'], ['Data Center', '~28%, read-only 2029', 116, 'dash'], ['Cloud', '~67% and rising', 232, '']].forEach(function (n) {
+        h += '<rect class="box ' + n[3] + '" x="' + n[2] + '" y="4" width="106" height="52" rx="8"/><text x="' + (n[2] + 10) + '" y="26">' + n[0] + '</text><text class="s" x="' + (n[2] + 10) + '" y="42">' + n[1] + '</text>';
+      });
+      h += '<path class="edge" marker-end="url(#ah-' + id + ')" d="M106 30 L114 30"/><path class="edge" marker-end="url(#ah-' + id + ')" d="M222 30 L230 30"/>';
+      return '<figure class="mapfig"><svg class="map-svg" viewBox="0 0 338 60" role="img" aria-label="Server, ended February 2024, moved customers to Data Center, about 28 percent and read-only from 2029, which moves them to Cloud, about 67 percent and rising."><title>Atlassian’s move to Cloud</title>' + h + '</svg>' +
+        '<figcaption>Atlassian is retiring self-hosted products to move every customer to Cloud.</figcaption></figure>';
+    }
+    return '';
+  }
+
+  function mapGroup(g) {
+    var logos = g.items.slice(0, 3).map(function (i) { return tile(i[3], i[4], 20); }).join('');
+    var to = g.shut ? '<span>Kept for context</span>' : ic('i-feeds') + '<span>feeds ' + g.to.map(function (t) { return '<b>' + t + '</b>'; }).join(', ') + '</span>';
+    var h = '<details class="mg' + (g.shut ? ' shutg' : '') + '" data-l="' + (g.f || '') + '"><summary><span class="stack">' + logos + '</span><span class="mg-name">' + g.g + '<small>' + g.items.length + '</small></span>' + chev +
+      '<span class="mg-to">' + to + '</span></summary><ul class="items">';
+    g.items.forEach(function (i) {
+      h += '<li class="it' + (i[5] ? ' x' : '') + '">' + tile(i[3], i[4], 20) + '<b>' + i[0] + '</b><p>' + i[1] + '</p><span class="earn">' + i[2] + '</span></li>';
+    });
+    return h + '</ul></details>';
+  }
+
+  function bet(b) {
+    return '<details class="row" data-l="' + b.f + '"><summary>' + tile(b.logo, b.mono) + '<span class="row-name">' + b.n + '</span><span class="row-sh"><small>' + b.st + '</small></span>' + chev +
+      '<span class="row-t">' + b.t + '</span></summary><div class="row-more"><p class="bet-why"><b>Why we call it a bet.</b> ' + b.w + '</p>' + kv([['Charges', b.c]]) + storyLink(b.f, b.k) + '</div></details>';
+  }
+
+  function exaNumbers() {
+    var W = 338, H = 156, L = 30, R = 10, T = 18, B = 26;
+    var X = function (m) { return L + m / 24 * (W - L - R); };
+    var Y = function (v) { return T + (1 - Math.log10(v) / 2.3) * (H - T - B); };
+    var pts = [[0, 1.9, '$1.9M'], [9, 10, '$10M'], [12, 14, '$14M'], [21, 100, '$100M']];
+    var g = '';
+    [1, 10, 100].forEach(function (v) { g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--c-rule)" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (Y(v) + 3.5) + '" text-anchor="end">$' + v + 'M</text>'; });
+    [[0, 'Dec 24', 'start'], [12, 'Dec 25', 'middle'], [24, 'Dec 26', 'end']].forEach(function (t) { g += '<text x="' + X(t[0]) + '" y="' + (H - 8) + '" text-anchor="' + t[2] + '">' + t[1] + '</text>'; });
+    g += '<path d="' + pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join(' ') + '" fill="none" stroke="var(--c-core)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    pts.forEach(function (p, i) {
+      g += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4" fill="var(--c-chrome)" stroke="var(--c-core)" stroke-width="1.6"/>';
+      g += '<text class="v" x="' + (X(p[0]) + (i === 0 ? 6 : i === 3 ? -8 : 0)) + '" y="' + (Y(p[1]) + (i === 2 ? 15 : -9)) + '" text-anchor="' + (i === 0 ? 'start' : i === 3 ? 'end' : 'middle') + '">' + p[2] + '</text>';
+    });
+    var tx = X(24), ty = Y(100);
+    g += '<path d="M' + tx + ' ' + (ty - 5) + ' L' + (tx + 5) + ' ' + (ty + 4) + ' L' + (tx - 5) + ' ' + (ty + 4) + 'Z" fill="var(--c-ink)"/><text class="v" x="' + (W - R) + '" y="' + (ty + 18) + '" text-anchor="end">&gt;$100M</text>';
+    var svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Estimated annualized revenue, log scale: about 1.9 million dollars at end of 2024, 10 million in September 2025, 14 million at end of 2025 and 100 million in September 2026, all Sacra estimates; over 100 million in December 2026 per lead investor Menlo."><title>Exa annualized revenue</title>' + g + '</svg>';
+    return '<details class="fold"><summary><span class="fold-t">The numbers in full<small>Revenue over time, funding, who pays</small></span><span class="fold-c">3 parts</span>' + chev + '</summary><div class="fold-body">' +
+      '<div class="bh"><h4 style="font-size:14px">Annualized revenue</h4><small>log scale, estimates</small></div>' + svg +
+      '<div class="legend"><span>Hollow dots</span>' + tag('est', 'Estimate, Sacra') + '<span>Triangle</span>' + tag('inv', 'Investor, Menlo') + '</div>' +
+      '<div class="bh" style="margin-top:var(--space-md)"><h4 style="font-size:14px">Funding</h4><small>~$857M raised, Series A to D</small></div><div class="stats">' +
+      '<div class="stat sm"><b>Series D, $500M at $7B</b>' + tag('co', 'Company') + '<span>Dec 9, 2026, led by Menlo Ventures</span></div>' +
+      '<div class="stat sm"><b>Series C, $250M at $2.2B</b>' + tag('co', 'Company') + '<span>May 2026, led by Andreessen Horowitz</span></div>' +
+      '<div class="stat sm"><b>Series B, $85M at $700M</b>' + tag('co', 'Press') + '<span>Sep 2025, led by Benchmark</span></div>' +
+      '<div class="stat sm"><b>Series A, $22M</b>' + tag('est', 'Sacra') + '<span>Jul 2024, led by Lightspeed. Valuation not published</span></div></div>' +
+      '<div class="bh" style="margin-top:var(--space-md)"><h4 style="font-size:14px">Who pays</h4><small>developers to enterprises</small></div><div class="stats">' +
+      '<div class="stat sm"><b>About half the Fortune 100</b>' + tag('inv', 'Investor') + '<span>Per Menlo Ventures, Dec 2026</span></div>' +
+      '<div class="stat sm"><b>Cursor, Cognition, HubSpot, Notion</b>' + tag('est', 'Sacra') + '<span>Also OpenRouter and Monday.com</span></div>' +
+      '<div class="stat sm"><b>Headcount</b>' + tag('co', 'Not published') + '<span>Not disclosed</span></div></div>' +
+      '</div></details>';
+  }
+
+  function render(id) {
+    var c = DATA[id];
+    var h = '<div class="status"><span>9:41</span><span class="batt" aria-hidden="true"></span></div>' +
+      '<div class="cbar"><button type="button" class="icon-btn" aria-label="Back"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg></button><b>' + c.name + '</b><button type="button" class="icon-btn" aria-label="Share"><svg width="20" height="20" aria-hidden="true"><use href="#i-share"/></svg></button></div>' +
+      '<div class="scroll">';
+    // layer 1: who they are, what they do, how they make money
+    h += '<div class="head" data-sec="Explainer">' + tile(c.logo, c.name[0], 44) + '<div><h3>' + c.name + '</h3><p>' + c.sub + '</p></div>' + (c.priv ? '<span class="pill" style="grid-column:1/-1">' + c.priv + '</span>' : '') + '</div>';
+    h += '<div class="blk" data-sec="Explainer"><p class="explain">' + c.explain + '</p><div class="how"><small>How it makes money</small><p>' + c.how + '</p></div></div>';
+    if (c.est) {
+      h += '<section class="blk" data-sec="Key numbers"><div class="bh"><h4>The numbers we have</h4><small>each says who said it</small></div><div class="stats">' +
+        '<div class="stat"><b>&gt;$100M ARR</b>' + tag('inv', 'Investor') + '<span>Per lead investor Menlo, Dec 2026. Not audited</span></div>' +
+        '<div class="stat"><b>$7B valuation</b>' + tag('co', 'Company') + '<span>Series D, $500M, Dec 9, 2026</span></div>' +
+        '<div class="stat"><b>8,000 companies</b>' + tag('co', 'Company') + '<span>and 1M+ developers build on Exa, Dec 2026</span></div></div>' +
+        '<details class="fold"><summary><span class="fold-t">What the tags mean<small>From most to least certain</small></span>' + chev + '</summary><div class="fold-body"><ul class="tiers">' +
+        '<li>' + tag('rep', 'Filing') + '<span>Audited, in a regulatory filing. Exa has none.</span></li>' +
+        '<li>' + tag('co', 'Company') + '<span>Said by Exa itself, unaudited.</span></li>' +
+        '<li>' + tag('inv', 'Investor') + '<span>Said by a backer, who has a reason to round up.</span></li>' +
+        '<li>' + tag('est', 'Estimate') + '<span>An analyst’s model, shown with a <span class="estv">dotted underline</span> and hollow dots on charts.</span></li></ul></div></details>' +
+        exaNumbers() + '</section>';
+    }
+    // layer 1b: the lines
+    var top = c.rows.filter(function (r) { return r.top; }), rest = c.rows.filter(function (r) { return !r.top; });
+    h += '<section class="blk" data-sec="Where the money comes from"><div class="bh"><h4>' + c.mixH + '</h4><small>' + c.mixSub + '</small></div><div class="rows">' + top.map(function (r) { return row(r, c); }).join('') + '</div>';
+    if (rest.length) {
+      h += '<details class="fold"><summary><span class="stack">' + rest.map(function (r) { return tile(r.logo, r.mono, 20); }).join('') + '</span><span class="fold-t">' + c.restLabel + '<small>' + c.restSub + '</small></span>' +
+        (c.est ? '' : '<span class="fold-c">~' + rest.reduce(function (a, r) { return a + r.sh; }, 0) + '% together</span>') + chev + '</summary><div class="fold-body rows">' + rest.map(function (r) { return row(r, c); }).join('') + '</div></details>';
+    }
+    if (c.pricing) h += '<details class="fold"><summary><span class="fold-t">How Cloud is priced<small>Four tiers, list prices Dec 2026</small></span>' + chev + '</summary><div class="fold-body">' + c.pricing + '</div></details>';
+    h += '<p class="note">' + c.note + '</p></section>';
+    // layer 2: the quarter
+    h += '<section class="blk" data-sec="Latest quarter"><details class="qc"><summary><span class="qc-t">' + c.qc.title + '<span class="note" style="display:block;font-weight:400">' + c.qc.sub + '</span></span><span class="qc-c">' + c.qc.items.length + ' changes</span>' + chev +
+      '<span class="qc-lead"><span class="qk ' + QK[c.qc.items[0][0]][0] + '">' + ic(QK[c.qc.items[0][0]][1]) + '</span><span>' + c.qc.items[0][1] + '</span></span></summary><ul>';
+    c.qc.items.forEach(function (it) { var q = QK[it[0]]; h += '<li><span class="qk ' + q[0] + '" title="' + q[2] + '">' + ic(q[1]) + '</span><span><b>' + q[2] + '.</b> ' + it[1] + '</span></li>'; });
+    h += '</ul></details></section>';
+    // layer 2: money map
+    h += '<section class="blk" data-sec="Money map"><div class="bh"><h4>Money map</h4><small>' + c.mapSub + '</small></div>' + (c.diagram ? diagram(c.diagram) : '') + '<div>' + c.map.map(mapGroup).join('') + '</div></section>';
+    // layer 2: bets
+    h += '<section class="blk" data-sec="Early bets"><div class="bh"><h4>Early bets</h4><small>' + c.betsSub + '</small></div><div class="rows">' + c.bets.map(bet).join('') + '</div></section>';
+    // layer 3: sources
+    h += '<section class="blk" data-sec="Sources"><details class="fold"><summary><span class="fold-t">About these numbers<small>' + c.sources.length + ' sources, refresh dates</small></span>' + chev + '</summary><div class="fold-body"><p class="note">' + c.asof + '</p><ol class="srcl">' +
+      c.sources.map(function (s) { return '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>'; }).join('') + '</ol></div></details></section>';
+    // stories
+    h += '<section class="blk" data-sec="Stories"><div class="bh stories-h"><h4>Stories</h4><small class="cnt">' + c.stories.length + ' samples, oldest first</small></div><div class="fchips" role="group" aria-label="Filter stories by line">';
+    c.chips.forEach(function (ch, i) { h += '<button type="button" class="fchip" aria-pressed="' + (i === 0) + '" data-f="' + ch[0] + '">' + ch[1] + '</button>'; });
+    h += '</div><ol class="spine" aria-label="Sample stories, oldest first">';
+    c.stories.forEach(function (s, i) {
+      var dec = s[4];
+      h += '<li class="sp-row ' + (i % 2 ? 'r' : 'l') + (s[0] ? ' has-year' : '') + '" data-f="' + s[3] + '">' + (s[0] ? '<span class="sp-year">' + s[0] + '</span>' : '') +
+        '<span class="sp-dot' + (dec ? ' dec' : '') + '"></span><div class="sp-node' + (dec ? ' dec' : '') + '"><span class="sp-meta">' + (dec ? 'Decision, ' : 'Story, ') + s[1] + '</span><strong>' + s[2] + '</strong></div></li>';
+    });
+    h += '</ol></section></div>';
+    // the duckling and its sheet
+    h += '<button type="button" class="fab" aria-label="Send feedback" title="Send feedback"><span aria-hidden="true">🐣</span></button>' +
+      '<div class="fbs" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fb-h-' + id + '"><div class="sheet-head"><h5 id="fb-h-' + id + '">Feedback</h5><button type="button" class="icon-btn fb-close" aria-label="Close feedback"><svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button></div>' +
+      '<dl class="ctx"><dt>Saved with</dt><dd>company: ' + c.name + '</dd><dt>Section</dt><dd class="fb-sec">Explainer</dd></dl>' +
+      '<label class="note" for="fb-t-' + id + '">What would make this page clearer?</label><textarea class="fb-text" id="fb-t-' + id + '" name="feedback-' + id + '" placeholder="Type a quick note"></textarea>' +
+      '<p class="fb-msg" role="status"></p><div class="fb-row"><button type="button" class="btn sec fb-close">Cancel</button><button type="button" class="btn pri fb-save">Save note</button></div></div></div>';
+    return h;
+  }
+
+  function wire(p, c) {
+    var scroll = p.querySelector('.scroll'), rows = p.querySelectorAll('.sp-row'), chipsEl = p.querySelectorAll('.fchip'), cnt = p.querySelector('.cnt');
+    function filter(f) {
+      if (!Array.prototype.some.call(chipsEl, function (x) { return x.dataset.f === f; })) f = 'all';
+      var n = 0;
+      rows.forEach(function (r) { var hit = f === 'all' || r.dataset.f === f; r.classList.toggle('dim', !hit); if (hit) n++; });
+      chipsEl.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.f === f); });
+      p.querySelectorAll('.row[data-l], .mg[data-l]').forEach(function (l) { l.classList.toggle('on', f !== 'all' && l.dataset.l === f); });
+      cnt.textContent = f === 'all' ? c.stories.length + ' samples, oldest first' : n + ' shown, tap All to clear';
+    }
+    chipsEl.forEach(function (x) { x.addEventListener('click', function () { filter(x.dataset.f); }); });
+    p.querySelectorAll('.slink[data-f]').forEach(function (b) {
+      b.addEventListener('click', function () { filter(b.dataset.f); var t = p.querySelector('.stories-h'); scroll.scrollTo({ top: t.offsetTop - 8 }); });
+    });
+    // duckling
+    var fab = p.querySelector('.fab'), fbs = p.querySelector('.fbs'), sec = p.querySelector('.fb-sec'), msg = p.querySelector('.fb-msg'), ta = p.querySelector('.fb-text');
+    function current() {
+      var line = scroll.getBoundingClientRect().top + scroll.clientHeight * 0.35, name = 'Explainer';
+      p.querySelectorAll('[data-sec]').forEach(function (s) { if (s.getBoundingClientRect().top <= line) name = s.dataset.sec; });
+      return name;
+    }
+    fab.addEventListener('click', function () { sec.textContent = current(); msg.textContent = ''; fbs.hidden = false; ta.focus({ preventScroll: true }); });
+    p.querySelectorAll('.fb-close').forEach(function (b) { b.addEventListener('click', function () { fbs.hidden = true; fab.focus({ preventScroll: true }); }); });
+    fbs.addEventListener('click', function (e) { if (e.target === fbs) { fbs.hidden = true; } });
+    p.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fbs.hidden) { fbs.hidden = true; fab.focus({ preventScroll: true }); } });
+    p.querySelector('.fb-save').addEventListener('click', function () {
+      msg.textContent = ta.value.trim() ? 'Mockup: nothing was saved. In the app this note goes to the feedback inbox tagged company: ' + c.name + ', section: ' + sec.textContent + '.' : 'Type a note first.';
+    });
+  }
+
+  document.querySelectorAll('.phone[data-co]').forEach(function (p) { var c = DATA[p.dataset.co]; p.innerHTML = render(p.dataset.co); wire(p, c); });
+
+  // ---------- design system specimens ----------
+  var A = DATA.amzn, T = DATA.team;
+  function spec(name, text, rules, stage) {
+    return '<article class="spec"><div class="spec-t"><h3>' + name + '</h3><p>' + text + '</p><ul>' + rules.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div><div class="stage">' + stage + '</div></article>';
+  }
+  function openRow(html) { return html.replace('<details class="row', '<details open class="row'); }
+  var sel = row(A.rows[3], A).replace('class="row"', 'class="row on"');
+  var ds = '';
+  ds += spec('Explainer and money line', 'The ten-second layer. A plain paragraph, then one sentence on how the money comes in, set larger than anything after it. No numbers in the explainer beyond the one that changes the picture.',
+    ['Explainer <code>15px / 1.55</code> in <code>--ink-2</code>, three or four sentences, 50 to 60 words', 'Money line <code>17px / 500</code>, one sentence, no highlighted words', 'Header logo tile <code>44px</code>, monogram if no mark'],
+    '<div class="head" style="padding:0">' + tile('atlassian', 'A', 44) + '<div><h3>Atlassian</h3><p>' + T.sub + '</p></div></div><p class="explain" style="margin:0">' + T.explain.split('. ').slice(0, 2).join('. ') + '.</p><div class="how" style="margin:0"><small>How it makes money</small><p>' + T.how.split('. ')[0] + '.</p></div>');
+  ds += spec('Revenue row', 'The one card. It merges the round 2 mix bar and line card: logo, name, share, a bar drawn to scale against 100%, one line on what it is. Tap opens how it charges, the last quarter and its stories.',
+    ['Card <code>--card</code>, radius <code>14px</code>, padding <code>12px</code>, no border at rest', 'States: rest, open, selected (amber border when a story chip picks it), sunsetting (hatched bar and one pill), shut down (outline, struck name, 0%)', 'Hover lightens by 4% ink, press by 7%; focus ring <code>2px --focus</code>, instant'],
+    '<div class="specs"><span class="cap-s">Rest</span>' + row(A.rows[2], A) + '<span class="cap-s">Open</span>' + openRow(row(A.rows[2], A)) + '<span class="cap-s">Selected by the Advertising chip</span>' + sel + '<span class="cap-s">Sunsetting, shut down</span>' + row(T.rows[1], T) + row(T.rows[3], T) + '</div>');
+  ds += spec('Logo tile', 'Real marks where a free one exists, inlined from Simple Icons 13.21.0 and drawn in the chrome ink, so every logo sits at the same weight. A monogram tile otherwise. Never a drawn approximation.',
+    ['Sizes <code>44</code> header, <code>32</code> rows, <code>20</code> lists and stacks', 'Tile <code>--tile</code>, radius <code>8px</code> (5px at 20)', 'Monogram: one to three letters, <code>--chrome-muted</code>, 600', 'Stacks overlap 4px with a 2px chrome ring, at most three'],
+    '<div class="srow">' + ['amazonwebservices', 'twitch', 'ring', 'audible', 'jira', 'confluence', 'loom', 'trello'].map(function (s) { return tile(s); }).join('') + tile('', 'Zx') + tile('', 'DC') + '</div><div class="srow"><figure>' + tile('exa', 'E', 44) + '<figcaption class="cap-s">44</figcaption></figure><figure>' + tile('amazonalexa') + '<figcaption class="cap-s">32</figcaption></figure><figure>' + tile('amazonluna', '', 20) + '<figcaption class="cap-s">20</figcaption></figure><figure><span class="stack">' + tile('jira', '', 20) + tile('confluence', '', 20) + tile('loom', '', 20) + '</span><figcaption class="cap-s">stack</figcaption></figure><figure>' + tile('', 'Leo') + '<figcaption class="cap-s">monogram</figcaption></figure></div>');
+  ds += spec('Money map', 'What feeds what. A small diagram where one line clearly feeds another, then each group of smaller businesses as a fold that names the line it feeds. Replaces the round 2 long-tail list; the same rows, grouped by money.',
+    ['Diagram: source boxes in <code>--tile</code>, earning lines as outlined boxes, edges <code>1.4px --chrome-muted</code>, dashed for a secondary flow', 'Group fold: logo stack, name, count, “feeds” and the line in ink; open lists each business with what it is and how it earns', 'Shut-down group last, muted, names struck'],
+    diagram('amzn') + '<div>' + mapGroup(A.map[0]) + mapGroup(A.map[2]) + mapGroup(A.map[5]) + '</div>');
+  ds += spec('Quarter strip', 'After each report, one outlined strip. Folded, it shows the single biggest change; open, every change with a small glyph. Only “share up” is coloured.',
+    ['Outline <code>1px --chrome-rule</code>, radius <code>14px</code>, no fill, so it reads as news, not as a line of business', 'Glyphs: up, down, launched, price, bet, shut down, funding', 'Folded by default; see question 4'],
+    '<details class="qc"><summary><span class="qc-t">' + A.qc.title + '<span class="note" style="display:block;font-weight:400">' + A.qc.sub + '</span></span><span class="qc-c">5 changes</span>' + chev + '<span class="qc-lead"><span class="qk up">' + ic('i-up') + '</span><span>' + A.qc.items[0][1] + '</span></span></summary><ul>' +
+      ['up', 'down', 'new', 'price', 'bet', 'shut', 'fund'].map(function (k) { var q = QK[k]; return '<li><span class="qk ' + q[0] + '">' + ic(q[1]) + '</span><span><b>' + q[2] + '.</b> One sentence: what moved, by how much, and why.</span></li>'; }).join('') + '</ul></details>');
+  ds += spec('Source tags, explained in place', 'For private companies every number says who said it. The four tiers are explained in a fold right under the first numbers, not in a legend at the end.',
+    ['Tag <code>22px</code>, radius <code>6px</code>, <code>11.5px / 500</code>', 'Filing solid ink, Company solid muted, Investor dashed, Estimate dashed and hatched', 'Gaps say “Not published”, never blank'],
+    '<div class="stats"><div class="stat"><b>&gt;$100M ARR</b>' + tag('inv', 'Investor') + '<span>Per lead investor Menlo, Dec 2026</span></div><div class="stat sm"><b>Headcount</b>' + tag('co', 'Not published') + '<span>Not disclosed</span></div></div><ul class="tiers"><li>' + tag('rep', 'Filing') + '<span>Audited filing</span></li><li>' + tag('co', 'Company') + '<span>Said by the company</span></li><li>' + tag('inv', 'Investor') + '<span>Said by a backer</span></li><li>' + tag('est', 'Estimate') + '<span>Analyst model</span></li></ul><span class="pill">Private, no audited numbers</span>');
+  ds += spec('Feedback duckling', 'The app’s own floating button, now on company pages too. Bottom left, half see-through, bobbing gently. The sheet shows what the note is saved with: the company and the section in view when it was tapped.',
+    ['<code>44px</code> round, <code>--chrome-2</code> at 88%, opacity 0.85, full on hover and focus, scale 0.9 on press', 'Bob 4px over 3.2s, off under reduced motion', 'Sheet: the app’s bottom sheet; context as a two-row list, then the text box (16px so iOS does not zoom)'],
+    '<div class="srow"><figure><span class="fab demo" aria-hidden="true">🐣</span><figcaption class="cap-s">rest</figcaption></figure><figure><span class="fab demo h" aria-hidden="true">🐣</span><figcaption class="cap-s">hover</figcaption></figure><figure><span class="fab demo h f" aria-hidden="true">🐣</span><figcaption class="cap-s">focus</figcaption></figure><figure><span class="fab demo h p" aria-hidden="true">🐣</span><figcaption class="cap-s">pressed</figcaption></figure></div>' +
+      '<div class="sheet" style="border-radius:18px"><div class="sheet-head"><h5>Feedback</h5></div><dl class="ctx"><dt>Saved with</dt><dd>company: Amazon</dd><dt>Section</dt><dd>Money map</dd></dl><div class="fb-text" style="min-height:64px;color:var(--c-muted)">The devices diagram is the first thing that made Prime click.</div><div class="fb-row"><span class="btn sec" style="display:inline-flex;align-items:center">Cancel</span><span class="btn pri" style="display:inline-flex;align-items:center">Save note</span></div></div>');
+  ds += spec('Stories link and filter chips', 'Kept from round 2. Amber belongs to stories: the link inside an open row, the active chip and the timeline. Choosing a chip outlines the matching row and money-map group.',
+    ['Link hit area <code>44px</code>, <code>13.5px / 500</code>, chevron icon after the words', 'Chip <code>44px</code> hit area, 30px drawn pill'],
+    '<div class="srow">' + storyLink('x', 2) + '<span class="slink none">No stories yet</span></div><div class="fchips" style="margin:0;padding:0"><button type="button" class="fchip" aria-pressed="true">All</button><button type="button" class="fchip" aria-pressed="false">AWS</button><button type="button" class="fchip" aria-pressed="false">Advertising</button></div>');
+  document.getElementById('ds').innerHTML = '<div style="display:grid;gap:var(--space-xl)">' + ds + '</div>';
+})();
+</script>

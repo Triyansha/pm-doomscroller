@@ -10,6 +10,7 @@
 //   npx tsx --env-file=.env.local tools/requiz.ts --dry-run [--limit 3]        estimate only
 //   npx tsx --env-file=.env.local tools/requiz.ts --yes [--max-usd 15] [--limit N] [--ids a,b]
 //   npx tsx --env-file=.env.local tools/requiz.ts --yes --batch <id>            resume a batch
+//   add --skip-batch <id,id> to leave out stories those batches already upgraded
 //   add --sample <file.json> to write the upgraded stories to a local file instead of the database
 //   (the preview and the live app share one database, so a sample is how the owner reviews first)
 //
@@ -151,7 +152,7 @@ export function applyRequizSafe(st: Story, input: unknown): { story: Story; reve
   return newErrors(st, out).length ? { story: st, reverted: out.slides.length } : { story: out, reverted };
 }
 
-export type RequizOpts = { dryRun: boolean; maxUsd: number; limit?: number; ids?: string[]; batchId?: string; sample?: string };
+export type RequizOpts = { dryRun: boolean; maxUsd: number; limit?: number; ids?: string[]; batchId?: string; sample?: string; skipBatches?: string[] };
 export type RequizSummary = { candidates: number; sent: number; upgraded: number; rejected: number; slidesReverted: number; worstUsd: number; usd: number; batchId?: string };
 
 export async function requiz(d: { db: Db; llm?: Llm; root: string; log: (s: string) => void; sleep?: (ms: number) => Promise<void> }, o: RequizOpts): Promise<RequizSummary> {
@@ -159,6 +160,12 @@ export async function requiz(d: { db: Db; llm?: Llm; root: string; log: (s: stri
   let rows = await d.db.select({ id: stories.id, json: stories.json, runId: stories.runId }).from(stories).where(eq(stories.status, 'published'));
   if (o.ids?.length) rows = rows.filter((r) => o.ids!.includes((r.json as Story).id));
   rows = rows.filter((r) => !(r.json as Story).private); // the owner's PDF stories stay as they are
+  if (o.skipBatches?.length && d.llm) {
+    // stories an earlier batch already upgraded (a run cut short by --max-usd resumes with the rest)
+    const done = new Set<string>();
+    for (const b of o.skipBatches) for (const e of await d.llm.batchResults(b)) done.add(e.customId.replace(/^requiz-/, ''));
+    rows = rows.filter((r) => !done.has(r.id));
+  }
   if (o.limit) rows = rows.slice(0, o.limit);
   const rules = rulesFromBrief(d.root);
   const reqs: { customId: string; params: LlmRequest }[] = [];
@@ -228,7 +235,7 @@ async function main(argv: string[]): Promise<number> {
   if (!dryRun && !apiKey) throw new Error('ANTHROPIC_API_KEY is not set');
   const res = await requiz(
     { db: getDb(), llm: apiKey ? anthropicLlm(apiKey) : undefined, root: process.cwd(), log: (s) => console.log(`${new Date().toISOString()} ${s}`) },
-    { dryRun, maxUsd, limit: num('--limit'), ids, batchId: bi >= 0 ? argv[bi + 1] : undefined, sample: argv.includes('--sample') ? argv[argv.indexOf('--sample') + 1] : undefined },
+    { dryRun, maxUsd, limit: num('--limit'), ids, batchId: bi >= 0 ? argv[bi + 1] : undefined, sample: argv.includes('--sample') ? argv[argv.indexOf('--sample') + 1] : undefined, skipBatches: argv.includes('--skip-batch') ? argv[argv.indexOf('--skip-batch') + 1]!.split(',') : undefined },
   );
   console.log(JSON.stringify(res));
   return 0;

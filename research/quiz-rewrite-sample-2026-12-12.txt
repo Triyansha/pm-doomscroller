@@ -1,0 +1,42 @@
+
+=== hoopsalytics-coach-prompts (1 quizzes -> 4)
+AFTER:  You're comparing three models through OpenRouter. A cheap fast one gets 90% of your coach-labelled test games right. A pricier one gets 98%. Coaches read summaries before tomorrow's game. What do you do?
+   · Take the cheap one; seconds and cost matter most to coaches
+   · Pick the best model once and commit to it for the platform
+   ✓ Set the quality floor first, choose the cheapest model that clears it on your games, and re-test as models change
+AFTER:  A competitor says a plain frontier model given only the box score matches your assistant coach. You have a month. What's the most useful next step?
+   ✓ Run both on the same coach-labelled games and compare decisions coaches would make
+   · Rewrite the PHP and MySQL platform so it's AI-native
+   · Add more report types to widen the product
+LINE: What they added to the platform / An assistant coach in your ear
+   -> They added an AI assistant coach to Hoopsalytics / Output in the coach's own words earns trust
+LINE: Who presses the button? / Trust problem, then accuracy problem
+   -> The AI suggests, the coach decides / Showing the stats behind advice earns trust
+
+=== reddit-login-wall (3 quizzes -> 6)
+AFTER:  You're Reddit's PM. The casual searcher reads one thread and leaves, and their real alternative is an AI answer with no signup. Pinterest and Quora prompt logged-out visitors to join. You can ship a hard wall or a soft prompt first. Which do you choose?
+   · Hard wall everywhere, since a soft prompt gives scrapers and casual readers a free pass
+   · Hard wall for bots and heavy scrapers only, leave everything else untouched
+   ✓ Soft prompts first by market, hard walls only where tests show sign-ins hold up
+AFTER:  You're Reddit's PM. Say Google renews the data licence on terms that make Reddit's data far less valuable to it, and the test shows weak return from new accounts. What do you do next with the wall?
+   · Keep pushing the wall, since ad targeting is the long-term prize regardless
+   ✓ Pull back to a soft prompt and keep search-facing pages open
+   · Sell data to more AI labs and double down on the wall to raise scarcity
+LINE: The old bargain between Google and publishers / Index me, and send me readers
+   -> Google sent readers; publishers gave it their pages / Reddit won big from that trade
+LINE: Who is hurt: the logged-out searcher / The visitor arrives for one answer
+   -> The searcher who reads one thread and leaves / They came for an answer, not an account
+
+=== openai-violence-interventions (3 quizzes -> 6)
+AFTER:  A writer complains that an ended chat destroyed hours of manuscript work. Your safety lead says reopening chats invites re-probing the same request. You must decide the policy for ended chats this sprint. What do you do?
+   · Reopen all ended chats on appeal, since false positives hurt trust
+   · Keep closure absolute until the false-positive rate is published
+   ✓ Keep the chat closed but let users export or appeal non-sensitive content, and track whether abuse rises
+AFTER:  Rollout is gradual, the 60% coverage figure is retrospective, and the Community Safety Report is months away. You can fund one study now. Which gives you the most decision-useful evidence?
+   ✓ Randomised rollout waves, tracking flagged messages plus sampled expert review of mistakes
+   · A larger retrospective study of accounts that reached expert review
+   · A survey of paused users on whether they felt unfairly treated
+LINE: Who is in the conversation? / Same words, very different people
+   -> Three people type the same violent words / Design for the one fixating, not the rest
+LINE: Why this fits OpenAI's safety direction / Safeguards that read context, not keywords
+   -> Safeguards should read context, not keywords / Context lets caution rise only when warranted

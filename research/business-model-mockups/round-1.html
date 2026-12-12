@@ -1,0 +1,779 @@
+<title>Company Business Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&family=Instrument+Serif&display=swap">
+<style>
+/* Layout: a review sheet. Each direction is a row: phone frame on the left, caption on the right; stacks to one column on phones.
+   Page tokens follow the viewer's theme (dark-first, like the app). Everything inside a .phone / .tablet uses the app's own
+   chrome tokens (--c-*), fixed dark, copied from prototype/src/styles.css :root. */
+:root {
+  /* page */
+  --bg: oklch(13% 0.008 260);
+  --panel: oklch(18% 0.01 260);
+  --fg: oklch(95% 0.005 260);
+  --muted: oklch(72% 0.01 260);
+  --rule: oklch(30% 0.012 260);
+  --mark: oklch(80% 0.16 75);
+  --frame: oklch(8% 0.005 260);
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+
+  /* app chrome, verbatim from the app */
+  --c-chrome: oklch(15% 0.01 260);
+  --c-chrome-2: oklch(21% 0.012 260);
+  --c-ink: oklch(95% 0.005 260);
+  --c-muted: oklch(70% 0.01 260);
+  --c-rule: oklch(30% 0.012 260);
+  --c-signal: oklch(80% 0.16 75);
+  --c-ok: oklch(76% 0.15 155);
+  --c-focus: oklch(82% 0.16 75);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* proposed new tokens (only two) */
+  --c-bet: oklch(76% 0.11 250);      /* "early bet" stage: a cool blue, distinct from amber (stories) and green (decisions / growing) */
+  --c-core: oklch(84% 0.01 260);     /* "core" stage fill in the revenue bar: near-ink neutral so core lines read as the solid base */
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: oklch(97% 0.004 260); --panel: oklch(100% 0 0); --fg: oklch(20% 0.01 260);
+    --muted: oklch(45% 0.012 260); --rule: oklch(88% 0.008 260); --mark: oklch(55% 0.14 65);
+    --frame: oklch(22% 0.01 260); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: oklch(97% 0.004 260); --panel: oklch(100% 0 0); --fg: oklch(20% 0.01 260);
+  --muted: oklch(45% 0.012 260); --rule: oklch(88% 0.008 260); --mark: oklch(55% 0.14 65);
+  --frame: oklch(22% 0.01 260); color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 72px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: 6px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* intro */
+.intro { display: grid; gap: 14px; max-width: 68ch; }
+.intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 7vw, 64px); line-height: 1; letter-spacing: -0.01em; }
+.intro p { color: var(--muted); font-size: 16px; }
+.intro .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.intro .facts b { color: var(--fg); font-weight: 600; }
+
+/* direction rows */
+.dir { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 860px) { .dir { grid-template-columns: minmax(0, 1fr); gap: 24px; } .dir .phone { margin: 0 auto; } }
+.cap { display: grid; gap: 14px; max-width: 60ch; position: sticky; top: 24px; }
+.cap h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.6vw, 42px); line-height: 1.05; }
+.cap .k { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--rule); font-size: 13px; font-weight: 600; margin-right: 10px; vertical-align: 6px; font-family: var(--ui); }
+.cap dl { margin: 0; display: grid; gap: 12px; }
+.cap dt { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.cap dd { margin: 2px 0 0; }
+.cap .try { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+@media (max-width: 860px) { .cap { position: static; } }
+
+/* ============ the app, inside a frame ============ */
+.phone, .tablet { background: var(--c-chrome); color: var(--c-ink); font-family: var(--ui); border: 10px solid var(--frame); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -30px oklch(0% 0 0 / 0.6); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.phone { width: 100%; max-width: 390px; height: 844px; border-radius: 46px; }
+.phone :focus-visible, .tablet :focus-visible { outline-color: var(--c-focus); }
+.status { height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.status i { font-style: normal; display: inline-flex; gap: 5px; align-items: center; }
+.status i span { width: 16px; height: 9px; border-radius: 2px; border: 1.5px solid currentColor; }
+.cbar { height: 52px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 10px; border-bottom: 1px solid var(--c-rule); }
+.cbar b { font-weight: 600; font-size: 15px; }
+.icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 999px; flex: none; }
+.icon-btn:hover { background: color-mix(in oklch, currentColor 10%, transparent); }
+.scroll { flex: 1; overflow-y: auto; overflow-x: clip; scrollbar-width: none; padding-bottom: 28px; }
+.scroll::-webkit-scrollbar { display: none; }
+
+.hero { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 18px 20px 6px; }
+.mark { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--c-chrome-2); border: 1px solid var(--c-rule); box-shadow: 0 0 0 5px color-mix(in oklch, var(--c-signal) 12%, transparent); font-weight: 700; font-size: 26px; letter-spacing: -0.04em; }
+.hero h3 { font-size: 24px; letter-spacing: -0.02em; font-weight: 600; }
+.mission { color: var(--c-muted); font-size: 14px; line-height: 1.45; }
+.hero.compact { grid-template-columns: auto 1fr; justify-items: start; text-align: left; gap: 2px 12px; padding: 14px 16px 4px; }
+.hero.compact .mark { width: 44px; height: 44px; font-size: 18px; box-shadow: none; grid-row: span 2; }
+.hero.compact h3 { font-size: 20px; }
+
+/* segmented toggle */
+.segctl { margin: 12px 16px 4px; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--c-chrome-2); border: 1px solid var(--c-rule); position: relative; }
+.segctl button { height: 38px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--c-muted); position: relative; z-index: 1; transition: color 0.2s var(--ease); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.segctl button[aria-selected="true"] { color: var(--c-ink); }
+.segctl .thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--c-chrome); border: 1px solid var(--c-rule); transition: transform 0.25s var(--ease); }
+.segctl[data-at="1"] .thumb { transform: translateX(100%); }
+.segctl .n { font-size: 12px; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+/* the toggle needs 44px hit areas: the 38px pill sits inside a 44px row (3px padding each side) */
+
+/* business model block */
+.bm { display: grid; gap: 14px; padding: 14px 16px 0; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sec-h h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--c-muted); }
+.sec-h small { font-size: 12px; color: var(--c-muted); }
+.how { font-size: 17px; line-height: 1.4; font-weight: 500; letter-spacing: -0.005em; }
+.how em { font-style: normal; color: var(--c-signal); }
+.asof { font-size: 12px; color: var(--c-muted); }
+
+/* revenue-mix bar */
+.mix { display: grid; gap: 8px; }
+.mix-bar { display: flex; gap: 2px; height: 14px; border-radius: 4px; overflow: hidden; }
+.mix-bar span { display: block; min-width: 3px; background: var(--c-core); }
+.mix-bar span:nth-child(2) { background: color-mix(in oklch, var(--c-core) 78%, var(--c-chrome)); }
+.mix-bar span:nth-child(3) { background: color-mix(in oklch, var(--c-core) 62%, var(--c-chrome)); }
+.mix-bar span.g { background: var(--c-ok); }
+.mix-bar span:nth-child(5) { background: color-mix(in oklch, var(--c-core) 48%, var(--c-chrome)); }
+.mix-bar span:nth-child(6) { background: color-mix(in oklch, var(--c-core) 36%, var(--c-chrome)); }
+.mix-bar span.b { background: var(--c-bet); }
+.mix-bar.sel span { opacity: 0.35; }
+.mix-bar.sel span.on { opacity: 1; }
+.mix-key { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 12.5px; }
+.mix-key li { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.mix-key li i { width: 8px; height: 8px; border-radius: 2px; flex: none; background: var(--c-core); }
+.mix-key li span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mix-key li b { font-weight: 500; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.mix-key li.g i { background: var(--c-ok); }
+.mix-key li.b i { background: var(--c-bet); }
+.mix-key li.c2 i { background: color-mix(in oklch, var(--c-core) 78%, var(--c-chrome)); }
+.mix-key li.c3 i { background: color-mix(in oklch, var(--c-core) 62%, var(--c-chrome)); }
+.mix-key li.c5 i { background: color-mix(in oklch, var(--c-core) 48%, var(--c-chrome)); }
+.mix-key li.c6 i { background: color-mix(in oklch, var(--c-core) 36%, var(--c-chrome)); }
+
+/* stage tag + pricing chip */
+.stage { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; border: 1px solid; }
+.stage::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.stage.core { color: var(--c-core); border-color: color-mix(in oklch, var(--c-core) 35%, transparent); }
+.stage.grow { color: var(--c-ok); border-color: color-mix(in oklch, var(--c-ok) 40%, transparent); background: color-mix(in oklch, var(--c-ok) 8%, transparent); }
+.stage.bet { color: var(--c-bet); border-color: color-mix(in oklch, var(--c-bet) 40%, transparent); background: color-mix(in oklch, var(--c-bet) 8%, transparent); }
+.stage.bet::before { background: transparent; border: 1.5px solid currentColor; width: 5px; height: 5px; }
+.price { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: 6px; font-size: 11.5px; font-weight: 500; color: var(--c-ink); background: color-mix(in oklch, var(--c-ink) 8%, transparent); white-space: nowrap; font-family: var(--ui); }
+
+/* line-of-business card */
+.lobs { display: grid; gap: 8px; }
+.lob { display: grid; gap: 8px; padding: 12px; border-radius: 12px; border: 1px solid var(--c-rule); background: var(--c-chrome-2); min-width: 0; }
+.lob-top { display: flex; align-items: center; gap: 8px; }
+.lob-top strong { font-size: 15px; font-weight: 600; flex: 1; min-width: 0; }
+.share { font-size: 12.5px; color: var(--c-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lob p { font-size: 13.5px; line-height: 1.4; color: color-mix(in oklch, var(--c-ink) 82%, var(--c-muted)); }
+.lob-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.slink { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin: -10px -4px -10px 0; padding: 0 4px; font-size: 13px; font-weight: 500; color: var(--c-signal); border-radius: 8px; white-space: nowrap; }
+.slink svg { flex: none; }
+.slink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.slink.none { color: var(--c-muted); font-weight: 400; cursor: default; }
+.slink.none:hover { text-decoration: none; }
+.lob.on { border-color: var(--c-signal); background: color-mix(in oklch, var(--c-signal) 7%, var(--c-chrome-2)); }
+.bets-h { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--c-bet); }
+.bets-h::after { content: ""; flex: 1; height: 1px; background: color-mix(in oklch, var(--c-bet) 30%, transparent); }
+.lob.betcard { border-style: dashed; border-color: color-mix(in oklch, var(--c-bet) 40%, var(--c-rule)); background: transparent; }
+
+/* compact LOB row (direction B carousel + tablet) */
+.rail { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 16px 4px; margin: 0 -16px; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail .lob { flex: 0 0 236px; scroll-snap-align: start; scroll-margin-left: 16px; }
+
+/* stories timeline (simplified copy of .spine) */
+.spine { position: relative; list-style: none; margin: 12px 0 0; padding: 0 12px; }
+.spine::before { content: ""; position: absolute; left: 50%; top: -6px; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(var(--c-signal), var(--c-rule) 120px); }
+.sp-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); margin-bottom: 10px; }
+.sp-row.has-year { padding-top: 30px; }
+.sp-year { position: absolute; top: 0; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--c-chrome-2); border: 1px solid var(--c-rule); z-index: 1; font-variant-numeric: tabular-nums; }
+.sp-dot { grid-column: 2; grid-row: 1; justify-self: center; width: 12px; height: 12px; margin-top: 14px; border-radius: 50%; background: var(--c-signal); box-shadow: 0 0 0 4px color-mix(in oklch, var(--c-signal) 25%, transparent); z-index: 1; }
+.sp-dot.dec { background: var(--c-chrome); border: 2px solid var(--c-ok); box-shadow: none; }
+.sp-node { grid-row: 1; display: grid; gap: 4px; text-align: left; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--c-signal); background: color-mix(in oklch, var(--c-signal) 10%, var(--c-chrome-2)); font-size: 12px; line-height: 1.3; min-width: 0; }
+.sp-node.dec { border-color: var(--c-rule); border-left: 3px solid var(--c-ok); background: var(--c-chrome-2); }
+.sp-row.l .sp-node { grid-column: 1; }
+.sp-row.r .sp-node { grid-column: 3; }
+.sp-node strong { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.sp-meta { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.lt { justify-self: start; font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: 5px; background: color-mix(in oklch, var(--c-ink) 9%, transparent); color: var(--c-ink); }
+.lt.b { color: var(--c-bet); background: color-mix(in oklch, var(--c-bet) 12%, transparent); }
+.lt.g { color: var(--c-ok); background: color-mix(in oklch, var(--c-ok) 12%, transparent); }
+.sp-row.dim { opacity: 0.28; }
+
+/* filter chips (direction B) */
+.fchips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px 0; scrollbar-width: none; }
+.fchips::-webkit-scrollbar { display: none; }
+.fchip { flex: none; position: relative; height: 44px; padding: 0 12px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; isolation: isolate; color: var(--c-muted); }
+.fchip::before { content: ""; position: absolute; inset: 7px 0; z-index: -1; border-radius: 999px; border: 1px solid var(--c-rule); }
+.fchip[aria-pressed="true"] { color: #111; }
+.fchip[aria-pressed="true"]::before { background: var(--c-signal); border-color: transparent; }
+.divider { height: 1px; background: var(--c-rule); margin: 18px 16px 0; }
+.stories-h { padding: 16px 16px 0; display: flex; align-items: baseline; justify-content: space-between; }
+.stories-h h4 { margin: 0; font-size: 17px; font-weight: 600; }
+.stories-h small { font-size: 12.5px; color: var(--c-muted); }
+
+/* direction C: two-pane */
+.panes { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.panes::-webkit-scrollbar { display: none; }
+.pane { flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; scrollbar-width: none; padding-bottom: 28px; }
+.pane::-webkit-scrollbar { display: none; }
+.pager { flex: none; display: flex; justify-content: center; gap: 4px; padding: 0 16px; border-bottom: 1px solid var(--c-rule); }
+.pager button { min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 500; color: var(--c-muted); position: relative; }
+.pager button[aria-selected="true"] { color: var(--c-ink); }
+.pager button[aria-selected="true"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--c-signal); }
+.edge-hint { position: absolute; right: 0; top: 50%; width: 4px; height: 56px; border-radius: 4px 0 0 4px; background: color-mix(in oklch, var(--c-ink) 25%, transparent); }
+
+.tablet-wrap { overflow-x: auto; padding-bottom: 8px; }
+.tablet { width: 900px; height: 620px; border-radius: 28px; }
+.tablet .split { flex: 1; min-height: 0; display: grid; grid-template-columns: 380px 1fr; }
+.tablet .split > div { overflow-y: auto; scrollbar-width: none; padding-bottom: 24px; }
+.tablet .split > div:first-child { border-right: 1px solid var(--c-rule); }
+.tablet .spine { padding: 0 20px; }
+
+/* ============ design system ============ */
+.ds { display: grid; gap: 28px; }
+.ds-head { display: grid; gap: 10px; max-width: 68ch; }
+.ds-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5vw, 48px); line-height: 1.05; }
+.ds-head p { color: var(--muted); }
+.ds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.spec { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; min-width: 0; }
+.spec-h { padding: 14px 16px 0; display: grid; gap: 2px; }
+.spec-h h3 { font-size: 15px; font-weight: 600; }
+.spec-h p { font-size: 13px; color: var(--muted); }
+.stage-area { margin: 12px; padding: 16px; border-radius: 10px; background: var(--c-chrome); color: var(--c-ink); display: grid; gap: 12px; align-content: start; }
+.state-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.state-row figure { margin: 0; display: grid; gap: 6px; justify-items: start; }
+.state-row figcaption { font-size: 11px; color: var(--c-muted); font-family: var(--mono); }
+.tokens { border-top: 1px solid var(--rule); padding: 10px 16px 14px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); display: grid; gap: 3px; overflow-x: auto; }
+.tokens b { color: var(--fg); font-weight: 400; }
+.fake-hover { background: color-mix(in oklch, var(--c-ink) 10%, transparent) !important; }
+.fake-focus { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+.tok-table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13.5px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td code { font-family: var(--mono); font-size: 12.5px; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 8px; border: 1px solid var(--rule); }
+.new { font-size: 11px; font-weight: 600; color: var(--mark); border: 1px solid var(--mark); border-radius: 999px; padding: 0 6px; margin-left: 6px; }
+
+/* closing */
+.close { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px; }
+.close h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.6vw, 40px); line-height: 1.05; margin-bottom: 12px; }
+.close p + p { margin-top: 10px; }
+.close ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.close li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.close .q { color: var(--muted); }
+.close .q b { color: var(--fg); font-weight: 600; }
+.foot { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M7 9l5-5 5 5M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="wrap">
+
+<header class="intro">
+  <span class="eyebrow">PM Doomscroller · company page · mockups for review</span>
+  <h1>How Amazon makes money, next to every story about it</h1>
+  <p>Three ways to put a business-model view beside the stories timeline on the company page, plus the components it needs. The company is Amazon because its lines of business charge in very different ways: retail margin, seller take rate, usage-based cloud, ads, subscriptions, and a few bets that barely earn anything yet.</p>
+  <div class="facts">
+    <span><b>Revenue shares</b> are approx., rounded from Amazon's reported net sales by segment (FY2024, about $638B total).</span>
+    <span><b>Story titles and counts</b> are samples for the mockup.</span>
+    <span><b>Mockups</b> use the app's dark chrome tokens. Scroll inside each phone.</span>
+  </div>
+</header>
+
+<!-- ======================= A ======================= -->
+<section class="dir" aria-labelledby="a-h">
+  <div class="phone" aria-label="Mockup A: segmented toggle">
+    <div class="status"><span>9:41</span><i><span></span></i></div>
+    <div class="cbar">
+      <button class="icon-btn" aria-label="Back"><svg width="22" height="22"><use href="#i-back"/></svg></button>
+      <b>Amazon</b><span style="flex:1"></span>
+      <button class="icon-btn" aria-label="Share"><svg width="20" height="20"><use href="#i-share"/></svg></button>
+    </div>
+    <div class="scroll">
+      <div class="hero">
+        <div class="mark" aria-hidden="true">a</div>
+        <h3>Amazon</h3>
+        <p class="mission">Online store, marketplace, cloud and ads business. Seattle, founded 1994.</p>
+      </div>
+      <div class="segctl" role="tablist" aria-label="Company page view" data-at="0" id="a-seg">
+        <span class="thumb" aria-hidden="true"></span>
+        <button role="tab" aria-selected="true" aria-controls="a-bm" id="a-t1">Business model</button>
+        <button role="tab" aria-selected="false" aria-controls="a-st" id="a-t2">Stories <span class="n">14</span></button>
+      </div>
+
+      <div id="a-bm" role="tabpanel" aria-labelledby="a-t1">
+        <div class="bm">
+          <p class="how">Sells things, takes a cut when others sell things, and rents out computing. <em>Ads and Prime</em> sit on top of all three.</p>
+          <div class="mix">
+            <div class="sec-h"><h4>Revenue mix</h4><small>approx., FY2024</small></div>
+            <div class="mix-bar" role="img" aria-label="Online stores about 39 percent, third-party seller services 24, AWS 17, advertising 9, subscriptions 7, physical stores 3, other including early bets about 1">
+              <span style="flex:39"></span><span style="flex:24"></span><span style="flex:17"></span><span class="g" style="flex:9"></span><span style="flex:7"></span><span style="flex:3"></span><span class="b" style="flex:1"></span>
+            </div>
+            <ul class="mix-key">
+              <li><i></i><span>Online stores</span><b>~39%</b></li>
+              <li class="c2"><i></i><span>Seller services</span><b>~24%</b></li>
+              <li class="c3"><i></i><span>AWS</span><b>~17%</b></li>
+              <li class="g"><i></i><span>Advertising</span><b>~9%</b></li>
+              <li class="c5"><i></i><span>Subscriptions</span><b>~7%</b></li>
+              <li class="c6"><i></i><span>Physical stores</span><b>~3%</b></li>
+              <li class="b"><i></i><span>Other + early bets</span><b>~1%</b></li>
+            </ul>
+          </div>
+          <div class="sec-h"><h4>Lines of business</h4><small>7 lines · 4 bets</small></div>
+          <div class="lobs">
+            <article class="lob">
+              <div class="lob-top"><strong>AWS</strong><span class="stage core">Core</span><span class="share">~17%</span></div>
+              <p>Cloud computing, storage, databases and AI chips, sold to companies and developers. Small share of sales, but most of Amazon's operating profit.</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Usage-based</span><span class="price">Commit discounts</span></div><a class="slink" href="#a-st">4 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
+            </article>
+            <article class="lob">
+              <div class="lob-top"><strong>Third-party seller services</strong><span class="stage core">Core</span><span class="share">~24%</span></div>
+              <p>Lets independent sellers list on Amazon and pay it to store, pack and ship (Fulfillment by Amazon).</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Take rate</span><span class="price">Fulfilment fees</span></div><a class="slink" href="#a-st">2 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
+            </article>
+            <article class="lob">
+              <div class="lob-top"><strong>Advertising</strong><span class="stage grow">Growing</span><span class="share">~9%</span></div>
+              <p>Sponsored product slots in search, plus ads in Prime Video and Twitch. Bought by brands and sellers.</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Ads · cost per click</span></div><a class="slink" href="#a-st">3 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
+            </article>
+            <article class="lob">
+              <div class="lob-top"><strong>Online stores</strong><span class="stage core">Core</span><span class="share">~39%</span></div>
+              <p>Amazon buys inventory and sells it to shoppers directly. Biggest by sales, thin margin.</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Retail margin</span></div><a class="slink" href="#a-st">1 story <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
+            </article>
+            <article class="lob">
+              <div class="lob-top"><strong>Subscriptions</strong><span class="stage core">Core</span><span class="share">~7%</span></div>
+              <p>Prime membership (shipping, Video, Music), plus Audible and Kindle Unlimited, sold to consumers.</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Subscription</span></div><a class="slink" href="#a-st">2 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
+            </article>
+            <article class="lob">
+              <div class="lob-top"><strong>Physical stores</strong><span class="stage core">Core</span><span class="share">~3%</span></div>
+              <p>Whole Foods Market and Amazon Fresh grocery stores.</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Retail margin</span></div><span class="slink none">No stories yet</span></div>
+            </article>
+            <div class="bets-h">Early bets · inside "Other", under 1% combined</div>
+            <article class="lob betcard">
+              <div class="lob-top"><strong>Project Kuiper</strong><span class="stage bet">Early bet</span><span class="share">pre-revenue</span></div>
+              <p>Low-orbit satellite internet for homes, businesses and governments. A Starlink competitor, still launching satellites.</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Subscription (planned)</span></div><a class="slink" href="#a-st">2 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
+            </article>
+            <article class="lob betcard">
+              <div class="lob-top"><strong>Zoox</strong><span class="stage bet">Early bet</span><span class="share">pilot</span></div>
+              <p>Driverless robotaxis built from scratch, giving public rides in a few cities.</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Per ride</span></div><a class="slink" href="#a-st">1 story <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
+            </article>
+            <article class="lob betcard">
+              <div class="lob-top"><strong>Health</strong><span class="stage bet">Early bet</span><span class="share">small</span></div>
+              <p>One Medical primary care and Amazon Pharmacy, offered to patients and employers.</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Membership</span><span class="price">Per visit / Rx</span></div><a class="slink" href="#a-st">1 story <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
+            </article>
+            <article class="lob betcard">
+              <div class="lob-top"><strong>Alexa+</strong><span class="stage bet">Early bet</span><span class="share">bundled</span></div>
+              <p>The generative-AI Alexa assistant. Free with Prime, paid on its own. A bet on making devices earn their keep.</p>
+              <div class="lob-foot"><div class="chips"><span class="price">Bundled in Prime</span><span class="price">Subscription</span></div><a class="slink" href="#a-st">1 story <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
+            </article>
+          </div>
+          <p class="asof">Written from Amazon's annual report and recent stories. Updated Dec 2026.</p>
+        </div>
+      </div>
+
+      <div id="a-st" role="tabpanel" aria-labelledby="a-t2" hidden>
+        <ol class="spine" aria-label="Timeline, oldest first">
+          <li class="sp-row l has-year"><span class="sp-year">2025</span><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Apr</span><strong>Kuiper's first production satellites reach orbit</strong><span class="lt b">Kuiper</span></div></li>
+          <li class="sp-row r"><span class="sp-dot dec"></span><div class="sp-node dec"><span class="sp-meta">Decision · Jun</span><strong>Prime Video ads expand to more countries</strong><span class="lt g">Advertising</span></div></li>
+          <li class="sp-row l"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Sep</span><strong>Zoox opens public robotaxi rides in Las Vegas</strong><span class="lt b">Zoox</span></div></li>
+          <li class="sp-row r has-year"><span class="sp-year">2026</span><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Feb</span><strong>AWS cuts prices on its own AI training chips</strong><span class="lt">AWS</span></div></li>
+          <li class="sp-row l"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · May</span><strong>Amazon raises fees for slow-moving FBA inventory</strong><span class="lt">Seller services</span></div></li>
+          <li class="sp-row r"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Oct</span><strong>Alexa+ reaches every Prime member in the US</strong><span class="lt b">Alexa+</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="cap">
+    <h2 id="a-h"><span class="k">A</span>Segmented toggle</h2>
+    <dl>
+      <div><dt>What it is</dt><dd>The company header stays put. Under it, a two-way toggle switches the rest of the page between <b>Business model</b> and <b>Stories</b>. The business model is one long list: a one-line summary, the revenue bar, then every line of business as a card, early bets grouped last under a dashed rule.</dd></div>
+      <div><dt>Good at</dt><dd>Cleanest to read. Each half gets the full screen, the existing timeline is untouched, and it is the cheapest to build. "4 stories" on a card can switch the tab and filter to that line.</dd></div>
+      <div><dt>Trade-off</dt><dd>It is a split by tabs, not a view side by side. People who come for stories may never tap the other tab, and you cannot see a story and the line it belongs to at once.</dd></div>
+    </dl>
+    <p class="try">Try it: tap the toggle, or a "stories" link on a card.</p>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="dir" aria-labelledby="b-h">
+  <div class="phone" aria-label="Mockup B: business model hero above stories">
+    <div class="status"><span>9:41</span><i><span></span></i></div>
+    <div class="cbar">
+      <button class="icon-btn" aria-label="Back"><svg width="22" height="22"><use href="#i-back"/></svg></button>
+      <b>Amazon</b><span style="flex:1"></span>
+      <button class="icon-btn" aria-label="Share"><svg width="20" height="20"><use href="#i-share"/></svg></button>
+    </div>
+    <div class="scroll">
+      <div class="hero compact">
+        <div class="mark" aria-hidden="true">a</div>
+        <h3>Amazon</h3>
+        <p class="mission">Store, marketplace, cloud, ads</p>
+      </div>
+      <div class="bm">
+        <p class="how">Sells things, takes a cut when others sell things, and rents out computing. <em>Ads and Prime</em> sit on top of all three.</p>
+        <div class="mix">
+          <div class="sec-h"><h4>Revenue mix</h4><small>approx., FY2024</small></div>
+          <div class="mix-bar" id="b-bar" role="img" aria-label="Online stores about 39 percent, third-party seller services 24, AWS 17, advertising 9, subscriptions 7, physical stores 3, other including early bets about 1">
+            <span data-l="store" style="flex:39"></span><span data-l="sell" style="flex:24"></span><span data-l="aws" style="flex:17"></span><span data-l="ads" class="g" style="flex:9"></span><span data-l="subs" style="flex:7"></span><span data-l="phys" style="flex:3"></span><span data-l="bets" class="b" style="flex:1"></span>
+          </div>
+        </div>
+        <div class="sec-h"><h4>Lines of business</h4><small>swipe · 10</small></div>
+        <div class="rail" aria-label="Lines of business">
+          <article class="lob" data-l="aws">
+            <div class="lob-top"><strong>AWS</strong><span class="share">~17%</span></div>
+            <div class="chips"><span class="stage core">Core</span><span class="price">Usage-based</span></div>
+            <p>Cloud and AI computing for companies. Most of the profit.</p>
+            <button class="slink" data-f="aws">4 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="lob" data-l="sell">
+            <div class="lob-top"><strong>Seller services</strong><span class="share">~24%</span></div>
+            <div class="chips"><span class="stage core">Core</span><span class="price">Take rate</span></div>
+            <p>Fees from independent sellers, plus storage and shipping for them.</p>
+            <button class="slink" data-f="sell">2 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="lob" data-l="ads">
+            <div class="lob-top"><strong>Advertising</strong><span class="share">~9%</span></div>
+            <div class="chips"><span class="stage grow">Growing</span><span class="price">Ads</span></div>
+            <p>Sponsored listings in search and ads in Prime Video.</p>
+            <button class="slink" data-f="ads">3 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="lob" data-l="store">
+            <div class="lob-top"><strong>Online stores</strong><span class="share">~39%</span></div>
+            <div class="chips"><span class="stage core">Core</span><span class="price">Retail margin</span></div>
+            <p>Amazon's own inventory sold to shoppers. Biggest, thinnest margin.</p>
+            <button class="slink" data-f="store">1 story <svg width="14" height="14"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="lob" data-l="subs">
+            <div class="lob-top"><strong>Subscriptions</strong><span class="share">~7%</span></div>
+            <div class="chips"><span class="stage core">Core</span><span class="price">Subscription</span></div>
+            <p>Prime, Audible, Kindle Unlimited, Music.</p>
+            <button class="slink" data-f="subs">2 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="lob betcard" data-l="bets">
+            <div class="lob-top"><strong>Project Kuiper</strong><span class="share">pre-revenue</span></div>
+            <div class="chips"><span class="stage bet">Early bet</span><span class="price">Subscription (planned)</span></div>
+            <p>Satellite internet, still launching its network.</p>
+            <button class="slink" data-f="kuiper">2 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="lob betcard" data-l="bets">
+            <div class="lob-top"><strong>Zoox</strong><span class="share">pilot</span></div>
+            <div class="chips"><span class="stage bet">Early bet</span><span class="price">Per ride</span></div>
+            <p>Driverless robotaxis in a few cities.</p>
+            <button class="slink" data-f="zoox">1 story <svg width="14" height="14"><use href="#i-arrow"/></svg></button>
+          </article>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="stories-h"><h4>Stories</h4><small id="b-count">14 · oldest first</small></div>
+      <div class="fchips" role="group" aria-label="Filter stories by line of business" id="b-chips">
+        <button class="fchip" aria-pressed="true" data-f="all">All</button>
+        <button class="fchip" aria-pressed="false" data-f="aws">AWS</button>
+        <button class="fchip" aria-pressed="false" data-f="ads">Advertising</button>
+        <button class="fchip" aria-pressed="false" data-f="sell">Seller services</button>
+        <button class="fchip" aria-pressed="false" data-f="bets">Early bets</button>
+      </div>
+      <ol class="spine" id="b-spine" aria-label="Timeline, oldest first">
+        <li class="sp-row l has-year" data-f="kuiper bets"><span class="sp-year">2025</span><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Apr</span><strong>Kuiper's first production satellites reach orbit</strong><span class="lt b">Kuiper</span></div></li>
+        <li class="sp-row r" data-f="ads"><span class="sp-dot dec"></span><div class="sp-node dec"><span class="sp-meta">Decision · Jun</span><strong>Prime Video ads expand to more countries</strong><span class="lt g">Advertising</span></div></li>
+        <li class="sp-row l" data-f="zoox bets"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Sep</span><strong>Zoox opens public robotaxi rides in Las Vegas</strong><span class="lt b">Zoox</span></div></li>
+        <li class="sp-row r has-year" data-f="aws"><span class="sp-year">2026</span><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Feb</span><strong>AWS cuts prices on its own AI training chips</strong><span class="lt">AWS</span></div></li>
+        <li class="sp-row l" data-f="sell"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · May</span><strong>Amazon raises fees for slow-moving FBA inventory</strong><span class="lt">Seller services</span></div></li>
+        <li class="sp-row r" data-f="aws"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Aug</span><strong>AWS signs a multi-year AI compute deal</strong><span class="lt">AWS</span></div></li>
+        <li class="sp-row l" data-f="ads"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Oct</span><strong>Sponsored ads come to Rufus shopping answers</strong><span class="lt g">Advertising</span></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="cap">
+    <h2 id="b-h"><span class="k">B</span>Business model on top, stories below</h2>
+    <dl>
+      <div><dt>What it is</dt><dd>One scroll. A compact header, the one-liner and the revenue bar come first, then lines of business as a horizontal card rail. The existing timeline follows, with filter chips by line. Tapping "4 stories" on a card filters the timeline and highlights that line's slice of the bar.</dd></div>
+      <div><dt>Good at</dt><dd>Everyone sees the business model in the first screen, without a tap. The two halves are joined: every story carries its line as a small tag, and the filter turns the timeline into "what has happened to AWS".</dd></div>
+      <div><dt>Trade-off</dt><dd>The card rail hides most lines off to the side, so early bets are easy to miss, and card copy must be short. The timeline starts lower on the page than today.</dd></div>
+    </dl>
+    <p class="try">Try it: tap a "stories" link on a card, or a filter chip.</p>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="dir" aria-labelledby="c-h">
+  <div class="phone" aria-label="Mockup C on phone: swipeable two panes">
+    <div class="status"><span>9:41</span><i><span></span></i></div>
+    <div class="cbar">
+      <button class="icon-btn" aria-label="Back"><svg width="22" height="22"><use href="#i-back"/></svg></button>
+      <b>Amazon</b><span style="flex:1"></span>
+      <button class="icon-btn" aria-label="Share"><svg width="20" height="20"><use href="#i-share"/></svg></button>
+    </div>
+    <div class="pager" role="tablist" aria-label="Pane" id="c-pager">
+      <button role="tab" aria-selected="true" data-i="0">Business model</button>
+      <button role="tab" aria-selected="false" data-i="1">Stories · 14</button>
+    </div>
+    <div class="panes" id="c-panes">
+      <div class="pane" aria-label="Business model">
+        <div class="bm">
+          <p class="how">Sells things, takes a cut when others sell things, and rents out computing. <em>Ads and Prime</em> sit on top of all three.</p>
+          <div class="mix">
+            <div class="sec-h"><h4>Revenue mix</h4><small>approx., FY2024</small></div>
+            <div class="mix-bar" role="img" aria-label="Online stores about 39 percent, third-party seller services 24, AWS 17, advertising 9, subscriptions 7, physical stores 3, other including early bets about 1">
+              <span style="flex:39"></span><span style="flex:24"></span><span style="flex:17"></span><span class="g" style="flex:9"></span><span style="flex:7"></span><span style="flex:3"></span><span class="b" style="flex:1"></span>
+            </div>
+          </div>
+          <div class="sec-h"><h4>Core</h4><small>~90% of sales</small></div>
+          <div class="lobs">
+            <article class="lob"><div class="lob-top"><strong>Online stores</strong><span class="share">~39%</span></div><p>Own inventory sold to shoppers.</p><div class="lob-foot"><div class="chips"><span class="price">Retail margin</span></div><button class="slink">1 story <svg width="14" height="14"><use href="#i-arrow"/></svg></button></div></article>
+            <article class="lob"><div class="lob-top"><strong>Seller services</strong><span class="share">~24%</span></div><p>Fees and fulfilment for independent sellers.</p><div class="lob-foot"><div class="chips"><span class="price">Take rate</span></div><button class="slink">2 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button></div></article>
+            <article class="lob"><div class="lob-top"><strong>AWS</strong><span class="share">~17%</span></div><p>Cloud and AI computing for companies.</p><div class="lob-foot"><div class="chips"><span class="price">Usage-based</span></div><button class="slink">4 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button></div></article>
+          </div>
+          <div class="sec-h"><h4 style="color:var(--c-ok)">Growing</h4><small>~9%</small></div>
+          <article class="lob"><div class="lob-top"><strong>Advertising</strong><span class="share">~9%</span></div><p>Sponsored listings and Prime Video ads.</p><div class="lob-foot"><div class="chips"><span class="price">Ads</span></div><button class="slink">3 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button></div></article>
+          <div class="sec-h"><h4 style="color:var(--c-bet)">Early bets</h4><small>under 1%</small></div>
+          <div class="lobs">
+            <article class="lob betcard"><div class="lob-top"><strong>Project Kuiper</strong><span class="share">pre-revenue</span></div><p>Satellite internet.</p><div class="lob-foot"><div class="chips"><span class="price">Subscription (planned)</span></div><button class="slink">2 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button></div></article>
+            <article class="lob betcard"><div class="lob-top"><strong>Zoox</strong><span class="share">pilot</span></div><p>Driverless robotaxis.</p><div class="lob-foot"><div class="chips"><span class="price">Per ride</span></div><button class="slink">1 story <svg width="14" height="14"><use href="#i-arrow"/></svg></button></div></article>
+          </div>
+        </div>
+      </div>
+      <div class="pane" aria-label="Stories">
+        <ol class="spine" aria-label="Timeline, oldest first" style="margin-top:18px">
+          <li class="sp-row l has-year"><span class="sp-year">2025</span><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Apr</span><strong>Kuiper's first production satellites reach orbit</strong><span class="lt b">Kuiper</span></div></li>
+          <li class="sp-row r"><span class="sp-dot dec"></span><div class="sp-node dec"><span class="sp-meta">Decision · Jun</span><strong>Prime Video ads expand to more countries</strong><span class="lt g">Advertising</span></div></li>
+          <li class="sp-row l"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Sep</span><strong>Zoox opens public robotaxi rides in Las Vegas</strong><span class="lt b">Zoox</span></div></li>
+          <li class="sp-row r has-year"><span class="sp-year">2026</span><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Feb</span><strong>AWS cuts prices on its own AI training chips</strong><span class="lt">AWS</span></div></li>
+          <li class="sp-row l"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · May</span><strong>Amazon raises fees for slow-moving FBA inventory</strong><span class="lt">Seller services</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <span class="edge-hint" aria-hidden="true"></span>
+  </div>
+  <div class="cap">
+    <h2 id="c-h"><span class="k">C</span>Side by side, swipe on phone</h2>
+    <dl>
+      <div><dt>What it is</dt><dd>On tablet and desktop the page is two columns: business model on the left, stories on the right, both visible (below). On phone the same two columns become two full-width panes you swipe between, with a labelled pager at the top. Lines are grouped by stage, so "core / growing / early bet" is the structure, not just a tag.</dd></div>
+      <div><dt>Good at</dt><dd>A true split view. On wide screens, tapping a line on the left filters the timeline on the right in place. Grouping by stage makes the early bets impossible to miss.</dd></div>
+      <div><dt>Trade-off</dt><dd>A horizontal swipe inside an app whose stories already swipe sideways can be confused with "next slide". Two layouts to build and test. On phone it behaves much like A.</dd></div>
+    </dl>
+    <p class="try">Try it: swipe inside the phone, or tap the pager.</p>
+  </div>
+</section>
+
+<section aria-label="Mockup C on tablet" style="display:grid; gap:12px">
+  <span class="eyebrow">Direction C at tablet width (900px). Scroll sideways on a phone.</span>
+  <div class="tablet-wrap">
+    <div class="tablet">
+      <div class="cbar">
+        <button class="icon-btn" aria-label="Back"><svg width="22" height="22"><use href="#i-back"/></svg></button>
+        <div class="mark" aria-hidden="true" style="width:32px;height:32px;font-size:14px;box-shadow:none">a</div>
+        <b>Amazon</b><span style="color:var(--c-muted);font-size:13px;margin-left:6px">Store, marketplace, cloud, ads</span><span style="flex:1"></span>
+        <button class="icon-btn" aria-label="Share"><svg width="20" height="20"><use href="#i-share"/></svg></button>
+      </div>
+      <div class="split">
+        <div>
+          <div class="bm">
+            <p class="how">Sells things, takes a cut when others sell things, and rents out computing. <em>Ads and Prime</em> sit on top of all three.</p>
+            <div class="mix">
+              <div class="sec-h"><h4>Revenue mix</h4><small>approx., FY2024</small></div>
+              <div class="mix-bar sel" role="img" aria-label="Revenue mix with AWS selected, about 17 percent">
+                <span style="flex:39"></span><span style="flex:24"></span><span class="on" style="flex:17"></span><span class="g" style="flex:9"></span><span style="flex:7"></span><span style="flex:3"></span><span class="b" style="flex:1"></span>
+              </div>
+            </div>
+            <div class="lobs">
+              <article class="lob on"><div class="lob-top"><strong>AWS</strong><span class="stage core">Core</span><span class="share">~17%</span></div><p>Cloud computing, storage, databases and AI chips for companies. Most of the operating profit.</p><div class="lob-foot"><div class="chips"><span class="price">Usage-based</span><span class="price">Commit discounts</span></div><span class="slink">Showing 4 stories</span></div></article>
+              <article class="lob"><div class="lob-top"><strong>Seller services</strong><span class="stage core">Core</span><span class="share">~24%</span></div><p>Fees, storage and shipping for independent sellers.</p><div class="lob-foot"><div class="chips"><span class="price">Take rate</span></div><button class="slink">2 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button></div></article>
+              <article class="lob"><div class="lob-top"><strong>Advertising</strong><span class="stage grow">Growing</span><span class="share">~9%</span></div><p>Sponsored listings and Prime Video ads.</p><div class="lob-foot"><div class="chips"><span class="price">Ads</span></div><button class="slink">3 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></button></div></article>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="stories-h"><h4>Stories about AWS</h4><small>4 of 14 · <button style="color:var(--c-signal);min-height:44px">Show all</button></small></div>
+          <ol class="spine" aria-label="AWS stories, oldest first">
+            <li class="sp-row l has-year"><span class="sp-year">2025</span><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Mar</span><strong>AWS opens its second Trainium chip cluster</strong><span class="lt">AWS</span></div></li>
+            <li class="sp-row r has-year"><span class="sp-year">2026</span><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Feb</span><strong>AWS cuts prices on its own AI training chips</strong><span class="lt">AWS</span></div></li>
+            <li class="sp-row l"><span class="sp-dot dec"></span><div class="sp-node dec"><span class="sp-meta">Decision · Jun</span><strong>Bedrock adds per-agent pricing</strong><span class="lt">AWS</span></div></li>
+            <li class="sp-row r"><span class="sp-dot"></span><div class="sp-node"><span class="sp-meta">Story · Aug</span><strong>AWS signs a multi-year AI compute deal</strong><span class="lt">AWS</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Design system ======================= -->
+<section class="ds" aria-labelledby="ds-h">
+  <div class="ds-head">
+    <span class="eyebrow">Design system</span>
+    <h2 id="ds-h">Six components, built on the app's tokens</h2>
+    <p>Everything reuses the chrome palette, Geist, the 44px tap rule and the 12px card radius of the timeline nodes. Amber stays reserved for stories, so anything amber on the business-model side means "go to stories". Two new tokens are proposed, marked below.</p>
+  </div>
+
+  <div class="ds-grid">
+    <article class="spec">
+      <div class="spec-h"><h3>Revenue-mix bar</h3><p>One flat stacked bar, 14px tall, 2px gaps. Colour encodes stage; the key below carries names and shares.</p></div>
+      <div class="stage-area">
+        <div class="state-row" style="display:grid;gap:12px">
+          <figure style="justify-items:stretch"><div class="mix-bar"><span style="flex:39"></span><span style="flex:24"></span><span style="flex:17"></span><span class="g" style="flex:9"></span><span style="flex:7"></span><span style="flex:3"></span><span class="b" style="flex:1"></span></div><figcaption>default</figcaption></figure>
+          <figure style="justify-items:stretch"><div class="mix-bar sel"><span style="flex:39"></span><span style="flex:24"></span><span class="on" style="flex:17"></span><span class="g" style="flex:9"></span><span style="flex:7"></span><span style="flex:3"></span><span class="b" style="flex:1"></span></div><figcaption>one line selected (others at 35%)</figcaption></figure>
+          <figure style="justify-items:stretch"><div class="mix-bar"><span style="flex:1;background:var(--c-rule)"></span></div><figcaption>no split published: grey bar + "Revenue split not disclosed"</figcaption></figure>
+        </div>
+      </div>
+      <div class="tokens"><span>height <b>14px</b> · radius <b>4px</b> · gap <b>2px</b> · min segment <b>3px</b></span><span>core <b>--c-core</b> stepped by color-mix with --chrome (100/78/62/48/36%)</span><span>growing <b>--ok</b> · early bet <b>--c-bet</b> · key <b>12.5px</b></span></div>
+    </article>
+
+    <article class="spec">
+      <div class="spec-h"><h3>Stage tag</h3><p>Three stages only. The dot shape differs too (solid vs ring), so it does not rely on colour alone.</p></div>
+      <div class="stage-area">
+        <div class="state-row">
+          <figure><span class="stage core">Core</span><figcaption>core</figcaption></figure>
+          <figure><span class="stage grow">Growing</span><figcaption>growing</figcaption></figure>
+          <figure><span class="stage bet">Early bet</span><figcaption>early bet</figcaption></figure>
+        </div>
+        <p style="font-size:12.5px;color:var(--c-muted)">Not tappable. Core: an established pillar. Growing: scaling fast, already a meaningful share. Early bet: small, pilot or pre-revenue.</p>
+      </div>
+      <div class="tokens"><span>height <b>22px</b> · pad <b>0 8px</b> · radius <b>999px</b> · <b>11.5px / 600</b></span><span>border <b>35-40%</b> of ink · fill <b>8%</b> of ink</span></div>
+    </article>
+
+    <article class="spec">
+      <div class="spec-h"><h3>Pricing-model chip</h3><p>How the line charges. A fixed vocabulary, so the same words mean the same thing on every company page.</p></div>
+      <div class="stage-area">
+        <div class="chips">
+          <span class="price">Subscription</span><span class="price">Ads</span><span class="price">Take rate</span><span class="price">Usage-based</span><span class="price">Retail margin</span><span class="price">Licence</span><span class="price">Per seat</span><span class="price">Per ride</span><span class="price">Bundled</span><span class="price">Subscription (planned)</span>
+        </div>
+      </div>
+      <div class="tokens"><span>height <b>22px</b> · pad <b>0 7px</b> · radius <b>6px</b> (square-ish, to read as a label, not a tag)</span><span>fill <b>--chrome-ink 8%</b> · text <b>--chrome-ink</b> · <b>11.5px / 500</b></span></div>
+    </article>
+
+    <article class="spec">
+      <div class="spec-h"><h3>Line-of-business card</h3><p>Name, stage, share; one or two sentences on what it sells and to whom; pricing chips; the stories link.</p></div>
+      <div class="stage-area">
+        <article class="lob"><div class="lob-top"><strong>Advertising</strong><span class="stage grow">Growing</span><span class="share">~9%</span></div><p>Sponsored listings in search and ads in Prime Video.</p><div class="lob-foot"><div class="chips"><span class="price">Ads</span></div><span class="slink">3 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></span></div></article>
+        <article class="lob on"><div class="lob-top"><strong>AWS</strong><span class="stage core">Core</span><span class="share">~17%</span></div><p>Selected: its stories are showing.</p></article>
+        <article class="lob betcard"><div class="lob-top"><strong>Zoox</strong><span class="stage bet">Early bet</span><span class="share">pilot</span></div><p>Early bet: dashed border, no fill. Share shows a word when there is no number.</p></article>
+      </div>
+      <div class="tokens"><span>pad <b>12px</b> · gap <b>8px</b> · radius <b>12px</b> (same as .sp-node) · border <b>--chrome-rule</b></span><span>bg <b>--chrome-2</b> · title <b>15px / 600</b> · body <b>13.5px / 1.4</b> · share <b>12.5px tabular</b></span><span>selected: border <b>--signal</b>, bg <b>signal 7%</b> · early bet: <b>dashed</b>, transparent</span></div>
+    </article>
+
+    <article class="spec">
+      <div class="spec-h"><h3>Segmented toggle</h3><p>Two options. Used in A, and as the pager in C. 44px row with a 38px sliding thumb.</p></div>
+      <div class="stage-area">
+        <figure style="margin:0;display:grid;gap:6px"><div class="segctl" data-at="0" style="margin:0"><span class="thumb"></span><button aria-selected="true">Business model</button><button aria-selected="false">Stories <span class="n">14</span></button></div><figcaption style="font-size:11px;color:var(--c-muted);font-family:var(--mono)">first selected</figcaption></figure>
+        <figure style="margin:0;display:grid;gap:6px"><div class="segctl" data-at="1" style="margin:0"><span class="thumb"></span><button aria-selected="false" class="fake-focus">Business model</button><button aria-selected="true">Stories <span class="n">14</span></button></div><figcaption style="font-size:11px;color:var(--c-muted);font-family:var(--mono)">second selected, keyboard focus on first</figcaption></figure>
+      </div>
+      <div class="tokens"><span>track <b>--chrome-2</b> + <b>--chrome-rule</b> · thumb <b>--chrome</b> · radius <b>999px</b></span><span>label <b>14px / 500</b> · off <b>--chrome-muted</b> · on <b>--chrome-ink</b> · slide <b>250ms --ease</b></span></div>
+    </article>
+
+    <article class="spec">
+      <div class="spec-h"><h3>"Stories about this line" link</h3><p>The bridge between the halves. Amber like the story dots it leads to.</p></div>
+      <div class="stage-area">
+        <div class="state-row">
+          <figure><span class="slink" style="margin:0">4 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></span><figcaption>default</figcaption></figure>
+          <figure><span class="slink" style="margin:0;text-decoration:underline;text-underline-offset:3px">4 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></span><figcaption>hover</figcaption></figure>
+          <figure><span class="slink fake-focus" style="margin:0">4 stories <svg width="14" height="14"><use href="#i-arrow"/></svg></span><figcaption>focus</figcaption></figure>
+          <figure><span class="slink" style="margin:0">Showing 4 stories</span><figcaption>active filter</figcaption></figure>
+          <figure><span class="slink none" style="margin:0">No stories yet</span><figcaption>empty</figcaption></figure>
+        </div>
+        <div class="state-row"><span class="lt">AWS</span><span class="lt g">Advertising</span><span class="lt b">Kuiper</span><span style="font-size:12px;color:var(--c-muted)">Line tag on a timeline node, the reverse link</span></div>
+      </div>
+      <div class="tokens"><span>hit area <b>44px</b> (negative margin keeps the row slim) · <b>13px / 500</b> · <b>--signal</b></span><span>line tag: <b>11px</b>, radius <b>5px</b>, ink 9% fill; stage colour for growing and bets</span></div>
+    </article>
+  </div>
+
+  <div class="tok-table-wrap">
+    <table>
+      <thead><tr><th>Token</th><th>Value</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:var(--c-chrome)"></span><code>--chrome</code></td><td><code>oklch(15% 0.01 260)</code></td><td>Page ground, toggle thumb</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-chrome-2)"></span><code>--chrome-2</code></td><td><code>oklch(21% 0.012 260)</code></td><td>Cards, toggle track</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-rule)"></span><code>--chrome-rule</code></td><td><code>oklch(30% 0.012 260)</code></td><td>Card borders, dividers, "not disclosed" bar</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-muted)"></span><code>--chrome-muted</code></td><td><code>oklch(70% 0.01 260)</code></td><td>Section labels, shares, key</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-signal)"></span><code>--signal</code></td><td><code>oklch(80% 0.16 75)</code></td><td>Stories only: links, selected card, active chip</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-ok)"></span><code>--ok</code></td><td><code>oklch(76% 0.15 155)</code></td><td>"Growing" stage (already means decisions on the timeline; acceptable since both read as positive momentum)</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-core)"></span><code>--stage-core</code><span class="new">new</span></td><td><code>oklch(84% 0.01 260)</code></td><td>Core stage fill. Needed because --chrome-ink at full strength is too loud as a big bar fill; this is a softened ink</td></tr>
+        <tr><td><span class="sw" style="background:var(--c-bet)"></span><code>--stage-bet</code><span class="new">new</span></td><td><code>oklch(76% 0.11 250)</code></td><td>Early-bet stage. The palette has no third hue that is not amber (stories) or red (errors); a cool blue keeps bets distinct and reads at about 8:1 on --chrome</td></tr>
+        <tr><td><code>type</code></td><td><code>17 / 15 / 13.5 / 12.5 / 11.5px</code></td><td>One-liner, card title, card body, labels, chips. Geist 400/500/600</td></tr>
+        <tr><td><code>space</code></td><td><code>16px gutter · 14px section gap · 8px card gap · 12px card pad</code></td><td>Matches .cpage-more and the timeline</td></tr>
+        <tr><td><code>radius</code></td><td><code>12 card · 999 tag, toggle · 6 chip · 4 bar</code></td><td>Card radius matches .sp-node</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ======================= Closing ======================= -->
+<section class="close" aria-label="Recommendation and open questions">
+  <div>
+    <span class="eyebrow">Recommendation</span>
+    <h2>Build B for phone, with C's two columns on wide screens</h2>
+    <p>B puts the business model in front of everyone on the first screen and ties it to the timeline through the filter and the line tags on each story. That join is the point of the feature, and B shows it best. It also leaves the timeline component as it is today, with only a filter added.</p>
+    <p>Fix B's weak spot by giving early bets their own short row under the rail (as in A), so they are not hidden at the far end of a swipe. From 900px wide, switch to C's side-by-side layout, which costs little once the components exist. Keep A as the fallback if the page feels too long in testing.</p>
+  </div>
+  <div>
+    <span class="eyebrow">Open questions for you</span>
+    <ol class="q">
+      <li><b>Where does the data come from?</b> The AI pipeline writing a business-model block into each library/companies/*.md, from the annual report plus our own stories? Or hand-written for the top companies first?</li>
+      <li><b>How often is it refreshed?</b> Quarterly after earnings, or whenever a new story touches a line? Should the page show "Updated Dec 2026"?</li>
+      <li><b>Who decides "early bet"?</b> A rule (for example under 1% of revenue, or pre-revenue, or launched in the last 3 years), or the pipeline's judgment with a reason shown?</li>
+      <li><b>Private companies</b> (OpenAI, Anthropic, Stripe) publish no segment split. Show the lines without a bar, or use reported estimates with a source?</li>
+      <li><b>How are stories tagged to a line?</b> The pipeline would need to tag each story with a line of business. Is that worth adding to every story run?</li>
+      <li><b>Which stage colour for growing?</b> Green already means "decision" on the timeline. Fine to share, or should growing get its own hue?</li>
+      <li><b>Amazon has no logo</b> in public/logos yet; the mockups use a letter mark.</li>
+    </ol>
+  </div>
+  <p class="foot" style="grid-column:1/-1">Shares are approximate, rounded from Amazon's FY2024 reported net sales by segment, and early-bet revenue is not reported separately. Story titles and counts are samples for the mockups.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  // A: toggle
+  var seg = document.getElementById('a-seg');
+  var t1 = document.getElementById('a-t1'), t2 = document.getElementById('a-t2');
+  var p1 = document.getElementById('a-bm'), p2 = document.getElementById('a-st');
+  function showA(i) {
+    seg.dataset.at = String(i);
+    t1.setAttribute('aria-selected', i === 0); t2.setAttribute('aria-selected', i === 1);
+    p1.hidden = i !== 0; p2.hidden = i !== 1;
+  }
+  t1.addEventListener('click', function () { showA(0); });
+  t2.addEventListener('click', function () { showA(1); });
+  p1.querySelectorAll('.slink[href]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); showA(1); seg.scrollIntoView({ block: 'nearest' }); });
+  });
+
+  // B: filter
+  var chips = document.querySelectorAll('#b-chips .fchip');
+  var rows = document.querySelectorAll('#b-spine .sp-row');
+  var bar = document.getElementById('b-bar');
+  var count = document.getElementById('b-count');
+  var cards = document.querySelectorAll('.rail .lob');
+  var barKey = { aws: 'aws', sell: 'sell', ads: 'ads', store: 'store', subs: 'subs', kuiper: 'bets', zoox: 'bets', bets: 'bets' };
+  function filterB(f) {
+    var n = 0;
+    rows.forEach(function (r) { var hit = f === 'all' || r.dataset.f.split(' ').indexOf(f) > -1; r.classList.toggle('dim', !hit); if (hit) n++; });
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.f === f); });
+    bar.classList.toggle('sel', f !== 'all');
+    bar.querySelectorAll('span').forEach(function (s) { s.classList.toggle('on', s.dataset.l === barKey[f]); });
+    cards.forEach(function (c) { var b = c.querySelector('.slink'); c.classList.toggle('on', f !== 'all' && b && b.dataset.f === f); });
+    count.textContent = f === 'all' ? '14 · oldest first' : n + ' shown · tap All to clear';
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { filterB(c.dataset.f); }); });
+  document.querySelectorAll('.rail .slink').forEach(function (b) {
+    b.addEventListener('click', function () { filterB(b.dataset.f); document.getElementById('b-spine').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  });
+
+  // C: pager <-> panes
+  var panes = document.getElementById('c-panes');
+  var tabs = document.querySelectorAll('#c-pager button');
+  tabs.forEach(function (t) { t.addEventListener('click', function () { panes.scrollTo({ left: panes.clientWidth * Number(t.dataset.i), behavior: 'smooth' }); }); });
+  panes.addEventListener('scroll', function () {
+    var i = Math.round(panes.scrollLeft / Math.max(1, panes.clientWidth));
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', Number(t.dataset.i) === i); });
+  }, { passive: true });
+})();
+</script>

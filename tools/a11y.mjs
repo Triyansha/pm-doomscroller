@@ -192,19 +192,7 @@ const [DW, DH] = sizes[sizes.length - 1];
     { name: 'shortcuts', open: async (p) => { await p.focus('button[aria-label="Companies and filters"]'); await p.keyboard.press('?'); }, opener: 'button[aria-label="Companies and filters"]' },
     { name: 'reader', open: (p) => p.click('.feed-item[data-id] .slide:first-child button[aria-label="Read the full original"]') },
     { name: 'company page', open: (p) => p.click('.feed-item[data-id] .company-chip') },
-    { name: 'self-check', open: async (p) => {
-      const found = await p.evaluate(async () => {
-        const items = [...document.querySelectorAll('.feed-item[data-id]')];
-        for (const it of items) {
-          document.querySelector('.feed').scrollTo({ top: it.offsetTop });
-          const tr = it.querySelector('.track'); const n = it.querySelectorAll('.slide').length;
-          for (let s = n - 1; s >= 0; s--) { tr.scrollTo({ left: s * tr.clientWidth, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 120)); if (it.querySelector('.selfcheck-open')) return true; }
-        }
-        return false;
-      });
-      if (!found) throw new Error('no story slide offers the self-check');
-      await p.click('.selfcheck-open');
-    }, opener: '.selfcheck-open' },
+    // the debate-ready self-check left the closing slide (owner, 2026-12-12); the final-round quiz replaced it
   ];
   for (const d of dialogs) {
     const scope = d.name;

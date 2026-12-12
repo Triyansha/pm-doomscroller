@@ -13,6 +13,7 @@ on:
     paths:
       - 'library/companies/**'
       - 'library/publications/**'
+      - 'library/business/**'
 
 permissions:
   contents: write
@@ -31,8 +32,12 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            tools/package-lock.json
       - run: npm ci
+      # simple-icons (pinned in tools/package.json): the business-model logos are inlined at build time
+      - run: npm ci --prefix tools
       - name: regenerate company data (build:companies chains build:library-urls)
         run: npm run build:companies
       - name: commit and push generated files
@@ -43,7 +48,7 @@ jobs:
           fi
           git config user.name "pm-doomscroller-bot"
           git config user.email "pm-doomscroller-bot@users.noreply.github.com"
-          git add server/generated/library-urls.json prototype/src/data/companies.generated.ts
-          git commit -m "chore: regenerate company data from library/companies and library/publications"
+          git add server/generated/library-urls.json prototype/src/data/companies.generated.ts prototype/src/data/business.generated.ts
+          git commit -m "chore: regenerate company data from library/companies, library/publications and library/business"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

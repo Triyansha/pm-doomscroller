@@ -14,5 +14,8 @@
     "@axe-core/playwright": "4.10.2",
     "playwright-core": "^1.49.1",
     "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "simple-icons": "13.21.0"
   }
 }

@@ -379,3 +379,112 @@ The 2026 feed is mostly consumer language content, so the PM-relevant posts here
 
 - [More agents, fewer blind spots: Inside GitHub Copilot code review](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) · 2026-11-30
 
+## Lovable Blog
+
+| Field | Value |
+|---|---|
+| Homepage | https://lovable.dev/blog |
+| RSS/Atom feed | https://lovable.dev/blog/rss.xml |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | The fastest revenue ramp on record, with a tiny team (company: [lovable](../companies/lovable.md); added 2026-12-12, owner-approved fast-growing startups) |
+
+## Sierra Blog
+
+| Field | Value |
+|---|---|
+| Homepage | https://sierra.ai/blog |
+| RSS/Atom feed | https://sierra.ai/rss.xml |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | Outcome-based pricing as the business model (company: [sierra](../companies/sierra.md); added 2026-12-12, owner-approved fast-growing startups) |
+
+## Suno Blog
+
+| Field | Value |
+|---|---|
+| Homepage | https://suno.com/blog |
+| RSS/Atom feed | https://suno.com/blog/rss.xml |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | A consumer AI subscription business at scale (company: [suno](../companies/suno.md); added 2026-12-12, owner-approved fast-growing startups) |
+
+## Granola Blog
+
+| Field | Value |
+|---|---|
+| Homepage | https://www.granola.ai/blog |
+| RSS/Atom feed | https://www.granola.ai/rss |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | Escaping a commodity feature (company: [granola](../companies/granola.md); added 2026-12-12, owner-approved fast-growing startups) |
+
+## Ramp Builders (engineering)
+
+| Field | Value |
+|---|---|
+| Homepage | https://builders.ramp.com/ |
+| RSS/Atom feed | https://builders.ramp.com/feed.xml |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | Fast growth while cash-flow positive (company: [ramp](../companies/ramp.md); added 2026-12-12, owner-approved fast-growing startups) |
+
+## Supabase Blog
+
+| Field | Value |
+|---|---|
+| Homepage | https://supabase.com/blog |
+| RSS/Atom feed | https://supabase.com/rss.xml |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | The backend that AI app builders default to (company: [supabase](../companies/supabase.md); added 2026-12-12, owner-approved fast-growing startups) |
+
+## fal Blog
+
+| Field | Value |
+|---|---|
+| Homepage | https://blog.fal.ai/ |
+| RSS/Atom feed | https://blog.fal.ai/rss/ |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | The infrastructure behind other companies' AI image and video features (company: [fal](../companies/fal.md); added 2026-12-12, owner-approved fast-growing startups) |
+
+## Replit Blog
+
+| Field | Value |
+|---|---|
+| Homepage | https://replit.com/blog |
+| RSS/Atom feed | https://blog.replit.com/feed.xml |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | A late pivot that worked (company: [replit](../companies/replit.md); added 2026-12-12, owner-approved fast-growing startups) |
+
+## Clay Blog
+
+| Field | Value |
+|---|---|
+| Homepage | https://www.clay.com/blog |
+| RSS/Atom feed | https://www.clay.com/blog/rss.xml |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | A product that created a job title (company: [clay](../companies/clay.md); added 2026-12-12, owner-approved fast-growing startups) |
+
+## OpenRouter Blog
+
+| Field | Value |
+|---|---|
+| Homepage | https://openrouter.ai/blog |
+| RSS/Atom feed | https://openrouter.ai/blog/feed.xml |
+| Paywall | Free |
+| Embedding | Unknown; link out. |
+| Image reuse | Publisher copyright. Use the `og:image` as a credited thumbnail with a link. |
+| Strongest PM topics | A marketplace in the middle of the model market (company: [openrouter](../companies/openrouter.md); added 2026-12-12, owner-approved fast-growing startups) |

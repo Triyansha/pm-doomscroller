@@ -8,3 +8,8 @@ export function shouldApplyRemotePosition({ userMoved, resumed, remote }: { user
   if (userMoved || !remote) return false;
   return resumed?.story !== remote.story || resumed.slide !== remote.slide;
 }
+
+/** Open at the top, not where you left off, when the newest story is one you haven't seen (owner, 2026-12-12). */
+export function opensAtTop(topId: string | undefined, seenStories: Record<string, string>): boolean {
+  return !!topId && !seenStories[topId];
+}

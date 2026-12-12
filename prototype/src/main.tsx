@@ -6,6 +6,7 @@ import { fetchFeed } from './api';
 import { gateDecision, hasUnlockMarker } from './gate';
 import { auditRequest, fetchAuditStory, withoutAuditToken } from './audit';
 import { STORIES } from './data/stories';
+import { newestFirst } from '../../shared/rank';
 import { shouldWelcome, takeWelcomeParam } from './components/Welcome';
 import './styles.css';
 
@@ -69,14 +70,15 @@ if (key) {
     // The role from the last good feed, so an offline tester never sees the owner's controls.
     const role = feed.kind === 'ok' ? feed.viewer.role : lastRole();
     if (feed.kind === 'ok') rememberRole(role);
-    const welcome = shouldWelcome({ param: takeWelcomeParam(), role });
+    const welcomeName = takeWelcomeParam();
+    const welcome = shouldWelcome({ param: welcomeName !== null, role });
     // 'offline': the owner's unlocked browser (or vite dev, which has no api/) can't reach the feed,
     // so the bundled stories render with a quiet chip.
-    const stories = feed.kind === 'ok' ? feed.stories : STORIES;
+    const stories = feed.kind === 'ok' ? feed.stories : newestFirst(STORIES);
     root.render(
       <StrictMode>
         <StoreProvider stories={stories}>
-          <App stories={stories} offline={gate === 'offline'} stale={feed.kind === 'ok' ? feed.stale : undefined} role={role} welcome={welcome} viewerName={feed.kind === 'ok' ? feed.viewer.name : undefined} />
+          <App stories={stories} offline={gate === 'offline'} stale={feed.kind === 'ok' ? feed.stale : undefined} role={role} welcome={welcome} viewerName={welcomeName || (feed.kind === 'ok' ? feed.viewer.name : undefined)} />
         </StoreProvider>
       </StrictMode>,
     );

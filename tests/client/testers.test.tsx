@@ -119,3 +119,15 @@ describe('TestersSheet', () => {
     expect([0, 20_000, 60_000, 59 * 60_000, 60 * 60_000, 125 * 60_000].map(spent)).toEqual(['none', '<1 min', '1 min', '59 min', '1 h', '2 h 5 min']);
   });
 });
+
+describe('takeWelcomeParam', () => {
+  it("reads the tester's name from the invite redirect and clears it from the address bar", async () => {
+    const { takeWelcomeParam } = await import('../../prototype/src/components/Welcome');
+    history.replaceState(null, '', '/?welcome=Ankita%20R&x=1');
+    expect(takeWelcomeParam()).toBe('Ankita R');
+    expect(location.search).toBe('?x=1');
+    expect(takeWelcomeParam()).toBeNull();
+    history.replaceState(null, '', '/?welcome=1');
+    expect(takeWelcomeParam()).toBe('');
+  });
+});

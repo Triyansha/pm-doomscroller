@@ -1,5 +1,5 @@
 // Beta welcome (owner request 2026-12-11): a cover page that says what the app is. A tester sees it
-// every time they sign in with an invite link (/api/join redirects to /?welcome=1), and on any
+// every time they sign in with an invite link (/api/join redirects to /?welcome=<their name>), and on any
 // open before they've tapped "Let's scroll" once. The owner can see it at /?welcome=1.
 import { useEffect, useRef } from 'react';
 
@@ -33,13 +33,17 @@ export function shouldWelcome(o: { param: boolean; role: 'owner' | 'tester'; see
   return o.param || (o.role === 'tester' && !(o.seen ?? seen()));
 }
 
-/** Reads ?welcome and removes it from the address bar, so a reload doesn't show it again. */
-export function takeWelcomeParam(): boolean {
+/**
+ * Reads ?welcome=<tester's name> and removes it from the address bar, so a reload doesn't show it
+ * again. null: no welcome asked for; '' : a welcome with no name (?welcome=1, the owner's preview).
+ */
+export function takeWelcomeParam(): string | null {
   const url = new URL(location.href);
-  if (!url.searchParams.has('welcome')) return false;
+  const v = url.searchParams.get('welcome');
+  if (v === null) return null;
   url.searchParams.delete('welcome');
   history.replaceState(null, '', url.pathname + url.search + url.hash);
-  return true;
+  return v === '1' ? '' : v.trim().slice(0, 60);
 }
 
 export function Welcome({ name, onStart }: { name?: string; onStart: () => void }) {

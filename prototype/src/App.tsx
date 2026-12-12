@@ -9,10 +9,10 @@ import { Logo } from './components/Logo';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
 import { fetchNewStories } from './api';
-import { insertAfterCurrent, newestFirst } from '../../shared/rank';
+import { insertAfterCurrent } from '../../shared/rank';
 import { companyBySlug } from './data/companies';
 import { levelOf, useStore } from './store';
-import { shouldApplyRemotePosition } from './resume';
+import { opensAtTop, shouldApplyRemotePosition } from './resume';
 import { scrollBehavior } from './motion';
 import type { Story } from './types';
 
@@ -41,9 +41,11 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const [welcome, setWelcome] = useState(showWelcome && !audit);
   const store = useStore();
   const { s, toasts, toggleBookmark } = store;
-  // F6: ranked once, when the app opens. Stories that arrive later never reshuffle it.
-  // newest first by article date (owner, 2026-12-09)
-  const [ordered, setOrdered] = useState(() => newestFirst(stories));
+  // F6: ordered once, when the app opens. Stories that arrive later never reshuffle it.
+  // Newest arrival first: /api/feed already sends stories by publish time, so a story about an older
+  // article still lands at the top on the run that brings it in (owner, 2026-12-12). The bundled
+  // offline stories have no publish time and are sorted by article date in main.tsx.
+  const [ordered, setOrdered] = useState(stories);
   const sRef = useRef(s);
   sRef.current = s;
   const activeRef = useRef<string | null>(null);
@@ -81,7 +83,9 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const allStories = useMemo(() => [...userStories, ...ordered], [userStories, ordered]);
   const [filter, setFilter] = useState<string | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
-  const [active, setActive] = useState<string>(() => s.position?.story && stories.some((x) => x.id === s.position!.story) ? s.position.story : ordered[0].id);
+  // Something new on top that you haven't seen: open there instead of where you left off (owner, 2026-12-12).
+  const startTop = useRef(!audit && opensAtTop(ordered[0]?.id, s.seenStories));
+  const [active, setActive] = useState<string>(() => !startTop.current && s.position?.story && stories.some((x) => x.id === s.position!.story) ? s.position.story : ordered[0].id);
   activeRef.current = active;
   const feed = useRef<HTMLDivElement>(null);
   const navs = useRef<Record<string, StoryNav | null>>({});
@@ -132,7 +136,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   useEffect(() => {
     if (resumed.current) return;
     resumed.current = true;
-    if (s.position) requestAnimationFrame(() => scrollToStory(s.position!.story, false));
+    if (s.position && !startTop.current) requestAnimationFrame(() => scrollToStory(s.position!.story, false));
   }, [s.position, scrollToStory]);
 
   // ...then, once, to a newer position from another device, if the reader hasn't moved yet
@@ -142,6 +146,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   useEffect(() => {
     if (!firstServerState || remoteChecked.current) return;
     remoteChecked.current = true;
+    if (startTop.current) return; // new stories on top win over a position from another device
     const remote = firstServerState.position;
     if (!remote || !visible.some((x) => x.id === remote.story)) return;
     if (!shouldApplyRemotePosition({ userMoved: hasUserMoved(), resumed: resumedPos.current, remote })) return;

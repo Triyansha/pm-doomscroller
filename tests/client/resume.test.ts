@@ -19,3 +19,12 @@ describe('shouldApplyRemotePosition', () => {
     expect(shouldApplyRemotePosition({ userMoved: false, resumed: A, remote: { ...A } })).toBe(false);
   });
 });
+
+describe('opensAtTop (owner, 2026-12-12: new stories on top are seen first)', () => {
+  it('opens at the top when the newest story is unseen, else resumes', async () => {
+    const { opensAtTop } = await import('../../prototype/src/resume');
+    expect(opensAtTop('new', { old: '2026-12-11T00:00:00Z' })).toBe(true);
+    expect(opensAtTop('new', { new: '2026-12-12T00:00:00Z' })).toBe(false);
+    expect(opensAtTop(undefined, {})).toBe(false);
+  });
+});

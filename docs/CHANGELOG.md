@@ -2,6 +2,11 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-13 15:32 PST — daa1ed6
+- links: every added link is ingested, and its log row has a button listing the stories it led to
+- business models: all 55 companies; the fix step gets repair rules and a second round
+- docs: changelog for release d591c17
+
 ## 2026-12-13 09:00 PST — d591c17
 - business models: 49 companies (44 new, pilot five refreshed); logo test allows the monogram fallback
 - docs: changelog for release d4d8fe7

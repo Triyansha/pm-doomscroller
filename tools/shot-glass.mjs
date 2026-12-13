@@ -37,8 +37,10 @@ async function storyWith(p, light) {
       await new Promise((r) => setTimeout(r, 120));
       const st = items[i].querySelector('.story');
       if (!st) continue;
-      const [r, g, bl] = getComputedStyle(st).backgroundColor.match(/[\d.]+/g).map(Number);
-      const y = (0.2126 * r + 0.7152 * g + 0.0722 * bl) / 255;
+      const bg = getComputedStyle(st).backgroundColor;
+      const n = bg.match(/[\d.]+/g).map(Number);
+      // Chrome reports an oklch() paper as oklch(L C H): judge by L; rgb() by luminance
+      const y = bg.startsWith('oklch') ? n[0] : (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) / 255;
       if ((y > 0.5) === light) return i;
     }
     return 0;

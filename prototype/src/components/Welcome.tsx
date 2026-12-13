@@ -27,7 +27,7 @@ export function markMenuSeen() {
 const STEPS: [string, string][] = [
   ['👆', 'Swipe up for the next story'],
   ['👉', 'Swipe sideways through slides'],
-  ['☰', 'Companies, filters and your streak are in the menu, top right'],
+  ['☰', 'Everything else is in the menu, top right'],
   ['🐣', 'Tap the duckling to tell us anything'],
 ];
 

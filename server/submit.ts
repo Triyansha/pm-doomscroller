@@ -18,9 +18,9 @@
 //     article page carries the site's feed link. If the page cannot be fetched (not an unsafe
 //     address), the link is still queued and the run tries again.
 import Parser from 'rss-parser';
-import { desc, eq, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, or, sql } from 'drizzle-orm';
 import type { Db } from './db/client.js';
-import { items, sources, submissions } from './db/schema.js';
+import { items, sources, stories, submissions } from './db/schema.js';
 import { isForbiddenFeed } from './pipeline/fetch.js';
 import { platformOf } from './pipeline/platform.js';
 import { robotsAllows } from './pipeline/robots.js';
@@ -216,8 +216,61 @@ export async function submitUrl(db: Db, ctx: SubmitCtx, raw: string): Promise<Su
   }
 }
 
+export type LinkStory = { id: string; title: string };
+
+/**
+ * The published stories each submission led to, for the log's "stories" button.
+ * An article: the story of its item, or of the item it duplicated. A publication: every story from its source.
+ * A duplicate paste (no item or source of its own): the stored item or source feed with the same URL.
+ */
+export async function storiesForSubmissions(
+  db: Db,
+  subs: { id: string; itemId: string | null; sourceId: string | null; normalizedUrl: string | null }[],
+): Promise<Map<string, LinkStory[]>> {
+  const out = new Map<string, LinkStory[]>(subs.map((s) => [s.id, []]));
+  const urls = subs.filter((s) => !s.itemId && !s.sourceId && s.normalizedUrl).map((s) => s.normalizedUrl!);
+  const byUrlItem = new Map<string, string>();
+  const byUrlSource = new Map<string, string>();
+  if (urls.length) {
+    for (const r of await db.select({ id: items.id, u: items.normalizedUrl }).from(items).where(inArray(items.normalizedUrl, urls))) byUrlItem.set(r.u, r.id);
+    for (const r of await db.select({ id: sources.id, f: sources.feedUrl, h: sources.homepageUrl }).from(sources)
+      .where(or(inArray(sources.feedUrl, urls), inArray(sources.homepageUrl, urls)))) {
+      if (r.f) byUrlSource.set(r.f, r.id);
+      if (r.h) byUrlSource.set(r.h, r.id);
+    }
+  }
+  const itemOf = (s: (typeof subs)[number]) => s.itemId ?? (s.normalizedUrl ? byUrlItem.get(s.normalizedUrl) : undefined);
+  const sourceOf = (s: (typeof subs)[number]) => (itemOf(s) ? undefined : s.sourceId ?? (s.normalizedUrl ? byUrlSource.get(s.normalizedUrl) : undefined));
+  const itemIds = [...new Set(subs.map(itemOf).filter((x): x is string => !!x))];
+  const sourceIds = [...new Set(subs.map(sourceOf).filter((x): x is string => !!x))];
+  // an article that duplicated a stored one: its story is the original's
+  const dupOf = new Map<string, string>();
+  if (itemIds.length) {
+    for (const r of await db.select({ id: items.id, d: items.dupOf }).from(items).where(inArray(items.id, itemIds))) if (r.d) dupOf.set(r.id, r.d);
+  }
+  const wantItems = [...new Set([...itemIds, ...dupOf.values()])];
+  if (!wantItems.length && !sourceIds.length) return out;
+  const conds = [];
+  if (wantItems.length) conds.push(inArray(stories.itemId, wantItems));
+  if (sourceIds.length) conds.push(inArray(items.sourceId, sourceIds));
+  const rows = await db.select({ id: stories.id, json: stories.json, itemId: stories.itemId, sourceId: items.sourceId, at: stories.publishedAt })
+    .from(stories).innerJoin(items, eq(stories.itemId, items.id))
+    .where(and(eq(stories.status, 'published'), or(...conds)))
+    .orderBy(desc(stories.publishedAt));
+  for (const s of subs) {
+    const it = itemOf(s);
+    const want = it ? new Set([it, dupOf.get(it)].filter(Boolean)) : null;
+    const src = sourceOf(s);
+    out.set(s.id, rows
+      .filter((r) => (want ? want.has(r.itemId!) : src ? r.sourceId === src : false))
+      .map((r) => ({ id: r.json.id ?? r.id, title: r.json.slides?.[0]?.h ?? r.json.source?.title ?? 'Untitled' })));
+  }
+  return out;
+}
+
 export async function listSubmissions(db: Db, limit = 100) {
   const rows = await db.select().from(submissions).orderBy(desc(submissions.createdAt), desc(submissions.id)).limit(limit);
+  const found = await storiesForSubmissions(db, rows);
   return rows.map((r) => ({
     id: r.id,
     url: r.normalizedUrl ?? r.rawUrl,
@@ -227,5 +280,6 @@ export async function listSubmissions(db: Db, limit = 100) {
     reason: r.reason,
     commitSha: r.commitSha,
     createdAt: r.createdAt.toISOString(),
+    stories: found.get(r.id) ?? [],
   }));
 }

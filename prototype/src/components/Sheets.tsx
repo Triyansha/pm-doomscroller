@@ -18,6 +18,7 @@ import {
   Trash,
   Coins,
   UsersThree,
+  BookOpenText,
 } from '@phosphor-icons/react';
 import { useDialog } from '../dialog';
 import { parsePdf } from '../pdf';
@@ -374,6 +375,7 @@ export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; on
     }
   };
   const [tab, setTab] = useState<'link' | 'pdf'>('link');
+  const [open, setOpen] = useState<string | null>(null);
   const [v, setV] = useState('');
   const [last, setLast] = useState<Note | null>(null);
   const [picked, setPicked] = useState<Awaited<ReturnType<typeof parsePdf>> | null>(null);
@@ -474,17 +476,44 @@ export function SubmitSheet({ onClose, onOpenStory }: { knownUrls?: string[]; on
                   <time>{new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</time>
                 </li>
               ))}
-              {(log ?? []).map((x) => (
-                <li key={x.id}>
-                  <span className={`log-st st-${x.status}`}>{x.status}</span>
-                  <span className="log-url">
-                    {x.url}
-                    {x.reason ? <span className="muted"> {x.reason}</span> : null}
-                    {x.commitSha ? <code className="muted"> {x.commitSha.slice(0, 7)}</code> : null}
-                  </span>
-                  <time>{new Date(x.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</time>
-                </li>
-              ))}
+              {(log ?? []).map((x) => {
+                const n = x.stories?.length ?? 0;
+                const shown = open === x.id;
+                return (
+                  <li key={x.id}>
+                    <span className={`log-st st-${x.status}`}>{x.status}</span>
+                    <span className="log-url">
+                      {x.url}
+                      {x.reason ? <span className="muted"> {x.reason}</span> : null}
+                      {x.commitSha ? <code className="muted"> {x.commitSha.slice(0, 7)}</code> : null}
+                    </span>
+                    <time>{new Date(x.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</time>
+                    {n ? (
+                      <button
+                        className={`log-stories${shown ? ' on' : ''}`}
+                        aria-expanded={shown}
+                        aria-label={`${shown ? 'Hide' : 'Show'} ${n} ${n === 1 ? 'story' : 'stories'} from this link`}
+                        onClick={() => setOpen(shown ? null : x.id)}
+                      >
+                        <BookOpenText size={16} aria-hidden="true" /> {n}
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+                    {shown && (
+                      <ul className="rows log-rows">
+                        {x.stories!.map((st) => (
+                          <li key={st.id}>
+                            <button className="story-row" onClick={() => onOpenStory(st.id)}>
+                              <span className="row-title">{st.title}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </>

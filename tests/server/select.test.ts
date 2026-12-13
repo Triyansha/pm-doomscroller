@@ -90,10 +90,11 @@ describe('selectItems', () => {
     const [r] = await db.select().from(runs).where(eq(runs.id, ctx.runId));
     expect(r!.log).toMatch(/submissions exceed/);
   });
-  it('a submission under 10 gets no special treatment', async () => {
-    const s = await add(8, { sub: true });
-    const a = await add(12);
-    expect(await selectItems(ctx, dec(3))).toEqual([a, s]); // ranked by score like any item, not forced first
+  it('a submission always makes the cut, however low it scores', async () => {
+    const s = await add(3, { sub: true });
+    const a = await add(14); const b = await add(13); const c = await add(12);
+    expect(await selectItems(ctx, dec(3))).toEqual([s, a, b]); // forced first, over higher feed items
+    expect(await status(c)).toBe('triaged');
   });
   it('thin competency gets +2, once, and not for recently covered ones', async () => {
     await publish(['strategy'], 10);

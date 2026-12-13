@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { items, sources, submissions } from '../../server/db/schema';
+import { items, sources, stories, submissions } from '../../server/db/schema';
 import type { Db } from '../../server/db/client';
-import { submitUrl } from '../../server/submit';
+import { listSubmissions, submitUrl } from '../../server/submit';
+import VALID from '../fixtures/stories/valid.json';
 import { makeSubmit } from '../../server/routes/submit';
 import { makeSubmissions } from '../../server/routes/submissions';
 import type { LookupFn } from '../../server/http';
 import { fetchFeeds } from '../../server/pipeline/fetch';
-import { SUBMISSION_MIN } from '../../server/pipeline/select';
 import { startRun, makeRunCtx } from '../../server/run';
 import { ownerCookieValue, OWNER_COOKIE } from '../../server/auth';
 import { makeTestDb } from '../helpers/db';
@@ -208,7 +208,6 @@ describe('submitUrl', () => {
     expect(sub!.itemId).toBeTruthy();
     const [it] = await db.select().from(items).where(eq(items.id, sub!.itemId!));
     expect(it).toMatchObject({ normalizedUrl: 'https://blog.example.com/post-1', origin: 'user' });
-    expect(SUBMISSION_MIN).toBe(10); // select.ts keeps any submission item scoring >= 10
   });
 });
 
@@ -238,5 +237,42 @@ describe('api/submit and api/submissions', () => {
     const list = (await (await GET(authed('http://x/api/submissions'))).json()) as { submissions: { status: string; commitSha: string | null; reason: string | null }[] };
     expect(list.submissions.map((s) => s.status)).toEqual(['duplicate', 'queued']);
     expect(list.submissions[0]).toHaveProperty('commitSha', null);
+  });
+});
+
+describe('stories from an added link', () => {
+  const src = async (slug: string, feedUrl: string | null = null) =>
+    (await db.insert(sources).values({ slug, name: slug, kind: 'publication', origin: 'user', feedUrl, homepageUrl: null } as never).returning({ id: sources.id }))[0]!.id;
+  const item = async (sourceId: string, url: string, dupOf: string | null = null) =>
+    (await db.insert(items).values({ sourceId, url, normalizedUrl: url, title: url, origin: 'user', kind: 'article', dupOf } as never).returning({ id: items.id }))[0]!.id;
+  const story = async (itemId: string, id: string, status = 'published') =>
+    db.insert(stories).values({ itemId, status, publishedAt: NOW, json: { ...structuredClone(VALID), id } as never });
+
+  it('lists the published stories each link led to: article, duplicate of a stored article, publication, and a repeat paste', async () => {
+    const pub = await src('user-acme', 'https://acme.example.com/feed.xml');
+    const other = await src('user-other');
+    const a1 = await item(other, 'https://other.example.com/a');
+    const orig = await item(other, 'https://other.example.com/orig');
+    const copy = await item(other, 'https://other.example.com/copy', orig);
+    const p1 = await item(pub, 'https://acme.example.com/1');
+    await story(a1, 'story-a');
+    await story(orig, 'story-orig');
+    await story(p1, 'story-pub');
+    await story(p1, 'story-draft', 'draft');
+    await db.insert(submissions).values([
+      { rawUrl: 'https://other.example.com/a', normalizedUrl: 'https://other.example.com/a', kind: 'article', status: 'ingested', itemId: a1 },
+      { rawUrl: 'https://other.example.com/copy', normalizedUrl: 'https://other.example.com/copy', kind: 'article', status: 'ingested', itemId: copy },
+      { rawUrl: 'https://acme.example.com/feed.xml', normalizedUrl: 'https://acme.example.com/feed.xml', kind: 'publication', status: 'ingested', sourceId: pub },
+      { rawUrl: 'https://acme.example.com/feed.xml?x', normalizedUrl: 'https://acme.example.com/feed.xml', kind: 'publication', status: 'duplicate' },
+      { rawUrl: 'https://new.example.com/q', normalizedUrl: 'https://new.example.com/q', kind: 'article', status: 'queued' },
+    ] as never);
+    const rows = await listSubmissions(db);
+    const by = (raw: string) => rows.find((r) => r.rawUrl === raw)!.stories.map((s) => s.id);
+    expect(by('https://other.example.com/a')).toEqual(['story-a']);
+    expect(by('https://other.example.com/copy')).toEqual(['story-orig']);
+    expect(by('https://acme.example.com/feed.xml')).toEqual(['story-pub']);
+    expect(by('https://acme.example.com/feed.xml?x')).toEqual(['story-pub']);
+    expect(by('https://new.example.com/q')).toEqual([]);
+    expect(rows.find((r) => r.rawUrl === 'https://other.example.com/a')!.stories[0]!.title).toBe(VALID.slides[0]!.h);
   });
 });

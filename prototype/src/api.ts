@@ -209,7 +209,8 @@ export async function sendPdf(d: { hash: string; name: string; pdfDate?: string;
 }
 
 export interface SubmitResult { status: 'queued' | 'duplicate' | 'invalid' | 'rejected' | 'ingested'; reason: string; id: string }
-export interface SubmissionRow { id: string; url: string | null; kind: string; status: SubmitResult['status']; reason: string | null; commitSha: string | null; createdAt: string }
+/** `stories`: the published stories this link led to (newest first), for the log's stories button. */
+export interface SubmissionRow { id: string; url: string | null; kind: string; status: SubmitResult['status']; reason: string | null; commitSha: string | null; createdAt: string; stories?: { id: string; title: string }[] }
 
 /**
  * What to do when POST /api/submit throws. Only a network failure (fetch rejects with a TypeError,

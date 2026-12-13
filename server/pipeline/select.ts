@@ -4,8 +4,8 @@
 //  1. Only `status = 'triaged'` items with a valid triage are eligible.
 //  2. Score = rubric total (sum of six scores), +2 once when ANY of the item's competencies has no
 //     published story in the last 30 days (Aced coverage loop). Not +2 per thin competency.
-//  3. User submissions (an item referenced by `submissions.item_id`) scoring >= 10 (raw total) always
-//     make the cut and go first. They count toward `decision.stories` but are never displaced by a
+//  3. User submissions (an item referenced by `submissions.item_id`) always make the cut, whatever
+//     they score (owner rule 2026-12-13: every link the owner adds is ingested), and go first. They count toward `decision.stories` but are never displaced by a
 //     feed item, and they bypass the subject cap (while still using up slots for feed items). If they
 //     alone exceed `decision.stories`, all are taken and the overflow is logged.
 //  4. The rest by score, at most MAX_PER_SUBJECT per subject; an item uses one slot per subject it covers.
@@ -22,7 +22,6 @@ import { StoredTriageSchema, totalScore, type StoredTriage } from './triage.js';
 export const MAX_PER_SUBJECT = 2;
 export const THIN_BOOST = 2;
 export const THIN_WINDOW_DAYS = 30;
-export const SUBMISSION_MIN = 10;
 
 type Cand = { id: string; total: number; score: number; subjects: string[]; submission: boolean; at: number };
 
@@ -69,7 +68,7 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision, opts: {
   const take = (c: Cand) => c.subjects.forEach((s) => used.set(s, (used.get(s) ?? 0) + 1));
   const picked: Cand[] = [];
 
-  const must = cands.filter((c) => c.submission && c.total >= SUBMISSION_MIN);
+  const must = cands.filter((c) => c.submission);
   if (must.length > decision.stories) {
     await ctx.log(`select: submissions exceed budget (${must.length} > ${decision.stories}); taking all submissions, no feed items`);
   }

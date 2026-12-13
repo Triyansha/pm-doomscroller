@@ -1,0 +1,468 @@
+{
+  "slug": "scale-ai",
+  "name": "Scale AI",
+  "mono": "Sc",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Meta holds a large minority stake.",
+  "explainer": "Scale AI sells the human-labelled data and evaluations that AI labs use to train models. It now also builds AI applications for enterprises and the US government. Revenue is not published. A PM should study how an investor deal can break a neutral-supplier position, and how a vendor reinvents itself afterwards.",
+  "how": "Quotes custom prices for data work, software platforms and government contracts, and is steering growth from data toward applications.",
+  "mix": {
+    "title": "What it sells",
+    "sub": "private, no revenue split published",
+    "note": "Scale does not publish revenue by line. Prices are quotes, so rows show how each line charges, not a share."
+  },
+  "rows": [
+    {
+      "id": "data-engine",
+      "name": "Data Engine",
+      "mono": "DE",
+      "price": {
+        "amount": "Custom quote",
+        "unit": "annual, volume-based rates"
+      },
+      "text": "Human and expert labelling, curation and evaluation data for AI labs and enterprises. The original business.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per task, quoted by volume and complexity"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "scale-ai-meta-stake"
+      ],
+      "src": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "genai-platform",
+      "name": "GenAI Platform",
+      "mono": "GP",
+      "price": {
+        "amount": "Up to $1M",
+        "unit": "per dimension, AWS Marketplace ceiling"
+      },
+      "text": "Software to build, test and deploy generative AI applications on a company's own data.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Platform license, negotiated down from list"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "donovan",
+      "name": "Donovan",
+      "mono": "Dn",
+      "price": {
+        "amount": "$1M",
+        "unit": "per month, up to 250 users"
+      },
+      "text": "AI agent software for government and defense mission work, with audit trails and a human in the loop.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "License per account; AWS Marketplace ceiling"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "public-sector",
+      "name": "Government contracts",
+      "mono": "Gv",
+      "price": {
+        "amount": "Up to $500M",
+        "unit": "ceiling, Pentagon CDAO agreement"
+      },
+      "text": "Pentagon and other agency work bought through contract vehicles. Includes AI deployment and data services.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Task orders under a ceiling"
+        },
+        {
+          "k": "Latest",
+          "v": "CDAO ceiling raised from $100M to $500M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "self-serve",
+      "name": "Self-serve Data Engine",
+      "mono": "Rp",
+      "price": {
+        "amount": "Pay as you go",
+        "unit": "by card, with free labelling units"
+      },
+      "text": "Card-paid labelling for small teams, formerly Rapid. Retired with the public pricing page.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per task"
+        },
+        {
+          "k": "Stage",
+          "v": "Sunsetting"
+        }
+      ],
+      "state": {
+        "kind": "shut",
+        "label": "Retired Oct 2026"
+      },
+      "storyIds": [],
+      "src": [
+        3
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Pricing",
+    "sub": "sales-led, no public price list",
+    "columns": [
+      "Product",
+      "Price",
+      "Unit"
+    ],
+    "rows": [
+      [
+        "Data Engine",
+        "Custom",
+        "Annual, volume-based"
+      ],
+      [
+        "GenAI Platform",
+        "Up to $1M",
+        "Per dimension, marketplace ceiling"
+      ],
+      [
+        "Donovan",
+        "$1M",
+        "Per month, up to 250 users"
+      ],
+      [
+        "Self-serve Data Engine",
+        "Retired",
+        "Was pay as you go"
+      ]
+    ],
+    "note": "Marketplace figures are ceilings that private offers negotiate down. Pricing page was redirected to a sales form in Oct 2026.",
+    "src": [
+      3
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$2B",
+        "note": "2025 revenue, up from ~$870M in 2024",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0,
+          7
+        ]
+      },
+      {
+        "value": "$29B+",
+        "note": "Valuation at Meta's June 2025 investment",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Customer count",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "estimates, no audited figures",
+      "chart": {
+        "title": "Revenue, $M",
+        "sub": "annual, estimates",
+        "label": "Revenue was about $870M in 2024 and about $2B in 2025, per Sacra and Bloomberg reports.",
+        "points": [
+          {
+            "date": "2024-12",
+            "value": 870,
+            "label": "2024",
+            "tag": "estimate",
+            "by": "Bloomberg",
+            "src": [
+              7
+            ]
+          },
+          {
+            "date": "2025-12",
+            "value": 2000,
+            "label": "2025",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "Meta deal, June 2025",
+          "stats": [
+            {
+              "value": "$14.3B",
+              "note": "Meta paid for a 49% non-voting stake",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "$25B",
+              "note": "Tender offer valuation discussed before the deal",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Who pays",
+          "sub": "Customer types",
+          "stats": [
+            {
+              "value": "$200M–$300M",
+              "note": "Applications revenue by Sept 2025, per interim CEO",
+              "tag": "company",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "2x",
+              "note": "International public-sector revenue growth in 2025",
+              "tag": "company",
+              "src": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest news to Dec 2026",
+    "items": [
+      {
+        "kind": "bet",
+        "text": "Scale said its applications business is on track to overtake its data business within 18 months, and hired ex-Google Cloud COO Francis deSouza as CEO.",
+        "src": [
+          1,
+          6
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "The Pentagon's CDAO raised its enterprise agreement with Scale from $100M to $500M in potential value.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "The public pricing page began redirecting to a sales form on 6 Oct 2026, ending card-paid self-serve labelling.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "After Meta took a 49% non-voting stake for $14.3B in June 2025, large customers reportedly pulled back from Scale.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Applications",
+        "feeds": [
+          "GenAI Platform",
+          "Donovan"
+        ],
+        "how": "Software products meant to overtake the data business.",
+        "items": [
+          {
+            "name": "Scale Post-Training",
+            "what": "Tunes open-weight models for enterprises, with NVIDIA.",
+            "earn": "Custom quotes",
+            "mono": "PT",
+            "src": []
+          },
+          {
+            "name": "Agentic apps",
+            "what": "AI workflows built for enterprise and government customers.",
+            "earn": "Platform license",
+            "mono": "Ag",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Evals and research",
+        "feeds": [
+          "Data Engine"
+        ],
+        "how": "Public evals build trust for the paid data work.",
+        "items": [
+          {
+            "name": "SEAL leaderboards",
+            "what": "Public rankings of frontier models, now under Scale Labs.",
+            "earn": "No direct revenue",
+            "mono": "SE",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Defense buying",
+        "feeds": [
+          "Government contracts"
+        ],
+        "how": "Contract vehicles that let agencies buy without a new bid.",
+        "items": [
+          {
+            "name": "Pentagon CDAO agreement",
+            "what": "Enterprise agreement usable by Department of War components.",
+            "earn": "Task orders, up to $500M",
+            "mono": "DoW",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "GSA schedule via Carahsoft",
+            "what": "Pre-negotiated federal pricing, unpublished.",
+            "earn": "Contract sales",
+            "mono": "GSA",
+            "src": [
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, none yet reported separately",
+    "items": [
+      {
+        "id": "post-training",
+        "name": "Scale Post-Training",
+        "mono": "PT",
+        "stage": "early",
+        "text": "Tailors open-weight models, such as NVIDIA Nemotron, for enterprise customers.",
+        "why": "Revenue is not split out, and it sells to enterprises, not labs.",
+        "charges": "Custom quote",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "seal-evals",
+        "name": "SEAL evals",
+        "mono": "SE",
+        "stage": "brand asset",
+        "text": "Public model leaderboards and research under Scale Labs.",
+        "why": "It earns no revenue itself and may clash with selling post-training.",
+        "charges": "Free",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From Sacra, Bloomberg, Axios and Scale's own posts, to Dec 2026. Scale publishes no financials. Revenue and valuation are estimates. Next refresh on new funding or contract news.",
+  "sources": [
+    {
+      "title": "Sacra, Scale AI revenue, valuation & funding",
+      "url": "https://sacra.com/c/scale-ai/"
+    },
+    {
+      "title": "Axios, Scale AI taps former Google Cloud executive as new CEO (Jul 30, 2026)",
+      "url": "https://www.axios.com/2026/07/30/scale-ai-google-cloud-coo-francis-desouza"
+    },
+    {
+      "title": "Scale AI blog, Pentagon CDAO agreement expanded to $500 million (May 2026)",
+      "url": "https://scale.com/blog/scale-ai-pentagon-cdao-500-million-agreement"
+    },
+    {
+      "title": "Flexprice, Scale AI pricing index (Oct 2026)",
+      "url": "https://flexprice.io/pricing-index/scale-ai"
+    },
+    {
+      "title": "CustomGPT, What does Scale AI do?",
+      "url": "https://customgpt.ai/what-does-scale-ai-do/"
+    },
+    {
+      "title": "Scale AI about page",
+      "url": "https://scale.com/about"
+    },
+    {
+      "title": "The Next Web, Scale AI hired a cloud salesman as CEO (Jul 2026)",
+      "url": "https://thenextweb.com/news/scale-ai-francis-desouza-ceo-enterprise-pivot"
+    },
+    {
+      "title": "Investing.com, Scale AI aims to boost sales to $2 billion in 2025, citing Bloomberg",
+      "url": "https://ca.investing.com/news/company-news/scale-ai-aims-to-boost-sales-to-2-billion-in-2025--bloomberg-93CH-3937070"
+    }
+  ]
+}

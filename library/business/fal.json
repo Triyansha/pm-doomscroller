@@ -1,0 +1,343 @@
+{
+  "slug": "fal",
+  "name": "fal",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private, no revenue split published",
+  "explainer": "fal hosts image, video and audio AI models behind one API, and bills developers per output. Apps and enterprises buy it instead of running their own GPUs. Sacra estimates annualized revenue of ~$800M, from ~$25M two years earlier. For a PM, it is the build-or-buy case for AI media features.",
+  "how": "Rents out GPU inference for generative media models, priced per image, per second of video or per GPU hour.",
+  "mix": {
+    "title": "What fal sells",
+    "sub": "how each product charges",
+    "note": "fal does not report revenue by line. Rows show how each product charges, not its share."
+  },
+  "rows": [
+    {
+      "id": "image-apis",
+      "name": "Image model APIs",
+      "mono": "Im",
+      "price": {
+        "amount": "~$0.02 to $0.05",
+        "unit": "per image"
+      },
+      "text": "Hosted image models such as FLUX, called through one API.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per output, by model and resolution"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3
+      ]
+    },
+    {
+      "id": "video-apis",
+      "name": "Video model APIs",
+      "mono": "Vi",
+      "price": {
+        "amount": "~$0.05 to $0.40",
+        "unit": "per second of video"
+      },
+      "text": "Hosted video models from several labs, billed by the second generated.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per second of output, by model"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3
+      ]
+    },
+    {
+      "id": "serverless-gpus",
+      "name": "Serverless GPUs",
+      "mono": "GPU",
+      "price": {
+        "amount": "~$0.99 to $1.89",
+        "unit": "per GPU hour"
+      },
+      "text": "Customers deploy their own models on fal's GPUs.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "GPU-seconds by hardware tier"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise contracts",
+      "mono": "En",
+      "price": {
+        "amount": "Not published",
+        "unit": "custom terms"
+      },
+      "text": "Large customers such as Adobe, Canva and Shopify, per Sacra.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated, not published"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "How fal charges",
+    "sub": "pay per use, no subscription",
+    "columns": [
+      "Product",
+      "Unit",
+      "Typical range"
+    ],
+    "rows": [
+      [
+        "Image models",
+        "per image",
+        "~$0.02 to $0.05"
+      ],
+      [
+        "Video models",
+        "per second",
+        "~$0.05 to $0.40"
+      ],
+      [
+        "Serverless GPUs",
+        "per GPU hour",
+        "~$0.99 to $1.89"
+      ]
+    ],
+    "note": "Third-party summary of list prices. Check fal.ai/pricing for current rates.",
+    "src": [
+      3
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$800M annualized",
+        "note": "Revenue run rate, Sep 2026. fal has not published revenue.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "$16B",
+        "note": "Valuation after the $1.3B Series F, Nov 2026.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Paying customers.",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "revenue and funding",
+      "chart": {
+        "title": "Annualized revenue",
+        "sub": "$M, Sacra estimates",
+        "label": "Annualized revenue estimated at $25M end 2024, $285M end 2025, $400M Feb 2026 and $800M Sep 2026.",
+        "points": [
+          {
+            "date": "2024-12",
+            "value": 25,
+            "label": "$25M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2025-12",
+            "value": 285,
+            "label": "$285M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-02",
+            "value": 400,
+            "label": "$400M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 800,
+            "label": "$800M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "rounds, newest first",
+          "stats": [
+            {
+              "value": "$1.65B",
+              "note": "Series E ($350M at $8B, Sequoia) and Series F ($1.3B at $16B, Bessemer), announced Nov 2026.",
+              "tag": "company",
+              "src": [
+                1,
+                0
+              ]
+            },
+            {
+              "value": "$140M",
+              "note": "Series D led by Sequoia at $4.5B, Dec 2025.",
+              "tag": "company",
+              "src": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "private company, no quarterly report",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "fal announced a $1.3B Series F at $16B, double the $8B of April, alongside a Series E: $1.65B across both rounds.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Sacra estimates annualized revenue reached $800M in Sep 2026, from ~$285M at the end of 2025.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Dec 2025: $140M Series D led by Sequoia at $4.5B, about three times the July 2025 valuation.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Platform and models",
+        "feeds": [
+          "Image model APIs",
+          "Video model APIs"
+        ],
+        "how": "fal's own work on top of partner models. Paid through the same per-output prices.",
+        "items": [
+          {
+            "name": "fal Research models",
+            "what": "Partner models post-trained for speed and quality.",
+            "earn": "Per output, like other APIs",
+            "mono": "Rs",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Startup funding",
+        "feeds": [
+          "Enterprise contracts"
+        ],
+        "how": "Seeds demand among new customers.",
+        "items": [
+          {
+            "name": "Generative Media Fund",
+            "what": "Fund for startups building in generative media.",
+            "earn": "Future customers",
+            "mono": "GF",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "fal-research",
+        "name": "fal Research models",
+        "mono": "Rs",
+        "stage": "early",
+        "text": "fal post-trains partner models and sells them next to the originals.",
+        "why": "Revenue is not split out, and it puts fal against some of its model suppliers.",
+        "charges": "Per output",
+        "storyIds": [],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From Sacra estimates, press on the Series D and Series E/F, and a third-party pricing summary. fal has not published revenue. Next refresh after new funding or pricing news.",
+  "sources": [
+    {
+      "title": "Sacra, Fal.ai revenue, valuation & funding (2026)",
+      "url": "https://sacra.com/c/fal-ai/"
+    },
+    {
+      "title": "TLDR, Fal doubles to $16B after $1.3B round (Nov 2026)",
+      "url": "https://tldr.tech/story/55fcf5d4-0057-405a-9ad6-fcc9c9a6b7bd"
+    },
+    {
+      "title": "TechCrunch, Fal nabs $140M led by Sequoia at $4.5B (Dec 9, 2025)",
+      "url": "https://techcrunch.com/2025/12/09/fal-nabs-140m-in-fresh-funding-led-by-sequoia-tripling-valuation-to-4-5b/"
+    },
+    {
+      "title": "Wireflow, Fal AI pricing: cost per image, per video second (2026)",
+      "url": "https://www.wireflow.ai/fal-ai-pricing"
+    }
+  ]
+}

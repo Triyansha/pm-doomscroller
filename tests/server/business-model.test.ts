@@ -163,4 +163,24 @@ describe('generateBusinessModels', () => {
     expect(sum.written).toEqual(['exa']);
     expect(await db.select().from(costLedger)).toHaveLength(2);
   });
+
+  it('a second fix round repairs what the first one left, and tells the model to drop a figure it cannot source', async () => {
+    const { buildFixRequest, checkModel, unstring } = await import('../../tools/business-model');
+    const md = (slug: string) => readFileSync(join(root, 'library/companies', `${slug}.md`), 'utf8');
+    const req = buildBusinessRequest({ slug: 'exa', name: 'Exa', companyMd: md('exa'), stories: await publishedStories(db, 'exa'), example: JSON.stringify(amazon), today: '2026-12-12' });
+    const bad1 = structuredClone(exa);
+    bad1.rows[0].src = [];
+    const bad2 = structuredClone(exa);
+    bad2.rows[1].src = [];
+    const reason = (m: unknown) => (checkModel(m, 'exa', new Set()) as { reason: string }).reason;
+    const fix1 = buildFixRequest(req, unstring(bad1), reason(bad1));
+    expect(fix1.user).toContain('rewrite the text without the number');
+    expect(fix1.user).toContain('Never invent a source');
+    const fix2 = buildFixRequest(req, unstring(bad2), reason(bad2)).user;
+    const llm = fakeLlm({ [req.user]: result(bad1), [fix1.user]: result(bad2), [fix2]: result(exa) });
+    const sum = await generateBusinessModels(deps(llm), { dryRun: false, maxUsd: 100, slugs: ['exa'], today: '2026-12-12' });
+    expect(sum.written).toEqual(['exa']);
+    expect(llm.calls.filter((c) => c.effort === 'low')).toHaveLength(2);
+    expect(await db.select().from(costLedger)).toHaveLength(3);
+  });
 });

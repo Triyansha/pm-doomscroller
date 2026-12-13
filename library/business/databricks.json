@@ -1,0 +1,170 @@
+{
+  "slug": "databricks",
+  "name": "Databricks",
+  "mono": "Db",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Figures not verified this refresh.",
+  "explainer": "Databricks sells a data and AI platform to large companies: warehouse, pipelines, Postgres database and AI agents on one governed copy of data. It bills by usage, so more agents means more revenue. It is private, yet reports run-rate like a listed firm. A PM should study how it turns acquisitions into priced product lines.",
+  "how": "Charges by the unit of compute used, across a platform that now spans analytics, databases and AI agents.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "private, no reported revenue split",
+    "note": "Databricks does not publish revenue by product. Rows list priced products, not shares."
+  },
+  "rows": [
+    {
+      "id": "data-engineering",
+      "name": "Data engineering and lakehouse",
+      "mono": "DE",
+      "price": {
+        "amount": "Usage-based",
+        "unit": "per DBU, by SKU"
+      },
+      "text": "Pipelines, jobs and the core lakehouse compute that started the business.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Compute units, plus cloud costs"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "databricks-sql",
+      "name": "Databricks SQL",
+      "mono": "SQL",
+      "price": {
+        "amount": "Usage-based",
+        "unit": "per DBU, by SKU"
+      },
+      "text": "Data warehouse for analysts and BI tools, run on the same data.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Compute units"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "ai-agents",
+      "name": "Mosaic AI and agents",
+      "mono": "AI",
+      "price": {
+        "amount": "Usage-based",
+        "unit": "per DBU or per token"
+      },
+      "text": "Model training, serving and agent tools built on customer data.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Compute and model usage"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "not published",
+        "note": "Revenue or run-rate not confirmed in this refresh.",
+        "src": []
+      },
+      {
+        "value": "not published",
+        "note": "Valuation not confirmed in this refresh.",
+        "src": []
+      },
+      {
+        "value": "not published",
+        "note": "Customer count not confirmed in this refresh.",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest update, figures omitted",
+    "items": [
+      {
+        "kind": "new",
+        "text": "Databricks keeps widening the platform from analytics into databases and AI agents, all billed by usage.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Platform add-ons",
+        "feeds": [
+          "Data engineering and lakehouse",
+          "Databricks SQL"
+        ],
+        "how": "Governance and data tools that keep workloads on the platform.",
+        "items": [
+          {
+            "name": "Unity Catalog",
+            "what": "Governance layer for data and AI assets.",
+            "earn": "Drives usage",
+            "mono": "UC",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside AI",
+    "items": [
+      {
+        "id": "agents",
+        "name": "AI agents",
+        "mono": "Ag",
+        "stage": "early revenue",
+        "text": "Tools to build agents that act on company data.",
+        "why": "Revenue is not split out from the wider platform.",
+        "charges": "Usage-based",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "asOf": "From Databricks' public pricing page. Private company; no figures verified. Next refresh after new disclosures.",
+  "sources": [
+    {
+      "title": "Databricks, pricing page",
+      "url": "https://www.databricks.com/product/pricing"
+    }
+  ]
+}

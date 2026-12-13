@@ -1,0 +1,553 @@
+{
+  "slug": "stripe",
+  "name": "Stripe",
+  "logo": "si:stripe",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private, so no revenue split is published",
+  "explainer": "Stripe sells payments software to businesses, from startups to large platforms. It takes a small fee on each payment, then adds billing, fraud, payouts and banking tools on top. It moved ~$1.9T in 2025. A PM should study how it turns a simple per-payment fee into a stack, now reaching into stablecoins and AI agents.",
+  "how": "Takes a percentage of each payment, then sells billing, fraud, payout and money tools that raise the take per customer.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "list prices, not revenue shares",
+    "note": "Stripe does not disclose revenue or a line-by-line split. Rows show prices, not shares."
+  },
+  "rows": [
+    {
+      "id": "payments",
+      "name": "Payments",
+      "mono": "Pay",
+      "price": {
+        "amount": "2.9% + 30¢",
+        "unit": "per domestic online card charge"
+      },
+      "text": "Accepting cards, wallets and bank debits online and in person. The core of the business.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Flat blended rate per charge, no setup or monthly fee"
+        },
+        {
+          "k": "Extras",
+          "v": "+1.5% international cards, +1% currency conversion"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "stripe-agentic-commerce-protocol",
+        "stripe-mpp-protocol",
+        "stripe-sessions-2026-ai-economy"
+      ],
+      "src": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "mono": "Tm",
+      "price": {
+        "amount": "2.7% + 5¢",
+        "unit": "per in-person card payment"
+      },
+      "text": "Card readers and in-person payments for shops and platforms.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-transaction rate, plus reader hardware"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3
+      ]
+    },
+    {
+      "id": "billing",
+      "name": "Billing and Metronome",
+      "mono": "Bi",
+      "price": {
+        "amount": "0.7%",
+        "unit": "of billed volume, Billing add-on"
+      },
+      "text": "Subscriptions, invoicing and usage-based billing for AI and software companies.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Share of volume run through Billing"
+        },
+        {
+          "k": "Scale",
+          "v": "Revenue suite on track for ~$1B annual run rate in 2026",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "stripe-metronome",
+        "stripe-saas-ai-trends",
+        "openrouter-token-economy"
+      ],
+      "src": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "connect",
+      "name": "Connect and payouts",
+      "mono": "Co",
+      "price": {
+        "amount": "Not published",
+        "unit": "quoted on the pricing page by use"
+      },
+      "text": "Payments and payouts for marketplaces and platforms that pay other businesses.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-account and per-payout fees"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "stripe-global-payouts-dogfood"
+      ],
+      "src": [
+        3
+      ]
+    },
+    {
+      "id": "stablecoins",
+      "name": "Bridge and stablecoins",
+      "mono": "Br",
+      "price": {
+        "amount": "Not published",
+        "unit": "fees negotiated per customer"
+      },
+      "text": "Stablecoin accounts, cards and payments through Bridge, Privy wallets and the Tempo chain.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Volume-based fees, negotiated"
+        },
+        {
+          "k": "2025",
+          "v": "Bridge volume more than quadrupled",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "stripe-stablecoin-cards",
+        "stripe-mpp-protocol"
+      ],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "treasury",
+      "name": "Treasury, Issuing and Radar",
+      "mono": "Tr",
+      "price": {
+        "amount": "Not published",
+        "unit": "per-use and per-card fees"
+      },
+      "text": "Banking-as-a-service, card issuing and fraud tools sold alongside payments.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-use fees, bundled with payments"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "stripe-treasury-agents"
+      ],
+      "src": [
+        3
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Headline prices",
+    "sub": "US, pay as you go",
+    "columns": [
+      "Product",
+      "Rate"
+    ],
+    "rows": [
+      [
+        "Online card payment",
+        "2.9% + 30¢"
+      ],
+      [
+        "In-person Terminal",
+        "2.7% + 5¢"
+      ],
+      [
+        "ACH direct debit",
+        "0.8%, max $5"
+      ],
+      [
+        "Billing add-on",
+        "0.7% of volume"
+      ],
+      [
+        "International cards",
+        "+1.5%"
+      ],
+      [
+        "Currency conversion",
+        "+1%"
+      ]
+    ],
+    "note": "Enterprise rates are negotiated. Figures from a third-party fee guide, not Stripe's pricing page.",
+    "src": [
+      3
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$6.8B",
+        "note": "2025 revenue as reported by The Information; gross or net basis not confirmed",
+        "tag": "estimate",
+        "by": "The Information via Chargeflow",
+        "src": [
+          4
+        ]
+      },
+      {
+        "value": "$159B",
+        "note": "Valuation in the Feb 2026 employee tender offer, up from $107B",
+        "tag": "company",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "value": ">5M",
+        "note": "Customers, direct or through platforms",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      }
+    ],
+    "full": {
+      "sub": "what Stripe has said",
+      "groups": [
+        {
+          "title": "Volume and profit",
+          "sub": "from the 2025 annual letter",
+          "stats": [
+            {
+              "value": "$1.9T",
+              "note": "Total payment volume in 2025, up 34%",
+              "tag": "company",
+              "src": [
+                0,
+                1
+              ]
+            },
+            {
+              "value": "Profitable",
+              "note": "Stripe calls itself robustly profitable but gives no figure",
+              "tag": "company",
+              "src": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in the latest annual letter",
+    "sub": "Stripe publishes yearly, not quarterly. Letter dated Feb 24, 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Total volume rose 34% to $1.9T in 2025, and Stripe added more new businesses than ever, 57% of them outside the US.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "A tender offer valued Stripe at $159B, up from $107B a year earlier, with the company also buying back shares.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Bridge stablecoin volume more than quadrupled in 2025.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Metronome joined the Revenue suite, which is on track for a ~$1B annual run rate this year.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "Stripe unveiled Tempo, a payments blockchain incubated with Paradigm, with Visa, Nubank and Shopify testing it.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at Stripe",
+      "label": "Payments volume feeds Billing, Connect and the money tools. Stablecoin rails and agent protocols feed back into Payments.",
+      "caption": "Payments is the base. Other lines add a fee to volume Stripe already handles. New rails aim to keep agent and stablecoin payments on Stripe.",
+      "nodes": [
+        {
+          "id": "pay",
+          "label": "Payments",
+          "sub": "core fee per charge",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "bill",
+          "label": "Billing",
+          "sub": "adds ~0.7%",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "conn",
+          "label": "Connect",
+          "sub": "platform payouts",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "stable",
+          "label": "Stablecoins",
+          "sub": "Bridge, Tempo",
+          "col": 2,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "pay",
+          "to": "bill"
+        },
+        {
+          "from": "pay",
+          "to": "conn"
+        },
+        {
+          "from": "conn",
+          "to": "stable",
+          "label": "payouts",
+          "faint": true
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Revenue tools",
+        "feeds": [
+          "Billing and Metronome"
+        ],
+        "how": "Charge customers on subscriptions or usage. Paid as a share of billed volume.",
+        "items": [
+          {
+            "name": "Stripe Billing",
+            "what": "Subscriptions and invoices.",
+            "earn": "~0.7% of volume",
+            "mono": "Bi",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Metronome",
+            "what": "Usage-based billing for AI companies, acquired Jan 2026.",
+            "earn": "Not published",
+            "mono": "Me",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Stablecoin stack",
+        "feeds": [
+          "Bridge and stablecoins"
+        ],
+        "how": "Rails and wallets for moving money as stablecoins.",
+        "items": [
+          {
+            "name": "Bridge",
+            "what": "Stablecoin orchestration and cards.",
+            "earn": "Volume fees",
+            "mono": "Br",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Privy",
+            "what": "Crypto wallets for apps.",
+            "earn": "Not published",
+            "mono": "Pv",
+            "src": []
+          },
+          {
+            "name": "Tempo",
+            "what": "Payments blockchain, incubated with Paradigm.",
+            "earn": "Not published",
+            "mono": "Tp",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Agent payments",
+        "feeds": [
+          "Payments",
+          "Treasury, Issuing and Radar"
+        ],
+        "how": "Open protocols and tools so AI agents can pay and hold money through Stripe.",
+        "items": [
+          {
+            "name": "Agentic Commerce Protocol",
+            "what": "Open checkout standard built with OpenAI.",
+            "earn": "Payment fees",
+            "mono": "ACP",
+            "src": []
+          },
+          {
+            "name": "Machine Payments Protocol",
+            "what": "Agent-to-agent payments, built with Tempo.",
+            "earn": "Payment fees",
+            "mono": "MPP",
+            "src": []
+          },
+          {
+            "name": "Treasury for agents",
+            "what": "Accounts that let agents move a business's money.",
+            "earn": "Not published",
+            "mono": "Tf",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Payments and Billing",
+    "items": [
+      {
+        "id": "tempo",
+        "name": "Tempo",
+        "mono": "Tp",
+        "stage": "early",
+        "text": "A blockchain built for payments, incubated with Paradigm. Visa, Nubank and Shopify are testing it.",
+        "why": "Still in testing, with no revenue published.",
+        "charges": "Not published",
+        "storyIds": [
+          "stripe-mpp-protocol"
+        ],
+        "src": [
+          2
+        ]
+      },
+      {
+        "id": "agent-commerce",
+        "name": "Agentic commerce",
+        "mono": "Ag",
+        "stage": "early",
+        "text": "Open protocols and tools so AI agents can buy, pay and hold money on Stripe.",
+        "why": "Agent buyers are new, and Stripe reports no revenue from them.",
+        "charges": "Payment fees, not published",
+        "storyIds": [
+          "stripe-agentic-commerce-protocol",
+          "stripe-mpp-protocol",
+          "stripe-sessions-2026-ai-economy",
+          "stripe-treasury-agents"
+        ],
+        "src": []
+      },
+      {
+        "id": "stablecoin-cards",
+        "name": "Stablecoin cards",
+        "mono": "Sc",
+        "stage": "early revenue",
+        "text": "Stripe issues and runs cards backed by stablecoins for wallets like Phantom.",
+        "why": "Launched through Bridge, and revenue is not split out.",
+        "charges": "Not published",
+        "storyIds": [
+          "stripe-stablecoin-cards"
+        ],
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From Stripe's 2025 annual letter (Feb 2026) and press coverage. Stripe does not publish revenue. Prices are from a third-party guide. Next refresh after the 2026 letter.",
+  "sources": [
+    {
+      "title": "Axios Pro, Stripe valued at $159B in tender offer (Feb 24, 2026)",
+      "url": "https://www.axios.com/pro/fintech-deals/2026/02/24/stripe-tender-offer-159-billion"
+    },
+    {
+      "title": "FXC Intelligence, Stripe reports volume growth in 2025 (Feb 25, 2026)",
+      "url": "https://www.fxcintel.com/research/analysis/stripe-annual-letter-2025"
+    },
+    {
+      "title": "Stripe 2025 annual letter (Feb 24, 2026)",
+      "url": "https://assets.stripeassets.com/fzn2n1nzq965/3LlGw839Q6kUwxZlLZDtH6/75ddcbada4aa7743dd8ec7d0f9ca497e/Stripe-annual-letter-2025-desktop.pdf"
+    },
+    {
+      "title": "Autumn, What's actually in Stripe's fees (Dec 2026)",
+      "url": "https://useautumn.com/blog/stripe-fees"
+    },
+    {
+      "title": "Chargeflow, Stripe statistics 2026",
+      "url": "https://www.chargeflow.io/blog/stripe-statistics"
+    }
+  ]
+}

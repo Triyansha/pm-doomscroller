@@ -421,6 +421,320 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "alphabet": {
+  "slug": "alphabet",
+  "name": "Amazon",
+  "logo": "si:amazon",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Amazon runs an online store, and charges independent sellers to sell, store and ship through it. It also rents computing power to other companies through AWS: about 18% of sales, but most of the operating income. Prime, ads and devices like Echo and Kindle tie the rest together. For a PM, it is the clearest case of one business feeding another.",
+  "how": "Sells things, takes a cut when others sell things, and rents out computing. Ads and Prime sit on top of all three.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 net sales, $716.9B",
+   "note": "Devices, Prime Video, Twitch and Audible have no reported line. Device sales sit inside Online stores."
+  },
+  "rows": [
+   {
+    "id": "online-stores",
+    "name": "Online stores",
+    "logo": "si:amazon",
+    "share": 38,
+    "text": "Amazon's own inventory, devices included, sold to shoppers. Biggest line, thinnest margin.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Retail margin"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "seller-services",
+    "name": "Seller services",
+    "mono": "Ss",
+    "share": 24,
+    "text": "Commissions, storage and shipping paid by independent sellers.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Take rate, fulfilment fees"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "aws",
+    "name": "AWS",
+    "logo": "si:amazonwebservices",
+    "share": 18,
+    "text": "Cloud and AI computing for companies. The biggest source of operating income.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Usage-based, commit discounts"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "~23% of sales, from ~18%. Grew 39%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     3
+    ]
+   },
+   {
+    "id": "advertising",
+    "name": "Advertising",
+    "mono": "Ad",
+    "share": 10,
+    "text": "Sponsored listings, plus ads on Prime Video, Twitch and Fire TV.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ads, bought by brands and sellers"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Grew 12% ex-FX",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "subscriptions",
+    "name": "Subscriptions",
+    "mono": "Pr",
+    "share": 7,
+    "text": "Prime, Audible, Music, Kindle Unlimited and others.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "physical-stores",
+    "name": "Physical stores",
+    "mono": "WF",
+    "share": 3,
+    "text": "Whole Foods Market and other physical stores.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Retail margin"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "other",
+    "name": "Other",
+    "mono": "+",
+    "share": 1,
+    "text": "Co-branded credit cards, health care, licensing and shipping services.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Mixed"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Oct 29",
+   "items": [
+    {
+     "kind": "up",
+     "text": "AWS is now ~23% of sales, from ~18% a year ago. It grew 39% to $46.0B, its fastest in nearly five years, on AI demand.",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Net sales rose 12% to $201.9B, and operating margin hit 13.9%, Amazon's highest ever.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "AWS operating income rose to $17.8B from $11.4B a year ago.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Alexa+ is free with Prime in the US, or $19.99 a month for everyone else, since Feb 2026.",
+     "src": [
+      4
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Devices",
+     "feeds": [
+      "Prime",
+      "shopping",
+      "ads"
+     ],
+     "how": "Mostly sold near cost to pull people into Prime, shopping and ads.",
+     "items": [
+      {
+       "name": "Echo",
+       "what": "Smart speakers and displays for homes.",
+       "earn": "Near cost, drives Alexa+",
+       "mono": "E",
+       "src": []
+      },
+      {
+       "name": "Kindle",
+       "what": "E-readers for book buyers.",
+       "earn": "Hardware and ebooks",
+       "mono": "K",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Inside AWS",
+     "feeds": [
+      "AWS"
+     ],
+     "how": "Named products inside the AWS line. AWS does not split their revenue.",
+     "items": [
+      {
+       "name": "Bedrock",
+       "what": "Models from several AI labs through one API.",
+       "earn": "Usage-based",
+       "mono": "Br",
+       "src": []
+      },
+      {
+       "name": "Lambda",
+       "what": "Run code without managing servers.",
+       "earn": "Usage-based",
+       "logo": "si:awslambda",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Other and AWS",
+   "items": [
+    {
+     "id": "alexa-plus",
+     "name": "Alexa+",
+     "logo": "si:amazonalexa",
+     "stage": "bundled",
+     "text": "The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.",
+     "why": "Its job is to make the device business pay, which is not yet shown.",
+     "charges": "Bundled in Prime, or $19.99 a month",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    },
+    {
+     "id": "trainium",
+     "name": "Trainium",
+     "mono": "Tr",
+     "stage": "early revenue",
+     "text": "Amazon's own AI chips, sold as AWS capacity.",
+     "why": "Revenue is not split out, and the pitch rests on cost per token.",
+     "charges": "Usage-based",
+     "storyIds": [],
+     "src": []
+    }
+   ]
+  },
+  "asOf": "From Amazon's FY2025 annual report and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Amazon 2025 Annual Report (10-K)",
+    "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf"
+   },
+   {
+    "title": "About Amazon, Q3 2026 earnings report (Oct 29, 2026)",
+    "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+   },
+   {
+    "title": "Amazon investor relations, Q3 2026 results release (Oct 2026)",
+    "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+   },
+   {
+    "title": "sec-api.io, Amazon Q3 2026 earnings filing analysis",
+    "url": "https://sec-api.io/insights/amazon-amzn-q3-2026-earnings-sec-filing-analysis"
+   },
+   {
+    "title": "9to5Toys, Alexa+ for everyone in the US (Feb 4, 2026)",
+    "url": "https://9to5toys.com/2026/02/04/amazon-announces-alexa-access-everyone-us-free/"
+   }
+  ]
+ },
  "amazon": {
   "slug": "amazon",
   "name": "Amazon",
@@ -3445,6 +3759,176 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "databricks": {
+  "slug": "databricks",
+  "name": "Databricks",
+  "mono": "Db",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Figures not verified this refresh.",
+  "explainer": "Databricks sells a data and AI platform to large companies: warehouse, pipelines, Postgres database and AI agents on one governed copy of data. It bills by usage, so more agents means more revenue. It is private, yet reports run-rate like a listed firm. A PM should study how it turns acquisitions into priced product lines.",
+  "how": "Charges by the unit of compute used, across a platform that now spans analytics, databases and AI agents.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "private, no reported revenue split",
+   "note": "Databricks does not publish revenue by product. Rows list priced products, not shares."
+  },
+  "rows": [
+   {
+    "id": "data-engineering",
+    "name": "Data engineering and lakehouse",
+    "mono": "DE",
+    "price": {
+     "amount": "Usage-based",
+     "unit": "per DBU, by SKU"
+    },
+    "text": "Pipelines, jobs and the core lakehouse compute that started the business.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Compute units, plus cloud costs"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "databricks-sql",
+    "name": "Databricks SQL",
+    "mono": "SQL",
+    "price": {
+     "amount": "Usage-based",
+     "unit": "per DBU, by SKU"
+    },
+    "text": "Data warehouse for analysts and BI tools, run on the same data.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Compute units"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "ai-agents",
+    "name": "Mosaic AI and agents",
+    "mono": "AI",
+    "price": {
+     "amount": "Usage-based",
+     "unit": "per DBU or per token"
+    },
+    "text": "Model training, serving and agent tools built on customer data.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Compute and model usage"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "not published",
+     "note": "Revenue or run-rate not confirmed in this refresh.",
+     "src": []
+    },
+    {
+     "value": "not published",
+     "note": "Valuation not confirmed in this refresh.",
+     "src": []
+    },
+    {
+     "value": "not published",
+     "note": "Customer count not confirmed in this refresh.",
+     "src": []
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Latest update, figures omitted",
+   "items": [
+    {
+     "kind": "new",
+     "text": "Databricks keeps widening the platform from analytics into databases and AI agents, all billed by usage.",
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Platform add-ons",
+     "feeds": [
+      "Data engineering and lakehouse",
+      "Databricks SQL"
+     ],
+     "how": "Governance and data tools that keep workloads on the platform.",
+     "items": [
+      {
+       "name": "Unity Catalog",
+       "what": "Governance layer for data and AI assets.",
+       "earn": "Drives usage",
+       "mono": "UC",
+       "src": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside AI",
+   "items": [
+    {
+     "id": "agents",
+     "name": "AI agents",
+     "mono": "Ag",
+     "stage": "early revenue",
+     "text": "Tools to build agents that act on company data.",
+     "why": "Revenue is not split out from the wider platform.",
+     "charges": "Usage-based",
+     "storyIds": [],
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "asOf": "From Databricks' public pricing page. Private company; no figures verified. Next refresh after new disclosures.",
+  "sources": [
+   {
+    "title": "Databricks, pricing page",
+    "url": "https://www.databricks.com/product/pricing"
+   }
+  ]
+ },
  "doordash": {
   "slug": "doordash",
   "name": "DoorDash",
@@ -5073,6 +5557,349 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Exa, crosses $100M annualized revenue (Oct 2026)",
     "url": "https://exa.ai/blog/100m-run-rate"
+   }
+  ]
+ },
+ "fal": {
+  "slug": "fal",
+  "name": "fal",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private, no revenue split published",
+  "explainer": "fal hosts image, video and audio AI models behind one API, and bills developers per output. Apps and enterprises buy it instead of running their own GPUs. Sacra estimates annualized revenue of ~$800M, from ~$25M two years earlier. For a PM, it is the build-or-buy case for AI media features.",
+  "how": "Rents out GPU inference for generative media models, priced per image, per second of video or per GPU hour.",
+  "mix": {
+   "title": "What fal sells",
+   "sub": "how each product charges",
+   "note": "fal does not report revenue by line. Rows show how each product charges, not its share."
+  },
+  "rows": [
+   {
+    "id": "image-apis",
+    "name": "Image model APIs",
+    "mono": "Im",
+    "price": {
+     "amount": "~$0.02 to $0.05",
+     "unit": "per image"
+    },
+    "text": "Hosted image models such as FLUX, called through one API.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per output, by model and resolution"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3
+    ]
+   },
+   {
+    "id": "video-apis",
+    "name": "Video model APIs",
+    "mono": "Vi",
+    "price": {
+     "amount": "~$0.05 to $0.40",
+     "unit": "per second of video"
+    },
+    "text": "Hosted video models from several labs, billed by the second generated.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per second of output, by model"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3
+    ]
+   },
+   {
+    "id": "serverless-gpus",
+    "name": "Serverless GPUs",
+    "mono": "GPU",
+    "price": {
+     "amount": "~$0.99 to $1.89",
+     "unit": "per GPU hour"
+    },
+    "text": "Customers deploy their own models on fal's GPUs.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "GPU-seconds by hardware tier"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3
+    ]
+   },
+   {
+    "id": "enterprise",
+    "name": "Enterprise contracts",
+    "mono": "En",
+    "price": {
+     "amount": "Not published",
+     "unit": "custom terms"
+    },
+    "text": "Large customers such as Adobe, Canva and Shopify, per Sacra.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Negotiated, not published"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "How fal charges",
+   "sub": "pay per use, no subscription",
+   "columns": [
+    "Product",
+    "Unit",
+    "Typical range"
+   ],
+   "rows": [
+    [
+     "Image models",
+     "per image",
+     "~$0.02 to $0.05"
+    ],
+    [
+     "Video models",
+     "per second",
+     "~$0.05 to $0.40"
+    ],
+    [
+     "Serverless GPUs",
+     "per GPU hour",
+     "~$0.99 to $1.89"
+    ]
+   ],
+   "note": "Third-party summary of list prices. Check fal.ai/pricing for current rates.",
+   "src": [
+    3
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$800M annualized",
+     "note": "Revenue run rate, Sep 2026. fal has not published revenue.",
+     "tag": "estimate",
+     "by": "Sacra",
+     "src": [
+      0
+     ]
+    },
+    {
+     "value": "$16B",
+     "note": "Valuation after the $1.3B Series F, Nov 2026.",
+     "tag": "company",
+     "src": [
+      1
+     ]
+    },
+    {
+     "value": "Not published",
+     "note": "Paying customers.",
+     "src": []
+    }
+   ],
+   "full": {
+    "sub": "revenue and funding",
+    "chart": {
+     "title": "Annualized revenue",
+     "sub": "$M, Sacra estimates",
+     "label": "Annualized revenue estimated at $25M end 2024, $285M end 2025, $400M Feb 2026 and $800M Sep 2026.",
+     "points": [
+      {
+       "date": "2024-12",
+       "value": 25,
+       "label": "$25M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      },
+      {
+       "date": "2025-12",
+       "value": 285,
+       "label": "$285M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      },
+      {
+       "date": "2026-02",
+       "value": 400,
+       "label": "$400M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      },
+      {
+       "date": "2026-09",
+       "value": 800,
+       "label": "$800M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "rounds, newest first",
+      "stats": [
+       {
+        "value": "$1.65B",
+        "note": "Series E ($350M at $8B, Sequoia) and Series F ($1.3B at $16B, Bessemer), announced Nov 2026.",
+        "tag": "company",
+        "src": [
+         1,
+         0
+        ]
+       },
+       {
+        "value": "$140M",
+        "note": "Series D led by Sequoia at $4.5B, Dec 2025.",
+        "tag": "company",
+        "src": [
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "private company, no quarterly report",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "fal announced a $1.3B Series F at $16B, double the $8B of April, alongside a Series E: $1.65B across both rounds.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Sacra estimates annualized revenue reached $800M in Sep 2026, from ~$285M at the end of 2025.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "Dec 2025: $140M Series D led by Sequoia at $4.5B, about three times the July 2025 valuation.",
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Platform and models",
+     "feeds": [
+      "Image model APIs",
+      "Video model APIs"
+     ],
+     "how": "fal's own work on top of partner models. Paid through the same per-output prices.",
+     "items": [
+      {
+       "name": "fal Research models",
+       "what": "Partner models post-trained for speed and quality.",
+       "earn": "Per output, like other APIs",
+       "mono": "Rs",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Startup funding",
+     "feeds": [
+      "Enterprise contracts"
+     ],
+     "how": "Seeds demand among new customers.",
+     "items": [
+      {
+       "name": "Generative Media Fund",
+       "what": "Fund for startups building in generative media.",
+       "earn": "Future customers",
+       "mono": "GF",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call",
+   "items": [
+    {
+     "id": "fal-research",
+     "name": "fal Research models",
+     "mono": "Rs",
+     "stage": "early",
+     "text": "fal post-trains partner models and sells them next to the originals.",
+     "why": "Revenue is not split out, and it puts fal against some of its model suppliers.",
+     "charges": "Per output",
+     "storyIds": [],
+     "src": []
+    }
+   ]
+  },
+  "asOf": "From Sacra estimates, press on the Series D and Series E/F, and a third-party pricing summary. fal has not published revenue. Next refresh after new funding or pricing news.",
+  "sources": [
+   {
+    "title": "Sacra, Fal.ai revenue, valuation & funding (2026)",
+    "url": "https://sacra.com/c/fal-ai/"
+   },
+   {
+    "title": "TLDR, Fal doubles to $16B after $1.3B round (Nov 2026)",
+    "url": "https://tldr.tech/story/55fcf5d4-0057-405a-9ad6-fcc9c9a6b7bd"
+   },
+   {
+    "title": "TechCrunch, Fal nabs $140M led by Sequoia at $4.5B (Dec 9, 2025)",
+    "url": "https://techcrunch.com/2025/12/09/fal-nabs-140m-in-fresh-funding-led-by-sequoia-tripling-valuation-to-4-5b/"
+   },
+   {
+    "title": "Wireflow, Fal AI pricing: cost per image, per video second (2026)",
+    "url": "https://www.wireflow.ai/fal-ai-pricing"
    }
   ]
  },
@@ -13564,6 +14391,560 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "ramp": {
+  "slug": "ramp",
+  "name": "Ramp",
+  "mono": "Rp",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private company, no revenue split published",
+  "explainer": "Ramp sells corporate cards and spend software to businesses. Cards are free to use and earn Ramp a fee from merchants. Bill pay, procurement, travel and treasury sit on top. It says it passed $2B in annualized revenue with positive cash flow. A PM should study how one free card became a multi-product suite.",
+  "how": "Gives the card and basic software away, earns merchant fees on spend, then sells paid software and payments products on top.",
+  "mix": {
+   "title": "How Ramp charges",
+   "sub": "no revenue split published",
+   "note": "Ramp does not report revenue by line. Sacra estimates the mix has moved from pure card fees toward subscriptions and payments."
+  },
+  "rows": [
+   {
+    "id": "cards",
+    "name": "Corporate cards and expenses",
+    "mono": "Cd",
+    "price": {
+     "amount": "$0 per user",
+     "unit": "Free plan; Ramp earns merchant fees"
+    },
+    "text": "Cards, expense tracking and approvals. The entry product, free to use.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Merchant fees (~1.6% of volume, Sacra est.)"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "plus",
+    "name": "Ramp Plus",
+    "mono": "+",
+    "price": {
+     "amount": "$15 per user",
+     "unit": "per month; $12 if billed annually"
+    },
+    "text": "Paid tier with deeper accounting sync, multi-entity support and approval automation.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-user subscription plus platform fee"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "bill-pay",
+    "name": "Bill Pay",
+    "mono": "Bp",
+    "price": {
+     "amount": "$0.59",
+     "unit": "per standard ACH payment"
+    },
+    "text": "Pay vendors by ACH, check or wire from one place. Check is $1.99, domestic wire $15, SWIFT wire $20.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-payment fees"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3
+    ]
+   },
+   {
+    "id": "procurement-travel",
+    "name": "Procurement and travel",
+    "mono": "Pt",
+    "price": {
+     "amount": "Not published",
+     "unit": "Procurement is a paid add-on to Plus"
+    },
+    "text": "Purchase requests and travel booking tied to the same spend controls.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Add-on fee"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3,
+     0
+    ]
+   },
+   {
+    "id": "treasury",
+    "name": "Treasury",
+    "mono": "Tr",
+    "price": {
+     "amount": "Not published",
+     "unit": "revenue model not disclosed"
+    },
+    "text": "Business accounts that hold customer cash, launched in 2025.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Not published"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "ai-products",
+    "name": "AI products",
+    "mono": "AI",
+    "price": {
+     "amount": "Not published",
+     "unit": "early access or launch stage"
+    },
+    "text": "Router, AI token spend management, Inspect and Glass, launched in 2026.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Not published"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     7,
+     5
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "Ramp pricing",
+   "sub": "published list prices",
+   "columns": [
+    "Plan or fee",
+    "Price",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "Free",
+     "$0 per user",
+     "Cards, expenses, Bill Pay"
+    ],
+    [
+     "Plus",
+     "$15 per user a month",
+     "$12 billed annually, plus platform fee"
+    ],
+    [
+     "Bill Pay, ACH",
+     "$0.59 each",
+     "Standard ACH"
+    ],
+    [
+     "Bill Pay, check",
+     "$1.99 each",
+     "Billed monthly"
+    ],
+    [
+     "Bill Pay, wire",
+     "$15 domestic, $20 SWIFT",
+     "Waived for some Ramp Checking users"
+    ]
+   ],
+   "note": "Third-party summaries of Ramp's pricing page. The platform fee is not published.",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$2B annualized revenue",
+     "note": "Passed over the summer of 2026, with positive cash flow. A run-rate, not audited.",
+     "tag": "company",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "value": "$60B valuation",
+     "note": "$1.85B round led by Dragoneer, Oct 2026.",
+     "tag": "company",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "value": "85,000 customers",
+     "note": "Businesses on Ramp, with over $275B annualized purchase volume.",
+     "tag": "company",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "full": {
+    "sub": "revenue, funding and customers",
+    "chart": {
+     "title": "Annualized revenue",
+     "sub": "$M",
+     "label": "Annualized revenue rose from about $476M in Aug 2024 to about $2B in Oct 2026.",
+     "points": [
+      {
+       "date": "2024-08",
+       "value": 476,
+       "label": "$476M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      },
+      {
+       "date": "2025-08",
+       "value": 1000,
+       "label": "$1B",
+       "tag": "company",
+       "src": [
+        6
+       ]
+      },
+      {
+       "date": "2025-12",
+       "value": 1225,
+       "label": "$1.2B",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        1
+       ]
+      },
+      {
+       "date": "2026-10",
+       "value": 2000,
+       "label": "$2B",
+       "tag": "company",
+       "src": [
+        4
+       ]
+      }
+     ]
+    },
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "recent rounds",
+      "stats": [
+       {
+        "value": "$1.85B at $60B",
+        "note": "Oct 2026, led by Dragoneer with Thrive, Founders Fund, Sands and Avenir.",
+        "tag": "company",
+        "src": [
+         4,
+         5
+        ]
+       },
+       {
+        "value": "$750M at $44B",
+        "note": "Jun 2026.",
+        "tag": "company",
+        "src": [
+         5
+        ]
+       },
+       {
+        "value": "$500M at $22.5B",
+        "note": "Jul 2025, led by Iconiq Growth.",
+        "tag": "company",
+        "src": [
+         6
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Ramp is private, so no quarterly report; news to Dec 2026",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Ramp said it passed $2B annualized revenue with positive cash flow, from $1B in Sep 2025, and raised $1.85B at $60B.",
+     "src": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "Valuation rose to $60B in Oct 2026 from $44B in June, as AI products pushed deeper.",
+     "src": [
+      5
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Ramp launched Router, one API to evaluate and route across AI models, in Aug 2026.",
+     "src": [
+      7
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Ramp launched in the UK in Sep 2026 with cards, expenses, bill pay and accounting.",
+     "src": [
+      8
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Sacra estimates revenue mix is shifting from pure card fees to subscriptions, bill pay and financing.",
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Spend controls",
+     "feeds": [
+      "Corporate cards and expenses",
+      "Ramp Plus"
+     ],
+     "how": "Extra products that raise spend on the card or sell software.",
+     "items": [
+      {
+       "name": "Procurement",
+       "what": "Purchase requests and approvals before spend.",
+       "earn": "Paid add-on",
+       "mono": "Pc",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Travel",
+       "what": "Travel booking on company cards.",
+       "earn": "Not published",
+       "mono": "Tv",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Money movement",
+     "feeds": [
+      "Bill Pay",
+      "Treasury"
+     ],
+     "how": "Paying vendors and holding cash.",
+     "items": [
+      {
+       "name": "Accounts Receivable",
+       "what": "Invoicing and collecting from customers, launched Sep 2026.",
+       "earn": "Not published",
+       "mono": "AR",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "Ramp Checking",
+       "what": "Business account that waives some Bill Pay fees.",
+       "earn": "Cash held, not published",
+       "mono": "Ck",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "AI products",
+     "feeds": [
+      "AI products"
+     ],
+     "how": "Tools first built for Ramp's own use, now sold.",
+     "items": [
+      {
+       "name": "Router",
+       "what": "One API to route across AI models.",
+       "earn": "Not published",
+       "mono": "Rt",
+       "src": [
+        7
+       ]
+      },
+      {
+       "name": "AI Token Spend Management",
+       "what": "Spend controls for model tokens.",
+       "earn": "Not published",
+       "mono": "Tk",
+       "src": []
+      },
+      {
+       "name": "Inspect",
+       "what": "Collaborative coding agent, in early access.",
+       "earn": "Not published",
+       "mono": "In",
+       "src": []
+      },
+      {
+       "name": "Glass",
+       "what": "AI product launched Oct 2026.",
+       "earn": "Not published",
+       "mono": "Gl",
+       "src": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, new lines not yet reported",
+   "items": [
+    {
+     "id": "router",
+     "name": "Router",
+     "mono": "Rt",
+     "stage": "launched",
+     "text": "One API to evaluate and route across AI models. Ramp says it cut its own AI costs by 30%.",
+     "why": "A new buyer and product for Ramp, with no revenue disclosed.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      7
+     ]
+    },
+    {
+     "id": "ai-token-spend",
+     "name": "AI Token Spend Management",
+     "mono": "Tk",
+     "stage": "launched",
+     "text": "Extends spend management to model tokens.",
+     "why": "Applies the card playbook to AI spend, with no revenue disclosed.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": []
+    },
+    {
+     "id": "inspect",
+     "name": "Inspect",
+     "mono": "In",
+     "stage": "early access",
+     "text": "Coding agent Ramp says writes most of its own merged pull requests.",
+     "why": "Sells a developer tool, far from finance, and revenue is unknown.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": []
+    },
+    {
+     "id": "uk",
+     "name": "UK launch",
+     "mono": "UK",
+     "stage": "early market",
+     "text": "Cards, expenses, bill pay and accounting for UK businesses, from Sep 2026.",
+     "why": "First big move outside the US, with no market revenue reported.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      8
+     ]
+    }
+   ]
+  },
+  "asOf": "From Ramp's Oct 2026 milestone post, press coverage, Sacra estimates and third-party pricing summaries. Run-rates are company-stated, not audited. Next refresh on the next funding or revenue news.",
+  "sources": [
+   {
+    "title": "Sacra, Ramp at $1B/year (2025)",
+    "url": "https://sacra.com/research/ramp-at-1b-year/"
+   },
+   {
+    "title": "Sacra, Ramp revenue, valuation & funding (2026)",
+    "url": "https://sacra.com/c/ramp/"
+   },
+   {
+    "title": "Activepieces, Ramp pricing and plans 2026",
+    "url": "https://www.activepieces.com/blog/ramp-pricing-plans-free-to-plus-costs-in-2026"
+   },
+   {
+    "title": "Zapro, Ramp pricing guide (Nov 13, 2026)",
+    "url": "https://zapro.ai/pricing-guides/ramp-pricing/"
+   },
+   {
+    "title": "Ramp blog, Ramp at $60B (Oct 2026)",
+    "url": "https://ramp.com/blog/ramp-at-60-billion"
+   },
+   {
+    "title": "TechCrunch, Ramp reaches $60B valuation (Oct 15, 2026)",
+    "url": "https://techcrunch.com/2026/10/15/ramp-reaches-60b-valuation-as-it-pushes-deeper-into-ai"
+   },
+   {
+    "title": "TechCrunch via Yahoo Finance, Ramp hits $1B annualized (Sep 9, 2025)",
+    "url": "https://finance.yahoo.com/news/ramp-says-hit-1b-annualized-172312880.html"
+   },
+   {
+    "title": "Ramp blog, Router launch (Aug 2026)",
+    "url": "https://ramp.com/blog/router-launch"
+   },
+   {
+    "title": "Ramp blog, UK launch (Sep 2026)",
+    "url": "https://ramp.com/blog/uk-launch-en-us"
+   }
+  ]
+ },
  "replit": {
   "slug": "replit",
   "name": "Replit",
@@ -14260,6 +15641,474 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "6ix, Robinhood Markets Q3 quarterly results (Oct 2026)",
     "url": "https://6ix.com/news/robinhood-markets-q3-quarterly-results-20fb6a"
+   }
+  ]
+ },
+ "scale-ai": {
+  "slug": "scale-ai",
+  "name": "Scale AI",
+  "mono": "Sc",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Meta holds a large minority stake.",
+  "explainer": "Scale AI sells the human-labelled data and evaluations that AI labs use to train models. It now also builds AI applications for enterprises and the US government. Revenue is not published. A PM should study how an investor deal can break a neutral-supplier position, and how a vendor reinvents itself afterwards.",
+  "how": "Quotes custom prices for data work, software platforms and government contracts, and is steering growth from data toward applications.",
+  "mix": {
+   "title": "What it sells",
+   "sub": "private, no revenue split published",
+   "note": "Scale does not publish revenue by line. Prices are quotes, so rows show how each line charges, not a share."
+  },
+  "rows": [
+   {
+    "id": "data-engine",
+    "name": "Data Engine",
+    "mono": "DE",
+    "price": {
+     "amount": "Custom quote",
+     "unit": "annual, volume-based rates"
+    },
+    "text": "Human and expert labelling, curation and evaluation data for AI labs and enterprises. The original business.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per task, quoted by volume and complexity"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "scale-ai-meta-stake"
+    ],
+    "src": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "genai-platform",
+    "name": "GenAI Platform",
+    "mono": "GP",
+    "price": {
+     "amount": "Up to $1M",
+     "unit": "per dimension, AWS Marketplace ceiling"
+    },
+    "text": "Software to build, test and deploy generative AI applications on a company's own data.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Platform license, negotiated down from list"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "donovan",
+    "name": "Donovan",
+    "mono": "Dn",
+    "price": {
+     "amount": "$1M",
+     "unit": "per month, up to 250 users"
+    },
+    "text": "AI agent software for government and defense mission work, with audit trails and a human in the loop.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "License per account; AWS Marketplace ceiling"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "public-sector",
+    "name": "Government contracts",
+    "mono": "Gv",
+    "price": {
+     "amount": "Up to $500M",
+     "unit": "ceiling, Pentagon CDAO agreement"
+    },
+    "text": "Pentagon and other agency work bought through contract vehicles. Includes AI deployment and data services.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Task orders under a ceiling"
+     },
+     {
+      "k": "Latest",
+      "v": "CDAO ceiling raised from $100M to $500M",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "self-serve",
+    "name": "Self-serve Data Engine",
+    "mono": "Rp",
+    "price": {
+     "amount": "Pay as you go",
+     "unit": "by card, with free labelling units"
+    },
+    "text": "Card-paid labelling for small teams, formerly Rapid. Retired with the public pricing page.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per task"
+     },
+     {
+      "k": "Stage",
+      "v": "Sunsetting"
+     }
+    ],
+    "state": {
+     "kind": "shut",
+     "label": "Retired Oct 2026"
+    },
+    "storyIds": [],
+    "src": [
+     3
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "Pricing",
+   "sub": "sales-led, no public price list",
+   "columns": [
+    "Product",
+    "Price",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Data Engine",
+     "Custom",
+     "Annual, volume-based"
+    ],
+    [
+     "GenAI Platform",
+     "Up to $1M",
+     "Per dimension, marketplace ceiling"
+    ],
+    [
+     "Donovan",
+     "$1M",
+     "Per month, up to 250 users"
+    ],
+    [
+     "Self-serve Data Engine",
+     "Retired",
+     "Was pay as you go"
+    ]
+   ],
+   "note": "Marketplace figures are ceilings that private offers negotiate down. Pricing page was redirected to a sales form in Oct 2026.",
+   "src": [
+    3
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$2B",
+     "note": "2025 revenue, up from ~$870M in 2024",
+     "tag": "estimate",
+     "by": "Sacra",
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "value": "$29B+",
+     "note": "Valuation at Meta's June 2025 investment",
+     "tag": "estimate",
+     "by": "Sacra",
+     "src": [
+      0
+     ]
+    },
+    {
+     "value": "not published",
+     "note": "Customer count",
+     "src": []
+    }
+   ],
+   "full": {
+    "sub": "estimates, no audited figures",
+    "chart": {
+     "title": "Revenue, $M",
+     "sub": "annual, estimates",
+     "label": "Revenue was about $870M in 2024 and about $2B in 2025, per Sacra and Bloomberg reports.",
+     "points": [
+      {
+       "date": "2024-12",
+       "value": 870,
+       "label": "2024",
+       "tag": "estimate",
+       "by": "Bloomberg",
+       "src": [
+        7
+       ]
+      },
+      {
+       "date": "2025-12",
+       "value": 2000,
+       "label": "2025",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "Meta deal, June 2025",
+      "stats": [
+       {
+        "value": "$14.3B",
+        "note": "Meta paid for a 49% non-voting stake",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+         0
+        ]
+       },
+       {
+        "value": "$25B",
+        "note": "Tender offer valuation discussed before the deal",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Who pays",
+      "sub": "Customer types",
+      "stats": [
+       {
+        "value": "$200M–$300M",
+        "note": "Applications revenue by Sept 2025, per interim CEO",
+        "tag": "company",
+        "src": [
+         0
+        ]
+       },
+       {
+        "value": "2x",
+        "note": "International public-sector revenue growth in 2025",
+        "tag": "company",
+        "src": [
+         0
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Latest news to Dec 2026",
+   "items": [
+    {
+     "kind": "bet",
+     "text": "Scale said its applications business is on track to overtake its data business within 18 months, and hired ex-Google Cloud COO Francis deSouza as CEO.",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "The Pentagon's CDAO raised its enterprise agreement with Scale from $100M to $500M in potential value.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "The public pricing page began redirecting to a sales form on 6 Oct 2026, ending card-paid self-serve labelling.",
+     "src": [
+      3
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "After Meta took a 49% non-voting stake for $14.3B in June 2025, large customers reportedly pulled back from Scale.",
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Applications",
+     "feeds": [
+      "GenAI Platform",
+      "Donovan"
+     ],
+     "how": "Software products meant to overtake the data business.",
+     "items": [
+      {
+       "name": "Scale Post-Training",
+       "what": "Tunes open-weight models for enterprises, with NVIDIA.",
+       "earn": "Custom quotes",
+       "mono": "PT",
+       "src": []
+      },
+      {
+       "name": "Agentic apps",
+       "what": "AI workflows built for enterprise and government customers.",
+       "earn": "Platform license",
+       "mono": "Ag",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Evals and research",
+     "feeds": [
+      "Data Engine"
+     ],
+     "how": "Public evals build trust for the paid data work.",
+     "items": [
+      {
+       "name": "SEAL leaderboards",
+       "what": "Public rankings of frontier models, now under Scale Labs.",
+       "earn": "No direct revenue",
+       "mono": "SE",
+       "src": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Defense buying",
+     "feeds": [
+      "Government contracts"
+     ],
+     "how": "Contract vehicles that let agencies buy without a new bid.",
+     "items": [
+      {
+       "name": "Pentagon CDAO agreement",
+       "what": "Enterprise agreement usable by Department of War components.",
+       "earn": "Task orders, up to $500M",
+       "mono": "DoW",
+       "src": [
+        2
+       ]
+      },
+      {
+       "name": "GSA schedule via Carahsoft",
+       "what": "Pre-negotiated federal pricing, unpublished.",
+       "earn": "Contract sales",
+       "mono": "GSA",
+       "src": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, none yet reported separately",
+   "items": [
+    {
+     "id": "post-training",
+     "name": "Scale Post-Training",
+     "mono": "PT",
+     "stage": "early",
+     "text": "Tailors open-weight models, such as NVIDIA Nemotron, for enterprise customers.",
+     "why": "Revenue is not split out, and it sells to enterprises, not labs.",
+     "charges": "Custom quote",
+     "storyIds": [],
+     "src": []
+    },
+    {
+     "id": "seal-evals",
+     "name": "SEAL evals",
+     "mono": "SE",
+     "stage": "brand asset",
+     "text": "Public model leaderboards and research under Scale Labs.",
+     "why": "It earns no revenue itself and may clash with selling post-training.",
+     "charges": "Free",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From Sacra, Bloomberg, Axios and Scale's own posts, to Dec 2026. Scale publishes no financials. Revenue and valuation are estimates. Next refresh on new funding or contract news.",
+  "sources": [
+   {
+    "title": "Sacra, Scale AI revenue, valuation & funding",
+    "url": "https://sacra.com/c/scale-ai/"
+   },
+   {
+    "title": "Axios, Scale AI taps former Google Cloud executive as new CEO (Jul 30, 2026)",
+    "url": "https://www.axios.com/2026/07/30/scale-ai-google-cloud-coo-francis-desouza"
+   },
+   {
+    "title": "Scale AI blog, Pentagon CDAO agreement expanded to $500 million (May 2026)",
+    "url": "https://scale.com/blog/scale-ai-pentagon-cdao-500-million-agreement"
+   },
+   {
+    "title": "Flexprice, Scale AI pricing index (Oct 2026)",
+    "url": "https://flexprice.io/pricing-index/scale-ai"
+   },
+   {
+    "title": "CustomGPT, What does Scale AI do?",
+    "url": "https://customgpt.ai/what-does-scale-ai-do/"
+   },
+   {
+    "title": "Scale AI about page",
+    "url": "https://scale.com/about"
+   },
+   {
+    "title": "The Next Web, Scale AI hired a cloud salesman as CEO (Jul 2026)",
+    "url": "https://thenextweb.com/news/scale-ai-francis-desouza-ceo-enterprise-pivot"
+   },
+   {
+    "title": "Investing.com, Scale AI aims to boost sales to $2 billion in 2025, citing Bloomberg",
+    "url": "https://ca.investing.com/news/company-news/scale-ai-aims-to-boost-sales-to-2-billion-in-2025--bloomberg-93CH-3937070"
    }
   ]
  },
@@ -15157,6 +17006,559 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Investing.com, Spotify Q3 2026 slides (Oct 2026)",
     "url": "https://www.investing.com/news/company-news/spotify-q3-2026-slides-margins-expand-as-ad-revenue-accelerates-93CH-4966363"
+   }
+  ]
+ },
+ "stripe": {
+  "slug": "stripe",
+  "name": "Stripe",
+  "logo": "si:stripe",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private, so no revenue split is published",
+  "explainer": "Stripe sells payments software to businesses, from startups to large platforms. It takes a small fee on each payment, then adds billing, fraud, payouts and banking tools on top. It moved ~$1.9T in 2025. A PM should study how it turns a simple per-payment fee into a stack, now reaching into stablecoins and AI agents.",
+  "how": "Takes a percentage of each payment, then sells billing, fraud, payout and money tools that raise the take per customer.",
+  "mix": {
+   "title": "How it charges",
+   "sub": "list prices, not revenue shares",
+   "note": "Stripe does not disclose revenue or a line-by-line split. Rows show prices, not shares."
+  },
+  "rows": [
+   {
+    "id": "payments",
+    "name": "Payments",
+    "mono": "Pay",
+    "price": {
+     "amount": "2.9% + 30¢",
+     "unit": "per domestic online card charge"
+    },
+    "text": "Accepting cards, wallets and bank debits online and in person. The core of the business.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Flat blended rate per charge, no setup or monthly fee"
+     },
+     {
+      "k": "Extras",
+      "v": "+1.5% international cards, +1% currency conversion"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "stripe-agentic-commerce-protocol",
+     "stripe-mpp-protocol",
+     "stripe-sessions-2026-ai-economy"
+    ],
+    "src": [
+     3,
+     0
+    ]
+   },
+   {
+    "id": "terminal",
+    "name": "Terminal",
+    "mono": "Tm",
+    "price": {
+     "amount": "2.7% + 5¢",
+     "unit": "per in-person card payment"
+    },
+    "text": "Card readers and in-person payments for shops and platforms.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-transaction rate, plus reader hardware"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3
+    ]
+   },
+   {
+    "id": "billing",
+    "name": "Billing and Metronome",
+    "mono": "Bi",
+    "price": {
+     "amount": "0.7%",
+     "unit": "of billed volume, Billing add-on"
+    },
+    "text": "Subscriptions, invoicing and usage-based billing for AI and software companies.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Share of volume run through Billing"
+     },
+     {
+      "k": "Scale",
+      "v": "Revenue suite on track for ~$1B annual run rate in 2026",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "stripe-metronome",
+     "stripe-saas-ai-trends",
+     "openrouter-token-economy"
+    ],
+    "src": [
+     3,
+     2
+    ]
+   },
+   {
+    "id": "connect",
+    "name": "Connect and payouts",
+    "mono": "Co",
+    "price": {
+     "amount": "Not published",
+     "unit": "quoted on the pricing page by use"
+    },
+    "text": "Payments and payouts for marketplaces and platforms that pay other businesses.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-account and per-payout fees"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "stripe-global-payouts-dogfood"
+    ],
+    "src": [
+     3
+    ]
+   },
+   {
+    "id": "stablecoins",
+    "name": "Bridge and stablecoins",
+    "mono": "Br",
+    "price": {
+     "amount": "Not published",
+     "unit": "fees negotiated per customer"
+    },
+    "text": "Stablecoin accounts, cards and payments through Bridge, Privy wallets and the Tempo chain.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Volume-based fees, negotiated"
+     },
+     {
+      "k": "2025",
+      "v": "Bridge volume more than quadrupled",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "stripe-stablecoin-cards",
+     "stripe-mpp-protocol"
+    ],
+    "src": [
+     2
+    ]
+   },
+   {
+    "id": "treasury",
+    "name": "Treasury, Issuing and Radar",
+    "mono": "Tr",
+    "price": {
+     "amount": "Not published",
+     "unit": "per-use and per-card fees"
+    },
+    "text": "Banking-as-a-service, card issuing and fraud tools sold alongside payments.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-use fees, bundled with payments"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "stripe-treasury-agents"
+    ],
+    "src": [
+     3
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "Headline prices",
+   "sub": "US, pay as you go",
+   "columns": [
+    "Product",
+    "Rate"
+   ],
+   "rows": [
+    [
+     "Online card payment",
+     "2.9% + 30¢"
+    ],
+    [
+     "In-person Terminal",
+     "2.7% + 5¢"
+    ],
+    [
+     "ACH direct debit",
+     "0.8%, max $5"
+    ],
+    [
+     "Billing add-on",
+     "0.7% of volume"
+    ],
+    [
+     "International cards",
+     "+1.5%"
+    ],
+    [
+     "Currency conversion",
+     "+1%"
+    ]
+   ],
+   "note": "Enterprise rates are negotiated. Figures from a third-party fee guide, not Stripe's pricing page.",
+   "src": [
+    3
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$6.8B",
+     "note": "2025 revenue as reported by The Information; gross or net basis not confirmed",
+     "tag": "estimate",
+     "by": "The Information via Chargeflow",
+     "src": [
+      4
+     ]
+    },
+    {
+     "value": "$159B",
+     "note": "Valuation in the Feb 2026 employee tender offer, up from $107B",
+     "tag": "company",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": ">5M",
+     "note": "Customers, direct or through platforms",
+     "tag": "company",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "full": {
+    "sub": "what Stripe has said",
+    "groups": [
+     {
+      "title": "Volume and profit",
+      "sub": "from the 2025 annual letter",
+      "stats": [
+       {
+        "value": "$1.9T",
+        "note": "Total payment volume in 2025, up 34%",
+        "tag": "company",
+        "src": [
+         0,
+         1
+        ]
+       },
+       {
+        "value": "Profitable",
+        "note": "Stripe calls itself robustly profitable but gives no figure",
+        "tag": "company",
+        "src": [
+         0
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed in the latest annual letter",
+   "sub": "Stripe publishes yearly, not quarterly. Letter dated Feb 24, 2026",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Total volume rose 34% to $1.9T in 2025, and Stripe added more new businesses than ever, 57% of them outside the US.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "A tender offer valued Stripe at $159B, up from $107B a year earlier, with the company also buying back shares.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Bridge stablecoin volume more than quadrupled in 2025.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Metronome joined the Revenue suite, which is on track for a ~$1B annual run rate this year.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "bet",
+     "text": "Stripe unveiled Tempo, a payments blockchain incubated with Paradigm, with Visa, Nubank and Shopify testing it.",
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "diagram": {
+    "title": "What feeds what at Stripe",
+    "label": "Payments volume feeds Billing, Connect and the money tools. Stablecoin rails and agent protocols feed back into Payments.",
+    "caption": "Payments is the base. Other lines add a fee to volume Stripe already handles. New rails aim to keep agent and stablecoin payments on Stripe.",
+    "nodes": [
+     {
+      "id": "pay",
+      "label": "Payments",
+      "sub": "core fee per charge",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "bill",
+      "label": "Billing",
+      "sub": "adds ~0.7%",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "conn",
+      "label": "Connect",
+      "sub": "platform payouts",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "stable",
+      "label": "Stablecoins",
+      "sub": "Bridge, Tempo",
+      "col": 2,
+      "style": "line"
+     }
+    ],
+    "edges": [
+     {
+      "from": "pay",
+      "to": "bill"
+     },
+     {
+      "from": "pay",
+      "to": "conn"
+     },
+     {
+      "from": "conn",
+      "to": "stable",
+      "label": "payouts",
+      "faint": true
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "Revenue tools",
+     "feeds": [
+      "Billing and Metronome"
+     ],
+     "how": "Charge customers on subscriptions or usage. Paid as a share of billed volume.",
+     "items": [
+      {
+       "name": "Stripe Billing",
+       "what": "Subscriptions and invoices.",
+       "earn": "~0.7% of volume",
+       "mono": "Bi",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Metronome",
+       "what": "Usage-based billing for AI companies, acquired Jan 2026.",
+       "earn": "Not published",
+       "mono": "Me",
+       "src": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stablecoin stack",
+     "feeds": [
+      "Bridge and stablecoins"
+     ],
+     "how": "Rails and wallets for moving money as stablecoins.",
+     "items": [
+      {
+       "name": "Bridge",
+       "what": "Stablecoin orchestration and cards.",
+       "earn": "Volume fees",
+       "mono": "Br",
+       "src": [
+        2
+       ]
+      },
+      {
+       "name": "Privy",
+       "what": "Crypto wallets for apps.",
+       "earn": "Not published",
+       "mono": "Pv",
+       "src": []
+      },
+      {
+       "name": "Tempo",
+       "what": "Payments blockchain, incubated with Paradigm.",
+       "earn": "Not published",
+       "mono": "Tp",
+       "src": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Agent payments",
+     "feeds": [
+      "Payments",
+      "Treasury, Issuing and Radar"
+     ],
+     "how": "Open protocols and tools so AI agents can pay and hold money through Stripe.",
+     "items": [
+      {
+       "name": "Agentic Commerce Protocol",
+       "what": "Open checkout standard built with OpenAI.",
+       "earn": "Payment fees",
+       "mono": "ACP",
+       "src": []
+      },
+      {
+       "name": "Machine Payments Protocol",
+       "what": "Agent-to-agent payments, built with Tempo.",
+       "earn": "Payment fees",
+       "mono": "MPP",
+       "src": []
+      },
+      {
+       "name": "Treasury for agents",
+       "what": "Accounts that let agents move a business's money.",
+       "earn": "Not published",
+       "mono": "Tf",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Payments and Billing",
+   "items": [
+    {
+     "id": "tempo",
+     "name": "Tempo",
+     "mono": "Tp",
+     "stage": "early",
+     "text": "A blockchain built for payments, incubated with Paradigm. Visa, Nubank and Shopify are testing it.",
+     "why": "Still in testing, with no revenue published.",
+     "charges": "Not published",
+     "storyIds": [
+      "stripe-mpp-protocol"
+     ],
+     "src": [
+      2
+     ]
+    },
+    {
+     "id": "agent-commerce",
+     "name": "Agentic commerce",
+     "mono": "Ag",
+     "stage": "early",
+     "text": "Open protocols and tools so AI agents can buy, pay and hold money on Stripe.",
+     "why": "Agent buyers are new, and Stripe reports no revenue from them.",
+     "charges": "Payment fees, not published",
+     "storyIds": [
+      "stripe-agentic-commerce-protocol",
+      "stripe-mpp-protocol",
+      "stripe-sessions-2026-ai-economy",
+      "stripe-treasury-agents"
+     ],
+     "src": []
+    },
+    {
+     "id": "stablecoin-cards",
+     "name": "Stablecoin cards",
+     "mono": "Sc",
+     "stage": "early revenue",
+     "text": "Stripe issues and runs cards backed by stablecoins for wallets like Phantom.",
+     "why": "Launched through Bridge, and revenue is not split out.",
+     "charges": "Not published",
+     "storyIds": [
+      "stripe-stablecoin-cards"
+     ],
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "asOf": "From Stripe's 2025 annual letter (Feb 2026) and press coverage. Stripe does not publish revenue. Prices are from a third-party guide. Next refresh after the 2026 letter.",
+  "sources": [
+   {
+    "title": "Axios Pro, Stripe valued at $159B in tender offer (Feb 24, 2026)",
+    "url": "https://www.axios.com/pro/fintech-deals/2026/02/24/stripe-tender-offer-159-billion"
+   },
+   {
+    "title": "FXC Intelligence, Stripe reports volume growth in 2025 (Feb 25, 2026)",
+    "url": "https://www.fxcintel.com/research/analysis/stripe-annual-letter-2025"
+   },
+   {
+    "title": "Stripe 2025 annual letter (Feb 24, 2026)",
+    "url": "https://assets.stripeassets.com/fzn2n1nzq965/3LlGw839Q6kUwxZlLZDtH6/75ddcbada4aa7743dd8ec7d0f9ca497e/Stripe-annual-letter-2025-desktop.pdf"
+   },
+   {
+    "title": "Autumn, What's actually in Stripe's fees (Dec 2026)",
+    "url": "https://useautumn.com/blog/stripe-fees"
+   },
+   {
+    "title": "Chargeflow, Stripe statistics 2026",
+    "url": "https://www.chargeflow.io/blog/stripe-statistics"
    }
   ]
  },
@@ -17365,6 +19767,10 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
  "spotify": {
   "title": "Spotify",
   "path": "M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"
+ },
+ "stripe": {
+  "title": "Stripe",
+  "path": "M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"
  },
  "supabase": {
   "title": "Supabase",

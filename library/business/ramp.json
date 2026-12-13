@@ -1,0 +1,554 @@
+{
+  "slug": "ramp",
+  "name": "Ramp",
+  "mono": "Rp",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private company, no revenue split published",
+  "explainer": "Ramp sells corporate cards and spend software to businesses. Cards are free to use and earn Ramp a fee from merchants. Bill pay, procurement, travel and treasury sit on top. It says it passed $2B in annualized revenue with positive cash flow. A PM should study how one free card became a multi-product suite.",
+  "how": "Gives the card and basic software away, earns merchant fees on spend, then sells paid software and payments products on top.",
+  "mix": {
+    "title": "How Ramp charges",
+    "sub": "no revenue split published",
+    "note": "Ramp does not report revenue by line. Sacra estimates the mix has moved from pure card fees toward subscriptions and payments."
+  },
+  "rows": [
+    {
+      "id": "cards",
+      "name": "Corporate cards and expenses",
+      "mono": "Cd",
+      "price": {
+        "amount": "$0 per user",
+        "unit": "Free plan; Ramp earns merchant fees"
+      },
+      "text": "Cards, expense tracking and approvals. The entry product, free to use.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Merchant fees (~1.6% of volume, Sacra est.)"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "plus",
+      "name": "Ramp Plus",
+      "mono": "+",
+      "price": {
+        "amount": "$15 per user",
+        "unit": "per month; $12 if billed annually"
+      },
+      "text": "Paid tier with deeper accounting sync, multi-entity support and approval automation.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-user subscription plus platform fee"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "bill-pay",
+      "name": "Bill Pay",
+      "mono": "Bp",
+      "price": {
+        "amount": "$0.59",
+        "unit": "per standard ACH payment"
+      },
+      "text": "Pay vendors by ACH, check or wire from one place. Check is $1.99, domestic wire $15, SWIFT wire $20.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-payment fees"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3
+      ]
+    },
+    {
+      "id": "procurement-travel",
+      "name": "Procurement and travel",
+      "mono": "Pt",
+      "price": {
+        "amount": "Not published",
+        "unit": "Procurement is a paid add-on to Plus"
+      },
+      "text": "Purchase requests and travel booking tied to the same spend controls.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Add-on fee"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "treasury",
+      "name": "Treasury",
+      "mono": "Tr",
+      "price": {
+        "amount": "Not published",
+        "unit": "revenue model not disclosed"
+      },
+      "text": "Business accounts that hold customer cash, launched in 2025.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Not published"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "ai-products",
+      "name": "AI products",
+      "mono": "AI",
+      "price": {
+        "amount": "Not published",
+        "unit": "early access or launch stage"
+      },
+      "text": "Router, AI token spend management, Inspect and Glass, launched in 2026.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Not published"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        7,
+        5
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Ramp pricing",
+    "sub": "published list prices",
+    "columns": [
+      "Plan or fee",
+      "Price",
+      "Notes"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0 per user",
+        "Cards, expenses, Bill Pay"
+      ],
+      [
+        "Plus",
+        "$15 per user a month",
+        "$12 billed annually, plus platform fee"
+      ],
+      [
+        "Bill Pay, ACH",
+        "$0.59 each",
+        "Standard ACH"
+      ],
+      [
+        "Bill Pay, check",
+        "$1.99 each",
+        "Billed monthly"
+      ],
+      [
+        "Bill Pay, wire",
+        "$15 domestic, $20 SWIFT",
+        "Waived for some Ramp Checking users"
+      ]
+    ],
+    "note": "Third-party summaries of Ramp's pricing page. The platform fee is not published.",
+    "src": [
+      2,
+      3
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$2B annualized revenue",
+        "note": "Passed over the summer of 2026, with positive cash flow. A run-rate, not audited.",
+        "tag": "company",
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "value": "$60B valuation",
+        "note": "$1.85B round led by Dragoneer, Oct 2026.",
+        "tag": "company",
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "value": "85,000 customers",
+        "note": "Businesses on Ramp, with over $275B annualized purchase volume.",
+        "tag": "company",
+        "src": [
+          4
+        ]
+      }
+    ],
+    "full": {
+      "sub": "revenue, funding and customers",
+      "chart": {
+        "title": "Annualized revenue",
+        "sub": "$M",
+        "label": "Annualized revenue rose from about $476M in Aug 2024 to about $2B in Oct 2026.",
+        "points": [
+          {
+            "date": "2024-08",
+            "value": 476,
+            "label": "$476M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2025-08",
+            "value": 1000,
+            "label": "$1B",
+            "tag": "company",
+            "src": [
+              6
+            ]
+          },
+          {
+            "date": "2025-12",
+            "value": 1225,
+            "label": "$1.2B",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              1
+            ]
+          },
+          {
+            "date": "2026-10",
+            "value": 2000,
+            "label": "$2B",
+            "tag": "company",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "recent rounds",
+          "stats": [
+            {
+              "value": "$1.85B at $60B",
+              "note": "Oct 2026, led by Dragoneer with Thrive, Founders Fund, Sands and Avenir.",
+              "tag": "company",
+              "src": [
+                4,
+                5
+              ]
+            },
+            {
+              "value": "$750M at $44B",
+              "note": "Jun 2026.",
+              "tag": "company",
+              "src": [
+                5
+              ]
+            },
+            {
+              "value": "$500M at $22.5B",
+              "note": "Jul 2025, led by Iconiq Growth.",
+              "tag": "company",
+              "src": [
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Ramp is private, so no quarterly report; news to Dec 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Ramp said it passed $2B annualized revenue with positive cash flow, from $1B in Sep 2025, and raised $1.85B at $60B.",
+        "src": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Valuation rose to $60B in Oct 2026 from $44B in June, as AI products pushed deeper.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Ramp launched Router, one API to evaluate and route across AI models, in Aug 2026.",
+        "src": [
+          7
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Ramp launched in the UK in Sep 2026 with cards, expenses, bill pay and accounting.",
+        "src": [
+          8
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Sacra estimates revenue mix is shifting from pure card fees to subscriptions, bill pay and financing.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Spend controls",
+        "feeds": [
+          "Corporate cards and expenses",
+          "Ramp Plus"
+        ],
+        "how": "Extra products that raise spend on the card or sell software.",
+        "items": [
+          {
+            "name": "Procurement",
+            "what": "Purchase requests and approvals before spend.",
+            "earn": "Paid add-on",
+            "mono": "Pc",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Travel",
+            "what": "Travel booking on company cards.",
+            "earn": "Not published",
+            "mono": "Tv",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Money movement",
+        "feeds": [
+          "Bill Pay",
+          "Treasury"
+        ],
+        "how": "Paying vendors and holding cash.",
+        "items": [
+          {
+            "name": "Accounts Receivable",
+            "what": "Invoicing and collecting from customers, launched Sep 2026.",
+            "earn": "Not published",
+            "mono": "AR",
+            "src": [
+              8
+            ]
+          },
+          {
+            "name": "Ramp Checking",
+            "what": "Business account that waives some Bill Pay fees.",
+            "earn": "Cash held, not published",
+            "mono": "Ck",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "AI products",
+        "feeds": [
+          "AI products"
+        ],
+        "how": "Tools first built for Ramp's own use, now sold.",
+        "items": [
+          {
+            "name": "Router",
+            "what": "One API to route across AI models.",
+            "earn": "Not published",
+            "mono": "Rt",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "AI Token Spend Management",
+            "what": "Spend controls for model tokens.",
+            "earn": "Not published",
+            "mono": "Tk",
+            "src": []
+          },
+          {
+            "name": "Inspect",
+            "what": "Collaborative coding agent, in early access.",
+            "earn": "Not published",
+            "mono": "In",
+            "src": []
+          },
+          {
+            "name": "Glass",
+            "what": "AI product launched Oct 2026.",
+            "earn": "Not published",
+            "mono": "Gl",
+            "src": [
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, new lines not yet reported",
+    "items": [
+      {
+        "id": "router",
+        "name": "Router",
+        "mono": "Rt",
+        "stage": "launched",
+        "text": "One API to evaluate and route across AI models. Ramp says it cut its own AI costs by 30%.",
+        "why": "A new buyer and product for Ramp, with no revenue disclosed.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          7
+        ]
+      },
+      {
+        "id": "ai-token-spend",
+        "name": "AI Token Spend Management",
+        "mono": "Tk",
+        "stage": "launched",
+        "text": "Extends spend management to model tokens.",
+        "why": "Applies the card playbook to AI spend, with no revenue disclosed.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "inspect",
+        "name": "Inspect",
+        "mono": "In",
+        "stage": "early access",
+        "text": "Coding agent Ramp says writes most of its own merged pull requests.",
+        "why": "Sells a developer tool, far from finance, and revenue is unknown.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "uk",
+        "name": "UK launch",
+        "mono": "UK",
+        "stage": "early market",
+        "text": "Cards, expenses, bill pay and accounting for UK businesses, from Sep 2026.",
+        "why": "First big move outside the US, with no market revenue reported.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          8
+        ]
+      }
+    ]
+  },
+  "asOf": "From Ramp's Oct 2026 milestone post, press coverage, Sacra estimates and third-party pricing summaries. Run-rates are company-stated, not audited. Next refresh on the next funding or revenue news.",
+  "sources": [
+    {
+      "title": "Sacra, Ramp at $1B/year (2025)",
+      "url": "https://sacra.com/research/ramp-at-1b-year/"
+    },
+    {
+      "title": "Sacra, Ramp revenue, valuation & funding (2026)",
+      "url": "https://sacra.com/c/ramp/"
+    },
+    {
+      "title": "Activepieces, Ramp pricing and plans 2026",
+      "url": "https://www.activepieces.com/blog/ramp-pricing-plans-free-to-plus-costs-in-2026"
+    },
+    {
+      "title": "Zapro, Ramp pricing guide (Nov 13, 2026)",
+      "url": "https://zapro.ai/pricing-guides/ramp-pricing/"
+    },
+    {
+      "title": "Ramp blog, Ramp at $60B (Oct 2026)",
+      "url": "https://ramp.com/blog/ramp-at-60-billion"
+    },
+    {
+      "title": "TechCrunch, Ramp reaches $60B valuation (Oct 15, 2026)",
+      "url": "https://techcrunch.com/2026/10/15/ramp-reaches-60b-valuation-as-it-pushes-deeper-into-ai"
+    },
+    {
+      "title": "TechCrunch via Yahoo Finance, Ramp hits $1B annualized (Sep 9, 2025)",
+      "url": "https://finance.yahoo.com/news/ramp-says-hit-1b-annualized-172312880.html"
+    },
+    {
+      "title": "Ramp blog, Router launch (Aug 2026)",
+      "url": "https://ramp.com/blog/router-launch"
+    },
+    {
+      "title": "Ramp blog, UK launch (Sep 2026)",
+      "url": "https://ramp.com/blog/uk-launch-en-us"
+    }
+  ]
+}

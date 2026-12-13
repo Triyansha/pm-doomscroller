@@ -1,0 +1,234 @@
+{
+  "slug": "physical-intelligence",
+  "name": "Physical Intelligence",
+  "mono": "Pi",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Robot AI lab, no reported revenue.",
+  "explainer": "Physical Intelligence builds general-purpose AI models that control many kinds of robot, and leaves the hardware to others. It has opened a beta API so outside teams can fine-tune and host those models. It was reported to have no revenue as of Oct 2026. A PM should watch how a research lab turns into a platform.",
+  "how": "Trains robot foundation models, gives some away as open weights, and now rents hosted fine-tuning and inference through a beta API with no public price.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "private, no revenue lines published",
+    "note": "Sacra reported in Oct 2026 that the company had not generated revenue. Funding from investors pays for the work."
+  },
+  "rows": [
+    {
+      "id": "pi-api",
+      "name": "Pi API (beta)",
+      "mono": "API",
+      "price": {
+        "amount": "Not published",
+        "unit": "beta, waitlist only"
+      },
+      "text": "Upload robot data, fine-tune a π model on Pi's servers, and run the policy through a hosted endpoint.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Not disclosed; beta is waitlisted"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "partner-deployments",
+      "name": "Partner deployments",
+      "mono": "Pd",
+      "price": {
+        "amount": "Not published",
+        "unit": "commercial terms unknown"
+      },
+      "text": "Design partners such as Actor, Almond, Chef Robotics, AgRobotics and Formic use the models on real tasks.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Not disclosed"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "open-weights",
+      "name": "Open weights (openpi)",
+      "mono": "Op",
+      "price": {
+        "amount": "$0",
+        "unit": "open source"
+      },
+      "text": "Released π0 weights and code for anyone to use. Free distribution that builds a developer base.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue. Sacra reported none as of Oct 2026.",
+        "src": []
+      },
+      {
+        "value": "~$20B",
+        "note": "Valuation in reported talks, Oct 2026. Not closed. Earlier round ~$5.6B.",
+        "tag": "estimate",
+        "by": "Bloomberg, Sacra",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "value": "5 design partners",
+        "note": "Named for the Pi API beta. Paying customers not published.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest news to Dec 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Talks reported in Oct 2026 to raise at least $1B at ~$20B, nearly double the earlier valuation. Avenir and Lux Capital may lead; not closed.",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Pi API beta opened, letting outside teams fine-tune π models and host inference on Pi's infrastructure.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "No price has been published for the API. Access is by waitlist.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products, by the path to revenue",
+    "groups": [
+      {
+        "name": "Paths to revenue",
+        "feeds": [
+          "Pi API (beta)",
+          "Partner deployments"
+        ],
+        "how": "Ways Pi could charge robot builders. None has a published price.",
+        "items": [
+          {
+            "name": "Hosted fine-tuning",
+            "what": "Pi runs the compute to adapt a π model to a customer's robot data.",
+            "earn": "Not published",
+            "mono": "Ft",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Hosted inference",
+            "what": "A cloud endpoint serves the trained policy to the customer's robot.",
+            "earn": "Not published",
+            "mono": "In",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Per-unit royalties",
+            "what": "Sacra suggests Pi could bundle models with safety runtimes and GPU microservers for robot makers.",
+            "earn": "Possible, per robot",
+            "mono": "Ro",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, no revenue yet",
+    "items": [
+      {
+        "id": "pi-api-bet",
+        "name": "Pi API",
+        "mono": "API",
+        "stage": "beta",
+        "text": "Hosted fine-tuning and inference for robot models, with five named design partners.",
+        "why": "Waitlisted beta with no published price and no reported revenue.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "robot-royalties",
+        "name": "Per-robot licensing",
+        "mono": "Li",
+        "stage": "idea",
+        "text": "Sacra sees a path to royalties from robot makers who integrate the full stack.",
+        "why": "An analyst's view, not a company product.",
+        "charges": "Per unit, speculative",
+        "storyIds": [],
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From press and analyst coverage to Dec 2026. The company posts no funding announcements, so rounds are press reports. Next refresh when pricing or a round is confirmed.",
+  "sources": [
+    {
+      "title": "AlphaSignal, Physical Intelligence opens its robot brain API (Oct 2026)",
+      "url": "https://alphasignal.ai/news/physical-intelligence-opens-its-robot-brain-api-to-outside-teams"
+    },
+    {
+      "title": "Bloomberg, Physical Intelligence in talks for a $20 billion valuation (Oct 27, 2026)",
+      "url": "https://www.bloomberg.com/news/articles/2026-10-27/robotics-lab-physical-intelligence-in-talks-for-a-20-billion-valuation"
+    },
+    {
+      "title": "Sacra, Physical Intelligence valuation, funding and news",
+      "url": "https://sacra.com/c/physical-intelligence/"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "slug": "sierra",
+  "name": "Sierra",
+  "mono": "Si",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "no revenue split published; ARR $400M+",
+  "explainer": "Sierra builds AI agents that handle customer service for large companies, and charges when the agent finishes the job, not per seat or per token. It says it passed $400M ARR in under three years. For a PM, it is the clearest live test of outcome-based pricing for AI.",
+  "how": "Sells AI agents to enterprises and bills per outcome, such as a resolved conversation, with no charge in most unresolved cases.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "how Sierra bills; no split published",
+    "note": "Sierra publishes no price list and no split by product. Rows describe how it bills, not how much each earns."
+  },
+  "rows": [
+    {
+      "id": "resolved-conversations",
+      "name": "Customer service agents",
+      "mono": "CS",
+      "price": {
+        "amount": "Not published",
+        "unit": "per resolved conversation"
+      },
+      "text": "AI agents that answer and resolve support requests for a brand, in chat and now voice.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per outcome; most unresolved chats are free"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "other-outcomes",
+      "name": "Other outcome-based agents",
+      "mono": "Oc",
+      "price": {
+        "amount": "Not published",
+        "unit": "per outcome achieved"
+      },
+      "text": "Agents paid per business result, such as a loan originated, a claim paid or a subscriber saved.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per outcome, set by contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$400M+ ARR",
+        "note": "Passed in Oct 2026, with $150M+ added in Q3.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "$30B valuation",
+        "note": "Series F, $1.75B raised, Nov 2026.",
+        "tag": "company",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "value": "~40% of Fortune 50",
+        "note": "Customer count not published.",
+        "tag": "company",
+        "src": [
+          3
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Company figures, not audited",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Sierra added $150M+ of ARR in Q3 2026 alone and passed $400M ARR, in just over two and a half years.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Sierra raised $1.75B at a $30B valuation on Nov 23, led by Greenoaks and Lightspeed, with Benchmark, Sequoia, GV and Tiger Global returning.",
+        "src": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Voice",
+        "feeds": [
+          "Customer service agents"
+        ],
+        "how": "Adds phone to an agent that began as chat. Paid inside the same outcome fee.",
+        "items": [
+          {
+            "name": "Receptive AI",
+            "what": "Voice-agent platform bought in March 2026 to bring native voice to Sierra.",
+            "earn": "Part of per-outcome fee",
+            "mono": "Ra",
+            "src": [
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "personal-agent-protocol",
+        "name": "Personal Agent Protocol",
+        "mono": "PAP",
+        "stage": "open standard",
+        "text": "An open standard, built with Meta, for how a shopper's own AI agent talks to a company's agent.",
+        "why": "No revenue line yet. It bets that agent-to-agent commerce becomes a channel.",
+        "charges": "Free, open standard",
+        "storyIds": [],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From Sierra's own announcements as reported by press. Figures are company-stated, not audited. Next refresh after the next ARR update.",
+  "sources": [
+    {
+      "title": "CMSWire, Sierra Hits $30B Valuation on $1.75B Series F (Nov 23, 2026)",
+      "url": "https://www.cmswire.com/contact-center/sierra-hits-30b-valuation-on-175b-series-f/"
+    },
+    {
+      "title": "Futurum, Sierra's $30B Valuation: Outcome-Based AI Agents Go Mainstream (2026)",
+      "url": "https://futurumgroup.com/insights/sierras-30b-valuation-outcome-based-ai-agents-go-mainstream/"
+    },
+    {
+      "title": "Bret Taylor on X, Series F announcement (Nov 2026)",
+      "url": "https://x.com/btaylor/status/2124857330152177927"
+    },
+    {
+      "title": "Voiceflow, Sierra AI: What It Is (2026)",
+      "url": "https://www.voiceflow.com/blog/sierra-ai"
+    }
+  ]
+}

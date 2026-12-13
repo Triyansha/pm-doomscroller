@@ -1,0 +1,351 @@
+{
+  "slug": "linear",
+  "name": "Linear",
+  "logo": "si:linear",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private, no revenue split published",
+  "explainer": "Linear sells issue tracking and product planning to software teams, per seat, and is now adding AI agents that write code. It passed $100M ARR with ~160 staff and says it is cashflow positive. For a PM, it shows how an opinionated tool grows by seats, then adds usage-priced AI at provider cost.",
+  "how": "Charges per seat for the tracker, and by usage for coding agents that run in its cloud.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "price per plan, no revenue split",
+    "note": "Linear does not publish revenue by plan, so rows show price, not share."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Free",
+      "mono": "F",
+      "price": {
+        "amount": "$0",
+        "unit": "per user per month"
+      },
+      "text": "Entry plan with unlimited members, 2 teams and 250 issues. Teams outgrow it quickly.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, capped by issues and teams"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "basic",
+      "name": "Basic",
+      "mono": "B",
+      "price": {
+        "amount": "$10",
+        "unit": "per user per month, billed annually"
+      },
+      "text": "First paid tier for small teams, with admin roles and full API access.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "mono": "Bu",
+      "price": {
+        "amount": "$16",
+        "unit": "per user per month, billed annually"
+      },
+      "text": "Unlimited teams, private teams, guests, Triage Intelligence and Insights.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "linear-private-teams-incident",
+        "linear-documents-homes"
+      ],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "quote"
+      },
+      "text": "Custom contracts for large companies.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated per seat"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "coding-sessions",
+      "name": "Coding sessions",
+      "mono": "Cs",
+      "price": {
+        "amount": "Provider token rates + $0.25",
+        "unit": "per 20-minute sandbox block"
+      },
+      "text": "Cloud agent that writes code from an issue. Billed on usage, not seats.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage, no token markup"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "linear-coding-sessions",
+        "linear-code-intelligence",
+        "linear-diffs-review",
+        "linear-ci-bottleneck"
+      ],
+      "src": [
+        2,
+        3
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Price list",
+    "sub": "per user per month, billed annually",
+    "columns": [
+      "Plan",
+      "Price",
+      "Notes"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "2 teams, 250 issues"
+      ],
+      [
+        "Basic",
+        "$10",
+        "Admin roles, full API"
+      ],
+      [
+        "Business",
+        "$16",
+        "Unlimited teams, private teams, Insights"
+      ],
+      [
+        "Enterprise",
+        "Custom",
+        "Sales-led"
+      ],
+      [
+        "Coding sessions",
+        "Tokens at provider rates + $0.25 per 20 min",
+        "No markup on tokens"
+      ]
+    ],
+    "note": "Plan prices from a third-party summary of Linear's pricing page. Check linear.app/pricing.",
+    "src": [
+      0,
+      2
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": ">$100M ARR",
+        "note": "Passed earlier in 2026, with 177% net revenue retention.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "$2.5B",
+        "note": "Valuation of the Aug 2026 employee tender offer.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "40,000+ paying customers",
+        "note": "Companies on paid plans, Aug 2026.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Aug to Dec 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Linear ran a second employee tender at a $2.5B valuation on Aug 26, after passing $100M ARR, with 40,000+ paying customers.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Coding sessions moved to provider token rates with no markup, plus $0.25 per 20-minute sandbox, on Aug 20.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Bring your own key now lets teams use their own provider credits and negotiated rates in the cloud coding agent.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Loops can now be triggered from Slack and GitHub, and shared as templates.",
+        "src": [
+          3
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the plan they feed",
+    "groups": [
+      {
+        "name": "Agents",
+        "feeds": [
+          "Business",
+          "Coding sessions"
+        ],
+        "how": "AI features that raise seat value and add usage charges.",
+        "items": [
+          {
+            "name": "Linear Agent",
+            "what": "Built-in agent grounded in roadmap, issues and code.",
+            "earn": "Raises seat value",
+            "mono": "LA",
+            "src": []
+          },
+          {
+            "name": "Loops",
+            "what": "Automations that respond to changes in Linear and connected tools.",
+            "earn": "Raises seat value",
+            "mono": "Lp",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Diffs",
+            "what": "Fast code review, now on iOS and Android.",
+            "earn": "Raises seat value",
+            "mono": "Df",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Linear Documents",
+            "what": "Documents with a home inside Linear.",
+            "earn": "Raises seat value",
+            "mono": "Dc",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "coding-sessions-bet",
+        "name": "Coding sessions",
+        "mono": "Cs",
+        "stage": "launched Jun 2026",
+        "text": "Cloud agent that writes code from a Linear issue. Usage-priced.",
+        "why": "Revenue is not split out, and it pushes a tracker into coding.",
+        "charges": "Tokens at cost + $0.25 per 20 min",
+        "storyIds": [
+          "linear-coding-sessions",
+          "linear-agent-bug-fix"
+        ],
+        "src": [
+          2
+        ]
+      },
+      {
+        "id": "loops",
+        "name": "Loops",
+        "mono": "Lp",
+        "stage": "launched Jul 2026",
+        "text": "Team-wide automations that run product work from triggers in Linear, Slack and GitHub.",
+        "why": "Pricing is not published separately and it is unproven as a revenue line.",
+        "charges": "Not published",
+        "storyIds": [
+          "linear-automations-team-loops"
+        ],
+        "src": [
+          3
+        ]
+      }
+    ]
+  },
+  "asOf": "From Linear's Aug 2026 tender disclosure as reported, its changelog and a third-party pricing summary. Figures are company-stated and unaudited.",
+  "sources": [
+    {
+      "title": "Quackback, Linear pricing in 2026",
+      "url": "https://quackback.io/blog/linear-pricing"
+    },
+    {
+      "title": "X trending, Linear and Instinct reach $2.5B valuation (Aug 2026)",
+      "url": "https://x.com/i/trending/2092618214618349895"
+    },
+    {
+      "title": "Linear changelog, Coding sessions: environments, browser use, updated pricing (Aug 20, 2026)",
+      "url": "https://linear.app/changelog/2026-08-20-coding-environments"
+    },
+    {
+      "title": "Linear, Now and changelog (Dec 2026)",
+      "url": "https://linear.app/now"
+    }
+  ]
+}

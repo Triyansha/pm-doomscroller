@@ -1,0 +1,190 @@
+{
+  "slug": "perplexity",
+  "name": "Perplexity",
+  "logo": "si:perplexity",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Updated to Dec 2026 news and pricing.",
+  "explainer": "Perplexity is an AI answer engine that now also ships a browser and an agent called Computer. Consumers and teams pay monthly plans with credits. Developers pay per token. Sacra estimates ~$1B annualized revenue in Nov 2026, up from $232M a year earlier. A PM should study how features launch on the top tier, then move down.",
+  "how": "Sells subscriptions to people and teams, credits for agent work, and per-token access to models through an API.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "list prices, no reported split",
+    "note": "Perplexity does not publish revenue by line."
+  },
+  "rows": [
+    {
+      "id": "subscriptions",
+      "name": "Pro and Max plans",
+      "mono": "Pr",
+      "price": {
+        "amount": "$20 to $200",
+        "unit": "per month (Pro, Max)"
+      },
+      "text": "Monthly plans for individuals, with more searches, models and agent credits on higher tiers.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "$40",
+        "unit": "per seat per month (Enterprise Pro)"
+      },
+      "text": "Team plans with admin controls and shared workspaces.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "api",
+      "name": "API",
+      "mono": "Ap",
+      "price": {
+        "amount": "Per token",
+        "unit": "plus per-request fee"
+      },
+      "text": "Search and model access for developers, billed by usage.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage-based"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$1B annualized",
+        "note": "Revenue run rate, Nov 2026, up from $232M a year earlier.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Valuation.",
+        "src": []
+      },
+      {
+        "value": "Not published",
+        "note": "Paying customers.",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest estimate, Nov 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Sacra estimates ~$1B annualized revenue in Nov 2026, up from $232M a year earlier.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products, by the line they feed",
+    "groups": [
+      {
+        "name": "Products",
+        "feeds": [
+          "Pro and Max plans"
+        ],
+        "how": "Surfaces that give people reasons to pay for a plan.",
+        "items": [
+          {
+            "name": "Answer engine",
+            "what": "Search that answers with cited sources.",
+            "earn": "Free tier, Pro upsell",
+            "mono": "Ae",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Computer",
+            "what": "Agent that does tasks for you.",
+            "earn": "Plan credits",
+            "mono": "Co",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "browser",
+        "name": "Browser",
+        "mono": "Br",
+        "stage": "early",
+        "text": "A web browser with the answer engine and agent built in.",
+        "why": "No separate revenue is published.",
+        "charges": "Bundled in plans",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "asOf": "From Perplexity pricing pages and Sacra estimates. Figures are approx. Next refresh on new funding or pricing news.",
+  "sources": [
+    {
+      "title": "Perplexity, plans and pricing",
+      "url": "https://www.perplexity.ai/pro"
+    },
+    {
+      "title": "Sacra, Perplexity revenue and valuation",
+      "url": "https://sacra.com/c/perplexity/"
+    },
+    {
+      "title": "Perplexity API pricing docs",
+      "url": "https://docs.perplexity.ai/guides/pricing"
+    }
+  ]
+}

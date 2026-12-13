@@ -1,0 +1,469 @@
+{
+  "slug": "vercel",
+  "name": "Vercel",
+  "logo": "si:vercel",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private, no revenue split published",
+  "explainer": "Vercel hosts web apps and AI agents for developers. Next.js and the AI SDK are free and open source, and the paid cloud underneath bills seats plus metered usage. It reported ~$600M ARR in Oct 2026. For a PM, it shows how free tools feed a usage meter, and how that meter keeps being redrawn.",
+  "how": "Gives away open-source frameworks, then charges a seat fee and meters on hosting, AI model traffic, sandboxes and agents.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "list prices, no revenue split published",
+    "note": "Vercel does not publish revenue by product. Rows show price points, not shares."
+  },
+  "rows": [
+    {
+      "id": "hobby",
+      "name": "Hobby",
+      "mono": "Hb",
+      "price": {
+        "amount": "$0",
+        "unit": "per month, non-commercial"
+      },
+      "text": "Free plan for personal, non-commercial projects. Top of the funnel.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, with usage limits"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "$20",
+        "unit": "per deploying seat a month, incl. credit"
+      },
+      "text": "Self-serve plan for teams. A seat fee with a usage credit, then metered overage.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Seat fee, then metered usage past the credit"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "vercel-pro-credits",
+        "vercel-standard-builds-metered"
+      ],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "annual contract"
+      },
+      "text": "Custom contracts for large companies, with committed spend and compliance features.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated commit"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "ai-gateway",
+      "name": "AI Gateway",
+      "mono": "Gw",
+      "price": {
+        "amount": "Provider list price",
+        "unit": "prepaid credits, no token markup"
+      },
+      "text": "One endpoint to many AI models. Passes through model prices and meters add-ons.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Prepaid credits, metered add-ons"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "agent-compute",
+      "name": "Sandbox, Workflows and Agent",
+      "mono": "Sb",
+      "price": {
+        "amount": "$0.128",
+        "unit": "per vCPU-hour active CPU, plus memory"
+      },
+      "text": "Compute for running agent code, long workflows and Vercel's AI code reviewer.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Metered by use"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "vercel-better-auth"
+      ],
+      "src": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "v0",
+      "name": "v0",
+      "mono": "v0",
+      "price": {
+        "amount": "Free to Enterprise",
+        "unit": "credit-based plans"
+      },
+      "text": "AI app builder for people who do not code. Sold on credit plans.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Credit plans: Free, Plus, Business, Enterprise"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        5
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$600M ARR",
+        "note": "Last reported Oct 2026, up from ~$100M in early 2024.",
+        "tag": "company",
+        "by": "Vercel",
+        "src": [
+          0,
+          8
+        ]
+      },
+      {
+        "value": "$9.3B",
+        "note": "Series F post-money valuation, Sep 2025. $300M raised.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Vercel does not give a paying-customer count.",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "annualized revenue run rate",
+      "chart": {
+        "title": "ARR, $M",
+        "sub": "company-reported run rate",
+        "label": "Annualized revenue run rate rose from ~$100M in early 2024 to ~$600M in Oct 2026.",
+        "points": [
+          {
+            "date": "2024-01",
+            "value": 100,
+            "label": "~$100M",
+            "tag": "company",
+            "by": "Vercel",
+            "src": [
+              8
+            ]
+          },
+          {
+            "date": "2025-05",
+            "value": 200,
+            "label": "~$200M",
+            "tag": "company",
+            "by": "Vercel",
+            "src": [
+              8
+            ]
+          },
+          {
+            "date": "2026-02",
+            "value": 340,
+            "label": "~$340M",
+            "tag": "company",
+            "by": "Vercel",
+            "src": [
+              8
+            ]
+          },
+          {
+            "date": "2026-07",
+            "value": 500,
+            "label": "~$500M",
+            "tag": "company",
+            "by": "Vercel",
+            "src": [
+              8
+            ]
+          },
+          {
+            "date": "2026-10",
+            "value": 600,
+            "label": "~$600M",
+            "tag": "company",
+            "by": "Vercel",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "last priced round",
+          "stats": [
+            {
+              "value": "$300M Series F",
+              "note": "Co-led by Accel and GIC, Sep 2025.",
+              "tag": "company",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "$3.25B",
+              "note": "Valuation ~15 months earlier, before the Series F.",
+              "tag": "investor",
+              "by": "SaaStr",
+              "src": [
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "title": "IPO",
+          "sub": "no filing",
+          "stats": [
+            {
+              "value": "No S-1",
+              "note": "CEO said the company is getting more ready, Apr 2026. Still private.",
+              "tag": "company",
+              "src": [
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest moves to Dec 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "ARR reached ~$600M in Oct 2026, up from ~$340M in Feb 2026, as AI agents and AI-built apps drove demand.",
+        "src": [
+          0,
+          8,
+          6
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Pro now costs $20 per deploying seat with a $20 monthly usage credit, with metered use beyond it.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "AI products bill on meters: Sandbox, Workflows and Vercel Agent by use, AI Gateway by prepaid credit with no token markup.",
+        "src": [
+          5,
+          4
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Vercel bought Better Auth in Jul 2026 to bring agent identity into its platform. The library stays free and open source.",
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products and free tools, by what they feed",
+    "groups": [
+      {
+        "name": "Free and open source",
+        "feeds": [
+          "Hobby",
+          "Pro"
+        ],
+        "how": "Free tools that pull developers onto the paid host.",
+        "items": [
+          {
+            "name": "Next.js",
+            "what": "React framework, built and maintained by Vercel.",
+            "earn": "Free, drives hosting",
+            "mono": "Nx",
+            "src": []
+          },
+          {
+            "name": "AI SDK",
+            "what": "Open-source toolkit for building AI apps.",
+            "earn": "Free, drives AI Gateway",
+            "mono": "AI",
+            "src": []
+          },
+          {
+            "name": "Better Auth",
+            "what": "Open-source login library, bought Jul 2026. Stays free.",
+            "earn": "Free, agent identity",
+            "mono": "Ba",
+            "src": [
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Inside the AI cloud",
+        "feeds": [
+          "AI Gateway",
+          "Sandbox, Workflows and Agent"
+        ],
+        "how": "Metered products for AI apps and agents.",
+        "items": [
+          {
+            "name": "Sandbox",
+            "what": "Isolated machines for running agent code.",
+            "earn": "Metered CPU and memory",
+            "mono": "Sb",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Workflows",
+            "what": "Durable long-running jobs.",
+            "earn": "Metered",
+            "mono": "Wf",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Vercel Agent",
+            "what": "AI assistant for code review and debugging.",
+            "earn": "Metered by token",
+            "mono": "Ag",
+            "src": [
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "agent-identity",
+        "name": "Agent identity",
+        "mono": "Id",
+        "stage": "early",
+        "text": "Better Auth's Agent Auth protocol, to give AI agents scoped, revocable access to systems.",
+        "why": "Open source and free so far, and no separate charge is published.",
+        "charges": "Not published",
+        "storyIds": [
+          "vercel-better-auth"
+        ],
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "asOf": "From Vercel announcements, press and third-party pricing guides to Dec 2026. Revenue is company-reported run rate, not audited.",
+  "sources": [
+    {
+      "title": "Specter, Vercel revenue and valuation (Nov 2026)",
+      "url": "https://www.tryspecter.com/revenue-valuation/vercel"
+    },
+    {
+      "title": "Business Wire via Morningstar, Vercel closes Series F at $9.3B (Sep 30, 2025)",
+      "url": "https://www.morningstar.com/news/business-wire/20250930898216/vercel-closes-series-f-at-93b-valuation-to-scale-the-ai-cloud"
+    },
+    {
+      "title": "Figment, Vercel pricing explained: Hobby, Pro and Enterprise",
+      "url": "https://figment.so/blog/vercel-pricing"
+    },
+    {
+      "title": "Beam, Vercel Sandbox pricing explained",
+      "url": "https://www.beam.cloud/blog/vercel-sandbox-pricing-explained"
+    },
+    {
+      "title": "Maxim, Vercel AI Gateway pricing, limits and alternatives",
+      "url": "https://www.getmaxim.ai/articles/vercel-ai-gateway/"
+    },
+    {
+      "title": "Licenseware, Vercel AI products licensing",
+      "url": "https://wiki.licenseware.io/wiki/vercel-ai-products-licensing/"
+    },
+    {
+      "title": "TechCrunch via NewsBreak, Vercel CEO signals IPO readiness (Apr 13, 2026)",
+      "url": "https://www.newsbreak.com/techcrunch-com-332114314/4589534793887-vercel-ceo-guillermo-rauch-signals-ipo-readiness-as-ai-agents-fuel-revenue-surge"
+    },
+    {
+      "title": "The Stack, Vercel buying Better Auth (Jul 2026)",
+      "url": "https://www.thestack.technology/vercels-agent-identity-buying-better-auth/"
+    },
+    {
+      "title": "Technology Checker, Vercel statistics report (Nov 2026)",
+      "url": "https://technologychecker.io/blog/vercel-statistics-report"
+    },
+    {
+      "title": "SaaStr, How Vercel hit $9.3B",
+      "url": "https://www.saastr.com/how-vercel-hit-9-3b-and-replit-hit-3b-after-a-decade-the-long-paths-to-ai-overnight-success/"
+    }
+  ]
+}

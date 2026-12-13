@@ -1,0 +1,506 @@
+{
+  "slug": "cognition",
+  "name": "Cognition (Devin, Windsurf)",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. No revenue split published",
+  "explainer": "Cognition sells AI that writes software. Devin takes a task and returns a pull request. Windsurf, bought in 2025, is the code editor where Devin now sits. Both charge a flat fee plus usage, and enterprises pay most. Run-rate revenue passed $1.4B by Dec 2026. A PM should watch how it prices compute-heavy agents.",
+  "how": "Sells Devin and Windsurf by subscription plus metered usage, and sells enterprises a contract backed by a productivity guarantee.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue split published",
+    "note": "Cognition does not split revenue between Devin and Windsurf. Run-rate covers both. Prices below are list prices."
+  },
+  "rows": [
+    {
+      "id": "devin",
+      "name": "Devin",
+      "mono": "Dv",
+      "price": {
+        "amount": "$0 to $200",
+        "unit": "per month; Teams from $80 minimum"
+      },
+      "text": "Autonomous software engineer. Takes a task, returns a pull request. Self-serve plans plus usage credits.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly plan, quotas, then usage at API pricing"
+        },
+        {
+          "k": "Apr 2026",
+          "v": "New plans replace $500 Team entry; Ask Devin, DeepWiki, Devin Review now paid",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "mono": "Ws",
+      "price": {
+        "amount": "$0 to $40",
+        "unit": "per user per month"
+      },
+      "text": "Agentic code editor bought in July 2025. Windsurf 2.0 puts Devin inside it.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, with monthly credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        7,
+        12
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "per contract"
+      },
+      "text": "Custom contracts for large engineering teams, with a guarantee on output. Enterprise usage grew over 10x in early 2026.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated; usage-based"
+        },
+        {
+          "k": "Guarantee",
+          "v": "Up to $10M per customer",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "cognition-ai-guarantee"
+      ],
+      "src": [
+        3,
+        5,
+        11
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "List prices",
+    "sub": "Per month, Dec 2026",
+    "columns": [
+      "Plan",
+      "Devin",
+      "Windsurf"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "$0, 25 credits"
+      ],
+      [
+        "Pro",
+        "$20",
+        "$20, 500 credits"
+      ],
+      [
+        "Max",
+        "$200",
+        "Not listed"
+      ],
+      [
+        "Teams",
+        "$80 minimum, $40 per full seat",
+        "$40 per user"
+      ],
+      [
+        "Enterprise",
+        "Custom",
+        "Custom"
+      ]
+    ],
+    "note": "Third-party price guides. Devin Free, Pro and Max replaced the $500 Team entry plan in April 2026. Windsurf figures are from July 2026.",
+    "src": [
+      1,
+      2,
+      6
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "Over $1.4B run-rate",
+        "note": "Annualized revenue, Devin and Windsurf combined, Dec 2026. Not audited.",
+        "tag": "company",
+        "src": [
+          4
+        ]
+      },
+      {
+        "value": "$78B",
+        "note": "Post-money valuation, Dec 2026 round of over $3B.",
+        "tag": "company",
+        "src": [
+          4
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Customer count.",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "Run-rate, not audited",
+      "chart": {
+        "title": "Run-rate revenue",
+        "sub": "$M",
+        "label": "Run-rate revenue rose from ~$203M at end of 2025 (Sacra estimate) to $492M in May, $1B in Sep and over $1.4B in Dec 2026.",
+        "points": [
+          {
+            "date": "2025-12",
+            "value": 203,
+            "label": "$203M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-05",
+            "value": 492,
+            "label": "$492M",
+            "tag": "company",
+            "src": [
+              5
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 1000,
+            "label": "$1B",
+            "tag": "company",
+            "src": [
+              10
+            ]
+          },
+          {
+            "date": "2026-12",
+            "value": 1400,
+            "label": "$1.4B+",
+            "tag": "company",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "Rounds announced by Cognition",
+          "stats": [
+            {
+              "value": "$10.2B",
+              "note": "Sep 2025. Over $400M raised, led by Founders Fund.",
+              "tag": "company",
+              "src": [
+                8
+              ]
+            },
+            {
+              "value": "$26B",
+              "note": "May 2026. Over $1B raised, led by Lux, General Catalyst and 8VC.",
+              "tag": "company",
+              "src": [
+                5
+              ]
+            },
+            {
+              "value": "$48B",
+              "note": "Sep 2026. Over $2B raised, led by a16z and Accel.",
+              "tag": "company",
+              "src": [
+                8
+              ]
+            },
+            {
+              "value": "$78B",
+              "note": "Dec 2026. Over $3B raised, led by Founders Fund and others.",
+              "tag": "company",
+              "src": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Windsurf at purchase",
+          "sub": "Before the deal",
+          "stats": [
+            {
+              "value": "$82M ARR",
+              "note": "Windsurf recurring revenue at the July 2025 deal, 350+ enterprise customers.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Apr to Dec 2026, company posts",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Raised over $3B at $78B in Dec 2026, up from $48B in Sep. Run-rate revenue went from nearly $900M to over $1.4B.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Run-rate crossed $1B in Sep 2026, from $492M in May, on fast enterprise growth.",
+        "src": [
+          10,
+          5
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Apr 2026 plans replaced the $500 Team entry with Free, Pro, Max, Teams and Enterprise. Ask Devin, DeepWiki and Devin Review became paid.",
+        "src": [
+          6
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Windsurf 2.0 put Devin inside the editor with an Agent Command Center for local and cloud agents.",
+        "src": [
+          12
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "The AI Productivity Guarantee backs enterprise deals with up to $10M per customer if Devin delivers less than promised.",
+        "src": [
+          3,
+          11
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "Smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Devin products",
+        "feeds": [
+          "Devin"
+        ],
+        "how": "Tools around the agent. Priced by compute used.",
+        "items": [
+          {
+            "name": "Ask Devin",
+            "what": "Questions answered about a codebase.",
+            "earn": "Paid since Apr 2026",
+            "mono": "Ak",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "DeepWiki",
+            "what": "Auto-generated docs for repos.",
+            "earn": "Paid since Apr 2026",
+            "mono": "DW",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Devin Review",
+            "what": "AI code review for pull requests.",
+            "earn": "Paid since Apr 2026",
+            "mono": "Rv",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Devin Bots and Security 2.0",
+            "what": "Launched with the Dec 2026 round.",
+            "earn": "Usage-based",
+            "mono": "Bt",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Windsurf features",
+        "feeds": [
+          "Windsurf"
+        ],
+        "how": "Reasons to stay in the editor.",
+        "items": [
+          {
+            "name": "Agent Command Center",
+            "what": "Kanban view of local and cloud agents, in Windsurf 2.0.",
+            "earn": "Seats and credits",
+            "mono": "AC",
+            "src": [
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Models",
+        "feeds": [
+          "Devin",
+          "Windsurf"
+        ],
+        "how": "Own models to cut inference cost.",
+        "items": [
+          {
+            "name": "SWE model line",
+            "what": "SWE-1.5 to SWE-2. SWE-2 is said to come within a point of a frontier model on Cognition's benchmark at 64% lower cost.",
+            "earn": "Lowers cost of usage",
+            "mono": "SW",
+            "src": [
+              9
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "productivity-guarantee",
+        "name": "AI Productivity Guarantee",
+        "mono": "PG",
+        "stage": "launched Jun 2026",
+        "text": "Up to $10M per enterprise customer if Devin delivers less engineering output than the customer pays for.",
+        "why": "Untested pricing idea that sells outcomes, not seats or tokens.",
+        "charges": "Enterprise contract",
+        "storyIds": [
+          "cognition-ai-guarantee"
+        ],
+        "src": [
+          3,
+          11
+        ]
+      },
+      {
+        "id": "swe-models",
+        "name": "SWE models",
+        "mono": "SW",
+        "stage": "in product",
+        "text": "Cognition's own coding models, built to run agents at lower cost.",
+        "why": "No separate revenue. Benchmarks are Cognition's own.",
+        "charges": "Not sold separately",
+        "storyIds": [],
+        "src": [
+          9
+        ]
+      },
+      {
+        "id": "devin-security",
+        "name": "Devin Bots and Security 2.0",
+        "mono": "Bt",
+        "stage": "new Dec 2026",
+        "text": "New Devin products launched alongside the $78B round.",
+        "why": "Just launched, no reported revenue.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From Cognition's company posts, Sacra and third-party price guides, to Dec 2026. Run-rate figures are company-reported and unaudited. Next refresh at the next funding or revenue post.",
+  "sources": [
+    {
+      "title": "Sacra, Cognition revenue, valuation and funding (Dec 2026)",
+      "url": "https://sacra.com/c/cognition/"
+    },
+    {
+      "title": "Lindy, Devin pricing 2026",
+      "url": "https://www.lindy.ai/blog/devin-pricing"
+    },
+    {
+      "title": "Jetadmin, Windsurf pricing guide (Jul 2026)",
+      "url": "https://www.jetadmin.io/blog/untitled-43/amp/"
+    },
+    {
+      "title": "Cognition on X, AI Productivity Guarantee (Jun 2026)",
+      "url": "https://x.com/cognition/status/2065466791430615516"
+    },
+    {
+      "title": "Cognition blog, funding at $78B (Dec 3, 2026)",
+      "url": "https://cognition.ai/blog/cognition-at-78b"
+    },
+    {
+      "title": "Cognition blog, Series D (May 27, 2026)",
+      "url": "https://cognition.ai/blog/series-d"
+    },
+    {
+      "title": "Cognition blog, new self-serve plans for Devin (Apr 14, 2026)",
+      "url": "https://cognition.ai/blog/new-self-serve-plans-for-devin"
+    },
+    {
+      "title": "Cognition blog, Windsurf acquisition (Jul 2025)",
+      "url": "https://cognition.ai/blog/windsurf"
+    },
+    {
+      "title": "Cognition blog, Series E (Sep 8, 2026)",
+      "url": "https://cognition.ai/blog/series-e"
+    },
+    {
+      "title": "Cognition blog, SWE-2",
+      "url": "https://cognition.ai/blog/swe-2"
+    },
+    {
+      "title": "Cognition blog, $1B run-rate (Sep 25, 2026)",
+      "url": "https://cognition.ai/blog/1b-run-rate"
+    },
+    {
+      "title": "Cognition blog, AI Productivity Guarantee (Jun 4, 2026)",
+      "url": "https://cognition.ai/blog/ai-guarantee"
+    },
+    {
+      "title": "Windsurf blog, Windsurf 2.0 (Apr 15, 2026)",
+      "url": "https://windsurf.com/blog/windsurf-2-0"
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "slug": "granola",
+  "name": "Granola",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "three plans, price per user per month",
+  "explainer": "Granola is an AI notepad for meetings. It listens to your device audio, with no bot in the call, and turns your rough notes into a clean write-up. It sells per seat to individuals and teams. A PM should watch how it moved from a notetaker, now a built-in feature elsewhere, toward being the context layer other AI tools read.",
+  "how": "Free to try, then charged per user per month, with the big step up at Enterprise for security and admin controls.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "price per user per month, by plan",
+    "note": "Revenue by plan is not published, so there are no shares. Every active workspace member counts as a paid seat."
+  },
+  "rows": [
+    {
+      "id": "basic",
+      "name": "Basic",
+      "mono": "B",
+      "price": {
+        "amount": "$0",
+        "unit": "per user per month"
+      },
+      "text": "Free plan for individuals trying the app. Limited note history.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, 30 days of history"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "mono": "Bz",
+      "price": {
+        "amount": "$14",
+        "unit": "per user per month"
+      },
+      "text": "Paid plan for individuals and teams, with shared notes and the wider feature set.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, billed monthly"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "from $35",
+        "unit": "per user per month"
+      },
+      "text": "For large companies that need SSO, SCIM, an audit API, HIPAA workspaces and retention controls.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, annual contracts"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        6
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "not published",
+        "note": "Revenue and ARR. Bloomberg reported revenue grew 250% in the quarter before the Series C.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "$1.5B",
+        "note": "Valuation at the $125M Series C, led by Index Ventures, Mar 2026.",
+        "tag": "company",
+        "src": [
+          3
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Customer count. Named customers include Vanta, Gusto, Asana and Cursor.",
+        "src": [
+          8
+        ]
+      }
+    ],
+    "full": {
+      "sub": "funding and who pays",
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "three rounds in 17 months",
+          "stats": [
+            {
+              "value": "$20M",
+              "note": "Series A, led by Spark Capital, Oct 2024.",
+              "tag": "company",
+              "src": [
+                4
+              ]
+            },
+            {
+              "value": "$43M at $250M",
+              "note": "Series B, led by NFDG, May 2025.",
+              "tag": "company",
+              "src": [
+                5
+              ]
+            },
+            {
+              "value": "$125M at $1.5B",
+              "note": "Series C, led by Index Ventures, Mar 2026.",
+              "tag": "company",
+              "src": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Who pays",
+          "sub": "from solo users to companies",
+          "stats": [
+            {
+              "value": "66%",
+              "note": "Share of Ramp organizations with an AI notetaker vendor that use Granola, Oct 2026.",
+              "tag": "estimate",
+              "by": "Ramp data",
+              "src": [
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in late 2026",
+    "sub": "Latest company news to Dec 2026",
+    "items": [
+      {
+        "kind": "new",
+        "text": "Agent brief launched in Nov 2026: a daily summary written from your meetings for Claude, ChatGPT and other agents to read.",
+        "src": [
+          7
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "Notes became a data source for other tools. The Mar 2026 release added Spaces, personal and enterprise APIs, an updated MCP server and admin dashboards.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Series C raised $125M at a $1.5B valuation in Mar 2026, up from $250M in May 2025.",
+        "src": [
+          3,
+          5
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Ramp data put Granola at 66% of organizations with a notetaker vendor in Oct 2026, up 36 points in a year.",
+        "src": [
+          8
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the plan they feed",
+    "groups": [
+      {
+        "name": "Context for AI tools",
+        "feeds": [
+          "Business",
+          "Enterprise"
+        ],
+        "how": "Ways to get meeting notes into other AI tools. Paid through the seat price, with admin controls at Enterprise.",
+        "items": [
+          {
+            "name": "MCP server",
+            "what": "Lets Claude, ChatGPT and Cursor query your meeting notes.",
+            "earn": "Seat price",
+            "mono": "MCP",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Personal and enterprise APIs",
+            "what": "Programmatic access to notes for teams and companies.",
+            "earn": "Seat price",
+            "mono": "API",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Agent brief",
+            "what": "A daily summary written from your meetings for other agents.",
+            "earn": "Seat price",
+            "mono": "Ab",
+            "src": [
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Team features",
+        "feeds": [
+          "Business",
+          "Enterprise"
+        ],
+        "how": "Features that make a team, not one person, the buyer.",
+        "items": [
+          {
+            "name": "Spaces",
+            "what": "Shared folders of team notes.",
+            "earn": "Seat price",
+            "mono": "Sp",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Recipes",
+            "what": "Saved expert prompts that run over your meeting notes in Granola Chat.",
+            "earn": "Seat price",
+            "mono": "Re",
+            "src": []
+          },
+          {
+            "name": "Admin dashboards",
+            "what": "Shows IT how many people use the app and how much data they create.",
+            "earn": "Enterprise seat price",
+            "mono": "Ad",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "context-layer",
+        "name": "Company context layer",
+        "mono": "Cx",
+        "stage": "early",
+        "text": "APIs and an MCP server that let other AI tools read your meeting notes.",
+        "why": "Revenue still comes from seats. No separate charge for this yet.",
+        "charges": "Not separately priced",
+        "storyIds": [],
+        "src": [
+          1
+        ]
+      },
+      {
+        "id": "agent-brief",
+        "name": "Agent brief",
+        "mono": "Ab",
+        "stage": "new, Nov 2026",
+        "text": "A daily summary of your meetings, written for AI agents to read.",
+        "why": "Launched weeks ago, and no published usage or price.",
+        "charges": "Not separately priced",
+        "storyIds": [],
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "asOf": "From Granola's pricing page and blog, plus press on the Series C. Revenue and customer counts are not published. Next refresh on new funding or pricing news.",
+  "sources": [
+    {
+      "title": "Granola pricing",
+      "url": "https://www.granola.ai/pricing"
+    },
+    {
+      "title": "Granola, Series C announcement (Mar 25, 2026)",
+      "url": "https://www.granola.ai/blog/series-c"
+    },
+    {
+      "title": "SiliconANGLE, Granola raises $125M at $1.5B (Mar 25, 2026)",
+      "url": "https://siliconangle.com/2026/03/25/granola-raises-125m-1-5b-valuation-ai-note-taking-app/"
+    },
+    {
+      "title": "TechCrunch, Granola raises $125M, hits $1.5B valuation (Mar 25, 2026)",
+      "url": "https://techcrunch.com/2026/03/25/granola-raises-125m-hits-1-5b-valuation-as-it-expands-from-meeting-notetaker-to-enterprise-ai-app/"
+    },
+    {
+      "title": "Granola, Series A announcement (Oct 23, 2024)",
+      "url": "https://www.granola.ai/blog/series-a"
+    },
+    {
+      "title": "TechCrunch, Granola raises $43M at $250M valuation (May 14, 2025)",
+      "url": "https://techcrunch.com/2025/05/14/ai-note-taking-app-granola-raises-43m-at-250m-valuation-launches-collaborative-features"
+    },
+    {
+      "title": "tl;dv, Granola pricing in 2026",
+      "url": "https://tldv.io/blog/granola-pricing/"
+    },
+    {
+      "title": "Granola, Introducing your agent brief (Nov 11, 2026)",
+      "url": "https://www.granola.ai/blog/introducing-your-agent-brief"
+    },
+    {
+      "title": "Origin Notes, Granola's GTM playbook",
+      "url": "https://originnotes.substack.com/p/granola-gtm-playbook"
+    }
+  ]
+}

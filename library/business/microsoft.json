@@ -1,0 +1,536 @@
+{
+  "slug": "microsoft",
+  "name": "Microsoft",
+  "mono": "MS",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q1 FY2027 results.",
+  "explainer": "Microsoft rents cloud computing, sells work software and runs developer tools for companies, and sells Windows, Xbox, Bing and Microsoft 365 to consumers. Microsoft Cloud was $214.4B of $331.8B in FY2026 revenue. Azure and Copilot make it a case study in selling AI two ways: metered infrastructure and a per-seat add-on.",
+  "how": "Rents out Azure by usage, sells Microsoft 365 by seat with Copilot on top, and funds the rest with LinkedIn, ads, Dynamics and consumer products.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2026 revenue, $331.8B",
+    "note": "Gaming, Windows, devices and other is the remainder after the reported product lines. Since Q1 FY2027 Microsoft reports two segments, not three."
+  },
+  "rows": [
+    {
+      "id": "server-cloud",
+      "name": "Server products and cloud services",
+      "logo": "si:microsoftazure",
+      "share": 39,
+      "text": "Azure and other cloud services, plus server software such as SQL Server and Windows Server. Biggest line, fastest growing.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage-based Azure, commit contracts, server licences"
+        },
+        {
+          "k": "Q1 FY2027",
+          "v": "Azure $33.2B, up 48%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "microsoft-openai-new-deal"
+      ],
+      "src": [
+        1,
+        0,
+        10
+      ]
+    },
+    {
+      "id": "m365-commercial",
+      "name": "Microsoft 365 Commercial",
+      "mono": "M3",
+      "share": 31,
+      "text": "Office, Teams, security and Windows for businesses, with Copilot as a paid add-on. Sold by seat.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat per month; Copilot add-on $30"
+        },
+        {
+          "k": "Q1 FY2027",
+          "v": "Cloud up 17%; paid seats up 5%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "microsoft-copilot-four-pillars",
+        "excel-agent-ship-decision"
+      ],
+      "src": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "mono": "in",
+      "share": 6,
+      "text": "Professional network with 1.4B+ members. Earns from hiring tools, ads, premium plans and learning.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Recruiter fees, ads, subscriptions"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "search-ads",
+      "name": "Search advertising",
+      "logo": "si:bing",
+      "share": 5,
+      "text": "Ads on Bing and Edge, plus LinkedIn ad revenue in the new reporting.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, bought by advertisers"
+        },
+        {
+          "k": "Q1 FY2027",
+          "v": "Search and advertising ex TAC up 12%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        9
+      ]
+    },
+    {
+      "id": "m365-consumer",
+      "name": "Microsoft 365 Consumer",
+      "mono": "M3",
+      "share": 3,
+      "text": "Office apps and cloud storage for individuals and families, sold as a subscription.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription"
+        },
+        {
+          "k": "Q1 FY2027",
+          "v": "Cloud up 17%, slowing as a price rise laps",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "dynamics",
+      "name": "Dynamics",
+      "mono": "D3",
+      "share": 3,
+      "text": "Business apps for sales, service and finance. Dynamics 365 is the cloud core.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat per month"
+        },
+        {
+          "k": "Q1 FY2027",
+          "v": "Industry solutions cloud up 10%, bookings moderating",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        9
+      ]
+    },
+    {
+      "id": "enterprise-services",
+      "name": "Enterprise and partner services",
+      "mono": "Es",
+      "share": 2,
+      "text": "Support and consulting that help large customers deploy Microsoft products.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Contracts and fees"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1
+      ]
+    },
+    {
+      "id": "gaming-windows-devices",
+      "name": "Gaming, Windows, devices",
+      "logo": "si:xbox",
+      "share": 12,
+      "text": "Xbox, Windows licences sold to PC makers, Surface and other products. Share is the remainder after reported lines.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Hardware, game sales, subscriptions, OEM licences"
+        },
+        {
+          "k": "Q1 FY2027",
+          "v": "Windows and devices down 22%; Xbox $5.4B, down 2%",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        0,
+        6
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q1 FY2027",
+    "sub": "Quarter to Sep 30 2026, reported Oct 28",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Azure grew 48% to $33.2B, the first time Microsoft has shown it in dollars. Demand beat capacity.",
+        "src": [
+          0,
+          14
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Microsoft now reports two segments. Agents and Infra is $76.8B, up ~25%, and ~83% of revenue, from ~79% a year ago.",
+        "src": [
+          0,
+          2,
+          4
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Commercial backlog rose 73% to $677B, helped by a large Azure commitment. About 30% is due within 12 months.",
+        "src": [
+          2,
+          7
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Devices and Consumer fell 3% to $15.5B. Windows and devices sales dropped 22% as memory and storage costs lifted prices.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Copilot customers using usage-based credits grew over 75% in the quarter, beside the per-seat price. Customers with 50,000+ seats rose over 8x.",
+        "src": [
+          13
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Paid Microsoft 365 commercial seats grew 5%, the slowest in five quarters. Revenue per user, led by Copilot, E5 and E7, carried the growth.",
+        "src": [
+          3,
+          6
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "OpenAI supplied ~$10.0B of revenue, ~11% of the total, by one analyst's count. Microsoft also holds a ~24% stake.",
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Inside Azure",
+        "feeds": [
+          "Server and cloud services"
+        ],
+        "how": "Named products inside the cloud line. Microsoft does not split their revenue.",
+        "items": [
+          {
+            "name": "Foundry",
+            "what": "Platform to build with many AI models. 120,000 customers.",
+            "earn": "Usage-based",
+            "mono": "Fo",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "OpenAI on Azure",
+            "what": "OpenAI models hosted and sold through Azure. OpenAI itself is a big customer.",
+            "earn": "Usage-based, compute contracts",
+            "mono": "Oa",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Server products",
+            "what": "SQL Server, Windows Server and similar software run on customers' own machines or other clouds.",
+            "earn": "Licences",
+            "mono": "Sv",
+            "src": [
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Inside Microsoft 365 commercial",
+        "feeds": [
+          "Microsoft 365 Commercial"
+        ],
+        "how": "Tiers and add-ons that lift revenue per seat. Paid by seat, plus usage credits.",
+        "items": [
+          {
+            "name": "Microsoft 365 Copilot",
+            "what": "AI assistant inside Office apps. 30M paid seats at the end of FY2026.",
+            "earn": "$30 per user a month",
+            "mono": "Cp",
+            "src": [
+              5,
+              6
+            ]
+          },
+          {
+            "name": "Copilot Business",
+            "what": "Cheaper Copilot plan for smaller firms. Promo price runs to Dec 31 2026.",
+            "earn": "$21 per user a month",
+            "mono": "Cb",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Microsoft 365 E5 and E7",
+            "what": "Top suites. E7 bundles Copilot, E5, Entra and Agent 365, with millions of paid seats.",
+            "earn": "Per seat, premium tier",
+            "mono": "E7",
+            "src": [
+              3,
+              9
+            ]
+          },
+          {
+            "name": "GitHub Copilot",
+            "what": "AI coding help for developers. Adoption and usage beat Microsoft's plan in Q1.",
+            "earn": "Subscription and usage",
+            "logo": "si:github",
+            "src": [
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Consumer and ads",
+        "feeds": [
+          "Search advertising",
+          "Microsoft 365 Consumer",
+          "Gaming, Windows, devices"
+        ],
+        "how": "Products people use at home. Many earn from ads, which now sit in one segment.",
+        "items": [
+          {
+            "name": "Bing and Edge",
+            "what": "Search and browser that carry ads.",
+            "earn": "Ads",
+            "logo": "si:bing",
+            "src": [
+              9
+            ]
+          },
+          {
+            "name": "Xbox",
+            "what": "Consoles, games and content.",
+            "earn": "Hardware, games, subscriptions",
+            "logo": "si:xbox",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Windows",
+            "what": "Operating system licensed to PC makers.",
+            "earn": "OEM licences",
+            "mono": "Wi",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Surface",
+            "what": "Microsoft-made PCs and tablets.",
+            "earn": "Hardware",
+            "mono": "Su",
+            "src": [
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, none reported separately",
+    "items": [
+      {
+        "id": "agent-365",
+        "name": "Agent 365",
+        "mono": "A3",
+        "stage": "early",
+        "text": "Tool to manage and secure AI agents at work. Microsoft cites 50 million agents.",
+        "why": "Revenue is not split out. It is bundled into E7.",
+        "charges": "Bundled in E7",
+        "storyIds": [],
+        "src": [
+          6,
+          9
+        ]
+      },
+      {
+        "id": "mai-models",
+        "name": "Microsoft AI models (MAI)",
+        "mono": "MAI",
+        "stage": "building",
+        "text": "Microsoft's own models. Nadella says they can match leading models within 3 to 6 months of release.",
+        "why": "Aims to cut reliance on OpenAI. No reported revenue yet.",
+        "charges": "Not published",
+        "storyIds": [
+          "microsoft-openai-new-deal"
+        ],
+        "src": [
+          14
+        ]
+      },
+      {
+        "id": "copilot-credits",
+        "name": "Copilot usage credits",
+        "mono": "Cr",
+        "stage": "early",
+        "text": "Pay-as-you-go credits for Copilot agents, beside the per-seat price.",
+        "why": "Tests metered pricing on a seat product. Size not published.",
+        "charges": "Usage-based credits",
+        "storyIds": [],
+        "src": [
+          13
+        ]
+      }
+    ]
+  },
+  "asOf": "From Microsoft's FY2026 annual report, Q1 FY2027 results and press. Shares are approx., rounded, and may not add to 100. Copilot prices are from a third-party tracker. Next refresh after Q2 FY2027 earnings.",
+  "sources": [
+    {
+      "title": "CNBC, Microsoft stock jumps as cloud growth drives results (Oct 28, 2026)",
+      "url": "https://www.cnbc.com/2026/10/28/microsoft-msft-q1-earnings-report-2027.html"
+    },
+    {
+      "title": "Microsoft 2026 Annual Report, revenue by product (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526427876/d62902dars.pdf"
+    },
+    {
+      "title": "Microsoft FY27 Q1 earnings release (Oct 2026)",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast"
+    },
+    {
+      "title": "Zacks via Yahoo Finance, Microsoft Q1 earnings beat estimates (Oct 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-q1-earnings-beat-estimates-143700741.html"
+    },
+    {
+      "title": "Yahoo Finance, Microsoft restructures reporting segments around AI (Sep 2026)",
+      "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-restructures-reporting-segments-around-111524996.html"
+    },
+    {
+      "title": "Alphavima, Copilot pricing 2026",
+      "url": "https://alphavima.com/blog/microsoft-365-copilot-pricing/"
+    },
+    {
+      "title": "LicenseQ, Microsoft FY27 Q1 results explained (Oct 2026)",
+      "url": "https://licenseq.com/microsoft-fy27-q1-results-explained/"
+    },
+    {
+      "title": "Global Data Center Hub, Microsoft Q1 FY2027 earnings, capex and OpenAI",
+      "url": "https://www.globaldatacenterhub.com/p/microsoft-q1-fy2027-earnings-azure-capex-openai"
+    },
+    {
+      "title": "Microsoft, FY27 segments and investor metrics (Sep 2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526380280/d291965dex991.htm"
+    },
+    {
+      "title": "Q1 FY2027 earnings call transcript (Oct 28, 2026), roic.ai",
+      "url": "https://www.roic.ai/quote/MSFT/transcripts/2027-year/1-quarter"
+    },
+    {
+      "title": "Microsoft Form 10-K, fiscal year 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+      "title": "Microsoft Q4 FY2026 earnings release (SEC, Jul 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm"
+    },
+    {
+      "title": "Microsoft 8-K recasting segments (SEC, Oct 28, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526436149/msft-ex99_1.htm"
+    },
+    {
+      "title": "Microsoft investor relations, FY27 Q1 earnings call",
+      "url": "https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1"
+    },
+    {
+      "title": "Motley Fool, Microsoft Q1 2027 earnings call transcript (Oct 29, 2026)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/10/29/microsoft-msft-q1-2027-earnings-call-transcript/"
+    }
+  ]
+}

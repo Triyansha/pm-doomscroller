@@ -1,0 +1,306 @@
+{
+  "slug": "pinterest",
+  "name": "Pinterest",
+  "logo": "si:pinterest",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Pinterest is a visual search and shopping site with 661M monthly users. It earns almost all its money from ads that brands buy to reach people who are planning purchases. About three quarters of revenue comes from the US and Canada, which have 16% of users. For a PM, it is a case study in monetizing intent, region by region.",
+  "how": "Sells ads against shopping and planning intent. Revenue is reported by user region, and most of it comes from the US and Canada.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $4,221.8M",
+    "note": "Pinterest reports one segment and splits revenue by user region. Nearly all of it is advertising. In 2025, ads served rose 49% while price per ad fell 22%."
+  },
+  "rows": [
+    {
+      "id": "us-canada",
+      "name": "US and Canada",
+      "mono": "US",
+      "share": 75,
+      "text": "Ads sold against the most mature, highest-spending audience. Retail and healthcare lead growth.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Auction-priced ads, bought by brands"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~76% of revenue, from ~75%. Up 14% to $894M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "europe",
+      "name": "Europe",
+      "mono": "EU",
+      "share": 18,
+      "text": "Ads to European users, including Russia and Turkey in reporting. Lower revenue per user than the US.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Auction-priced ads, bought by brands"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~16% of revenue, from ~18%. Flat at $193M",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "rest-of-world",
+      "name": "Rest of World",
+      "mono": "RW",
+      "share": 6,
+      "text": "Most of the users, little of the revenue. Pinterest is still building ad sales in these markets.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Auction-priced ads, bought by brands"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~7% of revenue, level. Up 24% to $87M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 29",
+    "items": [
+      {
+        "kind": "down",
+        "text": "Europe revenue was flat at $193M, down from ~18% to ~16% of revenue. Cross-border sellers pulled back after new trade barriers, an 11-point drag.",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "US and Canada revenue grew 14% to $894M, led by retail and healthcare. ARPU rose 10% to $8.38.",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Rest of World revenue grew 24% to $87M, on 13% more users (394M MAUs), as Pinterest widens international monetization.",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Total revenue grew 12% to $1,174M, down from 17% a year ago. GAAP net income fell to $22M from $92M.",
+        "src": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Pinterest Assistant is now generally available in the US. Restyle lets users reimagine a room from a photo using shoppable products.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Q4 guidance is $1,425M to $1,475M, or 8% to 12% growth, with a wider range than usual because of the Europe pressure.",
+        "src": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "ad products and AI tools, by the line they feed",
+    "groups": [
+      {
+        "name": "Ad products",
+        "feeds": [
+          "US and Canada",
+          "Europe",
+          "Rest of World"
+        ],
+        "how": "Tools that help advertisers buy and measure ads. All paid by advertisers through auctions.",
+        "items": [
+          {
+            "name": "Pinterest Performance+",
+            "what": "Automated campaign tool. New controls and transparency features added in 2026.",
+            "earn": "Ad spend",
+            "mono": "P+",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "AI bidding integrations",
+            "what": "Connections for larger advertisers. One e-commerce platform saw 77% more new customers.",
+            "earn": "Ad spend",
+            "mono": "Bd",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Shopping and catalog ads",
+            "what": "Product Pins from retailers’ catalogs, shown as shoppable ads.",
+            "earn": "Ad spend",
+            "mono": "Sh",
+            "src": []
+          },
+          {
+            "name": "Awareness and video ads",
+            "what": "Brand ads sold on reach. Conversion and awareness objectives drove 2025 growth.",
+            "earn": "Ad spend",
+            "mono": "Av",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Discovery and AI",
+        "feeds": [
+          "US and Canada",
+          "Europe",
+          "Rest of World"
+        ],
+        "how": "Features that bring users back and raise intent. They earn by lifting ad demand, not by charging users.",
+        "items": [
+          {
+            "name": "Visual search",
+            "what": "80B+ monthly searches. ~70% of search journeys begin with a recommendation before a user types.",
+            "earn": "Lifts ad demand",
+            "mono": "Vs",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Pinterest Assistant",
+            "what": "Voice and visual shopping assistant. Beta in Oct 2025, general availability in the US in 2026.",
+            "earn": "Lifts ad demand",
+            "mono": "As",
+            "src": [
+              3,
+              5
+            ]
+          },
+          {
+            "name": "Holiday AI shopping tools",
+            "what": "Three AI tools for holiday shoppers, announced Nov 2026, including Assistant.",
+            "earn": "Lifts ad demand",
+            "mono": "Hd",
+            "src": [
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside advertising",
+    "items": [
+      {
+        "id": "assistant",
+        "name": "Pinterest Assistant",
+        "mono": "As",
+        "stage": "Newly launched",
+        "text": "A voice- and visual-first shopping agent that recommends before users search. Now generally available in the US.",
+        "why": "Free to users, and no ad format or revenue is reported yet.",
+        "charges": "Free, ad revenue later",
+        "storyIds": [],
+        "src": [
+          3,
+          5
+        ]
+      },
+      {
+        "id": "restyle",
+        "name": "Restyle",
+        "mono": "Rs",
+        "stage": "Early",
+        "text": "Lets users reimagine a room from a photo using shoppable products from Pinterest’s catalog.",
+        "why": "A new shopping path with no stated revenue yet.",
+        "charges": "Free, shopping ads",
+        "storyIds": [],
+        "src": [
+          3
+        ]
+      }
+    ]
+  },
+  "asOf": "From Pinterest's FY2025 10-K and Q3 2026 results, company filings and press. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Pinterest Q3 2026 results, 8-K Exhibit 99.1 (Oct 29, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001506293/000150629326000151/q3-26xpressrelease.htm"
+    },
+    {
+      "title": "Pinterest 10-K for FY2025 (filed Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629326000021/pins-20251231.htm"
+    },
+    {
+      "title": "Motley Fool, Pinterest Q3 2026 earnings call transcript (Nov 2, 2026)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/11/02/pinterest-pins-q3-2026-earnings-call-transcript/"
+    },
+    {
+      "title": "Pinterest Q3 2026 earnings presentation",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_earnings/2026/q3/presentation/Q3-2026-Pinterest-Earnings-Presentation.pdf"
+    },
+    {
+      "title": "Pinterest 8-K, restructuring (Jan 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629326000009/pins-20260122.htm"
+    },
+    {
+      "title": "Chain Store Age, Pinterest unveils AI shopping tools for holidays (Nov 19, 2026)",
+      "url": "https://chainstoreage.com/pinterest-unveils-ai-shopping-tools-holidays"
+    },
+    {
+      "title": "Pinterest Q3 2025 results, 8-K Exhibit 99.1 (Nov 4, 2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629325000228/q3-25xpressrelease.htm"
+    }
+  ]
+}

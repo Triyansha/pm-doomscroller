@@ -1,0 +1,419 @@
+{
+  "slug": "airbnb",
+  "name": "Airbnb",
+  "logo": "si:airbnb",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Airbnb runs a marketplace where hosts rent homes, and now experiences, services and hotels, to guests. It keeps a service fee on every booking: 15.5% of the subtotal for most hosts. Revenue was $12.2B in 2025 and grew 19% in Q3 2026. A PM should care because it is adding new supply without weakening the core.",
+  "how": "Takes a service fee on each booking, now mostly charged to the host. Hotels, Experiences and Services add new things to book.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue by listing region, $12.2B",
+    "note": "Airbnb reports one segment. Homes, hotels, Experiences and Services have no reported revenue line. North America is the total less the three other regions."
+  },
+  "rows": [
+    {
+      "id": "north-america",
+      "name": "North America",
+      "mono": "NA",
+      "share": 42,
+      "text": "Revenue from listings in the US and Canada. Largest single region, growing fastest in four years.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Service fee, 15.5% host fee for most hosts"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~40% of revenue, flat. Grew ~20%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "emea",
+      "name": "Europe, Middle East and Africa",
+      "mono": "EU",
+      "share": 39,
+      "text": "Revenue from listings in EMEA. Largest region in the peak summer quarter.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Service fee, 15.5% host fee for most hosts"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~47% of revenue, from ~48%. Grew ~17%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "latin-america",
+      "name": "Latin America",
+      "mono": "LA",
+      "share": 9,
+      "text": "Revenue from listings in Latin America. Small, and growing faster than the rest.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Service fee, 16% host fee in Brazil and Mexico"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~6% of revenue, from ~6%. Grew ~30%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        1,
+        9
+      ]
+    },
+    {
+      "id": "asia-pacific",
+      "name": "Asia Pacific",
+      "mono": "AP",
+      "share": 9,
+      "text": "Revenue from listings in Asia Pacific. Airbnb says it is going hyper-local here, starting with Japan.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Service fee, 15.5% host fee for most hosts"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~7% of revenue, flat. Grew ~19%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        1,
+        0
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 5",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Revenue grew 19% to $4.9B, the fastest in over three years. Nights and seats booked rose 16% to 155M, or ~13% without Reserve Now, Pay Later.",
+        "src": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Latin America revenue grew ~30%, Asia Pacific ~19%, North America ~20% and EMEA ~17%, so EMEA fell to ~47% of revenue from ~48%.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Implied take rate (revenue divided by booking value) slipped to 17.6%, as pay-later guests book earlier and revenue is recognised later.",
+        "src": [
+          0,
+          12
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Most hosts now pay one 15.5% fee and guests see no separate service fee. The old split fee (~3% host, ~14% to 16.5% guest) is retired for nearly all hosts.",
+        "src": [
+          9
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Hotels on Airbnb reached 60+ destinations, still a single-digit share of nights. About 35% of guests who first book a hotel later book a home.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Net income was $1.9B on a 52% adjusted EBITDA margin. Airbnb added a $12B buyback, and guided Q4 revenue to $3.22B to $3.28B, up 16% to 18%.",
+        "src": [
+          3,
+          11,
+          12
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Ways to stay",
+        "feeds": [
+          "North America",
+          "EMEA",
+          "Latin America",
+          "Asia Pacific"
+        ],
+        "how": "Ways to book a place, all earning the service fee in whichever region the listing sits.",
+        "items": [
+          {
+            "name": "Homes",
+            "what": "Hosts rent homes and rooms to guests. The original product.",
+            "earn": "15.5% host fee for most hosts",
+            "logo": "si:airbnb",
+            "src": [
+              9
+            ]
+          },
+          {
+            "name": "Boutique and independent hotels",
+            "what": "Thousands of hotels in 60+ destinations. Single-digit share of nights.",
+            "earn": "Fee, rate not published",
+            "mono": "Ho",
+            "src": [
+              0,
+              5
+            ]
+          },
+          {
+            "name": "Reserve Now, Pay Later",
+            "what": "Guests book now and pay closer to the stay. ~20% of global booking value in Q1 2026.",
+            "earn": "Part of the booking fee",
+            "mono": "RN",
+            "src": [
+              8
+            ]
+          },
+          {
+            "name": "Travel insurance",
+            "what": "Cover for guests, sold in 12 large countries. Revenue up nearly 70% in Q3 2026.",
+            "earn": "Insurance revenue",
+            "mono": "Ti",
+            "src": [
+              0,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Beyond the stay",
+        "feeds": [
+          "North America",
+          "EMEA",
+          "Latin America",
+          "Asia Pacific"
+        ],
+        "how": "Things guests book on the trip. Relaunched in May 2025 and extended in 2026.",
+        "items": [
+          {
+            "name": "Experiences",
+            "what": "Tours, classes and activities run by locals. Supply up nearly 80% in Q2 2026.",
+            "earn": "20% host fee",
+            "mono": "Ex",
+            "src": [
+              6,
+              10
+            ]
+          },
+          {
+            "name": "Services",
+            "what": "Grocery delivery, car rentals, airport pickups and luggage storage, then meal delivery, laundry and baby gear.",
+            "earn": "Fee, rate not published",
+            "mono": "Sv",
+            "src": [
+              5,
+              6,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Guest tools",
+        "feeds": [
+          "North America",
+          "EMEA",
+          "Latin America",
+          "Asia Pacific"
+        ],
+        "how": "Features that bring guests back and lift bookings. They have no revenue line.",
+        "items": [
+          {
+            "name": "AI search",
+            "what": "Plain-language and voice search across homes, experiences and services. US first.",
+            "earn": "Lifts bookings",
+            "mono": "AI",
+            "src": [
+              11
+            ]
+          },
+          {
+            "name": "Connections and Travel Map",
+            "what": "Guests see where friends stayed and what they booked.",
+            "earn": "Lifts bookings",
+            "mono": "Cn",
+            "src": [
+              11
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside the regional lines",
+    "items": [
+      {
+        "id": "hotels",
+        "name": "Hotels on Airbnb",
+        "mono": "Ho",
+        "stage": "scaling",
+        "text": "Boutique and independent hotels, in 60+ destinations. Featured hotels get a price match and up to 15% Airbnb credit.",
+        "why": "A single-digit share of nights, and credits cut revenue for now.",
+        "charges": "Fee, rate not published",
+        "storyIds": [],
+        "src": [
+          0,
+          5
+        ]
+      },
+      {
+        "id": "services",
+        "name": "Services",
+        "mono": "Sv",
+        "stage": "early",
+        "text": "Car rentals, grocery delivery, airport pickups, luggage storage, then meal delivery, laundry and baby gear.",
+        "why": "Airbnb calls it early days, and it reports no revenue for it.",
+        "charges": "Fee, rate not published",
+        "storyIds": [],
+        "src": [
+          5,
+          6,
+          11
+        ]
+      },
+      {
+        "id": "experiences",
+        "name": "Experiences",
+        "mono": "Ex",
+        "stage": "relaunched",
+        "text": "Local-led tours and classes, relaunched May 2025. Supply up nearly 80% in Q2 2026.",
+        "why": "Fast supply growth, but no reported revenue yet.",
+        "charges": "20% host fee",
+        "storyIds": [],
+        "src": [
+          6,
+          10
+        ]
+      },
+      {
+        "id": "social-ai",
+        "name": "AI search and Connections",
+        "mono": "AI",
+        "stage": "launching",
+        "text": "AI search across homes, experiences and services, plus a friends Travel Map. US first.",
+        "why": "Aimed at bookings, not a fee of its own. Impact not yet shown.",
+        "charges": "Free to guests",
+        "storyIds": [],
+        "src": [
+          11
+        ]
+      }
+    ]
+  },
+  "asOf": "From Airbnb's FY2025 10-K, Q3 2026 shareholder letter and 10-Q, company news and press. Shares are approx., rounded, and may not add to 100. Fee rates come from secondary guides to Airbnb's fee pages. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Airbnb Q3 2026 shareholder letter (8-K Ex. 99.1, Nov 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001559720/000119312526449727/d437988dex991.htm"
+    },
+    {
+      "title": "Airbnb Form 10-Q for the quarter ended Sep 30, 2026, revenue by region",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001559720/000155972026000032/abnb-20260930.htm"
+    },
+    {
+      "title": "Airbnb 2025 Annual Report (10-K), filed Feb 12, 2026",
+      "url": "https://fortune.com/company-assets/2512/quartr/annual-report-10-k-dca2b-2026-02-12-09-38-05.pdf"
+    },
+    {
+      "title": "Motley Fool, Airbnb Q3 2026 earnings call transcript (Nov 6, 2026)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/11/06/airbnb-abnb-q3-2026-earnings-call-transcript/"
+    },
+    {
+      "title": "Airbnb Q4 2025 shareholder letter (8-K Ex. 99.1, Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312526048670/d58192dex991.htm"
+    },
+    {
+      "title": "Airbnb newsroom, 2026 Summer Release (May 20, 2026)",
+      "url": "https://news.airbnb.com/en-uk/2026-summer-release-now-theres-even-more-to-airbnb"
+    },
+    {
+      "title": "Airbnb Q2 2026 shareholder letter (8-K Ex. 99.1, Aug 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001559720/000119312526337928/d70413dex991.htm"
+    },
+    {
+      "title": "Airbnb newsroom, Q3 2026 financial results",
+      "url": "https://news.airbnb.com/airbnb-q3-2026-financial-results"
+    },
+    {
+      "title": "Airbnb Q1 2026 shareholder letter (8-K Ex. 99.1, May 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001559720/000119312526211816/d23351dex991.htm"
+    },
+    {
+      "title": "IGMS, how much it costs to host on Airbnb, 2026 fees",
+      "url": "https://www.igms.com/how-much-does-it-cost-to-put-your-house-on-airbnb/"
+    },
+    {
+      "title": "Lodgify, how to host an Airbnb Experience, 20% service fee",
+      "url": "https://www.lodgify.com/blog/airbnb-experiences/"
+    },
+    {
+      "title": "Hostaway, Airbnb 2026 Fall Update, what it means for hosts",
+      "url": "https://www.hostaway.com/blog/airbnb-2026-fall-update-what-it-means-for-hosts/"
+    },
+    {
+      "title": "Benzinga, Airbnb Q3 2026 earnings call transcript (Nov 2026)",
+      "url": "https://www.benzinga.com/news/26/11/62960750/airbnb-q3-2026-earnings-call-transcript"
+    },
+    {
+      "title": "Yahoo Finance, Airbnb Q3 2026 earnings call highlights",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/airbnb-inc-abnb-q3-2026-072032888.html"
+    }
+  ]
+}

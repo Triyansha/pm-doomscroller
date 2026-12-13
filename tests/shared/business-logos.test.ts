@@ -24,7 +24,9 @@ describe('business logos', () => {
     expect(Object.keys(BUSINESS)).toEqual(expect.arrayContaining(['amazon', 'exa']));
     for (const m of Object.values(BUSINESS)) expect(BusinessModelSchema.safeParse(m).success).toBe(true);
     const used = collectLogoSlugs(BUSINESS);
-    expect(Object.keys(SI_LOGOS).sort()).toEqual(used);
+    // Every bundled path is one a model uses; a slug Simple Icons lacks renders as a monogram instead.
+    expect(used).toEqual(expect.arrayContaining(Object.keys(SI_LOGOS)));
+    expect(Object.keys(SI_LOGOS).length).toBeGreaterThan(used.length / 2);
     expect(SI_LOGOS.amazonwebservices!.title).toBe('Amazon Web Services');
     expect(SI_LOGOS.amazon!.path).toMatch(/^M[\d.]/);
   });

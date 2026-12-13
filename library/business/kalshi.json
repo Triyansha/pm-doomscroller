@@ -1,0 +1,361 @@
+{
+  "slug": "kalshi",
+  "name": "Kalshi",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Sacra estimates.",
+  "explainer": "Kalshi is a CFTC-regulated exchange where people trade yes/no contracts on events, mostly sports. It earns a fee on each trade, not a bet's losses. Most volume arrives through partner apps. For a PM, it shows how a regulated product can win a market that gambling law would otherwise close.",
+  "how": "Matches buyers and sellers of event contracts and charges a fee per trade, higher near 50 cents.",
+  "mix": {
+    "title": "What users trade",
+    "sub": "Kalshi does not report revenue by line",
+    "note": "Sacra puts sports at ~75% of volume; Kalshi says non-sports annualized revenue is over $1B (Oct 2026)."
+  },
+  "rows": [
+    {
+      "id": "sports",
+      "name": "Sports event contracts",
+      "mono": "Sp",
+      "price": {
+        "amount": "0.07 × P × (1−P) per contract",
+        "unit": "taker fee; ~$1.75 per 100 at 50c"
+      },
+      "text": "Yes/no contracts on games and player outcomes. The wedge that brought millions of users and deep liquidity.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-contract taker fee, small maker fee on some series"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "non-sports",
+      "name": "Politics, economics and other events",
+      "mono": "Ev",
+      "price": {
+        "amount": "0.07 × P × (1−P) per contract",
+        "unit": "taker fee, same formula"
+      },
+      "text": "Contracts on elections, data releases, culture and more. Kalshi says non-sports revenue is over $1B annualized.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-contract taker fee"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "perpetuals",
+      "name": "Perpetual futures",
+      "mono": "Pf",
+      "price": {
+        "amount": "12 bps taker, 5 bps maker",
+        "unit": "at tier 0; falls with 30-day volume"
+      },
+      "text": "Crypto and, since Nov 2026, single-stock perpetuals under joint CFTC and SEC oversight. Fee-based, no payment for order flow.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Tiered trading fee in basis points"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        7,
+        6
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$5B annualized revenue",
+        "note": "Sacra's estimate for end of Oct 2026, up from ~$735M at end of 2025.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "$40B valuation",
+        "note": "Post-money, Series G, announced Oct 29, 2026.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "30M+ accounts created",
+        "note": "Reported with the Series G. Paying customers not published.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      }
+    ],
+    "full": {
+      "sub": "estimates and funding",
+      "chart": {
+        "title": "Annualized revenue, $M",
+        "sub": "Sacra estimates",
+        "label": "Annualized revenue rose from ~$25M at end of 2024 to ~$735M at end of 2025, ~$4B in Jul 2026 and ~$5B in Oct 2026, per Sacra.",
+        "points": [
+          {
+            "date": "2024-12",
+            "value": 25,
+            "label": "~$25M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              1
+            ]
+          },
+          {
+            "date": "2025-12",
+            "value": 735,
+            "label": "~$735M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              1
+            ]
+          },
+          {
+            "date": "2026-07",
+            "value": 4000,
+            "label": "~$4B",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              1
+            ]
+          },
+          {
+            "date": "2026-10",
+            "value": 5000,
+            "label": "~$5B",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "valuation by round",
+          "stats": [
+            {
+              "value": "$185M at $2B",
+              "note": "Series C, Jun 2025, led by Paradigm.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "$300M at $5B",
+              "note": "Series D, Oct 2025, co-led by a16z and Sequoia.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "$1B at $22B",
+              "note": "Series F, May 2026, led by Coatue.",
+              "src": [
+                5
+              ]
+            },
+            {
+              "value": "$1B at $40B",
+              "note": "Series G, Oct 2026, co-led by Wellington and Sequoia.",
+              "tag": "company",
+              "src": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Oct to Nov 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Kalshi raised $1B at a $40B valuation in its Series G, Oct 2026.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Single-stock perpetual futures launched in Nov 2026 under joint CFTC and SEC oversight.",
+        "src": [
+          7
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Sacra puts annualized revenue at ~$5B in Oct 2026, up from ~$735M at end of 2025.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "where Kalshi is heading",
+    "groups": [
+      {
+        "name": "Planned and new",
+        "feeds": [],
+        "how": "Products named in funding or launch posts, not yet reported as revenue.",
+        "items": [
+          {
+            "name": "Compute markets",
+            "what": "Contracts tied to computing capacity.",
+            "earn": "Not published",
+            "mono": "Cm",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Single-stock perpetuals",
+            "what": "Perpetual futures on individual stocks.",
+            "earn": "Trading fee",
+            "mono": "Sp",
+            "src": [
+              7
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "compute-markets",
+        "name": "Compute markets",
+        "mono": "Cm",
+        "stage": "planned",
+        "text": "Contracts tied to computing capacity, named as a use of Series G money.",
+        "why": "Only stated as a plan. No revenue or launch figures published.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      },
+      {
+        "id": "international",
+        "name": "Latin America and Europe",
+        "mono": "Ex",
+        "stage": "planned",
+        "text": "Kalshi says it will expand outside the US.",
+        "why": "No markets or revenue announced yet.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      },
+      {
+        "id": "single-stock-perps",
+        "name": "Single-stock perpetuals",
+        "mono": "Sp",
+        "stage": "new, Nov 2026",
+        "text": "Perpetual futures on individual stocks under joint CFTC and SEC oversight.",
+        "why": "Just launched, and not yet separated in anything Kalshi reports.",
+        "charges": "Trading fee, no payment for order flow",
+        "storyIds": [],
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "asOf": "From Kalshi's Series G post, its fee schedule as reported by third parties, and Sacra estimates. Kalshi publishes no audited revenue. Fees may change.",
+  "sources": [
+    {
+      "title": "Kalshi, Series G at a $40B valuation (Oct 29, 2026)",
+      "url": "https://news.kalshi.com/p/kalshi-series-g-40-billion-valuation"
+    },
+    {
+      "title": "Sacra, Kalshi revenue, valuation and funding (2026)",
+      "url": "https://sacra.com/c/kalshi/"
+    },
+    {
+      "title": "QuantVPS, Kalshi fees explained (checked Nov 6, 2026)",
+      "url": "https://www.quantvps.com/blog/kalshi-fees-explained"
+    },
+    {
+      "title": "SailGP, Kalshi fees and schedule",
+      "url": "https://sailgp.com/prediction-markets/kalshi/fees"
+    },
+    {
+      "title": "The Block, Kalshi wins Third Circuit appeal (Apr 6, 2026)",
+      "url": "https://www.theblock.co/news/regulation/2026-04-06-kalshi-wins-appeal-new-jersey-sports-event-contracts-396437"
+    },
+    {
+      "title": "Built In, Kalshi raises $1B at $22B valuation (May 7, 2026)",
+      "url": "https://builtin.com/articles/kalshi-raises-1b-22b-valuation-20260507"
+    },
+    {
+      "title": "Kalshi, the facts behind perpetuals volume (Sep 2026)",
+      "url": "https://news.kalshi.com/p/the-facts-behind-kalshi-s-perpetuals-volume"
+    },
+    {
+      "title": "Kalshi, single-stock perpetual futures (Nov 5, 2026)",
+      "url": "https://news.kalshi.com/p/kalshi-single-stock-perpetual-futures"
+    },
+    {
+      "title": "Kalshi, partnership with the NBA (Oct 26, 2026)",
+      "url": "https://news.kalshi.com/p/kalshi-and-the-nba-are-partnering"
+    },
+    {
+      "title": "Kalshi, protections for 18 to 20 year old traders (Oct 27, 2026)",
+      "url": "https://news.kalshi.com/p/kalshi-expands-protections-for-18-to-20-year-old-traders"
+    },
+    {
+      "title": "WMBD Radio, Kalshi in talks at $65B valuation, Bloomberg (Nov 12, 2026)",
+      "url": "https://wmbdradio.com/2026/11/12/kalshi-in-talks-to-raise-money-at-65-billion-valuation-bloomberg-news-reports/"
+    }
+  ]
+}

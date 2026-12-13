@@ -1,0 +1,491 @@
+{
+  "slug": "hugging-face",
+  "name": "Hugging Face",
+  "logo": "si:huggingface",
+  "mono": "HF",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private, no reported revenue split",
+  "explainer": "Hugging Face is the hub where AI developers share open models, datasets and demo apps. Hosting public work is free. It earns from paid seats, rented GPUs, storage and enterprise contracts. A PM should care because neutrality is the product: NVIDIA has agreed to buy it, and has pledged it stays open.",
+  "how": "Gives away public hosting to win the community, then charges for seats, compute and enterprise controls.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue split published",
+    "note": "Hugging Face publishes no revenue. Analysts say most revenue has come from enterprise and managed services, not individual seats."
+  },
+  "rows": [
+    {
+      "id": "hub-free",
+      "name": "Hub (free)",
+      "logo": "si:huggingface",
+      "price": {
+        "amount": "$0",
+        "unit": "public hosting, free CPU Spaces"
+      },
+      "text": "Unlimited public models, datasets and Spaces. The community that everything else sells into.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "hugging-face-ir-open-weights"
+      ],
+      "src": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "pro-team",
+      "name": "PRO and Team seats",
+      "mono": "$",
+      "price": {
+        "amount": "$9 PRO, $20 Team",
+        "unit": "per user per month"
+      },
+      "text": "Paid seats for individuals and small teams, with more storage, compute credit and ZeroGPU quota.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "enterprise-hub",
+      "name": "Enterprise Hub",
+      "mono": "Ent",
+      "price": {
+        "amount": "$50+",
+        "unit": "per user per month, annual"
+      },
+      "text": "Single sign-on, audit logs, security controls and support for large organisations.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "endpoints-spaces",
+      "name": "Endpoints, Spaces and Jobs",
+      "mono": "GPU",
+      "price": {
+        "amount": "$0.03 to $9.25+",
+        "unit": "per hour, by hardware"
+      },
+      "text": "Rented GPUs for dedicated inference, hosted demo apps and batch jobs.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage-based, billed per minute"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "inference-providers",
+      "name": "Inference Providers",
+      "mono": "IP",
+      "price": {
+        "amount": "Partner rate",
+        "unit": "per token, no markup"
+      },
+      "text": "One API and one bill for partner-hosted models. Language-model routing now runs through OpenRouter.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Pass-through, no markup"
+        },
+        {
+          "k": "Nov 2026",
+          "v": "LLM routing moved to OpenRouter; bring-your-own-key ended for LLMs",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "hf-openrouter-routing"
+      ],
+      "src": [
+        0,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "mono": "St",
+      "price": {
+        "amount": "Per TB",
+        "unit": "per month, priced by tier"
+      },
+      "text": "Paid storage beyond free public limits, including Buckets for files that are not git repos.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-TB storage"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "hf-storage-buckets"
+      ],
+      "src": [
+        5
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$150M ARR",
+        "note": "Sacra's estimate for Aug 2026, up from ~$81M at end of 2025.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "$12.93B",
+        "note": "Price NVIDIA agreed to pay in Sep 2026. Close pending.",
+        "tag": "company",
+        "by": "NVIDIA",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Paying customers. The platform has 18M+ developers.",
+        "src": [
+          1
+        ]
+      }
+    ],
+    "full": {
+      "sub": "estimates and deal terms",
+      "chart": {
+        "title": "Estimated ARR",
+        "sub": "$M, Sacra estimates",
+        "label": "Estimated annual recurring revenue: ~$30M in Aug 2023, ~$81M at end of 2025, ~$100M in Jun 2026 and ~$150M in Aug 2026.",
+        "points": [
+          {
+            "date": "2023-08",
+            "value": 30,
+            "label": "$30M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              2
+            ]
+          },
+          {
+            "date": "2025-12",
+            "value": 81,
+            "label": "$81M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              2
+            ]
+          },
+          {
+            "date": "2026-06",
+            "value": 100,
+            "label": "$100M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              2
+            ]
+          },
+          {
+            "date": "2026-08",
+            "value": 150,
+            "label": "$150M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "before the deal",
+          "stats": [
+            {
+              "value": "~$395M raised",
+              "note": "Total funding to date, per Sacra.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                2
+              ]
+            },
+            {
+              "value": "~$4.5B",
+              "note": "Last private valuation, 2023, per Sacra.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Private company, so latest news to Dec 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "NVIDIA agreed to buy Hugging Face for $12.93B on Sep 3, and pledged NVIDIA compute will not be required to use it.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Sacra estimates ARR reached ~$150M in Aug 2026, up ~50% in two months from ~$100M in June.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Language-model calls on Inference Providers now route through OpenRouter, billed by Hugging Face with no markup.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Bring-your-own-key no longer works for those language-model calls. Image, video and audio stay on the old path.",
+        "src": [
+          6
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Compute is billed per minute on dedicated GPUs, with an H200 at $5.00 an hour and a B200 at $9.25 on AWS.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Compute products",
+        "feeds": [
+          "Endpoints, Spaces and Jobs"
+        ],
+        "how": "Ways to turn a model on the Hub into running code. Paid by the hour.",
+        "items": [
+          {
+            "name": "Inference Endpoints",
+            "what": "Dedicated, auto-scaling model servers on cloud GPUs.",
+            "earn": "Hourly, per GPU",
+            "mono": "IE",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Spaces",
+            "what": "Hosted demo and app pages. Free CPU tier, paid GPUs up to $23.50 an hour.",
+            "earn": "Hourly hardware",
+            "mono": "Sp",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "ZeroGPU",
+            "what": "Shared H200 quota for Spaces, free with daily limits.",
+            "earn": "Quota, higher for paid seats",
+            "mono": "Z",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "HF Jobs",
+            "what": "Batch compute for training and data work, paid from account credit.",
+            "earn": "Hourly hardware",
+            "mono": "Jb",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Platform and routing",
+        "feeds": [
+          "Inference Providers",
+          "Storage"
+        ],
+        "how": "Services that make the Hub the place to run and keep AI work.",
+        "items": [
+          {
+            "name": "Inference Providers",
+            "what": "One API to 50+ partners, including Together, Groq and Cerebras.",
+            "earn": "Pass-through, no markup",
+            "mono": "IP",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Storage Buckets",
+            "what": "Generic file storage on the Hub, beyond git-style repos.",
+            "earn": "Per TB",
+            "mono": "Bk",
+            "src": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Enterprise services",
+        "feeds": [
+          "Enterprise Hub"
+        ],
+        "how": "Work done for large companies. Analysts say this was the bulk of revenue.",
+        "items": [
+          {
+            "name": "Managed and expert support",
+            "what": "Custom and managed versions sold to large AI companies. Moving toward recurring fees.",
+            "earn": "Contracts",
+            "mono": "Ex",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Cloud partner referrals",
+            "what": "Referral revenue from cloud partners.",
+            "earn": "Referral share",
+            "mono": "Rf",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, none yet moves revenue",
+    "items": [
+      {
+        "id": "robotics",
+        "name": "Robotics",
+        "mono": "Rb",
+        "stage": "early",
+        "text": "Open-source robots from the Pollen Robotics acquisition, including the Reachy Mini desktop robot.",
+        "why": "Hardware is far from a software hub, and no revenue is disclosed.",
+        "charges": "Hardware sales",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "agent-infra",
+        "name": "Agent workspace",
+        "mono": "Ag",
+        "stage": "early",
+        "text": "Buckets, Jobs and an agent-friendly command line, turning the Hub into a workspace for agents and post-training.",
+        "why": "New spend lines, not yet shown to be a large share of revenue.",
+        "charges": "Storage and compute usage",
+        "storyIds": [
+          "hf-storage-buckets"
+        ],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From NVIDIA deal coverage, Sacra estimates, Hugging Face pricing guides and Inference Providers news to Dec 2026. Hugging Face publishes no revenue; list prices come from third-party guides. Next refresh when the NVIDIA deal closes.",
+  "sources": [
+    {
+      "title": "Hugging Face Pricing 2026: Inference, Endpoints & Cost, Fora Soft (Nov 2026)",
+      "url": "https://www.forasoft.com/blog/article/hugging-face-for-business-guide"
+    },
+    {
+      "title": "TechCrunch, Nvidia confirms it will buy Hugging Face for $12.9 billion (Sep 3, 2026)",
+      "url": "https://techcrunch.com/2026/09/03/nvidia-confirms-it-will-buy-hugging-face-for-12-9-billion/"
+    },
+    {
+      "title": "Sacra, Hugging Face revenue, valuation & funding",
+      "url": "https://sacra.com/c/hugging-face/"
+    },
+    {
+      "title": "The Decoder, Hugging Face now routes model requests through OpenRouter (Nov 2026)",
+      "url": "https://the-decoder.com/hugging-face-now-routes-model-requests-through-openrouter-for-the-best-price-or-speed/"
+    },
+    {
+      "title": "eesel AI, Hugging Face pricing explained (2026)",
+      "url": "https://www.eesel.ai/blog/hugging-face-pricing"
+    },
+    {
+      "title": "MetaCTO, Hugging Face Pricing 2026: Complete Cost Guide",
+      "url": "https://www.metacto.com/blogs/the-true-cost-of-hugging-face-a-guide-to-pricing-and-integration"
+    },
+    {
+      "title": "Ground Truth, Hugging Face routes hosted language models through OpenRouter (Nov 2026)",
+      "url": "https://groundtruth.day/news/hugging-face-openrouter-inference-routing.html"
+    }
+  ]
+}

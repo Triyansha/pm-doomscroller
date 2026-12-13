@@ -1,0 +1,110 @@
+{
+  "slug": "mercor",
+  "name": "Mercor",
+  "mono": "Mc",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "no reported split; ~$614M gross in H1 2026",
+  "explainer": "Mercor recruits doctors, lawyers, bankers and engineers, then sells their work to AI labs as training data and evaluations. It reports a ~$2B gross run-rate, but contractors keep 60% to 70% of billings. For a PM, it is a clear case of a two-sided marketplace where \"revenue\" can mean billings or take.",
+  "how": "Bills AI labs for expert hours, pays the experts most of it, and keeps the rest.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no published revenue split",
+    "note": "Private company. No revenue lines are published, so no shares are shown. Figures are gross billings, before contractor pay."
+  },
+  "rows": [
+    {
+      "id": "expert-data",
+      "name": "Expert data and evaluations",
+      "mono": "Ed",
+      "price": {
+        "amount": "Hourly billing",
+        "unit": "per expert hour, rate not published"
+      },
+      "text": "Vetted experts produce training data, rubrics and evaluations for AI labs.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Billed per expert hour; experts keep ~60% to 70%"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$2B gross run-rate",
+        "note": "Gross billings, before contractor pay.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Valuation.",
+        "src": []
+      },
+      {
+        "value": "Not published",
+        "note": "Customers.",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed recently",
+    "sub": "No quarterly reports; private company",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Mercor reports a ~$2B gross run-rate and ~$614M gross billings in H1 2026, before contractor pay.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "one marketplace, no separate lines",
+    "groups": [
+      {
+        "name": "Marketplace",
+        "feeds": [
+          "Expert data and evaluations"
+        ],
+        "how": "Experts supply hours; AI labs pay for them.",
+        "items": [
+          {
+            "name": "Expert network",
+            "what": "Doctors, lawyers, bankers and engineers vetted for AI work.",
+            "earn": "Take on billed hours",
+            "mono": "En",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": []
+  },
+  "asOf": "From company statements. Figures are gross billings and approx.",
+  "sources": [
+    {
+      "title": "Mercor, company site",
+      "url": "https://www.mercor.com"
+    }
+  ]
+}

@@ -3,48 +3,62 @@
   "name": "Netflix",
   "logo": "si:netflix",
   "kind": "public",
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "sub": "Public. Updated after Q3 2026 results.",
-  "explainer": "Netflix sells a monthly streaming subscription to over 325M paying members in most countries, and now sells ads on a cheaper tier. Almost all revenue is subscriptions, split by region. For a PM, it is the clearest case of engagement data driving price rises, plus a live ad business being built in-house.",
-  "how": "Charges a monthly fee by plan and country, raises prices when engagement allows, and adds ads, extra-member fees and live events on top.",
+  "explainer": "Netflix sells a monthly streaming subscription to members in most of the world, and since 2022 a cheaper plan with ads. Almost all of its $45.2B of 2025 revenue came from streaming. For a PM, it shows how engagement, price rises, an in-house ad stack and live events work together to hold subscribers.",
+  "how": "Members pay a monthly fee that rises when engagement justifies it. Ads are a fast-growing second source of revenue on the cheaper plan.",
   "mix": {
     "title": "Where the money comes from",
     "sub": "share of FY2025 streaming revenue, $45.2B",
-    "note": "Netflix reports one segment, split by region. Ads (over $1.5B in 2025, ~3%) and extra-member fees sit inside these regions, not on their own line."
+    "note": "Netflix reports revenue by region, not by product. Ads were over $1.5B in 2025, about 3% of revenue, spread across regions."
   },
   "rows": [
     {
       "id": "ucan",
-      "name": "US and Canada",
+      "name": "United States and Canada",
       "mono": "US",
       "share": 44,
-      "text": "Biggest region. Highest prices, and the home market for the ad tier and live sport.",
+      "text": "Biggest and highest-priced market. Most of the ad business sits here today.",
       "details": [
         {
           "k": "Charges",
-          "v": "Monthly plan: $8.99 with ads, $19.99 Standard, $26.99 Premium (US)"
+          "v": "Monthly subscription, ad plan"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue $5.6B, up 11%",
+          "tone": "up"
         },
         {
           "k": "Stage",
           "v": "Core"
         }
       ],
-      "storyIds": [],
+      "storyIds": [
+        "netflix-ghost-ads",
+        "pdf-7eca37a169"
+      ],
       "src": [
         1,
-        4
+        2,
+        3
       ]
     },
     {
       "id": "emea",
       "name": "Europe, Middle East and Africa",
-      "mono": "EM",
+      "mono": "EU",
       "share": 32,
-      "text": "Second largest region. Local-language shows and partnerships such as TF1 in France.",
+      "text": "Second-largest region, and the fastest growing of the big two this year.",
       "details": [
         {
           "k": "Charges",
-          "v": "Monthly plan, priced by country"
+          "v": "Monthly subscription, ad plan"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue $4.1B, up 11%",
+          "tone": "up"
         },
         {
           "k": "Stage",
@@ -54,7 +68,7 @@
       "storyIds": [],
       "src": [
         1,
-        6
+        2
       ]
     },
     {
@@ -62,15 +76,15 @@
       "name": "Latin America",
       "mono": "LA",
       "share": 12,
-      "text": "Large member base, lower price per member.",
+      "text": "Lower price points, large member base.",
       "details": [
         {
           "k": "Charges",
-          "v": "Monthly plan, priced by country"
+          "v": "Monthly subscription, ad plan"
         },
         {
           "k": "Stage",
-          "v": "Core"
+          "v": "Growing"
         }
       ],
       "storyIds": [],
@@ -83,11 +97,11 @@
       "name": "Asia-Pacific",
       "mono": "AP",
       "share": 12,
-      "text": "Fastest-growing base of members, including India, with the lowest prices.",
+      "text": "Lowest revenue per member. India and other markets are the growth bet.",
       "details": [
         {
           "k": "Charges",
-          "v": "Monthly plan, from ~$1 a month in the lowest-priced markets"
+          "v": "Monthly subscription, ad plan"
         },
         {
           "k": "Stage",
@@ -97,38 +111,38 @@
       "storyIds": [],
       "src": [
         1,
-        3
+        0
       ]
     }
   ],
-  "numbers": {
-    "stats": [
-      {
-        "value": "$45.2B",
-        "note": "FY2025 revenue, up 16%. 2026 forecast $51.1B.",
-        "tag": "filing",
-        "src": [
-          2,
-          0
-        ]
-      },
-      {
-        "value": "325M+",
-        "note": "paid memberships, crossed in Q4 2025.",
-        "tag": "company",
-        "src": [
-          2
-        ]
-      },
-      {
-        "value": "~$2.7B",
-        "note": "2026 ad revenue forecast, cut from ~$3B. FY2025 was over $1.5B.",
-        "tag": "company",
-        "src": [
-          0,
-          2
-        ]
-      }
+  "pricing": {
+    "title": "US plans",
+    "sub": "monthly, after the March 2026 rise",
+    "columns": [
+      "Plan",
+      "Price",
+      "Ads"
+    ],
+    "rows": [
+      [
+        "Standard with ads",
+        "$8.99",
+        "Yes"
+      ],
+      [
+        "Standard",
+        "$19.99",
+        "No"
+      ],
+      [
+        "Premium",
+        "$26.99",
+        "No, 4K"
+      ]
+    ],
+    "note": "Every plan rose $1 to $2 in March 2026. Prices differ by country.",
+    "src": [
+      5
     ]
   },
   "quarter": {
@@ -137,30 +151,28 @@
     "items": [
       {
         "kind": "up",
-        "text": "Operating margin rose to 34.6%, from 28.2% a year ago, helped by timing of expenses. Operating income was $4.5B, up 37%.",
+        "text": "Revenue grew 12% to $12.9B, and operating margin rose to 34.6% from 28.2%, helped by the timing of expenses.",
         "src": [
           0
         ]
       },
       {
         "kind": "grow",
-        "text": "Revenue grew 12% to $12.9B. Subscription revenue added $1,057M, from more members and higher prices.",
+        "text": "Ads added $256M of revenue in the quarter and $864M over nine months, on higher memberships and pricing too.",
         "src": [
-          0,
-          3
-        ]
-      },
-      {
-        "kind": "grow",
-        "text": "Advertising revenue added $256M year on year. Churn improved in every region and globally.",
-        "src": [
-          3,
-          0
+          2
         ]
       },
       {
         "kind": "down",
-        "text": "Netflix cut its 2026 ad revenue forecast to ~$2.7B, from ~$3B, citing a slower rollout of some ad product features.",
+        "text": "Ad revenue guidance for 2026 is now ~$2.7B, below the ~$3B guided in July, because ad product rollouts ran slower.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "US plans rose $1 to $2 in March 2026. Netflix said member response matched earlier rises.",
         "src": [
           5,
           0
@@ -168,85 +180,73 @@
       },
       {
         "kind": "down",
-        "text": "Netflix is cutting ~1,000 jobs, ~6% of staff. The Q4 forecast of $13.4B revenue and 26% margin includes related costs.",
+        "text": "Q4 guidance is $13.4B of revenue but a 26% margin, down from 34.6%, as spending lands.",
         "src": [
-          5,
           0
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Netflix received a $2.8B breakup fee from Paramount Skydance after walking away from Warner Bros.",
+        "src": [
+          6
         ]
       }
     ]
   },
   "map": {
-    "sub": "smaller products, by the line they feed",
+    "sub": "smaller businesses, by the line they feed",
     "groups": [
       {
-        "name": "Advertising",
+        "name": "Ads",
         "feeds": [
-          "US and Canada",
+          "United States and Canada",
           "Europe, Middle East and Africa"
         ],
-        "how": "A cheaper tier that carries ads, sold through Netflix's own ad tech.",
+        "how": "Netflix built its own ad tech and sells ads on the cheaper plan. Ad revenue is not a reported line.",
         "items": [
           {
-            "name": "Standard with Ads",
-            "what": "The cheapest US plan, $8.99 a month, with ads.",
+            "name": "Standard with ads",
+            "what": "The $8.99 US plan, which carries ads.",
             "earn": "Subscription plus ads",
             "mono": "Ad",
             "src": [
-              4
+              5
             ]
           },
           {
             "name": "Netflix Ads Suite",
-            "what": "Netflix's in-house ad-buying and measurement tools.",
-            "earn": "Ad sales",
+            "what": "In-house ad tech to sell, serve and measure ads.",
+            "earn": "Ads",
             "mono": "AS",
             "src": []
+          },
+          {
+            "name": "Ad plan expansion",
+            "what": "The ad plan launches in 15 more countries from 2027.",
+            "earn": "Ads",
+            "mono": "15",
+            "src": [
+              7
+            ]
           }
         ]
       },
       {
         "name": "Live events",
         "feeds": [
-          "US and Canada"
+          "United States and Canada",
+          "Europe, Middle East and Africa"
         ],
-        "how": "Scheduled live tentpoles inside an on-demand service. Paid for by subscriptions and ads.",
+        "how": "Scheduled tentpoles inside an on-demand product, to hold members and sell ad inventory.",
         "items": [
           {
             "name": "NFL games",
-            "what": "Includes the Melbourne game in Q3 2026.",
-            "earn": "Retention and ad inventory",
+            "what": "Includes a game from Melbourne in Q3 2026.",
+            "earn": "Subscription and ads",
             "mono": "NFL",
             "src": [
               0
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Extra fees and merchandise",
-        "feeds": [
-          "US and Canada",
-          "Europe, Middle East and Africa"
-        ],
-        "how": "Smaller lines the 10-Q names beside subscriptions and ads.",
-        "items": [
-          {
-            "name": "Extra member accounts",
-            "what": "Add a person outside the household, $2 to $10 a month.",
-            "earn": "Monthly fee",
-            "mono": "+1",
-            "src": [
-              3
-            ]
-          },
-          {
-            "name": "Consumer products and experiences",
-            "what": "Merchandise and in-person events tied to shows.",
-            "earn": "Product sales, tickets",
-            "mono": "CP",
-            "src": [
-              3
             ]
           }
         ]
@@ -254,65 +254,60 @@
     ]
   },
   "bets": {
-    "sub": "our call, no reported line",
+    "sub": "our call",
     "items": [
       {
-        "id": "live-events",
-        "name": "Live events",
-        "mono": "Lv",
+        "id": "ads-business",
+        "name": "Advertising",
+        "mono": "Ad",
         "stage": "scaling",
-        "text": "NFL games and other scheduled tentpoles inside the on-demand service.",
-        "why": "Revenue is not reported. It is meant to lift retention and ad inventory.",
-        "charges": "Bundled in the plan, plus ads",
-        "storyIds": [],
+        "text": "Ad revenue passed $1.5B in 2025, with ~$2.7B guided for 2026. Not a reported line yet.",
+        "why": "About 3% of revenue and behind its own target, but the plan is to keep doubling it.",
+        "charges": "Ads on the cheaper plan",
+        "storyIds": [
+          "netflix-ghost-ads",
+          "pdf-7eca37a169"
+        ],
         "src": [
-          0
-        ]
-      },
-      {
-        "id": "broadcaster-partners",
-        "name": "TF1 partnership",
-        "mono": "TF",
-        "stage": "launched 2026",
-        "text": "A French broadcaster's channels and programmes inside Netflix, adding viewing without buying a studio.",
-        "why": "Does not yet show in revenue, and no financial terms are published.",
-        "charges": "Bundled in the plan",
-        "storyIds": [],
-        "src": [
-          0
+          3,
+          4
         ]
       }
     ]
   },
-  "asOf": "From Netflix's FY2025 10-K, Q4 2025 and Q3 2026 shareholder letters, the Q3 2026 10-Q and press. Shares are approx. and rounded. Next refresh after Q4 results.",
+  "asOf": "From Netflix's FY2025 10-K, Q3 2026 letter and 10-Q, plus press. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 results.",
   "sources": [
     {
-      "title": "Netflix Q3 2026 shareholder letter (Oct 20, 2026)",
+      "title": "Netflix Q3 2026 shareholder letter (8-K Ex. 99.1, Oct 20, 2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000290/ex991_q326.htm"
     },
     {
-      "title": "Netflix 10-K for FY2025, streaming revenue by region (Jan 2026)",
+      "title": "Netflix 10-K for FY2025, streaming revenue by region",
       "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm"
     },
     {
-      "title": "Netflix Q4 2025 shareholder letter (Jan 20, 2026)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm"
-    },
-    {
-      "title": "Netflix 10-Q for Q3 2026 (Oct 2026)",
+      "title": "Netflix 10-Q for Q3 2026",
       "url": "https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000291/nflx-20260930.htm"
     },
     {
-      "title": "Streaming Price Tracker, Netflix plans and prices (Dec 2026)",
-      "url": "https://streamingpricetracker.com/netflix/"
+      "title": "CNBC, Netflix's advertising strategy shift is starting to pay off (Jan 21, 2026)",
+      "url": "https://www.cnbc.com/2026/01/21/netflix-advertising-revenue-strategy-paying-off.html"
     },
     {
-      "title": "Deadline, Netflix Q3 2026 earnings and layoffs (Oct 2026)",
-      "url": "https://deadline.com/2026/10/netflix-q3-2026-earnings-layoffs-streaming-1237168825/"
+      "title": "sec-api.io, Financial analysis of Netflix Q3 2026 earnings",
+      "url": "https://sec-api.io/insights/financial-analysis-of-netflix-nflx-q3-2026-earnings"
     },
     {
-      "title": "FourWeekMBA, Netflix revenue breakdown 2025",
-      "url": "https://fourweekmba.com/netflix-revenue-breakdown/"
+      "title": "Apple Scoop, Netflix plans and prices in 2026 (Nov 2026)",
+      "url": "https://applescoop.org/story/netflix-plans-prices-2026-standard-with-ads-standard-premium"
+    },
+    {
+      "title": "Variety, Paramount paid Netflix $2.8 billion breakup fee (2026)",
+      "url": "https://variety.com/2026/tv/news/paramount-paid-netflix-2-8-billion-breakup-fee-warner-bros-1236674986/"
+    },
+    {
+      "title": "Motley Fool, Netflix's advertising business passes $6 billion in 2027 (Sep 9, 2026)",
+      "url": "https://www.fool.com/investing/2026/09/09/prediction-netflix-s-advertising-business-passes-usd6-billion-in-2027/"
     }
   ]
 }

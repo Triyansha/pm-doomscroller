@@ -1,0 +1,287 @@
+{
+  "slug": "snap",
+  "name": "Snap Inc.",
+  "logo": "si:snapchat",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Snap makes Snapchat, a camera-first messaging app with 495M daily users. About 87% of revenue is ads. The fast-growing rest is subscriptions: Snapchat+, Lens+ and paid Memories storage. It is also building Specs, AR glasses. For a PM, it is a case of adding a paid line to a teen-heavy, ad-funded app.",
+  "how": "Sells ads on Snapchat, and is adding paid subscriptions and partner deals on top. AR glasses are the long bet.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $5.93B",
+    "note": "Q3 2026 Other revenue was ~20% of revenue, so the mix is moving fast. Specs has no reported line yet."
+  },
+  "rows": [
+    {
+      "id": "advertising",
+      "name": "Advertising",
+      "logo": "si:snapchat",
+      "share": 87,
+      "text": "Snap Ads and AR Ads shown on Snapchat, sold by impressions or on a fixed fee. $5.19B in FY2025.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per impression, or fixed fee"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Grew ~4%, +$55.7M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "other-revenue",
+      "name": "Other revenue",
+      "mono": "Ot",
+      "share": 13,
+      "text": "Mostly subscriptions: Snapchat+, Lens+, Platinum and Memories Storage. Also partner deals, including one with an AI platform partner.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly subscription, partner fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Grew 84%, +$160M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3,
+        4
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 4",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Other revenue grew 84%, up $160M, to ~20% of revenue. Paid subscribers passed 30M across Snapchat+, Memories Storage and Lens+.",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Total revenue rose 14% to $1.72B, and net income was $56M against a $104M loss a year earlier. Gross margin widened ~7 points.",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Advertising grew only ~4% (+$55.7M), led by Sponsored Snaps and Promoted Places, and so fell to ~80% of revenue.",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Daily users reached 495M and monthly users 977M, the base both revenue lines draw on.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "Specs AR glasses, unveiled in June at $2,195, are the hardware bet running beside the profit push.",
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Ad products",
+        "feeds": [
+          "Advertising"
+        ],
+        "how": "Formats advertisers buy on Snapchat. Paid by impression or fixed fee.",
+        "items": [
+          {
+            "name": "Snap Ads",
+            "what": "Ads shown on Snapchat.",
+            "earn": "Per impression or fixed fee",
+            "mono": "SA",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "AR Ads",
+            "what": "Ads built on Lenses and AR effects.",
+            "earn": "Per impression or fixed fee",
+            "mono": "AR",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Sponsored Snaps",
+            "what": "Ads delivered in the chat inbox. Drove higher impressions in 2026.",
+            "earn": "Ads",
+            "mono": "SS",
+            "src": [
+              3,
+              7
+            ]
+          },
+          {
+            "name": "Promoted Places",
+            "what": "Paid placement for businesses on the map.",
+            "earn": "Ads",
+            "mono": "PP",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Subscriptions",
+        "feeds": [
+          "Other revenue"
+        ],
+        "how": "Paid tiers for storage and power-user features. Monthly plans.",
+        "items": [
+          {
+            "name": "Memories Storage",
+            "what": "Free storage capped at 5GB. 100GB plan is $1.99 a month (2025 launch pricing).",
+            "earn": "$1.99 a month",
+            "mono": "Ms",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Snapchat+",
+            "what": "Premium features plus 250GB of Memories storage.",
+            "earn": "$3.99 a month",
+            "logo": "si:snapchat",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Snapchat Platinum",
+            "what": "Top tier with 5TB of storage.",
+            "earn": "$15.99 a month",
+            "mono": "Pl",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Lens+",
+            "what": "Subscription for extra Lenses.",
+            "earn": "Subscription",
+            "mono": "L+",
+            "src": [
+              0,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Partnerships",
+        "feeds": [
+          "Other revenue"
+        ],
+        "how": "Fees from other companies for access to Snapchat.",
+        "items": [
+          {
+            "name": "AI platform partner",
+            "what": "An agreement with an AI platform partner, booked in Other revenue.",
+            "earn": "Partner fees",
+            "mono": "AI",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet in revenue",
+    "items": [
+      {
+        "id": "specs",
+        "name": "Specs",
+        "mono": "Sp",
+        "stage": "launching",
+        "text": "Consumer AR glasses from Specs Inc., a Snap subsidiary. Priced at $2,195 with a $200 refundable deposit.",
+        "why": "A new device category with no reported revenue, funded while Snap cuts costs.",
+        "charges": "Hardware, $2,195",
+        "storyIds": [
+          "snap-layoffs-specs"
+        ],
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "asOf": "From Snap's FY2025 10-K and Q3 2026 results, company letters and press. Shares are approx. and rounded. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Snap Inc 10-K FY2025 (SEC, Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1564408/000156440826000013/snap-20251231.htm"
+    },
+    {
+      "title": "Snap Q3 2026 earnings release, 8-K Ex. 99.1 (SEC, Nov 4, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001564408/000156440826000063/snap-20261104xexx991pressr.htm"
+    },
+    {
+      "title": "Snap Q3 2026 prepared remarks, 8-K Ex. 99.2 (SEC, Nov 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001564408/000156440826000063/snapincq32026preparedrem.htm"
+    },
+    {
+      "title": "Snap Inc 10-Q for Q3 2026 (SEC, Nov 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001564408/000156440826000067/snap-20260930.htm"
+    },
+    {
+      "title": "Webull, Snap Q3 2026 earnings call transcript (Nov 2026)",
+      "url": "https://www.webull.com/news/15867908010843136"
+    },
+    {
+      "title": "ProPakistani, Snapchat's free storage is over (Sep 29, 2025)",
+      "url": "https://propakistani.pk/2025/09/29/snapchats-free-storage-is-over-heres-how-much-your-memories-will-cost/"
+    },
+    {
+      "title": "CNBC, Snap unveils $2,195 Specs AR glasses (Jun 16, 2026)",
+      "url": "https://www.cnbc.com/2026/06/16/snap-unveils-2195-specs-ar-glasses-spiegel-bets-on-post-smartphone.html"
+    },
+    {
+      "title": "Snap Q1 2026 investor letter, 8-K (SEC, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001564408/000156440826000024/snapincq12026investorlet.htm"
+    }
+  ]
+}

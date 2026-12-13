@@ -1,0 +1,432 @@
+{
+  "slug": "robinhood",
+  "name": "Robinhood",
+  "logo": "si:robinhood",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Robinhood is a US app for buying stocks, options, crypto and, now, event contracts, with no commission. It earns from trading flow, interest on customer cash and margin, and a $5 a month Gold subscription. For a PM, it shows how a free product gets funded, and how one volatile line, crypto, gets replaced by another.",
+  "how": "Free trading, paid for by market-maker flow and event contract fees, interest on customer balances, and a subscription on top.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 net revenues, ~$4.5B",
+    "note": "Options is reported on its own. The second row groups equities, crypto and other transaction revenue, which includes event contracts. Shares are derived and rounded."
+  },
+  "rows": [
+    {
+      "id": "options",
+      "name": "Options",
+      "mono": "Op",
+      "share": 25,
+      "text": "Fees from options trades, paid mostly by market makers who execute customer orders. The largest single trading line.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-contract revenue, no customer commission"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$399M, up 31%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "other-transaction",
+      "name": "Equities, crypto and event contracts",
+      "mono": "Tx",
+      "share": 34,
+      "text": "Stock and crypto trading, plus prediction-market contracts. Crypto swings most. Event contracts are the new driver.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Order flow, crypto spread, per-contract fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Event contracts $173M (6x), equities $121M, crypto $120M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "robinhood-routing-venues",
+        "nasdaq-nyse-23-5-trading"
+      ],
+      "src": [
+        2,
+        3,
+        7,
+        4
+      ]
+    },
+    {
+      "id": "net-interest",
+      "name": "Net interest",
+      "mono": "NI",
+      "share": 34,
+      "text": "Interest on customer cash and margin loans, plus securities lending, minus interest paid out to customers.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Interest spread, securities lending"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$415M, down 9%",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "other-revenues",
+      "name": "Other revenues",
+      "mono": "Ot",
+      "share": 7,
+      "text": "Robinhood Gold subscriptions and other services, now including Trump Accounts.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "$5 a month Gold, service fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$142M, up 61%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        0,
+        5
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$4.5B",
+        "note": "FY2025 net revenues, up 52%",
+        "tag": "filing",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "$1.42B",
+        "note": "Q3 2026 net revenues, up 12%",
+        "tag": "filing",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "5.2M",
+        "note": "Gold subscribers, Q3 2026, a record",
+        "tag": "company",
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 27. Revenue $1.42B, up 12%",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Event contracts revenue hit $173M, up over 6x, and lifted transaction revenue 19% to a record $867M.",
+        "src": [
+          0,
+          7
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Options revenue rose 31% to $399M and equities revenue rose 41% to $121M.",
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Crypto revenue fell 55% to $120M, and that includes $26M from the new Robinhood Chain.",
+        "src": [
+          4,
+          1
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Net interest revenue fell 9% to $415M, on less securities lending and lower short-term rates.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Other revenues rose 61% to $142M, helped by $47M of Trump Accounts service revenue and more Gold subscribers.",
+        "src": [
+          0,
+          9
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Gold subscribers reached a record 5.2M, and net deposits were $16B.",
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Prediction markets",
+        "feeds": [
+          "Equities, crypto, events"
+        ],
+        "how": "Event contracts that customers trade in the app. Robinhood earns a fee on each contract.",
+        "items": [
+          {
+            "name": "Event contracts hub",
+            "what": "In-app market for yes-or-no contracts on sport, politics and more. Launched in 2025.",
+            "earn": "Fee per contract",
+            "mono": "Ev",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Rothera",
+            "what": "Exchange joint venture with Susquehanna. Robinhood routes orders to it.",
+            "earn": "Exchange and routing fees",
+            "mono": "Ro",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Partner venues",
+            "what": "Third-party exchanges that also list contracts for Robinhood users, such as Kalshi.",
+            "earn": "Routing and fees",
+            "mono": "Kx",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Crypto",
+        "feeds": [
+          "Equities, crypto, events"
+        ],
+        "how": "Crypto trading and the chain built around it.",
+        "items": [
+          {
+            "name": "Robinhood crypto trading",
+            "what": "Buy and sell coins in the app.",
+            "earn": "Spread on trades",
+            "mono": "Cr",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Robinhood Chain",
+            "what": "Robinhood's own blockchain. Added $26M to crypto revenue in Q3 2026.",
+            "earn": "Transaction revenue",
+            "mono": "Ch",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Balances and lending",
+        "feeds": [
+          "Net interest"
+        ],
+        "how": "Products that bring in cash and borrowed money that earn interest.",
+        "items": [
+          {
+            "name": "Margin lending",
+            "what": "Loans to customers against their holdings. Margin book was $18.4B at end of 2025.",
+            "earn": "Interest",
+            "mono": "Mg",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Cash sweep",
+            "what": "Uninvested customer cash held at partner banks.",
+            "earn": "Interest spread",
+            "mono": "Cs",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Securities lending",
+            "what": "Lending customer shares to other firms.",
+            "earn": "Lending fees",
+            "mono": "SL",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Subscriptions and accounts",
+        "feeds": [
+          "Other revenues"
+        ],
+        "how": "Paid tiers and new account types that keep assets on the platform.",
+        "items": [
+          {
+            "name": "Robinhood Gold",
+            "what": "Paid tier with a higher cash yield, an IRA match and cheaper margin. 5.2M subscribers.",
+            "earn": "$5 a month",
+            "mono": "Au",
+            "src": [
+              7,
+              5
+            ]
+          },
+          {
+            "name": "Trump Accounts",
+            "what": "Children's savings accounts Robinhood services. Booked $47M of service revenue in Q3 2026.",
+            "earn": "Service fees",
+            "mono": "TA",
+            "src": [
+              9
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "rothera",
+        "name": "Rothera",
+        "mono": "Ro",
+        "stage": "early revenue",
+        "text": "Exchange joint venture with Susquehanna. Event contracts now route to it, starting with World Cup contracts.",
+        "why": "Owns the venue, not just the app, under unsettled prediction-market rules.",
+        "charges": "Exchange and routing fees",
+        "storyIds": [
+          "robinhood-rothera-routing"
+        ],
+        "src": [
+          6
+        ]
+      },
+      {
+        "id": "robinhood-chain",
+        "name": "Robinhood Chain",
+        "mono": "Ch",
+        "stage": "early revenue",
+        "text": "Robinhood's own blockchain, with its first revenue in Q3 2026.",
+        "why": "$26M so far, inside a crypto line that is shrinking.",
+        "charges": "Crypto transaction fees",
+        "storyIds": [],
+        "src": [
+          1
+        ]
+      },
+      {
+        "id": "trump-accounts",
+        "name": "Trump Accounts",
+        "mono": "TA",
+        "stage": "new",
+        "text": "Robinhood services these accounts and earned $47M in Q3 2026. A $6B contribution came in October.",
+        "why": "New, tied to one policy, and small next to trading.",
+        "charges": "Service fees",
+        "storyIds": [],
+        "src": [
+          9,
+          8
+        ]
+      }
+    ]
+  },
+  "asOf": "From Robinhood's FY2025 results, 10-K and Q3 2026 results. Shares are approx., derived from reported figures and rounded. Next refresh after Q4 2026 earnings.",
+  "sources": [
+    {
+      "title": "Robinhood Reports Third Quarter 2026 Results (Oct 27, 2026)",
+      "url": "https://investors.robinhood.com/news-releases/news-release-details/robinhood-reports-third-quarter-2026-results"
+    },
+    {
+      "title": "Robinhood Q3 2026 Earnings Presentation",
+      "url": "https://investors.robinhood.com/static-files/fd90f575-5b4c-4cde-a16d-d114c920fb6a"
+    },
+    {
+      "title": "Robinhood Reports Fourth Quarter and Full Year 2025 Results (Feb 10, 2026)",
+      "url": "https://investors.robinhood.com/node/15161/pdf"
+    },
+    {
+      "title": "Robinhood Markets 10-K for FY2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm"
+    },
+    {
+      "title": "Stock Titan, Robinhood reports third quarter 2026 (Oct 2026)",
+      "url": "https://www.stocktitan.net/news/HOOD/robinhood-reports-third-quarter-2026-4ko5a7g5094n.html"
+    },
+    {
+      "title": "Investing.com, Robinhood Q3 2026 slides: record revenue of $1.4B (Oct 2026)",
+      "url": "https://in.investing.com/news/stock-market-news/robinhood-q3-2026-slides-record-revenue-of-14b-stock-drops-7-93CH-5658471"
+    },
+    {
+      "title": "Gambling Insider, Robinhood's Rothera launch reshapes its role in the event contract market",
+      "url": "https://www.gamblinginsider.com/news/164923/robinhood-rothera-launch-event-contracts"
+    },
+    {
+      "title": "Robinhood Q3 2026 Amended Exhibit 99.1",
+      "url": "https://investors.robinhood.com/static-files/097e3ef5-f1a9-4981-b224-c58d9da67159"
+    },
+    {
+      "title": "Nasdaq, Robinhood Reports Third Quarter 2026 Results (Oct 27, 2026)",
+      "url": "https://www.nasdaq.com/press-release/robinhood-reports-third-quarter-2026-results-2026-10-27"
+    },
+    {
+      "title": "6ix, Robinhood Markets Q3 quarterly results (Oct 2026)",
+      "url": "https://6ix.com/news/robinhood-markets-q3-quarterly-results-20fb6a"
+    }
+  ]
+}

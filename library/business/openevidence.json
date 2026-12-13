@@ -1,0 +1,496 @@
+{
+  "slug": "openevidence",
+  "name": "OpenEvidence",
+  "mono": "OE",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Updated after the Dec 2026 enterprise launch.",
+  "explainer": "OpenEvidence is an AI medical search tool for doctors, free to verified US clinicians. Pharma and device makers pay to advertise inside it, at CPMs Sacra puts at $70 to $1,000+. In Dec 2026 it also made hospital deployment free. For a PM, it is a consumer-style, ad-funded playbook inside a regulated B2B market.",
+  "how": "Gives the product to doctors and health systems for free, and sells ads to pharma and device companies who want those doctors' attention.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no split published; ads are the main line",
+    "note": "OpenEvidence publishes no revenue breakdown. Sacra says it sells only ~5% of its ad inventory."
+  },
+  "rows": [
+    {
+      "id": "advertising",
+      "name": "Pharma and device advertising",
+      "mono": "Ad",
+      "price": {
+        "amount": "$70 to $1,000+",
+        "unit": "per 1,000 impressions (CPM), est."
+      },
+      "text": "Sponsored placements shown to verified clinicians next to answers to clinical questions. The main source of revenue.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "CPM, bought by pharma and device makers"
+        },
+        {
+          "k": "Latest",
+          "v": "~$300M annualized revenue, Jul 2026 (est.)",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "openevidence-free-for-doctors"
+      ],
+      "src": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "clinician-app",
+      "name": "Clinician app",
+      "mono": "Dr",
+      "price": {
+        "amount": "Free",
+        "unit": "for verified US clinicians"
+      },
+      "text": "Free AI medical search for verified US clinicians. It earns nothing directly but creates the ad audience.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, verification required"
+        },
+        {
+          "k": "Latest",
+          "v": "~20M consultations a month, Jan 2026",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "openevidence-free-for-doctors"
+      ],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "OpenEvidence Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Free",
+        "unit": "no license or integration fees"
+      },
+      "text": "Institutional deployment with EHR integration, institutional access and a BAA for health systems and practices.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "No license or integration fees"
+        },
+        {
+          "k": "Dec 2026",
+          "v": "Opened to every US health system and practice",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "What each side pays",
+    "sub": "free to users, paid by advertisers",
+    "columns": [
+      "Who",
+      "Pays"
+    ],
+    "rows": [
+      [
+        "Verified US clinicians",
+        "Free"
+      ],
+      [
+        "Health systems and practices",
+        "Free, no license or integration fees"
+      ],
+      [
+        "Pharma and device advertisers",
+        "CPM, ~$70 to $1,000+ (Sacra)"
+      ]
+    ],
+    "note": "Ad prices are secondary estimates. OpenEvidence publishes no rate card.",
+    "src": [
+      0,
+      3,
+      5
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$300M annualized",
+        "note": "Revenue run rate, Jul 2026. Up from ~$150M at end 2025.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "value": "~$15B",
+        "note": "Reported Sep 2026 round of $250M. Not announced by the company.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "500+ health systems and groups",
+        "note": "Partnerships before the Dec 2026 enterprise launch.",
+        "tag": "company",
+        "src": [
+          3
+        ]
+      }
+    ],
+    "full": {
+      "sub": "estimates and funding",
+      "chart": {
+        "title": "Annualized revenue",
+        "sub": "$M, Sacra estimates",
+        "label": "Annualized revenue rose from $7.9M at end 2024 to $150M at end 2025 and ~$300M in Jul 2026.",
+        "points": [
+          {
+            "date": "2024-12",
+            "value": 7.9,
+            "label": "$7.9M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2025-12",
+            "value": 150,
+            "label": "$150M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-07",
+            "value": 300,
+            "label": "$300M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "rounds to date",
+          "stats": [
+            {
+              "value": "$75M at $1B",
+              "note": "Series A, Feb 2025, led by Sequoia.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "$210M at $3.5B",
+              "note": "Series B, Jul 2025, co-led by GV and Kleiner Perkins.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0,
+                4
+              ]
+            },
+            {
+              "value": "$200M at ~$6B",
+              "note": "Series C, Oct 2025, led by GV.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0,
+                4
+              ]
+            },
+            {
+              "value": "$250M at $12B",
+              "note": "Series D, Jan 2026, co-led by Thrive Capital and DST Global.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0,
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest news to Dec 13, 2026",
+    "items": [
+      {
+        "kind": "price",
+        "text": "Enterprise deployment and EHR integration are now free for every US health system and practice, after 500+ systems and groups signed on.",
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Sacra reports a $250M round at ~$15B in Sep 2026, co-led by a16z. The company has not announced it.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Annualized revenue reached ~$300M by Jul 2026, double the ~$150M of end 2025 (Sacra estimate).",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "The Dec 2026 Enterprise launch extends the free Learn education platform to training programs inside each health system.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "The Doximity lawsuit ended in dismissal with prejudice. Each side pays its own fees and other terms are not public.",
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "free products that feed the ad line",
+    "diagram": {
+      "title": "What feeds what at OpenEvidence",
+      "label": "Free clinician tools and free enterprise deployment bring doctors into the app. Their attention is sold as advertising.",
+      "caption": "Giving the enterprise version away adds daily users, which adds ad inventory instead of replacing it.",
+      "nodes": [
+        {
+          "id": "tools",
+          "label": "Free tools",
+          "sub": "search, scribe, Learn",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "ent",
+          "label": "Enterprise",
+          "sub": "free for health systems",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "use",
+          "label": "Clinician usage",
+          "sub": "~20M consults a month",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "ads",
+          "label": "Advertising",
+          "sub": "main revenue",
+          "col": 2,
+          "style": "ending"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tools",
+          "to": "use"
+        },
+        {
+          "from": "ent",
+          "to": "use"
+        },
+        {
+          "from": "use",
+          "to": "ads",
+          "label": "pharma pays"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Free tools for clinicians",
+        "feeds": [
+          "Advertising",
+          "Clinician app"
+        ],
+        "how": "Features that give doctors a reason to open the app every day. Paid for by ads.",
+        "items": [
+          {
+            "name": "Visits",
+            "what": "AI scribe for notes during patient encounters, launched Aug 2025.",
+            "earn": "Free, drives usage",
+            "mono": "Vi",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Dialer",
+            "what": "HIPAA-secure doctor-to-patient calling, launched Dec 2025.",
+            "earn": "Free, drives usage",
+            "mono": "Di",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Learn",
+            "what": "Free personalized medical education platform, now offered to health-system training programs.",
+            "earn": "Free, drives usage",
+            "mono": "Le",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Health-system products",
+        "feeds": [
+          "OpenEvidence Enterprise"
+        ],
+        "how": "Institutional access to the same product, with hospital data added.",
+        "items": [
+          {
+            "name": "EHR integration",
+            "what": "Pulls patient information and local guidelines into answers. Works with any certified EHR.",
+            "earn": "No fees",
+            "mono": "EH",
+            "src": [
+              2,
+              3
+            ]
+          },
+          {
+            "name": "Institutional access and BAA",
+            "what": "Set up end to end on the company's portal.",
+            "earn": "No fees",
+            "mono": "BA",
+            "src": [
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, none move revenue yet",
+    "items": [
+      {
+        "id": "visits-scribe",
+        "name": "Visits (AI scribe)",
+        "mono": "Vi",
+        "stage": "free",
+        "text": "AI note-taking during patient encounters, given away free to clinicians.",
+        "why": "Enters a crowded scribe market with no price, and has no revenue of its own.",
+        "charges": "Free",
+        "storyIds": [],
+        "src": [
+          5
+        ]
+      },
+      {
+        "id": "enterprise-free",
+        "name": "Free enterprise deployment",
+        "mono": "En",
+        "stage": "free",
+        "text": "EHR-integrated deployment offered to every US health system without license or integration fees.",
+        "why": "Gives away what rivals sell. Pay-off depends on more ad inventory.",
+        "charges": "Free",
+        "storyIds": [],
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "life-sciences",
+        "name": "Pharma and life-sciences tools",
+        "mono": "Ls",
+        "stage": "early",
+        "text": "Sacra says OpenEvidence is aiming at pharma as a customer for tools beyond ad placements.",
+        "why": "Early direction, not a priced product yet.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "asOf": "From company announcements, Sacra estimates and press to Dec 2026. Revenue and valuation figures are estimates or secondary reports, not audited. Next refresh after the next funding or pricing news.",
+  "sources": [
+    {
+      "title": "Sacra, OpenEvidence revenue, valuation and funding (2026)",
+      "url": "https://sacra.com/c/openevidence/"
+    },
+    {
+      "title": "Becker's Hospital Review, OpenEvidence weighs $200M round at $20B (Jul 2026)",
+      "url": "https://www.beckershospitalreview.com/healthcare-information-technology/ai/openevidence-weighs-200m-funding-round-at-20b-valuation-report/"
+    },
+    {
+      "title": "Becker's Hospital Review, free EHR integration for all US health systems (Dec 2026)",
+      "url": "https://www.beckershospitalreview.com/healthcare-information-technology/ai/openevidence-offers-free-ehr-integration-to-all-us-health-systems-2/"
+    },
+    {
+      "title": "OpenEvidence, Enterprise deployment announcement (Dec 3, 2026)",
+      "url": "https://www.openevidence.com/announcements/openevidence-expands-enterprise-deployment-and-ehr-integration-to-every-us-health-system-and-practice"
+    },
+    {
+      "title": "Multiples, OpenEvidence valuation, funding and investors",
+      "url": "https://multiples.vc/private-comps/openevidence"
+    },
+    {
+      "title": "Sacra, OpenEvidence vs Doximity",
+      "url": "https://sacra.com/research/openevidence-vs-doximity/"
+    },
+    {
+      "title": "Healthcare Dive, OpenEvidence and Doximity settle legal battle",
+      "url": "https://www.healthcaredive.com/news/openevidence-doximity-settle-explosive-ai-legal-battle/833480/"
+    }
+  ]
+}

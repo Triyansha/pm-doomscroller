@@ -1,0 +1,327 @@
+{
+  "slug": "anysphere-cursor",
+  "name": "Anysphere (Cursor, now Grok Build)",
+  "mono": "Cu",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private, no reported revenue split",
+  "explainer": "Cursor is an AI code editor, now renamed Grok Build, sold to developers and engineering teams by subscription with usage pools. SpaceX bought parent Anysphere for ~$60B in stock. A PM should care because it shows a tool built on rival models moving to its own models, and how hard AI usage is to price.",
+  "how": "Charges a monthly subscription that includes a pool of AI usage, then bills extra for heavy use, per seat for teams.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "plans, not share of sales",
+    "note": "Anysphere does not publish revenue by plan. Rows show how each plan charges, not share of sales."
+  },
+  "rows": [
+    {
+      "id": "individual-plans",
+      "name": "Individual plans",
+      "mono": "In",
+      "price": {
+        "amount": "$0 to $200",
+        "unit": "per month, tiered by usage pool"
+      },
+      "text": "Editor and agents for one developer, from free to a heavy-use tier.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly plan with an included usage pool"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "cursor-pro-pricing"
+      ],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "teams",
+      "name": "Teams",
+      "mono": "Te",
+      "price": {
+        "amount": "$40 (Standard), $120 (Premium)",
+        "unit": "per user a month, pre-rename"
+      },
+      "text": "Per-seat plans for companies, with SSO, analytics and central billing.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, with a heavier Premium seat"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "negotiated"
+      },
+      "text": "Custom contracts for large organizations.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "on-demand",
+      "name": "On-demand usage",
+      "mono": "Od",
+      "price": {
+        "amount": "Metered",
+        "unit": "past the included pool"
+      },
+      "text": "Pay-as-you-go billing once a plan's included pool runs out.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage-based overage"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "cursor-pro-pricing"
+      ],
+      "src": [
+        2
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Plan prices",
+    "sub": "two lists, before and after the rename",
+    "columns": [
+      "Plan",
+      "Price a month",
+      "List"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "Grok Build"
+      ],
+      [
+        "Plus",
+        "$8",
+        "Grok Build"
+      ],
+      [
+        "Premium",
+        "$30",
+        "Grok Build"
+      ],
+      [
+        "Super",
+        "$100",
+        "Grok Build"
+      ],
+      [
+        "Ultra",
+        "$200",
+        "Grok Build"
+      ],
+      [
+        "Pro",
+        "$20",
+        "Cursor, to Oct 2026"
+      ],
+      [
+        "Pro+",
+        "$60",
+        "Cursor, to Oct 2026"
+      ],
+      [
+        "Teams",
+        "$40 per user",
+        "Cursor, to Oct 2026"
+      ]
+    ],
+    "note": "Cursor's pricing page now redirects to grok.com/pricing. Team prices after the rename were not confirmed.",
+    "src": [
+      0,
+      2
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$3B ARR",
+        "note": "Annualized revenue as of Apr 2026, per Bloomberg as cited by Wikipedia.",
+        "tag": "estimate",
+        "by": "Bloomberg via Wikipedia",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "~$60B",
+        "note": "All-stock acquisition value by SpaceX, closed Aug 14, 2026.",
+        "tag": "company",
+        "by": "SpaceX",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Customer or paying-user count after the acquisition.",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "what we have",
+      "groups": [
+        {
+          "title": "Funding and sale",
+          "sub": "how it got here",
+          "stats": [
+            {
+              "value": "$500M ARR",
+              "note": "Annual revenue reached in Jun 2025, up from $100M in Jan 2025.",
+              "tag": "estimate",
+              "by": "Wikipedia",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "$60B in SpaceX stock",
+              "note": "Deal agreed Jun 16, 2026, closed Aug 14, 2026.",
+              "tag": "company",
+              "by": "SpaceX",
+              "src": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Aug to Dec 2026, no quarterly reporting",
+    "items": [
+      {
+        "kind": "new",
+        "text": "Cursor became the Grok Build desktop app on Nov 30, 2026, and its pricing page now redirects to grok.com/pricing.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Individual plans now read Free, Plus $8, Premium $30, Super $100 and Ultra $200 a month, replacing Hobby, Pro $20, Pro+ $60 and Ultra $200.",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "SpaceX closed its ~$60B all-stock purchase of Anysphere on Aug 14, 2026.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Cursor added a Premium Teams seat at $120 per user in Jun 2026, with ~5x Standard usage for heavy agent users.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products, by the line they feed",
+    "groups": [
+      {
+        "name": "Editor and agents",
+        "feeds": [
+          "Individual plans",
+          "Teams"
+        ],
+        "how": "The product people pay for, billed through plans.",
+        "items": [
+          {
+            "name": "Grok Build desktop app",
+            "what": "The former Cursor editor, now with agents.",
+            "earn": "Plan subscriptions",
+            "mono": "GB",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Model choice",
+            "what": "Models from several labs, plus the owner's own.",
+            "earn": "Draws down usage pool",
+            "mono": "Mo",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "first-party-models",
+        "name": "In-house coding models",
+        "mono": "Co",
+        "stage": "early",
+        "text": "Models trained by Cursor, now backed by SpaceX compute, to cut the cost of serving users.",
+        "why": "Impact on margin is not published.",
+        "charges": "Draws down plan usage",
+        "storyIds": [],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From web reports checked Dec 2026. No audited figures exist. Plan prices vary by source and may change after the rename.",
+  "sources": [
+    {
+      "title": "Munder Difflin Blog, Cursor pricing after the Grok Build rename (Dec 2, 2026)",
+      "url": "https://munderdiffl.in/blog/cursor-pricing/"
+    },
+    {
+      "title": "Wikipedia, Cursor (company)",
+      "url": "https://en.wikipedia.org/wiki/Cursor_(company)"
+    },
+    {
+      "title": "CloudZero, Cursor pricing in 2026",
+      "url": "https://www.cloudzero.com/blog/cursor-ai-pricing/"
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "logo": "si:notion",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "private, no revenue split published",
+  "explainer": "Notion is a workspace for docs, wikis, databases and projects, used by teams from startups to large companies. It charges per seat, and now meters AI agents by usage credits. For a PM, it is a live case of keeping seat prices steady while moving the costly AI part to a meter.",
+  "how": "Free workspace to start, per-seat plans to grow, and usage-based credits for AI agents on top.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "list prices by plan",
+    "note": "Notion publishes no revenue lines. Seat plans and agent credits are the two ways it earns."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Free",
+      "mono": "F",
+      "price": {
+        "amount": "$0",
+        "unit": "per member per month"
+      },
+      "text": "Entry plan for individuals and small trials. Feeds the paid plans.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, upgrade for features and limits"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "plus",
+      "name": "Plus",
+      "mono": "+",
+      "price": {
+        "amount": "$10",
+        "unit": "per member/month, annual ($12 monthly)"
+      },
+      "text": "For small teams and professionals who need more storage and sharing.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "mono": "B",
+      "price": {
+        "amount": "$20",
+        "unit": "per member/month, annual ($24 monthly)"
+      },
+      "text": "For growing companies. Includes bundled AI: Meeting Notes and Enterprise Search.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, bundled AI with a usage allowance"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "E",
+      "price": {
+        "amount": "Custom",
+        "unit": "quoted per contract"
+      },
+      "text": "For large organisations that need admin, security and custom terms.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated seats"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "custom-agents",
+      "name": "Custom Agents",
+      "mono": "CA",
+      "price": {
+        "amount": "$10",
+        "unit": "per 1,000 Notion credits, resets monthly"
+      },
+      "text": "AI agents that run on schedules or triggers. An add-on to Business and Enterprise.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage-based credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "notion-custom-agents-credits",
+        "notion-auto-router-credits"
+      ],
+      "src": [
+        3
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$865M",
+        "note": "2026 revenue figure. Notion publishes none.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "~$11B",
+        "note": "Valuation at the Jan 2026 employee tender",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "4M+ paying",
+        "note": "Customers, with 100M+ users (2025)",
+        "tag": "estimate",
+        "by": "Contrary Research",
+        "src": [
+          1
+        ]
+      }
+    ],
+    "full": {
+      "sub": "Funding and who pays",
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "private rounds",
+          "stats": [
+            {
+              "value": "~$344M",
+              "note": "Total primary funding. Last round was Series C, $275M, Oct 2021.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "Cash-flow positive",
+              "note": "Notion has said it holds more cash than it has raised.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Who pays",
+          "sub": "customers",
+          "stats": [
+            {
+              "value": ">50%",
+              "note": "Of Fortune 500 companies used Notion in 2025.",
+              "tag": "estimate",
+              "by": "Contrary Research",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "~80%",
+              "note": "Of users live outside the US (2025).",
+              "tag": "estimate",
+              "by": "Contrary Research",
+              "src": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Pricing and funding moves, 2026",
+    "items": [
+      {
+        "kind": "price",
+        "text": "Custom Agents moved from free beta to $10 per 1,000 credits on 4 May 2026, as an add-on to Business and Enterprise.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "From Aug 2026, bundled AI in Business carries a usage allowance instead of being fully unlimited.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Workers, the developer runtime, moves onto the same credit system in Oct 2026.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "A $270M employee tender closed 26 Jan 2026 at an $11B valuation. No new primary capital since 2021.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "AI products, by the line they feed",
+    "groups": [
+      {
+        "name": "AI inside seats",
+        "feeds": [
+          "Business",
+          "Enterprise"
+        ],
+        "how": "AI bundled into seat plans to justify the higher price.",
+        "items": [
+          {
+            "name": "AI Meeting Notes",
+            "what": "Transcribes and summarises meetings.",
+            "earn": "Bundled in Business",
+            "mono": "MN",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Enterprise Search",
+            "what": "Searches across connected work apps.",
+            "earn": "Bundled in Business",
+            "mono": "ES",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Metered agents",
+        "feeds": [
+          "Custom Agents"
+        ],
+        "how": "Agents and runtimes that consume credits.",
+        "items": [
+          {
+            "name": "Custom Agents",
+            "what": "Agents on schedules or triggers.",
+            "earn": "$10 per 1,000 credits",
+            "mono": "CA",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Workers",
+            "what": "Developer runtime, moving onto credits in Oct 2026.",
+            "earn": "Credits",
+            "mono": "Wk",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "External Agents",
+            "what": "Claude and Codex run inside Notion, billed in Notion credits.",
+            "earn": "Credits",
+            "mono": "EA",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "developer-platform",
+        "name": "Developer Platform",
+        "mono": "Dp",
+        "stage": "early",
+        "text": "Lets developers and outside agents sync data into Notion and connect to it.",
+        "why": "No separate price. It aims to make Notion the place agents keep their context.",
+        "charges": "Not published",
+        "storyIds": [
+          "notion-developer-platform-hub",
+          "notion-context-system"
+        ],
+        "src": []
+      },
+      {
+        "id": "auto-router",
+        "name": "Auto model router",
+        "mono": "Au",
+        "stage": "early",
+        "text": "Picks a cheaper model for most agent work. Bring-your-own-key is also offered.",
+        "why": "Protects margin on credits, but its effect on revenue is not shown.",
+        "charges": "Credits",
+        "storyIds": [
+          "notion-auto-router",
+          "notion-auto-router-credits"
+        ],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From Sacra, Contrary Research, pricing guides and press, as of 13 Dec 2026. Notion publishes no revenue figures. Estimates are labelled.",
+  "sources": [
+    {
+      "title": "Sacra, Notion revenue, valuation & funding",
+      "url": "https://sacra.com/c/notion/"
+    },
+    {
+      "title": "Contrary Research, Notion business breakdown",
+      "url": "https://research.contrary.com/report/notion"
+    },
+    {
+      "title": "Plaky, Notion pricing 2026",
+      "url": "https://plaky.com/learn/plaky/notion-pricing/"
+    },
+    {
+      "title": "DEV Community, Notion Custom Agents $10 per 1,000 credits (May 2026)",
+      "url": "https://dev.to/kanta13jp1/notion-custom-agents-goes-101000-credit-on-54-a-free-way-to-run-all-6-departments-7cj"
+    }
+  ]
+}

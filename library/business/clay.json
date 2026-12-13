@@ -1,0 +1,410 @@
+{
+  "slug": "clay",
+  "name": "Clay",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "price lines, no revenue split published",
+  "explainer": "Clay is a go-to-market platform. Sales and marketing teams use it to pull contact data from 250+ providers, research accounts with AI agents and send outbound. It charges a monthly plan plus credits for data and platform work. For a PM, it is a live case of unbundling a credit and cutting prices on purpose.",
+  "how": "Sells monthly plans that include Data Credits and Actions, with custom enterprise contracts on top.",
+  "mix": {
+    "title": "How Clay charges",
+    "sub": "list prices, no revenue split",
+    "note": "Clay does not publish revenue by line. Prices are list prices from its March and December 2026 changes."
+  },
+  "rows": [
+    {
+      "id": "self-serve",
+      "name": "Self-serve plans",
+      "mono": "Sp",
+      "price": {
+        "amount": "$50 to $495",
+        "unit": "per month (Flex, Launch, Growth)"
+      },
+      "text": "Monthly plans for teams that run outbound, from occasional users to daily builders.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly plan with Data Credits and Actions"
+        },
+        {
+          "k": "Dec 2026",
+          "v": "Flex added at $50 a month",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "clay-pricing-split"
+      ],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "per contract, 100,000+ credits a month"
+      },
+      "text": "Custom contracts with large allotments, audiences, API, warehouse sync and SSO.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Annual contract, custom"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "data-credits",
+      "name": "Data Credits",
+      "mono": "Dc",
+      "price": {
+        "amount": "500 to 6,000",
+        "unit": "Data Credits a month, by plan"
+      },
+      "text": "Pays for third-party data found through waterfalls. Charged only when data is found.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Credits spent on found data"
+        },
+        {
+          "k": "Mar 2026",
+          "v": "Marketplace data prices cut 50 to 90%",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "clay-pricing-split"
+      ],
+      "src": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "actions",
+      "name": "Actions",
+      "mono": "Ac",
+      "price": {
+        "amount": "3,000 to 40,000",
+        "unit": "Actions a month, by plan"
+      },
+      "text": "Pays for platform work such as workflows, sequencing and agents. Reasoning models are billed by tokens.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Actions spent on platform work"
+        },
+        {
+          "k": "Mar 2026",
+          "v": "Split from the old single credit"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "clay-pricing-split"
+      ],
+      "src": [
+        0,
+        1,
+        4
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$100M ARR",
+        "note": "Dec 2025. Sacra estimates ~$200M by Sep 2026.",
+        "tag": "company",
+        "src": [
+          3,
+          5
+        ]
+      },
+      {
+        "value": "$7.1B",
+        "note": "Series D valuation, Sep 2026",
+        "tag": "company",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "17,000+",
+        "note": "customers, Sep 2026",
+        "tag": "company",
+        "src": [
+          2
+        ]
+      }
+    ],
+    "full": {
+      "sub": "revenue and funding",
+      "chart": {
+        "title": "ARR",
+        "sub": "$M",
+        "label": "ARR of $100M in Dec 2025, company-reported, and a Sacra estimate of $200M in Sep 2026.",
+        "points": [
+          {
+            "date": "2025-12",
+            "value": 100,
+            "label": "$100M",
+            "tag": "company",
+            "src": [
+              3
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 200,
+            "label": "~$200M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              5
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "rounds and tenders",
+          "stats": [
+            {
+              "value": "$115M Series D",
+              "note": "$7.1B valuation, led by Wellington, Sep 2026",
+              "tag": "company",
+              "src": [
+                2
+              ]
+            },
+            {
+              "value": "$100M Series C",
+              "note": "$3.1B post-money, led by CapitalG, Aug 2025",
+              "tag": "company",
+              "src": [
+                7
+              ]
+            },
+            {
+              "value": "Tender at $5B",
+              "note": "Up to $55M, led by DST Global, Jan 2026",
+              "tag": "company",
+              "src": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest moves, Mar to Dec 2026",
+    "items": [
+      {
+        "kind": "price",
+        "text": "Clay added Flex at $50 a month in Dec 2026, with 500 Data Credits and 3,000 Actions, for teams that do not run outbound daily.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Clay raised $115M at a $7.1B valuation in Sep 2026, and says 17,000+ teams now use it.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "In Mar 2026 Clay split credits into Data Credits and Actions and set Launch at $185 and Growth at $495 a month.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Clay expected about a 10% revenue hit from the repricing, which it chose to accept to keep data cheap.",
+        "src": [
+          8,
+          4
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Sculpt 2026 launched an agent-first builder, Workflows and a preview Inbound SDR Agent in Oct 2026.",
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products around the plans",
+    "groups": [
+      {
+        "name": "Inside the plans",
+        "feeds": [
+          "Self-serve plans",
+          "Actions"
+        ],
+        "how": "Tools that spend Actions and Data Credits rather than carry their own price.",
+        "items": [
+          {
+            "name": "Claygent",
+            "what": "AI research agent that reads the web for account details.",
+            "earn": "Spends Actions",
+            "mono": "Cg",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Sequencer",
+            "what": "Native email sending, up to 1,000 leads a month on Flex.",
+            "earn": "Included in plans",
+            "mono": "Sq",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Workflows",
+            "what": "Runs GTM plays on live audience segments. Generally available Dec 2026.",
+            "earn": "Spends Actions",
+            "mono": "Wf",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "MCP, CLI and API",
+            "what": "Lets reps run Clay inside AI assistants and code.",
+            "earn": "Included in plans",
+            "mono": "Mc",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Data marketplace",
+        "feeds": [
+          "Data Credits"
+        ],
+        "how": "Third-party providers Clay resells through waterfalls.",
+        "items": [
+          {
+            "name": "250+ data providers",
+            "what": "Email, phone and company data, queried in sequence.",
+            "earn": "Spends Data Credits",
+            "mono": "Dp",
+            "src": [
+              0,
+              6
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "inbound-sdr",
+        "name": "Inbound SDR Agent",
+        "mono": "SDR",
+        "stage": "preview",
+        "text": "An agent that handles inbound leads, shown at Sculpt 2026.",
+        "why": "Still in preview, with no published pricing or revenue.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          6
+        ]
+      },
+      {
+        "id": "chatgpt-mcp",
+        "name": "ChatGPT for Sales partner",
+        "mono": "Mcp",
+        "stage": "early",
+        "text": "Clay's MCP server relaunched as a partner inside ChatGPT for Sales.",
+        "why": "A new channel outside Clay's own interface. Its revenue is not shown.",
+        "charges": "Via plan credits",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "asOf": "From Clay's blog, pricing pages and funding posts, and press, to Dec 2026. Revenue lines are price lines, not reported shares. Next refresh on new pricing or funding news.",
+  "sources": [
+    {
+      "title": "Clay blog, Introducing Flex (Dec 2026)",
+      "url": "https://www.clay.com/blog/introducing-flex"
+    },
+    {
+      "title": "Salesforge, Clay pricing changes in 2026",
+      "url": "https://www.salesforge.ai/blog/clay-pricing"
+    },
+    {
+      "title": "Clay on X, Series D announcement (Sep 2026)",
+      "url": "https://x.com/clay/status/2097668628359401675"
+    },
+    {
+      "title": "Clay blog, tender offer (Jan 2026)",
+      "url": "https://www.clay.com/blog/tender-offer-2026"
+    },
+    {
+      "title": "Clay blog, pricing memo (Mar 2026)",
+      "url": "https://www.clay.com/blog/clay-pricing-memo-internal"
+    },
+    {
+      "title": "Sacra, Clay company page",
+      "url": "https://sacra.com/c/clay/"
+    },
+    {
+      "title": "Clay blog, Sculpt 2026 recap (Oct 2026)",
+      "url": "https://www.clay.com/blog/sculpt-2026-recap"
+    },
+    {
+      "title": "TechCrunch, Clay closes $100M at $3.1B (Aug 2025)",
+      "url": "https://techcrunch.com/2025/08/05/clay-confirms-it-closed-100m-round-at-3-1b-valuation/"
+    },
+    {
+      "title": "Medium, Clay didn't just change its pricing",
+      "url": "https://medium.com/@adeayoadewale/clay-didnt-just-change-its-pricing-it-revealed-its-architecture-ad47ac12c92d"
+    }
+  ]
+}

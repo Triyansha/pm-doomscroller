@@ -1,0 +1,387 @@
+{
+  "slug": "supabase",
+  "name": "Supabase",
+  "logo": "si:supabase",
+  "mono": "Sb",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "as of Oct to Nov 2026",
+  "explainer": "Supabase is an open source Postgres backend: database, auth, storage and functions. Developers start free and pay as projects grow. AI app builders now create most new databases on it. For a PM, it shows how usage-based pricing scales when software, not a person, picks the tool.",
+  "how": "Free to start, then a flat plan fee per organisation plus metered compute, storage and bandwidth as projects grow.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "plans, by list price",
+    "note": "Pro overages: $0.125 per GB of disk, $0.09 per GB of egress."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Free",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "per month"
+      },
+      "text": "500 MB per project, pauses when quiet.",
+      "details": [],
+      "storyIds": [],
+      "src": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "From $25",
+        "unit": "per month"
+      },
+      "text": "$10 compute credit, spend cap on by default.",
+      "details": [],
+      "storyIds": [],
+      "src": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "mono": "Tm",
+      "price": {
+        "amount": "From $599",
+        "unit": "per month"
+      },
+      "text": "SOC 2, SSO, longer backups.",
+      "details": [],
+      "storyIds": [],
+      "src": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "contract"
+      },
+      "text": "SLAs, 24/7 support.",
+      "details": [],
+      "storyIds": [],
+      "src": [
+        4,
+        5
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Plans",
+    "sub": "list prices",
+    "columns": [
+      "Plan",
+      "Price",
+      "Includes"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "500 MB per project, pauses when quiet"
+      ],
+      [
+        "Pro",
+        "From $25 a month",
+        "$10 compute credit, spend cap on by default"
+      ],
+      [
+        "Team",
+        "From $599 a month",
+        "SOC 2, SSO, longer backups"
+      ],
+      [
+        "Enterprise",
+        "Custom",
+        "SLAs, 24/7 support"
+      ]
+    ],
+    "note": "Pro overages: $0.125 per GB of disk, $0.09 per GB of egress.",
+    "src": [
+      4,
+      5
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$170M ARR",
+        "note": "Sacra estimate for May 2026, up ~221% year on year. Supabase does not publish revenue.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "$10.5B",
+        "note": "Post-money valuation after the $500M Series F in June 2026.",
+        "tag": "company",
+        "src": [
+          1,
+          3
+        ]
+      },
+      {
+        "value": "250,000+",
+        "note": "Customers, with nearly 10M registered developers.",
+        "tag": "company",
+        "src": [
+          3,
+          0
+        ]
+      }
+    ],
+    "full": {
+      "sub": "revenue and funding",
+      "chart": {
+        "title": "ARR, estimated",
+        "sub": "$M, Sacra",
+        "label": "Sacra estimates of Supabase annual recurring revenue: $30M at end 2024, $70M in Aug 2025, $170M in May 2026.",
+        "points": [
+          {
+            "date": "2024-12",
+            "value": 30,
+            "label": "$30M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              9
+            ]
+          },
+          {
+            "date": "2025-08",
+            "value": 70,
+            "label": "$70M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              9
+            ]
+          },
+          {
+            "date": "2026-05",
+            "value": 170,
+            "label": "$170M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "announced rounds",
+          "stats": [
+            {
+              "value": "$500M Series F",
+              "note": "Led by GIC at $10B pre-money, Jun 2026.",
+              "tag": "company",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "$150M",
+              "note": "Led by GIC, Oct 2026, with no valuation disclosed.",
+              "tag": "company",
+              "src": [
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Oct to Nov 2026",
+    "items": [
+      {
+        "kind": "new",
+        "text": "Supabase agreed to buy Turso, the SQLite company, in Oct 2026, for databases built one per agent.",
+        "src": [
+          6,
+          8
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Supabase Compute, hosted sandboxes for long-running agents, was announced with the Turso deal.",
+        "src": [
+          6
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Supabase raised $150M led by GIC in Oct 2026, after a $500M Series F in June.",
+        "src": [
+          6,
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the plan they feed",
+    "groups": [
+      {
+        "name": "Inside every plan",
+        "feeds": [
+          "Pro plan",
+          "Team plan"
+        ],
+        "how": "Products metered on top of the plan fee. Supabase does not split their revenue.",
+        "items": [
+          {
+            "name": "Postgres database",
+            "what": "Managed Postgres, the core product, open source.",
+            "earn": "Compute and disk",
+            "mono": "Pg",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Auth, storage, functions",
+            "what": "Logins, file storage and server code in one project.",
+            "earn": "Users, storage, egress",
+            "mono": "Au",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Compute add-ons",
+            "what": "Bigger instances for projects that outgrow Micro.",
+            "earn": "Monthly per instance",
+            "mono": "Cp",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Agent infrastructure",
+        "feeds": [
+          "Supabase for Platforms"
+        ],
+        "how": "Products aimed at agents and AI builders as the customer.",
+        "items": [
+          {
+            "name": "Turso",
+            "what": "SQLite-based database, one per agent or user. Joined Supabase in Oct 2026.",
+            "earn": "Not published",
+            "mono": "Tu",
+            "src": [
+              6,
+              8
+            ]
+          },
+          {
+            "name": "Supabase Compute",
+            "what": "Hosted sandboxes for long-running agents.",
+            "earn": "Not published",
+            "mono": "Sc",
+            "src": [
+              6
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, no reported revenue",
+    "items": [
+      {
+        "id": "turso",
+        "name": "Turso",
+        "mono": "Tu",
+        "stage": "just acquired",
+        "text": "A database-per-agent product from the SQLite company Supabase agreed to buy in Oct 2026.",
+        "why": "Just bought, price and revenue undisclosed, built for a use that is still new.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          6,
+          8
+        ]
+      },
+      {
+        "id": "supabase-compute",
+        "name": "Supabase Compute",
+        "mono": "Sc",
+        "stage": "new",
+        "text": "Hosted sandboxes for long-running agents, announced with the Turso deal.",
+        "why": "Launched in Oct 2026 with no pricing or revenue shown.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "asOf": "From Supabase's Series F post, press, Sacra estimates and third-party pricing guides. Revenue figures are estimates, not company-reported. Next refresh on the next funding or pricing news.",
+  "sources": [
+    {
+      "title": "Supabase, Series F (Jun 2026)",
+      "url": "https://supabase.com/blog/supabase-series-f"
+    },
+    {
+      "title": "TechCrunch, Supabase doubles valuation to $10B (Jun 5, 2026)",
+      "url": "https://techcrunch.com/2026/06/05/supabase-doubles-valuation-to-10b-in-8-months/"
+    },
+    {
+      "title": "Sacra, Supabase at $170M/year growing 221% YoY (2026)",
+      "url": "https://sacra.com/research/supabase-170m-year-growing-221-yoy/"
+    },
+    {
+      "title": "IT Brief, Supabase raises $500M Series F (Jun 2026)",
+      "url": "https://itbrief.news/story/supabase-raises-usd-500-million-in-series-f-round"
+    },
+    {
+      "title": "Fastero, Supabase pricing (checked Nov 12, 2026)",
+      "url": "https://fastero.com/blog/supabase-pricing"
+    },
+    {
+      "title": "we.inc, Supabase pricing, October 2026",
+      "url": "https://we.inc/guides/supabase-pricing"
+    },
+    {
+      "title": "Verdict, Supabase raises $150m and buys Turso (Oct 2026)",
+      "url": "https://www.verdict.co.uk/supabase-150m-funding-turso-acquisition/"
+    },
+    {
+      "title": "Pomegra, Supabase raises $150M, buys Turso (Oct 5, 2026)",
+      "url": "https://pomegra.io/startups/supabase-raises-150m-buys-turso-2026-deal-explained-2026-10-05"
+    },
+    {
+      "title": "Turso blog, Postgres 19 and a database per agent (Dec 2026)",
+      "url": "https://turso.tech/blog/what-postgres-19-is-built-for-and-where-a-database-per-agent-fits"
+    },
+    {
+      "title": "Sacra, Supabase at $70M ARR growing 250% YoY (Oct 2025)",
+      "url": "https://sacra.com/research/supabase-at-70m-arr-growing-250-yoy/"
+    }
+  ]
+}

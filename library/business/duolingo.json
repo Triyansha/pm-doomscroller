@@ -1,0 +1,518 @@
+{
+  "slug": "duolingo",
+  "name": "Duolingo",
+  "logo": "si:duolingo",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Duolingo gives away a language-learning app and earns mostly from paid tiers on top of it. Subscriptions were ~84% of FY2025 revenue. Ads, a paid English proficiency test and in-app purchases make up the rest. For a PM, it is the clearest live case of trading near-term monetization for user growth.",
+  "how": "Free learners fuel everything: a minority pay for Super, the rest see ads or buy small virtual goods, and some take the English test.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $1,037.6M",
+    "note": "Subscription is Super Duolingo and Max. The 10-K groups advertising, the English Test, IAPs and small partnership revenue as Other. IAP share is the remainder."
+  },
+  "rows": [
+    {
+      "id": "subscription",
+      "name": "Subscription",
+      "logo": "si:duolingo",
+      "share": 84,
+      "text": "Super Duolingo and the family plan, plus the Max tier now being retired. Monthly, annual or family terms.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly or annual subscription; family plan annual"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$270M, up 18%. ~87% of revenue",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        6,
+        0
+      ]
+    },
+    {
+      "id": "advertising",
+      "name": "Advertising",
+      "mono": "Ad",
+      "share": 8,
+      "text": "Display and video ads shown to free users, sold through programmatic ad networks.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ad impressions, via ad networks"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$20.8M, down 1%",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "english-test",
+      "name": "Duolingo English Test",
+      "mono": "DET",
+      "share": 4,
+      "text": "An online English proficiency test that universities accept for international admissions.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "One-time fee per test"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$9.9M, up 2%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "iap",
+      "name": "In-app purchases",
+      "mono": "IAP",
+      "share": 4,
+      "text": "One-time virtual goods in the app, such as Streak Freezes and Timer Boosts.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "One-time purchase"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Down 38%",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        7
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "What users pay",
+    "sub": "US prices, as reported by third parties",
+    "columns": [
+      "Plan",
+      "Monthly",
+      "Annual"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0, with ads",
+        "$0"
+      ],
+      [
+        "Super (1 account)",
+        "$12.99 to $16.99",
+        "$83.99 to $119.99"
+      ],
+      [
+        "Super Family (6 accounts)",
+        "Not offered",
+        "$119.99 to $143.99"
+      ],
+      [
+        "Max (legacy, no new sales)",
+        "~$29.99",
+        "~$167.99"
+      ]
+    ],
+    "note": "Duolingo does not publish subscription prices on its website. Prices are tested and vary by country, platform and time.",
+    "src": [
+      9,
+      10
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 3",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Daily users reached 64.9M, up 29%, after 23% in Q2. Duolingo credits retention gains from its experiment system, plus game tie-ins.",
+        "src": [
+          1,
+          0
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Bookings rose 12% to $316.1M, four points faster than Q2. Subscription bookings led, up 16%, on stronger user growth.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Adjusted EBITDA margin fell to 25.5% from 29.5% a year ago, as the company prioritised users over monetization.",
+        "src": [
+          0,
+          5
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "In-app purchase revenue fell 38%, and advertising slipped 1% to $20.8M. Subscription revenue grew 18% to $270M.",
+        "src": [
+          7,
+          0
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Duolingo stops selling the Max tier. Existing individual Max members move to Super Family at a similar price, and unlimited AI Video Call comes to Super.",
+        "src": [
+          6,
+          11
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Partnerships with Brawl Stars and Eggy Party put Duo inside the games. They brought millions of new and returning users.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Q4 guidance: bookings of $382M, up 13%. Full-year bookings guided to $1.296B, up 12%, with $323M adjusted EBITDA.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at Duolingo",
+      "label": "The free app feeds every reported line: Super subscriptions from converting learners, advertising shown to free users, and in-app purchases.",
+      "caption": "Free learners are the base. More daily users means more ad impressions and more people who might subscribe.",
+      "nodes": [
+        {
+          "id": "free",
+          "label": "Free app",
+          "sub": "64.9M daily users",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "sub",
+          "label": "Subscription",
+          "sub": "~84% of revenue",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "ads",
+          "label": "Advertising",
+          "sub": "~8% of revenue",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "iap",
+          "label": "In-app purchases",
+          "sub": "~4% of revenue",
+          "col": 1,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "free",
+          "to": "sub",
+          "label": "converts"
+        },
+        {
+          "from": "free",
+          "to": "ads",
+          "label": "impressions"
+        },
+        {
+          "from": "free",
+          "to": "iap"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Subscription tiers",
+        "feeds": [
+          "Subscription"
+        ],
+        "how": "Paid plans that remove ads and limits. Max is being folded into Super.",
+        "items": [
+          {
+            "name": "Super Duolingo",
+            "what": "Ad-free learning with fewer limits. Reported at $83.99 to $119.99 a year in the US.",
+            "earn": "Subscription",
+            "logo": "si:duolingo",
+            "src": [
+              9
+            ]
+          },
+          {
+            "name": "Super Family",
+            "what": "Super for up to six accounts, billed annually. Reported at $119.99 to $143.99 a year.",
+            "earn": "Annual subscription",
+            "mono": "SF",
+            "src": [
+              9,
+              2
+            ]
+          },
+          {
+            "name": "Duolingo Max",
+            "what": "Top tier with AI features. New sales stopped in Nov 2026. Members move to Super Family.",
+            "earn": "Sunsetting",
+            "mono": "Mx",
+            "src": [
+              6,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "name": "New subjects",
+        "feeds": [
+          "Subscription",
+          "Advertising"
+        ],
+        "how": "Chess, math and music are meant to bring in new users. Monetization comes later.",
+        "items": [
+          {
+            "name": "Chess",
+            "what": "Chess lessons and play inside the app. Management cited 10M daily users in chess on its Q3 call.",
+            "earn": "User growth, monetization planned",
+            "mono": "Ch",
+            "src": [
+              13,
+              14
+            ]
+          },
+          {
+            "name": "Math and music",
+            "what": "Other subjects the company named as its next user growth engines in 2026.",
+            "earn": "User growth",
+            "mono": "Mm",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Brand partnerships",
+        "feeds": [
+          "Subscription"
+        ],
+        "how": "Duo appears inside other apps. Players earn rewards by learning on Duolingo.",
+        "items": [
+          {
+            "name": "Brawl Stars and Eggy Party",
+            "what": "Q3 2026 tie-ins with two mobile games. Millions of new and returning users, who retain well.",
+            "earn": "Users, some partnership revenue",
+            "mono": "Bs",
+            "src": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Other ways to earn",
+        "feeds": [
+          "Advertising",
+          "In-app purchases",
+          "Duolingo English Test"
+        ],
+        "how": "Non-subscription lines, paid by ad networks, learners and test takers.",
+        "items": [
+          {
+            "name": "Ad networks",
+            "what": "Programmatic display and video ads, driven by free users and lessons completed.",
+            "earn": "Ad impressions",
+            "mono": "Ad",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Streak Freeze and Timer Boost",
+            "what": "One-time virtual goods that protect a streak or speed up a lesson.",
+            "earn": "One-time purchase",
+            "mono": "SF",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Avatar items",
+            "what": "Management named IAPs for avatars as a lever it may pull in 2027.",
+            "earn": "One-time purchase, planned",
+            "mono": "Av",
+            "src": [
+              14
+            ]
+          },
+          {
+            "name": "Duolingo English Test",
+            "what": "Accepted by 6,100+ education programs as proof of English for admissions.",
+            "earn": "One-time test fee",
+            "mono": "DET",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, new subjects and paid features",
+    "items": [
+      {
+        "id": "chess",
+        "name": "Chess",
+        "mono": "Ch",
+        "stage": "user growth",
+        "text": "Chess courses and play inside Duolingo. Management cited 10M daily users on the Q3 call.",
+        "why": "Big usage, no reported revenue yet. Monetization is a stated 2027 focus.",
+        "charges": "Not yet charged, planned",
+        "storyIds": [],
+        "src": [
+          13,
+          14
+        ]
+      },
+      {
+        "id": "math-music",
+        "name": "Math and music",
+        "mono": "Mm",
+        "stage": "user growth",
+        "text": "Subjects beyond languages, named as next user growth engines alongside chess.",
+        "why": "Aimed at new learners, and nothing is reported on their revenue.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          3
+        ]
+      },
+      {
+        "id": "video-call",
+        "name": "Video Call",
+        "mono": "VC",
+        "stage": "moving to Super",
+        "text": "AI conversation practice that sat in Max. Unlimited access comes to all Super subscribers by end of 2026.",
+        "why": "Once a premium upsell, now a Super feature. No separate revenue is reported.",
+        "charges": "Included in Super",
+        "storyIds": [],
+        "src": [
+          11
+        ]
+      }
+    ]
+  },
+  "asOf": "From Duolingo's FY2025 10-K, Q3 2026 shareholder letter and 10-Q, and press. Shares are approx., rounded. Prices are third-party reports. Next refresh after Q4 results.",
+  "sources": [
+    {
+      "title": "Duolingo Q3 2026 shareholder letter, 8-K Ex. 99.2 (Nov 3, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026069474/q3fy26duolingo9-30x26share.htm"
+    },
+    {
+      "title": "Duolingo 10-Q for Q3 2026 (Nov 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069692/duol-20260930.htm"
+    },
+    {
+      "title": "Duolingo 2025 Annual Report (10-K), SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm"
+    },
+    {
+      "title": "Duolingo Q4 and FY2025 shareholder letter (Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026012513/q4fy25duolingo12-31x25shar.htm"
+    },
+    {
+      "title": "Duolingo Reports Fourth Quarter and Full Year 2025 Results (Feb 26, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026012246/q4fy25duolingo12-31x25pres.htm"
+    },
+    {
+      "title": "Duolingo Reports Third Quarter 2026 Results, press release (Nov 3, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26xpres.htm"
+    },
+    {
+      "title": "Yahoo Finance, Duolingo Q3 earnings and Max discontinuation (Nov 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/duol-q3-earnings-miss-estimates-121600346.html"
+    },
+    {
+      "title": "GuruFocus, Duolingo stock jumps as user-first bet pays off (Nov 4, 2026)",
+      "url": "https://www.gurufocus.com/news/9168879/duolingo-stock-jumps-125-as-userfirst-bet-is-paying-off"
+    },
+    {
+      "title": "Duolingo 10-Q for Q1 2026 (May 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026029976/duol-20260331.htm"
+    },
+    {
+      "title": "SaaSOutro, Duolingo pricing in 2026",
+      "url": "https://www.saasoutro.com/blog/duolingo-pricing"
+    },
+    {
+      "title": "Story Learning, Is Duolingo Max worth it (Nov 2026)",
+      "url": "https://storylearning.com/duolingo-max-review"
+    },
+    {
+      "title": "CEO Economy, Duolingo Q3 2026 users surge, Max sunset",
+      "url": "https://ceoeconomy.com/article/duolingo-q3-2026-users-surge-max-sunset"
+    },
+    {
+      "title": "Duolingo 10-Q for Q2 2026 (Aug 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026053603/duol-20260630.htm"
+    },
+    {
+      "title": "Investing.com, Duolingo Q3 2026 earnings call transcript",
+      "url": "https://in.investing.com/news/stock-market-news/earnings-call-transcript-duolingo-q3-2026-revenue-beats-as-users-accelerate-93CH-5676705"
+    },
+    {
+      "title": "Yahoo Finance, Duolingo Q3 2026 earnings call summary",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/duolingo-inc-q3-2026-earnings-133000135.html"
+    }
+  ]
+}

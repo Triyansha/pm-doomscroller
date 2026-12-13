@@ -1,0 +1,516 @@
+{
+  "slug": "apple",
+  "name": "Apple",
+  "logo": "si:apple",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q4 FY2026 results.",
+  "explainer": "Apple sells iPhone, Mac, iPad and wearables, then charges for services on top: App Store, iCloud+, Music, TV and ads. Services are ~26% of sales but ~40% of gross profit, at a ~76% margin. For a PM, it shows how a hardware base becomes a platform, and how courts now shape platform fees.",
+  "how": "Sells devices at a profit, then earns again from the people who own them through App Store fees, subscriptions, ads and search payments.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2026 net sales, $478.8B",
+    "note": "Apple does not split Services revenue. The 10-K credits advertising and cloud services for its growth. Shares are rounded."
+  },
+  "rows": [
+    {
+      "id": "iphone",
+      "name": "iPhone",
+      "logo": "si:apple",
+      "share": 53,
+      "text": "Phones for consumers and businesses. Biggest line, and the door into every service.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "One-time hardware price"
+        },
+        {
+          "k": "Q4 FY2026",
+          "v": "~50% of sales. Up 17% to $57.6B",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "services",
+      "name": "Services",
+      "mono": "Sv",
+      "share": 26,
+      "text": "App Store, advertising, cloud, AppleCare, payments and subscriptions such as Music, TV and iCloud+. About 40% of gross profit.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscriptions, commissions, ads, search payments"
+        },
+        {
+          "k": "Q4 FY2026",
+          "v": "~28% of sales. Up 10% to $31.6B, a record",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2,
+        14
+      ]
+    },
+    {
+      "id": "mac",
+      "name": "Mac",
+      "mono": "Mc",
+      "share": 8,
+      "text": "Laptops and desktops. MacBook Neo, launched in Mar 2026, is the cheap entry point.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "One-time hardware price"
+        },
+        {
+          "k": "Q4 FY2026",
+          "v": "Up 24% to $10.8B",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3,
+        13
+      ]
+    },
+    {
+      "id": "wearables",
+      "name": "Wearables, Home and Accessories",
+      "mono": "Wr",
+      "share": 7,
+      "text": "Apple Watch, AirPods, Vision Pro, HomePod and accessories. Flat for the year.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "One-time hardware price"
+        },
+        {
+          "k": "Q4 FY2026",
+          "v": "$8.3B, ~7% of sales"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "ipad",
+      "name": "iPad",
+      "mono": "iP",
+      "share": 6,
+      "text": "Tablets for home, school and work. Flat for the year.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "One-time hardware price"
+        },
+        {
+          "k": "Q4 FY2026",
+          "v": "$6.2B, ~5% of sales"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        4
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q4 FY2026",
+    "sub": "Quarter to Sep 26, reported Nov 2",
+    "items": [
+      {
+        "kind": "up",
+        "text": "iPhone grew 17% to $57.6B, a September quarter record, and is ~50% of sales. Pro models and the iPhone Duo launch drove it, despite supply limits.",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Mac grew 24% to $10.8B, with a September quarter record of customers new to the Mac.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Services reached a record $31.6B, up 10%. That is slower than the 13% for the full year, and FX cost about two points.",
+        "src": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "The iPhone Duo, a foldable, went on sale in Oct at $1,999.",
+        "src": [
+          12
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Apple Music Individual rose $1 to $11.99 in July. Apple One Family went up $2 to $27.95 and Premier $2 to $39.95.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Gross margin was 47.9%, including ~1 point from tariff refunds.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at Apple",
+      "label": "iPhone, Mac, iPad and wearables each sell once, then feed Services: subscriptions, App Store fees, iCloud+ and ads sold to the same owners.",
+      "caption": "Hardware sets the installed base, and Services monetises it. Apple reported its installed base at an all-time high.",
+      "nodes": [
+        {
+          "id": "iphone",
+          "label": "iPhone",
+          "sub": "~53% of sales",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "mac",
+          "label": "Mac",
+          "sub": "~8% of sales",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "ipad",
+          "label": "iPad",
+          "sub": "~6% of sales",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "wear",
+          "label": "Wearables",
+          "sub": "~7% of sales",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "services",
+          "label": "Services",
+          "sub": "~26% of sales",
+          "col": 1,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "iphone",
+          "to": "services",
+          "label": "installed base"
+        },
+        {
+          "from": "mac",
+          "to": "services"
+        },
+        {
+          "from": "ipad",
+          "to": "services"
+        },
+        {
+          "from": "wear",
+          "to": "services",
+          "faint": true
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Platform fees and partners",
+        "feeds": [
+          "Services"
+        ],
+        "how": "Money earned from other companies that reach Apple users. Rules here are set by courts and regulators.",
+        "items": [
+          {
+            "name": "App Store",
+            "what": "Paid apps and in-app purchases. In the EU from Oct 2026, 26% commission, or 15% for most small developers. In the US, link-outs carry no commission for now.",
+            "earn": "Commission on purchases",
+            "mono": "AS",
+            "src": [
+              9,
+              10
+            ]
+          },
+          {
+            "name": "Google search default",
+            "what": "Google pays to be the default search in Safari. A US court let the deal continue.",
+            "earn": "Search payments",
+            "logo": "si:google",
+            "src": [
+              11
+            ]
+          },
+          {
+            "name": "Advertising",
+            "what": "Ads across Apple services. The 10-K names advertising as a driver of Services growth.",
+            "earn": "Ads",
+            "mono": "Ad",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Subscriptions",
+        "feeds": [
+          "Services"
+        ],
+        "how": "Monthly plans sold to device owners, often bundled in Apple One.",
+        "items": [
+          {
+            "name": "iCloud+",
+            "what": "Cloud storage, from 50GB at $0.99 to 12TB at $59.99 a month. Higher tiers also raise daily Siri AI limits.",
+            "earn": "Subscription",
+            "mono": "iC",
+            "src": [
+              7,
+              8
+            ]
+          },
+          {
+            "name": "Apple Music",
+            "what": "Music streaming. $11.99 a month for individuals, $19.99 for families.",
+            "earn": "Subscription",
+            "logo": "si:applemusic",
+            "src": [
+              5,
+              7
+            ]
+          },
+          {
+            "name": "Apple TV",
+            "what": "Streaming video, $14.99 a month.",
+            "earn": "Subscription",
+            "logo": "si:appletv",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Apple Arcade, Fitness+, News+",
+            "what": "Games $6.99, fitness $9.99 and news $12.99 a month.",
+            "earn": "Subscription",
+            "mono": "+",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Apple One",
+            "what": "Bundles. Family $27.95 and Premier $39.95 a month.",
+            "earn": "Bundled subscription",
+            "mono": "1",
+            "src": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Hardware lines",
+        "feeds": [
+          "iPhone",
+          "Mac",
+          "Wearables"
+        ],
+        "how": "Price ladder from cheap entry to premium, sold once.",
+        "items": [
+          {
+            "name": "iPhone Duo",
+            "what": "Foldable iPhone, 5.4-inch outer and 7.6-inch inner screen, from $1,999.",
+            "earn": "Hardware",
+            "mono": "Du",
+            "src": [
+              12
+            ]
+          },
+          {
+            "name": "iPhone 18 Pro Max and iPhone 17e",
+            "what": "Pro Max 256GB at $1,299. The 17e at $699.",
+            "earn": "Hardware",
+            "logo": "si:apple",
+            "src": [
+              15,
+              16
+            ]
+          },
+          {
+            "name": "MacBook Neo",
+            "what": "Cheapest MacBook. Launched at $599 in Mar 2026, now $699.",
+            "earn": "Hardware",
+            "mono": "Ne",
+            "src": [
+              13
+            ]
+          },
+          {
+            "name": "Apple Watch SE 3 and AirPods Pro 3",
+            "what": "Both $249.",
+            "earn": "Hardware",
+            "mono": "Wa",
+            "src": [
+              15
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Services and iPhone",
+    "items": [
+      {
+        "id": "siri-ai",
+        "name": "Siri AI",
+        "mono": "Si",
+        "stage": "free, with limits",
+        "text": "Rebuilt assistant with its own app and a privacy-first design. Free, with daily limits that iCloud+ raises.",
+        "why": "It sells nothing directly yet. Apple may charge for it later.",
+        "charges": "Free, higher limits with iCloud+",
+        "storyIds": [
+          "apple-siri-ai-rebuild"
+        ],
+        "src": [
+          8
+        ]
+      },
+      {
+        "id": "iphone-duo",
+        "name": "iPhone Duo",
+        "mono": "Du",
+        "stage": "just launched",
+        "text": "Apple's first foldable, on sale since Oct 2026 from $1,999.",
+        "why": "It launched after the fiscal year closed, so it is not yet in reported revenue.",
+        "charges": "One-time price, from $1,999",
+        "storyIds": [],
+        "src": [
+          12
+        ]
+      }
+    ]
+  },
+  "asOf": "From Apple's FY2026 10-K and Q4 FY2026 results, plus press for prices and rules. Shares are approx., rounded. Prices are US. Next refresh after Q1 FY2027 earnings.",
+  "sources": [
+    {
+      "title": "Apple 10-K for fiscal 2026 (SEC, Nov 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm"
+    },
+    {
+      "title": "Apple Q4 FY2026 results, 8-K Ex. 99.1 (SEC, Nov 2, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000024/a8-kex991q4202609262026.htm"
+    },
+    {
+      "title": "MacRumors, Apple's Q4 2026 earnings call takeaways (Nov 2, 2026)",
+      "url": "https://www.macrumors.com/2026/11/02/apple-q4-2026-earnings-takeaways/"
+    },
+    {
+      "title": "Six Colors, Apple's Q4 2026 earnings call transcript (Nov 2026)",
+      "url": "https://sixcolors.com/post/2026/11/hello-everyone-its-john-apples-q4-2026-earnings-call-transcript/"
+    },
+    {
+      "title": "Quartz, Apple Q4 2026 earnings (Nov 2, 2026)",
+      "url": "https://qz.com/apple-q4-earnings-record-revenue-beats-estimates-110226"
+    },
+    {
+      "title": "AppleInsider, Is Apple One worth it in summer 2026 (Jul 17, 2026)",
+      "url": "https://appleinsider.com/articles/26/07/17/is-apple-one-worth-it-in-summer-2026-after-the-latest-price-increases"
+    },
+    {
+      "title": "A Digital Boom, Apple One price (Dec 2026)",
+      "url": "https://adigitalboom.com/guides/apple-one-price/"
+    },
+    {
+      "title": "Apple Scoop, every Apple subscription price in 2026",
+      "url": "https://applescoop.org/story/apple-subscription-prices-2026-apple-one-music-tv-icloud"
+    },
+    {
+      "title": "Apple Support, iCloud+ with Apple Intelligence and Siri AI",
+      "url": "https://support.apple.com/en-us/127901"
+    },
+    {
+      "title": "Legal 500, external purchase developments for Apple and Google (2026)",
+      "url": "https://www.legal500.com/intelligence/united-states/media-telecoms-it-entertainment/update-your-app-external-purchase-developments-for-apple-google"
+    },
+    {
+      "title": "2Checkout, Epic v. Apple v. Google developer guide (2026)",
+      "url": "https://blog.2checkout.com/epic-v-apple-v-google-game-developers-guide/"
+    },
+    {
+      "title": "9to5Mac, Apple's Google search deal and DOJ appeal (Feb 3, 2026)",
+      "url": "https://9to5mac.com/2026/02/03/apple-search-deal-with-google-could-face-renewed-scrutiny-as-doj-appeals-antitrust-ruling/"
+    },
+    {
+      "title": "MacRumors Show, iPhone Duo arrives (Oct 23, 2026)",
+      "url": "https://www.macrumors.com/2026/10/23/the-macrumors-show-iphone-duo-arrives/"
+    },
+    {
+      "title": "A Digital Boom, MacBook Neo price (2026)",
+      "url": "https://adigitalboom.com/guides/macbook-neo/"
+    },
+    {
+      "title": "FourWeekMBA, Apple revenue model and business analysis (2026)",
+      "url": "https://fourweekmba.com/apple-business-model/"
+    },
+    {
+      "title": "Yanko Design, iPhone Duo price vs other Apple products (Sep 14, 2026)",
+      "url": "https://www.yankodesign.com/2026/09/14/apples-1999-iphone-duo-costs-the-same-as-a-budget-macbook-iphone-watch-and-airpods-combined/"
+    },
+    {
+      "title": "Neoteo, iPhone Duo vs MacBook Neo (Oct 2026)",
+      "url": "https://www.neoteo.com/en/iphone-duo-vs-macbook-neo-which-setup-fits-you"
+    }
+  ]
+}

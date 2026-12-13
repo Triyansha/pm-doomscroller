@@ -1,0 +1,275 @@
+{
+  "slug": "uber",
+  "name": "Uber",
+  "logo": "si:uber",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Uber runs a marketplace that matches riders, eaters and shippers with drivers, couriers and carriers, and keeps a cut of each job. Rides are over half of revenue, food and grocery delivery a third, freight the rest. For a PM, it shows how pricing, memberships and partner robotaxis can balance a two-sided market.",
+  "how": "Takes a share of each ride, delivery order and freight load, plus ad fees from merchants. Uber One bundles it all.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $52.0B",
+    "note": "Revenue is what Uber keeps, not what customers spend. Gross Bookings, the full amount customers spend, were ~$193B in 2025."
+  },
+  "rows": [
+    {
+      "id": "mobility",
+      "name": "Mobility",
+      "mono": "Mo",
+      "share": 57,
+      "text": "Rides in cars, bikes and scooters, plus partner robotaxis. Biggest line and the biggest profit.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Commission on each trip, plus fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue fell 2% to $7.5B while bookings grew 17.5%",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "Delivery",
+      "logo": "si:ubereats",
+      "share": 33,
+      "text": "Uber Eats: restaurant, grocery and retail orders, with ads sold to merchants.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Merchant commission, delivery fees, ads"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue grew 23% to $5.5B",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "freight",
+      "name": "Uber Freight",
+      "mono": "Fr",
+      "share": 10,
+      "text": "Matches shippers with truckers and runs loads as a broker. Low margin, tied to the freight cycle.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Gap between shipper price and carrier pay"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue grew 34% to $1.76B",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        4
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 4",
+    "items": [
+      {
+        "kind": "down",
+        "text": "Mobility revenue fell 2% to $7.5B even though bookings rose 17.5%, because UK driver payments are now deducted from revenue.",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Gross Bookings grew 20% to $59.8B, but revenue grew only 10% to $14.8B, as business model changes cut growth by 8 points.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Freight revenue rose 34% to $1.76B as the truckload market tightened, after a weak 2025.",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Delivery revenue rose 23% to $5.5B on 22% higher bookings.",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Non-GAAP operating income hit a record 3.9% of Gross Bookings, from 3.4% a year earlier. Adjusted EBITDA was $3.0B.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Membership and travel",
+        "feeds": [
+          "Mobility",
+          "Delivery"
+        ],
+        "how": "One subscription meant to raise how often people use Rides and Eats.",
+        "items": [
+          {
+            "name": "Uber One",
+            "what": "Membership with discounts on rides and orders, now extended to hotels.",
+            "earn": "Subscription fee, more frequency",
+            "mono": "U1",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Partner robotaxis",
+        "feeds": [
+          "Mobility"
+        ],
+        "how": "Third-party autonomous cars listed on the Uber network next to human drivers.",
+        "items": [
+          {
+            "name": "Waymo on Uber",
+            "what": "Riders opt in to be matched with a driverless car in some cities.",
+            "earn": "Share of fare",
+            "mono": "Wm",
+            "src": []
+          },
+          {
+            "name": "Other AV partners",
+            "what": "More autonomy partners added to the same network.",
+            "earn": "Share of fare",
+            "mono": "AV",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Merchant ads",
+        "feeds": [
+          "Delivery"
+        ],
+        "how": "Sponsored placements inside the Uber Eats app.",
+        "items": [
+          {
+            "name": "Uber Eats ads",
+            "what": "Restaurants and brands pay to rank higher or appear in promotions.",
+            "earn": "Ad fees, up $568M in 2025",
+            "mono": "Ad",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Mobility and Delivery",
+    "items": [
+      {
+        "id": "partner-av",
+        "name": "Partner robotaxis",
+        "mono": "AV",
+        "stage": "early revenue",
+        "text": "Uber lists other companies' driverless cars on its network instead of building its own.",
+        "why": "Revenue is not reported separately, and partners such as Waymo also run their own apps.",
+        "charges": "Share of fare",
+        "storyIds": [
+          "uber-av"
+        ],
+        "src": []
+      },
+      {
+        "id": "uber-one-travel",
+        "name": "Uber One super-app",
+        "mono": "U1",
+        "stage": "expanding",
+        "text": "A single membership and app across rides, food and now travel.",
+        "why": "Its payoff is higher use per customer, which Uber does not report as its own line.",
+        "charges": "Subscription",
+        "storyIds": [
+          "uber-go-get-one-app"
+        ],
+        "src": []
+      },
+      {
+        "id": "ai-assistant",
+        "name": "In-app AI assistant",
+        "mono": "AI",
+        "stage": "pre-revenue",
+        "text": "One assistant that routes requests to different AI models behind the scenes.",
+        "why": "It earns nothing directly. It is meant to lift orders and bookings.",
+        "charges": "None, free feature",
+        "storyIds": [
+          "uber-assistant-routing"
+        ],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From Uber's FY2025 annual report and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Uber Technologies, Form 10-K for FY2025 (SEC, filed Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm"
+    },
+    {
+      "title": "StockRow, Uber revenue by segment, FY2025 from 10-K data",
+      "url": "https://stockrow.com/UBER/segments"
+    },
+    {
+      "title": "Uber, Q3 2026 results press release (Nov 4, 2026, SEC Ex. 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000039/uberq326earningspressrelea.htm"
+    },
+    {
+      "title": "sec-api.io, Uber Q3 2026 earnings filing analysis",
+      "url": "https://sec-api.io/insights/uber-uber-q3-2026-earnings-sec-filing-analysis-gross-bookings-20-against-revenue-10"
+    },
+    {
+      "title": "CNBC, Uber beats on revenue (Nov 4, 2026)",
+      "url": "https://www.cnbc.com/2026/11/04/uber-stock-q3-2026-earnings.html"
+    }
+  ]
+}

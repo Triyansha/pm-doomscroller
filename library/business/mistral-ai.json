@@ -1,0 +1,392 @@
+{
+  "slug": "mistral-ai",
+  "name": "Mistral AI",
+  "logo": "si:mistralai",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "no revenue split published",
+  "explainer": "Mistral is a Paris AI lab that sells models by API, a chat and work app called Vibe, and private deployments for companies and governments. Its pitch is control: open weights, European hosting, your own data. It now also rents compute. For a PM, it tests whether sovereignty can beat raw benchmark rank.",
+  "how": "Charges per token for models, per seat for apps, and by contract for private deployments and European compute.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue split published",
+    "note": "Mistral is private and has not said how revenue divides across API, Vibe and enterprise deals. Rows below show how each line charges."
+  },
+  "rows": [
+    {
+      "id": "api",
+      "name": "API and Studio",
+      "mono": "API",
+      "price": {
+        "amount": "$0.15 to $7.50",
+        "unit": "per 1M tokens, by model"
+      },
+      "text": "Models sold by the token to developers, hosted by Mistral, on Azure or elsewhere. Studio adds agents, workflows and hosted apps.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Pay as you go per token; 50% off batch; cached input ~10%"
+        },
+        {
+          "k": "Large 4",
+          "v": "$0.70 in, $2.10 out per 1M tokens, after a price cut",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "mistral-large-4-open-cyber"
+      ],
+      "src": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "vibe",
+      "name": "Vibe app (formerly Le Chat)",
+      "mono": "Vb",
+      "price": {
+        "amount": "$14.99 / $24.99",
+        "unit": "per month Pro / per user a month Team"
+      },
+      "text": "Assistant and coding agent for individuals and teams. Renamed from Le Chat in May 2026.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free tier, Pro, Team (2-seat minimum), student $5.99"
+        },
+        {
+          "k": "Free tier",
+          "v": "No API access since ~Nov 5 2026",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise and private deployment",
+      "mono": "Ent",
+      "price": {
+        "amount": "Contact sales",
+        "unit": "custom contract"
+      },
+      "text": "Self-hosted or private-cloud Vibe and Studio, custom models, SSO and audit logs. Sold to companies and governments.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Custom contract; no public price"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "mistral-sovereign-stack"
+      ],
+      "src": [
+        2,
+        6
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$400M ARR (Jan 2026)",
+        "note": "Sacra's estimate. Mensch said on Sep 8 2026 that $1B ARR is on track by year-end.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0,
+          9
+        ]
+      },
+      {
+        "value": "€21B+ post-money",
+        "note": "Series D, Sep 2026, led by Samsung.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Customers: no audited count. The Series D post cites 125+ enterprises.",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed since Sep 2026",
+    "sub": "Sep to early Dec 2026, from company news and press",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Mistral raised €3B at a post-money value above €21B, led by Samsung, with Scaleup Europe Fund and PSG Equity as co-leads, to fund its compute build-out.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Mistral Large 4 weights were released on Oct 29, and the API price is $0.70 in and $2.10 out per 1M tokens after a cut.",
+        "src": [
+          3,
+          6
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Studio gained managed agents, workflows and hosted apps, with on-premises versions due late November. No price was published.",
+        "src": [
+          6
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Mistral bought SkipLabs, a compiler startup, its fifth acquisition, within eight days of the Large 4 weights release.",
+        "src": [
+          6
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "The free plan lost API access around Nov 5, 2026. Pro stays $14.99 a month.",
+        "src": [
+          10,
+          2
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Mistral Cloud added Z.ai's GLM-5.4 on day zero, next to Mistral's own models.",
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Model families",
+        "feeds": [
+          "API and Studio"
+        ],
+        "how": "Models sold by the token. Many ship as open weights, which also lets customers self-host.",
+        "items": [
+          {
+            "name": "Mistral Large 4",
+            "what": "Flagship, 1T total parameters. Open weights since Oct 29 2026.",
+            "earn": "$0.70 in, $2.10 out per 1M",
+            "mono": "L4",
+            "src": [
+              3,
+              6
+            ]
+          },
+          {
+            "name": "Mistral Medium 3.5",
+            "what": "Mid-size model for business workloads.",
+            "earn": "$1.50 in, $7.50 out per 1M",
+            "mono": "M3",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Mistral Small 4",
+            "what": "Cheap, fast model for volume tasks.",
+            "earn": "$0.15 in, $0.60 out per 1M",
+            "mono": "S4",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Ministral 3",
+            "what": "Small models for edge and on-device use.",
+            "earn": "From $0.10 per 1M tokens",
+            "mono": "Mn",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Voxtral, OCR, embeddings",
+            "what": "Speech, document and embedding models, including the open-weight Multimodal Embed.",
+            "earn": "Per token or per page",
+            "mono": "Vx",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Forged models",
+            "what": "Specialist models such as Crash Dynamics, a physics model for engineering.",
+            "earn": "Not published",
+            "mono": "Fg",
+            "src": [
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Hosted third-party models",
+        "feeds": [
+          "API and Studio"
+        ],
+        "how": "Other labs' open models run on Mistral Cloud. This gives buyers choice and keeps them on Mistral's platform.",
+        "items": [
+          {
+            "name": "Z.ai GLM models",
+            "what": "GLM-5.4 added on day zero in Dec 2026.",
+            "earn": "Usage-based",
+            "mono": "GL",
+            "src": [
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Enterprise platform",
+        "feeds": [
+          "Enterprise",
+          "Vibe app"
+        ],
+        "how": "Tools that make Mistral the place where companies build and run agents.",
+        "items": [
+          {
+            "name": "Studio agents and workflows",
+            "what": "Managed agents, workflows and hosted apps, coming to on-premises setups.",
+            "earn": "No public price",
+            "mono": "St",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Vibe Work",
+            "what": "Office-style tools inside Vibe, such as Slides for PowerPoint decks.",
+            "earn": "Seat plans",
+            "mono": "VW",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet in reported revenue",
+    "items": [
+      {
+        "id": "mistral-compute",
+        "name": "Mistral Compute and Koyeb",
+        "mono": "Co",
+        "stage": "early",
+        "text": "European GPU cloud for private, sovereign AI. Koyeb's serverless platform is being folded in. Microsoft agreed to rent capacity in a multibillion-dollar deal.",
+        "why": "Capital heavy and unpriced: no public price or self-serve signup.",
+        "charges": "Contract, not published",
+        "storyIds": [
+          "mistral-koyeb-compute",
+          "mistral-microsoft-compute"
+        ],
+        "src": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "studio-agents",
+        "name": "Studio agents and workflows",
+        "mono": "Ag",
+        "stage": "new",
+        "text": "Managed agents, workflows and hosted apps for enterprises, including on-premises.",
+        "why": "Launched in Nov 2026 with no published price.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          6
+        ]
+      },
+      {
+        "id": "forged",
+        "name": "Forged models",
+        "mono": "Fg",
+        "stage": "new",
+        "text": "Specialist models built for hard engineering domains, starting with Crash Dynamics.",
+        "why": "One launch so far, with no pricing or customers named.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "asOf": "From Mistral news, TechCrunch, press and pricing aggregators to Dec 2026. Mistral publishes no audited revenue; ARR figures are estimates or targets. Next refresh after the next funding or pricing change.",
+  "sources": [
+    {
+      "title": "Sacra, Mistral revenue, valuation and funding",
+      "url": "https://sacra.com/c/mistral/"
+    },
+    {
+      "title": "TechCrunch, Mistral raises €3B as sovereign AI becomes big business (Sep 8, 2026)",
+      "url": "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/"
+    },
+    {
+      "title": "Dupple, Mistral AI pricing 2026: Vibe plans and API costs",
+      "url": "https://dupple.com/learn/mistral-ai-pricing"
+    },
+    {
+      "title": "Maximem, Mistral API pricing per million tokens (Oct 30, 2026)",
+      "url": "https://www.maximem.ai/blog/mistral-api-pricing-2026"
+    },
+    {
+      "title": "TechXplore (AFP), Microsoft strikes deal for Mistral's AI computing power (Jul 2026)",
+      "url": "https://techxplore.com/news/2026-07-microsoft-mistral-ai-power.html"
+    },
+    {
+      "title": "IO+, Mistral AI buys Koyeb to power EU AI sovereignty (Feb 2026)",
+      "url": "https://ioplus.nl/en/posts/mistral-ai-buys-koyeb-to-power-eu-ai-sovereignty"
+    },
+    {
+      "title": "The Inference, Mistral built its enterprise stack in eight days and priced none of it (Nov 2026)",
+      "url": "https://theinference.org/article/mistral-built-its-enterprise-stack-in-eight-days-and-priced-none-of-it"
+    },
+    {
+      "title": "Mistral AI news page (Dec 2026)",
+      "url": "https://mistral.ai/news/"
+    },
+    {
+      "title": "Specter, Mistral AI revenue and valuation (Dec 2026)",
+      "url": "https://www.tryspecter.com/revenue-valuation/mistral-ai"
+    },
+    {
+      "title": "AI Founders and Builders Lounge, Mistral AI ARR (Aug 2026, notes Sep 8 CEO comment)",
+      "url": "https://ai.lounge.ai/arr/mistral-ai"
+    },
+    {
+      "title": "AgentDeals, Mistral API pricing 2026 to 2027",
+      "url": "https://agentdeals.dev/mistral-api-pricing-2026"
+    }
+  ]
+}

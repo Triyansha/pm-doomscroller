@@ -1,0 +1,401 @@
+{
+  "slug": "harvey",
+  "name": "Harvey",
+  "mono": "H",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "no revenue split published",
+  "explainer": "Harvey sells AI software to law firms and in-house legal teams for contract analysis, due diligence, compliance and litigation. It says 3,500+ customers use it, including 80+ of the AmLaw 100. It charges per seat, at enterprise prices. A PM should study how a vertical AI app wins conservative buyers, then starts training its own models.",
+  "how": "Licenses seats to lawyers at several hundred dollars per user per month, and adds agents, content partners and its own models on top.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "who pays and how it charges, no revenue split",
+    "note": "Harvey does not report revenue by product. The rows below show who pays and how it charges."
+  },
+  "rows": [
+    {
+      "id": "law-firm-seats",
+      "name": "Law firm seats",
+      "mono": "Lf",
+      "price": {
+        "amount": "Several hundred dollars",
+        "unit": "per user per month, on average"
+      },
+      "text": "Per-seat licences to law firms, 80+ of the AmLaw 100 among them.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat licence, no public price list"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "in-house-teams",
+      "name": "In-house legal teams",
+      "mono": "Ih",
+      "price": {
+        "amount": "Several hundred dollars",
+        "unit": "per user per month, on average"
+      },
+      "text": "Corporate legal departments, including five of the Fortune 10.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat licence"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "custom-agents",
+      "name": "Custom agents and workflows",
+      "mono": "Ag",
+      "price": {
+        "amount": "Not published",
+        "unit": "sold with the seat licence"
+      },
+      "text": "Customers build agents on the platform. More than 25,000 ran by Mar 2026.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Not published"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        10
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "What Harvey charges",
+    "sub": "no public price list",
+    "columns": [
+      "Plan",
+      "Price",
+      "Unit"
+    ],
+    "rows": [
+      [
+        "Seat licence",
+        "Several hundred dollars on average",
+        "per user per month"
+      ],
+      [
+        "Contract terms",
+        "Not published",
+        "ask sales"
+      ]
+    ],
+    "note": "Harvey says it is licensed per seat. Third-party reports of exact tiers are unconfirmed, so we do not list them.",
+    "src": [
+      2
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$400M+ ARR (Aug 2026)",
+        "note": "Analyst estimate. Harvey itself said it passed $100M ARR in Aug 2025.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          4,
+          3
+        ]
+      },
+      {
+        "value": "$15.5B valuation",
+        "note": "Sep 2026 round of $550M, co-led by Diffusion and Lightspeed.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "3,500+ customers",
+        "note": "In 85+ countries, 80+ of the AmLaw 100.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      }
+    ],
+    "full": {
+      "sub": "ARR and funding",
+      "chart": {
+        "title": "ARR, $M",
+        "sub": "company and estimates",
+        "label": "ARR rose from $50M in Feb 2025 to $100M in Aug 2025, then an estimated $195M at end-2025 and $400M by Aug 2026.",
+        "points": [
+          {
+            "date": "2025-02",
+            "value": 50,
+            "label": "$50M",
+            "tag": "company",
+            "by": "CEO via Fortune",
+            "src": [
+              9
+            ]
+          },
+          {
+            "date": "2025-08",
+            "value": 100,
+            "label": "$100M",
+            "tag": "company",
+            "by": "Harvey via TechCrunch",
+            "src": [
+              3
+            ]
+          },
+          {
+            "date": "2025-12",
+            "value": 195,
+            "label": "~$195M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              4
+            ]
+          },
+          {
+            "date": "2026-08",
+            "value": 400,
+            "label": "~$400M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "valuation by round",
+          "stats": [
+            {
+              "value": "$3B, Feb 2025",
+              "note": "$300M Series D led by Sequoia.",
+              "tag": "company",
+              "src": [
+                9
+              ]
+            },
+            {
+              "value": "$8B, Dec 2025",
+              "note": "$160M led by a16z.",
+              "tag": "company",
+              "src": [
+                3
+              ]
+            },
+            {
+              "value": "$11B, Mar 2026",
+              "note": "$200M co-led by GIC and Sequoia.",
+              "tag": "company",
+              "src": [
+                10
+              ]
+            },
+            {
+              "value": "$15.5B, Sep 2026",
+              "note": "$550M co-led by Diffusion and Lightspeed.",
+              "tag": "company",
+              "src": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Private company, news to Dec 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Raised $550M at a $15.5B valuation in Sep 2026, the fourth round in about 19 months, up from $3B in Feb 2025.",
+        "src": [
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Sacra estimates ARR above $400M by Aug 2026, up from an estimated $195M at end-2025. This is an estimate, not a disclosure.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Harvey Tenet, a post-trained open-weight model built with Fireworks, entered research preview in Aug 2026.",
+        "src": [
+          7
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Applied the Tenet recipe to US open-weight models in Nov 2026, to cut dependence on a single base model.",
+        "src": [
+          8
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Launched a US case-law citator and brief cite check in Dec 2026, building part of the content layer itself.",
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "partners and tools around the seat licence",
+    "groups": [
+      {
+        "name": "Content and models",
+        "feeds": [
+          "Law firm seats",
+          "In-house legal teams"
+        ],
+        "how": "Content and models that make the seat worth paying for. Harvey pays partners or builds them itself.",
+        "items": [
+          {
+            "name": "LexisNexis alliance",
+            "what": "US primary law and Shepard's Citations inside Harvey, with no separate Protégé subscription needed.",
+            "earn": "Raises seat value",
+            "mono": "Lx",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Case-law citator",
+            "what": "Harvey's own citator and brief cite check, shipped Dec 2026.",
+            "earn": "Raises seat value",
+            "mono": "Ci",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Harvey Tenet",
+            "what": "Open-weight Kimi K3 base post-trained with Fireworks for long legal tasks.",
+            "earn": "Cuts model cost",
+            "mono": "Te",
+            "src": [
+              7
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "tenet",
+        "name": "Harvey Tenet",
+        "mono": "Te",
+        "stage": "research preview",
+        "text": "Open-weight models post-trained on legal tasks, first with Kimi K3, then US open-weight models.",
+        "why": "A research preview. No revenue line depends on it yet.",
+        "charges": "Not published",
+        "storyIds": [
+          "harvey-open-weight-post-training"
+        ],
+        "src": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": "citator",
+        "name": "Case-law citator",
+        "mono": "Ci",
+        "stage": "new",
+        "text": "Harvey's own citator and brief cite check for US case law, launched Dec 2026.",
+        "why": "Weeks old, and no usage reported.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "asOf": "From Harvey's company page, funding posts and pricing FAQ, plus TechCrunch and Sacra. ARR beyond Aug 2025 is an analyst estimate. Next refresh at the next funding round.",
+  "sources": [
+    {
+      "title": "Harvey, company page (checked Dec 2026)",
+      "url": "https://www.harvey.ai/company"
+    },
+    {
+      "title": "Harvey, raises $550M at a $15.5B valuation (Sep 2026)",
+      "url": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence"
+    },
+    {
+      "title": "Harvey, pricing FAQ",
+      "url": "https://www.harvey.ai/pricing"
+    },
+    {
+      "title": "TechCrunch, Harvey confirms $8B valuation (Dec 4, 2025)",
+      "url": "https://techcrunch.com/2025/12/04/legal-ai-startup-harvey-confirms-8b-valuation"
+    },
+    {
+      "title": "Sacra, Harvey company page",
+      "url": "https://sacra.com/c/harvey/"
+    },
+    {
+      "title": "LexisNexis, strategic alliance with Harvey (Jun 2025)",
+      "url": "https://www.lexisnexis.com/community/pressroom/b/news/posts/lexisnexis-and-harvey-announce-strategic-alliance-to-integrate-trusted-high-quality-ai-technology-and-legal-content-and-develop-advanced-workflows"
+    },
+    {
+      "title": "Harvey, US case law citator and brief cite check (Dec 2026)",
+      "url": "https://www.harvey.ai/blog/us-case-law-citator-and-brief-cite-check"
+    },
+    {
+      "title": "Harvey, Tenet research preview (Aug 2026)",
+      "url": "https://www.harvey.ai/blog/post-training-update-harvey-tenet"
+    },
+    {
+      "title": "Harvey, Tenet recipe on US open-weight models (Nov 2026)",
+      "url": "https://www.harvey.ai/blog/applying-the-harvey-tenet-training-recipe-to-us-open-weight-models"
+    },
+    {
+      "title": "Fortune, Harvey Series D (Feb 12, 2025)",
+      "url": "https://fortune.com/2025/02/12/legal-ai-startup-harvey-300-million-series-d-funding-3-billion-valuation-sequoia/"
+    },
+    {
+      "title": "Harvey, $11B growth round (Mar 2026)",
+      "url": "https://www.harvey.ai/blog/harvey-raises-growth-round-at-dollar11-billion-valuation-co-led-by-gic-and-sequoia"
+    }
+  ]
+}

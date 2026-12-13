@@ -1,0 +1,267 @@
+{
+  "slug": "instacart",
+  "name": "Instacart (Maplebear Inc.)",
+  "logo": "si:instacart",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Instacart connects shoppers to grocery stores and takes fees on each order. It also sells software to grocers and runs a retail media network where brands buy ads. Ads were ~28% of FY2025 revenue and grow faster than orders. A PM should study it as a thin-margin delivery marketplace with an ads layer on top.",
+  "how": "Charges fees on grocery orders, then sells ads to brands on the same shoppers. Grocers also pay for storefront software.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $3.74B",
+    "note": "Gross transaction value (GTV), the value of goods ordered, was $37.2B in FY2025. Instacart keeps ~10% of it as revenue."
+  },
+  "rows": [
+    {
+      "id": "transaction",
+      "name": "Transaction",
+      "mono": "Tx",
+      "share": 72,
+      "text": "Fees from customers, Instacart+ members and retailers on each order. The marketplace is the core business.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Delivery and service fees, membership, retailer fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$764M, up 14%. 7.3% of GTV",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "doordash-instacart-grocery"
+      ],
+      "src": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "advertising-other",
+      "name": "Advertising and other",
+      "mono": "Ad",
+      "share": 28,
+      "text": "Brands pay to promote products to Instacart shoppers. Also includes some software and other services.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads bought by brands, software fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$331M, up 23%. 3.1% of GTV",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        0
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 29",
+    "items": [
+      {
+        "kind": "new",
+        "text": "Instacart agreed to be acquired by DoorDash for $65 a share, ~$17B in equity value, in cash and stock.",
+        "src": [
+          3,
+          0
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Advertising and other revenue rose 23% to $331M, faster than transaction revenue (+14% to $764M), so ads are 3.1% of GTV.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "GTV grew 15% to $10.5B and orders grew 10% to 91.4M. Total revenue rose 17% to $1,095M.",
+        "src": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Adjusted EBITDA rose 23% to $342M. GAAP net income rose only 2% to $147M.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "shut",
+        "text": "Instacart is winding down Caper Carts because retailer adoption did not scale fast enough.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at Instacart",
+      "label": "Storefront Pro, the white-label grocer store, carries Carrot Ads. Carrot Ads feeds Advertising and other, and the ad income offsets what grocers pay for the platform.",
+      "caption": "Retailers can cover on average ~65% of Storefront Pro fees through ads, so software and ads are one loop.",
+      "nodes": [
+        {
+          "id": "storefront",
+          "label": "Storefront Pro",
+          "sub": "grocer software",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "carrot",
+          "label": "Carrot Ads",
+          "sub": "ads in grocers' stores",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "ads",
+          "label": "Advertising",
+          "sub": "~28% of revenue",
+          "col": 2,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "storefront",
+          "to": "carrot",
+          "label": "carries"
+        },
+        {
+          "from": "carrot",
+          "to": "ads"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Shopper products",
+        "feeds": [
+          "Transaction"
+        ],
+        "how": "What shoppers pay for. Fees on orders, plus a membership.",
+        "items": [
+          {
+            "name": "Instacart marketplace",
+            "what": "App and site for groceries and other retail from local stores.",
+            "earn": "Delivery and service fees",
+            "mono": "Ic",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Instacart+",
+            "what": "Membership at $99 a year or $9.99 a month. Waives delivery fees on orders of $10 or more per retailer.",
+            "earn": "Membership fee",
+            "mono": "I+",
+            "src": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Retailer software",
+        "feeds": [
+          "Transaction",
+          "Advertising and other"
+        ],
+        "how": "Sold to grocers who want their own branded online store.",
+        "items": [
+          {
+            "name": "Storefront Pro",
+            "what": "White-label e-commerce for grocers, with Carrot Ads built in. Priced on request.",
+            "earn": "Platform fees, offset by ads",
+            "mono": "SP",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Carrot Ads",
+            "what": "Ads inside grocers' own sites, with demand from 9,000+ brands.",
+            "earn": "Ad revenue, shared with grocers",
+            "mono": "Ca",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Shut down",
+        "feeds": [],
+        "how": "Kept to show what Instacart tried and why it stopped.",
+        "shut": true,
+        "items": [
+          {
+            "name": "Caper Carts",
+            "what": "Smart shopping carts for grocers. Wound down because adoption was too slow.",
+            "earn": "Closed, announced Oct 2026",
+            "mono": "Cc",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": []
+  },
+  "asOf": "From Instacart's FY2025 10-K as summarised by press, its Q3 2026 release, company pages and press. Shares are approx. and rounded. DoorDash deal not yet closed. Next refresh after the deal closes or Q4 results.",
+  "sources": [
+    {
+      "title": "Instacart Q3 2026 financial results (Oct 29, 2026)",
+      "url": "https://s25.q4cdn.com/251036341/files/doc_news/Instacart-Announces-Third-Quarter-2026-Financial-Results-2026.pdf"
+    },
+    {
+      "title": "FourWeekMBA, How does Instacart make money (FY2025 10-K figures, 2026)",
+      "url": "https://fourweekmba.com/how-does-instacart-make-money/"
+    },
+    {
+      "title": "P2PI, Instacart calls it quits on smart carts (Oct 2026)",
+      "url": "https://p2pi.com/instacart-calls-it-quits-smart-carts"
+    },
+    {
+      "title": "Yahoo Finance, DoorDash to acquire Instacart in $17bn deal (Oct 2026)",
+      "url": "https://finance.yahoo.com/news/doordash-acquire-instacart-17bn-deal-095812445.html"
+    },
+    {
+      "title": "Instacart, Storefront Pro platform page",
+      "url": "https://company.instacart.com/enterprise-platform/e-commerce/storefrontpro"
+    },
+    {
+      "title": "FruitPunch, Instacart review: Instacart+ pricing (2026)",
+      "url": "https://fruitpunch.ai/review/instacart"
+    },
+    {
+      "title": "Morningstar/PR Newswire, Instacart Q3 2026 results (Oct 29, 2026)",
+      "url": "https://www.morningstar.com/news/pr-newswire/20261029sf83874/instacart-announces-third-quarter-2026-financial-results"
+    }
+  ]
+}

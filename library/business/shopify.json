@@ -1,0 +1,129 @@
+{
+  "slug": "shopify",
+  "name": "Shopify",
+  "logo": "si:shopify",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after FY2025 results.",
+  "explainer": "Shopify sells software that lets independent merchants run online and in-person stores. It charges a monthly plan fee, then takes a cut of every sale through Shopify Payments. That cut is now ~76% of revenue. For a PM, it is the clearest case of pricing that grows only when customers grow, and of a bet on AI agents as a new storefront.",
+  "how": "Rents store software for a monthly fee, then earns more as merchants sell more, mainly through payments.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $11.6B",
+    "note": "Shopify reports only two lines. Apps, themes, domains, shipping labels, lending and referral fees sit inside them."
+  },
+  "rows": [
+    {
+      "id": "merchant-solutions",
+      "name": "Merchant solutions",
+      "mono": "Ms",
+      "share": 76,
+      "text": "Payments, shipping, capital, themes, apps and partner fees, earned as merchants sell.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Cut of sales, plus fees"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "subscription-solutions",
+      "name": "Subscription solutions",
+      "mono": "Ss",
+      "share": 24,
+      "text": "Monthly and yearly plan fees for the store software, plus apps and domains.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly plan fee"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in the latest quarter",
+    "sub": "Latest quarter not yet checked",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Merchant solutions is ~76% of FY2025 revenue, because payments grow with merchant sales.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Payments and commerce tools",
+        "feeds": [
+          "Merchant solutions"
+        ],
+        "how": "Services that earn a cut when merchants sell.",
+        "items": [
+          {
+            "name": "Shopify Payments",
+            "what": "Card processing built into checkout.",
+            "earn": "Cut of each sale",
+            "mono": "Sp",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Shop Pay",
+            "what": "Accelerated checkout for returning buyers.",
+            "earn": "Payment fees",
+            "mono": "Pay",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "agentic-commerce",
+        "name": "Agentic commerce",
+        "mono": "AI",
+        "stage": "early",
+        "text": "Selling through AI agents and assistants as a new storefront for Shopify merchants.",
+        "why": "No reported revenue line yet.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "asOf": "From Shopify's FY2025 results. Shares are approx., rounded, and may not add to 100.",
+  "sources": [
+    {
+      "title": "Shopify investor relations, FY2025 results",
+      "url": "https://investors.shopify.com/"
+    }
+  ]
+}

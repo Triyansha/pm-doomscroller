@@ -1,0 +1,237 @@
+{
+  "slug": "xai",
+  "name": "xAI (now SpaceX Super Intelligence)",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "xAI, maker of Grok, is now SpaceX's Super Intelligence segment. It rents computing capacity to AI labs, sells Grok and the Cursor-based Grok Build to developers, and sells subscriptions to consumers. In Q3 2026, ~93% of its $7.56B revenue was not chat. For a PM, it shows a model lab turning into a neocloud.",
+  "how": "Rents out data centers and sells coding tools and API access, with chat subscriptions a small slice on top.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of Q3 2026 SI revenue, $7.56B",
+    "note": "No annual report yet. SpaceX's first 10-K is due for FY2026, so shares use the latest quarter."
+  },
+  "rows": [
+    {
+      "id": "solutions-infrastructure",
+      "name": "SI solutions & infrastructure",
+      "mono": "SI",
+      "share": 93,
+      "text": "Cloud-services deals that rent data center capacity to AI labs, plus Cursor and API revenue. Most of the segment.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Capacity leases, usage-based API tokens, coding-tool fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$7.02B. Segment revenue up 830% to $7.56B",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "grok-4-5-pricing",
+        "datacenter-labor-location"
+      ],
+      "src": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "name": "Subscriptions",
+      "mono": "Gk",
+      "share": 7,
+      "text": "Grok chat, video and coding plans for consumers and prosumers, sold as The X Subscription.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly plan, $8 to $200"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$538M of segment revenue",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported by SpaceX",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Super Intelligence revenue rose 830% to $7.56B, from $813M a year earlier, now more than Starlink's Connectivity at $5.25B.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Cursor added ~$608M of revenue in its first quarter inside SpaceX, after the deal closed Aug 14.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "The segment posted its first operating profit, $431M, even with $16.4B of capex in the quarter.",
+        "src": [
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Anthropic is the major tenant of Colossus 1 and 2. Its commitment has grown to as much as $84.5B, per a prospectus Reuters viewed.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Grok, Cursor and X Premium perks are sold as one plan in five tiers, Free to Ultra at $200 a month.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Compute and infrastructure",
+        "feeds": [
+          "SI solutions & infrastructure"
+        ],
+        "how": "Data center capacity rented to other AI labs. Paid by lease.",
+        "items": [
+          {
+            "name": "Colossus 1 and 2",
+            "what": "Memphis data centers leased to Anthropic. The original deal was $1.25B a month through 2029.",
+            "earn": "Capacity lease",
+            "mono": "Co",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Developer products",
+        "feeds": [
+          "SI solutions & infrastructure"
+        ],
+        "how": "Tools and models for developers. Paid by usage and seats.",
+        "items": [
+          {
+            "name": "Grok Build (Cursor)",
+            "what": "Coding editor and cloud agents. Third-party models are billed at API list price.",
+            "earn": "Plan fees and usage",
+            "mono": "Gb",
+            "src": [
+              1,
+              2
+            ]
+          },
+          {
+            "name": "Grok API",
+            "what": "Grok models by token, also on other clouds.",
+            "earn": "Per token",
+            "mono": "Ap",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Consumer plans",
+        "feeds": [
+          "Subscriptions"
+        ],
+        "how": "Five tiers bundling chat, video and coding agent.",
+        "items": [
+          {
+            "name": "Plus",
+            "what": "Entry paid tier, $8 a month.",
+            "earn": "Subscription",
+            "mono": "+",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Premium",
+            "what": "$30 a month. Adds video generation and the latest models.",
+            "earn": "Subscription",
+            "mono": "Pr",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Super and Ultra",
+            "what": "$100 and $200 a month, with 15x and 50x Plus usage.",
+            "earn": "Subscription",
+            "mono": "Su",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside the segment",
+    "items": [
+      {
+        "id": "orbital-data-centers",
+        "name": "Orbital data centers",
+        "mono": "Or",
+        "stage": "pre-revenue",
+        "text": "Putting AI compute in orbit. Musk named this as the rationale for the SpaceX and xAI merger.",
+        "why": "No revenue is reported from it, and the capacity today is on the ground.",
+        "charges": "Not announced",
+        "storyIds": [],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From SpaceX's Q3 2026 results, press and the Grok pricing page. Shares are approx. and based on one quarter. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Yahoo Finance, SpaceX beats Q3 2026 estimates as revenue surges 161%",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-beats-q3-2026-estimates-204304560.html"
+    },
+    {
+      "title": "Trending Topics, SpaceX earnings: A.I. unit overtakes Starlink (Q3 2026)",
+      "url": "https://www.trendingtopics.eu/spacex-q3-earnings-ai-profit/"
+    },
+    {
+      "title": "Grok pricing 2026: Free, Plus $8, Premium $30, up to $200",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAtSjJZQ1VBbFFmVzJUSmhaZDFld1lKS0ZLYmpHYzQtaXpORHJIRG9yWTlyTWlaMUY2bXpiUk9yUUh6SXRLMDVNLQ?oc=5&hl=en-US&gl=US&ceid=US%3Aen"
+    },
+    {
+      "title": "SpaceX Q3 2026 release, 8-K Ex. 99.1 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
+    }
+  ]
+}

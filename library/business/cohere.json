@@ -1,0 +1,315 @@
+{
+  "slug": "cohere",
+  "name": "Cohere",
+  "mono": "Co",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "no revenue split published; private company",
+  "explainer": "Cohere sells language models to large companies and governments, with no consumer chatbot. Buyers pay per token through an API, or for private deployments and the North agent workspace, sold by quote. It pitches control over where data and models live. For a PM, it shows what a narrow enterprise buyer costs and earns.",
+  "how": "Charges per token for models, by quote for private deployments and North, and bets that control over data is worth paying for.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "how each product charges; no revenue split",
+    "note": "Cohere publishes no revenue by line. Rows show how each product charges, not a share."
+  },
+  "rows": [
+    {
+      "id": "api",
+      "name": "Model API",
+      "mono": "API",
+      "price": {
+        "amount": "$0.15 in / $0.60 out",
+        "unit": "per 1M tokens, Command R"
+      },
+      "text": "Command, Embed and Rerank models, billed per token to developers and enterprises.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per token. Command R7B $0.0375/$0.15; Embed from $0.08; Rerank from $0.02"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "cohere-transcribe-live"
+      ],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "private-deployment",
+      "name": "Private deployment and Model Vault",
+      "mono": "PD",
+      "price": {
+        "amount": "from $3",
+        "unit": "per hour, Model Vault; else quote"
+      },
+      "text": "Models run in a customer's own cloud, on-premises, or in Cohere's hosted Model Vault.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Hourly hosting, or custom enterprise licence"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "cohere-aleph-alpha-sovereign"
+      ],
+      "src": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "north",
+      "name": "North",
+      "mono": "N",
+      "price": {
+        "amount": "Custom quote",
+        "unit": "contact sales; no list price"
+      },
+      "text": "Enterprise agent workspace: search, documents and governed agents, deployed privately.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Custom enterprise contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "cohere-reliant-pharma"
+      ],
+      "src": [
+        7,
+        6
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$240M ARR",
+        "note": "End of 2025, from an investor memo reported by CNBC. No newer official figure.",
+        "tag": "company",
+        "by": "CNBC, investor memo",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "C$35.7B",
+        "note": "Stated valuation for the Series E, which targets up to C$7B. Amount closed not disclosed.",
+        "tag": "company",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Customer count. Named customers include Oracle, Salesforce, HCL and LivePerson.",
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed recently",
+    "sub": "Private company, no quarterly report; news to Dec 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Cohere announced the initial close of a Series E targeting up to C$7B at a C$35.7B valuation, led by Schwarz Group, on Oct 29.",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Cohere signed a definitive agreement to combine with Aleph Alpha on Sep 16, with dual headquarters in Berlin and Toronto, pending regulatory approval.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "ARR was reported at ~$240M for 2025, above a $200M target, with quarterly growth above 50% through the year.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Command A+ is free to try and download, and production API use goes through sales; Command A was $2.50 in, $10 out per 1M tokens.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Models inside the API",
+        "feeds": [
+          "Model API"
+        ],
+        "how": "Model families sold per token, or by quote for production use.",
+        "items": [
+          {
+            "name": "Command",
+            "what": "Chat and agent models, from small R7B to Command A+.",
+            "earn": "Per token, or by quote",
+            "mono": "Cm",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Embed",
+            "what": "Models that turn text into vectors for search.",
+            "earn": "Per token, from $0.08/1M",
+            "mono": "Em",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Rerank",
+            "what": "Models that reorder search results by relevance.",
+            "earn": "Per token, from $0.02/1M",
+            "mono": "Rr",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sovereign deployments",
+        "feeds": [
+          "Private deployment"
+        ],
+        "how": "Control over where data and models live, sold to regulated buyers.",
+        "items": [
+          {
+            "name": "Aleph Alpha",
+            "what": "German sovereign AI company joining Cohere, pending approval.",
+            "earn": "Not published",
+            "mono": "AA",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Model Vault",
+            "what": "Cohere-hosted private inference.",
+            "earn": "From $3 an hour",
+            "mono": "MV",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Vertical products",
+        "feeds": [
+          "North"
+        ],
+        "how": "Industry versions of the North workspace.",
+        "items": [
+          {
+            "name": "North for Pharma",
+            "what": "Built on the Reliant AI acquisition for biopharma.",
+            "earn": "Not published",
+            "mono": "NP",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "north-for-pharma",
+        "name": "North for Pharma",
+        "mono": "NP",
+        "stage": "early",
+        "text": "A pharma version of North, built from the acquired Reliant AI team and its customers.",
+        "why": "Bought in May 2026; revenue is not published.",
+        "charges": "Custom quote, assumed",
+        "storyIds": [
+          "cohere-reliant-pharma"
+        ],
+        "src": []
+      },
+      {
+        "id": "aleph-alpha",
+        "name": "Aleph Alpha combination",
+        "mono": "AA",
+        "stage": "pending approval",
+        "text": "A merger with the German sovereign AI company, to sell to governments and regulated firms in Europe and Canada.",
+        "why": "The deal is not closed and its revenue is not published.",
+        "charges": "Not published",
+        "storyIds": [
+          "cohere-aleph-alpha-sovereign"
+        ],
+        "src": [
+          5
+        ]
+      }
+    ]
+  },
+  "asOf": "From press reports and pricing pages as of Dec 13, 2026. Cohere publishes no financials; ARR is from a reported investor memo. Prices change often.",
+  "sources": [
+    {
+      "title": "Puter, Cohere API pricing breakdown (Jun 2026)",
+      "url": "https://developer.puter.com/tutorials/cohere-api-pricing/"
+    },
+    {
+      "title": "Dupple, Cohere pricing 2026",
+      "url": "https://dupple.com/learn/cohere-pricing"
+    },
+    {
+      "title": "BetaKit, Cohere reportedly soars past revenue target with $240M ARR (2026)",
+      "url": "https://betakit.com/cohere-reportedly-soars-past-revenue-target-with-240-million-usd-arr/"
+    },
+    {
+      "title": "Sacra, Cohere revenue, valuation and funding (Oct 2026)",
+      "url": "https://sacra.com/c/cohere/"
+    },
+    {
+      "title": "The Next Web, Canada joins Nvidia in backing Cohere's Series E (Oct 29, 2026)",
+      "url": "https://thenextweb.com/news/cohere-series-e-c7bn-canada-nvidia"
+    },
+    {
+      "title": "Cohere blog, Cohere and Aleph Alpha sign agreement (Sep 16, 2026)",
+      "url": "https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement"
+    },
+    {
+      "title": "UsagePricing, Cohere pricing blueprint (2026)",
+      "url": "https://www.usagepricing.com/blueprint/cohere"
+    },
+    {
+      "title": "Spheron, Cohere API pricing vs self-hosted LLMs (Aug 2026)",
+      "url": "https://www.spheron.network/blog/cohere-api-pricing-vs-self-hosted-llms-cost-privacy-2026/"
+    }
+  ]
+}

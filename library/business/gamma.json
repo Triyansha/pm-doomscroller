@@ -1,0 +1,158 @@
+{
+  "slug": "gamma",
+  "name": "Gamma",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Paid plans priced per seat per month.",
+  "explainer": "Gamma uses AI to turn a prompt into a slide deck, website or social post. It sells per-seat plans and AI credits to individuals and teams, with a free tier to pull people in. It reported $100M ARR with about 50 staff. A PM should study how credits meter AI cost inside a seat price.",
+  "how": "Free users get a small one-time credit pot; paid seats get more credits, and heavy AI use burns them.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "private, no reported split by plan",
+    "note": "Gamma does not publish a revenue split by plan."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Free",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "per user"
+      },
+      "text": "Entry tier with a limited pot of AI credits and Gamma branding.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Nothing; upsell to paid seats"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "plus",
+      "name": "Plus",
+      "mono": "Pl",
+      "price": {
+        "amount": "~$8",
+        "unit": "per seat per month, billed yearly"
+      },
+      "text": "Paid seat for individuals who want more AI use and no branding.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, with AI credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "~$15",
+        "unit": "per seat per month, billed yearly"
+      },
+      "text": "Higher-limit seat with premium models and custom domains.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, with AI credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$100M ARR",
+        "note": "Annual recurring revenue, with about 50 staff.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Valuation.",
+        "src": []
+      },
+      {
+        "value": "not published",
+        "note": "Paying customers.",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Private, no quarterly results",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Gamma reported $100M ARR with about 50 staff.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "no smaller businesses published",
+    "groups": [
+      {
+        "name": "AI credits",
+        "feeds": [
+          "Plus",
+          "Pro"
+        ],
+        "how": "Credits meter AI use inside each plan.",
+        "items": [
+          {
+            "name": "Credits",
+            "what": "Each AI generation or edit spends credits from the plan pot.",
+            "earn": "Metered inside seat",
+            "mono": "Cr",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": []
+  },
+  "asOf": "From Gamma's pricing page. Prices are approx. and may change. Figures not published are left blank.",
+  "sources": [
+    {
+      "title": "Gamma pricing page",
+      "url": "https://gamma.app/pricing"
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "slug": "lovable",
+  "name": "Lovable",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Updated after Series C and 2026 pricing changes.",
+  "explainer": "Lovable lets people who do not code describe an app in chat and get a working one, with hosting and AI built in. It sells monthly credit plans to solo builders and teams. For a PM, it shows a pricing unit changing three times in two years, from messages to credits to one balance for building and running.",
+  "how": "Sells monthly credit bundles; building an app and running it both spend the same credits.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "list prices, monthly billing, Dec 2026",
+    "note": "Lovable does not publish revenue by plan. Annual billing gives two months free."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Free",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "5 build credits a day, up to 30 a month"
+      },
+      "text": "Daily build credits to try the product. The top of the funnel.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Nothing; limited daily credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "from $25",
+        "unit": "a month, 100 credits; to $2,250"
+      },
+      "text": "Credit plan for solo builders. Adds custom domains, badge removal, credit rollover and top-ups.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly credit tier; top-ups at $0.30 a credit"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "mono": "Bz",
+      "price": {
+        "amount": "from $50",
+        "unit": "a month, 100 credits; to $4,300"
+      },
+      "text": "Same credit tiers as Pro, for teams. Adds SSO, a security center and data kept out of training.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly credit tier; top-ups at $0.60 a credit"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "set through sales"
+      },
+      "text": "Custom contracts for large companies, sold through a small sales team.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1
+      ]
+    },
+    {
+      "id": "cloud-ai",
+      "name": "Cloud and AI usage",
+      "mono": "Cl",
+      "price": {
+        "amount": "Same credits",
+        "unit": "small monthly grants, then plan balance"
+      },
+      "text": "Hosting, database and in-app AI for finished apps. Since June 2026 it draws from the same credit balance as building.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage, paid in credits"
+        },
+        {
+          "k": "Jun 2026",
+          "v": "Merged into one credit balance",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        5,
+        6
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Plans",
+    "sub": "monthly billing, entry tier",
+    "columns": [
+      "Plan",
+      "Entry price",
+      "Credits",
+      "Adds"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "5 a day, up to 30 a month",
+        "Try the product"
+      ],
+      [
+        "Pro",
+        "$25",
+        "100 a month",
+        "Custom domain, rollover, top-ups"
+      ],
+      [
+        "Business",
+        "$50",
+        "100 a month",
+        "SSO, security center, no training on data"
+      ],
+      [
+        "Enterprise",
+        "Custom",
+        "Custom",
+        "Sold through sales"
+      ]
+    ],
+    "note": "Pro and Business scale to 10,000 credits a month. Annual billing gives two months free.",
+    "src": [
+      0,
+      1,
+      10
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "$600M+ run rate",
+        "note": "Co-founder said so on Sep 24, 2026. $500M in June 2026.",
+        "tag": "company",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "value": "$13.3B valuation",
+        "note": "Series C, Aug 2026, $400M raised.",
+        "tag": "investor",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "~180,000 paying",
+        "note": "Paying subscribers when it passed $100M ARR, Jul 2025. No later count.",
+        "tag": "company",
+        "src": [
+          8
+        ]
+      }
+    ],
+    "full": {
+      "sub": "self-reported, unaudited",
+      "chart": {
+        "title": "Run-rate revenue",
+        "sub": "$M, as stated by Lovable",
+        "label": "Run-rate revenue rose from $100M in July 2025 to $200M in November 2025, $500M in June 2026 and $600M in September 2026.",
+        "points": [
+          {
+            "date": "2025-07",
+            "value": 100,
+            "label": "$100M",
+            "tag": "company",
+            "src": [
+              8,
+              9
+            ]
+          },
+          {
+            "date": "2025-11",
+            "value": 200,
+            "label": "$200M",
+            "tag": "company",
+            "src": [
+              9
+            ]
+          },
+          {
+            "date": "2026-06",
+            "value": 500,
+            "label": "$500M",
+            "tag": "company",
+            "src": [
+              3
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 600,
+            "label": "$600M",
+            "tag": "company",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "valuation by round",
+          "stats": [
+            {
+              "value": "$1.8B",
+              "note": "Series A, Jul 2025.",
+              "tag": "investor",
+              "src": [
+                4
+              ]
+            },
+            {
+              "value": "$6.6B",
+              "note": "Series B, $330M, Dec 2025.",
+              "tag": "investor",
+              "src": [
+                4,
+                9
+              ]
+            },
+            {
+              "value": "$13.3B",
+              "note": "Series C, $400M, Aug 2026.",
+              "tag": "investor",
+              "src": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in 2026",
+    "sub": "Latest funding, revenue and pricing moves",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Lovable raised a $400M Series C at a $13.3B valuation on Aug 12, double its December 2025 value, led by Menlo Ventures and the Scaleup Europe Fund.",
+        "src": [
+          2,
+          4
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Run-rate revenue passed $600M by Sep 24 per a co-founder, up from $500M in June and $200M in November 2025.",
+        "src": [
+          3,
+          4,
+          9
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "On Jun 13 Lovable merged build credits and the separate Cloud and AI balance into one credit balance, so running an app spends the same credits as building it.",
+        "src": [
+          0,
+          5
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Lovable reported 1M new projects a week in June, as users built businesses and replaced internal software.",
+        "src": [
+          3
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the plan they feed",
+    "groups": [
+      {
+        "name": "Build",
+        "feeds": [
+          "Pro",
+          "Business"
+        ],
+        "how": "The chat agent that turns a prompt into an app. Every build spends credits.",
+        "items": [
+          {
+            "name": "Lovable chat and agent",
+            "what": "Describe an app in chat; the agent writes and fixes it.",
+            "earn": "Credits per build",
+            "mono": "Ag",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Run",
+        "feeds": [
+          "Cloud and AI usage"
+        ],
+        "how": "Services that keep a finished app live. Paid from the same credit balance.",
+        "items": [
+          {
+            "name": "Lovable Cloud",
+            "what": "Built-in database, sign-in and server-side logic.",
+            "earn": "Usage, in credits",
+            "mono": "Lc",
+            "src": [
+              5,
+              6
+            ]
+          },
+          {
+            "name": "Lovable AI",
+            "what": "AI calls inside the apps users build.",
+            "earn": "Usage, in credits",
+            "mono": "Ai",
+            "src": [
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, beyond the credit plans",
+    "items": [
+      {
+        "id": "growth-tools",
+        "name": "Growth tools",
+        "mono": "Gr",
+        "stage": "early",
+        "text": "Plans and launches ads on Google, YouTube, Facebook and Instagram from the same chat, with user approval before spend.",
+        "why": "Pushes Lovable from building apps to running a small business; no revenue reported.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "payments",
+        "name": "Payments",
+        "mono": "Pa",
+        "stage": "early",
+        "text": "Lets apps built on Lovable take payments, added in 2026.",
+        "why": "It could add a transaction fee, but Lovable has not said how it earns.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          5
+        ]
+      }
+    ]
+  },
+  "asOf": "From Lovable pricing as summarized by third parties and press coverage through Dec 2026. Revenue and user figures are self-reported and unaudited. Lovable does not publish revenue by plan.",
+  "sources": [
+    {
+      "title": "Coworker, Lovable pricing in 2026: what credits cost",
+      "url": "https://coworker.ai/blog/lovable-pricing"
+    },
+    {
+      "title": "Air, Lovable pricing explained",
+      "url": "https://air.build/blog/lovable-pricing/"
+    },
+    {
+      "title": "Investing.com, Lovable raises $400m at $13.3bn valuation (Aug 12, 2026)",
+      "url": "https://www.investing.com/news/stock-market-news/lovable-raises-400m-at-133bn-valuation-in-series-c-round-93CH-4855376"
+    },
+    {
+      "title": "TechCrunch, Lovable says it has hit $500M in annualized revenue (Jun 9, 2026)",
+      "url": "https://techcrunch.com/2026/06/09/lovable-says-it-has-hit-500m-in-annualized-revenue-with-1-million-new-projects-a-week/"
+    },
+    {
+      "title": "Value Add VC, Lovable deep dive 2026",
+      "url": "https://valueaddvc.com/blog/lovable-vibe-coding-app-builder-company-deep-dive"
+    },
+    {
+      "title": "Pricing Innovation, Lovable's pricing journey: the seat goes, the meter moves",
+      "url": "https://pricinginnovation.substack.com/p/lovables-pricing-journey-the-seat"
+    },
+    {
+      "title": "DEV Community, Lovable Cloud pricing: how to cut the bill",
+      "url": "https://dev.to/batmanofweb/lovable-cloud-pricing-how-to-cut-the-bill-49k3"
+    },
+    {
+      "title": "Placeholder removed",
+      "url": "https://lovable.dev/pricing"
+    },
+    {
+      "title": "DemandSage, Lovable statistics (2026)",
+      "url": "https://www.demandsage.com/lovable-statistics/"
+    },
+    {
+      "title": "Wikipedia, Lovable (company)",
+      "url": "https://en.wikipedia.org/wiki/Lovable_(company)"
+    },
+    {
+      "title": "We Inc, Lovable pricing in 2026",
+      "url": "https://we.inc/pricing-guides/lovable-pricing"
+    }
+  ]
+}

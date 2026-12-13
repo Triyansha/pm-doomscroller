@@ -1,0 +1,439 @@
+{
+  "slug": "elevenlabs",
+  "name": "ElevenLabs",
+  "mono": "11",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Updated after the Sept 2026 tender and Nov talks.",
+  "explainer": "ElevenLabs sells AI voice: speech models, voice agents that take phone calls, and creator tools for dubbing and music. Creators pay monthly plans. Developers and enterprises pay by usage. Enterprise is now 55% of revenue. For a PM, it shows a self-serve tool becoming an enterprise platform on one model stack.",
+  "how": "Sells voice models by the character and by the call minute, plus monthly plans for creators, with enterprise contracts on top.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue split published, ARR ~$700M",
+    "note": "ElevenLabs says enterprise is 55% of revenue. It does not publish revenue by product."
+  },
+  "rows": [
+    {
+      "id": "elevenagents",
+      "name": "ElevenAgents",
+      "mono": "Ag",
+      "price": {
+        "amount": "$0.08",
+        "unit": "per call minute, plus LLM and telephony"
+      },
+      "text": "Voice and chat agents for support and sales, run on ElevenLabs speech models. The stated priority.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per call minute, extra for burst calls ($0.16)"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        4,
+        8,
+        0
+      ]
+    },
+    {
+      "id": "elevencreative",
+      "name": "ElevenCreative",
+      "mono": "Cr",
+      "price": {
+        "amount": "$0 to $990",
+        "unit": "per month, by plan and credits"
+      },
+      "text": "Text to speech, dubbing, voice cloning, sound effects and music for creators and teams.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly plan with credits, Enterprise custom"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "elevenapi",
+      "name": "ElevenAPI",
+      "mono": "Ap",
+      "price": {
+        "amount": "$0.04 to $0.08",
+        "unit": "per 1,000 characters, by model"
+      },
+      "text": "The same speech models sold to developers by the character, plus speech to text.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage-based, by model"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        5
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "What it costs",
+    "sub": "self-serve plans, Nov 2026",
+    "columns": [
+      "Plan",
+      "Per month",
+      "Credits",
+      "Agent minutes"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "10,000",
+        "15"
+      ],
+      [
+        "Starter",
+        "$6",
+        "30,000",
+        "75"
+      ],
+      [
+        "Creator",
+        "$22",
+        "121,000",
+        "275"
+      ],
+      [
+        "Pro",
+        "$99",
+        "600,000",
+        "1,238"
+      ],
+      [
+        "Scale",
+        "$299",
+        "1.8M",
+        "3,738"
+      ],
+      [
+        "Business",
+        "$990",
+        "6M",
+        "12,375"
+      ]
+    ],
+    "note": "Enterprise pricing is custom. Extra agent minutes cost $0.08 on every paid plan.",
+    "src": [
+      3,
+      4
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$700M ARR",
+        "note": "Reported in Nov 2026, up from ~$600M at the September tender.",
+        "tag": "estimate",
+        "by": "Bloomberg",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "$22B",
+        "note": "Valuation set by the Sept 2026 employee tender. $33B talks are unconfirmed.",
+        "tag": "company",
+        "src": [
+          0,
+          7
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Customer count. Enterprise is 55% of revenue.",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "revenue and funding",
+      "chart": {
+        "title": "ARR, $M",
+        "sub": "annual recurring revenue",
+        "label": "ARR rose from $330M at end of 2025 to ~$700M in Nov 2026.",
+        "points": [
+          {
+            "date": "2025-12",
+            "value": 330,
+            "label": "$330M",
+            "tag": "company",
+            "by": "CEO via TechCrunch",
+            "src": [
+              7
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 600,
+            "label": "~$600M",
+            "tag": "estimate",
+            "by": "Bloomberg",
+            "src": [
+              1
+            ]
+          },
+          {
+            "date": "2026-11",
+            "value": 700,
+            "label": "~$700M",
+            "tag": "estimate",
+            "by": "Bloomberg",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "latest",
+          "stats": [
+            {
+              "value": "$300M tender at $22B",
+              "note": "Sept 2026, led by Wellington and T. Rowe Price.",
+              "tag": "company",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "$33B target",
+              "note": "Early talks for a round in early 2027, per Bloomberg.",
+              "tag": "estimate",
+              "by": "Bloomberg",
+              "src": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Who pays",
+          "sub": "mix",
+          "stats": [
+            {
+              "value": "55% enterprise",
+              "note": "Share of revenue, as of Sept 2026.",
+              "tag": "company",
+              "src": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Sep to Nov 2026, no quarterly reporting",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "A $300M employee tender in Sept valued ElevenLabs at $22B, double its Series D valuation in February.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "ARR reportedly rose to ~$700M by Nov, from ~$600M at the September tender, per Bloomberg.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Early talks for a 2027 round at $33B, a 50% step-up on $22B. Not confirmed by the company.",
+        "src": [
+          1,
+          7
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Enterprise is now 55% of revenue, as businesses adopt ElevenAgents. Stripe, Deutsche Telekom and SevenRooms deployed it since February.",
+        "src": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Eleven v4 lists at $0.08 per 1,000 characters. The faster v4 Turbo lists at $0.04.",
+        "src": [
+          2,
+          5
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Bought Japan's Kotoba, to fold its Koto voice model into ElevenAgents.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products inside each line, and how they earn",
+    "groups": [
+      {
+        "name": "Inside ElevenCreative",
+        "feeds": [
+          "ElevenCreative"
+        ],
+        "how": "Tools sold on monthly plans with a pool of credits.",
+        "items": [
+          {
+            "name": "Text to speech",
+            "what": "Turns text into speech at about one credit per character.",
+            "earn": "Plan credits",
+            "mono": "TT",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Voice cloning",
+            "what": "Instant cloning from Starter, professional cloning from Creator.",
+            "earn": "Plan tier",
+            "mono": "Vc",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Speech to text",
+            "what": "Transcription, billed per minute of audio.",
+            "earn": "330 credits a minute",
+            "mono": "St",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Inside ElevenAPI",
+        "feeds": [
+          "ElevenAPI"
+        ],
+        "how": "Models rented to developers by the character.",
+        "items": [
+          {
+            "name": "Flash and v4 Turbo",
+            "what": "Low-latency models for live agents.",
+            "earn": "$0.04 per 1,000 characters",
+            "mono": "Fl",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Eleven v4, v3, Multilingual v2",
+            "what": "Higher-quality expressive models.",
+            "earn": "$0.08 per 1,000 characters",
+            "mono": "v4",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "eleven-music",
+        "name": "Eleven Music",
+        "mono": "Mu",
+        "stage": "early",
+        "text": "Generative music built on licensed training data, launched Aug 2025.",
+        "why": "No revenue line is published for music, and it sits beside the voice core.",
+        "charges": "Plan credits",
+        "storyIds": [],
+        "src": [
+          3
+        ]
+      },
+      {
+        "id": "iconic-marketplace",
+        "name": "Iconic voice marketplace",
+        "mono": "Ic",
+        "stage": "early",
+        "text": "Licensed celebrity and talent voices that customers can use with consent.",
+        "why": "Rights-based supply is unproven as a revenue source.",
+        "charges": "Licence, revenue share not published",
+        "storyIds": [],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From ElevenLabs' Sept 2026 tender post, Bloomberg-based reports of Nov 2026 and third-party pricing guides. ARR figures are reported, not audited. Next refresh after the next funding round.",
+  "sources": [
+    {
+      "title": "ElevenLabs, valuation increases to $22 billion (Sept 2026)",
+      "url": "https://elevenlabs.io/blog/tender-22bn"
+    },
+    {
+      "title": "AI Weekly, ElevenLabs eyes $33B valuation, ARR $700M (Nov 25, 2026)",
+      "url": "https://aiweekly.co/alerts/elevenlabs-eyes-33b-valuation-for-2027-round-as-arr-hits-700m"
+    },
+    {
+      "title": "Cartesia, ElevenLabs pricing 2026",
+      "url": "https://www.cartesia.ai/learn/elevenlabs-pricing"
+    },
+    {
+      "title": "CloudZero, ElevenLabs pricing in 2026",
+      "url": "https://www.cloudzero.com/blog/elevenlabs-pricing/"
+    },
+    {
+      "title": "Cosupport, ElevenLabs pricing and agent cost per minute (2026)",
+      "url": "https://cosupport.ai/articles/elevenlabs-pricing"
+    },
+    {
+      "title": "Micdrop, ElevenLabs API pricing for a voice agent (Oct 2026)",
+      "url": "https://micdrop.dev/blog/elevenlabs-api-pricing-voice-agent"
+    },
+    {
+      "title": "Digital Music News, ElevenLabs tender offer (Sep 30, 2026)",
+      "url": "https://www.digitalmusicnews.com/2026/09/30/elevenlabs-tender-offer/"
+    },
+    {
+      "title": "Investing.com via Yahoo Finance, ElevenLabs targets $33B valuation (Nov 2026)",
+      "url": "https://finance.yahoo.com/technology/ai/articles/elevenlabs-targets-33b-valuation-early-203609169.html"
+    },
+    {
+      "title": "Macha, ElevenLabs Agents pricing explained (2026)",
+      "url": "https://www.getmacha.com/blog/elevenlabs-agents-pricing-explained"
+    }
+  ]
+}

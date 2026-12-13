@@ -1,0 +1,267 @@
+{
+  "slug": "replit",
+  "name": "Replit",
+  "logo": "si:replit",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "plans, from free to custom",
+  "explainer": "Replit lets people describe an app in plain language and have an AI agent build, run and host it. It sells to solo builders, small teams and now large companies. Revenue is ~$525M annualized by one estimate. A PM should study it for usage-priced agents: credits, effort-based billing and a free tier that has to stay affordable.",
+  "how": "Sells monthly plans that include AI credits, then charges for extra agent work and hosting; enterprise is custom.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "plans and usage, no revenue split published",
+    "note": "Replit does not publish revenue by plan, so no shares are shown."
+  },
+  "rows": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "mono": "St",
+      "price": {
+        "amount": "$0",
+        "unit": "per month"
+      },
+      "text": "Free plan to try the agent, with daily credits and one published app.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, capped daily credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "core",
+      "name": "Core",
+      "mono": "Co",
+      "price": {
+        "amount": "$20",
+        "unit": "per month, $18 billed annually"
+      },
+      "text": "Full agent access for solo builders, with monthly credits included.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription plus $20 monthly credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "$100",
+        "unit": "per month, $90 billed annually"
+      },
+      "text": "For teams of up to 15 builders, with shared billing and collaboration.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription plus credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "negotiated"
+      },
+      "text": "Custom contracts for large organisations.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Custom contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3
+      ]
+    },
+    {
+      "id": "usage",
+      "name": "Agent usage and hosting",
+      "mono": "Us",
+      "price": {
+        "amount": "Usage-based",
+        "unit": "per request, by time and compute"
+      },
+      "text": "Work beyond included credits, billed by the effort the agent spends.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Effort-based checkpoints, since Jun 2025"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        4
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$525M annualized",
+        "note": "Estimate for April 2026, up from ~$300M at end of 2025.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "$9B",
+        "note": "Valuation at the $400M Series D, March 2026.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Paying customers.",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Pricing and funding, as of Dec 2026",
+    "items": [
+      {
+        "kind": "price",
+        "text": "Free Mode lets everyday tasks run on OpenAI's GPT-5.6 Luna without using usage, so anyone can build without token costs.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Sacra estimates ~$525M annualized revenue in April 2026, up from ~$300M at the end of 2025.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "A $400M Series D in March 2026 valued Replit at $9B.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "no separate lines to map",
+    "groups": [
+      {
+        "name": "Pricing history",
+        "feeds": [
+          "Agent usage and hosting"
+        ],
+        "how": "How agent pricing changed.",
+        "items": [
+          {
+            "name": "Flat checkpoints",
+            "what": "Agent charged a flat $0.25 per checkpoint until mid-2025.",
+            "earn": "Replaced Jun 2025",
+            "mono": "Ck",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Effort-based pricing",
+            "what": "One checkpoint per request, priced by time and compute used.",
+            "earn": "Usage-based",
+            "mono": "Ef",
+            "src": [
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "free-mode",
+        "name": "Free Mode",
+        "mono": "Fm",
+        "stage": "new",
+        "text": "Credit-free everyday tasks on GPT-5.6 Luna, with harder tasks routed to bigger models.",
+        "why": "Costs inference to widen the funnel; the payoff in paid upgrades is not shown.",
+        "charges": "Free, to upsell paid plans",
+        "storyIds": [],
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From pricing guides, Sacra and OpenAI, read Dec 2026. Plan prices may change. Revenue is an estimate, not company-reported.",
+  "sources": [
+    {
+      "title": "Superblocks, Replit pricing 2026",
+      "url": "https://www.superblocks.com/blog/replit-pricing"
+    },
+    {
+      "title": "Sacra, Replit passes $500M/year",
+      "url": "https://sacra.com/research/replit-passes-500m-year/"
+    },
+    {
+      "title": "OpenAI, Replit expands access with GPT-5.6 Luna",
+      "url": "https://openai.com/index/replit/"
+    },
+    {
+      "title": "nocode.mba, Replit pricing 2026",
+      "url": "https://www.nocode.mba/articles/replit-pricing"
+    },
+    {
+      "title": "Coworker, Replit pricing in 2026",
+      "url": "https://coworker.ai/blog/replit-pricing"
+    }
+  ]
+}

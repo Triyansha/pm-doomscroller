@@ -1,0 +1,295 @@
+{
+  "slug": "figure-ai",
+  "name": "Figure AI",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "no revenue split published",
+  "explainer": "Figure builds general-purpose humanoid robots, and the AI model that runs them, for warehouses, factories and eventually homes. It reports no revenue. Its evidence is deployments at BMW and Catalyst Brands, and a $39B valuation. For a PM, it tests whether a hardware story can be judged on deployments and unit economics.",
+  "how": "Builds robots in its own factory, places them with business customers, and plans to lease them to households.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue published; our reading",
+    "note": "Figure discloses no revenue or contract values. Lines below are our reading of its public statements, not reported segments."
+  },
+  "rows": [
+    {
+      "id": "commercial",
+      "name": "Commercial robots",
+      "mono": "Fc",
+      "price": {
+        "amount": "Not published",
+        "unit": "contract terms undisclosed"
+      },
+      "text": "Figure 03 humanoids placed in factories and warehouses, such as BMW Spartanburg and Catalyst Brands in Reno.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-contract deployment, terms undisclosed"
+        },
+        {
+          "k": "Latest",
+          "v": "Catalyst Brands deal signed May 2026",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "home",
+      "name": "Home robots",
+      "mono": "Fh",
+      "price": {
+        "amount": "~$600",
+        "unit": "a month, planned lease (reported)"
+      },
+      "text": "Figure 03 for households. Not yet on general sale.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Lease, like a car"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        5
+      ]
+    },
+    {
+      "id": "helix",
+      "name": "Helix AI model",
+      "mono": "Hx",
+      "price": {
+        "amount": "Not sold separately",
+        "unit": "bundled with the robot"
+      },
+      "text": "Figure's own vision-language-action model that runs the whole fleet. Not sold separately.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Bundled in robot price"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$107M to $570M",
+        "note": "annual revenue, a wide modelled range",
+        "tag": "estimate",
+        "by": "Specter",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "$39B",
+        "note": "post-money valuation, Series C, Sep 2025",
+        "tag": "company",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "customer count",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Private, no quarterly results. Mid 2026 to now",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Still private. The last announced round is the Sep 2025 Series C: more than $1B committed at a $39B post-money valuation.",
+        "src": [
+          2,
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Figure 03 output went from one robot a day to one an hour in under 120 days, with 350+ delivered by Apr 2026.",
+        "src": [
+          6
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Catalyst Brands signed in May 2026 for warehouse work in Reno. No price was disclosed.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "Index launched Aug 2026: about 264,000 downloads and $15M paid to creators who film chores for training data.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "shut",
+        "text": "Figure decommissioned its whole Figure 02 fleet on 30 Sep 2026, after Figure 03 took over.",
+        "src": [
+          8
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "what supports the robot business",
+    "groups": [
+      {
+        "name": "Robot supply chain",
+        "feeds": [
+          "Commercial robots",
+          "Home robots"
+        ],
+        "how": "Things Figure owns so that robots get built and keep learning.",
+        "items": [
+          {
+            "name": "BotQ",
+            "what": "Figure's own factory. Output reached one Figure 03 an hour in Apr 2026.",
+            "earn": "Lowers cost per robot",
+            "mono": "Bq",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Index",
+            "what": "App that pays people by the minute to film chores. 16M+ videos, $15M paid.",
+            "earn": "Cost, not revenue",
+            "mono": "Ix",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "GPU compute",
+            "what": "Nscale partnership for up to 100,000 NVIDIA Vera Rubin GPUs, to train Helix.",
+            "earn": "Cost, not revenue",
+            "mono": "Ns",
+            "src": [
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Shut down",
+        "feeds": [],
+        "how": "Kept to show how fast Figure retires old hardware.",
+        "shut": true,
+        "items": [
+          {
+            "name": "Figure 02",
+            "what": "Second-generation robot. Worked at BMW in 2025. Whole fleet retired.",
+            "earn": "Decommissioned 30 Sep 2026",
+            "mono": "F2",
+            "src": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "home-lease",
+        "name": "Home robot lease",
+        "mono": "Fh",
+        "stage": "pre-launch",
+        "text": "Figure 03 leased to households, at a price the CEO has put near $600 a month.",
+        "why": "No public customers or ship date, and the price is a reported remark.",
+        "charges": "Lease, ~$600 a month planned",
+        "storyIds": [],
+        "src": [
+          5
+        ]
+      },
+      {
+        "id": "index",
+        "name": "Index",
+        "mono": "Ix",
+        "stage": "live, no revenue",
+        "text": "Consumer app that pays people to film chores so Figure can train Helix.",
+        "why": "It is a cost centre. Figure says it will commit over $1B to data and compute in 12 months.",
+        "charges": "Pays creators by the minute",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From Figure's own announcements, press and analyst estimates, to Dec 2026. Figure publishes no financials. Revenue is a third-party model. Next refresh on a new round or revenue disclosure.",
+  "sources": [
+    {
+      "title": "Specter, Figure AI revenue and valuation estimate (Dec 2026)",
+      "url": "https://www.tryspecter.com/revenue-valuation/figure-ai"
+    },
+    {
+      "title": "Sacra, Figure AI valuation, funding and news",
+      "url": "https://sacra.com/c/figure-ai/"
+    },
+    {
+      "title": "Figure, Series C announcement (Sep 2025)",
+      "url": "https://www.figure.ai/news/series-c"
+    },
+    {
+      "title": "Robotics and Automation News, Figure signs Catalyst Brands (May 27, 2026)",
+      "url": "https://roboticsandautomationnews.com/2026/05/27/figure-signs-commercial-agreement-with-catalyst-brands-to-deploy-humanoid-robots-in-logistics-operations/101950/"
+    },
+    {
+      "title": "How AI Works, Figure launches Index (Aug 2026)",
+      "url": "https://howaiworks.ai/blog/figure-index-robot-training-dataset-2026"
+    },
+    {
+      "title": "Sharebot, Figure AI robot lease at about $600 a month",
+      "url": "https://blog.sharebot.ai/posts/figure-ai-600-month-robot-lease"
+    },
+    {
+      "title": "Figure, Ramping Figure 03 production (Apr 29, 2026)",
+      "url": "https://www.figure.ai/news/ramping-figure-03-production"
+    },
+    {
+      "title": "Figure, Figure 03 at BMW",
+      "url": "https://www.figure.ai/news/f-03-at-bmw"
+    },
+    {
+      "title": "Figure, Figure 02 decommission",
+      "url": "https://www.figure.ai/news/f-02-decommission"
+    },
+    {
+      "title": "Figure, Nscale strategic partnership (Sep 2026)",
+      "url": "https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership"
+    }
+  ]
+}

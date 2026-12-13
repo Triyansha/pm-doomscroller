@@ -3,30 +3,25 @@
   "name": "Figma",
   "logo": "si:figma",
   "kind": "public",
-  "checked": "2026-12-12",
-  "sub": "Quarter to Sep 30, reported Nov 4",
-  "explainer": "Figma sells collaborative design software to product teams, charged per seat each month. Now it also meters AI use through credits. Revenue was $1.056B in FY2025, up 41%, and Q3 2026 grew 43%. For a PM, it is a live case of adding usage pricing on top of a seat business, while spending margin to get AI adopted.",
-  "how": "Charges per seat by role (Full, Dev, Collab), then sells extra AI credits once a seat's monthly allowance runs out.",
+  "checked": "2026-12-13",
+  "sub": "FY2025 revenue, $1,055.8M, one segment",
+  "explainer": "Figma sells browser-based design software to product teams, charged per seat: Full seats for designers, cheaper Dev and Collab seats for everyone else. It is now adding AI agents and code tools, metered by credits. For a PM, it shows how to add usage pricing on top of seats, and how retention of 131% is earned.",
+  "how": "Charges a monthly fee per seat by role, then meters AI work in credits on top.",
   "mix": {
     "title": "Where the money comes from",
-    "sub": "how Figma charges, FY2025 revenue $1.056B",
-    "note": "Figma does not report revenue by product. Rows below are how it charges. By billing address, ~47% of FY2025 revenue was US and ~53% international."
+    "sub": "FY2025 revenue, $1,055.8M, one segment",
+    "note": "Figma reports one segment and no revenue by product. The only split is geography: ~47% US, ~53% international. Product rows below carry no share."
   },
   "rows": [
     {
-      "id": "full-seats",
-      "name": "Full seats",
-      "mono": "Fu",
-      "text": "Designers and builders who edit in Figma Design, FigJam, Slides and Make. The core of the business.",
+      "id": "design",
+      "name": "Figma Design",
+      "logo": "si:figma",
+      "text": "The vector design canvas where teams draw interfaces together. The original product, from 2015.",
       "details": [
         {
           "k": "Charges",
-          "v": "Per seat per month: $16 Professional, $55 Organization, $90 Enterprise"
-        },
-        {
-          "k": "Q3 2026",
-          "v": "Revenue up 43% to $391.4M, led by seat expansion",
-          "tone": "up"
+          "v": "Per Full seat, billed monthly or yearly"
         },
         {
           "k": "Stage",
@@ -34,27 +29,46 @@
         }
       ],
       "storyIds": [
-        "figma-prototypes-prds",
         "figma-design-systems-roi",
         "figma-materializer-instances",
-        "figma-3d-launch-video",
-        "figma-figcache-build",
-        "figma-pgkeeper-bouncer"
+        "figma-3d-launch-video"
       ],
       "src": [
-        0,
-        6
+        1,
+        3
       ]
     },
     {
-      "id": "dev-collab-seats",
-      "name": "Dev and Collab seats",
-      "mono": "Dv",
-      "text": "Cheaper seats for developers who inspect designs and for people who comment and review.",
+      "id": "figjam",
+      "name": "FigJam and Slides",
+      "mono": "FJ",
+      "text": "Online whiteboarding (2021) and slide decks (2024) for alignment work around design.",
       "details": [
         {
           "k": "Charges",
-          "v": "Per seat per month: Dev $12 to $35, Collab $3 to $5"
+          "v": "Seat-based, bundled in plans"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "figma-prototypes-prds"
+      ],
+      "src": [
+        1
+      ]
+    },
+    {
+      "id": "dev-mode",
+      "name": "Dev Mode",
+      "mono": "Dv",
+      "text": "Tools for developers to inspect designs and pull code. Launched in 2023.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per Dev seat, $12 to $35 a month"
         },
         {
           "k": "Stage",
@@ -66,23 +80,24 @@
         "coinbase-code-connect-agents"
       ],
       "src": [
-        6
+        1,
+        4
       ]
     },
     {
-      "id": "ai-credits",
-      "name": "AI credits",
-      "mono": "AI",
-      "text": "Monthly credits come with each seat. Teams buy more when they run out, to use Make, the agent and other AI tools.",
+      "id": "make",
+      "name": "Figma Make and AI",
+      "mono": "Mk",
+      "text": "Prompt to working prototype, plus the Figma agent and MCP server. Metered in AI credits on top of seats.",
       "details": [
         {
           "k": "Charges",
-          "v": "Add-on packs: 5,000 credits for $150 pay-as-you-go or $120 a month"
+          "v": "Credits included per seat, extra credits bought"
         },
         {
           "k": "Q3 2026",
-          "v": "Non-GAAP gross margin 82%, with AI inference costs rising",
-          "tone": "down"
+          "v": "65% of $10k+ customers used the agent weekly; MCP usage up 3x on the quarter",
+          "tone": "up"
         },
         {
           "k": "Stage",
@@ -91,162 +106,210 @@
       ],
       "storyIds": [
         "figma-ai-credits",
-        "figma-editing-model"
+        "figma-make-kits-attachments",
+        "figma-make-local-code",
+        "figma-agent-guidelines",
+        "figma-editing-model",
+        "figma-tc-ebc-prompts",
+        "figma-code-canvas"
       ],
       "src": [
-        5,
-        6,
-        0
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "new-products",
+      "name": "Sites, Buzz and Draw",
+      "mono": "Sb",
+      "text": "Publish websites, make marketing assets at scale, and draw vectors. All launched in 2025.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Seat-based, most consume paid credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        2
       ]
     }
   ],
-  "numbers": {
-    "stats": [
-      {
-        "value": "$391.4M",
-        "note": "Q3 2026 revenue, up 43%",
-        "tag": "filing",
-        "src": [
-          0
-        ]
-      },
-      {
-        "value": "131%",
-        "note": "Net dollar retention, Sep 30, 2026",
-        "tag": "filing",
-        "src": [
-          1
-        ]
-      },
-      {
-        "value": "1,717",
-        "note": "Paid customers above $100k ARR, from 1,262",
-        "tag": "filing",
-        "src": [
-          1
-        ]
-      }
+  "pricing": {
+    "title": "Seat prices",
+    "sub": "US dollars a month, per seat",
+    "columns": [
+      "Seat",
+      "Professional (yearly)",
+      "Organization",
+      "Enterprise"
+    ],
+    "rows": [
+      [
+        "Full",
+        "$16",
+        "$55",
+        "$90"
+      ],
+      [
+        "Dev",
+        "$12",
+        "$25",
+        "$35"
+      ],
+      [
+        "Collab",
+        "$3",
+        "$5",
+        "$5"
+      ]
+    ],
+    "note": "Professional is $20, $15 and $5 if billed monthly. Organization and Enterprise bill yearly only. Each seat type includes monthly AI credits.",
+    "src": [
+      3,
+      4
     ]
   },
   "quarter": {
     "title": "What changed in Q3 2026",
-    "sub": "Quarter to Sep 30, reported Nov 4",
+    "sub": "Quarter to Sep 30, 2026",
     "items": [
       {
         "kind": "up",
-        "text": "Revenue grew 43% to $391.4M, led by seat expansion.",
+        "text": "Revenue grew 43% to $391.4M, $16.4M above the top of guidance, as customers added seats and AI use.",
         "src": [
           0
         ]
       },
       {
-        "kind": "up",
-        "text": "Net dollar retention reached 131%, and customers above $100k ARR rose to 1,717 from 1,262.",
+        "kind": "down",
+        "text": "Non-GAAP gross margin fell to 82% from 85% in Q2, as Figma paid inference costs for AI use.",
         "src": [
-          1
+          0,
+          7
         ]
       },
       {
-        "kind": "down",
-        "text": "Non-GAAP gross margin was 82% as AI inference costs rose.",
+        "kind": "grow",
+        "text": "Net dollar retention was 131%, and customers above $100k ARR reached 1,717, up 82 in the quarter.",
         "src": [
+          2,
           0
         ]
       },
       {
         "kind": "new",
-        "text": "Figma agent became generally available on Oct 6, 2026, and Figma bought Payload for Make.",
+        "text": "The Figma agent became generally available on Oct 6. The MCP server was the fastest-growing product by weekly users, at ~1M.",
         "src": [
-          8,
-          9
+          2,
+          0
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Q4 guidance is $402M to $404M, ~33% growth, and full-year 2026 guidance is ~$1.5B, up ~42%.",
+        "src": [
+          0
         ]
       }
     ]
   },
   "map": {
-    "sub": "Products and AI tools, by the line they feed",
+    "sub": "AI, code and smaller products, by the line they feed",
     "groups": [
       {
-        "name": "Seat products",
+        "name": "AI and code",
         "feeds": [
-          "Full seats",
-          "Dev and Collab seats"
+          "Figma Make and AI",
+          "Figma Design"
         ],
-        "how": "Tools sold inside the seat price. They give people a reason to hold a Full seat.",
+        "how": "Tools that move design toward working code. Paid by AI credits and the seats that include them.",
         "items": [
-          {
-            "name": "Figma Design",
-            "what": "The collaborative design canvas where the company started.",
-            "earn": "Seat fee",
-            "mono": "Fd",
-            "src": []
-          },
-          {
-            "name": "Dev Mode",
-            "what": "Lets developers inspect designs and pull code from them.",
-            "earn": "Dev seat fee",
-            "mono": "Dm",
-            "src": [
-              6
-            ]
-          },
-          {
-            "name": "FigJam",
-            "what": "Whiteboard for workshops and planning.",
-            "earn": "Seat fee",
-            "mono": "FJ",
-            "src": []
-          },
-          {
-            "name": "Figma Slides",
-            "what": "Presentation tool built on the same canvas.",
-            "earn": "Seat fee",
-            "mono": "Sl",
-            "src": []
-          }
-        ]
-      },
-      {
-        "name": "AI tools",
-        "feeds": [
-          "AI credits"
-        ],
-        "how": "Features that spend credits. Paid by seat allowances first, then add-on packs.",
-        "items": [
-          {
-            "name": "Figma Make",
-            "what": "Turns a prompt into a working app. Overage use rose after credit limits began on Mar 18, 2026.",
-            "earn": "Credits",
-            "mono": "Mk",
-            "src": [
-              8
-            ]
-          },
           {
             "name": "Figma agent",
-            "what": "Edits designs from instructions and learns a team's rules. Generally available Oct 6, 2026.",
-            "earn": "Credits",
+            "what": "AI that edits designs using a team's own rules. Generally available Oct 2026.",
+            "earn": "AI credits",
             "mono": "Ag",
             "src": [
-              8
-            ]
-          },
-          {
-            "name": "Figma Weave",
-            "what": "Node-based canvas for AI image, video and motion, from the Weavy acquisition. Its design agents left beta in Q3.",
-            "earn": "Credits",
-            "mono": "We",
-            "src": [
-              8
+              0
             ]
           },
           {
             "name": "MCP server",
-            "what": "Lets coding agents read design context from Figma. Usage grew 3x quarter on quarter in Q3.",
+            "what": "Lets coding agents read designs and write back to the canvas.",
             "earn": "Drives seats and credits",
-            "mono": "MC",
+            "mono": "MCP",
             "src": [
-              0
+              2
+            ]
+          },
+          {
+            "name": "Code Layers",
+            "what": "Working code placed on the canvas. Open beta since Oct 2026.",
+            "earn": "Seats and credits",
+            "mono": "CL",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Figma Weave",
+            "what": "Image, video and motion canvas, from the Weavy deal of more than $200M.",
+            "earn": "AI credits",
+            "mono": "Wv",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Payload",
+            "what": "Open-source headless CMS, a backend for sites built in Make.",
+            "earn": "Not published",
+            "mono": "Pl",
+            "src": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Other design products",
+        "feeds": [
+          "Sites, Buzz and Draw"
+        ],
+        "how": "Launched in 2025 to widen who uses Figma beyond designers.",
+        "items": [
+          {
+            "name": "Figma Sites",
+            "what": "Design a website and publish it to a URL.",
+            "earn": "Seats",
+            "mono": "St",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Figma Buzz",
+            "what": "Marketing assets, such as social posts and ads, at scale.",
+            "earn": "Seats",
+            "mono": "Bz",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Figma Draw",
+            "what": "A focused vector illustration tool.",
+            "earn": "Seats",
+            "mono": "Dr",
+            "src": [
+              1
             ]
           }
         ]
@@ -254,104 +317,86 @@
     ]
   },
   "bets": {
-    "sub": "our call, inside AI credits",
+    "sub": "our call",
     "items": [
+      {
+        "id": "weave",
+        "name": "Figma Weave",
+        "mono": "Wv",
+        "stage": "early",
+        "text": "Node-based canvas for generative image, video and motion, built from the Weavy acquisition.",
+        "why": "Bought for over $200M, with no revenue reported for it.",
+        "charges": "AI credits",
+        "storyIds": [],
+        "src": [
+          5
+        ]
+      },
+      {
+        "id": "payload",
+        "name": "Payload",
+        "mono": "Pl",
+        "stage": "early",
+        "text": "Open-source headless CMS Figma bought to give prompt-built apps a backend.",
+        "why": "Pulls Figma into backend software, and its revenue is not reported.",
+        "charges": "Not published",
+        "storyIds": [
+          "figma-payload-make"
+        ],
+        "src": [
+          5
+        ]
+      },
       {
         "id": "code-layers",
         "name": "Code Layers",
         "mono": "CL",
         "stage": "open beta",
-        "text": "Working code that runs on the design canvas, so designers and developers edit the same thing.",
-        "why": "In beta. It burns credits, but Figma reports no revenue for it.",
-        "charges": "Credits",
+        "text": "Running code placed on the design canvas, so designers edit real components.",
+        "why": "In beta since Oct 2026, and no separate price or revenue.",
+        "charges": "Seats and credits",
         "storyIds": [
-          "figma-code-layers",
-          "figma-code-canvas"
+          "figma-code-layers"
         ],
         "src": [
-          8
-        ]
-      },
-      {
-        "id": "make-backend",
-        "name": "Make with Payload",
-        "mono": "Pl",
-        "stage": "new",
-        "text": "Figma bought Payload, a CMS, so Make can build sites with a real backend and data.",
-        "why": "New, and it moves Figma further from design into app hosting.",
-        "charges": "Credits, plan not published",
-        "storyIds": [
-          "figma-payload-make",
-          "figma-make-kits-attachments",
-          "figma-make-local-code"
-        ],
-        "src": [
-          9
-        ]
-      },
-      {
-        "id": "agent",
-        "name": "Figma agent",
-        "mono": "Ag",
-        "stage": "just launched",
-        "text": "An in-canvas agent that follows team guidelines. Generally available since Oct 6, 2026.",
-        "why": "Figma chose to pay inference costs before launch, trading margin for use.",
-        "charges": "Credits",
-        "storyIds": [
-          "figma-agent-guidelines",
-          "figma-editing-model",
-          "figma-agent-sandbox-security",
-          "figma-agentic-security-review",
-          "figma-security-agents"
-        ],
-        "src": [
-          8,
-          0
+          5
         ]
       }
     ]
   },
-  "asOf": "From Figma's FY2025 and Q3 2026 filings and results, its pricing blog and press. Seat prices come from a third-party teardown and may change. Next refresh after Q4 earnings.",
+  "asOf": "From Figma's FY2025 10-K, Q3 2026 results and press. No product revenue is reported, so product rows carry no share. Prices are third-party summaries of the pricing page. Next refresh after Q4 earnings.",
   "sources": [
     {
-      "title": "Figma Q3 2026 results, Form 8-K (Nov 4, 2026)",
+      "title": "Figma Q3 2026 earnings release, SEC 8-K (Nov 2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/0001579878/000162828026070133/q326pressrelease.htm"
     },
     {
-      "title": "Figma Form 10-Q for the quarter ended Sep 30, 2026",
-      "url": "https://www.sec.gov/Archives/edgar/data/0001579878/000162828026070272/fig-20260930.htm"
-    },
-    {
-      "title": "Figma Q4 and FY2025 results, Form 8-K (Feb 2026)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1579878/000162828026009024/fy25pressrelease.htm"
-    },
-    {
-      "title": "Figma Form 10-K, FY2025 (filed Feb 18, 2026)",
+      "title": "Figma 10-K for FY2025, SEC",
       "url": "https://www.sec.gov/Archives/edgar/data/1579878/000162828026009228/fig-20251231.htm"
     },
     {
-      "title": "CNBC, Figma Q3 earnings report (Nov 4, 2026)",
-      "url": "https://www.cnbc.com/2026/11/04/figma-fig-q3-earnings-report-2026.html"
+      "title": "Figma Q3 2026 prepared remarks",
+      "url": "https://s206.q4cdn.com/973901332/files/content_files/Figma-Q3-2026-Prepared-Remarks.pdf"
     },
     {
-      "title": "Figma blog, Updates to AI credits in Figma",
-      "url": "https://www.figma.com/blog/updates-to-ai-credits-in-figma/"
+      "title": "Techpresso, Figma review 2026: Full, Dev and Collab seat pricing",
+      "url": "https://techpresso.co/reviews/figma-review"
     },
     {
-      "title": "Subscription Playbook, Figma pricing teardown (2026)",
-      "url": "https://www.subscriptionplaybook.com/pricing-teardowns/figma/"
+      "title": "Awesomic, Figma pricing in 2026: what you really pay",
+      "url": "https://www.awesomic.com/blog/figma-pricing"
     },
     {
-      "title": "Figma Q2 2026 results, Form 8-K (Aug 5, 2026)",
+      "title": "CMSWire, Figma launches Code Layers and Motion at Config 2026",
+      "url": "https://www.cmswire.com/digital-experience/figma-launches-code-layers-motion-at-config-2026/"
+    },
+    {
+      "title": "Webull, Figma Q3 2026 earnings call transcript",
+      "url": "https://www.webull.com/news/15871887367511041"
+    },
+    {
+      "title": "Figma Q2 2026 earnings release, SEC 8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/0001579878/000162828026053331/q226pressrelease.htm"
-    },
-    {
-      "title": "Benzinga, Figma Q3 2026 earnings call transcript (Nov 2026)",
-      "url": "https://www.benzinga.com/news/26/11/62900371/figma-q3-2026-earnings-call-transcript"
-    },
-    {
-      "title": "CMSWire, What Figma's Payload deal really means",
-      "url": "https://www.cmswire.com/digital-experience/when-cms-meets-ux-design-what-figmas-payload-deal-really-means/"
     }
   ]
 }

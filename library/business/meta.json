@@ -1,0 +1,345 @@
+{
+  "slug": "meta",
+  "name": "Meta Platforms",
+  "logo": "si:meta",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Meta runs Facebook, Instagram, Messenger, WhatsApp and Threads, used by 3.64B people a day, and sells ad space across them to marketers. Ads are ~98% of revenue. Reality Labs sells headsets and glasses at a loss, and a new paid AI line has just launched. A PM should study how ad volume and price each grow.",
+  "how": "Gives away social apps, sells ads against attention, and spends the profit on AI and hardware bets.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $200.97B",
+    "note": "Other revenue is WhatsApp paid messaging, Meta Verified, developer payments fees and more. The Muse AI subscriptions have no reported line yet."
+  },
+  "rows": [
+    {
+      "id": "advertising",
+      "name": "Advertising",
+      "mono": "Ad",
+      "share": 98,
+      "text": "Ads on Facebook, Instagram, Messenger and third-party apps. Almost the whole company.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, bought by auction"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$63.1B, up 26%. Impressions +10%, price per ad +14%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "meta-ads-agents-propagation",
+        "meta-long-memory-search"
+      ],
+      "src": [
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "other-revenue",
+      "name": "Other revenue",
+      "mono": "Ot",
+      "share": 1,
+      "text": "WhatsApp paid messaging, Meta Verified subscriptions and net developer payments fees.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per message, subscription, fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$1.1B, from $0.7B a year ago",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "reality-labs",
+      "name": "Reality Labs",
+      "mono": "RL",
+      "share": 1,
+      "text": "Quest headsets, smart glasses, software and content. Loses billions a year.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Hardware sales, software"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$443M, down 6%. Operating loss $4.1B",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3,
+        6
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 2026",
+    "items": [
+      {
+        "kind": "down",
+        "text": "Operating margin fell to 20% from 40%, as costs rose 68% to $51.6B, including a $9.9B legal charge from the August multi-state attorneys general agreement.",
+        "src": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Ad revenue grew 26% to $63.1B: ad impressions rose 10% and average price per ad rose 14%.",
+        "src": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Other revenue rose to $1.1B from $0.7B a year ago, up ~59%, on paid messaging, Meta Verified and payments fees.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Reality Labs revenue fell 6% to $443M on lower Quest headset sales. Its operating loss was $4.1B.",
+        "src": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Muse Wonder, launched Oct 12, needs a paid plan: Muse app at $20 or $100 a month, Muse Code at $50 or $200, API at $4 in and $20 out per million tokens.",
+        "src": [
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Apps that carry ads",
+        "feeds": [
+          "Advertising"
+        ],
+        "how": "Free to use. Paid for by marketers bidding for attention.",
+        "items": [
+          {
+            "name": "Facebook",
+            "what": "Social network and feed, with Marketplace.",
+            "earn": "Ads",
+            "logo": "si:facebook",
+            "src": []
+          },
+          {
+            "name": "Instagram",
+            "what": "Photo and video feed, Stories and Reels.",
+            "earn": "Ads",
+            "logo": "si:instagram",
+            "src": []
+          },
+          {
+            "name": "Messenger",
+            "what": "Chat app, with ads in the inbox and elsewhere.",
+            "earn": "Ads",
+            "logo": "si:messenger",
+            "src": []
+          },
+          {
+            "name": "Threads",
+            "what": "Text-based feed. Past X in monthly actives, per Q3 call.",
+            "earn": "Ads",
+            "logo": "si:threads",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Third-party apps",
+            "what": "Ads shown in other developers’ mobile apps.",
+            "earn": "Ads",
+            "mono": "3P",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Paid services",
+        "feeds": [
+          "Other revenue"
+        ],
+        "how": "Charges for things that are not ads.",
+        "items": [
+          {
+            "name": "WhatsApp Business messaging",
+            "what": "Businesses pay to send messages to customers.",
+            "earn": "Per message",
+            "logo": "si:whatsapp",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Meta Verified",
+            "what": "Paid subscription for verified profiles and support.",
+            "earn": "Subscription",
+            "mono": "MV",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Payments",
+            "what": "Developers pay fees to use Meta’s payments infrastructure.",
+            "earn": "Net fees",
+            "mono": "Pay",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Devices",
+        "feeds": [
+          "Reality Labs"
+        ],
+        "how": "Consumer hardware, software and content for VR and AR.",
+        "items": [
+          {
+            "name": "Quest",
+            "what": "VR headsets. Lower sales drove the Q3 2026 drop.",
+            "earn": "Hardware",
+            "mono": "Q",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Smart glasses",
+            "what": "Glasses with AI built in, part of Reality Labs.",
+            "earn": "Hardware",
+            "mono": "G",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, new lines outside ads",
+    "items": [
+      {
+        "id": "muse-app",
+        "name": "Muse app",
+        "mono": "Mu",
+        "stage": "just launched",
+        "text": "Meta’s AI assistant app. Free to download, but Muse Wonder needs a $20 or $100 monthly plan.",
+        "why": "First consumer AI subscription from a company that sells ads. No reported revenue.",
+        "charges": "$20 or $100 a month",
+        "storyIds": [
+          "meta-muse-wonder-pricing"
+        ],
+        "src": [
+          4
+        ]
+      },
+      {
+        "id": "muse-code",
+        "name": "Muse Code",
+        "mono": "MC",
+        "stage": "just launched",
+        "text": "Coding agent sold by subscription. Muse Wonder Full is only available here, with no API.",
+        "why": "Sells to developers, a buyer Meta has not charged before.",
+        "charges": "$50 or $200 a month",
+        "storyIds": [
+          "meta-muse-wonder-pricing"
+        ],
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": "model-api",
+        "name": "Meta Model API",
+        "mono": "API",
+        "stage": "preview",
+        "text": "Paid API for Muse Wonder, after Meta moved away from open Llama weights.",
+        "why": "Meta now sells models by the token. Revenue is not reported.",
+        "charges": "$4 in, $20 out per 1M tokens",
+        "storyIds": [
+          "meta-muse-spark-open-license"
+        ],
+        "src": [
+          5
+        ]
+      }
+    ]
+  },
+  "asOf": "From Meta’s FY2025 10-K and Q3 2026 results, plus press on Muse pricing. Shares are approx., rounded, and may not add to 100. AI pricing comes from secondary coverage. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Meta Q3 2026 earnings release, Exhibit 99.1 (Oct 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm"
+    },
+    {
+      "title": "Meta Form 10-Q for the quarter ended Sep 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066773/meta-20260930.htm"
+    },
+    {
+      "title": "Meta Platforms Form 10-K for FY2025 (Jan 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+    },
+    {
+      "title": "GuruFocus, Meta Q3 2026 earnings call highlights (Oct 2026)",
+      "url": "https://www.gurufocus.com/news/9140721/meta-platforms-inc-meta-q3-2026-earnings-call-highlights-revenue-surges-26-to-646-billion-as-ai-push-drives-growth-and-a-twoforone-stock-split"
+    },
+    {
+      "title": "iThinkDiff, Meta launches Muse Wonder, plans from $20 a month (Oct 2026)",
+      "url": "https://www.ithinkdiff.com/meta-muse-wonder-ai-model-pricing-features/"
+    },
+    {
+      "title": "Codersera, Muse Wonder pricing, benchmarks and API access (Oct 2026)",
+      "url": "https://codersera.com/blog/muse-wonder-complete-guide-2026/"
+    },
+    {
+      "title": "Meta 2025 annual report to shareholders (10-K wrap)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm"
+    }
+  ]
+}

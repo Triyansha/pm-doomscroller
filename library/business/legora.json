@@ -1,0 +1,139 @@
+{
+  "slug": "legora",
+  "name": "Legora",
+  "mono": "Lg",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Updated after Series E, Oct 2026.",
+  "explainer": "Legora sells AI software to law firms and in-house legal teams: research, drafting, document review and agents that run whole matters. It charges per seat, plus usage credits. It says ARR passed $200M, up from $1M in under three years. For a PM, it is a live case of vertical AI paired with forward-deployed engineers.",
+  "how": "Charges law firms a per-seat subscription with pooled usage credits, plus custom enterprise contracts and embedded Legal Engineers.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "private, revenue split not published",
+    "note": "Legora does not publish a revenue split. Rows show how it charges, not shares."
+  },
+  "rows": [
+    {
+      "id": "seats",
+      "name": "Seat subscriptions",
+      "mono": "St",
+      "price": {
+        "amount": "Not published",
+        "unit": "per seat, per month"
+      },
+      "text": "Per-user licences for lawyers using research, drafting and review tools.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "credits",
+      "name": "Usage credits",
+      "mono": "Cr",
+      "price": {
+        "amount": "Not published",
+        "unit": "per credit pack"
+      },
+      "text": "Pooled credits that meter heavier AI work such as agents and bulk review.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Pooled usage credits"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise contracts",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "per contract"
+      },
+      "text": "Custom deals for large firms, with embedded Legal Engineers.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated annual contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$200M+ ARR",
+        "note": "Said by the company: ARR passed $200M, from $1M in under three years.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Valuation",
+        "src": []
+      },
+      {
+        "value": "Not published",
+        "note": "Customer count",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q4 2026",
+    "sub": "Latest company news, Oct 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Legora raised a Series E in Oct 2026 and says ARR passed $200M, up from $1M in under three years.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "no separate products reported",
+    "groups": []
+  },
+  "bets": {
+    "sub": "our call",
+    "items": []
+  },
+  "asOf": "From Legora's website and company statements. Pricing is not published; unknowns are marked. Next refresh after new funding or ARR news.",
+  "sources": [
+    {
+      "title": "Legora company website",
+      "url": "https://legora.com"
+    }
+  ]
+}

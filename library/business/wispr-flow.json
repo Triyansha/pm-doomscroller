@@ -1,0 +1,357 @@
+{
+  "slug": "wispr-flow",
+  "name": "Wispr Flow",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "price per seat, by plan",
+  "explainer": "Wispr sells Flow, a voice dictation app that turns speech into clean text in any app, for individuals and teams. It is free up to a limit, then paid per seat. For a PM it is a live case of selling a better version of a feature Apple, Google and Microsoft give away.",
+  "how": "Free dictation up to a limit, a paid Pro seat for heavy users, and team plans with admin controls on top.",
+  "mix": {
+    "title": "Who pays",
+    "sub": "price per seat, by plan",
+    "note": "Revenue by plan is not published, so no shares are shown."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Flow Free",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "weekly word limit"
+      },
+      "text": "Dictation with a weekly word limit. The way people try it.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, capped"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Flow Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "$15",
+        "unit": "per user per month ($144 a year)"
+      },
+      "text": "Unlimited dictation for individuals, plus Notetaker and advanced models.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "Flow Growth",
+      "mono": "Gr",
+      "price": {
+        "amount": "from $23",
+        "unit": "per user a month ($18 annual)"
+      },
+      "text": "Team plan with SSO, directory provisioning and organization-wide controls.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Flow Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Not published",
+        "unit": "contact sales"
+      },
+      "text": "Large-company plan with dedicated support. Pricing is bundled with Growth in third-party listings.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat, negotiated"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "notetaker",
+      "name": "Notetaker",
+      "mono": "Nt",
+      "price": {
+        "amount": "Included in Pro",
+        "unit": "higher limits on Pro"
+      },
+      "text": "AI meeting notes on Mac that record calls without joining as a participant.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Bundled in paid plans"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Pricing",
+    "sub": "per user",
+    "columns": [
+      "Plan",
+      "Monthly",
+      "Annual"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0, weekly word limit",
+        "$0"
+      ],
+      [
+        "Pro",
+        "$15",
+        "$144 (~$12 a month)"
+      ],
+      [
+        "Growth",
+        "from $23",
+        "from $216 (~$18 a month)"
+      ],
+      [
+        "Enterprise",
+        "not published",
+        "not published"
+      ]
+    ],
+    "note": "Third-party listing groups Growth and Enterprise. Check the pricing page for current seat prices.",
+    "src": [
+      0
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue or ARR",
+        "src": []
+      },
+      {
+        "value": "$2B",
+        "note": "Valuation at the Series B",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "Hundreds of thousands",
+        "note": "Daily active users, growing 40% a month",
+        "tag": "company",
+        "src": [
+          2
+        ]
+      }
+    ],
+    "full": {
+      "sub": "what the company has said",
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "latest round",
+          "stats": [
+            {
+              "value": "$280M",
+              "note": "Series B, led by Menlo Ventures and Notable Capital",
+              "tag": "company",
+              "src": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Plan economics",
+          "sub": "company model",
+          "stats": [
+            {
+              "value": "~$40",
+              "note": "Blended revenue per user a year assumed in its Master Plan, across individual and enterprise plans",
+              "tag": "company",
+              "src": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest news to Dec 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Wispr raised $280M at a $2B valuation, led by Menlo Ventures and Notable Capital, to build its own speech models.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Notetaker launched, the first product beyond dictation. It records calls on Mac without joining as a bot.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "A preview of its first proprietary speech model came with the round, aimed at a near-zero edit rate.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Flow had hundreds of thousands of daily active users, growing 40% month over month, per its Master Plan.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products, by the plan they feed",
+    "groups": [
+      {
+        "name": "Flow apps and models",
+        "feeds": [
+          "Flow Pro",
+          "Flow Growth"
+        ],
+        "how": "Dictation on each device, powered by Wispr's own speech models. Paid through seats.",
+        "items": [
+          {
+            "name": "Flow dictation",
+            "what": "Speech to clean text in any app, on desktop and mobile.",
+            "earn": "Free tier, then seats",
+            "mono": "Fl",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Proprietary speech model",
+            "what": "First in-house model, previewed with the Series B, to cut errors in noisy conditions.",
+            "earn": "Lowers cost, lifts retention",
+            "mono": "Sm",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Notetaker",
+            "what": "Meeting assistant on Mac that records without joining calls.",
+            "earn": "Bundled in paid plans",
+            "mono": "Nt",
+            "src": [
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "notetaker-bet",
+        "name": "Notetaker",
+        "mono": "Nt",
+        "stage": "early",
+        "text": "AI meeting notes built into the Mac app, with transcripts, summaries and follow-ups.",
+        "why": "New use beyond dictation, with no separate revenue reported.",
+        "charges": "Bundled in paid plans",
+        "storyIds": [],
+        "src": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "speech-model",
+        "name": "Proprietary speech model",
+        "mono": "Sm",
+        "stage": "preview",
+        "text": "Wispr's own model, previewed with the Series B, aimed at a near-zero edit rate.",
+        "why": "Still a preview, and it moves no revenue yet.",
+        "charges": "Not sold separately",
+        "storyIds": [],
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "asOf": "From Wispr's Series B and Master Plan posts, a third-party pricing summary and press. Company figures are unaudited. Pricing may change. Next refresh on the next funding or pricing news.",
+  "sources": [
+    {
+      "title": "Spokenly, Wispr Flow pricing 2026: plans and cost",
+      "url": "https://spokenly.app/blog/wispr-flow-pricing"
+    },
+    {
+      "title": "Wispr, Our Series B, and what it means for you (Aug 2026)",
+      "url": "https://wisprflow.ai/post/series-b"
+    },
+    {
+      "title": "Wispr, The Master Plan: how to build a voice interface for a billion people (Mar 2026)",
+      "url": "https://wisprflow.ai/post/the-master-plan"
+    },
+    {
+      "title": "Yahoo Tech, Wispr Flow launches an AI note-taker that works without joining calls",
+      "url": "https://tech.yahoo.com/ai/deals/articles/wispr-flow-launches-ai-note-120433720.html"
+    }
+  ]
+}

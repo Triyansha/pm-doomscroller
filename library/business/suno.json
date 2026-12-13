@@ -1,0 +1,327 @@
+{
+  "slug": "suno",
+  "name": "Suno",
+  "mono": "Su",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "Private. Updated after Series D (Jun 2026).",
+  "explainer": "Suno turns a text prompt into a finished song, for hobbyists and increasingly for producers. It earns almost entirely from monthly subscriptions: about 2M paid users and ~$300M ARR by Feb 2026, per the company. A PM should watch how label licensing deals turned downloads and model access into the paywall.",
+  "how": "Free users make songs on a daily credit allowance, and paid tiers sell more credits, downloads, commercial rights and better tools.",
+  "mix": {
+    "title": "What people pay for",
+    "sub": "subscription plans, price per month",
+    "note": "Suno does not publish revenue by plan. Plan prices are for the US."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Free",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "per month"
+      },
+      "text": "50 credits a day, about 10 songs, personal use only. The top of the funnel.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Nothing. Limited downloads, no commercial rights"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "$10",
+        "unit": "per month, or $8 billed yearly"
+      },
+      "text": "2,500 credits a month, about 500 songs, 20 downloads, commercial rights.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription, credits and download cap"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "premier",
+      "name": "Premier",
+      "mono": "Pm",
+      "price": {
+        "amount": "$30",
+        "unit": "per month, or $24 billed yearly"
+      },
+      "text": "10,000 credits a month, about 2,000 songs, 60 downloads, and access to Suno Studio.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription, credits and download cap"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "platinum",
+      "name": "Platinum",
+      "mono": "Pl",
+      "price": {
+        "amount": "$120",
+        "unit": "per month, or $100 billed yearly"
+      },
+      "text": "15,000 credits a month plus 20,000 visual credits, 120 downloads, for heavy users.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription, credits and download cap"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$300M ARR",
+        "note": "Up from ~$200M at the Series C in Nov 2025. Figure as of Feb 2026.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "$5.4B valuation",
+        "note": "Post-money, Series D of over $400M led by Bond Capital, Jun 2026.",
+        "tag": "company",
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "value": "~2M paid subscribers",
+        "note": "As of Feb 2026. Total users passed 100M.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      }
+    ],
+    "full": {
+      "sub": "Funding and growth",
+      "chart": {
+        "title": "Annual recurring revenue",
+        "sub": "$M, company-stated",
+        "label": "ARR rose from about $200M in Nov 2025 to about $300M in Feb 2026.",
+        "points": [
+          {
+            "date": "2025-11",
+            "value": 200,
+            "label": "$200M",
+            "tag": "company",
+            "src": [
+              1
+            ]
+          },
+          {
+            "date": "2026-02",
+            "value": 300,
+            "label": "$300M",
+            "tag": "company",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "Rounds and valuations",
+          "stats": [
+            {
+              "value": "$400M+ at $5.4B",
+              "note": "Series D, Jun 2026, led by Bond Capital.",
+              "tag": "company",
+              "src": [
+                2
+              ]
+            },
+            {
+              "value": "$250M at $2.45B",
+              "note": "Series C, Nov 2025, led by Menlo Ventures.",
+              "tag": "company",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "$125M at $500M",
+              "note": "Series B, May 2024, led by Lightspeed and Matrix.",
+              "tag": "company",
+              "src": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed recently",
+    "sub": "Latest news to Dec 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Suno raised over $400M at a $5.4B valuation in Jun 2026, more than double the $2.45B of Nov 2025, as ARR grew.",
+        "src": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Download caps now gate plans: Pro gets 20 a month, Premier 60 and Platinum 120, and free users get a limited allowance.",
+        "src": [
+          0,
+          4
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "After the Warner Music Group deal, Suno plans licensed models in 2026 and opt-in use of artists' voices and likenesses.",
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the plan they feed",
+    "groups": [
+      {
+        "name": "Creation tools",
+        "feeds": [
+          "Premier",
+          "Platinum"
+        ],
+        "how": "Tools for producers, kept behind higher plans.",
+        "items": [
+          {
+            "name": "Suno Studio",
+            "what": "Browser studio for editing and arranging songs. Included from Premier up.",
+            "earn": "Higher-tier subscription",
+            "mono": "St",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Music industry assets",
+        "feeds": [],
+        "how": "Deals with rights holders that shape what the paid plans can offer.",
+        "items": [
+          {
+            "name": "Songkick",
+            "what": "Live music discovery platform, bought from Warner Music Group in the Nov 2025 deal.",
+            "earn": "Not published",
+            "mono": "Sk",
+            "src": [
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "suno-studio",
+        "name": "Suno Studio",
+        "mono": "St",
+        "stage": "Growing",
+        "text": "A browser studio that moves Suno from prompt-to-song toward producer workflows. Premier and Platinum only.",
+        "why": "Revenue is not split out, so its pull on upgrades is unproven.",
+        "charges": "Premier or Platinum plan",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      },
+      {
+        "id": "licensed-models",
+        "name": "Licensed models and artist likeness",
+        "mono": "Li",
+        "stage": "Early",
+        "text": "New models trained on licensed music, with opt-in use of artists' voices, following the Warner Music Group deal.",
+        "why": "Planned for 2026 and not yet shown to move revenue.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From Suno's Series D post, press and third-party pricing guides to Dec 2026. Revenue and subscriber figures are company-stated and unaudited. Next refresh on new funding or ARR news.",
+  "sources": [
+    {
+      "title": "Artificial Studio, Suno pricing: plans, credits and download limits",
+      "url": "https://app.artificialstudio.ai/articles/suno-pricing"
+    },
+    {
+      "title": "Contrary Research, Suno business breakdown (2026)",
+      "url": "https://research.contrary.com/company/suno"
+    },
+    {
+      "title": "Suno, The Next Chapter for Suno: Series D (Jun 2026)",
+      "url": "https://suno.com/blog/series-d-announcement"
+    },
+    {
+      "title": "TechCrunch, Suno raises another $400M (Jun 3, 2026)",
+      "url": "https://techcrunch.com/2026/06/03/still-facing-copyright-lawsuits-ai-music-generator-suno-raises-another-400m/"
+    },
+    {
+      "title": "MusicTech, Warner Music Group and Suno partnership (Nov 2025)",
+      "url": "https://musictech.com/news/industry/suno-warner-music-group-partner-licensed-ai-music-revenue-opportunities/"
+    }
+  ]
+}

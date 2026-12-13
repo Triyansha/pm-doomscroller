@@ -1,0 +1,371 @@
+{
+  "slug": "doordash",
+  "name": "DoorDash",
+  "logo": "si:doordash",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "DoorDash runs a three-sided marketplace. Consumers order meals, groceries and retail goods from local merchants, and independent couriers called Dashers deliver them. It earns commissions, consumer fees, ads and DashPass subscriptions, about 13.4% of order value in 2025. For a PM, it shows how membership and ads can lift revenue while consumer fees fall.",
+  "how": "Takes a cut of each order from merchants, adds consumer fees and ads, and sells a membership to bring people back more often.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $13.7B",
+    "note": "DoorDash reports one segment. The only revenue split in the 10-K is by geography, so product lines like ads, Drive and DashPass have no reported share."
+  },
+  "rows": [
+    {
+      "id": "united-states",
+      "name": "United States",
+      "mono": "US",
+      "share": 84,
+      "text": "Restaurant, grocery and retail delivery plus DashPass in the US. $11.5B of FY2025 revenue.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Merchant commission, consumer fees, ads, DashPass"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "international",
+      "name": "International",
+      "mono": "Int",
+      "share": 16,
+      "text": "Wolt and Deliveroo, plus Canada and Australia. $2.3B of FY2025 revenue, up 71%.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Merchant commission, consumer fees, ads, memberships"
+        },
+        {
+          "k": "9M 2026",
+          "v": "Revenue $2.93B, more than doubled, after Deliveroo",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        10
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "What consumers pay",
+    "sub": "DashPass, US list prices",
+    "columns": [
+      "Plan",
+      "Price"
+    ],
+    "rows": [
+      [
+        "DashPass monthly",
+        "$9.99 a month"
+      ],
+      [
+        "DashPass annual",
+        "$96 a year (~$8 a month)"
+      ],
+      [
+        "DashPass student",
+        "$4.99 a month or $48 a year"
+      ],
+      [
+        "Delivery fee",
+        "Fixed, varies by merchant. $0 on eligible DashPass orders"
+      ]
+    ],
+    "note": "DashPass gives $0 delivery fees and reduced service fees on eligible orders. Prices exclude tax and may change.",
+    "src": [
+      7,
+      11,
+      8
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 29",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Marketplace GOV rose 36% to $33.9B and orders 28% to 993M. Excluding Deliveroo, GOV rose 23% and orders 17%.",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Revenue rose 34% to $4.6B, or 23% excluding Deliveroo, driven mainly by Marketplace GOV growth.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "GAAP net income was $466M, from $244M a year ago. Adjusted EBITDA was $1,060M, up 41%.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Net revenue margin slipped to 13.6% from 13.8%, mostly from Deliveroo. Lower consumer fees were offset by ads and fewer discounts.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "DoorDash agreed to buy Instacart, with holders choosing $65 a share in cash, stock or a mix.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "A new fee structure began rolling out in July 2026: a fixed delivery fee that varies by merchant.",
+        "src": [
+          8
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Marketplaces",
+        "feeds": [
+          "United States",
+          "International"
+        ],
+        "how": "Consumer apps where orders happen. Paid by merchant commissions and consumer fees.",
+        "items": [
+          {
+            "name": "DoorDash",
+            "what": "Restaurant, grocery and retail delivery in the US, Canada and Australia.",
+            "earn": "Commission and consumer fees",
+            "logo": "si:doordash",
+            "src": []
+          },
+          {
+            "name": "Wolt",
+            "what": "Delivery app in Europe and beyond, bought in May 2022.",
+            "earn": "Commission and consumer fees",
+            "mono": "W",
+            "src": [
+              10
+            ]
+          },
+          {
+            "name": "Deliveroo",
+            "what": "UK-based delivery app, bought for $3.7B in Oct 2025.",
+            "earn": "Commission and consumer fees",
+            "mono": "Dr",
+            "src": [
+              10
+            ]
+          },
+          {
+            "name": "Caviar",
+            "what": "Restaurant delivery brand.",
+            "earn": "Commission and consumer fees",
+            "mono": "Cv",
+            "src": []
+          },
+          {
+            "name": "DashMart",
+            "what": "DoorDash-run stores for grocery and convenience items.",
+            "earn": "Retail margin and fees",
+            "mono": "DM",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Membership",
+        "feeds": [
+          "United States",
+          "International"
+        ],
+        "how": "Subscriptions that cut fees per order and raise order frequency.",
+        "items": [
+          {
+            "name": "DashPass",
+            "what": "US and Canada membership, $9.99 a month.",
+            "earn": "Subscription",
+            "mono": "DP",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Wolt+ and Deliveroo Plus",
+            "what": "Equivalent memberships abroad. Over 35M members across all three at end of 2025.",
+            "earn": "Subscription",
+            "mono": "W+",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Merchant services",
+        "feeds": [
+          "United States",
+          "International"
+        ],
+        "how": "Tools sold to merchants beyond marketplace orders. Revenue is not split out.",
+        "items": [
+          {
+            "name": "Advertising",
+            "what": "Sponsored placements bought by merchants and brands.",
+            "earn": "Ads",
+            "mono": "Ad",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Drive",
+            "what": "Delivery of merchants' own orders using Dashers.",
+            "earn": "Per-delivery fee",
+            "mono": "Dv",
+            "src": []
+          },
+          {
+            "name": "Storefront",
+            "what": "Online ordering for merchants' own sites.",
+            "earn": "Fees",
+            "mono": "St",
+            "src": []
+          },
+          {
+            "name": "SevenRooms",
+            "what": "Reservation and guest software for restaurants.",
+            "earn": "Software subscription",
+            "mono": "7R",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "instacart",
+        "name": "Instacart",
+        "mono": "Ic",
+        "stage": "pending deal",
+        "text": "Agreed purchase of the grocery delivery specialist at up to $65 a share. Instacart keeps its brand and app.",
+        "why": "Not closed, needs regulators, and adds no reported revenue yet.",
+        "charges": "Commission, fees, ads",
+        "storyIds": [
+          "doordash-instacart-grocery"
+        ],
+        "src": [
+          5
+        ]
+      },
+      {
+        "id": "dot",
+        "name": "Dot delivery robot",
+        "mono": "Dot",
+        "stage": "early pilot",
+        "text": "DoorDash's own electric robot, about a tenth the size of a car, carrying up to 30 lb. Dashers load it for $5 a trip.",
+        "why": "Tiny volume, and it still needs human labour to load.",
+        "charges": "Delivery fee, planned",
+        "storyIds": [],
+        "src": [
+          6
+        ]
+      },
+      {
+        "id": "ai-agents",
+        "name": "Third-party AI agents",
+        "mono": "AI",
+        "stage": "early",
+        "text": "Ordering through outside AI agents. Management says they generate several hundred orders so far.",
+        "why": "A few hundred orders against 993M in Q3.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          12,
+          0
+        ]
+      }
+    ]
+  },
+  "asOf": "From DoorDash's FY2025 10-K, Q3 2026 results and 10-Q, and press. Shares are approx., from geographic revenue, and rounded. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "DoorDash Q3 2026 results, 8-K Ex. 99.1 (SEC, Oct 29, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000062/proddashex991-pressrelease.htm"
+    },
+    {
+      "title": "DoorDash Form 10-K, FY2025 (SEC, Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000013/dash-20251231.htm"
+    },
+    {
+      "title": "DoorDash Form 10-Q, Q3 2026 (SEC, Oct 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000070/dash-20260930.htm"
+    },
+    {
+      "title": "DoorDash 2025 annual report, revenue by geography (SEC, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000022/doordash-arsxannualreportt.pdf"
+    },
+    {
+      "title": "DoorDash proxy statement DEF 14A (SEC, Apr 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001792789/000179278926000018/dash-20260420.htm"
+    },
+    {
+      "title": "GuruFocus, DoorDash to acquire Instacart (Oct 2026)",
+      "url": "https://www.gurufocus.com/news/9151507/doordash-dash-to-acquire-instacart-in-landmark-merger-valued-at-up-to-65-per-share"
+    },
+    {
+      "title": "Yahoo Tech, DoorDash's delivery robot can drive itself (2026)",
+      "url": "https://tech.yahoo.com/transportation/articles/doordash-delivery-robot-drive-itself-173114581.html"
+    },
+    {
+      "title": "ShopBack, Is DashPass worth it in 2026",
+      "url": "https://www.shopback.com/blog/savings/dashpass-worth"
+    },
+    {
+      "title": "Splitty, How much does DoorDash cost: every 2026 fee",
+      "url": "https://splittyapp.com/learn/doordash-fees-explained/"
+    },
+    {
+      "title": "DoorDash Q4 2025 earnings release (Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000012/prodq4dashex991-pressrelea.htm"
+    },
+    {
+      "title": "FourWeekMBA, DoorDash financials (Dec 2026)",
+      "url": "https://fourweekmba.com/doordash-financials/"
+    },
+    {
+      "title": "Subbuddy, DashPass price history (Sep 2026)",
+      "url": "https://subbuddy.io/en/services/dashpass"
+    },
+    {
+      "title": "Yahoo Finance, DoorDash Q3 2026 earnings call transcript (Oct 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/doordash-dash-q3-2026-earnings-012759663.html"
+    }
+  ]
+}

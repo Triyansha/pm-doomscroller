@@ -1,0 +1,441 @@
+{
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "logo": "si:anthropic",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public since Nov 2026. Updated after Q3 2026 prospectus figures.",
+  "explainer": "Anthropic builds the Claude models and sells them two ways: by the token through its API and cloud marketplaces, and by the seat through Claude plans. Consumption is ~79% of revenue. Coding agents pull users from one into the other. For a PM, it is the clearest case of metering a frontier model.",
+  "how": "Charges per token for model access, charges a monthly fee for apps, and lets Claude Code move people from the second to the first.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of 9M 2026 revenue, $33.2B",
+    "note": "No 10-K yet, so this is the first nine months of 2026 from the S-1. Consumption includes metered use of Anthropic's own apps. There is no separate Claude Code line."
+  },
+  "rows": [
+    {
+      "id": "consumption",
+      "name": "Consumption",
+      "logo": "si:anthropic",
+      "share": 79,
+      "text": "Pay-per-token use of Claude: the API, the developer platform, and usage-billed enterprise work. ~44% came through AWS, Google Cloud and Microsoft marketplaces.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per million tokens. Fable 5.2: $8 input, $40 output"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Pricing cuts trimmed ~$600M of revenue vs Q2, offset by volume",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "anthropic-multi-agent-research",
+        "claude-code-harness",
+        "anthropic-spacex-compute-limits",
+        "fable-fallback-billing",
+        "anthropic-fable-52-pricing",
+        "agent-commerce"
+      ],
+      "src": [
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "name": "Subscriptions",
+      "mono": "Sb",
+      "share": 21,
+      "text": "Claude Free, Pro, Max, Team and Enterprise seats. Claude Code comes with every paid plan.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Pro $20 a month, Max $100 or $200, Team seats $25 to $125"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "anthropic-no-ads",
+        "claude-dispatch-interfaces"
+      ],
+      "src": [
+        0,
+        7
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$16.96B Q3 2026 revenue, ~$81B run rate",
+        "note": "Recognised revenue for the quarter and run rate at Oct 31, 2026.",
+        "tag": "filing",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "value": "~$1.10T at the IPO price",
+        "note": "Market value at $83 a share, derived from shares outstanding.",
+        "tag": "estimate",
+        "by": "sec-api.io",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Customer count. Customers above $100k gave 74% of trailing revenue.",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "from the S-1 and final prospectus",
+      "chart": {
+        "title": "Quarterly revenue",
+        "sub": "$M, recognised",
+        "label": "Quarterly revenue rose from $2.0B in Q4 2025 to $4.7B, $11.6B and $17.0B across the first three quarters of 2026.",
+        "points": [
+          {
+            "date": "2025-12",
+            "value": 2000,
+            "label": "$2.0B",
+            "tag": "filing",
+            "src": [
+              3
+            ]
+          },
+          {
+            "date": "2026-03",
+            "value": 4731,
+            "label": "$4.7B",
+            "tag": "filing",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-06",
+            "value": 11555,
+            "label": "$11.6B",
+            "tag": "filing",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 16956,
+            "label": "$17.0B",
+            "tag": "filing",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "IPO and private placement",
+          "stats": [
+            {
+              "value": "$83 a share",
+              "note": "IPO price on Nov 19, 2026, with 980M shares offered.",
+              "tag": "filing",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "$26.0B",
+              "note": "Concurrent private placement.",
+              "tag": "filing",
+              "src": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Who pays",
+          "sub": "concentration",
+          "stats": [
+            {
+              "value": "~25%",
+              "note": "Share of revenue from the top five customers. No single customer above 10%.",
+              "tag": "estimate",
+              "by": "9fin",
+              "src": [
+                8
+              ]
+            },
+            {
+              "value": "74%",
+              "note": "Share of trailing revenue from customers above $100k.",
+              "tag": "estimate",
+              "by": "sec-api.io",
+              "src": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, from the S-1 and final prospectus",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Revenue hit $16.96B, up ~47% from $11.56B in Q2 and ~12x a year earlier, as agent and coding usage grew.",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Run-rate revenue was ~$81B at Oct 31, up $10B from Sep 30.",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Operating income swung to a $567M loss from a $974M profit in Q2, and net loss was $23.3B, mostly non-cash changes in financing instruments.",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Fable 5.2 launched Nov 9 at $8/$40 per million tokens, down from $10/$50, with fast mode at $16/$80.",
+        "src": [
+          5,
+          6
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Anthropic listed on Nasdaq as ANT at $83 on Nov 19, with a $26.0B private placement alongside.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products and channels, by the line they feed",
+    "groups": [
+      {
+        "name": "Ways to buy tokens",
+        "feeds": [
+          "Consumption"
+        ],
+        "how": "Same models, sold direct or through clouds. Paid per token.",
+        "items": [
+          {
+            "name": "Claude API and platform",
+            "what": "Direct access for developers and companies.",
+            "earn": "Per token",
+            "logo": "si:anthropic",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Cloud marketplaces",
+            "what": "Claude sold through AWS, Google Cloud and Microsoft. ~44% of 9M 2026 revenue.",
+            "earn": "Per token, via the cloud",
+            "mono": "Cl",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Batch and fast mode",
+            "what": "Batch is half price. Fast mode costs double the standard rate for Fable 5.2.",
+            "earn": "Per token",
+            "mono": "Bt",
+            "src": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Model tiers",
+        "feeds": [
+          "Consumption",
+          "Subscriptions"
+        ],
+        "how": "Fable, Opus, Sonnet and Haiku. Bigger models cost more per token.",
+        "items": [
+          {
+            "name": "Fable",
+            "what": "Flagship model, with cyber and biology safeguards. Open to paid users and the API.",
+            "earn": "$8 / $40 per 1M tokens",
+            "mono": "Fa",
+            "src": [
+              5,
+              6
+            ]
+          },
+          {
+            "name": "Mythos",
+            "what": "Same model as Fable without those safeguards. Vetted organisations only.",
+            "earn": "$8 / $40 per 1M tokens",
+            "mono": "My",
+            "src": [
+              5,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Claude plans",
+        "feeds": [
+          "Subscriptions"
+        ],
+        "how": "Monthly fees that include Claude Code, with usage limits per window.",
+        "items": [
+          {
+            "name": "Pro",
+            "what": "Individuals. Includes Claude Code.",
+            "earn": "$20 a month, $17 annual",
+            "mono": "Pr",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Max",
+            "what": "Heavy individual use, at 5x and 20x Pro limits.",
+            "earn": "$100 or $200 a month",
+            "mono": "Mx",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Team",
+            "what": "Shared seats for teams, with admin controls.",
+            "earn": "$25 or $125 a seat a month",
+            "mono": "Tm",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Enterprise",
+            "what": "Company-wide seats, billed with usage at API rates.",
+            "earn": "$20 a seat plus usage",
+            "mono": "En",
+            "src": [
+              7
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Consumption",
+    "items": [
+      {
+        "id": "mythos",
+        "name": "Mythos",
+        "mono": "My",
+        "stage": "gated",
+        "text": "The unrestricted twin of Fable, open only to vetted cyber and life sciences groups.",
+        "why": "Priced like Fable but reaches few buyers, and no revenue is reported for it.",
+        "charges": "Per token, vetted access",
+        "storyIds": [
+          "anthropic-fable-mythos-tiered-access",
+          "llm-secure-source-code-loop",
+          "llm-security-harness-bottleneck"
+        ],
+        "src": [
+          5,
+          9
+        ]
+      },
+      {
+        "id": "claude-design-science",
+        "name": "Claude Design and Science",
+        "mono": "Ds",
+        "stage": "early",
+        "text": "Agent products built on Claude for design and research work, beside Claude Code.",
+        "why": "New surfaces with no reported revenue of their own.",
+        "charges": "Not published",
+        "storyIds": [
+          "claude-dwarf-planet-archives"
+        ],
+        "src": [
+          9
+        ]
+      }
+    ]
+  },
+  "asOf": "From Anthropic's S-1 and final prospectus as read by third-party analysts, plus pricing pages and press. Anthropic has no 10-K yet, so shares cover the first nine months of 2026 and are rounded. Next refresh after its first quarterly report.",
+  "sources": [
+    {
+      "title": "Sacra, Anthropic revenue, valuation & funding (2026)",
+      "url": "https://sacra.com/c/anthropic/"
+    },
+    {
+      "title": "sec-api.io, Anthropic (ANT) IPO at $83.00, SEC filing analysis (Nov 2026)",
+      "url": "https://sec-api.io/insights/anthropic-ant-ipo-83-00-a-share-81-3bn-offering-and-the-first-trading-hours-sec-filing-analysis"
+    },
+    {
+      "title": "sec-api.io, Anthropic S-1 and S-1/A filings analysis (Oct 2026)",
+      "url": "https://sec-api.io/insights/anthropic-ant-s-1-and-s-1-a-ipo-filings-analysis-q3-2026-revenue-17-0bn-and-895bn-compute-commitments"
+    },
+    {
+      "title": "Midgard Finance, Anthropic IPO prospectus in figures (Nov 2026)",
+      "url": "https://www.midgardfinance.com/research/anthropic/"
+    },
+    {
+      "title": "CMS Investments, Anthropic's S-1: the numbers that matter (2026)",
+      "url": "https://cmsinvestments.substack.com/p/anthropics-s-1-the-numbers-that-matter"
+    },
+    {
+      "title": "Anthropic, Claude Platform pricing docs",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "title": "VentureBeat, Anthropic releases Claude Fable 5.2 and Mythos 5.2 (Nov 2026)",
+      "url": "https://venturebeat.com/technology/anthropic-releases-claude-fable-5-2-and-mythos-5-2-pairing-new-record-high-benchmarks-with-20-api-cost-reduction"
+    },
+    {
+      "title": "Maxim, Claude Code pricing in 2026 (Dec 2026)",
+      "url": "https://www.getmaxim.ai/articles/claude-code-pricing/"
+    },
+    {
+      "title": "GetAIRefs, Claude stats October 2026: S-1 data",
+      "url": "https://getairefs.com/blog/claude-ai-statistics/"
+    },
+    {
+      "title": "Wikipedia, Anthropic",
+      "url": "https://en.wikipedia.org/wiki/Anthropic"
+    }
+  ]
+}

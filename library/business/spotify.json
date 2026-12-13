@@ -1,0 +1,307 @@
+{
+  "slug": "spotify",
+  "name": "Spotify",
+  "logo": "si:spotify",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Spotify streams music, podcasts and audiobooks to ~788M monthly users. Most listen free with ads. About 306M pay for Premium, which brings ~89% of revenue. For a PM, it is a clean freemium case: a free tier that feeds a subscription, with price tiers, bundles and self-serve ads layered on top.",
+  "how": "Charges a monthly subscription for ad-free listening and extras, and sells ads against everyone who stays on the free tier.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, €17.2B",
+    "note": "As first reported for FY2025. From Jan 2026 some revenue moved from Ad-Supported to Premium, so later splits differ."
+  },
+  "rows": [
+    {
+      "id": "premium",
+      "name": "Premium",
+      "logo": "si:spotify",
+      "share": 89,
+      "text": "Paid subscriptions for ad-free music, podcasts and audiobook hours. Individual, Duo, Family and Student plans.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly subscription, by plan"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "€4,487M, up 17%. ~90% of revenue",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ad-supported",
+      "name": "Ad-Supported",
+      "mono": "Ad",
+      "share": 11,
+      "text": "Ads sold against free-tier listening to music and podcasts, through direct sales and automated channels.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, by impression"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "€482M, up 10%. ~10% of revenue",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3,
+        0,
+        1
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 22",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Premium revenue rose 17% to €4,487M, ~90% of the total, from more subscribers (306M) and higher revenue per subscriber.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Ad-Supported revenue rose 10% to €482M. Automated channels added €91M as more music impressions sold on biddable offerings.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "US Premium went from $11.99 to $12.99 a month in Feb 2026, the third US rise in four years. Duo is $18.99 and Family $21.99.",
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Total revenue was €4,969M, up 16%. Operating income was €672M, a 13.5% margin, against 13.6% a year earlier.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "From Jan 2026, some revenue once reported as Ad-Supported moves to Premium, to match how the two co-CEOs now view the business.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Inside Premium",
+        "feeds": [
+          "Premium"
+        ],
+        "how": "Extra formats and features that give free users a reason to pay, or Premium users a reason to stay.",
+        "items": [
+          {
+            "name": "Audiobooks",
+            "what": "Audiobook listening hours included in Premium, with licensing costs paid by Spotify.",
+            "earn": "Bundled in Premium",
+            "mono": "Ab",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Video podcasts",
+            "what": "Video shows for Premium subscribers, paid for partly through the Spotify Partner Program.",
+            "earn": "Bundled in Premium",
+            "mono": "Vp",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Taste Profile",
+            "what": "Editable view of what Spotify thinks you like, for US Premium subscribers.",
+            "earn": "Retention",
+            "mono": "Tp",
+            "src": []
+          },
+          {
+            "name": "Family, Duo and Student plans",
+            "what": "Multi-person and discounted plans at different prices.",
+            "earn": "Monthly subscription",
+            "mono": "Pl",
+            "src": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ad products",
+        "feeds": [
+          "Ad-Supported"
+        ],
+        "how": "Ways brands buy listening time on the free tier.",
+        "items": [
+          {
+            "name": "Spotify Ad Exchange",
+            "what": "Programmatic market for audio ads.",
+            "earn": "Ads, by impression",
+            "mono": "Ax",
+            "src": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "Ads Manager",
+            "what": "Self-serve tool for buying campaigns.",
+            "earn": "Ads, self-serve",
+            "mono": "Am",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Direct and podcast ad sales",
+            "what": "Sold by Spotify's sales team. Pressured by lower fixed-CPM rates in FY2025.",
+            "earn": "Ads, by contract",
+            "mono": "Ds",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Creator payments",
+        "feeds": [
+          "Premium",
+          "Ad-Supported"
+        ],
+        "how": "Programs that pay podcasters, so they keep supplying shows.",
+        "items": [
+          {
+            "name": "Spotify Partner Program",
+            "what": "Pays video podcast creators from Premium and ad revenue.",
+            "earn": "Cost, not revenue",
+            "mono": "Pp",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Creator Memberships",
+            "what": "Paid fan subscriptions for podcasters.",
+            "earn": "Likely a cut of fees",
+            "mono": "Cm",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Premium",
+    "items": [
+      {
+        "id": "audiobooks",
+        "name": "Audiobooks in Premium",
+        "mono": "Ab",
+        "stage": "bundled",
+        "text": "Audiobook hours are included in Premium and rolling out to more markets. Spotify pays licensing costs.",
+        "why": "Adds cost to Premium with no separate revenue line to show it pays back.",
+        "charges": "Bundled in Premium",
+        "storyIds": [],
+        "src": [
+          1
+        ]
+      },
+      {
+        "id": "creator-memberships",
+        "name": "Creator Memberships",
+        "mono": "Cm",
+        "stage": "launched",
+        "text": "Paid fan subscriptions for podcasters, so creators earn directly on Spotify.",
+        "why": "New, and too small to show in either reported line.",
+        "charges": "Fan subscription, creator keeps most",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "partner-program",
+        "name": "Spotify Partner Program",
+        "mono": "Pp",
+        "stage": "scaling",
+        "text": "Pays video podcast creators. Its cost now appears in Premium cost of revenue.",
+        "why": "So far a cost. Payback from engagement and ads is not yet shown.",
+        "charges": "Pays creators",
+        "storyIds": [],
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "asOf": "From Spotify's FY2025 20-F and Q3 2026 update. Shares are approx., rounded, and use FY2025 as first reported. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Spotify Q3 2026 Update, Form 6-K Ex. 99.1 (Oct 22, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001639920/000114036126040435/ef20084028_ex99-1.htm"
+    },
+    {
+      "title": "Spotify Form 6-K, Q3 2026 interim financial statements (Oct 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001639920/000162828026066889/spot-20260930x6xk.htm"
+    },
+    {
+      "title": "Spotify Form 20-F FY2025 (filed Feb 10, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm"
+    },
+    {
+      "title": "FourWeekMBA, Spotify revenue 2026 (Oct 2026)",
+      "url": "https://fourweekmba.com/spotify-revenue/"
+    },
+    {
+      "title": "CNBC, Spotify hikes U.S. Premium subscription price (Jan 15, 2026)",
+      "url": "https://www.cnbc.com/2026/01/15/spotify-subscription-price-premium-us.html"
+    },
+    {
+      "title": "Variety, Spotify raising U.S. subscription prices (Jan 2026)",
+      "url": "https://variety.com/2026/digital/news/spotify-price-increase-us-subscription-plans-1236632136/"
+    },
+    {
+      "title": "Spotify Q4 2025 Update, Form 6-K Ex. 99.1 (Feb 10, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1639920/000114036126004482/ef20065075_ex99-1.htm"
+    },
+    {
+      "title": "Investing.com, Spotify Q3 2026 slides (Oct 2026)",
+      "url": "https://www.investing.com/news/company-news/spotify-q3-2026-slides-margins-expand-as-ad-revenue-accelerates-93CH-4966363"
+    }
+  ]
+}

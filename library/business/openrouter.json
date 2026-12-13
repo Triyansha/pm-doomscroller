@@ -1,0 +1,332 @@
+{
+  "slug": "openrouter",
+  "name": "OpenRouter",
+  "mono": "OR",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "fee on credit purchases, by plan",
+  "explainer": "OpenRouter is one API for 400+ AI models from 80+ providers. Developers and companies buy credits once and it routes each request to a provider. It passes through list prices and takes a fee on credit purchases. For a PM, it shows how a neutral marketplace prices when the goods are someone else's tokens.",
+  "how": "Resells model inference at provider list prices and charges a fee when customers buy credits, with higher fees for business plans and negotiated terms for enterprise.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "revenue not published",
+    "note": "Revenue is not published, so there is no revenue split. Inference itself is billed at provider list price."
+  },
+  "rows": [
+    {
+      "id": "credits",
+      "name": "Credit purchases (Standard and Business)",
+      "mono": "Cr",
+      "price": {
+        "amount": "5.5% Standard, 8% Business",
+        "unit": "of credits bought"
+      },
+      "text": "Customers buy credits, each request draws them down at provider list price. OpenRouter keeps a fee on the purchase.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Fee on credit top-ups"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "byok",
+      "name": "Bring your own key",
+      "mono": "Bk",
+      "price": {
+        "amount": "5%",
+        "unit": "of usage above $25,000 a month"
+      },
+      "text": "Customers use their own provider keys and route through OpenRouter. Some usage is free each month.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Fee above free allowance"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Negotiated",
+        "unit": "fee discounts, custom BYOK"
+      },
+      "text": "Negotiated contracts for large buyers, with custom limits and optional Private Endpoints.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "openrouter-stripe"
+      ],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "free",
+      "name": "Free tier",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "no platform fee"
+      },
+      "text": "25+ free models from 4 free providers. Brings in developers who later pay.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Plans and fees",
+    "sub": "fee charged on credit purchases",
+    "columns": [
+      "Plan",
+      "Platform fee",
+      "BYOK"
+    ],
+    "rows": [
+      [
+        "Free",
+        "None",
+        "n/a"
+      ],
+      [
+        "Standard",
+        "5.5% of credits bought",
+        "$25,000 a month free, then 5%"
+      ],
+      [
+        "Business",
+        "8% of credits bought",
+        "$25,000 a month free, then 5%"
+      ],
+      [
+        "Enterprise",
+        "Fee discounts available",
+        "Custom allowance"
+      ]
+    ],
+    "note": "OpenRouter does not mark up provider prices. The fee hits credit purchases, never individual requests. Private Endpoints are an Enterprise add-on.",
+    "src": [
+      0,
+      1
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue or ARR. Company discloses token volume, not revenue.",
+        "src": []
+      },
+      {
+        "value": "More than $7B",
+        "note": "Reported price of the Stripe deal. Neither company disclosed terms.",
+        "tag": "estimate",
+        "by": "Bloomberg, via Forrester",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "10M+ developers and companies",
+        "note": "Users the company cited at the Stripe announcement, Aug 2026.",
+        "tag": "company",
+        "by": "OpenRouter",
+        "src": [
+          5
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed recently",
+    "sub": "Aug to Dec 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Stripe agreed to buy OpenRouter on Aug 19, reportedly for more than $7B, less than three months after a round valuing it at ~$1.3B.",
+        "src": [
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "OpenRouter's Series B said weekly volume rose from 5 trillion to 25 trillion tokens in six months.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Pricing now lists 5.5% Standard and 8% Business fees on credit purchases, plus Enterprise discounts and a $25,000 BYOK allowance.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Stripe's Dec 8 blog said OpenRouter was acquired in November, and that agentic keys sent 79% of tokens.",
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "how the products earn, by pricing line",
+    "groups": [
+      {
+        "name": "Routing and marketplace",
+        "feeds": [
+          "Credit purchases"
+        ],
+        "how": "The core product: one API, many models, billed in credits.",
+        "items": [
+          {
+            "name": "Unified API",
+            "what": "One endpoint across 400+ models from 80+ providers.",
+            "earn": "Fee on credits",
+            "mono": "API",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Rankings",
+            "what": "Public weekly token usage by model and app. Works as marketing and research data.",
+            "earn": "Free, drives traffic",
+            "mono": "Rk",
+            "src": []
+          },
+          {
+            "name": "Stealth models",
+            "what": "Labs test unreleased models on OpenRouter before naming them.",
+            "earn": "Not published",
+            "mono": "St",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Enterprise tools",
+        "feeds": [
+          "Enterprise"
+        ],
+        "how": "Add-ons for large buyers.",
+        "items": [
+          {
+            "name": "Private Endpoints",
+            "what": "Dedicated routing for enterprise contracts.",
+            "earn": "Add-on",
+            "mono": "PE",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "BYOK",
+            "what": "Route through OpenRouter using your own provider keys.",
+            "earn": "5% above $25,000 a month",
+            "mono": "Bk",
+            "src": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "stripe-billing",
+        "name": "AI billing under Stripe",
+        "mono": "$",
+        "stage": "early",
+        "text": "Analysts link OpenRouter to Stripe's usage-billing push, alongside Metronome, bought in Jan 2026.",
+        "why": "No product has been announced that combines routing and billing yet.",
+        "charges": "Not published",
+        "storyIds": [
+          "openrouter-stripe"
+        ],
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From OpenRouter's pricing page, Series B and Stripe deal announcements, Forrester and Stripe's Dec 2026 blog. Revenue is not published. Deal price is reported, not confirmed.",
+  "sources": [
+    {
+      "title": "OpenRouter pricing page",
+      "url": "https://openrouter.ai/pricing"
+    },
+    {
+      "title": "Orb, How OpenRouter prices (2026)",
+      "url": "https://www.withorb.com/pricing-atlas/openrouter"
+    },
+    {
+      "title": "Forrester, Stripe is acquiring OpenRouter to control the AI consumption layer (Aug 2026)",
+      "url": "https://www.forrester.com/blogs/stripe-is-acquiring-openrouter-to-control-the-ai-consumption-layer/"
+    },
+    {
+      "title": "OpenRouter, Raises $113M Series B (May 2026)",
+      "url": "https://openrouter.ai/blog/announcements/series-b/"
+    },
+    {
+      "title": "Stripe blog, Analyzing quadrillions of tokens processed on OpenRouter (Dec 8, 2026)",
+      "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026"
+    },
+    {
+      "title": "OpenRouter, OpenRouter is joining Stripe (Aug 2026)",
+      "url": "https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/"
+    },
+    {
+      "title": "TechCrunch, OpenRouter more than doubles valuation to $1.3B (May 26, 2026)",
+      "url": "https://techcrunch.com/2026/05/26/openrouter-more-than-doubles-valuation-to-1-3b-in-a-year"
+    }
+  ]
+}

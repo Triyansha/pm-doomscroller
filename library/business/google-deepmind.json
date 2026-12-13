@@ -1,0 +1,336 @@
+{
+  "slug": "google-deepmind",
+  "name": "Google DeepMind",
+  "logo": "si:googlegemini",
+  "kind": "private",
+  "checked": "2026-12-13",
+  "sub": "no reported split; Alphabet Q3 2026 revenue $127.6B",
+  "explainer": "Google DeepMind builds the Gemini models for Alphabet. They earn through Gemini API tokens, Google AI subscriptions and Google Cloud, and lift Search and Workspace. DeepMind reports no revenue of its own. A PM should study how one model family is staged through price and access tiers.",
+  "how": "DeepMind builds the models; Alphabet sells them as API tokens, consumer plans and Cloud deals, and folds them into Search and Workspace.",
+  "mix": {
+    "title": "How the models earn",
+    "sub": "no DeepMind revenue line",
+    "note": "DeepMind has no revenue line. Model revenue sits inside Google Cloud and Google Services."
+  },
+  "rows": [
+    {
+      "id": "gemini-api",
+      "name": "Gemini API",
+      "logo": "si:googlegemini",
+      "price": {
+        "amount": "$4 in / $20 out",
+        "unit": "per 1M tokens, Gemini 4 Carbon"
+      },
+      "text": "Pay-per-token access to Gemini 4 models for developers and companies, in AI Studio and Vertex.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per token. Carbon and Argon $4/$20 from Dec 1; intro $2/$10 to Nov 30. Neon $3/$15"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "First-party API at ~32B tokens a minute, up 40% on the quarter",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "gemini-4-argon-phased-release",
+        "gemini-4-hydrogen-execution-tier",
+        "gemini-4-mergeability"
+      ],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "ai-plans",
+      "name": "Google AI plans",
+      "logo": "si:googlegemini",
+      "price": {
+        "amount": "$4.99 to $199.99",
+        "unit": "per month, US"
+      },
+      "text": "Consumer subscriptions that unlock bigger Gemini limits and the top models inside the Gemini app.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "AI Plus $4.99, AI Pro $19.99, AI Ultra $99.99 or $199.99 a month"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Gemini app reached 1B users",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "nano-banana-3-editing"
+      ],
+      "src": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "cloud-enterprise",
+      "name": "Gemini in Google Cloud",
+      "logo": "si:googlecloud",
+      "price": {
+        "amount": "Not published",
+        "unit": "inside Google Cloud revenue"
+      },
+      "text": "Gemini Enterprise, Vertex AI and AI infrastructure, including TPU systems, sold to companies.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, usage and infrastructure contracts"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Google Cloud revenue up 103% to $30.7B",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "search-workspace",
+      "name": "Search and Workspace",
+      "mono": "Sw",
+      "price": {
+        "amount": "Bundled",
+        "unit": "no separate model price"
+      },
+      "text": "Gemini inside Search, Android and Workspace. It earns through ads and existing plans, not a model fee.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads and Workspace plans"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Search & other up 12%, query growth highest in five years",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "DeepMind revenue. Costs sit in Alphabet-level activities.",
+        "src": []
+      },
+      {
+        "value": "Not published",
+        "note": "Valuation. DeepMind has no separate listing.",
+        "src": []
+      },
+      {
+        "value": "1B users",
+        "note": "Gemini app users, Q3 2026",
+        "tag": "company",
+        "by": "Alphabet",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 28",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Google Cloud revenue grew 103% to $30.7B, on AI infrastructure and AI solutions demand, with TPU systems sales a meaningful contributor.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "First-party model APIs now process ~32B tokens a minute, up 40% on the quarter and more than four times a year ago.",
+        "src": [
+          0,
+          4
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "The Gemini app reached 1B users, which Alphabet calls its fastest-growing product ever.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Gemini 4 Carbon and Argon API prices doubled to $4/$20 per 1M tokens on Dec 1, after an intro price of $2/$10.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Gemini 4 Neon is priced at $3/$15 per 1M tokens, between Carbon and the cheaper Flash models.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products that carry the models, by the line they feed",
+    "groups": [
+      {
+        "name": "Developer access",
+        "feeds": [
+          "Gemini API"
+        ],
+        "how": "Ways developers buy Gemini by the token.",
+        "items": [
+          {
+            "name": "Gemini 4 Carbon and Argon",
+            "what": "Top-tier models, with a 1M token context window.",
+            "earn": "$4/$20 per 1M tokens",
+            "mono": "C",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Gemini 4 Neon",
+            "what": "Mid-tier model for fast task completion.",
+            "earn": "$3/$15 per 1M tokens",
+            "mono": "N",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Gemini Flash models",
+            "what": "Cheaper models such as 3.8 Flash.",
+            "earn": "$0.75/$3.75 per 1M tokens",
+            "mono": "Fl",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Consumer plans",
+        "feeds": [
+          "Google AI plans"
+        ],
+        "how": "Tiers of the Gemini app with growing usage limits.",
+        "items": [
+          {
+            "name": "Google AI Plus",
+            "what": "Entry paid tier, 2x the free limit.",
+            "earn": "$4.99 a month",
+            "mono": "Pl",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Google AI Pro",
+            "what": "4x the free limit.",
+            "earn": "$19.99 a month",
+            "mono": "Pr",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Google AI Ultra",
+            "what": "Highest limits and the Ultra-only Carbon model.",
+            "earn": "$99.99 or $199.99 a month",
+            "mono": "Ul",
+            "src": [
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "genie-world-model",
+        "name": "Genie 4 world model",
+        "mono": "G4",
+        "stage": "early",
+        "text": "A world model from research, now offered to developers in the Gemini API.",
+        "why": "A research artifact with no reported revenue.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "alphafold-science",
+        "name": "AlphaFold and science models",
+        "mono": "Af",
+        "stage": "research",
+        "text": "Protein and biology models used by researchers to shortlist targets.",
+        "why": "Scientific impact, with no reported revenue line.",
+        "charges": "Not published",
+        "storyIds": [
+          "alphafold-kinome-trust"
+        ],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From Alphabet's Q3 2026 release, Gemini API pricing and plan pages as reported by third parties. DeepMind has no separate financials. Next refresh after Q4 results.",
+  "sources": [
+    {
+      "title": "Alphabet Q3 2026 results, 8-K exhibit 99.1 (Oct 28, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm"
+    },
+    {
+      "title": "Alphabet Q4 and FY2025 results, 8-K exhibit 99.1 (Feb 4, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm"
+    },
+    {
+      "title": "Morph, Gemini API pricing, December 2026",
+      "url": "https://www.morphllm.com/gemini-api-pricing"
+    },
+    {
+      "title": "AI Toolbox, Gemini pricing and plans 2026",
+      "url": "https://www.ai-toolbox.co/gemini-models/gemini-pricing-plans-2026"
+    },
+    {
+      "title": "Motley Fool, Alphabet Q3 2026 earnings call transcript (Oct 29, 2026)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/10/29/alphabet-googl-q3-2026-earnings-call-transcript/"
+    }
+  ]
+}

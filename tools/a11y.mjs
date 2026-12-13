@@ -3,7 +3,7 @@
 // Usage: node tools/a11y.mjs [--url http://localhost:4173/] [--sizes 390x844,360x640] [--json]
 // Exits 1 on any violation. Gates:
 //   axe        every slide of every story (WCAG 2.x A/AA rules: contrast, names, ARIA) and every sheet
-//   targets    every control is >= 44x44 CSS px (feed, bar and each sheet)
+//   targets    every control is >= 44x44 CSS px (feed, glass strip, tags, duckling, the menu and each sheet)
 //   focus      a visible focus ring, >= 3:1 against what it sits on, and not covered by other UI
 //   names      "n of N: heading" on every slide, off-screen slides aria-hidden (and inert), polite counter
 //   text       no slide text under 12px at 360x640 (compact height scrolls instead of shrinking)
@@ -94,7 +94,12 @@ for (const [W, H] of sizes) {
   const axeHere = W === sizes[0][0] && H === sizes[0][1]; // axe is the slow gate and size-independent: first size only (the sheets run it at the last)
   const { ctx, p } = await boot(W, H);
   const ids = await p.evaluate(() => [...document.querySelectorAll('.feed-item[data-id]')].map((e) => e.dataset.id));
-  await targets(p, size, 'bar', '.bar');
+  // the glass strip (D1), what sits under it, and the duckling: every control 44px or more
+  await targets(p, size, 'strip', '.strip');
+  await targets(p, size, 'under strip', '.under-strip');
+  const duck = await p.evaluate(() => { const r = document.querySelector('.fb-fab')?.getBoundingClientRect(); return r ? Math.min(r.width, r.height) : null; });
+  if (duck === null) add('names', size, 'feed: no feedback duckling');
+  else if (duck < MIN_TARGET - 0.5) add('target-size', size, `duckling ${duck}px`);
   for (const id of ids) {
     const si = ids.indexOf(id);
     await p.evaluate((si) => { const it = document.querySelectorAll('.feed-item[data-id]')[si]; document.querySelector('.feed').scrollTo({ top: it.offsetTop }); }, si);
@@ -184,12 +189,14 @@ const [DW, DH] = sizes[sizes.length - 1];
   const { ctx, p } = await boot(DW, DH);
   await p.evaluate(() => { document.querySelector('.feed').scrollTo({ top: 0 }); });
   const dialogs = [
-    { name: 'companies', open: (p) => p.click('button[aria-label="Companies and filters"]') },
-    { name: 'cost', open: async (p) => { await p.click('.bar-stat.xp'); await p.click('.cost-link:not(.testers-link)'); } }, // from inside Profile
-    { name: 'testers', open: async (p) => { await p.click('.bar-stat.xp'); await p.click('.testers-link'); } }, // owner only, from inside Profile
-    { name: 'profile', open: (p) => p.click('.bar-stat.xp') },
-    { name: 'submit', open: (p) => p.click('button[aria-label="Add an article or publication"]') },
-    { name: 'shortcuts', open: async (p) => { await p.focus('button[aria-label="Companies and filters"]'); await p.keyboard.press('?'); }, opener: 'button[aria-label="Companies and filters"]' },
+    // glass D1: the menu (top right of the strip) holds Companies, Add and the owner rows; the streak chip opens Profile
+    { name: 'menu', open: (p) => p.click('.strip-menu') },
+    { name: 'companies', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-row:has-text("Companies")'); } },
+    { name: 'cost', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-row:has-text("Spending this month")'); } },
+    { name: 'testers', open: async (p) => { await p.click('.strip-streak'); await p.click('.testers-link'); } }, // owner only, from inside Profile
+    { name: 'profile', open: (p) => p.click('.strip-streak') },
+    { name: 'submit', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-row.add'); } },
+    { name: 'shortcuts', open: async (p) => { await p.focus('.strip-menu'); await p.keyboard.press('?'); }, opener: '.strip-menu' },
     { name: 'reader', open: (p) => p.click('.feed-item[data-id] .slide:first-child button[aria-label="Read the full original"]') },
     { name: 'company page', open: (p) => p.click('.feed-item[data-id] .company-chip') },
     // the debate-ready self-check left the closing slide (owner, 2026-12-12); the final-round quiz replaced it
@@ -251,7 +258,8 @@ const [DW, DH] = sizes[sizes.length - 1];
 // unobscured focus ring on every control, with the rows, folds and money-map groups open.
 async function openBusinessPage(p, slug = 'Amazon') {
   await p.evaluate(() => { document.querySelector('.feed')?.scrollTo({ top: 0 }); });
-  await p.click('button[aria-label="Companies and filters"]');
+  await p.click('.strip-menu');
+  await p.click('.menu-row:has-text("Companies")');
   await p.click(`button[aria-label="About ${slug}: its posts and coverage"]`);
   await p.waitForSelector('.cpage .bm', { timeout: 5000 });
   await p.evaluate(() => document.querySelectorAll('.cpage .bm details').forEach((d) => (d.open = true)));

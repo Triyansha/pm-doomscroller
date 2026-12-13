@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseColor as parse, contrast, accentText } from './color.mjs';
+import { parseColor as parse, contrast, accentText, over } from './color.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const themes = JSON.parse(readFileSync(path.join(root, 'prototype/src/data/hallmark-themes.json'), 'utf8'));
@@ -82,6 +82,34 @@ check('chrome', '#111', parse('#111'), 'signal', c.signal, 4.5, 'text on solid s
 check('chrome', 'chrome', c.chrome, 'chrome-ink', c['chrome-ink'], 4.5, 'toast text');
 check('chrome', 'chrome-ink', c['chrome-ink'], 'chrome', c.chrome, 3, 'cost meter marker');
 
+// ---- glass chrome (D1): the strip, tags, menu and duckling over each story paper in use ----
+// The glass is light over a light paper and dark over a dark one, tinted with the paper's hue (Chrome.tsx tintOf).
+// Its tint is composited over the paper and over a blur of paper and ink (a heading under the strip), and its ink,
+// second ink, accent and flame are judged against both. Tokens mirror styles.css .band-light / .band-dark.
+const mixc = (a, b) => [0, 1, 2].map((i) => (a[i] + b[i]) / 2).concat(1);
+for (const slug of storyThemes()) {
+  const t = themes[slug];
+  if (!t) continue;
+  const paper = parse(t['--color-paper']), ink = parse(t['--color-ink']);
+  const pm = /oklch\(\s*([\d.]+)%?\s+([\d.]+)\s+([\d.]+)/.exec(t['--color-paper'] || ''), im = /oklch\(\s*([\d.]+)/.exec(t['--color-ink'] || '');
+  if (!paper || !ink || !pm || !im) continue;
+  const light = +pm[1] > +im[1];
+  const h = +pm[2] > 0.004 ? Math.round(+pm[3]) : light ? 88 : 260;
+  const band = light
+    ? { tint: `oklch(97% 0.01 ${h} / 0.72)`, ink: `oklch(20% 0.012 ${h})`, ink2: `oklch(34% 0.012 ${h})`, signal: c['signal-l'], on: c['on-signal-l'], flame: c['flame-l'] }
+    : { tint: `oklch(20% 0.014 ${h} / 0.76)`, ink: `oklch(97% 0.005 ${h})`, ink2: `oklch(84% 0.01 ${h})`, signal: c.signal, on: c['on-signal'], flame: c.flame };
+  const tint = parse(band.tint);
+  for (const [bn, under] of [['paper', paper], ['paper+ink blur', mixc(paper, ink)]]) {
+    const bg = over(tint, under);
+    const name = `glass-${light ? 'light' : 'dark'} on ${bn}`;
+    check(slug, 'g-ink', parse(band.ink), name, bg, 4.5, 'strip name, menu rows, tags');
+    check(slug, 'g-ink-2', parse(band.ink2), name, bg, 4.5, 'menu sub-lines and labels');
+    check(slug, 'g-signal', band.signal, name, bg, 3, 'lane dot, level meter, selected lane (a control)');
+    if (bn === 'paper') check(slug, 'g-flame', band.flame, name, bg, 3, 'streak flame (decorative beside the number; judged on the paper)');
+    check(slug, 'g-ink', parse(band.ink), name, bg, 3, 'focus ring inside the glass');
+  }
+  check(slug, 'g-on-signal', band.on, 'g-signal', band.signal, 4.5, 'selected lane text, Add icon');
+}
 if (argv.includes('--json')) console.log(JSON.stringify(fails));
 else {
   for (const f of fails) console.log(`${f.theme}  ${f.pair}  ${f.ratio}:1  (need ${f.need}:1)  ${f.use}`);

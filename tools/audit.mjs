@@ -1,5 +1,5 @@
 // Layout audit: visits every slide of every story at each phone size, in a normal pass and a 200%-text pass.
-// Also opens the Profile sheet (Time, This week, skills, badges) and the Cost sheet at each size and in the 200% pass
+// Also checks the glass strip, and opens the Profile page (Time, This week, skills, badges), the Cost sheet and the menu at each size and in the 200% pass
 // (not in --story mode: those are per-story audits for the worker).
 // Usage: node tools/audit.mjs [--url http://localhost:5180/] [--sizes 390x844,360x640] [--story id] [--json]
 // Exits 1 on any issue. At heights <= 760 a slide may scroll vertically (up to one more screenful); taller must fit. --json prints { storyId, slideIndex, kind, px }[] (kind: vertical|sideways|overlap).
@@ -113,29 +113,63 @@ for (const [W, H] of sizes) {
         if (!big) for (const o of r.offscreen) issues.push({ ...base, kind: 'overlap', px: 0, detail: 'offscreen ' + o });
       }
     }
-    // The two sheets that hold real data: Profile (Time block, weekly metrics, skill map, badges) and Cost.
+    // The glass strip (D1, plan 2026-12-12-glass-d1-midnight-volt.md): the whole name shows (never cut), nothing in the
+    // strip overlaps or leaves the screen, the story starts below the strip and its tags, and the duckling never
+    // covers a footer control.
     if (!only) {
-      // Cost opens from inside the Profile sheet (its top-bar button was removed 2026-12-09).
-      for (const [name, opener] of [['profile', ['.bar-stat.xp']], ['cost', ['.bar-stat.xp', '.cost-link:not(.testers-link)']]]) {
+      await p.evaluate(() => document.querySelector('.feed').scrollTo({ top: 0 }));
+      await p.waitForTimeout(300);
+      const r = await p.evaluate(() => {
+        const out = [];
+        const strip = document.querySelector('.strip'), sr = strip.getBoundingClientRect();
+        if (sr.left < -0.5 || sr.right > innerWidth + 0.5) out.push(`strip is ${Math.round(sr.left)}..${Math.round(sr.right)} on a ${innerWidth}px screen`);
+        const name = strip.querySelector('.strip-brand b');
+        if (!name || name.textContent !== 'PM Doomscroller' || name.scrollWidth > name.clientWidth + 0.5 || getComputedStyle(name).display === 'none') out.push('the app name is cut or hidden');
+        const parts = [...strip.querySelectorAll(':scope > button, :scope > .gtags-in')].map((e) => ({ e, r: e.getBoundingClientRect() }));
+        for (let i = 0; i < parts.length; i++) {
+          const a = parts[i].r;
+          if (a.right > sr.right + 0.5 || a.left < sr.left - 0.5) out.push(`${parts[i].e.className} pokes out of the strip`);
+          for (let j = i + 1; j < parts.length; j++) { const c = parts[j].r; if (a.left < c.right - 1 && c.left < a.right - 1) out.push(`${parts[i].e.className} overlaps ${parts[j].e.className}`); }
+        }
+        const under = document.querySelector('.under-strip');
+        const bottom = Math.max(sr.bottom, under && under.children.length ? under.getBoundingClientRect().bottom : 0);
+        const item = document.querySelector('.feed-item[data-id]');
+        const seg = item?.querySelector('.seg');
+        if (seg && seg.getBoundingClientRect().top < bottom - 0.5) out.push(`the story's progress bar (${Math.round(seg.getBoundingClientRect().top)}) is under the strip (${Math.round(bottom)})`);
+        const duck = document.querySelector('.fb-fab')?.getBoundingClientRect();
+        if (duck) for (const b of item?.querySelectorAll('.slide:first-child .slide-foot :is(button, time)') ?? []) { const c = b.getBoundingClientRect(); if (c.width && duck.left < c.right - 1 && c.left < duck.right - 1 && duck.top < c.bottom - 1 && c.top < duck.bottom - 1) out.push(`the duckling covers ${b.getAttribute('aria-label') || b.textContent}`); }
+        return out;
+      });
+      for (const d of r) issues.push({ storyId: 'strip', slideIndex: -1, size: `${W}x${H}${big ? '@200%' : ''}`, kind: 'overlap', px: 0, detail: d });
+    }
+    // The pages and the sheet that hold real data: Profile (Time block, weekly metrics, skill map, badges) as a page
+    // under the strip, Cost as a sheet, and the menu panel. Profile opens from the streak chip; Cost from inside it.
+    if (!only) {
+      for (const [name, opener, root, body, head] of [
+        ['profile', ['.strip-streak'], '.gpage', '.gpage-scroll', '.gpage .strip-back'],
+        ['cost', ['.strip-streak', '.cost-link:not(.testers-link)'], '.sheet', '.sheet-body', '.sheet-head'],
+        ['menu', ['.strip-menu'], '.menu', '.menu', '.menu-head .strip-menu'],
+      ]) {
+        await p.keyboard.press('Escape').catch(() => {});
         await p.evaluate(() => document.querySelector('.feed').scrollTo({ top: 0 }));
         for (const sel of opener) await p.click(sel);
-        await p.waitForSelector('.sheet .sheet-body');
+        await p.waitForSelector(`${root} ${body === root ? '' : body}`.trim());
         await p.waitForTimeout(500); // payloads arrive
-        if (big) await p.evaluate(() => { const els = [...document.querySelectorAll('.sheet *')]; const fs = els.map((e) => parseFloat(getComputedStyle(e).fontSize)); els.forEach((e, i) => e.style.setProperty('font-size', fs[i] * 2 + 'px', 'important')); });
+        if (big) await p.evaluate((root) => { const els = [...document.querySelectorAll(root + ' *')]; const fs = els.map((e) => parseFloat(getComputedStyle(e).fontSize)); els.forEach((e, i) => e.style.setProperty('font-size', fs[i] * 2 + 'px', 'important')); }, root);
         await p.waitForTimeout(250);
-        const r = await p.evaluate(() => {
-          const sheet = document.querySelector('.sheet'), body = sheet.querySelector('.sheet-body'), sr = sheet.getBoundingClientRect();
+        const r = await p.evaluate(([root, body, head]) => {
+          const sheet = document.querySelector(root), bd = body === root ? sheet : sheet.querySelector(body), sr = sheet.getBoundingClientRect();
           let worst = 0, who = '';
-          sheet.querySelectorAll('*').forEach((e) => { const b = e.getBoundingClientRect(); if (b.width && b.right - sr.right > worst && !e.closest('.sr-only')) { worst = b.right - sr.right; who = e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]; } });
-          const head = sheet.querySelector('.sheet-head').getBoundingClientRect();
-          return { sideways: body.scrollWidth - body.clientWidth, poke: Math.round(worst), who, headVisible: head.top >= -1 && head.bottom <= innerHeight + 1, reachable: body.scrollHeight <= body.clientHeight || getComputedStyle(body).overflowY === 'auto', chars: body.textContent.length };
-        });
+          sheet.querySelectorAll('*').forEach((e) => { const b = e.getBoundingClientRect(); if (b.width && b.right - Math.min(sr.right, innerWidth) > worst && !e.closest('.sr-only')) { worst = b.right - Math.min(sr.right, innerWidth); who = e.tagName.toLowerCase() + '.' + String(e.className?.baseVal ?? e.className).split(' ')[0]; } });
+          const h = document.querySelector(head)?.getBoundingClientRect();
+          return { sideways: bd.scrollWidth - bd.clientWidth, poke: Math.round(worst), who, headVisible: !!h && h.top >= -1 && h.bottom <= innerHeight + 1, reachable: bd.scrollHeight <= bd.clientHeight + 1 || ['auto', 'scroll'].includes(getComputedStyle(bd).overflowY), chars: bd.textContent.length };
+        }, [root, body, head]);
         const base = { storyId: `sheet:${name}`, slideIndex: -1, size: `${W}x${H}${big ? '@200%' : ''}` };
-        if (r.chars < 40) issues.push({ ...base, kind: 'overlap', px: 0, detail: `${name} sheet rendered no content` });
+        if (r.chars < 40) issues.push({ ...base, kind: 'overlap', px: 0, detail: `${name} rendered no content` });
         if (r.sideways > 1) issues.push({ ...base, kind: 'sideways', px: r.sideways });
         else if (r.poke > 1) issues.push({ ...base, kind: 'sideways', px: r.poke, detail: r.who });
-        if (!r.headVisible) issues.push({ ...base, kind: 'vertical', px: 0, detail: 'sheet title and Close are off screen' });
-        if (!r.reachable) issues.push({ ...base, kind: 'vertical', px: 0, detail: 'sheet body does not scroll' });
+        if (!r.headVisible) issues.push({ ...base, kind: 'vertical', px: 0, detail: 'title, Back or Close is off screen' });
+        if (!r.reachable) issues.push({ ...base, kind: 'vertical', px: 0, detail: 'body does not scroll' });
         await p.keyboard.press('Escape');
         await p.waitForTimeout(150);
       }
@@ -147,7 +181,9 @@ for (const [W, H] of sizes) {
       for (const name of ['Amazon', 'Exa']) {
         await p.keyboard.press('Escape').catch(() => {});
         await p.evaluate(() => document.querySelector('.feed')?.scrollTo({ top: 0 }));
-        await p.click('button[aria-label="Companies and filters"]');
+        // Companies is a page from the menu (glass D1); its i buttons open a company's page
+        await p.click('.strip-menu');
+        await p.click('.menu-row:has-text("Companies")');
         await p.click(`button[aria-label="About ${name}: its posts and coverage"]`);
         await p.waitForSelector('.cpage .bm');
         await p.waitForTimeout(300);

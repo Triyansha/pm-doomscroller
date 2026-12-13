@@ -1,0 +1,1236 @@
+<title>PM Doomscroller Liquid Glass</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&family=Six+Caps&family=Archivo+Narrow:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@200;600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Hallmark · v2.0.0 · genre: modern-minimal (a product tool) · shape: review sheet, three direction rows of phone screens · theme: brand (the app's chrome tokens, prototype/src/styles.css; story papers from src/data/hallmark-themes.json; the review sheet keeps round 3's Instrument Serif and Geist) · signature: the same glass bar shown over a light paper and a dark paper, with its contrast computed
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H and R, 27 phones is a lot of picture; each direction opens with a short where-everything-lives list so the phones read as evidence, not decoration */
+/* Hallmark · waive 47b · each frame holds a working mockup of one PM Doomscroller screen at 390 by 844 · the owner reviews glass chrome at phone size and asked to see every page, so the phone frame is the review surface */
+/* Hallmark · waive 24b · phone internals reuse the 6, 10 and 14px steps found in prototype/src/styles.css · each mockup must line up with the PM Doomscroller build the owner compares it against, so the app's own spacing wins inside the frames */
+/* Hallmark · note · the app's feedback duckling is an emoji today (prototype/src/components/Feedback.tsx); here it is drawn as an SVG chick, and the welcome steps use line icons */
+
+/* Layout: intro and the problem bar, then three direction rows (notes, then phones in a wrapping strip), then the glass system as specimens, then the recommendation and questions.
+   Page tokens follow the viewer's theme, dark first like the app. Everything inside a phone uses fixed app tokens. */
+:root {
+  --bg: oklch(13% 0.008 260);
+  --panel: oklch(17% 0.01 260);
+  --fg: oklch(95% 0.005 260);
+  --muted: oklch(72% 0.01 260);
+  --rule: oklch(30% 0.012 260);
+  --mark: oklch(80% 0.16 75);
+  --frame: oklch(7% 0.004 260);
+  --shadow: oklch(5% 0.005 260 / 0.55);
+  --pass: oklch(76% 0.15 155);
+  --fail: oklch(70% 0.17 25);
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+
+  /* app chrome, verbatim from prototype/src/styles.css */
+  --c-chrome: oklch(15% 0.01 260);
+  --c-chrome-2: oklch(21% 0.012 260);
+  --c-ink: oklch(95% 0.005 260);
+  --c-muted: oklch(70% 0.01 260);
+  --c-rule: oklch(30% 0.012 260);
+  --c-signal: oklch(80% 0.16 75);
+  --c-on-signal: oklch(18% 0.01 260);
+  --c-ok: oklch(76% 0.15 155);
+  --c-card: oklch(19% 0.011 260);
+  --c-tile: oklch(26% 0.012 260);
+  --c-track: oklch(95% 0.005 260 / 0.08);
+  --c-scrim: oklch(8% 0.01 260 / 0.42);
+  --c-island: oklch(9% 0.006 260);
+  --mk-bg: oklch(19% 0.008 270);
+  --mk-line: oklch(64% 0.015 265);
+  --mk-dot: oklch(96% 0.004 265);
+
+  /* glass material (one recipe; the band sets tint and ink) */
+  --g-blur: 22px;
+  --g-sat: 180%;
+  --g-white: oklch(100% 0 0);
+  --g-rim-hi: oklch(100% 0 0 / 0.75);
+  --g-rim-lo: oklch(100% 0 0 / 0.12);
+  --g-sheen: oklch(100% 0 0 / 0.16);
+
+  /* radius ladder, concentric with a 54px device corner */
+  --r-device: 54px; --r-bar: 30px; --r-sheet: 34px; --r-card: 22px; --r-tile: 14px; --r-ctl: 999px;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-glass: cubic-bezier(0.3, 1.2, 0.4, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-morph: 380ms;
+  --z: 0.9;
+  --duck-body: oklch(86% 0.16 92); --duck-beak: oklch(72% 0.17 55); --duck-eye: oklch(20% 0.01 260); --duck-shell: oklch(96% 0.01 85); --duck-crack: oklch(58% 0.03 80);
+  /* story papers and glass highlights, lifted from the theme and band blocks */
+  --broadside--paper: oklch(92% 0.028 88);
+  --broadside--paper-2: oklch(88.5% 0.032 88);
+  --broadside--ink: oklch(18% 0.01 50);
+  --broadside--ink-2: oklch(30% 0.012 50);
+  --broadside--muted-s: oklch(43% 0.02 62);
+  --broadside--rule-s: oklch(75% 0.028 82);
+  --broadside--accent: oklch(53% 0.19 33);
+  --broadside--accent-fg: oklch(47% 0.19 33);
+  --broadside--accent-ink: oklch(95.5% 0.018 88);
+  --darkroom--paper: oklch(12.5% 0.008 55);
+  --darkroom--paper-2: oklch(16% 0.009 55);
+  --darkroom--ink: oklch(92% 0.012 78);
+  --darkroom--ink-2: oklch(80% 0.012 75);
+  --darkroom--muted-s: oklch(64% 0.012 65);
+  --darkroom--rule-s: oklch(29% 0.01 55);
+  --darkroom--accent: oklch(73% 0.15 58);
+  --darkroom--accent-fg: oklch(73% 0.15 58);
+  --darkroom--accent-ink: oklch(12.5% 0.008 55);
+  --lumen--paper: oklch(12.5% 0.027 290);
+  --lumen--paper-2: oklch(16% 0.03 290);
+  --lumen--ink: oklch(96% 0.01 300);
+  --lumen--ink-2: oklch(85% 0.017 298);
+  --lumen--muted-s: oklch(69% 0.026 295);
+  --lumen--rule-s: oklch(27% 0.034 290);
+  --lumen--accent: oklch(80% 0.15 62);
+  --lumen--accent-fg: oklch(80% 0.15 62);
+  --lumen--accent-ink: oklch(14% 0.028 290);
+  --almanac--paper: oklch(90% 0.04 120);
+  --light-g-sel: oklch(100% 0 0 / 0.78);
+  --light-g-rim-hi: oklch(100% 0 0 / 0.9);
+  --light-g-rim-lo: oklch(100% 0 0 / 0.3);
+  --dark-g-press: oklch(100% 0 0 / 0.1);
+  --dark-g-sel: oklch(100% 0 0 / 0.14);
+  --dark-g-rim-hi: oklch(100% 0 0 / 0.34);
+  --dark-g-rim-lo: oklch(100% 0 0 / 0.07);
+  --streak-on-light: oklch(58% 0.16 60);
+  --signal-on-light: oklch(48% 0.14 60);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: oklch(97% 0.005 260); --panel: oklch(99% 0.004 260); --fg: oklch(20% 0.012 260);
+    --muted: oklch(44% 0.014 260); --rule: oklch(87% 0.008 260); --mark: oklch(52% 0.13 65);
+    --frame: oklch(22% 0.01 260); --shadow: oklch(30% 0.01 260 / 0.25); --pass: oklch(45% 0.13 155); --fail: oklch(50% 0.18 25); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: oklch(97% 0.005 260); --panel: oklch(99% 0.004 260); --fg: oklch(20% 0.012 260);
+  --muted: oklch(44% 0.014 260); --rule: oklch(87% 0.008 260); --mark: oklch(52% 0.13 65);
+  --frame: oklch(22% 0.01 260); --shadow: oklch(30% 0.01 260 / 0.25); --pass: oklch(45% 0.13 155); --fail: oklch(50% 0.18 25); color-scheme: light;
+}
+
+/* story papers (src/data/hallmark-themes.json), mapped as the app's theme.ts does */
+.th-broadside { --h: 88; --paper: var(--broadside--paper); --paper-2: var(--broadside--paper-2); --ink: var(--broadside--ink); --ink-2: var(--broadside--ink-2); --muted-s: var(--broadside--muted-s); --rule-s: var(--broadside--rule-s); --accent: var(--broadside--accent); --accent-fg: var(--broadside--accent-fg); --accent-ink: var(--broadside--accent-ink); --font-display: "Six Caps", Impact, sans-serif; --font-body: "Archivo Narrow", "Arial Narrow", sans-serif; --dw: 400; --track: 0; }
+.th-darkroom { --h: 55; --paper: var(--darkroom--paper); --paper-2: var(--darkroom--paper-2); --ink: var(--darkroom--ink); --ink-2: var(--darkroom--ink-2); --muted-s: var(--darkroom--muted-s); --rule-s: var(--darkroom--rule-s); --accent: var(--darkroom--accent); --accent-fg: var(--darkroom--accent-fg); --accent-ink: var(--darkroom--accent-ink); --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; --font-body: "Barlow", ui-sans-serif, sans-serif; --dw: 200; --track: -0.01em; }
+.th-lumen { --h: 290; --paper: var(--lumen--paper); --paper-2: var(--lumen--paper-2); --ink: var(--lumen--ink); --ink-2: var(--lumen--ink-2); --muted-s: var(--lumen--muted-s); --rule-s: var(--lumen--rule-s); --accent: var(--lumen--accent); --accent-fg: var(--lumen--accent-fg); --accent-ink: var(--lumen--accent-ink); --font-display: "Instrument Serif", Georgia, serif; --font-body: "Geist", ui-sans-serif, sans-serif; --dw: 400; --track: 0; }
+.th-almanac { --paper: var(--almanac--paper); }
+.th-chrome { --h: 260; --paper: var(--c-chrome); --ink: var(--c-ink); --muted-s: var(--c-muted); --rule-s: var(--c-rule); }
+
+/* glass bands: tint and ink follow the paper under the chrome */
+.band-light { --g-tint: oklch(97% 0.01 var(--hb) / 0.72); --g-thick: oklch(97% 0.01 var(--hb) / 0.86); --g-ink: oklch(20% 0.012 var(--hb)); --g-ink-2: oklch(34% 0.012 var(--hb)); --g-solid: oklch(95% 0.01 var(--hb)); --g-press: oklch(20% 0.012 var(--hb) / 0.08); --g-sel: var(--light-g-sel); --g-sel-ink: oklch(20% 0.012 var(--hb)); --g-shadow: 0 12px 32px -14px oklch(25% 0.03 var(--hb) / 0.45), 0 1px 3px oklch(25% 0.03 var(--hb) / 0.16); --g-rim-hi: var(--light-g-rim-hi); --g-rim-lo: var(--light-g-rim-lo); --hb: 88; }
+.band-dark { --g-tint: oklch(20% 0.014 var(--hb) / 0.76); --g-thick: oklch(20% 0.014 var(--hb) / 0.86); --g-ink: oklch(97% 0.005 var(--hb)); --g-ink-2: oklch(84% 0.01 var(--hb)); --g-solid: oklch(21% 0.014 var(--hb)); --g-press: var(--dark-g-press); --g-sel: var(--dark-g-sel); --g-sel-ink: oklch(97% 0.005 var(--hb)); --g-shadow: 0 14px 36px -14px oklch(4% 0.01 var(--hb) / 0.8), 0 1px 3px oklch(4% 0.01 var(--hb) / 0.5); --g-rim-hi: var(--dark-g-rim-hi); --g-rim-lo: var(--dark-g-rim-lo); --hb: 260; }
+
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; font-synthesis: none; }
+i, em { font-style: normal; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; overflow-wrap: break-word; min-width: 0; font-weight: inherit; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; border-radius: 6px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: var(--space-xl) var(--space-3xl); padding-left: max(var(--space-md), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-md), env(safe-area-inset-right, 0px)); display: grid; gap: var(--space-3xl); }
+
+/* ---------- intro ---------- */
+.intro { display: grid; gap: var(--space-lg); max-width: 760px; }
+.intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 76px); line-height: 1; letter-spacing: -0.01em; }
+.lede { color: var(--muted); font-size: 18px; max-width: 60ch; }
+.problem { display: grid; gap: var(--space-xs); max-width: 390px; }
+.problem small { color: var(--muted); font-size: 14px; }
+.nowbar { display: flex; align-items: center; gap: var(--space-2xs); height: 52px; padding: 0 10px; background: var(--c-chrome); color: var(--c-ink); border: 1px solid var(--c-rule); border-radius: 14px; }
+.nb-i { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+.nb-name { font-weight: 600; font-size: 14px; }
+.nb-stat { display: inline-flex; align-items: center; gap: var(--space-2xs); height: 32px; padding: 0 10px; border: 1px solid var(--c-rule); border-radius: 999px; font-size: 13px; }
+.nb-stat .ic, .streak .ic { color: var(--c-signal); }
+.jump { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px; transition: background-color var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease); }
+.jump a:hover { border-color: var(--mark); }
+.jump a:active { background: var(--panel); }
+.switch { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; font-size: 15px; cursor: pointer; width: fit-content; }
+.switch input { appearance: none; width: 44px; height: 26px; border-radius: 999px; background: var(--rule); position: relative; margin: 0; cursor: pointer; transition: background-color var(--dur-short) var(--ease); }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--fg); transition: transform var(--dur-short) var(--ease); }
+.switch input:checked { background: var(--mark); }
+.switch input:checked::after { transform: translateX(18px); background: var(--bg); }
+.switch input:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
+.switch small { color: var(--muted); font-size: 14px; }
+
+/* ---------- direction rows ---------- */
+.dir { display: grid; gap: var(--space-xl); }
+.dir-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-lg) var(--space-2xl); align-items: start; border-top: 1px solid var(--rule); padding-top: var(--space-xl); }
+@media (max-width: 880px) { .dir-head { grid-template-columns: minmax(0, 1fr); } }
+.dir-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5vw, 56px); line-height: 1.02; }
+
+.dir-head .lede { margin-top: var(--space-sm); font-size: 17px; }
+.dir-head dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--space-md) var(--space-lg); }
+.dir-head dl div { display: grid; gap: 2px; border-top: 1px solid var(--rule); padding-top: var(--space-xs); align-content: start; }
+.dir-head dt { font-size: 14px; font-weight: 600; }
+.dir-head dd { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.45; }
+.dir-head .cost { grid-column: 1 / -1; }
+.dir-head .cost dd { color: var(--fg); }
+.shots { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xl) var(--space-lg); }
+.shot { margin: 0; display: grid; gap: var(--space-sm); width: calc(402px * var(--z)); }
+.shot figcaption { display: grid; gap: 2px; font-size: 14px; line-height: 1.4; }
+.shot figcaption b { font-weight: 600; font-size: 15px; }
+.shot figcaption span { color: var(--muted); }
+@media (max-width: 1300px) { :root { --z: 0.86; } }
+@media (max-width: 440px) { :root { --z: 0.84; } }
+@media (max-width: 370px) { :root { --z: 0.76; } }
+
+/* ============ the phone ============ */
+.phone { zoom: var(--z); width: 402px; padding: 6px; border-radius: calc(var(--r-device) + 6px); background: var(--frame); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -30px var(--shadow); }
+.screen { position: relative; width: 390px; height: 844px; border-radius: var(--r-device); overflow: hidden; isolation: isolate; font-family: var(--ui); background: var(--c-chrome); color: var(--c-ink); }
+.status { position: absolute; z-index: 40; inset: 0 0 auto; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 var(--space-xl); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--status, var(--g-ink)); pointer-events: none; }
+.island { position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; border-radius: 999px; background: var(--c-island); }
+.batt { width: 26px; height: 12px; border-radius: 4px; border: 1.5px solid currentColor; position: relative; }
+.batt::after { content: ""; position: absolute; inset: 1.5px 6px 1.5px 1.5px; border-radius: 2px; background: currentColor; }
+.home-ind { position: absolute; z-index: 40; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 999px; background: var(--g-ink); opacity: 0.9; }
+.gap { flex: 1; }
+.ic { flex: none; display: block; }
+.mark .mk-bg { fill: var(--mk-bg); } .mark .mk-line { stroke: var(--mk-line); stroke-width: 1.8; stroke-linecap: round; } .mark .mk-dot { fill: var(--mk-dot); } .mark .mk-core { fill: var(--c-signal); }
+.mark { flex: none; display: block; border-radius: 6px; }
+.duck-face { display: block; flex: none; }
+.dk-body { fill: var(--duck-body); stroke: var(--duck-beak); stroke-width: 1; } .dk-beak { fill: var(--duck-beak); } .dk-eye { fill: var(--duck-eye); } .dk-shell { fill: var(--duck-shell); stroke: var(--duck-crack); stroke-width: 1; } .dk-crack { fill: none; stroke: var(--duck-crack); stroke-width: 1.4; stroke-linejoin: round; }
+.ring { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(var(--c-signal) calc(var(--p) * 360deg), var(--g-press) 0); flex: none; }
+.streak { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.streak .ic { color: var(--c-signal); }
+.band-light .streak .ic, .band-light .ps-i.fl { color: var(--streak-on-light); }
+
+/* ---------- the story card (solid, never glass) ---------- */
+.story { position: absolute; inset: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); display: flex; flex-direction: column; padding: var(--top, 108px) 0 var(--bot, 104px); }
+.echo { position: absolute; z-index: 0; right: -30px; bottom: 60px; width: 230px; height: 230px; opacity: 0.55; }
+.echo path { fill: none; stroke: var(--rule-s); stroke-width: 1.4; }
+.echo circle { fill: var(--rule-s); }
+.echo .echo-core { fill: var(--accent); opacity: 0.85; }
+.story > :not(.echo) { position: relative; z-index: 1; }
+.segs { display: flex; gap: 3px; padding: 0 14px; }
+.segs span { flex: 1; height: 3px; border-radius: 2px; background: color-mix(in oklch, var(--ink) 16%, transparent); }
+.segs .done { background: color-mix(in oklch, var(--ink) 45%, transparent); }
+.segs .cur { background: var(--accent); }
+.stop { display: flex; align-items: center; gap: 6px; padding: var(--space-sm) 14px 0; font-family: var(--ui); }
+.cchip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 var(--space-sm) 0 var(--space-2xs); border-radius: 999px; background: var(--paper-2); border: 1px solid var(--rule-s); font-size: 13px; font-weight: 500; }
+.mono { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: color-mix(in oklch, currentColor 14%, transparent); font-family: var(--ui); font-weight: 700; font-size: 10.5px; flex: none; }
+.mono.lg { width: 40px; height: 40px; border-radius: 12px; font-size: 14px; }
+.mono.xl { width: 52px; height: 52px; border-radius: 16px; font-size: 20px; }
+.kind { font-size: 12.5px; color: var(--muted-s); }
+.sbody { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: var(--space-xs) 22px; min-height: 0; }
+.sbody-top { justify-content: flex-start; padding-top: 30px; }
+.cue { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; color: var(--accent-fg); background: color-mix(in oklch, var(--accent) 10%, transparent); border: 1.5px solid var(--accent-fg); }
+.hook { position: relative; margin: 14px 0 6px; padding-bottom: var(--space-sm); font-family: var(--font-display); font-weight: var(--dw); font-size: 22px; line-height: 1.15; }
+.th-broadside .hook { font-family: var(--font-body); font-weight: 600; font-size: 20px; }
+.hook svg { position: absolute; left: 0; bottom: 0; width: 70%; height: 12px; overflow: visible; }
+.hook path { fill: none; stroke: var(--accent-fg); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sh { font-family: var(--font-display); font-weight: var(--dw); letter-spacing: var(--track); font-size: 34px; line-height: 1.05; margin: 6px 0 10px; }
+.sh-first { font-size: 46px; }
+.th-broadside .sh-first { font-size: 76px; line-height: 0.92; text-transform: none; }
+.th-darkroom .sh-first { font-size: 52px; line-height: 0.95; }
+.th-lumen .sh { text-transform: lowercase; font-size: 38px; }
+.sp { font-size: 17px; line-height: 1.48; color: var(--ink-2); }
+.th-broadside .sp { font-size: 18px; color: var(--ink); }
+.big { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) 10px; font-family: var(--font-display); color: var(--accent-fg); }
+.big span { font-size: 104px; line-height: 0.85; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.big small { font-family: var(--font-body); font-size: 14px; color: var(--muted-s); max-width: 15ch; line-height: 1.3; }
+.callq { font-size: 17px; line-height: 1.4; font-weight: 600; margin: 0 0 var(--space-sm); }
+.opts { display: grid; gap: var(--space-xs); }
+.opt { display: flex; gap: var(--space-xs); align-items: flex-start; min-height: 46px; padding: var(--space-sm) 14px; border-radius: var(--r-tile); border: 1px solid var(--rule-s); background: var(--paper-2); font-size: 15px; line-height: 1.35; }
+.opt.right { border-color: var(--c-ok); box-shadow: inset 0 0 0 1px var(--c-ok); }
+.opt.right .ic { color: var(--c-ok); margin-top: 1px; }
+.opt.dim { opacity: 0.5; }
+.why { margin-top: var(--space-sm); padding-left: var(--space-sm); border-left: 3px solid var(--accent); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.sfoot { display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0 14px; padding-top: var(--space-2xs); border-top: 1px solid var(--rule-s); font-family: var(--ui); font-size: 12.5px; color: var(--muted-s); }
+.pub { font-weight: 600; color: var(--ink-2); }
+.mpill { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 var(--space-sm); border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 600; }
+.fic { width: 36px; height: 36px; display: grid; place-items: center; color: var(--ink-2); }
+
+/* ---------- glass ---------- */
+.glass { position: absolute; z-index: 20; color: var(--g-ink); background: var(--g-tint); -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)); backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)); box-shadow: var(--g-shadow); isolation: isolate; }
+.glass.thick { background: var(--g-thick); }
+.glass::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1px; background: linear-gradient(160deg, var(--g-rim-hi), var(--g-rim-lo) 32%, transparent 58%, var(--g-rim-lo) 84%, var(--g-rim-hi)); -webkit-mask: linear-gradient(var(--g-white) 0 0) content-box, linear-gradient(var(--g-white) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--g-white) 0 0) content-box exclude, linear-gradient(var(--g-white) 0 0); pointer-events: none; }
+.glass::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(120% 90% at 18% 0%, var(--g-sheen), transparent 55%); pointer-events: none; }
+.gfield.glass, .b-top .glass { position: relative; }
+.gbtn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.gbtn.in { background: var(--g-press); }
+.gbtn.sm { width: 36px; height: 36px; background: var(--g-press); }
+.gchip { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 10px 0 11px; border-radius: 999px; background: var(--g-press); font-size: 13.5px; font-weight: 500; }
+.gchip.set { background: var(--g-sel); box-shadow: inset 0 0 0 1px var(--g-rim-lo); }
+.gpill { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 var(--space-md); border-radius: 999px; background: var(--g-press); font-size: 14px; font-weight: 500; }
+.solid-btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--c-signal); color: var(--c-on-signal); font-weight: 600; font-size: 15px; flex: none; }
+.solid-btn.wide { width: 100%; height: 52px; font-size: 16px; }
+.tab { display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 44px; min-height: 44px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+.tab small { font-size: 12px; }
+.tab.on { background: var(--g-sel); color: var(--g-sel-ink); }
+.dim .story::after { content: ""; position: absolute; inset: 0; z-index: 5; background: var(--c-scrim); }
+
+/* sheets */
+.gsheet { left: 8px; right: 8px; bottom: 8px; border-radius: var(--r-sheet); padding: 6px 0 22px; max-height: 560px; display: flex; flex-direction: column; }
+.gsheet.tall { top: 120px; max-height: none; }
+.gsheet.short { max-height: 380px; }
+.gsheet.dock-gap { bottom: 96px; }
+.gsheet.dock-gap.tall { top: 70px; }
+.grab { width: 38px; height: 5px; border-radius: 999px; background: var(--g-ink); opacity: 0.3; margin: 2px auto var(--space-2xs); flex: none; }
+.gs-head { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-2xs) var(--space-sm) var(--space-xs) 20px; }
+.gs-head b { flex: 1; font-size: 18px; font-weight: 600; }
+.gs-body { padding: 0 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); align-content: start; overflow: hidden; }
+.lede-s { font-size: 14.5px; line-height: 1.45; color: var(--g-ink-2, var(--c-muted)); }
+.sh3 { font-size: 14px; font-weight: 600; margin-top: var(--space-2xs); }
+.segc { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--g-press); }
+.segc span { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+.segc .on { background: var(--g-sel); box-shadow: 0 1px 4px var(--g-press); }
+.field { display: flex; align-items: center; gap: var(--space-xs); min-height: 52px; padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) 14px; border-radius: 999px; background: var(--c-card); color: var(--c-ink); }
+.band-light .field, .band-light .ta { background: var(--g-white); color: var(--g-ink); }
+.field .ph { flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ta { min-height: 120px; padding: var(--space-sm) 14px; border-radius: 18px; background: var(--c-card); color: var(--c-ink); font-size: 16px; line-height: 1.45; box-shadow: inset 0 0 0 1.5px var(--c-signal); }
+.caret { display: inline-block; width: 2px; height: 18px; margin-left: 2px; vertical-align: -3px; background: var(--c-signal); }
+.row-end { display: flex; justify-content: flex-end; }
+.srows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.srows li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xs); border-radius: var(--r-tile); font-size: 14px; line-height: 1.3; background: var(--c-card); color: var(--c-ink); }
+.band-light .card-rows li { background: var(--g-white); color: var(--g-ink); }
+.srows small { display: block; font-size: 12.5px; color: var(--c-muted); margin-top: 2px; }
+.band-light .card-rows small { color: var(--g-ink-2); }
+.sw { width: 36px; height: 36px; border-radius: 10px; background: var(--paper); flex: none; box-shadow: inset 0 0 0 1px var(--c-track); }
+.pstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+.pstats > div { display: grid; justify-items: start; gap: 2px; padding: var(--space-sm); border-radius: var(--r-tile); background: var(--c-card); color: var(--c-ink); }
+.band-light .pstats > div { background: var(--g-white); color: var(--g-ink); }
+.pstats strong { font-size: 26px; line-height: 1.05; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pstats span:last-child { font-size: 12.5px; color: var(--c-muted); }
+.ps-i { color: var(--c-muted); }
+.ps-i.fl { color: var(--c-signal); }
+.level { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2xs) var(--space-sm); }
+.level b { font-size: 15px; font-weight: 600; }
+.meter { height: 8px; border-radius: 999px; background: var(--g-press); overflow: hidden; }
+.meter i { display: block; height: 100%; width: var(--w); background: var(--c-signal); border-radius: inherit; }
+.lv-next { grid-column: 1 / -1; font-size: 13px; color: var(--g-ink-2, var(--c-muted)); }
+.plinks { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+
+/* chrome pages: companies, profile, company page */
+.page { position: absolute; inset: 0; padding: 116px var(--space-md) 120px; background: radial-gradient(90% 40% at 90% 0%, color-mix(in oklch, var(--c-signal) 14%, transparent), transparent 70%), var(--c-chrome); color: var(--c-ink); display: grid; gap: var(--space-sm); align-content: start; overflow: hidden; }
+.ptitle { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.gfield { display: flex; align-items: center; gap: var(--space-xs); height: 44px; padding: 0 14px; border-radius: 999px; font-size: 15px; color: var(--g-ink-2); }
+.gfield.inset { background: var(--g-press); }
+.cogrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); }
+.cotile { display: grid; justify-items: center; align-content: start; gap: 6px; min-height: 92px; padding: var(--space-sm) var(--space-2xs) 10px; border-radius: var(--r-tile); background: var(--c-card); color: var(--c-ink); font-size: 12px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.band-light .gsheet .cotile, .band-light .c-panel .cotile { background: var(--g-white); color: var(--g-ink); }
+.cotile.on { box-shadow: inset 0 0 0 1.5px var(--c-signal); }
+.cotile.everything .mono { background: color-mix(in oklch, var(--c-signal) 22%, transparent); }
+.cpage { position: absolute; inset: 0; background: radial-gradient(90% 36% at 50% 0%, color-mix(in oklch, var(--c-signal) 12%, transparent), transparent 70%), var(--c-chrome); color: var(--c-ink); }
+.cscroll { padding: 118px 14px 120px; display: grid; gap: 14px; align-content: start; height: 100%; overflow: hidden; }
+.chead { display: flex; align-items: center; gap: var(--space-sm); padding: 0 var(--space-2xs); }
+.chead .cn { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.chead p { font-size: 13.5px; color: var(--c-muted); }
+.explain { font-size: 15.5px; line-height: 1.5; padding: 0 var(--space-2xs); color: color-mix(in oklch, var(--c-ink) 86%, var(--c-muted)); }
+.bmcard { color: var(--c-ink); background: var(--c-card); border-radius: var(--r-card); padding: 14px; display: grid; gap: 10px; box-shadow: inset 0 1px 0 var(--c-track), 0 10px 24px -18px var(--c-island); }
+.bh { display: grid; gap: 1px; }
+.bh b { font-size: 15.5px; font-weight: 600; }
+.bh small { font-size: 12.5px; color: var(--c-muted); }
+.mix { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mix li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2xs) 10px; }
+.mx-n { font-size: 14px; }
+.mx-s { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mix .bar { grid-column: 2 / -1; height: 6px; border-radius: 999px; background: var(--c-track); overflow: hidden; }
+.mix .bar i { display: block; height: 100%; width: var(--w); background: var(--c-signal); border-radius: inherit; }
+.note { font-size: 12.5px; color: var(--c-muted); line-height: 1.4; }
+.bmcard .srows li { background: var(--c-tile); color: var(--c-ink); }
+
+/* welcome */
+.wback { padding: 0; }
+.papers { position: absolute; inset: 0; }
+.pp { position: absolute; width: 250px; height: 420px; border-radius: var(--r-card); background: var(--paper); box-shadow: 0 30px 60px -30px var(--c-island); }
+.pp.th-broadside { left: -40px; top: 90px; transform: rotate(-9deg); }
+.pp.th-darkroom { right: -60px; top: 160px; transform: rotate(7deg); box-shadow: inset 0 0 0 1px var(--c-track); }
+.pp.th-lumen { left: 70px; top: 420px; transform: rotate(-3deg); box-shadow: inset 0 0 0 1px var(--c-track); }
+.w-eyebrow { display: flex; align-items: center; justify-content: center; gap: var(--space-xs); font-size: 15px; }
+.w-eyebrow b { font-weight: 600; }
+.beta { font-size: 12px; font-weight: 600; color: var(--c-signal); border: 1px solid color-mix(in oklch, var(--c-signal) 55%, transparent); border-radius: 999px; padding: 1px var(--space-xs); }
+.band-light .beta { color: var(--signal-on-light); }
+.w-h { margin: 18px 0 var(--space-xs); font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.02; letter-spacing: -0.01em; }
+.w-h span { display: block; color: var(--c-signal); }
+.w-lede { font-size: 16.5px; color: var(--g-ink-2, var(--c-muted)); margin-bottom: 22px; }
+.wsteps { list-style: none; margin: 0 0 var(--space-lg); padding: 0; display: grid; gap: var(--space-sm); justify-items: start; text-align: left; }
+.wsteps li { display: flex; gap: 10px; align-items: center; font-size: 15.5px; font-weight: 500; }
+.wi { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--g-press); flex: none; }
+.wsteps .wduck { color: var(--c-signal); }
+.wcard { left: 14px; right: 14px; top: 120px; border-radius: var(--r-sheet); padding: 26px 22px 22px; text-align: center; display: grid; justify-items: center; }
+.wcard .wsteps { justify-self: stretch; }
+.wfree { position: absolute; z-index: 20; left: 0; right: 0; top: 96px; padding: 0 28px; text-align: center; display: grid; justify-items: center; }
+.wfree .w-h { font-size: 52px; }
+.wfree .wsteps { justify-self: stretch; padding: var(--space-md); border-radius: var(--r-card); background: var(--c-card); color: var(--c-ink); }
+.welcome .page { background: var(--c-chrome); }
+.welcome .papers { filter: saturate(0.9); opacity: 0.85; }
+.wfree::before { content: ""; position: absolute; inset: -96px 0 -400px; z-index: -1; background: linear-gradient(var(--c-chrome) 0 40%, color-mix(in oklch, var(--c-chrome) 70%, transparent)); }
+
+/* ============ A: floating tab bar ============ */
+.da { --top: 112px; --bot: 108px; }
+.a-strip { left: 10px; right: 10px; top: 54px; height: 50px; border-radius: var(--r-bar); display: flex; align-items: center; gap: var(--space-xs); padding: 0 var(--space-xs) 0 14px; }
+.a-strip .brand { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: 16px; white-space: nowrap; }
+.a-strip .brand b { font-weight: 600; letter-spacing: -0.01em; }
+.a-strip .gbtn.in { margin-left: -9px; width: 40px; height: 40px; }
+.strip-t { font-size: 16px; font-weight: 600; }
+.a-pop { right: 12px; top: 112px; width: 200px; border-radius: 22px; padding: 6px; display: grid; gap: 2px; }
+.a-pop span { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 var(--space-sm); border-radius: 16px; font-size: 15px; }
+.a-pop .on { background: var(--g-sel); font-weight: 600; }
+.a-tabs { left: 12px; right: 12px; bottom: 22px; height: 68px; border-radius: 34px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; padding: 6px; }
+.a-tabs .tab { height: 56px; border-radius: 28px; }
+.a-tabs .addc { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--c-signal); color: var(--c-on-signal); }
+.a-tabs .tab.add { gap: 2px; }
+.fduck { left: 14px; bottom: 102px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+.da .sfoot { margin-left: 72px; }
+.da.dim .gsheet { bottom: 8px; }
+.da.welcome .a-tabs { opacity: 0.5; }
+
+/* ============ B: clear top, bottom bar ============ */
+.db { --top: 108px; --bot: 102px; }
+.b-name { left: 50%; top: 54px; transform: translateX(-50%); height: 40px; border-radius: 999px; display: inline-flex; align-items: center; gap: var(--space-xs); padding: 0 var(--space-md) 0 9px; white-space: nowrap; font-size: 15.5px; }
+.b-name b { font-weight: 600; letter-spacing: -0.01em; }
+.b-name.mini { padding: 0; width: 40px; justify-content: center; }
+.b-name.t { position: relative; left: auto; top: auto; transform: none; padding: 0 18px; font-weight: 600; }
+.b-bar { left: 0; right: 0; bottom: 0; border-radius: var(--r-bar) var(--r-bar) 0 0; padding: var(--space-xs) 6px 34px; display: grid; gap: 6px; }
+.b-bar::before { border-radius: inherit; }
+.b-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.b-row .tab { height: 54px; border-radius: 18px; }
+.b-seg, .c-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--space-2xs) var(--space-xs) 0; padding: 3px; border-radius: 999px; background: var(--g-press); }
+.b-seg span, .c-seg span { display: grid; place-items: center; height: 40px; border-radius: 999px; font-size: 14.5px; font-weight: 500; }
+.b-seg .on, .c-seg .on { background: var(--c-signal); color: var(--c-on-signal); font-weight: 600; }
+.fduck.b { left: 14px; bottom: 112px; }
+.fduck.b.raised { bottom: 164px; }
+.fduck.b.low { bottom: 30px; }
+.condensed { --bot: 86px; --top: 104px; }
+.b-mini { left: 50%; bottom: 22px; transform: translateX(-50%); height: 52px; border-radius: 999px; display: flex; gap: var(--space-2xs); align-items: center; padding: var(--space-2xs); }
+.b-mini .tab { width: 52px; height: 44px; position: relative; }
+.b-mini .dot { position: absolute; top: 9px; right: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--c-signal); }
+.db .sfoot { margin-left: 72px; }
+.db:has(.b-bar.open) .story { --bot: 158px; }
+.condensed .sfoot { margin-left: 72px; }
+.b-top { position: absolute; z-index: 20; left: 10px; right: 10px; top: 54px; display: flex; align-items: center; justify-content: space-between; }
+.b-top .gbtn { position: relative; }
+.b-go { left: 0; right: 0; bottom: 0; padding: 14px var(--space-md) 42px; border-radius: var(--r-bar) var(--r-bar) 0 0; }
+.db.welcome .wfree { top: 84px; }
+
+/* ============ C: dock and header ============ */
+.dc { --top: 66px; --bot: 98px; }
+.c-pull { position: absolute; z-index: 20; left: 50%; top: 58px; width: 54px; height: 5px; margin-left: -27px; border-radius: 999px; background: var(--g-ink); opacity: 0.35; }
+.dc:has(.c-head) .story { --top: 176px; }
+.c-head { left: 10px; right: 10px; top: 54px; border-radius: var(--r-bar); padding: 6px 6px var(--space-xs); display: grid; gap: var(--space-2xs); }
+.c-row { display: flex; align-items: center; gap: 10px; padding: 0 0 0 10px; min-height: 44px; }
+.c-row b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.c-seg { margin: 0; }
+.c-dock { left: 50%; bottom: 22px; transform: translateX(-50%); height: 64px; border-radius: 999px; display: flex; align-items: center; gap: var(--space-2xs); padding: 6px; white-space: nowrap; }
+.dk { min-width: 52px; height: 52px; padding: 0 var(--space-xs); border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dk.on { background: var(--g-sel); }
+.dk .ic { flex: none; }
+.dk.streak .ic { color: var(--c-signal); }
+.dk-act { display: inline-flex; align-items: center; gap: 7px; height: 52px; padding: 0 18px; border-radius: 999px; background: var(--c-signal); color: var(--c-on-signal); font-weight: 600; font-size: 15px; }
+.c-dock.solo { padding: 6px; }
+.c-dock.solo .dk-act { padding: 0 var(--space-2xl); }
+.dc .mpill { display: none; }
+.c-panel { left: 8px; right: 8px; bottom: 96px; top: 110px; border-radius: var(--r-sheet); padding: var(--space-sm) 0 0; display: grid; gap: 10px; align-content: start; overflow: hidden; }
+.c-panel .gfield, .c-panel .cogrid { margin: 0 14px; }
+.c-pop { left: 12px; right: 12px; bottom: 98px; border-radius: 28px; padding: 10px 0 var(--space-md); }
+.c-pop .ta { min-height: 92px; }
+.c-back { position: absolute; left: 12px; top: 56px; }
+.dc .cscroll, .dc .page { padding-top: 112px; }
+
+/* ---------- design system specimens ---------- */
+.ds { display: grid; gap: var(--space-xl); }
+.ds > header { display: grid; gap: var(--space-sm); max-width: 760px; border-top: 1px solid var(--rule); padding-top: var(--space-xl); }
+.ds h2, .close h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5vw, 56px); line-height: 1.02; }
+.spec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-lg) var(--space-2xl); border-top: 1px solid var(--rule); padding-top: var(--space-lg); }
+@media (max-width: 880px) { .spec { grid-template-columns: minmax(0, 1fr); } }
+.spec h3 { font-size: 20px; font-weight: 600; }
+.spec > div:first-child { display: grid; gap: var(--space-xs); align-content: start; }
+.spec > div:first-child p { color: var(--muted); font-size: 15px; }
+.spec ul { margin: 0; padding-left: 18px; display: grid; gap: var(--space-2xs); color: var(--muted); font-size: 15px; }
+.spec ul b { color: var(--fg); font-weight: 500; }
+.tok { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.tok th, .tok td { text-align: left; padding: 10px var(--space-sm) 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tok th { font-weight: 600; white-space: nowrap; }
+.tok td:last-child { color: var(--muted); }
+.tok code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--fg); }
+.stage-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-md); }
+.stage { position: relative; height: 220px; border-radius: var(--r-card); overflow: hidden; isolation: isolate; display: grid; place-items: center; }
+.stage.th-broadside { background: var(--paper); color: var(--ink); }
+.stage.th-darkroom { background: var(--paper); color: var(--ink); }
+.stage-text { position: absolute; inset: 18px; font-family: var(--font-display); font-weight: var(--dw); font-size: 54px; line-height: 0.95; opacity: 1; }
+.stage.th-broadside .stage-text { font-size: 72px; }
+.stage .glass { position: relative; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; }
+.st-btn { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--g-ink); transition: transform var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease); }
+.st-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.st-btn:hover { background: var(--g-press); }
+.st-btn:active, .st-btn.is-press { transform: scale(0.94); background: var(--g-sel); }
+.st-btn:focus-visible, .st-btn.is-focus { outline: 2px solid var(--g-ink); outline-offset: 2px; }
+.st-btn .ic { color: inherit; }
+.stage-cap { font-size: 14px; color: var(--muted); margin-top: var(--space-xs); }
+.ladder { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-end; }
+.ladder div { display: grid; gap: 6px; justify-items: start; font-size: 13.5px; color: var(--muted); }
+.ladder span { display: block; background: var(--panel); border: 1px solid var(--rule); }
+.ladder b { color: var(--fg); font-weight: 600; }
+.blend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+@media (max-width: 560px) { .blend { grid-template-columns: minmax(0, 1fr); } }
+.blend div { display: grid; gap: var(--space-2xs); border-top: 1px solid var(--rule); padding-top: var(--space-xs); font-size: 15px; color: var(--muted); }
+.blend b { color: var(--fg); font-weight: 600; }
+.tscroll { overflow-x: auto; }
+.ct { border-collapse: collapse; font-size: 14px; min-width: 760px; width: 100%; font-variant-numeric: tabular-nums; }
+.ct caption { text-align: left; color: var(--muted); padding-bottom: var(--space-sm); font-size: 14px; }
+.ct td { white-space: nowrap; }
+.ct th, .ct td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); }
+.ct thead th { font-weight: 600; font-size: 13px; color: var(--muted); }
+.ct tbody th { font-weight: 500; }
+.ct .pass { color: var(--pass); font-weight: 600; }
+.ct .fail { color: var(--fail); font-weight: 600; }
+
+/* ---------- close ---------- */
+.close { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); border-top: 1px solid var(--rule); padding-top: var(--space-xl); }
+@media (max-width: 880px) { .close { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+.close > div { display: grid; gap: var(--space-md); align-content: start; }
+.close p { color: var(--muted); font-size: 16px; max-width: 58ch; }
+.close p b { color: var(--fg); font-weight: 600; }
+.close ol { margin: 0; padding-left: 22px; display: grid; gap: var(--space-sm); font-size: 16px; color: var(--muted); }
+.close ol b { color: var(--fg); font-weight: 600; }
+.foot { grid-column: 1 / -1; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: var(--space-md); }
+
+/* ---------- fallbacks ---------- */
+.solid .glass, .solid .glass.thick { background: var(--g-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.solid .glass::after { display: none; }
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass.thick { background: var(--g-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass::after { display: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass.thick { background: var(--g-solid); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-btn, .switch input, .switch input::after, .jump a { transition: none; }
+  .st-btn:active, .st-btn.is-press { transform: none; }
+}
+
+</style>
+<main class="wrap" id="top">
+
+<header class="intro">
+  <h1>Glass chrome, three ways</h1>
+  <p class="lede">The filter button cut the name to “P…”. Three ways to move controls down, put chrome on glass, and keep cards solid.</p>
+  <div class="problem"><div class="nowbar" inert><span class="nb-i"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><span class="nb-i"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg></span><span class="nb-name">P…</span><span class="gap"></span><span class="nb-i"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="nb-stat"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><span class="nb-i"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></div><small>Today at 390px: six controls and the name share one bar.</small></div>
+  <nav class="jump" aria-label="Directions"><a href="#dir-a">A. Tab bar</a><a href="#dir-b">B. Bottom bar</a><a href="#dir-c">C. Dock</a><a href="#system">Glass system</a><a href="#pick">Recommendation</a></nav>
+  <label class="switch" for="solid-toggle"><input type="checkbox" id="solid-toggle"><span>Show the solid fallback<small>, what reduced transparency looks like</small></span></label>
+</header>
+
+<section class="dir" id="dir-a" aria-labelledby="a-h">
+  <div class="dir-head">
+    <div><h2 id="a-h"><span>A.</span> Tab bar</h2><p class="lede">A floating glass tab bar at the bottom. A thin glass strip at the top carries only the name and the filter.</p></div>
+    <dl>
+      <div><dt>Name</dt><dd>Shares the top strip with one chip, so it always fits.</dd></div>
+      <div><dt>Filter</dt><dd>Chip at top right shows the lane. It opens a three-line menu.</dd></div>
+      <div><dt>Home and newest</dt><dd>The Feed tab. Tap it again to jump to the newest story.</dd></div>
+      <div><dt>Companies</dt><dd>Becomes a tab and a full page, with search.</dd></div>
+      <div><dt>Streak and XP</dt><dd>The Profile tab shows the streak and a level ring.</dd></div>
+      <div><dt>Add and duckling</dt><dd>Add is the centre tab, owner only. The duckling floats above the bar, bottom left.</dd></div>
+      <div class="cost"><dt>Cost</dt><dd>The bar takes about 90px at the bottom for good, and the filter sits at the top, out of thumb reach.</dd></div>
+    </dl>
+  </div>
+  <div class="shots"><figure class="shot"><div class="phone da" data-band="light">
+  <div class="screen band-light" inert>
+    <div class="story th-broadside">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">U</span>Uber</span><span class="gap"></span><span class="kind">Earnings remarks</span></div>
+    <div class="sbody">
+      <span class="cue"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5V12l2-5h12l2 5v3.5zM4 15.5V18h3v-2.5M17 15.5V18h3v-2.5M4.5 12h15"/><circle cx="7.8" cy="13.8" r=".6"/><circle cx="16.2" cy="13.8" r=".6"/></svg></span>
+      <p class="hook"><span>Own the riders, rent the robots</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Uber wants every robotaxi, not its own</p>
+      <p class="sp">Uber isn’t building a driverless car. It wants to be where everyone else’s driverless cars find riders. The bet: once robots can drive, the money moves to whoever keeps the seats full.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Uber</span><time>Nov 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="a-strip glass"><span class="brand"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></span><span class="gap"></span><span class="gchip"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>All<svg class="ic " width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></div>
+    <nav class="a-tabs glass"><span class="tab on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg><small>Feed</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><small>Companies</small></span><span class="tab add"><span class="addc"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><small>Add</small></span><span class="tab"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>Profile</small></span></nav><span class="fduck glass "><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Feed over light paper</b><span>Name and filter share the top strip; the bar floats over the Uber cover.</span></figcaption></figure>
+<figure class="shot"><div class="phone da" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-darkroom">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">N</span>Netflix</span><span class="gap"></span><span class="kind">Stratechery</span></div>
+    <div class="sbody">
+      <p class="big"><span>$72.0B</span><small>equity value Netflix agreed to pay for Warner Bros.</small></p>
+      <p class="hook"><span>Right strategy, wrong price, so walk</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Netflix bid $72 billion, then walked away</p>
+      <p class="sp">In December 2025 Netflix agreed to buy Warner Bros., HBO and HBO Max. Twelve weeks later Paramount Skydance bid higher, and Netflix walked.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Stratechery</span><time>Dec 8, 2025</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="a-strip glass"><span class="brand"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></span><span class="gap"></span><span class="gchip set"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Companies<svg class="ic " width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></div>
+    <div class="a-pop glass thick"><span>All stories</span><span class="on">Companies<svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span>Blogs</span></div><nav class="a-tabs glass"><span class="tab on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg><small>Feed</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><small>Companies</small></span><span class="tab add"><span class="addc"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><small>Add</small></span><span class="tab"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>Profile</small></span></nav><span class="fduck glass "><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Feed over dark paper, filter open</b><span>The filter chip opens a three-line menu. The chip then reads Companies.</span></figcaption></figure>
+<figure class="shot"><div class="phone da" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-lumen">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">A</span>Anthropic</span><span class="gap"></span><span class="kind">Call it</span></div>
+    <div class="sbody sbody-top">
+      <p class="sh">why not opt-in sponsored content?</p>
+      <p class="callq">Anthropic concedes that more transparent or opt-in ads “might avoid some of the concerns.” Why does it still say no?</p>
+      <div class="opts">
+        <span class="opt dim">Advertisers would not pay for opt-in reach.</span>
+        <span class="opt right"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Ad incentives “tend to expand over time.”</span>
+        <span class="opt dim">Regulators would block it.</span>
+      </div>
+      <p class="why">Once ads carry revenue targets, the pressure to widen them grows. Anthropic is pre-committing against its future self.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Anthropic</span><time>Feb 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="a-strip glass"><span class="brand"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></span><span class="gap"></span><span class="gchip"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>All<svg class="ic " width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></div>
+    <nav class="a-tabs glass"><span class="tab on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg><small>Feed</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><small>Companies</small></span><span class="tab add"><span class="addc"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><small>Add</small></span><span class="tab"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>Profile</small></span></nav><span class="fduck glass "><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Quiz slide</b><span>Answers stay on solid paper. Chrome only frames the edges.</span></figcaption></figure>
+<figure class="shot"><div class="phone da chrome-page" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="page th-chrome"><p class="ptitle">Companies</p><div class="gfield glass"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.4-4.4"/></svg><span>Search 60 companies</span></div><p class="lede-s">Tap a mark to filter the feed. Hold it for its page.</p><ul class="cogrid">
+  <li class="cotile everything"><span class="mono lg"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span>Everything</li>
+  <li class="cotile"><span class="mono lg">Ai</span>Airbnb</li><li class="cotile"><span class="mono lg">G</span>Alphabet (Google)</li><li class="cotile"><span class="mono lg">Am</span>Amazon</li><li class="cotile"><span class="mono lg">A</span>Anthropic</li><li class="cotile"><span class="mono lg">Ap</span>Apple</li><li class="cotile"><span class="mono lg">D</span>Databricks</li><li class="cotile"><span class="mono lg">Du</span>Duolingo</li><li class="cotile"><span class="mono lg">E</span>Exa</li><li class="cotile"><span class="mono lg">Fi</span>Figma</li><li class="cotile"><span class="mono lg">Li</span>Linear</li><li class="cotile on"><span class="mono lg">N</span>Netflix</li><li class="cotile"><span class="mono lg">No</span>Notion</li><li class="cotile"><span class="mono lg">Nv</span>NVIDIA</li><li class="cotile"><span class="mono lg">O</span>OpenAI</li><li class="cotile"><span class="mono lg">Pe</span>Perplexity</li>
+</ul></div>
+    <div class="a-strip glass"><span class="brand"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></span><span class="gap"></span><span class="gchip"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>All<svg class="ic " width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></div>
+    <nav class="a-tabs glass"><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg><small>Feed</small></span><span class="tab on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><small>Companies</small></span><span class="tab add"><span class="addc"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><small>Add</small></span><span class="tab"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>Profile</small></span></nav><span class="fduck glass "><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Companies</b><span>A tab, not a menu. Search sits in glass; company tiles are solid.</span></figcaption></figure>
+<figure class="shot"><div class="phone da chrome-page" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="cpage">
+  <div class="cscroll">
+    
+    <div class="chead"><span class="mono xl">N</span><div><b class="cn">Netflix</b><p>Public. Updated after Q3 2026 results.</p></div></div>
+    <p class="explain">Netflix sells a monthly streaming subscription to over 325M paying members in most countries, and now sells ads on a cheaper tier. Almost all revenue is subscriptions, split by region.</p>
+    <section class="bmcard">
+      <div class="bh"><b>Where the money comes from</b><small>share of FY2025 streaming revenue, $45.2B</small></div>
+      <ul class="mix"><li><span class="mono">US</span><span class="mx-n">US and Canada</span><span class="mx-s">44%</span><span class="bar"><i style="--w:44%"></i></span></li><li><span class="mono">EM</span><span class="mx-n">Europe, Middle East and Africa</span><span class="mx-s">32%</span><span class="bar"><i style="--w:32%"></i></span></li><li><span class="mono">LA</span><span class="mx-n">Latin America</span><span class="mx-s">12%</span><span class="bar"><i style="--w:12%"></i></span></li><li><span class="mono">AP</span><span class="mx-n">Asia-Pacific</span><span class="mx-s">12%</span><span class="bar"><i style="--w:12%"></i></span></li></ul>
+      <p class="note">Ads (over $1.5B in 2025, about 3%) and extra-member fees sit inside these regions.</p>
+    </section>
+    <section class="bmcard">
+      <div class="bh"><b>Stories</b><small>2 in the feed</small></div>
+      <ul class="srows"><li><span class="sw th-darkroom"></span><span>Netflix bid $72 billion, then walked away</span></li><li><span class="sw th-almanac"></span><span>Netflix’s discovery bet</span></li></ul>
+    </section>
+  </div>
+</div>
+    <div class="a-strip glass"><span class="gbtn in"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></span><b class="strip-t">Netflix</b><span class="gap"></span><span class="gchip"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filter feed</span></div><nav class="a-tabs glass"><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg><small>Feed</small></span><span class="tab on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><small>Companies</small></span><span class="tab add"><span class="addc"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><small>Add</small></span><span class="tab"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>Profile</small></span></nav><span class="fduck glass "><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Company page</b><span>Round 3 business model, unchanged, under a glass back strip.</span></figcaption></figure>
+<figure class="shot"><div class="phone da chrome-page" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="page th-chrome"><p class="ptitle">Your progress</p>
+  <div class="pstats"><div><span class="ps-i fl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg></span><strong>6</strong><span>day streak</span></div><div><span class="ps-i"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.4 2 5 14h6.2l-1 8L19 10h-6.3z"/></svg></span><strong>420</strong><span>xp</span></div><div><span class="ps-i"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5.2a3 3 0 0 0 2.9 4M16 6h2.8a3 3 0 0 1-2.9 4M12 13v4M8.5 20h7"/></svg></span><strong>9</strong><span>cases done</span></div></div>
+  <div class="level"><b>Analyst</b><span class="meter"><i style="--w:20%"></i></span><span class="lv-next">280 xp to Debater</span></div>
+  <div class="plinks"><span class="gpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>Spending this month</span><span class="gpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="10" r="2.4"/><path d="M15.8 14.6A4.6 4.6 0 0 1 21 19"/></svg>Beta testers</span></div>
+  <p class="sh3">Pick up where you left off</p>
+  <ul class="srows card-rows"><li><span class="sw th-lumen"></span><span>Anthropic turned down the ad money on purpose</span></li><li><span class="sw th-broadside"></span><span>Uber wants every robotaxi, not its own</span></li></ul></div>
+    <div class="a-strip glass"><span class="brand"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></span><span class="gap"></span><span class="gchip"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>All<svg class="ic " width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></div>
+    <nav class="a-tabs glass"><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg><small>Feed</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><small>Companies</small></span><span class="tab add"><span class="addc"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><small>Add</small></span><span class="tab on"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>Profile</small></span></nav><span class="fduck glass "><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Profile tab (owner)</b><span>Streak, XP and level, with spending and beta testers for the owner.</span></figcaption></figure>
+<figure class="shot"><div class="phone da dim" data-band="light">
+  <div class="screen band-light" inert>
+    <div class="story th-broadside">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">U</span>Uber</span><span class="gap"></span><span class="kind">Earnings remarks</span></div>
+    <div class="sbody">
+      <span class="cue"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5V12l2-5h12l2 5v3.5zM4 15.5V18h3v-2.5M17 15.5V18h3v-2.5M4.5 12h15"/><circle cx="7.8" cy="13.8" r=".6"/><circle cx="16.2" cy="13.8" r=".6"/></svg></span>
+      <p class="hook"><span>Own the riders, rent the robots</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Uber wants every robotaxi, not its own</p>
+      <p class="sp">Uber isn’t building a driverless car. It wants to be where everyone else’s driverless cars find riders. The bet: once robots can drive, the money moves to whoever keeps the seats full.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Uber</span><time>Nov 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="a-strip glass"><span class="brand"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></span><span class="gap"></span><span class="gchip"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>All<svg class="ic " width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></div>
+    <div class="gsheet glass thick "><div class="grab"></div><div class="gs-head"><b>Add to your library</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gs-body">
+  <div class="segc"><span class="on"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1.2 1.2M13.5 10.5a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1.2-1.2"/></svg>Link</span><span><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4.5 4.5v12.5H7zM14 3.5V8h4.5"/></svg>PDF</span></div>
+  <p class="lede-s">Paste an article or a whole publication. It’s picked up in the next run and kept in your registry.</p>
+  <div class="field"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1.2 1.2M13.5 10.5a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1.2-1.2"/></svg><span class="ph">https://stratechery.com/2025/netflix-and-the-hollywood-end-game/</span><span class="solid-btn">Queue</span></div>
+  <p class="sh3">Ingestion log</p>
+  <ul class="srows card-rows"><li><span class="sw th-darkroom"></span><span>Netflix and the Hollywood End Game<small>Story ready</small></span></li><li><span class="sw th-broadside"></span><span>Uber Q3 2026 Prepared Remarks<small>Story ready</small></span></li></ul></div></div>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Add, from the centre tab</b><span>A thick glass sheet; the story stays visible behind it.</span></figcaption></figure>
+<figure class="shot"><div class="phone da dim" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-lumen">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">A</span>Anthropic</span><span class="gap"></span><span class="kind">Call it</span></div>
+    <div class="sbody sbody-top">
+      <p class="sh">why not opt-in sponsored content?</p>
+      <p class="callq">Anthropic concedes that more transparent or opt-in ads “might avoid some of the concerns.” Why does it still say no?</p>
+      <div class="opts">
+        <span class="opt dim">Advertisers would not pay for opt-in reach.</span>
+        <span class="opt right"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Ad incentives “tend to expand over time.”</span>
+        <span class="opt dim">Regulators would block it.</span>
+      </div>
+      <p class="why">Once ads carry revenue targets, the pressure to widen them grows. Anthropic is pre-committing against its future self.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Anthropic</span><time>Feb 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="a-strip glass"><span class="brand"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></span><span class="gap"></span><span class="gchip"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>All<svg class="ic " width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></div>
+    <div class="gsheet glass thick short"><div class="grab"></div><div class="gs-head"><b>Feedback</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gs-body">
+  <p class="lede-s">Anything you’d change, love or want next. It’s saved with where you are (story slide 10).</p>
+  <div class="ta">The glass bar over the Uber cover is easy to read, but the duckling covers the Map button<span class="caret"></span></div>
+  <div class="row-end"><span class="solid-btn">Send</span></div></div></div>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Feedback, from the duckling</b><span>A short sheet that knows the slide you were on.</span></figcaption></figure>
+<figure class="shot"><div class="phone da welcome" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="page th-chrome wback"><div class="papers"><span class="pp th-broadside"></span><span class="pp th-darkroom"></span><span class="pp th-lumen"></span></div></div>
+    <div class="wcard glass thick">
+  <p class="w-eyebrow"><svg class="mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b><span class="beta">Beta</span></p>
+  <p class="w-h"><span>Welcome Maya!</span>Doomscrolling, but make it PM.</p>
+  <p class="w-lede">Top tech stories as bite-size decks.</p>
+  <ul class="wsteps"><li><span class="wi"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span>Swipe up for the next story</li><li><span class="wi"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>Swipe sideways through slides</li><li><span class="wi"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg></span>Play the quizzes, keep your streak</li><li class="wduck"><span class="wi"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>Tap the duckling to tell us anything</li></ul>
+  <span class="solid-btn wide">Let’s scroll</span></div><nav class="a-tabs glass"><span class="tab on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg><small>Feed</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><small>Companies</small></span><span class="tab"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>Profile</small></span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Welcome</b><span>Glass card over the first three story papers; the tab bar waits underneath.</span></figcaption></figure></div>
+</section>
+
+<section class="dir" id="dir-b" aria-labelledby="b-h">
+  <div class="dir-head">
+    <div><h2 id="b-h"><span>B.</span> Bottom bar</h2><p class="lede">One glass bar, edge to edge at the bottom, holds every control. The top keeps only the name, and both shrink while you read.</p></div>
+    <dl>
+      <div><dt>Name</dt><dd>A capsule alone at the top. It shrinks to the mark inside a story and returns on the next cover.</dd></div>
+      <div><dt>Filter</dt><dd>In the bar. Tapping it grows the glass upward into All, Companies, Blogs.</dd></div>
+      <div><dt>Five controls</dt><dd>Companies, Newest, Filter, Streak and Add, each labelled.</dd></div>
+      <div><dt>Condensing</dt><dd>Swiping through slides shrinks the bar to a pill. Swipe up or tap it to restore.</dd></div>
+      <div><dt>Duckling</dt><dd>Keeps today’s spot, bottom left, above the bar.</dd></div>
+      <div><dt>Safe areas</dt><dd>The bar fills the home-indicator band; the name sits under the camera cut-out.</dd></div>
+      <div class="cost"><dt>Cost</dt><dd>Closest to today and the easiest to build. It is also the least new: a full-width bar is what the app has now, moved down.</dd></div>
+    </dl>
+  </div>
+  <div class="shots"><figure class="shot"><div class="phone db" data-band="light">
+  <div class="screen band-light" inert>
+    <div class="story th-broadside">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">U</span>Uber</span><span class="gap"></span><span class="kind">Earnings remarks</span></div>
+    <div class="sbody">
+      <span class="cue"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5V12l2-5h12l2 5v3.5zM4 15.5V18h3v-2.5M17 15.5V18h3v-2.5M4.5 12h15"/><circle cx="7.8" cy="13.8" r=".6"/><circle cx="16.2" cy="13.8" r=".6"/></svg></span>
+      <p class="hook"><span>Own the riders, rent the robots</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Uber wants every robotaxi, not its own</p>
+      <p class="sp">Uber isn’t building a driverless car. It wants to be where everyone else’s driverless cars find riders. The bet: once robots can drive, the money moves to whoever keeps the seats full.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Uber</span><time>Nov 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="b-name glass"><svg class="mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></div><nav class="b-bar glass">
+    
+    <div class="b-row"><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><small>Companies</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><small>Newest</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><small>All</small></span><span class="tab"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>6 days</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><small>Add</small></span></div>
+  </nav><span class="fduck glass b "><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Feed over light paper</b><span>The name sits alone at the top. Five labelled controls share the bottom bar.</span></figcaption></figure>
+<figure class="shot"><div class="phone db" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-darkroom">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">N</span>Netflix</span><span class="gap"></span><span class="kind">Stratechery</span></div>
+    <div class="sbody">
+      <p class="big"><span>$72.0B</span><small>equity value Netflix agreed to pay for Warner Bros.</small></p>
+      <p class="hook"><span>Right strategy, wrong price, so walk</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Netflix bid $72 billion, then walked away</p>
+      <p class="sp">In December 2025 Netflix agreed to buy Warner Bros., HBO and HBO Max. Twelve weeks later Paramount Skydance bid higher, and Netflix walked.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Stratechery</span><time>Dec 8, 2025</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="b-name glass"><svg class="mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></div><nav class="b-bar glass open">
+    <div class="b-seg"><span>All</span><span class="on">Companies</span><span>Blogs</span></div>
+    <div class="b-row"><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><small>Companies</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><small>Newest</small></span><span class="tab on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><small>Companies</small></span><span class="tab"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>6 days</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><small>Add</small></span></div>
+  </nav><span class="fduck glass b raised"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Feed over dark paper, filter open</b><span>Filter grows the bar upward into All, Companies, Blogs. Nothing moves at the top.</span></figcaption></figure>
+<figure class="shot"><div class="phone db condensed" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-lumen">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">A</span>Anthropic</span><span class="gap"></span><span class="kind">Call it</span></div>
+    <div class="sbody sbody-top">
+      <p class="sh">why not opt-in sponsored content?</p>
+      <p class="callq">Anthropic concedes that more transparent or opt-in ads “might avoid some of the concerns.” Why does it still say no?</p>
+      <div class="opts">
+        <span class="opt dim">Advertisers would not pay for opt-in reach.</span>
+        <span class="opt right"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Ad incentives “tend to expand over time.”</span>
+        <span class="opt dim">Regulators would block it.</span>
+      </div>
+      <p class="why">Once ads carry revenue targets, the pressure to widen them grows. Anthropic is pre-committing against its future self.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Anthropic</span><time>Feb 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="b-name glass mini"><svg class="mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg></div><nav class="b-mini glass"><span class="tab"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="tab on"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><i class="dot"></i></span><span class="tab"><span class="streak"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6</span></span></nav><span class="fduck glass b low"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Quiz slide, chrome condensed</b><span>Reading slides, the bar shrinks to a pill and the name to its mark. Swipe up to restore.</span></figcaption></figure>
+<figure class="shot"><div class="phone db dim" data-band="light">
+  <div class="screen band-light" inert>
+    <div class="story th-broadside">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">U</span>Uber</span><span class="gap"></span><span class="kind">Earnings remarks</span></div>
+    <div class="sbody">
+      <span class="cue"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5V12l2-5h12l2 5v3.5zM4 15.5V18h3v-2.5M17 15.5V18h3v-2.5M4.5 12h15"/><circle cx="7.8" cy="13.8" r=".6"/><circle cx="16.2" cy="13.8" r=".6"/></svg></span>
+      <p class="hook"><span>Own the riders, rent the robots</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Uber wants every robotaxi, not its own</p>
+      <p class="sp">Uber isn’t building a driverless car. It wants to be where everyone else’s driverless cars find riders. The bet: once robots can drive, the money moves to whoever keeps the seats full.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Uber</span><time>Nov 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="b-name glass"><svg class="mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></div><div class="gsheet glass thick tall"><div class="grab"></div><div class="gs-head"><b>Companies</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gs-body"><div class="gfield inset"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.4-4.4"/></svg><span>Search 60 companies</span></div><ul class="cogrid">
+  <li class="cotile everything"><span class="mono lg"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span>Everything</li>
+  <li class="cotile"><span class="mono lg">Ai</span>Airbnb</li><li class="cotile"><span class="mono lg">G</span>Alphabet (Google)</li><li class="cotile"><span class="mono lg">Am</span>Amazon</li><li class="cotile"><span class="mono lg">A</span>Anthropic</li><li class="cotile"><span class="mono lg">Ap</span>Apple</li><li class="cotile"><span class="mono lg">D</span>Databricks</li><li class="cotile"><span class="mono lg">Du</span>Duolingo</li><li class="cotile"><span class="mono lg">E</span>Exa</li><li class="cotile"><span class="mono lg">Fi</span>Figma</li><li class="cotile"><span class="mono lg">Li</span>Linear</li><li class="cotile on"><span class="mono lg">N</span>Netflix</li>
+</ul></div></div>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Companies menu</b><span>Rises from the bar as a glass sheet, so the feed stays in view above it.</span></figcaption></figure>
+<figure class="shot"><div class="phone db chrome-page" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="cpage">
+  <div class="cscroll">
+    
+    <div class="chead"><span class="mono xl">N</span><div><b class="cn">Netflix</b><p>Public. Updated after Q3 2026 results.</p></div></div>
+    <p class="explain">Netflix sells a monthly streaming subscription to over 325M paying members in most countries, and now sells ads on a cheaper tier. Almost all revenue is subscriptions, split by region.</p>
+    <section class="bmcard">
+      <div class="bh"><b>Where the money comes from</b><small>share of FY2025 streaming revenue, $45.2B</small></div>
+      <ul class="mix"><li><span class="mono">US</span><span class="mx-n">US and Canada</span><span class="mx-s">44%</span><span class="bar"><i style="--w:44%"></i></span></li><li><span class="mono">EM</span><span class="mx-n">Europe, Middle East and Africa</span><span class="mx-s">32%</span><span class="bar"><i style="--w:32%"></i></span></li><li><span class="mono">LA</span><span class="mx-n">Latin America</span><span class="mx-s">12%</span><span class="bar"><i style="--w:12%"></i></span></li><li><span class="mono">AP</span><span class="mx-n">Asia-Pacific</span><span class="mx-s">12%</span><span class="bar"><i style="--w:12%"></i></span></li></ul>
+      <p class="note">Ads (over $1.5B in 2025, about 3%) and extra-member fees sit inside these regions.</p>
+    </section>
+    <section class="bmcard">
+      <div class="bh"><b>Stories</b><small>2 in the feed</small></div>
+      <ul class="srows"><li><span class="sw th-darkroom"></span><span>Netflix bid $72 billion, then walked away</span></li><li><span class="sw th-almanac"></span><span>Netflix’s discovery bet</span></li></ul>
+    </section>
+  </div>
+</div>
+    <div class="b-top"><span class="gbtn glass"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></span><span class="b-name glass t">Netflix</span><span class="gbtn glass"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span></div><nav class="b-bar glass">
+    
+    <div class="b-row"><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><small>Companies</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><small>Newest</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><small>All</small></span><span class="tab"><span class="streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><small>6 days</small></span><span class="tab"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><small>Add</small></span></div>
+  </nav><span class="fduck glass b "><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Company page</b><span>Full page. Back and name ride in glass at the top; the bar stays put.</span></figcaption></figure>
+<figure class="shot"><div class="phone db dim" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-darkroom">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">N</span>Netflix</span><span class="gap"></span><span class="kind">Stratechery</span></div>
+    <div class="sbody">
+      <p class="big"><span>$72.0B</span><small>equity value Netflix agreed to pay for Warner Bros.</small></p>
+      <p class="hook"><span>Right strategy, wrong price, so walk</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Netflix bid $72 billion, then walked away</p>
+      <p class="sp">In December 2025 Netflix agreed to buy Warner Bros., HBO and HBO Max. Twelve weeks later Paramount Skydance bid higher, and Netflix walked.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Stratechery</span><time>Dec 8, 2025</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="b-name glass"><svg class="mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></div><div class="gsheet glass thick tall"><div class="grab"></div><div class="gs-head"><b>Your progress</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gs-body">
+  <div class="pstats"><div><span class="ps-i fl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg></span><strong>6</strong><span>day streak</span></div><div><span class="ps-i"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.4 2 5 14h6.2l-1 8L19 10h-6.3z"/></svg></span><strong>420</strong><span>xp</span></div><div><span class="ps-i"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5.2a3 3 0 0 0 2.9 4M16 6h2.8a3 3 0 0 1-2.9 4M12 13v4M8.5 20h7"/></svg></span><strong>9</strong><span>cases done</span></div></div>
+  <div class="level"><b>Analyst</b><span class="meter"><i style="--w:20%"></i></span><span class="lv-next">280 xp to Debater</span></div>
+  <div class="plinks"><span class="gpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>Spending this month</span><span class="gpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="10" r="2.4"/><path d="M15.8 14.6A4.6 4.6 0 0 1 21 19"/></svg>Beta testers</span></div>
+  <p class="sh3">Pick up where you left off</p>
+  <ul class="srows card-rows"><li><span class="sw th-lumen"></span><span>Anthropic turned down the ad money on purpose</span></li><li><span class="sw th-broadside"></span><span>Uber wants every robotaxi, not its own</span></li></ul></div></div>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Profile sheet (owner)</b><span>Opens from the streak. Owner links sit right under the level.</span></figcaption></figure>
+<figure class="shot"><div class="phone db dim" data-band="light">
+  <div class="screen band-light" inert>
+    <div class="story th-broadside">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">U</span>Uber</span><span class="gap"></span><span class="kind">Earnings remarks</span></div>
+    <div class="sbody">
+      <span class="cue"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5V12l2-5h12l2 5v3.5zM4 15.5V18h3v-2.5M17 15.5V18h3v-2.5M4.5 12h15"/><circle cx="7.8" cy="13.8" r=".6"/><circle cx="16.2" cy="13.8" r=".6"/></svg></span>
+      <p class="hook"><span>Own the riders, rent the robots</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Uber wants every robotaxi, not its own</p>
+      <p class="sp">Uber isn’t building a driverless car. It wants to be where everyone else’s driverless cars find riders. The bet: once robots can drive, the money moves to whoever keeps the seats full.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Uber</span><time>Nov 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="b-name glass"><svg class="mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b></div><div class="gsheet glass thick "><div class="grab"></div><div class="gs-head"><b>Add to your library</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gs-body">
+  <div class="segc"><span class="on"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1.2 1.2M13.5 10.5a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1.2-1.2"/></svg>Link</span><span><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4.5 4.5v12.5H7zM14 3.5V8h4.5"/></svg>PDF</span></div>
+  <p class="lede-s">Paste an article or a whole publication. It’s picked up in the next run and kept in your registry.</p>
+  <div class="field"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1.2 1.2M13.5 10.5a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1.2-1.2"/></svg><span class="ph">https://stratechery.com/2025/netflix-and-the-hollywood-end-game/</span><span class="solid-btn">Queue</span></div>
+  <p class="sh3">Ingestion log</p>
+  <ul class="srows card-rows"><li><span class="sw th-darkroom"></span><span>Netflix and the Hollywood End Game<small>Story ready</small></span></li><li><span class="sw th-broadside"></span><span>Uber Q3 2026 Prepared Remarks<small>Story ready</small></span></li></ul></div></div>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Add sheet</b><span>Same thick glass as every sheet; one radius family.</span></figcaption></figure>
+<figure class="shot"><div class="phone db dim" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-lumen">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">A</span>Anthropic</span><span class="gap"></span><span class="kind">Call it</span></div>
+    <div class="sbody sbody-top">
+      <p class="sh">why not opt-in sponsored content?</p>
+      <p class="callq">Anthropic concedes that more transparent or opt-in ads “might avoid some of the concerns.” Why does it still say no?</p>
+      <div class="opts">
+        <span class="opt dim">Advertisers would not pay for opt-in reach.</span>
+        <span class="opt right"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Ad incentives “tend to expand over time.”</span>
+        <span class="opt dim">Regulators would block it.</span>
+      </div>
+      <p class="why">Once ads carry revenue targets, the pressure to widen them grows. Anthropic is pre-committing against its future self.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Anthropic</span><time>Feb 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="b-name glass mini"><svg class="mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg></div><div class="gsheet glass thick short"><div class="grab"></div><div class="gs-head"><b>Feedback</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gs-body">
+  <p class="lede-s">Anything you’d change, love or want next. It’s saved with where you are (story slide 10).</p>
+  <div class="ta">The glass bar over the Uber cover is easy to read, but the duckling covers the Map button<span class="caret"></span></div>
+  <div class="row-end"><span class="solid-btn">Send</span></div></div></div>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Feedback sheet</b><span>The duckling keeps its spot at bottom left, above the bar.</span></figcaption></figure>
+<figure class="shot"><div class="phone db welcome" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="page th-chrome wback"><div class="papers"><span class="pp th-broadside"></span><span class="pp th-darkroom"></span><span class="pp th-lumen"></span></div></div>
+    <div class="wfree">
+  <p class="w-eyebrow"><svg class="mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b><span class="beta">Beta</span></p>
+  <p class="w-h"><span>Welcome Maya!</span>Doomscrolling, but make it PM.</p>
+  <p class="w-lede">Top tech stories as bite-size decks.</p>
+  <ul class="wsteps"><li><span class="wi"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span>Swipe up for the next story</li><li><span class="wi"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>Swipe sideways through slides</li><li><span class="wi"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg></span>Play the quizzes, keep your streak</li><li class="wduck"><span class="wi"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>Tap the duckling to tell us anything</li></ul>
+  </div><div class="b-go glass"><span class="solid-btn wide">Let’s scroll</span></div>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Welcome</b><span>The start button takes the bar’s place, so the first tap lands where the bar will be.</span></figcaption></figure></div>
+</section>
+
+<section class="dir" id="dir-c" aria-labelledby="c-h">
+  <div class="dir-head">
+    <div><h2 id="c-h"><span>C.</span> Dock</h2><p class="lede">One floating glass dock with a button that changes with the screen. The name and filter live in a header that tucks away.</p></div>
+    <dl>
+      <div><dt>Name</dt><dd>In full in the header, open at the top of the feed. It tucks away after the first story and returns when you swipe back up.</dd></div>
+      <div><dt>Filter and add</dt><dd>A segmented control in the header, with Add beside the name for the owner.</dd></div>
+      <div><dt>Dock</dt><dd>Companies, one action, streak and the duckling.</dd></div>
+      <div><dt>The action</dt><dd>Mind map on a cover, Next story after a quiz, Filter feed on a company page, Let’s scroll on welcome.</dd></div>
+      <div><dt>Thumb reach</dt><dd>Four targets, centred, in the bottom fifth.</dd></div>
+      <div><dt>Safe areas</dt><dd>The dock floats 22px above the bottom edge, clear of the home indicator.</dd></div>
+      <div class="cost"><dt>Cost</dt><dd>The most room for stories, but the name and filter are hidden most of the time, and the changing button needs a rule for every screen.</dd></div>
+    </dl>
+  </div>
+  <div class="shots"><figure class="shot"><div class="phone dc" data-band="light">
+  <div class="screen band-light" inert>
+    <div class="story th-broadside">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">U</span>Uber</span><span class="gap"></span><span class="kind">Earnings remarks</span></div>
+    <div class="sbody">
+      <span class="cue"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5V12l2-5h12l2 5v3.5zM4 15.5V18h3v-2.5M17 15.5V18h3v-2.5M4.5 12h15"/><circle cx="7.8" cy="13.8" r=".6"/><circle cx="16.2" cy="13.8" r=".6"/></svg></span>
+      <p class="hook"><span>Own the riders, rent the robots</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Uber wants every robotaxi, not its own</p>
+      <p class="sp">Uber isn’t building a driverless car. It wants to be where everyone else’s driverless cars find riders. The bet: once robots can drive, the money moves to whoever keeps the seats full.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Uber</span><time>Nov 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <span class="c-pull"></span><nav class="c-dock glass"><span class="dk"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><span class="dk-act"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Mind map</span><span class="dk streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><span class="dk"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Feed over light paper, header tucked</b><span>Past the first story the top is clear. One dock holds four things.</span></figcaption></figure>
+<figure class="shot"><div class="phone dc" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-darkroom">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">N</span>Netflix</span><span class="gap"></span><span class="kind">Stratechery</span></div>
+    <div class="sbody">
+      <p class="big"><span>$72.0B</span><small>equity value Netflix agreed to pay for Warner Bros.</small></p>
+      <p class="hook"><span>Right strategy, wrong price, so walk</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Netflix bid $72 billion, then walked away</p>
+      <p class="sp">In December 2025 Netflix agreed to buy Warner Bros., HBO and HBO Max. Twelve weeks later Paramount Skydance bid higher, and Netflix walked.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Stratechery</span><time>Dec 8, 2025</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="c-head glass"><div class="c-row"><svg class="mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b><span class="gap"></span><span class="gbtn in"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="c-seg"><span>All</span><span class="on">Companies</span><span>Blogs</span></div></div><nav class="c-dock glass"><span class="dk"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><span class="dk-act"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Mind map</span><span class="dk streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><span class="dk"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Feed over dark paper, header out</b><span>Swipe back up and the header returns: name in full, filter, and add.</span></figcaption></figure>
+<figure class="shot"><div class="phone dc" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-lumen">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">A</span>Anthropic</span><span class="gap"></span><span class="kind">Call it</span></div>
+    <div class="sbody sbody-top">
+      <p class="sh">why not opt-in sponsored content?</p>
+      <p class="callq">Anthropic concedes that more transparent or opt-in ads “might avoid some of the concerns.” Why does it still say no?</p>
+      <div class="opts">
+        <span class="opt dim">Advertisers would not pay for opt-in reach.</span>
+        <span class="opt right"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Ad incentives “tend to expand over time.”</span>
+        <span class="opt dim">Regulators would block it.</span>
+      </div>
+      <p class="why">Once ads carry revenue targets, the pressure to widen them grows. Anthropic is pre-committing against its future self.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Anthropic</span><time>Feb 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <span class="c-pull"></span><nav class="c-dock glass"><span class="dk"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><span class="dk-act"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>Next story</span><span class="dk streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><span class="dk"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Quiz slide</b><span>After an answer, the dock’s middle button becomes Next story.</span></figcaption></figure>
+<figure class="shot"><div class="phone dc dim" data-band="light">
+  <div class="screen band-light" inert>
+    <div class="story th-broadside">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">U</span>Uber</span><span class="gap"></span><span class="kind">Earnings remarks</span></div>
+    <div class="sbody">
+      <span class="cue"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5V12l2-5h12l2 5v3.5zM4 15.5V18h3v-2.5M17 15.5V18h3v-2.5M4.5 12h15"/><circle cx="7.8" cy="13.8" r=".6"/><circle cx="16.2" cy="13.8" r=".6"/></svg></span>
+      <p class="hook"><span>Own the riders, rent the robots</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Uber wants every robotaxi, not its own</p>
+      <p class="sp">Uber isn’t building a driverless car. It wants to be where everyone else’s driverless cars find riders. The bet: once robots can drive, the money moves to whoever keeps the seats full.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Uber</span><time>Nov 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="c-panel glass thick"><div class="gs-head"><b>Companies</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gfield inset"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.4-4.4"/></svg><span>Search 60 companies</span></div><ul class="cogrid">
+  <li class="cotile everything"><span class="mono lg"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span>Everything</li>
+  <li class="cotile"><span class="mono lg">Ai</span>Airbnb</li><li class="cotile"><span class="mono lg">G</span>Alphabet (Google)</li><li class="cotile"><span class="mono lg">Am</span>Amazon</li><li class="cotile"><span class="mono lg">A</span>Anthropic</li><li class="cotile"><span class="mono lg">Ap</span>Apple</li><li class="cotile"><span class="mono lg">D</span>Databricks</li><li class="cotile"><span class="mono lg">Du</span>Duolingo</li><li class="cotile"><span class="mono lg">E</span>Exa</li><li class="cotile"><span class="mono lg">Fi</span>Figma</li><li class="cotile"><span class="mono lg">Li</span>Linear</li><li class="cotile on"><span class="mono lg">N</span>Netflix</li>
+</ul></div><nav class="c-dock glass"><span class="dk on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><span class="dk-act"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>Close</span><span class="dk streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><span class="dk"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Companies menu</b><span>The list button grows the dock into a panel. Tiles stay solid.</span></figcaption></figure>
+<figure class="shot"><div class="phone dc chrome-page" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="cpage">
+  <div class="cscroll">
+    
+    <div class="chead"><span class="mono xl">N</span><div><b class="cn">Netflix</b><p>Public. Updated after Q3 2026 results.</p></div></div>
+    <p class="explain">Netflix sells a monthly streaming subscription to over 325M paying members in most countries, and now sells ads on a cheaper tier. Almost all revenue is subscriptions, split by region.</p>
+    <section class="bmcard">
+      <div class="bh"><b>Where the money comes from</b><small>share of FY2025 streaming revenue, $45.2B</small></div>
+      <ul class="mix"><li><span class="mono">US</span><span class="mx-n">US and Canada</span><span class="mx-s">44%</span><span class="bar"><i style="--w:44%"></i></span></li><li><span class="mono">EM</span><span class="mx-n">Europe, Middle East and Africa</span><span class="mx-s">32%</span><span class="bar"><i style="--w:32%"></i></span></li><li><span class="mono">LA</span><span class="mx-n">Latin America</span><span class="mx-s">12%</span><span class="bar"><i style="--w:12%"></i></span></li><li><span class="mono">AP</span><span class="mx-n">Asia-Pacific</span><span class="mx-s">12%</span><span class="bar"><i style="--w:12%"></i></span></li></ul>
+      <p class="note">Ads (over $1.5B in 2025, about 3%) and extra-member fees sit inside these regions.</p>
+    </section>
+    <section class="bmcard">
+      <div class="bh"><b>Stories</b><small>2 in the feed</small></div>
+      <ul class="srows"><li><span class="sw th-darkroom"></span><span>Netflix bid $72 billion, then walked away</span></li><li><span class="sw th-almanac"></span><span>Netflix’s discovery bet</span></li></ul>
+    </section>
+  </div>
+</div>
+    <span class="gbtn glass c-back"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></span><nav class="c-dock glass"><span class="dk"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><span class="dk-act"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filter feed</span><span class="dk streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><span class="dk"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Company page</b><span>The contextual button reads Filter feed to Netflix.</span></figcaption></figure>
+<figure class="shot"><div class="phone dc dim" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-darkroom">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">N</span>Netflix</span><span class="gap"></span><span class="kind">Stratechery</span></div>
+    <div class="sbody">
+      <p class="big"><span>$72.0B</span><small>equity value Netflix agreed to pay for Warner Bros.</small></p>
+      <p class="hook"><span>Right strategy, wrong price, so walk</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Netflix bid $72 billion, then walked away</p>
+      <p class="sp">In December 2025 Netflix agreed to buy Warner Bros., HBO and HBO Max. Twelve weeks later Paramount Skydance bid higher, and Netflix walked.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Stratechery</span><time>Dec 8, 2025</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="gsheet glass thick tall dock-gap"><div class="grab"></div><div class="gs-head"><b>Your progress</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gs-body">
+  <div class="pstats"><div><span class="ps-i fl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg></span><strong>6</strong><span>day streak</span></div><div><span class="ps-i"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.4 2 5 14h6.2l-1 8L19 10h-6.3z"/></svg></span><strong>420</strong><span>xp</span></div><div><span class="ps-i"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5.2a3 3 0 0 0 2.9 4M16 6h2.8a3 3 0 0 1-2.9 4M12 13v4M8.5 20h7"/></svg></span><strong>9</strong><span>cases done</span></div></div>
+  <div class="level"><b>Analyst</b><span class="meter"><i style="--w:20%"></i></span><span class="lv-next">280 xp to Debater</span></div>
+  <div class="plinks"><span class="gpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>Spending this month</span><span class="gpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="10" r="2.4"/><path d="M15.8 14.6A4.6 4.6 0 0 1 21 19"/></svg>Beta testers</span></div>
+  <p class="sh3">Pick up where you left off</p>
+  <ul class="srows card-rows"><li><span class="sw th-lumen"></span><span>Anthropic turned down the ad money on purpose</span></li><li><span class="sw th-broadside"></span><span>Uber wants every robotaxi, not its own</span></li></ul></div></div><nav class="c-dock glass"><span class="dk"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><span class="dk-act"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Done</span><span class="dk streak on"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><span class="dk"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Profile sheet (owner)</b><span>Opens from the streak, out of the dock.</span></figcaption></figure>
+<figure class="shot"><div class="phone dc dim" data-band="light">
+  <div class="screen band-light" inert>
+    <div class="story th-broadside">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">U</span>Uber</span><span class="gap"></span><span class="kind">Earnings remarks</span></div>
+    <div class="sbody">
+      <span class="cue"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5V12l2-5h12l2 5v3.5zM4 15.5V18h3v-2.5M17 15.5V18h3v-2.5M4.5 12h15"/><circle cx="7.8" cy="13.8" r=".6"/><circle cx="16.2" cy="13.8" r=".6"/></svg></span>
+      <p class="hook"><span>Own the riders, rent the robots</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c50-6 120-6 196-2"/></svg></p>
+      <p class="sh sh-first">Uber wants every robotaxi, not its own</p>
+      <p class="sp">Uber isn’t building a driverless car. It wants to be where everyone else’s driverless cars find riders. The bet: once robots can drive, the money moves to whoever keeps the seats full.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Uber</span><time>Nov 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="gsheet glass thick dock-gap"><div class="grab"></div><div class="gs-head"><b>Add to your library</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gs-body">
+  <div class="segc"><span class="on"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1.2 1.2M13.5 10.5a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1.2-1.2"/></svg>Link</span><span><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4.5 4.5v12.5H7zM14 3.5V8h4.5"/></svg>PDF</span></div>
+  <p class="lede-s">Paste an article or a whole publication. It’s picked up in the next run and kept in your registry.</p>
+  <div class="field"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1.2 1.2M13.5 10.5a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1.2-1.2"/></svg><span class="ph">https://stratechery.com/2025/netflix-and-the-hollywood-end-game/</span><span class="solid-btn">Queue</span></div>
+  <p class="sh3">Ingestion log</p>
+  <ul class="srows card-rows"><li><span class="sw th-darkroom"></span><span>Netflix and the Hollywood End Game<small>Story ready</small></span></li><li><span class="sw th-broadside"></span><span>Uber Q3 2026 Prepared Remarks<small>Story ready</small></span></li></ul></div></div><nav class="c-dock glass"><span class="dk"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><span class="dk-act"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Queue</span><span class="dk streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><span class="dk"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Add sheet</b><span>Plus lives in the header, so testers never see it.</span></figcaption></figure>
+<figure class="shot"><div class="phone dc" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="story th-lumen">
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 30 40M100 100l70-50M100 100 40 170M100 100l66 64M100 100V12"/><circle cx="30" cy="40" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="40" cy="170" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="100" cy="12" r="6"/><circle class="echo-core" cx="100" cy="100" r="18"/></svg>
+    <div class="segs"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="cur"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <div class="stop"><span class="cchip"><span class="mono">A</span>Anthropic</span><span class="gap"></span><span class="kind">Call it</span></div>
+    <div class="sbody sbody-top">
+      <p class="sh">why not opt-in sponsored content?</p>
+      <p class="callq">Anthropic concedes that more transparent or opt-in ads “might avoid some of the concerns.” Why does it still say no?</p>
+      <div class="opts">
+        <span class="opt dim">Advertisers would not pay for opt-in reach.</span>
+        <span class="opt right"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Ad incentives “tend to expand over time.”</span>
+        <span class="opt dim">Regulators would block it.</span>
+      </div>
+      <p class="why">Once ads carry revenue targets, the pressure to widen them grows. Anthropic is pre-committing against its future self.</p>
+    </div>
+    <div class="sfoot"><span class="pub">Anthropic</span><time>Feb 4, 2026</time><span class="gap"></span><span class="mpill"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.6 7.4 3.4 3M17.4 7.4l-3.4 3M6.6 16.6l3.4-3M17.4 16.6l-3.4-3"/></svg>Map</span><span class="fic"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></span></div>
+  </div>
+    <div class="c-pop glass thick"><div class="gs-head"><b>Feedback</b><span class="gbtn sm"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></div><div class="gs-body">
+  <p class="lede-s">Anything you’d change, love or want next. It’s saved with where you are (story slide 10).</p>
+  <div class="ta">The glass bar over the Uber cover is easy to read, but the duckling covers the Map button<span class="caret"></span></div>
+  <div class="row-end"><span class="solid-btn">Send</span></div></div></div><nav class="c-dock glass"><span class="dk"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span><span class="dk-act"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Send</span><span class="dk streak"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>6<span class="ring" style="--p:0.2"></span></span><span class="dk on"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Feedback, from the dock</b><span>A small card above the dock; the slide stays readable.</span></figcaption></figure>
+<figure class="shot"><div class="phone dc welcome" data-band="dark">
+  <div class="screen band-dark" inert>
+    <div class="page th-chrome wback"><div class="papers"><span class="pp th-broadside"></span><span class="pp th-darkroom"></span><span class="pp th-lumen"></span></div></div>
+    <div class="wfree c">
+  <p class="w-eyebrow"><svg class="mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mk-bg"/><path d="M16 16 8 8.5M16 16l8.5-7M16 16l-7.5 8.5M16 16l8 8" class="mk-line"/><circle cx="8" cy="8.5" r="2.4" class="mk-dot"/><circle cx="24.5" cy="9" r="2.4" class="mk-dot"/><circle cx="8.5" cy="24.5" r="2.4" class="mk-dot"/><circle cx="24" cy="24" r="2.4" class="mk-dot"/><circle cx="16" cy="16" r="5" class="mk-core"/></svg><b>PM Doomscroller</b><span class="beta">Beta</span></p>
+  <p class="w-h"><span>Welcome Maya!</span>Doomscrolling, but make it PM.</p>
+  <p class="w-lede">Top tech stories as bite-size decks.</p>
+  <ul class="wsteps"><li><span class="wi"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span>Swipe up for the next story</li><li><span class="wi"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>Swipe sideways through slides</li><li><span class="wi"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg></span>Play the quizzes, keep your streak</li><li class="wduck"><span class="wi"><svg class="duck-face" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="8.5" class="dk-body"/><path d="M21.5 12.5l4 1.5-4 1.5z" class="dk-beak"/><circle cx="18.5" cy="11" r="1.2" class="dk-eye"/><path d="M6 17h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" class="dk-shell"/><path d="M6 17l3.3 3 3.4-3 3.3 3 3.3-3 3.4 3 3.3-3" class="dk-crack"/></svg></span>Tap the duckling to tell us anything</li></ul>
+  </div><nav class="c-dock glass solo"><span class="dk-act">Let’s scroll</span></nav>
+    <div class="status"><span>9:41</span><span class="island"></span><span class="batt"></span></div>
+    <span class="home-ind"></span>
+  </div>
+</div><figcaption><b>Welcome</b><span>The dock’s only button is Let’s scroll. It becomes the dock you will use.</span></figcaption></figure></div>
+</section>
+
+<section class="ds" id="system" aria-labelledby="ds-h">
+  <header><h2 id="ds-h">The glass system</h2><p class="lede">One material in two weights, tinted by the paper underneath. Cards never turn to glass; they share its corners, edges and shadows.</p></header>
+
+  <article class="spec">
+    <div><h3>Material tokens</h3><p>Same recipe for every bar, sheet, chip and the duckling. Only the tint and ink change with the paper.</p></div>
+    <div class="tscroll"><table class="tok">
+      <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Blur</th><td><code>blur(22px) saturate(180%)</code></td><td>Content colour shows through; text shapes do not.</td></tr>
+        <tr><th scope="row">Tint, regular</th><td><code>oklch(97% 0.01 h / 0.72)</code> on light paper, <code>oklch(20% 0.014 h / 0.76)</code> on dark</td><td>Bars, dock, chips. h is the paper’s own hue.</td></tr>
+        <tr><th scope="row">Tint, thick</th><td><code>0.86</code> opacity, same colours</td><td>Sheets and menus, which hold paragraphs.</td></tr>
+        <tr><th scope="row">Edge highlight</th><td>1px rim, white 90% to 30% on light, 34% to 7% on dark</td><td>Brightest at the top-left and bottom-right corners.</td></tr>
+        <tr><th scope="row">Sheen</th><td>radial white 16%, top left</td><td>Gives the surface a lit side. Removed in the solid fallback.</td></tr>
+        <tr><th scope="row">Shadow</th><td><code>0 12px 32px -14px</code> plus a 1px contact shadow</td><td>Tinted with the paper’s hue, never pure black.</td></tr>
+        <tr><th scope="row">Radii</th><td>device 54, sheet 34, bar 30, card 22, tile 14, control round</td><td>Concentric: each step sits inside the one above it.</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="spec">
+    <div><h3>States</h3><p>Rest is the material alone. Press presses the glass in. Focus is a ring in the glass ink. Try them.</p></div>
+    <div>
+      <div class="stage-row">
+        <div><div class="stage th-broadside band-light"><span class="stage-text" aria-hidden="true">Own the riders, rent the robots</span><div class="glass"><button class="st-btn" type="button"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg>Feed</button><button class="st-btn is-press" type="button" tabindex="-1" aria-hidden="true"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Pressed</button><button class="st-btn is-focus" type="button" tabindex="-1" aria-hidden="true"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>Focus</button></div></div><p class="stage-cap">Over the Uber paper: rest, pressed, focus.</p></div>
+        <div><div class="stage th-darkroom band-dark"><span class="stage-text" aria-hidden="true">$72.0B walked away</span><div class="glass"><button class="st-btn" type="button"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.6H9.2V20H4z"/></svg>Feed</button><button class="st-btn is-press" type="button" tabindex="-1" aria-hidden="true"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Pressed</button><button class="st-btn is-focus" type="button" tabindex="-1" aria-hidden="true"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8c1.1 3.4 5.4 5.6 5.4 10.4a5.4 5.4 0 0 1-10.8 0c0-2.2 1.1-3.8 2.2-4.8.2 1.7 1 2.8 2.1 3.2-.1-3.1.4-5.8 1.1-8.8z"/></svg>Focus</button></div></div><p class="stage-cap">Over the Netflix paper: the same three.</p></div>
+      </div>
+      <ul style="margin-top:16px">
+        <li><b>Pressed:</b> scale to 0.94 and a lighter fill, 120ms. No colour change on the label.</li>
+        <li><b>Selected:</b> a raised lozenge inside the bar (tabs, segments, lane).</li>
+        <li><b>Focus:</b> a 2px ring in the glass ink, shown at once, never animated.</li>
+        <li><b>Disabled:</b> 40% ink; the glass itself stays.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="spec">
+    <div><h3>How cards blend</h3><p>Story slides, business-model cards and timeline nodes stay solid, so the reading never sits behind frost.</p></div>
+    <div class="blend">
+      <div><b>Shared corners</b>Cards use 22px, tiles 14px, from the same ladder as the glass.</div>
+      <div><b>Shared edge</b>Cards get the glass rim at a tenth of its strength: a 1px top highlight.</div>
+      <div><b>Shared shadow</b>The same paper-tinted shadow, softer, so cards and bars sit on one light.</div>
+      <div><b>Shared colour</b>Glass takes its hue from the paper under it, so a bar over Uber reads warm and over Anthropic reads violet.</div>
+    </div>
+  </article>
+
+  <article class="spec">
+    <div><h3>Motion</h3><p>Glass moves as one piece and morphs instead of popping.</p></div>
+    <ul>
+      <li><b>Morph:</b> bar to sheet, dock to panel, 380ms with a slight settle.</li>
+      <li><b>Condense:</b> bar to pill and name to mark, 220ms, transform and opacity only.</li>
+      <li><b>Press:</b> 120ms scale.</li>
+      <li><b>Reduced motion:</b> every morph becomes a 150ms crossfade, nothing scales, and the duckling stops bobbing.</li>
+    </ul>
+  </article>
+
+  <article class="spec">
+    <div><h3>Accessibility</h3><p>Glass may never cost legibility. These numbers come from the tint values above, with the worst colour directly behind the glass and no credit for blur.</p></div>
+    <div style="display:grid;gap:16px">
+      <div class="tscroll"><table class="ct"><caption>Text contrast on glass, primary ink / secondary ink, with the worst colour sitting directly behind the glass and no blur credit</caption>
+<thead><tr><th scope="col">Material</th><th scope="col">Pure white</th><th scope="col">Pure black</th><th scope="col">Uber paper (broadside)</th><th scope="col">Netflix paper (darkroom)</th><th scope="col">Anthropic paper (lumen)</th><th scope="col">Lowest</th></tr></thead>
+<tbody><tr><th scope="row">Light glass, regular (72% tint)</th><td>17.0 / 11.0</td><td>8.4 / 5.4</td><td>15.9 / 10.3</td><td>8.6 / 5.6</td><td>8.5 / 5.5</td><td class="pass">8.4 / 5.4</td></tr><tr><th scope="row">Light glass, thick (86% tint)</th><td>16.8 / 10.9</td><td>12.1 / 7.8</td><td>16.3 / 10.6</td><td>12.2 / 7.9</td><td>12.2 / 7.9</td><td class="pass">12.1 / 7.8</td></tr><tr><th scope="row">Dark glass, regular (76% tint)</th><td>7.7 / 5.1</td><td>17.4 / 11.6</td><td>8.5 / 5.7</td><td>17.2 / 11.5</td><td>17.2 / 11.5</td><td class="pass">7.7 / 5.1</td></tr><tr><th scope="row">Dark glass, thick (86% tint)</th><td>11.0 / 7.3</td><td>17.1 / 11.4</td><td>11.6 / 7.8</td><td>16.9 / 11.3</td><td>16.9 / 11.3</td><td class="pass">11.0 / 7.3</td></tr></tbody></table></div>
+      <ul>
+        <li><b>Reduced transparency:</b> <code>prefers-reduced-transparency</code> swaps glass for the solid tint in each band. The switch at the top of this page shows it.</li>
+        <li><b>No backdrop filter:</b> browsers without it get the same solid fallback.</li>
+        <li><b>Labels:</b> tab and dock labels use primary ink only. Secondary ink appears on thick glass.</li>
+        <li><b>Targets:</b> every glass control is 44px or more.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section class="close" id="pick" aria-label="Recommendation and questions">
+  <div>
+    <h2>My pick: A</h2>
+    <p><b>The tab bar is the bottom menu you asked for.</b> The name only shares its strip with one chip, so it stays whole at any width. Every frequent control sits under the thumb.</p>
+    <p>Companies becomes a real page, which suits the round 3 company pages. From C, I would borrow the changing button later, for Mind map and Next story.</p>
+    <p>B is the safe fallback if you want the smallest change to the code.</p>
+  </div>
+  <div>
+    <h2>Questions for you</h2>
+    <ol>
+      <li><b>Companies as a tab.</b> Fine to turn the companies menu into a full page, or keep it a sheet?</li>
+      <li><b>Glass tint.</b> Should the glass follow each story’s paper (light over Uber), or always stay dark like today’s chrome?</li>
+      <li><b>Testers’ bar.</b> Testers have no Add. Three tabs, or give them a Saved tab in its place?</li>
+      <li><b>The filter.</b> It is at the top in A. Do you change lanes often enough to want it in the bottom bar instead?</li>
+      <li><b>The duckling.</b> Keep it floating above the bar, or tuck it into the Profile tab once testing ends?</li>
+    </ol>
+  </div>
+  <p class="foot">Mockups, not the build. Story copy, companies and the Netflix revenue split come from the prototype’s data. Streak, XP, the tester’s name and the ingestion log are sample values. Company tiles use monograms; no brand marks are used for the glass style.</p>
+</section>
+
+</main>
+<script>
+(function () {
+  var t = document.getElementById('solid-toggle');
+  if (!t) return;
+  t.addEventListener('change', function () { document.documentElement.classList.toggle('solid', t.checked); });
+})();
+</script>

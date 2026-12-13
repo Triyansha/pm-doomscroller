@@ -35,18 +35,22 @@ async function renderApp(role: 'owner' | 'tester', welcome = false) {
 }
 
 describe('tester view', () => {
-  it('a tester has no add button, and their profile has no spending or testers link', async () => {
+  it('a tester has no Add in the menu, and their profile has no spending or testers link', async () => {
     const el = await renderApp('tester');
-    expect(el.querySelector('[aria-label="Add an article or publication"]')).toBeNull();
-    await act(async () => fireEvent.click(el.querySelector('.bar-stat.xp')!));
+    await act(async () => fireEvent.click(el.querySelector('.strip-menu')!));
+    expect(document.body.textContent).not.toContain('Add to library');
+    await act(async () => fireEvent.keyDown(document.body, { key: 'Escape' }));
+    await act(async () => fireEvent.click(el.querySelector('.strip-streak')!));
     expect(document.body.textContent).not.toContain('Spending this month');
     expect(document.body.textContent).not.toContain('Beta testers');
   });
 
-  it('the owner keeps the add button and gets a Beta testers link in the profile', async () => {
+  it('the owner keeps Add in the menu and gets a Beta testers link in the profile', async () => {
     const el = await renderApp('owner');
-    expect(el.querySelector('[aria-label="Add an article or publication"]')).not.toBeNull();
-    await act(async () => fireEvent.click(el.querySelector('.bar-stat.xp')!));
+    await act(async () => fireEvent.click(el.querySelector('.strip-menu')!));
+    expect(document.body.textContent).toContain('Add to library');
+    await act(async () => fireEvent.keyDown(document.body, { key: 'Escape' }));
+    await act(async () => fireEvent.click(el.querySelector('.strip-streak')!));
     expect(document.body.textContent).toContain('Spending this month');
     expect(document.body.textContent).toContain('Beta testers');
   });
@@ -132,7 +136,7 @@ describe('takeWelcomeParam', () => {
   });
 });
 
-describe('Companies | Blogs filter (owner, 2026-12-12)', () => {
+describe('Companies | Blogs filter (owner, 2026-12-12; set from the glass menu since D1)', () => {
   it('splits the feed into company reports and blogs, and remembers the choice', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline'); }));
     const co = { ...alpha, id: 'co-story', source: { ...alpha.source, publisherSlug: 'figma', publisher: 'Figma Blog' } } as Story;
@@ -140,26 +144,20 @@ describe('Companies | Blogs filter (owner, 2026-12-12)', () => {
     const el = document.body.appendChild(document.createElement('div'));
     await act(async () => createRoot(el).render(<StoreProvider stories={[co, blog]}><App stories={[co, blog]} /></StoreProvider>));
     const ids = () => [...el.querySelectorAll('.feed-item[data-id]')].map((x) => (x as HTMLElement).dataset.id);
-    const btn = () => el.querySelector<HTMLButtonElement>('.lanes-btn')!;
-    // the row is hidden until the filter button opens it, and closes after a pick
-    const tap = async (label: string) => {
-      await act(async () => fireEvent.click(btn()));
-      await act(async () => fireEvent.click([...el.querySelectorAll('.lanes button')].find((b) => b.textContent === label)!));
+    const pick = async (label: string) => {
+      await act(async () => fireEvent.click(el.querySelector('.strip-menu')!));
+      await act(async () => fireEvent.click([...document.querySelectorAll('.menu-seg button')].find((b) => b.textContent === label)!));
+      await act(async () => fireEvent.keyDown(document.body, { key: 'Escape' }));
     };
-    expect(el.querySelector('.lanes')).toBeNull();
-    expect(btn().getAttribute('aria-expanded')).toBe('false');
     expect(ids()).toEqual(['co-story', 'blog-story']);
-    await tap('Companies');
-    expect(el.querySelector('.lanes')).toBeNull();
-    expect(btn().classList.contains('on')).toBe(true);
-    expect(btn().getAttribute('aria-label')).toContain('Companies');
+    await pick('Companies');
     expect(ids()).toEqual(['co-story']);
     expect(localStorage.getItem('pmds:lane')).toBe('company');
-    await tap('Blogs');
+    await pick('Blogs');
     expect(ids()).toEqual(['blog-story']);
-    await tap('All');
+    await pick('All');
     expect(ids()).toHaveLength(2);
-    expect(btn().classList.contains('on')).toBe(false);
+    expect(localStorage.getItem('pmds:lane')).toBeNull();
   });
 });
 

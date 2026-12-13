@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowSquareOut, Cards, CheckCircle, Newspaper, Target, BookmarkSimple } from '@phosphor-icons/react';
+import { ArrowSquareOut, Cards, CheckCircle, Newspaper, Target, BookmarkSimple } from '@phosphor-icons/react';
 import type { Story } from '../types';
 import type { TimelineNode } from '../../../shared/timeline';
 import { companyBySlug } from '../data/companies';
@@ -9,6 +9,7 @@ import { Logo } from './Logo';
 import { ReaderSheet } from './Sheets';
 import { normalizeUrl, useStore } from '../store';
 import { useDialog } from '../dialog';
+import { Strip } from './Chrome';
 import { BUSINESS } from '../data/business.generated';
 import { BusinessModel, type StoryLinkProps } from './BusinessModel';
 
@@ -180,12 +181,7 @@ export function CompanyPage({
   const node = (it: Item) => <Node it={it} story={it.storyId ? storyById.get(it.storyId) : undefined} onOpen={open} />;
   return (
     <div className="cpage" role="dialog" aria-modal="true" aria-label={`${c?.name || slug}: everything in your library`} tabIndex={-1} ref={ref}>
-      <header className="cpage-bar">
-        <button className="icon-btn" onClick={onClose} aria-label="Back to the feed">
-          <ArrowLeft size={20} />
-        </button>
-        <span className="cpage-title">{c?.name || slug}</span>
-      </header>
+      <Strip back={{ label: 'Back to the feed', onClick: onClose }} />
       <div
         className="cpage-scroll"
         ref={scroller}

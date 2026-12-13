@@ -1,7 +1,7 @@
 // Floating feedback button (owner request 2026-12-09): a small hovering emoji that opens a box for
 // a quick note. Each note is saved with where the owner was (story, slide, screen) and reviewed
 // with Claude at the end of the day (docs/backlog.md).
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Sheet } from './Sheets';
 
 /** section: on a company page with a business model, the section in view ("Money map"). */
@@ -38,10 +38,10 @@ export async function sendFeedback(text: string, context: FeedbackContext, f: ty
   }
 }
 
-export function FeedbackButton({ onOpen, hidden, className = 'fb-fab' }: { onOpen: () => void; hidden: boolean; className?: string }) {
+export function FeedbackButton({ onOpen, hidden, className = 'fb-fab', style }: { onOpen: () => void; hidden: boolean; className?: string; style?: CSSProperties }) {
   if (hidden) return null;
   return (
-    <button className={className} onClick={onOpen} aria-label="Send feedback" title="Send feedback">
+    <button className={className} style={style} onClick={onOpen} aria-label="Send feedback" title="Send feedback">
       <span aria-hidden="true">🐣</span>
     </button>
   );

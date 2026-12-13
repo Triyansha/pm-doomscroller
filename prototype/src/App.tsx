@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TestersSheet } from './components/TestersSheet';
-import { List, Plus, Flame, Funnel, House, SlidersHorizontal, X } from '@phosphor-icons/react';
 import { StoryView, type StoryNav } from './components/StoryView';
 import { FeedbackButton, FeedbackSheet } from './components/Feedback';
-import { Welcome, markWelcomed } from './components/Welcome';
-import { CompaniesMenu, CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, SubmitSheet } from './components/Sheets';
-import { Logo } from './components/Logo';
+import { Welcome, markWelcomed, markMenuSeen } from './components/Welcome';
+import { CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, SubmitSheet } from './components/Sheets';
+import { ChromeProvider, CompaniesPage, Menu, Strip, Tags, tintClass, tintOf, tintStyle, useWide, CHROME_TINT, type ChromeApi } from './components/Chrome';
+import { themeStyle } from './theme';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
 import { sectionInView } from './components/BusinessModel';
@@ -33,11 +33,6 @@ type Overlay =
  * `audit`: the ?audit=<storyId> mode (audit.ts, main.tsx): `stories` is the one pending story from
  * /api/audit/pending and the app makes no background calls of its own (no private-story poll).
  */
-const LANES: [Lane | null, string][] = [
-  [null, 'All'],
-  ['company', 'Companies'],
-  ['blog', 'Blogs'],
-];
 const LANE_KEY = 'pmds:lane';
 function readLane(): Lane | null {
   try {
@@ -113,14 +108,18 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   }, [loadUser, audit]);
   const allStories = useMemo(() => [...userStories, ...ordered], [userStories, ordered]);
   const [filter, setFilter] = useState<string | null>(null);
-  // Companies | Blogs filter on top of the feed (owner, 2026-12-12), remembered on this device
-  const [lane, setLaneState] = useState<Lane | null>(readLane);
-  // the row stays hidden until the filter button opens it (owner, 2026-12-12: don't eat screen space)
-  const [lanesOpen, setLanesOpen] = useState(false);
+  // Companies | Blogs filter on top of the feed (owner, 2026-12-12), remembered on this device. It is set
+  // from the menu and shown as a tag under the strip (glass D1); the audit mode shows its one story unfiltered.
+  const [laneState, setLaneState] = useState<Lane | null>(readLane);
+  const lane = audit ? null : laneState;
   const setLane = useCallback((l: Lane | null) => {
     setLaneState(l);
     writeLane(l);
+    feed.current?.scrollTo({ top: 0, behavior: scrollBehavior(false) });
   }, []);
+  // the glass menu (top right of the strip); it opens over the feed and over the chrome pages
+  const [menuOpen, setMenuOpen] = useState(false);
+  const wide = useWide();
   const [overlay, setOverlay] = useState<Overlay>(null);
   // Something new on top that you haven't seen: open there instead of where you left off (owner, 2026-12-12).
   const startTop = useRef(!audit && opensAtTop(ordered[0]?.id, s.seenStories));
@@ -210,7 +209,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // not while a sheet or overlay is open (including a story's own self-check sheet), nor while typing
-      if (overlay || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest('input, textarea, select') || document.querySelector('[role="dialog"]')) return;
+      if (overlay || menuOpen || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest('input, textarea, select') || document.querySelector('[role="dialog"]')) return;
       const i = visible.findIndex((x) => x.id === active);
       const k = e.key;
       if (k === 'ArrowDown' || k === 'j') {
@@ -242,7 +241,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [overlay, visible, active, scrollToStory, toggleBookmark]);
+  }, [overlay, menuOpen, visible, active, scrollToStory, toggleBookmark]);
 
   const storyOf = useCallback((id: string) => allStories.find((x) => x.id === id) ?? null, [allStories]);
 
@@ -265,74 +264,72 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   };
 
 
+  // Glass D1: the strip and the duckling take the paper of the story on screen (light or dark glass,
+  // tinted with its hue); with no story on screen they use the palette chrome.
+  const tint = useMemo(() => {
+    if (!activeStory) return CHROME_TINT;
+    const t = themeStyle(activeStory.theme);
+    return tintOf(t['--paper'], t['--ink']);
+  }, [activeStory]);
+  const goHome = useCallback(() => {
+    setMenuOpen(false);
+    setOverlay(null);
+    feed.current?.scrollTo({ top: 0, behavior: scrollBehavior(true) });
+  }, []);
+  const openFromMenu = useCallback((o: Overlay) => {
+    setMenuOpen(false);
+    setOverlay(o);
+  }, []);
+  const chrome: ChromeApi = useMemo(
+    () => ({
+      streak,
+      xp: s.xp,
+      level: lv,
+      menuOpen,
+      openMenu: () => {
+        markMenuSeen();
+        setMenuOpen((o) => !o);
+      },
+      openProfile: () => openFromMenu({ k: 'profile' }),
+      goHome,
+    }),
+    [streak, s.xp, lv, menuOpen, openFromMenu, goHome],
+  );
+  // What sits under the strip on a phone (the lane, filter and offline tags, the stale-run note): the story
+  // starts below it, so it never covers the progress bar or the company chip.
+  const app = useRef<HTMLDivElement>(null);
+  const under = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const set = () => app.current?.style.setProperty('--under-h', `${under.current?.offsetHeight ? under.current.offsetHeight + 6 : 0}px`);
+    set();
+    if (!under.current || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(set);
+    ro.observe(under.current);
+    return () => ro.disconnect();
+  });
+  const tags = (inStrip: boolean) =>
+    audit ? null : (
+      <Tags
+        lane={lane}
+        onClearLane={() => setLane(null)}
+        filter={filter}
+        filterName={filter ? companyBySlug(filter)?.name : undefined}
+        onClearFilter={() => setFilter(null)}
+        offline={offline}
+        inStrip={inStrip}
+        tint={tint}
+      />
+    );
+
   return (
-    <div className="app">
+    <ChromeProvider value={chrome}>
+    <div className="app" ref={app}>
       <a href="#feed" className="skip">Skip to feed</a>
-      <header className="bar">
-        <button className="icon-btn" onClick={() => setOverlay({ k: 'companies' })} aria-label="Companies and filters">
-          <List size={20} />
-        </button>
-        {/* Home: back to the newest story at the top of the feed (owner feedback 2026-12-09, backlog R4) */}
-        <button className="icon-btn" onClick={() => feed.current?.scrollTo({ top: 0, behavior: scrollBehavior(true) })} aria-label="Back to the newest story">
-          <House size={20} />
-        </button>
-        <span className="brand">PM Doomscroller</span>
-        {filter && (
-          <button className="chip filter-chip" onClick={() => setFilter(null)} aria-label={`Clear filter: ${companyBySlug(filter)?.name}`}>
-            <Funnel size={12} aria-hidden="true" />
-            <Logo slug={filter} size={14} />
-            <X size={11} weight="bold" aria-hidden="true" />
-          </button>
-        )}
-        {offline && (
-          <span className="chip offline-chip" title="Showing the stories saved in the app">
-            Offline
-          </span>
-        )}
-        <span className="bar-gap" />
-        {!audit && (
-          <button
-            className={`icon-btn lanes-btn${lane ? ' on' : ''}`}
-            onClick={() => setLanesOpen((o) => !o)}
-            aria-expanded={lanesOpen}
-            aria-controls="lanes"
-            aria-label={lane ? `Filter: ${lane === 'company' ? 'Companies' : 'Blogs'}. Change filter` : 'Filter: companies or blogs'}
-          >
-            <SlidersHorizontal size={20} weight={lane ? 'bold' : 'regular'} aria-hidden="true" />
-            {lane && <span className="lanes-dot" aria-hidden="true" />}
-          </button>
-        )}
-        <button className="bar-stat xp" onClick={() => setOverlay({ k: 'profile' })} aria-label={`Progress: ${streak} day streak, ${s.xp} xp, level ${lv.name}`}>
-          <Flame size={14} weight="fill" aria-hidden="true" />
-          <span>{streak}</span>
-          <span className="ring" style={{ ['--p' as string]: lv.pct }} aria-hidden="true" />
-        </button>
-        {/* beta testers read and play only (docs/superpowers/specs/2026-12-10-beta-invites-design.md) */}
-        {owner && (
-          <button className="icon-btn" onClick={() => setOverlay({ k: 'submit' })} aria-label="Add an article or publication">
-            <Plus size={20} />
-          </button>
-        )}
-      </header>
-      {stale && !audit && <StaleBanner message={stale} />}
-      {!audit && lanesOpen && (
-        <nav className="lanes" id="lanes" aria-label="Show stories from">
-          {LANES.map(([l, label]) => (
-            <button
-              key={label}
-              className={`lane${lane === l ? ' on' : ''}`}
-              aria-pressed={lane === l}
-              onClick={() => {
-                setLane(l);
-                setLanesOpen(false);
-                feed.current?.scrollTo({ top: 0, behavior: scrollBehavior(false) });
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-      )}
+      <Strip tint={tint} tags={wide ? tags(true) : undefined} />
+      <div className="under-strip" ref={under}>
+        {!wide && tags(false)}
+        {stale && !audit && <StaleBanner message={stale} className={`glass ${tintClass(tint)}`} style={tintStyle(tint)} />}
+      </div>
 
       <main id="feed" className="feed" ref={feed} tabIndex={-1}>
         {visible.map((st, i) => (
@@ -340,7 +337,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
             {/* only the stories near the one on screen are drawn; the rest are empty, same-height placeholders */}
             {Math.abs(i - activeIndex) <= FEED_WINDOW && <StoryView
               story={st}
-              active={active === st.id && !overlay && !welcome}
+              active={active === st.id && !overlay && !welcome && !menuOpen}
               initialSlide={s.slidePos[st.id] || 0}
               onCompany={(slug) => setOverlay({ k: 'company', slug })}
               onRead={(story) => setOverlay({ k: 'reader', story })}
@@ -360,10 +357,10 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         </div>
       </main>
 
-      {/* sits under every sheet (z-index), so the story's own self-check sheet covers it too */}
-      <FeedbackButton hidden={!!overlay || welcome} onOpen={() => setOverlay({ k: 'feedback' })} />
+      {/* sits under every sheet (z-index), so the story's own self-check sheet covers it too; bottom left, in the footer row */}
+      <FeedbackButton hidden={!!overlay || welcome || menuOpen} className={`fb-fab glass ${tintClass(tint)}`} style={tintStyle(tint)} onOpen={() => setOverlay({ k: 'feedback' })} />
       {/* company pages get their own duckling, above the page (owner, 2026-12-12) */}
-      {overlay?.k === 'company' && <FeedbackButton hidden={false} className="fb-fab on-page" onOpen={() => setOverlay({ k: 'feedback', from: overlay.slug, section: sectionInView(document.querySelector<HTMLElement>('.cpage-scroll')) })} />}
+      {overlay?.k === 'company' && !menuOpen && <FeedbackButton hidden={false} className={`fb-fab on-page glass ${tintClass(CHROME_TINT)}`} style={tintStyle(CHROME_TINT)} onOpen={() => setOverlay({ k: 'feedback', from: overlay.slug, section: sectionInView(document.querySelector<HTMLElement>('.cpage-scroll')) })} />}
 
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => (
@@ -391,8 +388,26 @@ export default function App({ stories, offline = false, audit = false, stale, ro
       {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={fromCompany ? () => setOverlay({ k: 'company', slug: fromCompany }) : close} />}
       {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} onOpenCost={owner ? () => setOverlay({ k: 'cost' }) : undefined} onOpenTesters={owner ? () => setOverlay({ k: 'testers' }) : undefined} />}
       {overlay?.k === 'companies' && (
-        <CompaniesMenu filter={filter} setFilter={setFilter} onOpen={(slug) => setOverlay({ k: 'company', slug })} onClose={close} />
+        <CompaniesPage filter={filter} setFilter={setFilter} onOpen={(slug) => setOverlay({ k: 'company', slug })} onClose={close} />
+      )}
+      {menuOpen && (
+        <Menu
+          owner={owner}
+          lane={lane}
+          setLane={setLane}
+          // over a chrome page the menu is chrome glass; over the feed it follows the story
+          tint={overlay ? CHROME_TINT : tint}
+          wide={wide}
+          onClose={() => setMenuOpen(false)}
+          onFeed={goHome}
+          onCompanies={() => openFromMenu({ k: 'companies' })}
+          onProfile={() => openFromMenu({ k: 'profile' })}
+          onAdd={() => openFromMenu({ k: 'submit' })}
+          onCost={() => openFromMenu({ k: 'cost' })}
+          onTesters={() => openFromMenu({ k: 'testers' })}
+        />
       )}
     </div>
+    </ChromeProvider>
   );
 }

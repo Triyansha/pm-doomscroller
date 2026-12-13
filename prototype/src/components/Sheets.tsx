@@ -25,7 +25,7 @@ import { failureReason, rejectionMessage, sendErrorMessage } from '../pdf-reason
 import { sourceHref } from '../source-url';
 import { listJobs, retryJob, sendPdf, deletePdf, fetchReader, ApiError, type ReaderPayload, postSubmit, submitFailure, listSubmissions, type SubmissionRow, type Job, type JobState, fetchCost, fetchRunDetail, type RunDetail, fetchMetrics } from '../api';
 import type { Story } from '../types';
-import { COMPANIES, companyBySlug } from '../data/companies';
+import { companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
 import { LEVELS, TZ, levelOf, useStore } from '../store';
 import { localDay } from '../../../shared/events';
@@ -36,6 +36,7 @@ import { isOfflineSubmit, onFlushed, pending } from '../sync';
 import { nextRunLabel } from '../../../shared/schedule';
 import type { CostPayload, CostLine } from '../../../shared/cost';
 import { SKILL_LABEL } from '../data/skills';
+import { Page } from './Chrome';
 
 const STEPS: { key: JobState; label: string }[] = [
   { key: 'queued', label: 'Sent' },
@@ -796,7 +797,7 @@ export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost, onOpen
   const inProgress = stories.filter((x) => s.doneSlides[x.id]?.length && !s.finished[x.id]);
   const badges = Object.entries(BADGES).filter(([k]) => !k.startsWith('comp-') || s.achievements.includes(k));
   return (
-    <Sheet title="Your progress" onClose={onClose}>
+    <Page title="Your progress" onClose={onClose} className="profile-page">
       <div className="prof-top">
         <div className="prof-stat">
           <Flame size={22} weight="fill" aria-hidden="true" />
@@ -904,39 +905,10 @@ export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost, onOpen
           Reset prototype progress
         </button>
       </div>
-    </Sheet>
+      <button className="pill pill-solid keep-going" onClick={onClose}>
+        Keep scrolling
+      </button>
+    </Page>
   );
 }
 
-export function CompaniesMenu({ filter, setFilter, onOpen, onClose }: { filter: string | null; setFilter: (s: string | null) => void; onOpen: (s: string) => void; onClose: () => void }) {
-  return (
-    <Sheet title="Companies" onClose={onClose}>
-      <p className="sheet-lede">Tap a mark to filter the feed. Press and hold, or use the info button, for its own posts and the coverage that mentions it.</p>
-      <ul className="co-grid">
-        <li>
-          <button className={`co-tile${filter === null ? ' on' : ''}`} onClick={() => (setFilter(null), onClose())} aria-pressed={filter === null}>
-            <span className="logo logo-mono" style={{ width: 28, height: 28 }}>∗</span>
-            <span>Everything</span>
-          </button>
-        </li>
-        {COMPANIES.filter((c) => !c.links.some((l) => l.label === '_publisher')).map((c) => (
-          <li key={c.slug}>
-            <button
-              className={`co-tile${filter === c.slug ? ' on' : ''}`}
-              onClick={() => (setFilter(c.slug), onClose())}
-              onContextMenu={(e) => (e.preventDefault(), onOpen(c.slug))}
-              aria-pressed={filter === c.slug}
-              aria-label={`Filter feed to ${c.name}`}
-            >
-              <Logo slug={c.slug} size={28} />
-              <span>{c.name}</span>
-            </button>
-            <button className="co-info" onClick={() => onOpen(c.slug)} aria-label={`About ${c.name}: its posts and coverage`}>
-              i
-            </button>
-          </li>
-        ))}
-      </ul>
-    </Sheet>
-  );
-}

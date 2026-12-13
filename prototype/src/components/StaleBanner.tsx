@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { X } from '@phosphor-icons/react';
 
 const STALE_KEY = 'pmds-stale-dismissed';
 
 /** Quiet one-line note when a scheduled run hasn't published (TD §12). Dismissed for the session, per message. */
-export function StaleBanner({ message }: { message: string }) {
+export function StaleBanner({ message, className = '', style }: { message: string; className?: string; style?: CSSProperties }) {
   const [hidden, setHidden] = useState(() => {
     try {
       return sessionStorage.getItem(STALE_KEY) === message;
@@ -14,7 +14,7 @@ export function StaleBanner({ message }: { message: string }) {
   });
   if (hidden) return null;
   return (
-    <div className="stale-banner" role="status">
+    <div className={`stale-banner ${className}`} style={style} role="status">
       <span>{message}</span>
       <button
         className="icon-btn"

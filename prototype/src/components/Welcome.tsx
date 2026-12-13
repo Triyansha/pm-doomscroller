@@ -2,13 +2,32 @@
 // every time they sign in with an invite link (/api/join redirects to /?welcome=<their name>), and on any
 // open before they've tapped "Let's scroll" once. The owner can see it at /?welcome=1.
 import { useEffect, useRef } from 'react';
+import { ArrowUp } from '@phosphor-icons/react';
+import { Strip } from './Chrome';
 
 const SEEN_KEY = 'pmds:welcomed';
+const MENU_KEY = 'pmds:menu-seen';
+
+/** The first-run hint at the menu goes once the menu has been opened (glass D1). */
+export function menuSeen(): boolean {
+  try {
+    return localStorage.getItem(MENU_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+export function markMenuSeen() {
+  try {
+    localStorage.setItem(MENU_KEY, '1');
+  } catch {
+    /* private mode: the hint shows again on the next welcome */
+  }
+}
 
 const STEPS: [string, string][] = [
   ['👆', 'Swipe up for the next story'],
   ['👉', 'Swipe sideways through slides'],
-  ['🔥', 'Play the quizzes, keep your streak'],
+  ['☰', 'Companies, filters and your streak are in the menu, top right'],
   ['🐣', 'Tap the duckling to tell us anything'],
 ];
 
@@ -51,6 +70,14 @@ export function Welcome({ name, onStart }: { name?: string; onStart: () => void 
   useEffect(() => start.current?.focus({ preventScroll: true }), []);
   return (
     <div className="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      {/* the strip as it will be, so the hint can point at its menu button */}
+      <Strip inert className="welcome-strip" />
+      {!menuSeen() && (
+        <p className="welcome-hint glass thick band-dark">
+          <span>Companies, filters and your streak live in this menu.</span>
+          <ArrowUp size={16} weight="bold" aria-hidden="true" />
+        </p>
+      )}
       <div className="welcome-inner">
         <p className="welcome-eyebrow">
           <img src="/favicon.svg" alt="" width={22} height={22} />
@@ -64,7 +91,7 @@ export function Welcome({ name, onStart }: { name?: string; onStart: () => void 
 
         <ul className="welcome-steps">
           {STEPS.map(([ico, text]) => (
-            <li key={text} className={ico === '🐣' ? 'welcome-duck' : undefined}>
+            <li key={text} className={ico === '🐣' ? 'welcome-duck' : ico === '☰' ? 'welcome-menu' : undefined}>
               <span className="welcome-ico" aria-hidden="true">
                 {ico}
               </span>

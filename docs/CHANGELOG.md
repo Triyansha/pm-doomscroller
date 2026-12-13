@@ -2,6 +2,10 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-13 09:00 PST — d591c17
+- business models: 49 companies (44 new, pilot five refreshed); logo test allows the monogram fallback
+- docs: changelog for release d4d8fe7
+
 ## 2026-12-12 19:35 PST — d4d8fe7
 - test(e2e): open Add from the menu (the + button moved into the glass menu)
 - research: glass D1 build screenshots at 360, 390 and 1280

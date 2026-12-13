@@ -2,6 +2,21 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-12 19:35 PST — d4d8fe7
+- test(e2e): open Add from the menu (the + button moved into the glass menu)
+- research: glass D1 build screenshots at 360, 390 and 1280
+- welcome: shorter menu step; shot-glass reads oklch papers
+- gates: audit, a11y and contrast check the glass strip, menu, pages and both glass bands
+- test: glass D1 strip, menu, lane tag, Companies page, name tap and duckling
+- feat: glass D1 chrome in Midnight Volt (strip, menu, tags, Companies and Profile pages)
+- plan: glass D1 Midnight Volt build plan
+- research: glass direction D (menu at top right, no bottom bar), 11 palettes, D in Chrome
+- research: glass A in five palettes, and A in Chrome vs the home-screen app
+- research: Liquid Glass redesign mockups, three directions across every screen
+- feat: Companies | Blogs row opens from a filter button in the top bar
+- library: follow the 10 new startups' own company blogs (owner-approved companies, 2026-12-12)
+- docs: changelog for release 989e1f8
+
 ## 2026-12-12 15:13 PST — 989e1f8
 - feat: pilot business models (Amazon, Figma, Netflix, OpenAI, Exa); finishing a story survives an added final round
 - merge feature/new-companies into build/v1

@@ -2,6 +2,11 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-14 22:51 PST — 8a9a633
+- research: arXiv explainer mockups (skateboard-robot story with Mobbin-backed animations, ladder, board)
+- merge main (library runs) into build/v1
+- docs: changelog for release daa1ed6
+
 ## 2026-12-13 15:32 PST — daa1ed6
 - links: every added link is ingested, and its log row has a button listing the stories it led to
 - business models: all 55 companies; the fix step gets repair rules and a second round

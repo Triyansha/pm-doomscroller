@@ -12,7 +12,7 @@
 //   7. prototype/src/data/stories/exa-pricing.ts as the worked example.
 // version = sha256(text).slice(0, 12): any change to any part gives a new prompt version.
 //
-// User message: the length band, the source reference fields, the triage JSON, the guide §8 rows for
+// User message: the length band, RESEARCH_BLOCK for a research paper, the source reference fields, the triage JSON, the guide §8 rows for
 // the item's competencies, up to 10 related candidates, then the source (≤ MAX_SOURCE_CHARS) in a
 // fenceSource() fence followed by SOURCE_RULE. The source goes last so the instructions above it are
 // read first and nothing after the fence can be mistaken for part of it.
@@ -152,6 +152,7 @@ const GLOSSARY = [
   '- hook-repeat: the hook repeats the heading (or reuses most of its meaning words). The hook is the PM "so what", not the heading again.',
   '- dup-id: a slide id used twice.',
   `- last-opinion: the last slide is not the opinion, or it has fewer than ${L.debate[0]} or more than ${L.debate[1]} debate prompts.`,
+  '- closing-repeat: the closing opinion\'s stance restates slide 1 (its heading, hook or paragraph). The last line must add an insight the opening did not have.',
   `- callit: a callit without exactly ${L.callitOptions} options and exactly 1 correct one.`,
   `- timeline: a timeline outside ${L.timeline[0]}-${L.timeline[1]} events.`,
   `- evidence: an evidence slide outside ${L.evidence[0]}-${L.evidence[1]} items.`,
@@ -214,7 +215,26 @@ export type PromptItem = {
   author?: string;
   embedPolicy?: string;
   paywall?: string;
+  /** The item's source is the research-papers source (shared/research.ts): add RESEARCH_BLOCK. */
+  research?: boolean;
 };
+
+/**
+ * Extra instructions for a research paper (owner, 2026-12-15): an explainer for a reader with no
+ * computer-science background, in the same story schema and under the same lint as every story.
+ */
+export const RESEARCH_BLOCK = [
+  'THIS SOURCE IS A RESEARCH PAPER. Write it as an explainer, not a PM case. These instructions override the brief wherever they differ; the story schema, the slide-kind rules and the lint rules stay exactly the same.',
+  '- The reader has no computer-science, maths or lab background. Define every technical term in plain words the first time it appears, in the same sentence or the next one ("a graph neural network, a program that learns from how points connect to each other, ..."). Never use an acronym before spelling it out and saying what it is. Prefer an everyday comparison to jargon.',
+  '- Open with the problem in the world the paper attacks and why it was hard, before any method. Slide 1 states what the paper found or built and why it matters, in plain words.',
+  '- Explain the method step by step, one step per slide, in the order the work happens. Draw it: at least one `flow` slide showing the pipeline (inputs, each step, the output) and, where the method has parts that fit together, a second `mindmap` of its components. Use `compare` or `big` cues for the headline numbers, and say what each number measures.',
+  '- Say why the methodology matters: what earlier approaches did, what this changes, the cost or speed or accuracy trade-off it makes, and its limits (what it was not tested on, what could break it). An `evidence` slide for the results and a `paths` slide for "the old way vs this way" fit well.',
+  '- Then what it changes: who can do something new because of it, and what a product team or business could build, buy or stop doing as a result. This is where the PM angle lives; never invent a company decision the paper does not describe.',
+  '- `decision`-style slides become method choices the authors made: why this design and not the obvious alternative. Quizzes test understanding of the method and its consequences (apply it to a new case, predict what happens if one step is removed, spot the trade-off), never recall of a number.',
+  '- Every number about the paper comes from the source text. If the source is only an abstract, keep to what it says, go shorter, and explain the ideas around it rather than inventing details of the method.',
+  '- `subjects` may be empty when no listed company is the subject. Pick `competencies` from what the story trains (usually technical and ai-product).',
+].join('\n');
+
 export type RelatedCandidate = { id: string; h: string; subjects: string[] };
 
 export function buildUserMessage(
@@ -235,6 +255,7 @@ export function buildUserMessage(
   return [
     `Write this story in ${plan.band} slides: ${plan.note}.`,
     '',
+    ...(item.research ? [RESEARCH_BLOCK, ''] : []),
     'Source reference (for story.source; title is in the source below):',
     JSON.stringify(ref, null, 2),
     '',

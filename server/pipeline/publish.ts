@@ -16,6 +16,7 @@ import type { Db } from '../db/client.js';
 import { items, stories } from '../db/schema.js';
 import type { LintReport } from '../../shared/lint.js';
 import type { Story } from '../../shared/schema.js';
+import { balanceCallits } from '../../shared/callit.js';
 
 export const THEME_SLUGS: readonly string[] = Object.keys(THEMES);
 
@@ -91,7 +92,8 @@ export async function persistCandidate(
 ): Promise<string> {
   const theme = themeFor(story.subjects[0] ?? story.id);
   const id = await uniqueStoryId(db, story.id, item.id);
-  const json: Story = { ...story, id, theme };
+  // the quiz answers' order is fixed by id (shared/callit.ts), so the id must be final first
+  const json: Story = balanceCallits({ ...story, id, theme });
   const rowId = await writeStoryRow(db, item.id, json, { status: 'pending_audit', report, attempts, theme, ...meta });
   await db.update(items).set({ status: 'storied' }).where(eq(items.id, item.id));
   return rowId;

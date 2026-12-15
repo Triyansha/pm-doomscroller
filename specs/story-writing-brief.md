@@ -53,6 +53,8 @@ In `evidence` slides, every item's text must start with its attribution in the s
 - `callit` 2–4 per story in the body, placed before the reveal, **plus the final round** (below). `why` ≤ 45 words on every option.
 - `metric` — a metric to challenge, with its counter-metric.
 - `opinion` — always last: a concrete stance (≤ 35 words), `mindChange`, 3–4 `debate` prompts.
+- **The closing line adds something new** (owner, 2026-12-15). The `opinion` stance is the reader's last takeaway: a sharper conclusion, a next move, a condition or a second-order consequence the story earned. It never restates slide 1's heading, hook or paragraph in other words (the lint's `closing-repeat` rule catches a restatement). Ask: "What does the reader know now that they did not know on slide 1?" and write that.
+- **No "argue the one you did not pick" device** (owner, 2026-12-15: it read as meaningless). Do not tell the reader to argue for the option they did not choose, on a `paths` slide, a `callit`, a debate prompt or anywhere else. Defending the alternative happens in the content itself: the `paths` slide lays out its strongest case fairly, and `mindChange` names what would flip the verdict.
 
 ## Quizzes test PM judgement, not recall (owner, 2026-12-12)
 The owner found the quizzes "a very basic question a child could answer". Every `callit`:
@@ -60,6 +62,13 @@ The owner found the quizzes "a very basic question a child could answer". Every 
 - **Has three plausible options a smart PM could pick.** The wrong ones are tempting mistakes real PMs make (the vanity metric, the obvious-but-wrong lever, the right idea at the wrong time), never jokes or straw men. Within a few words of each other in length; the correct one is never the longest or the most detailed, or it gives itself away.
 - **Explains every option in `why`**: why the right one wins *in this situation* and exactly what each wrong one misses. The reader should learn from a wrong answer.
 - Uses the story's facts as the setting, but the judgement is the point: metric choice, trade-off, sequencing, pricing, risk, what to test first, what would change your mind.
+
+**Make them hard (owner, 2026-12-15: quizzes were still "so easy a child could answer").** A good quiz is one a sharp PM gets wrong about a third of the time. Each one should need at least one of:
+- **Application to a new case**: the story's mechanism moved to a different company, market or constraint, so the reader has to transfer the idea, not recognise it.
+- **A real trade-off**: two options that are both good, where the right one depends on a detail in the scenario (stage, margin, segment, reversibility, timing). The prompt states that detail; the reader has to notice it.
+- **Second-order effects**: what happens next quarter, to the other side of the market, to a competitor's response, or to the metric that was not being watched.
+- **A numbers judgement**: a quick estimate or comparison from figures given in the prompt.
+Distractors are the answers a smart, busy PM would give: right for a slightly different situation, a first-order answer when the question is about the second-order one, or the textbook move that fails here. Never an option that is obviously silly, off-topic, or ruled out by the previous slide. Do not signal the answer with words like "always", "never", "only" in the wrong ones, or by making the right one the most hedged. Write the options in any order; the app fixes where the correct one appears.
 
 **The final round.** The 3 slides just before the closing `opinion` are a final round of `callit` scenarios (heading like "Final round: you're the PM"; then plain headings) that test the whole story, harder than the body ones, each from a different angle (for example a metric call, a trade-off call and a "what would you do next" call). These replace the old debate rehearsal at the end; keep the `debate` prompts short, as they are no longer shown.
 

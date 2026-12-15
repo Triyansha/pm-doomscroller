@@ -31,6 +31,7 @@ import { inWindow, type ItemWindow } from './window.js';
 import { bumpCounts } from '../counts.js';
 import { CompetencySchema } from '../../shared/schema.js';
 import { MODEL_HAIKU } from '../../shared/pricing.js';
+import { RESEARCH_CATEGORY } from '../../shared/research.js';
 
 type Item = typeof items.$inferSelect;
 
@@ -147,6 +148,8 @@ export const triageRequest = (item: Item, publisher: string, system: string): Ll
  */
 export async function applyTriage(
   ctx: RunCtx, item: Item, answer: LlmResult | { error: string }, slugs: Set<string>, batch: boolean,
+  /** The item's source is the research-papers source: never skipped for lacking a PM decision (owner, 2026-12-15). */
+  research = false,
 ): Promise<void> {
   const prior = (item.triage as { attempts?: number } | null)?.attempts ?? 0;
   const set = async (status: string, triage: unknown) => {
@@ -160,7 +163,7 @@ export async function applyTriage(
     const parsed = TriageSchema.safeParse(res.toolInput);
     if (!parsed.success) return await set('triage_failed', failure(ctx.runId, prior + 1, parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')));
     const t = { ...parsed.data, subjects: parsed.data.subjects.filter((s) => slugs.has(s)), mentions: parsed.data.mentions.filter((s) => slugs.has(s)) };
-    const length = lengthFromTriage(t);
+    const length = research ? 50 : lengthFromTriage(t);
     const total = totalScore(t);
     if (length === null) {
       const skipReason = t.scores.decision === 0 ? 'no real decision' : t.scores.alternative === 0 ? 'no credible alternative' : `score ${total} below 10`;
@@ -173,23 +176,27 @@ export async function applyTriage(
   }
 }
 
-async function triageOne(ctx: RunCtx, item: Item, publisher: string, system: string, slugs: Set<string>): Promise<void> {
+async function triageOne(ctx: RunCtx, item: Item, publisher: string, system: string, slugs: Set<string>, research: boolean): Promise<void> {
   let answer: LlmResult | { error: string };
   try {
     answer = await ctx.llm.create(triageRequest(item, publisher, system));
   } catch (e) {
     answer = { error: e instanceof Error ? e.message : String(e) };
   }
-  await applyTriage(ctx, item, answer, slugs, false);
+  await applyTriage(ctx, item, answer, slugs, false, research);
 }
 
-/** The system prompt and the source names and company slugs triage needs (read once per call). */
-export async function triageContext(ctx: RunCtx): Promise<{ system: string; names: Map<string, string>; slugs: Set<string> }> {
-  const srcRows = await ctx.db.select({ id: sources.id, name: sources.name, companySlug: sources.companySlug }).from(sources);
+/**
+ * The system prompt and the source names and company slugs triage needs (read once per call), and
+ * the ids of research-papers sources (shared/research.ts).
+ */
+export async function triageContext(ctx: RunCtx): Promise<{ system: string; names: Map<string, string>; slugs: Set<string>; research: Set<string> }> {
+  const srcRows = await ctx.db.select({ id: sources.id, name: sources.name, companySlug: sources.companySlug, category: sources.category }).from(sources);
   const names = new Map(srcRows.map((s) => [s.id, s.name]));
+  const research = new Set(srcRows.filter((s) => s.category === RESEARCH_CATEGORY).map((s) => s.id));
   const slugList = [...new Set(srcRows.map((s) => s.companySlug).filter((s): s is string => !!s))].sort();
   try {
-    return { system: systemText(slugList), names, slugs: new Set(slugList) };
+    return { system: systemText(slugList), names, slugs: new Set(slugList), research };
   } catch (e) {
     await ctx.log(`triage: ${e instanceof Error ? e.message : String(e)}`);
     throw e;
@@ -199,12 +206,12 @@ export async function triageContext(ctx: RunCtx): Promise<{ system: string; name
 /** Triages the given items (6 at a time). Returns how many were handled. Never throws for one item's failure. */
 export async function triageItems(ctx: RunCtx, list: Item[]): Promise<number> {
   if (!list.length) return 0;
-  const { system, names, slugs } = await triageContext(ctx);
+  const { system, names, slugs, research } = await triageContext(ctx);
   let next = 0;
   const worker = async () => {
     while (next < list.length) {
       const item = list[next++]!;
-      await triageOne(ctx, item, names.get(item.sourceId) ?? 'unknown', system, slugs);
+      await triageOne(ctx, item, names.get(item.sourceId) ?? 'unknown', system, slugs, research.has(item.sourceId));
     }
   };
   await Promise.all(Array.from({ length: Math.min(TRIAGE_CONCURRENCY, list.length) }, worker));

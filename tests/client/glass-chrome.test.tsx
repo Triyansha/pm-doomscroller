@@ -84,7 +84,7 @@ describe('the menu', () => {
     await click(el.querySelector('.strip-menu'));
     const m = menu()!;
     expect(m).not.toBeNull();
-    expect([...m.querySelectorAll('.menu-seg button')].map((b) => b.textContent)).toEqual(['All', 'Companies', 'Blogs']);
+    expect([...m.querySelectorAll('.menu-seg button')].map((b) => b.textContent)).toEqual(['All', 'Companies', 'Blogs', 'Research']);
     expect([...m.querySelectorAll('.menu-row')].map((b) => b.firstChild && (b.querySelector('.rt')!.firstChild!.textContent))).toEqual(['Feed', 'Companies', 'Add to library', 'Spending this month', 'Beta testers']);
     expect(m.querySelector('.menu-prof')).not.toBeNull();
   });
@@ -119,6 +119,16 @@ describe('the menu', () => {
     expect(document.querySelector('.menu-seg button.on')!.textContent).toBe('Blogs');
     expect([...el.querySelectorAll('.feed-item[data-id]')].map((x) => (x as HTMLElement).dataset.id)).toEqual(['blog-story']);
     expect(localStorage.getItem('pmds:lane')).toBe('blog');
+  });
+
+  it('the Research lane shows only research stories and its tag reads "Research only"', async () => {
+    const el = await renderApp();
+    await click(el.querySelector('.strip-menu'));
+    await click([...document.querySelectorAll('.menu-seg button')].find((b) => b.textContent === 'Research'));
+    expect(document.querySelector('.menu-seg button.on')!.textContent).toBe('Research');
+    expect(localStorage.getItem('pmds:lane')).toBe('research');
+    expect(el.querySelectorAll('.feed-item[data-id]')).toHaveLength(0);
+    expect(document.body.textContent).toContain('Research only');
   });
 
   it('opens Spending and Beta testers for the owner', async () => {

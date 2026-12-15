@@ -5,7 +5,7 @@
 // Rule ids are fixed strings: the generator prompt and the retry-with-errors flow quote them.
 //   content:   banned, emoji, middot, eyebrow, word-limit, quote-length, attribution, grounding-url, grounding-number
 //   structure: length, slide1, mindmap-slot, mindmap-center, mindmap-target, cue, cue-stack, hook-repeat,
-//              dup-id, last-opinion, callit, timeline, evidence, flow
+//              dup-id, last-opinion, closing-repeat, callit, timeline, evidence, flow
 //   metadata:  basis, related (a warning; the caller drops the unknown id)
 //
 // Sources: specs/PRD-v2.md (Global Constraints, S1-S5, E1-E2, L1) and specs/tech-design.md §4.7.
@@ -241,6 +241,12 @@ export function lintStory(story: Story, ctx: LintContext = {}): LintReport {
   else {
     const [dmin, dmax] = LIMITS.debate;
     if (last.debate.length < dmin || last.debate.length > dmax) err('last-opinion', last.id, `${last.debate.length} debate prompts; the opinion needs ${dmin}-${dmax}`);
+    // The closing takeaway must add something new, never restate the opening (owner, 2026-12-15).
+    if (first && first.kind === 'text') {
+      const opening = [first.h, first.hook, first.p].filter((x): x is string => !!x);
+      if (opening.some((o) => restates(last.stance, o)))
+        err('closing-repeat', last.id, `the closing stance restates slide 1; end on a new insight: "${clip(last.stance)}"`);
+    }
   }
 
   if (ctx.knownStoryIds)

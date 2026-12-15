@@ -10,6 +10,7 @@ import type { WeeklyMetrics } from '../../shared/metrics';
 import type { CostPayload } from '../../shared/cost';
 import type { PdfJobStatus, PdfJobView } from '../../shared/pdf-job';
 import { PDF_UPLOAD_CONFLICT, type PdfUploadConflict } from '../../shared/pdf-upload';
+import { idbFeedCache, type CachedFeed, type FeedCacheStore } from './feed-cache';
 
 export type JobState = PdfJobStatus;
 export type Job = PdfJobView;
@@ -39,7 +40,9 @@ export type Viewer = { role: 'owner' | 'tester'; name?: string };
 export type FeedResult =
   | { kind: 'ok'; stories: Story[]; nextRun: string; stale?: string; viewer: Viewer }
   | { kind: 'locked'; message?: string } // 401: no owner or tester cookie on this browser, or the invite was turned off
-  | { kind: 'failed' }; // network error, timeout, 5xx, empty, or no api/ behind this server (vite dev)
+  // network error, timeout, 5xx, empty, or no api/ behind this server (vite dev). `cached`: the
+  // stories this device saved on its last good load, shown offline in place of the bundled ones.
+  | { kind: 'failed'; cached?: Story[] };
 
 /**
  * The first feed load's budget. AbortSignal.timeout covers the body too, and the feed body grows
@@ -47,27 +50,140 @@ export type FeedResult =
  */
 export const FEED_TIMEOUT_MS = 20_000;
 
-/** GET /api/feed. Never throws; what to show on failure is gateDecision's call (gate.ts). */
 /** The feed filter each story belongs to (server/routes/feed.ts Lane), filled by every feed fetch. */
-export type Lane = 'company' | 'blog';
+export type Lane = 'company' | 'blog' | 'research';
+export const isLane = (x: unknown): x is Lane => x === 'company' || x === 'blog' || x === 'research';
 const LANES = new Map<string, Lane>();
 const rememberLanes = (lanes: unknown) => {
-  if (lanes && typeof lanes === 'object') for (const [id, l] of Object.entries(lanes)) if (l === 'company' || l === 'blog') LANES.set(id, l);
+  if (lanes && typeof lanes === 'object') for (const [id, l] of Object.entries(lanes)) if (isLane(l)) LANES.set(id, l);
 };
 /** A story's lane; one the server never tagged (the bundled offline stories) falls back to `guess`. */
 export const laneOf = (id: string, guess: () => Lane): Lane => LANES.get(id) ?? guess();
 
-export async function fetchFeed(timeoutMs = FEED_TIMEOUT_MS): Promise<FeedResult> {
+/** Most stories one ?ids= request names (server/routes/feed.ts MAX_IDS is 100; this keeps URLs short). */
+export const IDS_PER_REQUEST = 40;
+/** More changed stories than this and one full fetch is simpler than many ?ids= requests. */
+export const MAX_DELTA = 120;
+
+interface FeedBody { stories?: Story[]; nextRun?: string; stale?: string; viewer?: Viewer; lanes?: unknown; index?: unknown }
+interface IndexEntry { id: string; lane: Lane; v: string }
+type Got = { kind: 'locked'; message?: string } | { kind: 'failed' } | { kind: 'body'; b: FeedBody };
+
+async function getFeed(url: string, timeoutMs: number): Promise<Got> {
   try {
-    const r = await fetch('/api/feed', { credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs) });
+    const r = await fetch(url, { credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs) });
     if (r.status === 401) return { kind: 'locked', message: await r.json().then((b: { error?: string }) => b.error, () => undefined) };
     if (!r.ok || !r.headers.get('content-type')?.includes('application/json')) return { kind: 'failed' };
-    const b = (await r.json()) as { stories?: Story[]; nextRun?: string; stale?: string; viewer?: Viewer; lanes?: unknown };
-    if (!Array.isArray(b.stories) || !b.stories.length) return { kind: 'failed' };
-    rememberLanes(b.lanes);
-    return { kind: 'ok', stories: b.stories, nextRun: String(b.nextRun ?? ''), stale: b.stale, viewer: b.viewer?.role === 'tester' ? b.viewer : { role: 'owner' } };
+    return { kind: 'body', b: (await r.json()) as FeedBody };
   } catch {
     return { kind: 'failed' };
+  }
+}
+
+function parseIndex(x: unknown): IndexEntry[] | null {
+  if (!Array.isArray(x)) return null;
+  const out: IndexEntry[] = [];
+  for (const e of x) {
+    if (!e || typeof e !== 'object') return null;
+    const { id, lane, v } = e as Record<string, unknown>;
+    if (typeof id !== 'string' || typeof v !== 'string') return null;
+    out.push({ id, v, lane: isLane(lane) ? lane : 'blog' });
+  }
+  return out;
+}
+
+const viewerOf = (b: FeedBody): Viewer => (b.viewer?.role === 'tester' ? b.viewer : { role: 'owner' });
+
+function ok(b: FeedBody, stories: Story[], lanes: Record<string, Lane>): FeedResult {
+  rememberLanes(lanes);
+  return { kind: 'ok', stories, nextRun: String(b.nextRun ?? ''), stale: b.stale, viewer: viewerOf(b) };
+}
+
+/** The feed could not be reached: offer the device's saved stories (and their lanes), if any. */
+function offline(cached: CachedFeed | null): FeedResult {
+  if (!cached?.stories.length) return { kind: 'failed' };
+  rememberLanes(cached.lanes);
+  return { kind: 'failed', cached: cached.stories };
+}
+
+function lanesOf(index: IndexEntry[]): Record<string, Lane> {
+  const lanes: Record<string, Lane> = {};
+  for (const e of index) lanes[e.id] = e.lane;
+  return lanes;
+}
+
+/**
+ * With a cached feed: fetch the index, then only the stories that are new or changed. Null means
+ * "do a full fetch instead" (an old server without ?index=1, too many changes, an ?ids= failure).
+ */
+async function deltaFeed(cached: CachedFeed, timeoutMs: number, cache: FeedCacheStore): Promise<FeedResult | null> {
+  const g = await getFeed('/api/feed?index=1', timeoutMs);
+  if (g.kind === 'locked') return g;
+  if (g.kind === 'failed') return offline(cached);
+  const index = parseIndex(g.b.index);
+  if (!index) return null;
+  if (!index.length) return { kind: 'failed' };
+  const have = new Map(cached.stories.map((s) => [s.id, s]));
+  const current = (e: IndexEntry) => have.has(e.id) && cached.v[e.id] === e.v;
+  const need = index.filter((e) => !current(e)).map((e) => e.id);
+  if (need.length > MAX_DELTA) return null;
+  const fresh = new Map<string, Story>();
+  for (let i = 0; i < need.length; i += IDS_PER_REQUEST) {
+    const chunk = need.slice(i, i + IDS_PER_REQUEST);
+    const c = await getFeed(`/api/feed?ids=${chunk.map(encodeURIComponent).join(',')}`, timeoutMs);
+    if (c.kind === 'locked') return c;
+    if (c.kind === 'failed' || !Array.isArray(c.b.stories)) return null;
+    for (const s of c.b.stories) fresh.set(s.id, s);
+  }
+  const stories: Story[] = [];
+  const v: Record<string, string> = {};
+  for (const e of index) {
+    // a story retired between the two calls is simply left out
+    const s = fresh.get(e.id) ?? (current(e) ? have.get(e.id) : undefined);
+    if (!s) continue;
+    stories.push(s);
+    v[e.id] = e.v;
+  }
+  if (!stories.length) return { kind: 'failed' };
+  const lanes = lanesOf(index);
+  if (need.length || stories.length !== cached.stories.length) await cache.save({ stories, lanes, v }).catch(() => undefined);
+  return ok(g.b, stories, lanes);
+}
+
+async function fullFeed(timeoutMs: number, cache: FeedCacheStore, cached: CachedFeed | null): Promise<FeedResult> {
+  const g = await getFeed('/api/feed', timeoutMs);
+  if (g.kind === 'locked') return g;
+  if (g.kind === 'failed') return offline(cached);
+  const b = g.b;
+  if (!Array.isArray(b.stories) || !b.stories.length) return { kind: 'failed' };
+  const index = parseIndex(b.index);
+  const lanes: Record<string, Lane> = {};
+  if (b.lanes && typeof b.lanes === 'object') for (const [id, l] of Object.entries(b.lanes)) if (isLane(l)) lanes[id] = l;
+  // an older server sends no index (no versions): nothing to cache against
+  if (index) {
+    const v: Record<string, string> = {};
+    for (const e of index) v[e.id] = e.v;
+    await cache.save({ stories: b.stories, lanes: { ...lanes, ...lanesOf(index) }, v }).catch(() => undefined);
+  }
+  return ok(b, b.stories, lanes);
+}
+
+/**
+ * GET /api/feed. Never throws; what to show on failure is gateDecision's call (gate.ts).
+ * The first load on a device fetches every story and saves them (feed-cache.ts); later loads fetch
+ * the small index and only the stories that are new or changed (owner, 2026-12-15).
+ */
+export async function fetchFeed(timeoutMs = FEED_TIMEOUT_MS, cache: FeedCacheStore = idbFeedCache): Promise<FeedResult> {
+  let cached: CachedFeed | null = null;
+  try {
+    cached = await cache.load().catch(() => null);
+    if (cached?.stories.length) {
+      const res = await deltaFeed(cached, timeoutMs, cache);
+      if (res) return res;
+    }
+    return await fullFeed(timeoutMs, cache, cached);
+  } catch {
+    return offline(cached);
   }
 }
 

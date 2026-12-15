@@ -18,7 +18,12 @@
     { "text": "it remains to be seen" },
     { "text": "only time will tell" },
     { "text": "Aced" },
-    { "text": "Exponent", "caseSensitive": true }
+    { "text": "Exponent", "caseSensitive": true },
+    { "text": "argue the one you", "$comment": "owner, 2026-12-15: the 'now argue the one you did not pick' device read as meaningless" },
+    { "text": "argue the path you" },
+    { "text": "argue the option you" },
+    { "text": "argue the side you" },
+    { "text": "argue for the one you" }
   ],
   "structural": [
     { "rule": "middot", "text": "Middle-dot-joined meta strings (a · between two tokens)." },

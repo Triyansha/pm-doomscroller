@@ -3,7 +3,7 @@ import { createHmac } from 'node:crypto';
 import { makeFeed } from '../../server/routes/feed';
 import { makeStory } from '../../server/routes/story';
 import { seed, storyRowId } from '../../server/db/seed';
-import { runs, stories } from '../../server/db/schema';
+import { items, runs, sources, stories } from '../../server/db/schema';
 import { eq } from 'drizzle-orm';
 import { fakeLlm } from '../helpers/fake-llm';
 import { STORIES } from '../../prototype/src/data/stories/index.eager';
@@ -87,6 +87,58 @@ describe('GET /api/feed', () => {
   it('feed rejects a bad since with 400', async () => {
     const res = await feed(owned('https://app.test/api/feed?since=yesterday'));
     expect(res.status).toBe(400);
+  });
+});
+
+describe('GET /api/feed index and ids (device cache)', () => {
+  type Body = { stories: Story[]; lanes: Record<string, string>; index?: { id: string; lane: string; v: string }[] };
+  const get = async (q: string) => (await feed(owned(`https://app.test/api/feed${q}`)).then((r) => r.json())) as Body;
+
+  it('the full feed carries an index in the same order as the stories', async () => {
+    await seed(db);
+    const b = await get('');
+    expect(b.index!.map((e) => e.id)).toEqual(b.stories.map((s) => s.id));
+    for (const e of b.index!) expect(e.v).toMatch(/^[0-9a-f]{12}$/);
+  });
+
+  it('?index=1 sends no story bodies, only ids, lanes and versions', async () => {
+    await seed(db);
+    const full = await get('');
+    const idx = await get('?index=1');
+    expect(idx.stories).toEqual([]);
+    expect(idx.index).toEqual(full.index);
+    expect(JSON.stringify(idx).length).toBeLessThan(JSON.stringify(full).length / 5);
+  });
+
+  it('a story whose JSON changes gets a new version', async () => {
+    await seed(db);
+    const before = (await get('?index=1')).index!.find((e) => e.id === STORIES[0].id)!;
+    await db.update(stories).set({ json: { ...STORIES[0], simulated: 'edited' } }).where(eq(stories.id, storyRowId(STORIES[0].id)));
+    const after = (await get('?index=1')).index!.find((e) => e.id === STORIES[0].id)!;
+    expect(after.v).not.toBe(before.v);
+  });
+
+  it('?ids= returns only the named published stories', async () => {
+    await seed(db);
+    const ids = [STORIES[0].id, STORIES[1].id, 'nope'];
+    const b = await get(`?ids=${ids.map(encodeURIComponent).join(',')}`);
+    expect(new Set(b.stories.map((s) => s.id))).toEqual(new Set(ids.slice(0, 2)));
+    expect(b.index).toBeUndefined();
+  });
+
+  it('?ids= refuses an empty or oversized list', async () => {
+    expect((await feed(owned('https://app.test/api/feed?ids='))).status).toBe(400);
+    const many = Array.from({ length: 101 }, (_, i) => `s${i}`).join(',');
+    expect((await feed(owned(`https://app.test/api/feed?ids=${many}`))).status).toBe(400);
+  });
+
+  it("a story from the research-papers source is in the 'research' lane", async () => {
+    const [src] = await db.insert(sources).values({ slug: 'research-papers', name: 'Research papers', kind: 'publication', category: 'research-papers', origin: 'user', active: false }).returning();
+    const [it1] = await db.insert(items).values({ sourceId: src!.id, kind: 'article', url: 'https://arxiv.org/abs/1', normalizedUrl: 'arxiv.org/abs/1', title: 'Paper' }).returning();
+    await db.insert(stories).values({ itemId: it1!.id, json: { ...STORIES[0], id: 'paper-1' }, status: 'published', publishedAt: new Date('2030-01-01T00:00:00Z') });
+    const b = await get('');
+    expect(b.lanes['paper-1']).toBe('research');
+    expect(b.index!.find((e) => e.id === 'paper-1')!.lane).toBe('research');
   });
 });
 

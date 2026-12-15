@@ -44,6 +44,7 @@ import type { RunCtx, RunStatus } from '../run.js';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage, supportsEffort, type ModelId } from '../../shared/pricing.js';
 import { medianRunCost, remainingRuns } from '../forecast.js';
 import { SCHEMA_VERSION, storyJsonSchema } from '../../shared/schema.js';
+import { RESEARCH_CATEGORY } from '../../shared/research.js';
 import { buildSystemPrompt, buildUserMessage, lengthPlan, MAX_RELATED, readGuideVersion, STORY_TOOL, type PromptItem, type RelatedCandidate } from './prompt.js';
 import { selectItems } from './select.js';
 import { inWindow, type ItemWindow } from './window.js';
@@ -101,7 +102,7 @@ export const parseTriage = (raw: unknown): StoredTriage | null => {
 };
 
 type ItemRow = typeof items.$inferSelect;
-type SourceRow = { name: string; embedPolicy: string; paywall: string };
+type SourceRow = { name: string; embedPolicy: string; paywall: string; category?: string | null };
 
 /** The item's source text for the prompt and for lint grounding: extracted text, else title + excerpt. */
 export const sourceTextOf = (item: Pick<ItemRow, 'text' | 'title' | 'excerpt'>): string =>
@@ -117,12 +118,13 @@ function promptItem(item: ItemRow, src: SourceRow | undefined): PromptItem {
     author: item.author ?? undefined,
     embedPolicy: src?.embedPolicy,
     paywall: src ? PAYWALL[src.paywall] : undefined,
+    ...(src?.category === RESEARCH_CATEGORY ? { research: true } : {}),
   };
 }
 
 async function sourceInfo(db: Db): Promise<{ byId: Map<string, SourceRow>; slugs: string[] }> {
   const rows = await db
-    .select({ id: sources.id, name: sources.name, embedPolicy: sources.embedPolicy, paywall: sources.paywall, companySlug: sources.companySlug })
+    .select({ id: sources.id, name: sources.name, embedPolicy: sources.embedPolicy, paywall: sources.paywall, companySlug: sources.companySlug, category: sources.category })
     .from(sources);
   return {
     byId: new Map(rows.map((r) => [r.id, r])),

@@ -108,7 +108,7 @@ export function Strip({ back, tint = CHROME_TINT, tags, inert, className = '' }:
   );
 }
 
-const LANE_NAME: Record<Lane, string> = { company: 'Companies', blog: 'Blogs' };
+const LANE_NAME: Record<Lane, string> = { company: 'Companies', blog: 'Blogs', research: 'Research' };
 
 /** "Companies only ×", "Netflix only ×", "Offline": what is narrowing or feeding the feed, one tap to clear. */
 export function Tags({ lane, onClearLane, filter, filterName, onClearFilter, offline, inStrip, tint }: { lane: Lane | null; onClearLane: () => void; filter: string | null; filterName?: string; onClearFilter: () => void; offline: boolean; inStrip: boolean; tint: Tint }) {
@@ -164,6 +164,7 @@ const LANES: [Lane | null, string][] = [
   [null, 'All'],
   ['company', 'Companies'],
   ['blog', 'Blogs'],
+  ['research', 'Research'],
 ];
 const KEYS: [string[], string][] = [
   [['↑', '↓'], 'Previous or next story'],

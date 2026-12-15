@@ -48,7 +48,7 @@ jobs:
           fi
           git config user.name "pm-doomscroller-bot"
           git config user.email "pm-doomscroller-bot@users.noreply.github.com"
-          git add server/generated/library-urls.json prototype/src/data/companies.generated.ts prototype/src/data/business.generated.ts
+          git add server/generated/library-urls.json server/generated/company-slugs.json prototype/src/data/companies.generated.ts prototype/src/data/business.generated.ts
           git commit -m "chore: regenerate company data from library/companies, library/publications and library/business"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

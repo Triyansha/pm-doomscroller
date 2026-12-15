@@ -1,0 +1,368 @@
+[
+ {
+  "slug": "a16z",
+  "name": "a16z",
+  "kind": "publisher",
+  "home": "https://a16z.com",
+  "mission": "Andreessen Horowitz, a venture capital firm; an interested party when it writes about its own investments.",
+  "missionUrl": "https://a16z.com/about/",
+  "note": "a description, not a mission"
+ },
+ {
+  "slug": "asana",
+  "name": "Asana",
+  "kind": "company",
+  "home": "https://asana.com",
+  "mission": "To help humanity thrive by enabling the world's teams to work together effortlessly.",
+  "missionUrl": "https://asana.com/company"
+ },
+ {
+  "slug": "asml",
+  "name": "ASML",
+  "kind": "company",
+  "home": "https://www.asml.com",
+  "mission": "Together with our partners, we provide leading patterning solutions that drive the advancement of microchips.",
+  "missionUrl": "https://www.asml.com/en/company/about-asml/vision-and-mission",
+  "note": "Mission. Vision is: 'We enable groundbreaking technology to solve some of humanity's toughest challenges.'"
+ },
+ {
+  "slug": "atlassian",
+  "name": "Atlassian",
+  "kind": "company",
+  "home": "https://www.atlassian.com",
+  "mission": "Our mission is to help unleash the potential of every team through open work.",
+  "missionUrl": "https://www.atlassian.com/company"
+ },
+ {
+  "slug": "block",
+  "name": "Block",
+  "kind": "company",
+  "home": "https://block.xyz",
+  "mission": "Block builds simple, powerful tools that make progress towards an economy that’s truly open to all.",
+  "missionUrl": "https://block.xyz/careers",
+  "note": "closest self-description, no formal mission (site also states 'purpose of economic empowerment' on /impact)"
+ },
+ {
+  "slug": "boltz",
+  "name": "Boltz",
+  "kind": "company",
+  "home": "https://boltz.com",
+  "mission": "AI that designs the molecules of tomorrow.",
+  "missionUrl": "https://boltz.com/",
+  "note": "closest self-description, no formal mission (boltz.bio redirects to boltz.com; meta description)"
+ },
+ {
+  "slug": "booking-com",
+  "name": "Booking.com",
+  "kind": "company",
+  "home": "https://www.booking.com",
+  "mission": "Part of Booking Holdings Inc. (NASDAQ: BKNG), the mission of Booking.com is to make it easier for everyone to experience the world.",
+  "missionUrl": "https://www.booking.com/content/about.html"
+ },
+ {
+  "slug": "boring-company",
+  "name": "The Boring Company",
+  "kind": "company",
+  "home": "https://www.boringcompany.com",
+  "mission": "Solve traffic, enable rapid point-to-point transportation and transform cities",
+  "missionUrl": "https://www.boringcompany.com/careers",
+  "note": "Labelled 'The Mission'; homepage: 'The mission: solve traffic, enable rapid point-to-point transportation and transform cities'"
+ },
+ {
+  "slug": "canva",
+  "name": "Canva",
+  "kind": "company",
+  "home": "https://www.canva.com",
+  "mission": "",
+  "missionUrl": "",
+  "note": "canva.com blocks automated fetches; mission not verified verbatim"
+ },
+ {
+  "slug": "chatprd",
+  "name": "ChatPRD",
+  "kind": "company",
+  "home": "https://www.chatprd.ai",
+  "mission": "The #1 AI platform for product managers and their teams.",
+  "missionUrl": "https://www.chatprd.ai/about-us",
+  "note": "closest self-description, no formal mission"
+ },
+ {
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "kind": "company",
+  "home": "https://www.cloudflare.com",
+  "mission": "At Cloudflare, we have our eyes set on an ambitious goal — to help build a better Internet.",
+  "missionUrl": "https://www.cloudflare.com/about-overview/",
+  "note": "Cloudflare's stated mission is 'to help build a better Internet'"
+ },
+ {
+  "slug": "cnbc",
+  "name": "CNBC",
+  "kind": "publisher",
+  "home": "https://www.cnbc.com",
+  "mission": "",
+  "missionUrl": "",
+  "note": "No mission/self-description found on cnbc.com via curl or fetch (page is nav only). Search snippet suggested 'CNBC is the world leader in business news and real-time financial market coverage.' but unverified"
+ },
+ {
+  "slug": "coderabbit",
+  "name": "CodeRabbit",
+  "kind": "company",
+  "home": "https://www.coderabbit.ai",
+  "mission": "We make every software change trustworthy.",
+  "missionUrl": "https://www.coderabbit.ai/about-us",
+  "note": "closest self-description, no formal mission (fetch tool summary)"
+ },
+ {
+  "slug": "cyera",
+  "name": "Cyera",
+  "kind": "company",
+  "home": "https://www.cyera.com",
+  "mission": "Build the trust layer for enterprise AI transformation: an intelligent platform that understands every organization’s data, identities, and agents, and acts on that understanding in real time.",
+  "missionUrl": "https://www.cyera.com/company",
+  "note": "Under heading 'Our Mission'"
+ },
+ {
+  "slug": "deepseek",
+  "name": "DeepSeek",
+  "kind": "company",
+  "home": "https://www.deepseek.com",
+  "mission": "DeepSeek is an AI research company focused on building world-leading general artificial intelligence.",
+  "missionUrl": "https://www.deepseek.com/en",
+  "note": "closest self-description, no formal mission (homepage meta description, English)"
+ },
+ {
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "kind": "company",
+  "home": "https://www.dropbox.com",
+  "mission": "Our mission is to design a more enlightened way of working",
+  "missionUrl": "https://www.dropbox.com/about",
+  "note": "No trailing period on site"
+ },
+ {
+  "slug": "flapping-airplanes",
+  "name": "Flapping Airplanes",
+  "kind": "company",
+  "home": "https://flappingairplanes.com/",
+  "mission": "Our mission is to unlock new markets in AI, including robotics, scientific discovery, and more, by improving unit economics for whole industries.",
+  "missionUrl": "https://flappingairplanes.com/"
+ },
+ {
+  "slug": "form-energy",
+  "name": "Form Energy",
+  "kind": "company",
+  "home": "https://formenergy.com",
+  "mission": "Form Energy is an American company driving innovation in energy technology and manufacturing.",
+  "missionUrl": "https://formenergy.com/",
+  "note": "closest self-description, no formal mission (fetch tool summary; curl could not connect)"
+ },
+ {
+  "slug": "github",
+  "name": "GitHub",
+  "kind": "company",
+  "home": "https://github.com",
+  "mission": "At GitHub, our mission is to accelerate human progress through developer collaboration.",
+  "missionUrl": "https://accessibility.github.com/",
+  "note": "Read on accessibility.github.com; github.com/about itself only has 'The complete developer platform to build, scale, and deliver secure software.'"
+ },
+ {
+  "slug": "greylock",
+  "name": "Greylock",
+  "kind": "publisher",
+  "home": "https://greylock.com",
+  "mission": "We are early partners of remarkable teams building companies that matter.",
+  "missionUrl": "https://greylock.com/",
+  "note": "closest self-description, no formal mission (homepage meta description; fetch tool also saw 'We back category-defining teams.')"
+ },
+ {
+  "slug": "incident-io",
+  "name": "incident.io",
+  "kind": "company",
+  "home": "https://incident.io",
+  "mission": "incident.io is a software reliability platform unifying on-call, agentic root cause analysis, incident response, and status pages – helping teams resolve issues faster.",
+  "missionUrl": "https://incident.io/",
+  "note": "closest self-description, no formal mission (homepage meta description)"
+ },
+ {
+  "slug": "intel",
+  "name": "Intel",
+  "kind": "company",
+  "home": "https://www.intel.com",
+  "mission": "To create world-changing technology that improves the life of every person on the planet.",
+  "missionUrl": "https://www.intel.com/content/www/us/en/company-overview/company-overview.html",
+  "note": "Retrieved via fetch tool summary (curl blocked); not re-verified by raw HTML"
+ },
+ {
+  "slug": "intercom",
+  "name": "Intercom (Fin)",
+  "kind": "company",
+  "home": "https://www.intercom.com",
+  "mission": "Fin's mission is to bring perfect customer experiences to everyone: experiences that are tailored, effective, and efficient, and that help businesses grow by improving customer satisfaction and the customer relationship.",
+  "missionUrl": "https://fin.ai/ai-instructions",
+  "note": "Intercom renamed to Fin in 2026; intercom.com/about now says Fin. Shorten to first clause if needed: 'to bring perfect customer experiences to everyone'"
+ },
+ {
+  "slug": "lyft",
+  "name": "Lyft",
+  "kind": "company",
+  "home": "https://www.lyft.com",
+  "mission": "Whether it's an everyday commute or a journey that changes everything, we are driven by our purpose: to serve and connect.",
+  "missionUrl": "https://www.lyft.com/careers",
+  "note": "Current careers-page purpose; older formal mission (2019 S-1): 'Improve people's lives with the world's best transportation.'"
+ },
+ {
+  "slug": "palantir",
+  "name": "Palantir",
+  "kind": "company",
+  "home": "https://www.palantir.com",
+  "mission": "We build software that empowers organizations to effectively integrate their data, decisions, and operations.",
+  "missionUrl": "https://www.palantir.com/",
+  "note": "closest self-description, no formal mission (homepage meta description); no formal mission sentence found on /about"
+ },
+ {
+  "slug": "paramount",
+  "name": "Paramount Skydance",
+  "kind": "company",
+  "home": "https://www.paramount.com",
+  "mission": "We do this in part by building the studios, platforms and technologies that bring human creativity to life",
+  "missionUrl": "https://www.skydance.com/about",
+  "note": "closest self-description, no formal mission; sentence fragment from fetch tool; paramount.com/about redirects to skydance.com/about (403 to curl)"
+ },
+ {
+  "slug": "railway",
+  "name": "Railway",
+  "kind": "company",
+  "home": "https://railway.com/",
+  "mission": "To uncap people's capacity to build ambitious products.",
+  "missionUrl": "https://railway.com/about"
+ },
+ {
+  "slug": "reddit",
+  "name": "Reddit",
+  "kind": "company",
+  "home": "https://www.redditinc.com",
+  "mission": "Our mission is to empower communities, and make their knowledge accessible to all.",
+  "missionUrl": "https://www.redditinc.com/careers",
+  "note": "Appears in 'Reddit's mission first' values section"
+ },
+ {
+  "slug": "rivian",
+  "name": "Rivian",
+  "kind": "company",
+  "home": "https://rivian.com/",
+  "mission": "We're here to keep the world adventurous forever.",
+  "missionUrl": "https://rivian.com/our-company",
+  "note": "opening line of the Our company page; no sentence is labelled mission"
+ },
+ {
+  "slug": "runway",
+  "name": "Runway",
+  "kind": "company",
+  "home": "https://runwayml.com",
+  "mission": "We are building AI to simulate the world through merging art and science.",
+  "missionUrl": "https://runwayml.com/about",
+  "note": "closest self-description, no formal mission"
+ },
+ {
+  "slug": "samsung",
+  "name": "Samsung Electronics",
+  "kind": "company",
+  "home": "https://www.samsung.com",
+  "mission": "Samsung follows a simple business philosophy: to devote its talent and technology to creating superior products and services that contribute to a better global society.",
+  "missionUrl": "https://www.samsung.com/us/about-us/leadership-and-mission/",
+  "note": "Page headed 'Our mission & approach'"
+ },
+ {
+  "slug": "semianalysis",
+  "name": "SemiAnalysis",
+  "kind": "publisher",
+  "home": "https://semianalysis.com",
+  "mission": "SemiAnalysis exists to close the information gap around the world's most important industry.",
+  "missionUrl": "https://semianalysis.com/about/",
+  "note": "Via fetch tool summary; not seen in raw curl HTML"
+ },
+ {
+  "slug": "sequoia",
+  "name": "Sequoia Capital",
+  "kind": "publisher",
+  "home": "https://www.sequoiacap.com",
+  "mission": "We help the daring build legendary companies from idea to IPO and beyond.",
+  "missionUrl": "https://www.sequoiacap.com/",
+  "note": "closest self-description, no formal mission (homepage meta description)",
+  "aliases": [
+   "sequoia-capital"
+  ]
+ },
+ {
+  "slug": "slack",
+  "name": "Slack",
+  "kind": "company",
+  "home": "https://slack.com",
+  "mission": "Explore remote-friendly, flexible opportunities and join our mission to make work life simpler, more pleasant and more productive.",
+  "missionUrl": "https://slack.com/careers",
+  "note": "Mission phrase embedded in careers page sentence; core: 'make work life simpler, more pleasant and more productive'"
+ },
+ {
+  "slug": "soundcloud",
+  "name": "SoundCloud",
+  "kind": "company",
+  "home": "https://soundcloud.com",
+  "mission": "SoundCloud is a music streaming and sharing platform that empowers artists and fans to connect and share through music.",
+  "missionUrl": "https://soundcloud.com/company/about-us/",
+  "note": "closest self-description, no formal mission"
+ },
+ {
+  "slug": "standard-intelligence",
+  "name": "Standard Intelligence",
+  "kind": "company",
+  "home": "https://si.inc",
+  "mission": "An aligned AGI lab.",
+  "missionUrl": "https://si.inc/",
+  "note": "closest self-description, no formal mission (meta description); page also says 'We’ve raised $75M ... to build models that explore and learn like humans do.'"
+ },
+ {
+  "slug": "stratechery",
+  "name": "Stratechery",
+  "kind": "publisher",
+  "home": "https://stratechery.com",
+  "mission": "Ben Thompson’s analysis of the strategy and business side of technology and media.",
+  "missionUrl": "https://stratechery.com/about/",
+  "note": "a description, not a mission: Stratechery publishes none"
+ },
+ {
+  "slug": "techcrunch",
+  "name": "TechCrunch",
+  "kind": "publisher",
+  "home": "https://techcrunch.com",
+  "mission": "TechCrunch gives readers a front-row seat to the future of innovation.",
+  "missionUrl": "https://techcrunch.com/about-techcrunch/",
+  "note": "closest self-description, no formal mission"
+ },
+ {
+  "slug": "usv",
+  "name": "Union Square Ventures",
+  "kind": "publisher",
+  "home": "https://www.usv.com",
+  "mission": "Union Square Ventures is a venture capital firm based in New York City.",
+  "missionUrl": "https://www.usv.com/",
+  "note": "closest self-description, no formal mission; next sentences: 'For more than two decades, we have invested at the edge of large markets being transformed by technology.'"
+ },
+ {
+  "slug": "warner-bros",
+  "name": "Warner Bros. Discovery",
+  "kind": "company",
+  "home": "https://www.wbd.com",
+  "mission": "we create and distribute world class content that informs, entertains, and inspires our global audiences.",
+  "missionUrl": "https://www.wbd.com/impact/",
+  "note": "Fragment from Impact page intro; wbd.com homepage now redirects to skydance.com (Paramount acquired WBD), so this may be stale"
+ },
+ {
+  "slug": "waymo",
+  "name": "Waymo",
+  "kind": "company",
+  "home": "https://waymo.com",
+  "mission": "Our mission is to be the world’s most trusted driver",
+  "missionUrl": "https://waymo.com/about/"
+ }
+]

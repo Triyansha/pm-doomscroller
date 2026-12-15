@@ -11,7 +11,8 @@ export const GENERATED: Company[] = [
     "label": "_publisher",
     "url": "https://a16z.com"
    }
-  ]
+  ],
+  "logo": "/logos/a16z.png"
  },
  {
   "slug": "airbnb",
@@ -213,8 +214,9 @@ export const GENERATED: Company[] = [
  {
   "slug": "amazon",
   "name": "Amazon",
-  "mission": "We seek to be Earth's most customer-centric company.",
-  "missionUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+  "mission": "Amazon's mission is to be Earth's most customer-centric company.",
+  "missionUrl": "https://www.aboutamazon.com/about-us",
+  "logo": "/logos/amazon.svg",
   "links": [
    {
     "label": "Engineering blog (AWS News Blog)",
@@ -570,6 +572,109 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "asana",
+  "name": "Asana",
+  "mission": "To help humanity thrive by enabling the world's teams to work together effortlessly.",
+  "missionUrl": "https://asana.com/company",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://asana.com"
+   }
+  ],
+  "logo": "/logos/asana.svg"
+ },
+ {
+  "slug": "asml",
+  "name": "ASML",
+  "mission": "Together with our partners, we provide leading patterning solutions that drive the advancement of microchips.",
+  "missionUrl": "https://www.asml.com/en/company/about-asml/vision-and-mission",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.asml.com"
+   }
+  ],
+  "logo": "/logos/asml.svg"
+ },
+ {
+  "slug": "atlassian",
+  "name": "Atlassian",
+  "mission": "Our mission is to help unleash the potential of every team through open work.",
+  "missionUrl": "https://www.atlassian.com/company",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.atlassian.com"
+   }
+  ],
+  "logo": "/logos/atlassian.svg"
+ },
+ {
+  "slug": "block",
+  "name": "Block",
+  "mission": "Block builds simple, powerful tools that make progress towards an economy that’s truly open to all.",
+  "missionUrl": "https://block.xyz/careers",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://block.xyz"
+   }
+  ],
+  "logo": "/logos/block.svg"
+ },
+ {
+  "slug": "boltz",
+  "name": "Boltz",
+  "mission": "AI that designs the molecules of tomorrow.",
+  "missionUrl": "https://boltz.com/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://boltz.com"
+   }
+  ],
+  "logo": "/logos/boltz.svg"
+ },
+ {
+  "slug": "booking-com",
+  "name": "Booking.com",
+  "mission": "Part of Booking Holdings Inc. (NASDAQ: BKNG), the mission of Booking.com is to make it easier for everyone to experience the world.",
+  "missionUrl": "https://www.booking.com/content/about.html",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.booking.com"
+   }
+  ],
+  "logo": "/logos/booking-com.svg"
+ },
+ {
+  "slug": "canva",
+  "name": "Canva",
+  "mission": "",
+  "missionUrl": "",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.canva.com"
+   }
+  ],
+  "logo": "/logos/canva.svg"
+ },
+ {
+  "slug": "chatprd",
+  "name": "ChatPRD",
+  "mission": "The #1 AI platform for product managers and their teams.",
+  "missionUrl": "https://www.chatprd.ai/about-us",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.chatprd.ai"
+   }
+  ]
+ },
+ {
   "slug": "clay",
   "name": "Clay",
   "mission": "We help every company grow to its full potential.",
@@ -660,10 +765,49 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "mission": "At Cloudflare, we have our eyes set on an ambitious goal — to help build a better Internet.",
+  "missionUrl": "https://www.cloudflare.com/about-overview/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.cloudflare.com"
+   }
+  ],
+  "logo": "/logos/cloudflare.svg"
+ },
+ {
+  "slug": "cnbc",
+  "name": "CNBC",
+  "mission": "",
+  "missionUrl": "",
+  "links": [
+   {
+    "label": "_publisher",
+    "url": "https://www.cnbc.com"
+   }
+  ]
+ },
+ {
+  "slug": "coderabbit",
+  "name": "CodeRabbit",
+  "mission": "We make every software change trustworthy.",
+  "missionUrl": "https://www.coderabbit.ai/about-us",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.coderabbit.ai"
+   }
+  ],
+  "logo": "/logos/coderabbit.svg"
+ },
+ {
   "slug": "cognition",
   "name": "Cognition (Devin, Windsurf)",
   "mission": "Our goal is a world where software is good by default, delightful, and everywhere.",
   "missionUrl": "https://cognition.ai/blog/1b-run-rate",
+  "logo": "/logos/cognition.svg",
   "links": [
    {
     "label": "Blog (company, product, research in one stream)",
@@ -835,6 +979,19 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "cyera",
+  "name": "Cyera",
+  "mission": "Build the trust layer for enterprise AI transformation: an intelligent platform that understands every organization’s data, identities, and agents, and acts on that understanding in real time.",
+  "missionUrl": "https://www.cyera.com/company",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.cyera.com"
+   }
+  ],
+  "logo": "/logos/cyera.svg"
+ },
+ {
   "slug": "databricks",
   "name": "Databricks",
   "mission": "Databricks is on a mission to simplify and democratize data and AI, helping data and AI teams solve the world's toughest problems.",
@@ -938,6 +1095,19 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "deepseek",
+  "name": "DeepSeek",
+  "mission": "DeepSeek is an AI research company focused on building world-leading general artificial intelligence.",
+  "missionUrl": "https://www.deepseek.com/en",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.deepseek.com"
+   }
+  ],
+  "logo": "/logos/deepseek.svg"
+ },
+ {
   "slug": "doordash",
   "name": "DoorDash",
   "mission": "At DoorDash, our mission is to empower and grow local economies by opening the doors that connect us to each other.",
@@ -1027,6 +1197,19 @@ export const GENERATED: Company[] = [
     "publisher": "Lenny's Newsletter"
    }
   ]
+ },
+ {
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "mission": "Our mission is to design a more enlightened way of working",
+  "missionUrl": "https://www.dropbox.com/about",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.dropbox.com"
+   }
+  ],
+  "logo": "/logos/dropbox.svg"
  },
  {
   "slug": "duolingo",
@@ -1292,6 +1475,7 @@ export const GENERATED: Company[] = [
   "name": "fal",
   "mission": "Our mission is to amplify and expand human creativity.",
   "missionUrl": "https://fal.ai/about",
+  "logo": "/logos/fal.svg",
   "links": [
    {
     "label": "Company blog (company, funding, trust and safety)",
@@ -1463,6 +1647,7 @@ export const GENERATED: Company[] = [
   "name": "Figure AI",
   "mission": "to bring a commercially viable humanoid to market",
   "missionUrl": "https://www.figure.ai/company",
+  "logo": "/logos/figure-ai.svg",
   "links": [
    {
     "label": "News (product, research, company)",
@@ -1549,10 +1734,158 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "fis",
+  "name": "FIS",
+  "mission": "Our people are dedicated to advancing the way the world pays, banks and invests, by helping our clients to confidently run, grow, and protect their businesses.",
+  "missionUrl": "https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-sweeps-all-eight-chartis-categories-for-the-second-straight-year",
+  "logo": "/logos/fis.svg",
+  "links": [
+   {
+    "label": "Newsroom (Media room)",
+    "url": "https://www.fisglobal.com/about-us/media-room"
+   },
+   {
+    "label": "Press release archive",
+    "url": "https://www.fisglobal.com/about-us/media-room/press-release"
+   },
+   {
+    "label": "Investor relations",
+    "url": "https://www.investor.fisglobal.com/"
+   },
+   {
+    "label": "10-K FY2025 (filed 2026-02-24)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000013/fis-20251231.htm"
+   },
+   {
+    "label": "Q3 2026 earnings release (8-K Ex. 99.1, 2026-11-04)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000061/q32026ex991.htm"
+   },
+   {
+    "label": "10-Q Q3 2026 (filed 2026-11-04)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000063/fis-20260930.htm"
+   },
+   {
+    "label": "Issuer Solutions deal releases",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000119312525083595/d934755dex991.htm"
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-04-17",
+    "title": "Announced the Issuer Solutions acquisition and the Worldpay stake sale",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000119312525083595/d934755dex991.htm",
+    "kind": "decision"
+   },
+   {
+    "date": "2025-07-28",
+    "title": "Partnered with Circle",
+    "url": "https://www.fisglobal.com/about-us/media-room/press-release/2025/fis-partners-with-circle-to-unlock-stablecoin-money-movement",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-01-09",
+    "title": "Closed both deals",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000119312526009759/d947945d8k.htm",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-01-12",
+    "title": "Launched an agentic commerce offering for card issuers",
+    "url": "https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-launches-industry-first-ai-transaction-platform-to-help-banks-lead",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-02-24",
+    "title": "FY2025 results and first 2026 outlook",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000009/q42025ex991.htm",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-05-04",
+    "title": "Announced agentic AI work with Anthropic",
+    "url": "https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-brings-agentic-ai-to-banking-with-anthropic-starting-with-financial-crimes",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-04",
+    "title": "Q2 results and a lowered outlook",
+    "url": "https://www.paymentsdive.com/news/fis-seeks-to-sell-parts-of-capital-markets-unit/826952/",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-10-20",
+    "title": "Sold a non-core prepaid business",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000061/q32026ex991.htm",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-11-04",
+    "title": "Q3 2026 results",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000063/fis-20260930.htm",
+    "kind": "decision"
+   },
+   {
+    "date": "2026-08-04",
+    "title": "FIS seeks to sell parts of capital markets unit",
+    "url": "https://www.paymentsdive.com/news/fis-seeks-to-sell-parts-of-capital-markets-unit/826952/",
+    "kind": "coverage",
+    "publisher": "Payments Dive"
+   },
+   {
+    "date": "2026-03-25",
+    "title": "FIS leans into big bank strategy",
+    "url": "https://www.paymentsdive.com/news/fis-leans-into-big-bank-strategy/815670/",
+    "kind": "coverage",
+    "publisher": "Payments Dive"
+   },
+   {
+    "date": "2026-04-09",
+    "title": "Inside FIS' plans to meet banks' interest in digital assets",
+    "url": "https://www.americanbanker.com/payments/news/fis-plans-to-push-stablecoins-tokenized-assets",
+    "kind": "coverage",
+    "publisher": "American Banker"
+   },
+   {
+    "date": "2026-05-08",
+    "title": "FIS frames tokenized deposits as banks' answer to stablecoins",
+    "url": "https://www.pymnts.com/earnings/2026/fis-frames-tokenized-deposits-as-banks-answer-to-stablecoins/",
+    "kind": "coverage",
+    "publisher": "PYMNTS"
+   }
+  ]
+ },
+ {
+  "slug": "flapping-airplanes",
+  "name": "Flapping Airplanes",
+  "mission": "Our mission is to unlock new markets in AI, including robotics, scientific discovery, and more, by improving unit economics for whole industries.",
+  "missionUrl": "https://flappingairplanes.com/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://flappingairplanes.com/"
+   }
+  ],
+  "logo": "/logos/flapping-airplanes.png"
+ },
+ {
+  "slug": "form-energy",
+  "name": "Form Energy",
+  "mission": "Form Energy is an American company driving innovation in energy technology and manufacturing.",
+  "missionUrl": "https://formenergy.com/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://formenergy.com"
+   }
+  ],
+  "logo": "/logos/form-energy.png"
+ },
+ {
   "slug": "gamma",
   "name": "Gamma",
   "mission": "We envision a future where it's easy for anyone to share their ideas beautifully and quickly",
   "missionUrl": "https://careers.gamma.app/",
+  "logo": "/logos/gamma.svg",
   "links": [
    {
     "label": "Blog (\"Insights\")",
@@ -1615,6 +1948,19 @@ export const GENERATED: Company[] = [
     "kind": "decision"
    }
   ]
+ },
+ {
+  "slug": "github",
+  "name": "GitHub",
+  "mission": "At GitHub, our mission is to accelerate human progress through developer collaboration.",
+  "missionUrl": "https://accessibility.github.com/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://github.com"
+   }
+  ],
+  "logo": "/logos/github.svg"
  },
  {
   "slug": "google-deepmind",
@@ -1700,6 +2046,7 @@ export const GENERATED: Company[] = [
   "name": "Granola",
   "mission": "We want to make it easy to put your company's context to work for you.",
   "missionUrl": "https://www.granola.ai/blog/series-c",
+  "logo": "/logos/granola.svg",
   "links": [
    {
     "label": "Blog (product, company, plus many SEO guides)",
@@ -1774,10 +2121,24 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "greylock",
+  "name": "Greylock",
+  "mission": "We are early partners of remarkable teams building companies that matter.",
+  "missionUrl": "https://greylock.com/",
+  "links": [
+   {
+    "label": "_publisher",
+    "url": "https://greylock.com"
+   }
+  ],
+  "logo": "/logos/greylock.svg"
+ },
+ {
   "slug": "harvey",
   "name": "Harvey",
   "mission": "We're helping the world's best teams transform the way they work.",
   "missionUrl": "https://www.harvey.ai/company",
+  "logo": "/logos/harvey.png",
   "links": [
    {
     "label": "Blog (product, research, company news, customer stories)",
@@ -1943,6 +2304,19 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "incident-io",
+  "name": "incident.io",
+  "mission": "incident.io is a software reliability platform unifying on-call, agentic root cause analysis, incident response, and status pages – helping teams resolve issues faster.",
+  "missionUrl": "https://incident.io/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://incident.io"
+   }
+  ],
+  "logo": "/logos/incident-io.svg"
+ },
+ {
   "slug": "instacart",
   "name": "Instacart (Maplebear Inc.)",
   "mission": "By powering the future of grocery with our retail partners, we give everyone access to the food they love and more time to enjoy it together.",
@@ -2031,10 +2405,37 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "intel",
+  "name": "Intel",
+  "mission": "To create world-changing technology that improves the life of every person on the planet.",
+  "missionUrl": "https://www.intel.com/content/www/us/en/company-overview/company-overview.html",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.intel.com"
+   }
+  ],
+  "logo": "/logos/intel.svg"
+ },
+ {
+  "slug": "intercom",
+  "name": "Intercom (Fin)",
+  "mission": "Fin's mission is to bring perfect customer experiences to everyone: experiences that are tailored, effective, and efficient, and that help businesses grow by improving customer satisfaction and the customer relationship.",
+  "missionUrl": "https://fin.ai/ai-instructions",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.intercom.com"
+   }
+  ],
+  "logo": "/logos/intercom.svg"
+ },
+ {
   "slug": "kalshi",
   "name": "Kalshi",
   "mission": "the ability to price uncertainty and trade on the future should be available to everyone.",
   "missionUrl": "https://news.kalshi.com/p/kalshi-series-g-40-billion-valuation",
+  "logo": "/logos/kalshi.svg",
   "links": [
    {
     "label": "Kalshi News (company-run; mostly market odds and news, plus official announcements)",
@@ -2121,6 +2522,7 @@ export const GENERATED: Company[] = [
   "name": "Legora",
   "mission": "Legora’s mission is to empower exceptional lawyers.",
   "missionUrl": "https://legora.com/about",
+  "logo": "/logos/legora.png",
   "links": [
    {
     "label": "Blog (product, customers, funding)",
@@ -2290,6 +2692,7 @@ export const GENERATED: Company[] = [
   "name": "Lovable",
   "mission": "to create a world where the people closest to a problem have the power to solve it.",
   "missionUrl": "https://lovable.dev/blog/series-c",
+  "logo": "/logos/lovable.svg",
   "links": [
    {
     "label": "Blog (announcements, engineering, customer stories in one stream)",
@@ -2380,6 +2783,19 @@ export const GENERATED: Company[] = [
     "kind": "decision"
    }
   ]
+ },
+ {
+  "slug": "lyft",
+  "name": "Lyft",
+  "mission": "Whether it's an everyday commute or a journey that changes everything, we are driven by our purpose: to serve and connect.",
+  "missionUrl": "https://www.lyft.com/careers",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.lyft.com"
+   }
+  ],
+  "logo": "/logos/lyft.svg"
  },
  {
   "slug": "mercor",
@@ -3158,6 +3574,7 @@ export const GENERATED: Company[] = [
   "name": "OpenEvidence",
   "mission": "Our mission is to help doctors save lives and improve patient care.",
   "missionUrl": "https://www.openevidence.com/about",
+  "logo": "/logos/openevidence.png",
   "links": [
    {
     "label": "Announcements (company news, partnerships, launches)",
@@ -3236,6 +3653,7 @@ export const GENERATED: Company[] = [
   "name": "OpenRouter",
   "mission": "Our mission is to increase AI neurodiversity",
   "missionUrl": "https://openrouter.ai/about",
+  "logo": "/logos/openrouter.svg",
   "links": [
    {
     "label": "Blog (announcements, insights, tutorials, case studies)",
@@ -3316,11 +3734,29 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "palantir",
+  "name": "Palantir",
+  "mission": "We build software that empowers organizations to effectively integrate their data, decisions, and operations.",
+  "missionUrl": "https://www.palantir.com/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.palantir.com"
+   }
+  ],
+  "logo": "/logos/palantir.svg"
+ },
+ {
   "slug": "paramount",
   "name": "Paramount Skydance",
-  "mission": "",
-  "missionUrl": "",
-  "links": []
+  "mission": "We do this in part by building the studios, platforms and technologies that bring human creativity to life",
+  "missionUrl": "https://www.skydance.com/about",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.paramount.com"
+   }
+  ]
  },
  {
   "slug": "perplexity",
@@ -3579,10 +4015,24 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "railway",
+  "name": "Railway",
+  "mission": "To uncap people's capacity to build ambitious products.",
+  "missionUrl": "https://railway.com/about",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://railway.com/"
+   }
+  ],
+  "logo": "/logos/railway.svg"
+ },
+ {
   "slug": "ramp",
   "name": "Ramp",
   "mission": "Save companies time and money",
   "missionUrl": "https://ramp.com/blog/ramp-at-60-billion",
+  "logo": "/logos/ramp.svg",
   "links": [
    {
     "label": "Engineering blog (Ramp Builders)",
@@ -3673,6 +4123,19 @@ export const GENERATED: Company[] = [
     "kind": "decision"
    }
   ]
+ },
+ {
+  "slug": "reddit",
+  "name": "Reddit",
+  "mission": "Our mission is to empower communities, and make their knowledge accessible to all.",
+  "missionUrl": "https://www.redditinc.com/careers",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.redditinc.com"
+   }
+  ],
+  "logo": "/logos/reddit.svg"
  },
  {
   "slug": "replit",
@@ -3772,6 +4235,19 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "rivian",
+  "name": "Rivian",
+  "mission": "We're here to keep the world adventurous forever.",
+  "missionUrl": "https://rivian.com/our-company",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://rivian.com/"
+   }
+  ],
+  "logo": "/logos/rivian.png"
+ },
+ {
   "slug": "robinhood",
   "name": "Robinhood",
   "mission": "We're on a mission to democratize finance for all.",
@@ -3854,10 +4330,37 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "runway",
+  "name": "Runway",
+  "mission": "We are building AI to simulate the world through merging art and science.",
+  "missionUrl": "https://runwayml.com/about",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://runwayml.com"
+   }
+  ],
+  "logo": "/logos/runway.png"
+ },
+ {
+  "slug": "samsung",
+  "name": "Samsung Electronics",
+  "mission": "Samsung follows a simple business philosophy: to devote its talent and technology to creating superior products and services that contribute to a better global society.",
+  "missionUrl": "https://www.samsung.com/us/about-us/leadership-and-mission/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.samsung.com"
+   }
+  ],
+  "logo": "/logos/samsung.svg"
+ },
+ {
   "slug": "scale-ai",
   "name": "Scale AI",
   "mission": "Our mission is to develop reliable AI systems for the world's most important decisions.",
   "missionUrl": "https://scale.com/about",
+  "logo": "/logos/scale-ai.svg",
   "links": [
    {
     "label": "Blog (company, product, defense, research)",
@@ -3936,6 +4439,34 @@ export const GENERATED: Company[] = [
     "kind": "decision"
    }
   ]
+ },
+ {
+  "slug": "semianalysis",
+  "name": "SemiAnalysis",
+  "mission": "SemiAnalysis exists to close the information gap around the world's most important industry.",
+  "missionUrl": "https://semianalysis.com/about/",
+  "links": [
+   {
+    "label": "_publisher",
+    "url": "https://semianalysis.com"
+   }
+  ]
+ },
+ {
+  "slug": "sequoia",
+  "name": "Sequoia Capital",
+  "mission": "We help the daring build legendary companies from idea to IPO and beyond.",
+  "missionUrl": "https://www.sequoiacap.com/",
+  "links": [
+   {
+    "label": "_publisher",
+    "url": "https://www.sequoiacap.com"
+   }
+  ],
+  "aliases": [
+   "sequoia-capital"
+  ],
+  "logo": "/logos/sequoia.png"
  },
  {
   "slug": "shopify",
@@ -4057,6 +4588,7 @@ export const GENERATED: Company[] = [
   "name": "Sierra",
   "mission": "Sierra helps businesses build better, more human customer experiences with AI.",
   "missionUrl": "https://sierra.ai/about",
+  "logo": "/logos/sierra.svg",
   "links": [
    {
     "label": "Blog (product, engineering, company news, customer stories in one stream)",
@@ -4141,6 +4673,19 @@ export const GENERATED: Company[] = [
     "kind": "decision"
    }
   ]
+ },
+ {
+  "slug": "slack",
+  "name": "Slack",
+  "mission": "Explore remote-friendly, flexible opportunities and join our mission to make work life simpler, more pleasant and more productive.",
+  "missionUrl": "https://slack.com/careers",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://slack.com"
+   }
+  ],
+  "logo": "/logos/slack.svg"
  },
  {
   "slug": "snap",
@@ -4231,6 +4776,19 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "soundcloud",
+  "name": "SoundCloud",
+  "mission": "SoundCloud is a music streaming and sharing platform that empowers artists and fans to connect and share through music.",
+  "missionUrl": "https://soundcloud.com/company/about-us/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://soundcloud.com"
+   }
+  ],
+  "logo": "/logos/soundcloud.svg"
+ },
+ {
   "slug": "spotify",
   "name": "Spotify",
   "mission": "Our mission is to deliver creativity to the world—one note, one voice, one idea at a time.",
@@ -4314,6 +4872,19 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "standard-intelligence",
+  "name": "Standard Intelligence",
+  "mission": "An aligned AGI lab.",
+  "missionUrl": "https://si.inc/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://si.inc"
+   }
+  ],
+  "logo": "/logos/standard-intelligence.svg"
+ },
+ {
   "slug": "stratechery",
   "name": "Stratechery",
   "mission": "Ben Thompson’s analysis of the strategy and business side of technology and media.",
@@ -4323,7 +4894,8 @@ export const GENERATED: Company[] = [
     "label": "_publisher",
     "url": "https://stratechery.com"
    }
-  ]
+  ],
+  "logo": "/logos/stratechery.png"
  },
  {
   "slug": "stripe",
@@ -4621,6 +5193,31 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "techcrunch",
+  "name": "TechCrunch",
+  "mission": "TechCrunch gives readers a front-row seat to the future of innovation.",
+  "missionUrl": "https://techcrunch.com/about-techcrunch/",
+  "links": [
+   {
+    "label": "_publisher",
+    "url": "https://techcrunch.com"
+   }
+  ],
+  "logo": "/logos/techcrunch.svg"
+ },
+ {
+  "slug": "boring-company",
+  "name": "The Boring Company",
+  "mission": "Solve traffic, enable rapid point-to-point transportation and transform cities",
+  "missionUrl": "https://www.boringcompany.com/careers",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.boringcompany.com"
+   }
+  ]
+ },
+ {
   "slug": "uber",
   "name": "Uber",
   "mission": "We reimagine the way the world moves for the better",
@@ -4732,6 +5329,19 @@ export const GENERATED: Company[] = [
   ]
  },
  {
+  "slug": "usv",
+  "name": "Union Square Ventures",
+  "mission": "Union Square Ventures is a venture capital firm based in New York City.",
+  "missionUrl": "https://www.usv.com/",
+  "links": [
+   {
+    "label": "_publisher",
+    "url": "https://www.usv.com"
+   }
+  ],
+  "logo": "/logos/usv.png"
+ },
+ {
   "slug": "vercel",
   "name": "Vercel",
   "mission": "Vercel frees the world to ship what’s next",
@@ -4819,22 +5429,34 @@ export const GENERATED: Company[] = [
  {
   "slug": "warner-bros",
   "name": "Warner Bros. Discovery",
-  "mission": "",
-  "missionUrl": "",
-  "links": []
+  "mission": "we create and distribute world class content that informs, entertains, and inspires our global audiences.",
+  "missionUrl": "https://www.wbd.com/impact/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://www.wbd.com"
+   }
+  ]
  },
  {
   "slug": "waymo",
   "name": "Waymo",
-  "mission": "",
-  "missionUrl": "",
-  "links": []
+  "mission": "Our mission is to be the world’s most trusted driver",
+  "missionUrl": "https://waymo.com/about/",
+  "links": [
+   {
+    "label": "Website",
+    "url": "https://waymo.com"
+   }
+  ],
+  "logo": "/logos/waymo.png"
  },
  {
   "slug": "wispr-flow",
   "name": "Wispr Flow",
   "mission": "Our mission is to make interacting with your devices as effortless as talking to a close friend.",
   "missionUrl": "https://wisprflow.ai/about",
+  "logo": "/logos/wispr-flow.svg",
   "links": [
    {
     "label": "Blog (product, company, research)",

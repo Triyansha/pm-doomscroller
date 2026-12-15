@@ -56,7 +56,11 @@ describe('BusinessModel', () => {
     const secs = [...el.querySelectorAll<HTMLElement>('[data-sec]')].map((s) => s.dataset.sec);
     expect(secs.slice(0, 3)).toEqual(['Explainer', 'Explainer', 'Where the money comes from']);
     expect(el.querySelector('h1')!.textContent).toBe('Amazon');
-    expect(el.querySelector('.bm-head p')!.textContent).toBe('Public. Updated after Q3 2026 results.');
+    // the tagline is the company's mission, linked to its source; the freshness note follows it
+    const mission = el.querySelector('.bm-head .bm-mission')!;
+    expect(mission.textContent).toBe("Amazon's mission is to be Earth's most customer-centric company.");
+    expect(mission.querySelector('a')!.getAttribute('href')).toBe('https://www.aboutamazon.com/about-us');
+    expect(el.querySelector('.bm-head .bm-sub')!.textContent).toBe('Public. Updated after Q3 2026 results.');
     const explain = el.querySelector('.bm-explain')!;
     const firstRow = el.querySelector('.bm-row')!;
     expect(explain.compareDocumentPosition(firstRow) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

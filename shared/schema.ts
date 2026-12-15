@@ -241,7 +241,8 @@ export const CompanySchema = obj({
   name: z.string(),
   mission: z.string(),
   missionUrl: z.string(),
-  logo: z.string().optional(), // path to svg
+  logo: z.string().optional(), // path to svg (or png)
+  aliases: z.array(z.string()).optional(), // other slugs stories use for it (e.g. a source named sequoia-capital)
   color: z.string().optional(),
   links: z.array(LinkSchema),
   events: z

@@ -49,6 +49,7 @@ import { buildSystemPrompt, buildUserMessage, lengthPlan, MAX_RELATED, readGuide
 import { selectItems } from './select.js';
 import { inWindow, type ItemWindow } from './window.js';
 import { StoredTriageSchema, type StoredTriage } from './triage.js';
+import { withKnownCompanies } from '../library/known-companies.js';
 
 export { STORY_TOOL };
 
@@ -128,7 +129,7 @@ async function sourceInfo(db: Db): Promise<{ byId: Map<string, SourceRow>; slugs
     .from(sources);
   return {
     byId: new Map(rows.map((r) => [r.id, r])),
-    slugs: [...new Set(rows.map((r) => r.companySlug).filter((s): s is string => !!s))].sort(),
+    slugs: withKnownCompanies(rows.map((r) => r.companySlug).filter((s): s is string => !!s)),
   };
 }
 

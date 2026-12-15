@@ -746,6 +746,9 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .bm-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 16px 16px 0; }
 .bm-head h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
 .bm-head p { font-size: 13px; color: var(--chrome-muted); }
+.bm-head .bm-mission { font-size: 14px; line-height: 1.35; color: var(--chrome-ink); margin-top: 4px; text-wrap: pretty; }
+.bm-head .bm-mission a { display: inline-flex; vertical-align: -1px; margin-left: 4px; color: var(--chrome-muted); }
+.bm-head .bm-sub { margin-top: 2px; font-size: 12px; }
 .bm-pill { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px dashed color-mix(in oklch, var(--chrome-ink) 40%, transparent); background: var(--bm-hatch); }
 .bm .bm-explain { font-size: 15px; line-height: 1.55; color: var(--bm-ink-2); margin-top: 16px; }
 .bm-how { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--chrome-rule); margin-top: 16px; }

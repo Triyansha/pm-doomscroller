@@ -9,6 +9,9 @@
 //     feed item, and they bypass the subject cap (while still using up slots for feed items). If they
 //     alone exceed `decision.stories`, all are taken and the overflow is logged.
 //  4. The rest by score, at most MAX_PER_SUBJECT per subject; an item uses one slot per subject it covers.
+//  4b. Freshness (owner, 2026-12-15: 2025 news is "not needed"): in the twice-daily run a feed item
+//     published more than MAX_ITEM_AGE_DAYS before the run is not eligible. Submissions are exempt (rule 3),
+//     undated items stay eligible (nothing to judge them by), and the backfill's explicit window is its own rule.
 //  5. Chosen items get status 'selected' and selected_run_id = this run. Unchosen items stay 'triaged'.
 //     A re-call for the same run returns the items it claimed (by selected_run_id, any status), in the original order (selected_rank).
 import { and, asc, eq, gt, isNotNull, lte } from 'drizzle-orm';
@@ -22,6 +25,13 @@ import { StoredTriageSchema, totalScore, type StoredTriage } from './triage.js';
 export const MAX_PER_SUBJECT = 2;
 export const THIN_BOOST = 2;
 export const THIN_WINDOW_DAYS = 30;
+/** Oldest publication date, in days before the run, a feed item may have to be selected (no window). */
+export const MAX_ITEM_AGE_DAYS = 60;
+
+/** True when a feed item is too old for a twice-daily run. Undated items are never too old. */
+export function tooOld(publishedAt: Date | null, now: Date, maxAgeDays = MAX_ITEM_AGE_DAYS): boolean {
+  return !!publishedAt && publishedAt.getTime() < now.getTime() - maxAgeDays * 86_400_000;
+}
 
 type Cand = { id: string; total: number; score: number; subjects: string[]; submission: boolean; at: number };
 
@@ -62,7 +72,9 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision, opts: {
 
   const rows = await db.select({ id: items.id, triage: items.triage, publishedAt: items.publishedAt, fetchedAt: items.fetchedAt })
     .from(items).where(and(eq(items.status, 'triaged'), opts.window ? inWindow(opts.window) : eq(items.backfill, false)));
-  const cands = rows.map(toCand).filter((c): c is Cand => !!c).sort(rank);
+  const fresh = opts.window ? rows : rows.filter((r) => subs.has(r.id) || !tooOld(r.publishedAt, ctx.now));
+  if (fresh.length < rows.length) await ctx.log(`select: ${rows.length - fresh.length} triaged item(s) older than ${MAX_ITEM_AGE_DAYS} days left out`);
+  const cands = fresh.map(toCand).filter((c): c is Cand => !!c).sort(rank);
 
   const used = new Map<string, number>();
   const take = (c: Cand) => c.subjects.forEach((s) => used.set(s, (used.get(s) ?? 0) + 1));

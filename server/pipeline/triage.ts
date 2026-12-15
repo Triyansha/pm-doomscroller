@@ -32,6 +32,7 @@ import { bumpCounts } from '../counts.js';
 import { CompetencySchema } from '../../shared/schema.js';
 import { MODEL_HAIKU } from '../../shared/pricing.js';
 import { RESEARCH_CATEGORY } from '../../shared/research.js';
+import { withKnownCompanies } from '../library/known-companies.js';
 
 type Item = typeof items.$inferSelect;
 
@@ -194,7 +195,7 @@ export async function triageContext(ctx: RunCtx): Promise<{ system: string; name
   const srcRows = await ctx.db.select({ id: sources.id, name: sources.name, companySlug: sources.companySlug, category: sources.category }).from(sources);
   const names = new Map(srcRows.map((s) => [s.id, s.name]));
   const research = new Set(srcRows.filter((s) => s.category === RESEARCH_CATEGORY).map((s) => s.id));
-  const slugList = [...new Set(srcRows.map((s) => s.companySlug).filter((s): s is string => !!s))].sort();
+  const slugList = withKnownCompanies(srcRows.map((s) => s.companySlug).filter((s): s is string => !!s));
   try {
     return { system: systemText(slugList), names, slugs: new Set(slugList), research };
   } catch (e) {

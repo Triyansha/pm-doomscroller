@@ -1,0 +1,237 @@
+{
+  "slug": "fis",
+  "name": "FIS",
+  "mono": "FIS",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "FIS sells the software and processing that banks run on: core accounts, card issuing, payments, and trading and risk tools for capital markets firms. Contracts are multi-year and mostly recurring. Banking is about 70% of revenue. For a PM, it shows what a platform vendor does when it swaps a stake for a product line and then misses guidance.",
+  "how": "Banks pay FIS multi-year fees to process their accounts, cards and payments, and capital markets firms pay for software and managed services.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $10.7B",
+    "note": "Banking now includes Issuer Solutions, bought in Jan 2026, so the mix has shifted toward Banking."
+  },
+  "rows": [
+    {
+      "id": "banking",
+      "name": "Banking Solutions",
+      "mono": "Bk",
+      "share": 68,
+      "text": "Core processing, card issuing, payments and digital software for banks and credit unions.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Multi-year processing contracts, volume and license fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue up 41% to ~$2.5B, with the Issuer Solutions deal in the base",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "capital-markets",
+      "name": "Capital Market Solutions",
+      "mono": "CM",
+      "share": 30,
+      "text": "Buy-side, sell-side, treasury, risk and lending software for financial firms and corporates.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Licences, recurring fees, managed services"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue up 3% to $823M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "corporate-other",
+      "name": "Corporate and Other",
+      "mono": "+",
+      "share": 2,
+      "text": "Corporate overhead and certain non-core businesses being sold.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Mixed"
+        },
+        {
+          "k": "Stage",
+          "v": "Sunsetting"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 4",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Revenue rose 27% to $3.5B, but only 3.7% on a pro forma basis, because Issuer Solutions joined in January.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Banking Solutions revenue rose 41% to ~$2.5B, largely from the acquired issuing business.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "FIS cut its 2026 outlook again: pro forma revenue growth is now 3.1-3.6% and Adjusted EPS growth 1.2-2.4%.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Capital Market Solutions revenue rose 3% to $823M, with segment EBITDA margin up 180 bps to 54.0%.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "shut",
+        "text": "FIS closed the sale of a non-core prepaid business while its portfolio review continues.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Inside Banking",
+        "feeds": [
+          "Banking Solutions"
+        ],
+        "how": "Named products inside the Banking line. FIS does not split their revenue.",
+        "items": [
+          {
+            "name": "Total Issuing Solutions",
+            "what": "Card issuer processing, formerly Global Payments' Issuer Solutions (TSYS).",
+            "earn": "Per-account and transaction fees",
+            "mono": "TI",
+            "src": []
+          },
+          {
+            "name": "Core banking",
+            "what": "Account and transaction processing for banks and credit unions.",
+            "earn": "Multi-year processing fees",
+            "mono": "Co",
+            "src": []
+          },
+          {
+            "name": "AML Investigations Agent",
+            "what": "AI agent built with Anthropic; analysts confirm every case closure.",
+            "earn": "Priced to banks, terms not published",
+            "mono": "AI",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Inside Capital Markets",
+        "feeds": [
+          "Capital Market Solutions"
+        ],
+        "how": "Trading, treasury and risk tools, some under review for sale.",
+        "items": [
+          {
+            "name": "Buy- and sell-side software",
+            "what": "Trading, risk and lending platforms.",
+            "earn": "Licences and recurring fees",
+            "mono": "Tr",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Banking",
+    "items": [
+      {
+        "id": "aml-agent",
+        "name": "AML Investigations Agent",
+        "mono": "AI",
+        "stage": "early revenue",
+        "text": "AI agent for financial-crime cases, sold to any US bank including non-clients. Generally available since late in the year.",
+        "why": "Revenue is not reported, and sales to non-clients are new.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "stablecoin",
+        "name": "Stablecoin and tokenized deposits",
+        "mono": "St",
+        "stage": "early",
+        "text": "Circle USDC partnership and tokenized deposit tools for banks.",
+        "why": "No revenue is reported; it is a defence against stablecoins.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "agentic-commerce",
+        "name": "Agentic commerce for issuers",
+        "mono": "Ag",
+        "stage": "early",
+        "text": "Offering for card issuers built with Visa and Mastercard for AI-agent purchases.",
+        "why": "Rollout timing is unverified and revenue is not reported.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From FIS's FY2025 10-K and Q3 2026 results. Shares are approx., rounded, and may not add to 100. FY2025 excludes Issuer Solutions. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "FIS FY2025 annual report (Form 10-K), SEC, Feb 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000013/fis-20251231.htm"
+    },
+    {
+      "title": "FIS Reports Third Quarter 2026 Results, 8-K Ex. 99.1 (Nov 4, 2026)",
+      "url": "https://www.investor.fisglobal.com/news-releases/news-release-details/fis-reports-third-quarter-2026-results"
+    },
+    {
+      "title": "FIS Reports Full Year 2025 Results and Introduces 2026 Outlook, FIS investor relations (Feb 2026)",
+      "url": "https://www.investor.fisglobal.com/news-releases/news-release-details/fis-reports-full-year-2025-results-and-introduces-2026-outlook"
+    }
+  ]
+}

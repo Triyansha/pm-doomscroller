@@ -1,0 +1,46 @@
+---
+slug: fis
+name: FIS
+status: public
+ticker: NYSE: FIS
+domain: fisglobal.com
+logo: official-site
+sectors: [fintech, banking-software, payments, capital-markets, enterprise-software]
+---
+# FIS
+**Mission:** "Our people are dedicated to advancing the way the world pays, banks and invests, by helping our clients to confidently run, grow, and protect their businesses." ([source: FIS press release, "About FIS"](https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-sweeps-all-eight-chartis-categories-for-the-second-straight-year), checked 2026-12-15; the [10-K FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/1136893/000113689326000013/fis-20251231.htm) uses the same sentence without the final comma)
+<!-- The About page (https://www.fisglobal.com/about-us) has no labeled mission sentence. Its "Our Mission" block shows a placeholder heading, and its footer carries only the tagline "Advancing the way the world pays, banks and invests" (shown with ™ on https://www.fisglobal.com/about-us/company-history). The full sentence above is the "About FIS" boilerplate on fisglobal.com press releases. The 10-K also has a business-goal line: "Our mission is to deliver superior solutions to our clients and to expand our client base to generate sustained revenue and earnings growth for our shareholders." -->
+
+## Why it matters to a PM
+- **Swapping a passive stake for a product line.** FIS sold its remaining 45% of Worldpay and bought Global Payments' Issuer Solutions (formerly TSYS) in one linked deal. In the company's words, it "replaces non-cash generating minority stake in Worldpay with a growing stream of high-margin recurring revenue" ([closing release, 8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1136893/000119312526009759/d947945dex991.htm)). A portfolio case: what do you own, and what do you only hold?
+- **Choosing the customer segment out loud.** In March 2026 the CFO said FIS is "not going down market to sub-$10 billion-dollar banks" ([Payments Dive](https://www.paymentsdive.com/news/fis-leans-into-big-bank-strategy/815670/), secondary). Yet FIS also reported record first-half core wins with community and regional banks ([FIS release](https://www.fisglobal.com/about-us/media-room/press-release/2026/community-and-regional-banks-are-choosing-fis-to-accelerate-modernization)). Good debate material on segment focus vs. installed base.
+- **AI agents inside a regulated workflow.** The AML Investigations Agent, built with Anthropic, keeps humans in control: "every output is a recommendation, no case can be closed without explicit analyst confirmation" ([FIS release](https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-aml-investigations-agent-now-commercially-available)). It is sold to any US bank, including non-clients. Study the guardrails as product requirements.
+- **Banks' answer to stablecoins.** FIS partnered with Circle on USDC and frames tokenized deposits as the bank-friendly path ([FIS release](https://www.fisglobal.com/about-us/media-room/press-release/2025/fis-partners-with-circle-to-unlock-stablecoin-money-movement); [PYMNTS](https://www.pymnts.com/earnings/2026/fis-frames-tokenized-deposits-as-banks-answer-to-stablecoins/), secondary). A platform vendor has to support new rails without scaring its core customers.
+- **Guidance as a promise.** FIS cut its 2026 outlook twice after a big acquisition. Pro forma revenue growth went from 5.1-5.7% (February) to 4.5-5.0% (August) to 3.1-3.6% (November) ([Q2 release](https://www.sec.gov/Archives/edgar/data/1136893/000113689326000046/q22026ex991.htm); [Q3 release](https://www.sec.gov/Archives/edgar/data/1136893/000113689326000061/q32026ex991.htm)). A lesson in how roadmap and sales misses show up in public numbers.
+
+## Decisions worth studying (last ~24 months)
+- **2025-04-17: Announced the Issuer Solutions acquisition and the Worldpay stake sale.** Enterprise value $13.5B, or a net purchase price of $12B including $1.5B of tax assets. The Worldpay stake went to Global Payments for $6.6B in pre-tax value ([8-K Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1136893/000119312525083595/d934755dex991.htm)).
+- **2025-07-28: Partnered with Circle** so US financial institutions can offer domestic and cross-border USDC payments ([FIS release](https://www.fisglobal.com/about-us/media-room/press-release/2025/fis-partners-with-circle-to-unlock-stablecoin-money-movement)).
+- **2026-01-09: Closed both deals** (announced 2026-01-12). Issuer Solutions now sells as FIS Total Issuing Solutions. FIS took on about $7.7B of debt to fund the cash portion ([8-K](https://www.sec.gov/Archives/edgar/data/1136893/000119312526009759/d947945d8k.htm); [closing release](https://www.sec.gov/Archives/edgar/data/1136893/000119312526009759/d947945dex991.htm); [10-K FY2025](https://www.sec.gov/Archives/edgar/data/1136893/000113689326000013/fis-20251231.htm)).
+- **2026-01-12: Launched an agentic commerce offering for card issuers**, with Visa Intelligent Commerce and Mastercard as partners. It was expected to reach all FIS issuing clients by the end of Q1 2026 ([FIS release](https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-launches-industry-first-ai-transaction-platform-to-help-banks-lead)). Whether it shipped on time: (unverified).
+- **2026-02-24: FY2025 results and first 2026 outlook.** FY2025 revenue $10.7B (+5% GAAP); 2026 Adjusted EPS growth guided to 8-10% ([Q4 release](https://www.sec.gov/Archives/edgar/data/1136893/000113689326000009/q42025ex991.htm)).
+- **2026-05-04: Announced agentic AI work with Anthropic**, starting with a Financial Crimes AI Agent; BMO and Amalgamated Bank as early partners ([FIS release](https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-brings-agentic-ai-to-banking-with-anthropic-starting-with-financial-crimes)). **2026-10-15:** made it generally available as the FIS AML Investigations Agent ([FIS release](https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-aml-investigations-agent-now-commercially-available)).
+- **2026-08-04: Q2 results and a lowered outlook.** Payments Dive reports FIS is weighing sales of select capital markets products ([Payments Dive](https://www.paymentsdive.com/news/fis-seeks-to-sell-parts-of-capital-markets-unit/826952/), secondary; not stated in the SEC release).
+- **2026-10-20: Sold a non-core prepaid business** for over $100M in gross proceeds, as part of an ongoing strategic review ([Q3 release](https://www.sec.gov/Archives/edgar/data/1136893/000113689326000061/q32026ex991.htm)).
+- **2026-11-04: Q3 2026 results.** Revenue $3.5B (+27% GAAP, +3.7% pro forma). Outlook cut again (Adjusted EPS growth 1.2-2.4%). Buybacks curtailed and tuck-in M&A paused to pay down $20.8B of debt (same release). CFO James Kehoe stepped down effective 2026-11-05; CAO Alexandra Brooks is interim CFO ([10-Q Q3 2026](https://www.sec.gov/Archives/edgar/data/1136893/000113689326000063/fis-20260930.htm)).
+
+## Primary sources
+| Type | Link | Feed (RSS/Atom) | Notes (paywall / iframe embedding / image reuse) |
+|---|---|---|---|
+| Newsroom (Media room) | https://www.fisglobal.com/about-us/media-room | Not found | Free. iframe blocked (XFO SAMEORIGIN; CSP frame-ancestors 'self' + FIS/partner domains). Akamai returns 403 to a bare curl; works with full browser headers |
+| Press release archive | https://www.fisglobal.com/about-us/media-room/press-release | Not found | Free. List loads via JavaScript. Release URLs follow /press-release/YYYY/slug |
+| Investor relations | https://www.investor.fisglobal.com/ (403 to curl and fetch) | SEC Atom: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001136893&type=8-K&count=40&output=atom | IR site RSS not checked (blocked). SEC feed returns application/xml, XFO SAMEORIGIN |
+| 10-K FY2025 (filed 2026-02-24) | https://www.sec.gov/Archives/edgar/data/1136893/000113689326000013/fis-20251231.htm | — | Free. sec.gov XFO SAMEORIGIN |
+| Q3 2026 earnings release (8-K Ex. 99.1, 2026-11-04) | https://www.sec.gov/Archives/edgar/data/1136893/000113689326000061/q32026ex991.htm | — | Free |
+| 10-Q Q3 2026 (filed 2026-11-04) | https://www.sec.gov/Archives/edgar/data/1136893/000113689326000063/fis-20260930.htm | — | Free. Includes the CFO transition disclosure |
+| Issuer Solutions deal releases | Announced: https://www.sec.gov/Archives/edgar/data/1136893/000119312525083595/d934755dex991.htm · Closed: https://www.sec.gov/Archives/edgar/data/1136893/000119312526009759/d947945dex991.htm | — | Free |
+
+## Independent coverage to watch
+- Payments Dive, [FIS seeks to sell parts of capital markets unit](https://www.paymentsdive.com/news/fis-seeks-to-sell-parts-of-capital-markets-unit/826952/) (2026-08-04) and [FIS leans into big bank strategy](https://www.paymentsdive.com/news/fis-leans-into-big-bank-strategy/815670/) (2026-03-25). Free. News feed: https://www.paymentsdive.com/feeds/news/
+- American Banker, [Inside FIS' plans to meet banks' interest in digital assets](https://www.americanbanker.com/payments/news/fis-plans-to-push-stablecoins-tokenized-assets) (2026-04-09). Metered/paywall likely.
+- PYMNTS, [FIS frames tokenized deposits as banks' answer to stablecoins](https://www.pymnts.com/earnings/2026/fis-frames-tokenized-deposits-as-banks-answer-to-stablecoins/) (2026-05-08, Q1 2026 call). Free.

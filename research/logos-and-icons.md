@@ -228,3 +228,70 @@ https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/light/bookmark-si
 | UI icons | `@phosphor-icons/react` | 2.1.10 | — |
 | UI icons (web font) | `@phosphor-icons/web` | 2.1.2 | `https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/<weight>/style.css` |
 | UI icons (raw SVG) | `@phosphor-icons/core` | 2.1.1 | `https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/<weight>/<name>-<weight>.svg` |
+
+---
+
+## 5. Logos added on 2026-12-15 (owner: "make sure all articles have company logos")
+
+Every file below was rendered as the app draws it (a 44px and a 20px alpha mask in the ink colour) and checked by eye. Order of sources: the company's own site or press kit (SVG favicon, the header logo, `/icon.svg`), then Simple Icons 16.40.0 (CC0, traced from official assets), then svgl. A background tile was removed when the only official file had one, because the app uses the file as a mask; the edit column says what changed. PNG files are used only where the company offers no vector mark.
+
+| File | Source kind | Source URL | Mark | Edit |
+|---|---|---|---|---|
+|  | None |  | None | — |
+|  | None |  | None | — |
+| a16z.png | official-site | https://d1lamhf6l6yk6d.cloudfront.net/uploads/2025/06/Favicon-%E2%80%94-270x270px.png | symbol | Favicon (270px) maroon tile removed via colour key; white mark kept as alpha. |
+| amazon.svg | press-kit | https://assets.aboutamazon.com/59/21/d658597b447d97f8bc9aef3362e0/logo-inverse-1.svg | symbol | Removed the white 'amazon' lettering path; kept only the two smile/arrow paths, recoloured to #000, viewBox cropped to the smile. Wide (~3.7:1) mark so it is sm |
+| asana.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/asana.svg | symbol | — |
+| asml.svg | official-site | https://www.asml.com/images/icons/asml-logo.svg | wordmark | Converted <symbol> to standalone svg. |
+| atlassian.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/atlassian.svg | symbol | — |
+| block.svg | official-site | https://block.xyz/brand_reskin/favicon/reskin-064p.png and inline #blockLogo SVG | symbol | Rebuilt as an SVG of the 3x3 rounded-square grid (geometry from the site inline logo SVG, which matches the favicon). |
+| boltz.svg | official-site | https://boltz.bio/favicon.svg | symbol | Removed pale green full-size background path and <title>. |
+| booking-com.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/bookingdotcom.svg | symbol | — |
+| canva.svg | svgl | https://svgl.app/library/canva.svg | symbol | Removed the purple gradient disc and defs; kept only the white C path. |
+| cloudflare.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/cloudflare.svg | symbol | — |
+| coderabbit.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/coderabbit.svg | symbol | — |
+| cognition.svg | official-site | https://cognition.ai/icon.svg | symbol | Removed <style>, the inner-shadow <filter>/<defs> and filter attribute. |
+| cyera.svg | official-site | https://www.cyera.com/ (inline header SVG) | symbol | Kept the two symbol paths from the header logo (wordmark paths dropped), cropped viewBox, fill #000. |
+| deepseek.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/deepseek.svg | symbol | — |
+| dropbox.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/dropbox.svg | symbol | — |
+| fal.svg | official-site | https://fal.ai/ (inline nav logo svg.logo) | symbol | Header logo is 'fal' wordmark with an icon; kept only the icon path (data-nav-logo-spin), cropped viewBox to 0 0 47 48, fill-rule evenodd. |
+| figure-ai.svg | official-site | https://www.figure.ai/ (inline nav logo svg.navigation__logo) | symbol | Removed class attribute only. |
+| fis.svg | official-site | https://www.fisglobal.com/ (inline <symbol id="fis-icon-logo">) | wordmark | Unwrapped the <symbol> into a standalone svg. |
+| flapping-airplanes.png | official-site | https://flappingairplanes.com/logo.png | symbol | Original is opaque white plane on black; converted luminance to alpha, cropped to the plane, halved to ~525px. |
+| form-energy.png | official-site | https://formenergy.com/wp-content/uploads/2021/04/cropped-Form-favicon-1-192x192.png | symbol | — |
+| gamma.svg | official-site | https://static.gamma.app/favicons/favicon_dark.svg | symbol | Removed the gradient circle background and clipPaths/defs; kept only the navy G path. |
+| github.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/github.svg | symbol | — |
+| granola.svg | svgl | https://svgl.app/library/granola-light.svg | symbol | — |
+| greylock.svg | official-site | https://greylock.com/icon.svg | symbol | Removed full-size <rect> background; recoloured #EDEDED to #000. |
+| harvey.png | official-site | https://www.harvey.ai/icons/brand-favicon.png | symbol | Raster edit: favicon is an opaque dark tile with a white H. Converted luminance to alpha so the white H is opaque and the tile is transparent; RGB set to black. |
+| incident-io.svg | official-site | https://incident.io/ (inline header SVG, first path) | symbol | Kept only the flame path from the header logo (wordmark paths dropped), cropped viewBox to flame bbox, fill set to #000. |
+| intel.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/intel.svg | wordmark | — |
+| intercom.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/intercom.svg | symbol | — |
+| kalshi.svg | official-site | https://kalshi.com/ (inline header SVG, 772x226) | wordmark | — |
+| legora.png | official-site | https://framerusercontent.com/images/elnGMcnILqunq18YeceKXcSaGc.png (legora.com dark favicon) | symbol | Upscaled 64->256px with Lanczos; used only the alpha channel (shape is a 4-point sparkle on transparent). |
+| lovable.svg | official-site | https://lovable.dev/favicon.svg | symbol | Official favicon is a gradient-filled heart clipped by a clipPath; extracted the clipPath outline as a single solid path (gradient/blur rects dropped). |
+| lyft.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/lyft.svg | wordmark | — |
+| openevidence.png | official-site | https://www.openevidence.com/favicon.ico | symbol | Official favicon is an opaque orange tile with a white OE; converted the white glyph to alpha (blue-channel ramp), orange tile removed, black ink, upscaled 48-> |
+| openrouter.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/openrouter.svg | symbol | — |
+| palantir.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/palantir.svg | symbol | — |
+| railway.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/railway.svg | symbol | — |
+| ramp.svg | official-site | https://ramp.com/ (inline header SVG, aria-label "Go to homepage") | symbol | Cropped the header wordmark SVG to only the final glyph subpath (the swoosh mark), new viewBox. |
+| reddit.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/reddit.svg | symbol | — |
+| rivian.png | official-site | https://rivian.com/favicon.ico (64x64 entry) | symbol | Extracted 64x64 icon, upscaled to 256px. |
+| runway.png | official-site | https://runwayml.com/icon.png | symbol | Raster (320px) background tile removed: colour-keyed to alpha, mark recoloured black. No SVG symbol on site (header is wordmark only). |
+| samsung.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/samsung.svg | wordmark | — |
+| scale-ai.svg | official-site | https://scale.com/favicon.svg | symbol | Removed <style> (prefers-color-scheme fill rules); set fill=#000 on paths. |
+| sequoia.png | official-site | https://framerusercontent.com/images/BjlCZkZ0WlX5JcURORpeyljjCmM.png | symbol | Apple-touch icon (256px) colour-keyed to alpha (white bg removed), recoloured black. |
+| sierra.svg | official-site | https://sierra.ai/icon.svg | symbol | Removed <style> (dark-mode fill) and fill attributes; kept the single path. |
+| slack.svg | official-site | https://a.slack-edge.com/1f40066/marketing/img/nav/logo.svg | symbol | — |
+| soundcloud.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/soundcloud.svg | symbol | — |
+| standard-intelligence.svg | official-site | https://si.inc/icon.svg | symbol | Extracted the light-theme path only (dropped dark variant, style block, titles), fill #000. |
+| stratechery.png | official-site | https://i0.wp.com/stratechery.com/wp-content/uploads/2018/03/cropped-android-chrome-512x512-1.png | symbol | 512px favicon, orange background colour-keyed away; white pen nib kept. |
+| techcrunch.svg | simple-icons | https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/techcrunch.svg | wordmark | — |
+| usv.png | official-site | https://usv.com/apple-touch-icon.png | wordmark | Apple-touch icon (180px): green tile removed via colour key, white USV letters kept as alpha. |
+| waymo.png | official-site | https://waymo.com/favicon.png | symbol | 256px favicon: white circle background colour-keyed away; the green/blue W is flattened to single-colour alpha. |
+| wispr-flow.svg | official-site | https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/6a969571376525e3e58ab7c5_Flow_Logo-black.svg (wisprflow.ai header logo) | symbol | Kept only the 5 vertical-bar paths of the lockup, dropped the "Flow" text; cropped viewBox. |
+
+**Still a letter mark:** Clay (clay.com offers only a 3D raster that masks to a blob), Mercor (mercor.com returns 403), Physical Intelligence (pi.website returns 429), SemiAnalysis (the favicon is a multi-colour tile that masks to a filled octagon), ChatPRD (48px gradient favicon only), The Boring Company (32px favicon only), CNBC (only the wordmark survives keying; rejected), Warner Bros. Discovery and Paramount (not attempted). A brand-kit SVG from the owner would fix any of them: drop it in `prototype/public/logos/<slug>.svg` and run `npm run build:companies`.
+
+**Wordmarks (small at 14-20px):** asml, fis, kalshi (its symbol favicon returned 429), intel, lyft, samsung, techcrunch, usv.

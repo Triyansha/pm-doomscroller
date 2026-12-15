@@ -2,6 +2,19 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-15 11:35 PST — 86a6b95
+- merge main (library runs) into build/v1
+- business models for the 41 newly added companies (Block, Rivian, Slack, Waymo…), so every company page has revenue and overview; tools/run-now.ts starts a story run immediately
+- slides: scroll any real overflow (fit slack 2px); layout audit clean at 360x640
+- Merge branch 'worktree-agent-a46e408e495b806e7' into build/v1
+- Merge branch 'worktree-agent-a2e1d2cc3e5c76bf2' into build/v1
+- Company marks and freshness: missions as taglines, FIS, logos for every company story, stale-story tools
+- fix: tap left/right between slides, company Back controls, opening the right story, slide bookmarks, newest-first feed, big figures fit
+- research papers: queue arXiv full-text pages, not abstracts
+- Merge branch 'worktree-agent-aac3aef8cd5160e04' into build/v1
+- feed delta cache, Research lane, paper explainers, quiz order and story-writing fixes
+- docs: changelog for release 8a9a633
+
 ## 2026-12-14 22:51 PST — 8a9a633
 - research: arXiv explainer mockups (skateboard-robot story with Mobbin-backed animations, ladder, board)
 - merge main (library runs) into build/v1

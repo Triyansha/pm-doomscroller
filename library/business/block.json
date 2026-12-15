@@ -1,0 +1,355 @@
+{
+  "slug": "block",
+  "name": "Block",
+  "mono": "Bl",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Block runs two ecosystems: Square, which takes card payments and sells software and loans to sellers, and Cash App, a consumer money app with a card, buy now pay later and loans. Bitcoin sales inflate revenue but make little profit. For a PM, it shows why gross profit matters more than revenue.",
+  "how": "Takes a fee on payments, earns interest and fees on loans, and resells bitcoin at a thin spread.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 net revenue, $24.2B",
+    "note": "Bitcoin is ~35% of revenue but only ~2% of Q3 2026 gross profit. Shares are derived from reported growth and totals."
+  },
+  "rows": [
+    {
+      "id": "commerce-enablement",
+      "name": "Commerce enablement",
+      "mono": "Ce",
+      "share": 47,
+      "text": "Payments and software for sellers on Square, plus spending and buy now pay later in Cash App and Afterpay.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Processing fees, software subscriptions, merchant fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue grew 16%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "financial-solutions",
+      "name": "Financial solutions",
+      "mono": "Fs",
+      "share": 18,
+      "text": "Lending and banking-style products: Cash App Borrow, Square Loans and related services.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Loan fees, interest, instant-transfer fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue grew 31%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bitcoin-ecosystem",
+      "name": "Bitcoin ecosystem",
+      "logo": "si:bitcoin",
+      "share": 35,
+      "text": "Mostly the full sale price of bitcoin bought in Cash App, plus Proto mining hardware and Bitkey.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Small spread on each purchase, withdrawal fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue fell 11%, now 27% of revenue",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Gross profit rose 22% to $3.2B, with Cash App up 27% to $2.1B on Borrow, Afterpay and Cash App Card, and Square up 14% to $1.2B.",
+        "src": [
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Financial solutions revenue grew 31%, or $344.7M, as lending kept scaling.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Bitcoin revenue fell 11% to $1.8B, now 27% of revenue, from 33% a year ago, but only 2% of gross profit.",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Total revenue rose 10% to $6.7B, and operating income was $428.5M against $409.4M a year earlier.",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Block raised 2026 gross profit guidance to $12.6B and targets at least 15% growth in 2027.",
+        "src": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Square",
+        "feeds": [
+          "Commerce enablement",
+          "Financial solutions"
+        ],
+        "how": "Tools for sellers. Paid by processing fees, software plans and loan fees.",
+        "items": [
+          {
+            "name": "Square payments",
+            "what": "Card acceptance and point-of-sale hardware for sellers.",
+            "earn": "Processing fees",
+            "logo": "si:square",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Square Loans",
+            "what": "Business loans offered to Square sellers.",
+            "earn": "Loan fees",
+            "mono": "SL",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Square software",
+            "what": "Subscription tools for running a business.",
+            "earn": "Subscriptions",
+            "mono": "Sw",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cash App",
+        "feeds": [
+          "Commerce enablement",
+          "Financial solutions",
+          "Bitcoin ecosystem"
+        ],
+        "how": "A consumer money app. Paid by card spend, loans and bitcoin spreads.",
+        "items": [
+          {
+            "name": "Cash App Card",
+            "what": "Debit card tied to the Cash App balance.",
+            "earn": "Interchange",
+            "logo": "si:cashapp",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Cash App Borrow",
+            "what": "Short-term loans inside the app.",
+            "earn": "Loan fees",
+            "mono": "Bo",
+            "src": [
+              0,
+              6
+            ]
+          },
+          {
+            "name": "Cash App bitcoin",
+            "what": "Buy, sell and send bitcoin.",
+            "earn": "Spread, withdrawal fees",
+            "mono": "₿",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Afterpay",
+        "feeds": [
+          "Commerce enablement"
+        ],
+        "how": "Buy now pay later, paid by merchants and some customer fees.",
+        "items": [
+          {
+            "name": "Afterpay",
+            "what": "Split purchases into instalments at checkout.",
+            "earn": "Merchant fees",
+            "mono": "Ap",
+            "src": [
+              1,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Nascent businesses",
+        "feeds": [],
+        "how": "Small lines the 10-K calls nascent. Revenue is not split out.",
+        "items": [
+          {
+            "name": "TIDAL",
+            "what": "Music streaming service.",
+            "earn": "Subscriptions",
+            "logo": "si:tidal",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Proto",
+            "what": "Bitcoin-mining hardware.",
+            "earn": "Hardware sales",
+            "mono": "Pr",
+            "src": [
+              0,
+              5
+            ]
+          },
+          {
+            "name": "Bitkey",
+            "what": "Self-custody bitcoin wallet.",
+            "earn": "Hardware sales",
+            "mono": "Bk",
+            "src": [
+              0,
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Bitcoin and Commerce",
+    "items": [
+      {
+        "id": "proto",
+        "name": "Proto",
+        "mono": "Pr",
+        "stage": "early revenue",
+        "text": "Bitcoin-mining chips and rigs, sold to miners.",
+        "why": "Costs show in the 10-K but revenue is not split out.",
+        "charges": "Hardware sales",
+        "storyIds": [],
+        "src": [
+          0,
+          5
+        ]
+      },
+      {
+        "id": "bitkey",
+        "name": "Bitkey",
+        "mono": "Bk",
+        "stage": "early revenue",
+        "text": "Self-custody bitcoin wallet, relaunched in 2026 with a screen and Cash App earning.",
+        "why": "A small hardware line that does not yet move reported revenue.",
+        "charges": "Hardware sales",
+        "storyIds": [],
+        "src": [
+          5
+        ]
+      },
+      {
+        "id": "tidal",
+        "name": "TIDAL",
+        "logo": "si:tidal",
+        "stage": "nascent",
+        "text": "Music streaming, kept as a nascent ecosystem.",
+        "why": "Revenue is not split out and it sits outside Square and Cash App.",
+        "charges": "Subscription",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "asOf": "From Block's FY2025 10-K and Q3 2026 10-Q and letter. FY2025 line shares are approx., derived from reported totals and growth, and rounded.",
+  "sources": [
+    {
+      "title": "Block, Inc. Form 10-K for FY2025 (SEC, Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm"
+    },
+    {
+      "title": "Block, Inc. Form 10-Q for Q3 2026 (SEC, Nov 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001512673/000162828026069524/xyz-20260930.htm"
+    },
+    {
+      "title": "Block Q3 2026 shareholder letter (Block investor relations, Nov 2026)",
+      "url": "https://s29.q4cdn.com/628966176/files/content_files/Q3-2026-Shareholder-Letter_Block.pdf"
+    },
+    {
+      "title": "Yahoo Finance, Block Q3 2026 earnings call highlights (Nov 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/block-inc-xyz-q3-2026-070852490.html"
+    },
+    {
+      "title": "Benzinga, Block Q3 2026 earnings call transcript (Nov 2026)",
+      "url": "https://www.benzinga.com/news/26/11/62849488/block-q3-2026-earnings-call-transcript"
+    },
+    {
+      "title": "Block, Bitkey launch with screen and Proof of Reserves (Apr 2026)",
+      "url": "https://block.xyz/news/proto"
+    },
+    {
+      "title": "Block, Surpasses $200 Billion in Credit Provided (Jan 20, 2026)",
+      "url": "https://s23.q4cdn.com/175719177/files/doc_news/Block-Inc--Surpasses-200-Billion-in-Credit-Provided-to-Customers-Continuing-to-Address-Global-Lending-Gaps-2026.pdf"
+    }
+  ]
+}

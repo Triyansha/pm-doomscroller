@@ -1,0 +1,493 @@
+{
+  "slug": "paramount",
+  "name": "Amazon",
+  "logo": "si:amazon",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Amazon runs an online store, and charges independent sellers to sell, store and ship through it. It also rents computing power to other companies through AWS: about 18% of sales, but most of the operating income. Prime, ads and devices like Echo and Kindle tie the rest together. For a PM, it is the clearest case of one business feeding another.",
+  "how": "Sells things, takes a cut when others sell things, and rents out computing. Ads and Prime sit on top of all three.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 net sales, $716.9B",
+    "note": "Devices, Prime Video, Twitch and Audible have no reported line. Device sales sit inside Online stores."
+  },
+  "rows": [
+    {
+      "id": "online-stores",
+      "name": "Online stores",
+      "logo": "si:amazon",
+      "share": 38,
+      "text": "Amazon’s own inventory, devices included, sold to shoppers. Biggest line, thinnest margin.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Retail margin"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "seller-services",
+      "name": "Seller services",
+      "mono": "Ss",
+      "share": 24,
+      "text": "Commissions, storage and shipping paid by independent sellers.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Take rate, fulfilment fees"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "logo": "si:amazonwebservices",
+      "share": 18,
+      "text": "Cloud and AI computing for companies. The biggest source of operating income.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Usage-based, commit discounts"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~23% of sales, from ~18%. Grew 39%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "advertising",
+      "name": "Advertising",
+      "mono": "Ad",
+      "share": 10,
+      "text": "Sponsored listings, plus ads on Prime Video, Twitch and Fire TV.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, bought by brands and sellers"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Grew 12% ex-FX",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "name": "Subscriptions",
+      "mono": "Pr",
+      "share": 7,
+      "text": "Prime, Audible, Music, Kindle Unlimited and others.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "physical-stores",
+      "name": "Physical stores",
+      "mono": "WF",
+      "share": 3,
+      "text": "Whole Foods Market and other physical stores.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Retail margin"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "mono": "+",
+      "share": 1,
+      "text": "Co-branded credit cards, health care, licensing and shipping services. Most early bets sit here.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Mixed"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 29",
+    "items": [
+      {
+        "kind": "up",
+        "text": "AWS is now ~23% of sales, from ~18% a year ago. It grew 39% to $46.0B, its fastest in nearly five years, on AI demand.",
+        "src": [
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Net sales rose 12% to $201.9B, and operating margin hit 13.9%, Amazon’s highest ever.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "AWS operating income rose to $17.8B from $11.4B a year ago.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Alexa+ is free with Prime in the US, or $19.99 a month for everyone else, since Feb 2026.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Retail growth looked softer because Prime Day moved into Q2 for most large countries, from Q3 in 2025.",
+        "src": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at Amazon",
+      "label": "Devices, sold near cost, feed Online stores, Prime in Subscriptions, and Advertising. Prime also feeds Advertising through Prime Video ads.",
+      "caption": "Devices are mostly sold near cost to pull people into Prime, shopping and ads. Prime Video then carries ads by default.",
+      "nodes": [
+        {
+          "id": "devices",
+          "label": "Devices",
+          "sub": "sold near cost",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "stores",
+          "label": "Online stores",
+          "sub": "~38% of sales",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "prime",
+          "label": "Prime",
+          "sub": "in Subscriptions, ~7%",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "ads",
+          "label": "Advertising",
+          "sub": "~10% of sales",
+          "col": 1,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "devices",
+          "to": "stores"
+        },
+        {
+          "from": "devices",
+          "to": "prime"
+        },
+        {
+          "from": "devices",
+          "to": "ads"
+        },
+        {
+          "from": "prime",
+          "to": "ads",
+          "label": "Prime Video ads",
+          "faint": true
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Devices",
+        "feeds": [
+          "Prime",
+          "shopping",
+          "ads"
+        ],
+        "how": "Mostly sold near cost to pull people into Prime, shopping and ads.",
+        "items": [
+          {
+            "name": "Echo",
+            "what": "Smart speakers and displays for homes.",
+            "earn": "Near cost, drives Alexa+",
+            "mono": "E",
+            "src": []
+          },
+          {
+            "name": "Kindle",
+            "what": "E-readers for book buyers.",
+            "earn": "Hardware and ebooks",
+            "mono": "K",
+            "src": []
+          },
+          {
+            "name": "Fire TV",
+            "what": "Streaming sticks and TVs.",
+            "earn": "Ads and Prime Video",
+            "mono": "TV",
+            "src": []
+          },
+          {
+            "name": "Ring",
+            "what": "Video doorbells and security cameras.",
+            "earn": "Hardware and subscription",
+            "logo": "si:ring",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Prime perks",
+        "feeds": [
+          "Subscriptions"
+        ],
+        "how": "Reasons to keep paying for Prime. Paid by the Prime fee, add-ons and ads.",
+        "items": [
+          {
+            "name": "Prime Video",
+            "what": "Films, series and live sport.",
+            "earn": "Prime, ads and add-ons",
+            "mono": "PV",
+            "src": []
+          },
+          {
+            "name": "Amazon Music",
+            "what": "Music streaming, basic tier in Prime.",
+            "earn": "Prime and subscription",
+            "mono": "M",
+            "src": []
+          },
+          {
+            "name": "Audible",
+            "what": "Audiobooks and podcasts.",
+            "earn": "Subscription",
+            "logo": "si:audible",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Places to show ads",
+        "feeds": [
+          "Advertising"
+        ],
+        "how": "Screens and feeds that carry ads.",
+        "items": [
+          {
+            "name": "Twitch",
+            "what": "Live streaming, mostly gaming.",
+            "earn": "Ads and channel subscriptions",
+            "logo": "si:twitch",
+            "src": []
+          },
+          {
+            "name": "Alexa for Shopping",
+            "what": "AI shopping assistant in the search bar, replacing Rufus.",
+            "earn": "Helps ads and sales",
+            "logo": "si:amazonalexa",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Seller and business tools",
+        "feeds": [
+          "Seller services",
+          "Online stores"
+        ],
+        "how": "Services that make the marketplace bigger or stickier. Paid by fees.",
+        "items": [
+          {
+            "name": "Fulfillment by Amazon",
+            "what": "Storage, packing and shipping for independent sellers.",
+            "earn": "Fulfilment fees",
+            "mono": "FBA",
+            "src": []
+          },
+          {
+            "name": "Buy with Prime",
+            "what": "Prime checkout and delivery on brands’ own websites.",
+            "earn": "Fees",
+            "mono": "BP",
+            "src": []
+          },
+          {
+            "name": "Amazon Pay",
+            "what": "Amazon checkout on other merchants’ sites.",
+            "earn": "Payment fees",
+            "logo": "si:amazonpay",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Inside AWS",
+        "feeds": [
+          "AWS"
+        ],
+        "how": "Named products inside the AWS line. AWS does not split their revenue.",
+        "items": [
+          {
+            "name": "Bedrock",
+            "what": "Models from several AI labs through one API.",
+            "earn": "Usage-based",
+            "mono": "Br",
+            "src": []
+          },
+          {
+            "name": "Trainium",
+            "what": "Amazon’s own AI chips, rented out through AWS. We count it as a bet.",
+            "earn": "Usage-based",
+            "mono": "Tr",
+            "src": []
+          },
+          {
+            "name": "Lambda",
+            "what": "Run code without managing servers.",
+            "earn": "Usage-based",
+            "logo": "si:awslambda",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Other and AWS",
+    "items": [
+      {
+        "id": "alexa-plus",
+        "name": "Alexa+",
+        "logo": "si:amazonalexa",
+        "stage": "bundled",
+        "text": "The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.",
+        "why": "Its job is to make the device business pay, which is not yet shown.",
+        "charges": "Bundled in Prime, or $19.99 a month",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      },
+      {
+        "id": "trainium",
+        "name": "Trainium",
+        "mono": "Tr",
+        "stage": "early revenue",
+        "text": "Amazon’s own AI chips, sold as AWS capacity and now aimed at wider sale.",
+        "why": "Revenue is not split out, and the pitch rests on cost per token.",
+        "charges": "Usage-based",
+        "storyIds": [],
+        "src": []
+      },
+      {
+        "id": "leo",
+        "name": "Amazon Leo",
+        "mono": "Leo",
+        "stage": "pre-revenue",
+        "text": "Satellite internet for homes, businesses and governments, formerly Project Kuiper.",
+        "why": "The network is still being launched and revenue is not reported.",
+        "charges": "Subscription, planned",
+        "storyIds": [],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From Amazon’s FY2025 annual report and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Amazon 2025 Annual Report (10-K)",
+      "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf"
+    },
+    {
+      "title": "About Amazon, Q3 2026 earnings report (Oct 29, 2026)",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+    },
+    {
+      "title": "Amazon investor relations, Q3 2026 results release (Oct 2026)",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+    },
+    {
+      "title": "sec-api.io, Amazon Q3 2026 earnings filing analysis",
+      "url": "https://sec-api.io/insights/amazon-amzn-q3-2026-earnings-sec-filing-analysis"
+    },
+    {
+      "title": "9to5Toys, Alexa+ for everyone in the US (Feb 4, 2026)",
+      "url": "https://9to5toys.com/2026/02/04/amazon-announces-alexa-access-everyone-us-free/"
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "slug": "soundcloud",
+  "name": "SoundCloud",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "price list by line; no revenue split published",
+  "explainer": "SoundCloud is a music streaming site where artists upload their own tracks and fans listen free or pay. It earns from listener subscriptions, ads and paid plans for artists. Plans for artists include distribution and 100% royalties. For a PM, it shows a two-sided product that charges both sides, and now bets on selling direct.",
+  "how": "Charges listeners for ad-free, offline listening, shows ads to free listeners, and sells artists paid tools and distribution.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue by line published",
+    "note": "SoundCloud does not publish revenue by line, so no shares are shown."
+  },
+  "rows": [
+    {
+      "id": "listener-subscriptions",
+      "name": "Listener subscriptions",
+      "mono": "Go",
+      "price": {
+        "amount": "$4.99 / $11.99",
+        "unit": "per month, Go / Go+"
+      },
+      "text": "Go and Go+ for fans who want ad-free, offline listening to the full catalog.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly subscription, 30-day Go+ trial"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "soundcloud-library-sync"
+      ],
+      "src": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "advertising",
+      "name": "Advertising",
+      "mono": "Ad",
+      "price": {
+        "amount": "Free",
+        "unit": "to listeners, ad-supported"
+      },
+      "text": "Ads on the free tier, where some Go-only tracks stop after a few plays.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, with an upsell to Go"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        10
+      ]
+    },
+    {
+      "id": "artist-subscriptions",
+      "name": "Artist subscriptions",
+      "mono": "Ar",
+      "price": {
+        "amount": "$3.25 / $8.25",
+        "unit": "per month, Artist / Pro"
+      },
+      "text": "Paid plans for creators: uploads, distribution to other services and monetization.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Annual subscription, $39 or $99 a year"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue or ARR. SoundCloud has not released recent group figures.",
+        "src": []
+      },
+      {
+        "value": ">$1B",
+        "note": "Price owners Raine and Temasek reportedly sought in a 2024 sale exploration.",
+        "tag": "estimate",
+        "by": "Sky News via Dexerto",
+        "src": [
+          5
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Paying subscribers and monthly users.",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in 2026",
+    "sub": "No quarterly results. Product and pricing news",
+    "items": [
+      {
+        "kind": "new",
+        "text": "SoundCloud began a beta of direct music sales with no commission, open to a small group of Artist Pro creators.",
+        "src": [
+          3,
+          9
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "SoundCloud acquired Nina Protocol in July 2026, after the indie music platform shut down; terms were not disclosed.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "The Artist plan sits between free Basic and Artist Pro, at $3.25 a month billed yearly.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Move Your Music lets free and paid users import playlists and likes from other services into the mobile app.",
+        "src": [
+          6
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "SoundCloud launched its 2026 Playback year-end recap on Dec 3, for listeners and artists.",
+        "src": [
+          8
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Artist tools",
+        "feeds": [
+          "Artist subscriptions"
+        ],
+        "how": "Features that give artists a reason to pay for a plan.",
+        "items": [
+          {
+            "name": "Distribution",
+            "what": "Sends tracks to other music services.",
+            "earn": "Included in artist plans",
+            "mono": "Di",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Fan-powered royalties",
+            "what": "Pays artists from their own fans’ listening, not total streams.",
+            "earn": "Pays artists; drives uploads",
+            "mono": "FP",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Direct music purchases",
+            "what": "Fans buy and download tracks from artist profiles.",
+            "earn": "No commission in beta",
+            "mono": "Bu",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Listener features",
+        "feeds": [
+          "Listener subscriptions"
+        ],
+        "how": "Tools that bring fans in and keep them.",
+        "items": [
+          {
+            "name": "Move Your Music",
+            "what": "Imports playlists and likes from Spotify, Apple Music and others.",
+            "earn": "Feeds Go and Go+",
+            "mono": "MY",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Playback",
+            "what": "Year-end listening recap.",
+            "earn": "Engagement",
+            "mono": "Pb",
+            "src": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "direct-purchases",
+        "name": "Direct music purchases",
+        "mono": "Bu",
+        "stage": "beta",
+        "text": "Artist Pro creators sell downloads from their profiles. SoundCloud takes no commission.",
+        "why": "A tiny beta that earns SoundCloud nothing directly; it pulls artists toward paid plans.",
+        "charges": "No commission, beta",
+        "storyIds": [],
+        "src": [
+          3,
+          9
+        ]
+      },
+      {
+        "id": "nina-protocol",
+        "name": "Nina Protocol",
+        "mono": "Ni",
+        "stage": "acquired",
+        "text": "Indie music platform, bought after it shut down, with its editorial archive and genre map.",
+        "why": "Terms are undisclosed and no revenue line is tied to it.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From SoundCloud pricing pages and press through Dec 2026. SoundCloud publishes no revenue by line; the valuation is a 2024 press report. Go+ prices vary by source; the checkout page is used.",
+  "sources": [
+    {
+      "title": "Music Week, SoundCloud launches affordable artist subscription plan",
+      "url": "https://www.musicweek.com/digital/read/soundcloud-launches-affordable-artist-subscription-plan-for-emerging-talent/091078"
+    },
+    {
+      "title": "SoundCloud, artist plans pricing page",
+      "url": "https://soundcloud.com/getstarted/pricing/"
+    },
+    {
+      "title": "SoundCloud, Go and Go+ checkout page",
+      "url": "https://checkout.soundcloud.com/go"
+    },
+    {
+      "title": "The Source, SoundCloud launches direct music purchases (Aug 28, 2026)",
+      "url": "https://thesource.com/2026/08/28/soundcloud-direct-music-purchases-artist-pro/"
+    },
+    {
+      "title": "TechCrunch, SoundCloud acquires Nina Protocol (Jul 22, 2026)",
+      "url": "https://techcrunch.com/2026/07/22/soundcloud-acquires-decentralized-music-platform-nina-protocol-months-after-its-shutdown/"
+    },
+    {
+      "title": "Dexerto, SoundCloud reportedly up for sale, citing Sky News (Jan 8, 2024)",
+      "url": "https://www.dexerto.com/tech/soundcloud-reportedly-up-for-sale-with-massive-1b-valuation-2465001/"
+    },
+    {
+      "title": "SoundCloud Help, Move Your Music to SoundCloud",
+      "url": "https://help.soundcloud.com/hc/en-us/articles/35649172918811-Move-Your-Music-to-SoundCloud"
+    },
+    {
+      "title": "AVC, Fan Powered Royalties (Mar 2021)",
+      "url": "https://avc.com/2021/03/fan-powered-royalties/"
+    },
+    {
+      "title": "Hits Daily Double, SoundCloud's Playback tracks your year (Dec 3, 2026)",
+      "url": "https://www.hitsdailydouble.com/news/streaming/soundcloud-playback-2026-12-03"
+    },
+    {
+      "title": "We Rave You, SoundCloud direct music sales with no commission (Sep 2026)",
+      "url": "https://weraveyou.com/2026/09/soundcloud-direct-music-purchases-zero-commission/"
+    },
+    {
+      "title": "Unstore, Is SoundCloud worth it in 2026",
+      "url": "https://unstore.io/discover/is-soundcloud-worth-it-2026/"
+    }
+  ]
+}

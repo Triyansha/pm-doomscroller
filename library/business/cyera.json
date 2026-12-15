@@ -1,0 +1,521 @@
+{
+  "slug": "cyera",
+  "name": "Cyera",
+  "mono": "Cy",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "private, no revenue split published",
+  "explainer": "Cyera sells data security software to large enterprises. It finds and classifies sensitive data across cloud, SaaS and on-prem stores, then stops leaks. It now adds controls for AI tools and for machine and agent identities. For a PM, it shows how a point product (DSPM) becomes a platform through acquisitions.",
+  "how": "Annual subscriptions priced mostly by terabytes of data scanned, with new modules for data loss prevention, AI and identity sold into the same accounts.",
+  "mix": {
+    "title": "What it sells",
+    "sub": "product pillars, no revenue split published",
+    "note": "Cyera does not publish revenue by product. Rows are product pillars, not reported lines."
+  },
+  "rows": [
+    {
+      "id": "dspm",
+      "name": "Data security (DSPM)",
+      "mono": "DS",
+      "price": {
+        "amount": "$50,000 to $250,000 a year",
+        "unit": "AWS Marketplace, up to 25TB to 250TB"
+      },
+      "text": "Finds, classifies and fixes risky sensitive data across cloud, SaaS and on-prem stores. The original product.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Annual subscription by TB stored; custom quote direct"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "dlp",
+      "name": "Data loss prevention (Omni DLP)",
+      "mono": "DL",
+      "price": {
+        "amount": "Custom quote",
+        "unit": "per plan"
+      },
+      "text": "Blocks sensitive data leaving through endpoints, browsers and AI tools. Built on the Trail Security purchase.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Custom quote, sold as a second plan"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        6,
+        8,
+        11
+      ]
+    },
+    {
+      "id": "ai-security",
+      "name": "AI Guardian",
+      "mono": "AI",
+      "price": {
+        "amount": "Not published",
+        "unit": "sold on quote"
+      },
+      "text": "Security for how staff and agents use AI: AI posture, browser shield, AI firewall and access trail.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Not published"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "identity",
+      "name": "Cyera Identity",
+      "mono": "Id",
+      "price": {
+        "amount": "Not published",
+        "unit": "sold on quote"
+      },
+      "text": "Access control for machine identities and AI agents. This is the Oasis Security platform, bought for $1B.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Not published"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "cyera-oasis-ai-security"
+      ],
+      "src": [
+        5
+      ]
+    },
+    {
+      "id": "addons",
+      "name": "Add-ons",
+      "mono": "+",
+      "price": {
+        "amount": "DataWatcher 12% of total spend",
+        "unit": "AWS Security Hub listing"
+      },
+      "text": "Data subject request automation and DataWatcher, sold on top of the core plans.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Optional add-ons"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        6
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "List pricing",
+    "sub": "public AWS listings; direct is custom",
+    "columns": [
+      "Package",
+      "Scope",
+      "Price"
+    ],
+    "rows": [
+      [
+        "DSPM, AWS Marketplace",
+        "Up to 25TB, 12 months",
+        "$50,000 a year"
+      ],
+      [
+        "DSPM, AWS Marketplace",
+        "Up to 250TB, 12 months",
+        "$250,000 a year"
+      ],
+      [
+        "DSPM, AWS Security Hub",
+        "250 to 500TB",
+        "$73 per TB a month"
+      ],
+      [
+        "DSPM, AWS Security Hub",
+        "501 to 1,000TB",
+        "$65 per TB a month"
+      ],
+      [
+        "DSPM, AWS Security Hub",
+        "Over 1,000TB",
+        "$53 per TB a month"
+      ],
+      [
+        "DataWatcher add-on",
+        "Optional",
+        "12% of total spend"
+      ],
+      [
+        "DLP and direct DSPM",
+        "Custom quote",
+        "Not published"
+      ]
+    ],
+    "note": "Cyera's own pricing page shows DSPM and DLP as two plans on request. Prices above come from third-party summaries of AWS listings.",
+    "src": [
+      6,
+      7
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$150M ARR",
+        "note": "Sacra estimate for May 2026. Calcalist cites an estimate above $200M.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "value": "$12B valuation",
+        "note": "Series G of $600M, June 2026. Talks at $20B reported in Oct and Nov.",
+        "tag": "company",
+        "src": [
+          1,
+          3
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Customers named by press include Paramount, Chipotle, Valvoline, Hollister and DocuSign.",
+        "src": [
+          2
+        ]
+      }
+    ],
+    "full": {
+      "sub": "funding and pricing detail",
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "raised to date",
+          "stats": [
+            {
+              "value": "$2.7B+",
+              "note": "Total raised, per the multiples.vc tracker; Cyera said over $2B in June.",
+              "tag": "estimate",
+              "by": "multiples.vc",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "$400M Series F",
+              "note": "Led by Blackstone at $9B, Jan 2026.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "~$800M at $20B",
+              "note": "Reported round in talks, including $300M from Cyberstarts.",
+              "tag": "estimate",
+              "by": "Calcalist",
+              "src": [
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in the last six months",
+    "sub": "private company, so events not quarters",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Cyera reportedly held talks to raise ~$800M at a $20B valuation, nearly double the $12B set in June.",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Cyera closed its $1B purchase of Oasis Security on Sep 3, which now runs as Cyera Identity, to govern what humans, machines and AI agents can reach.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Cyera raised $600M at a $12B valuation in June, lifting its total raised above $2B.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Sacra estimates ARR reached ~$150M in May 2026, as DSPM customers bought adjacent products.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Cyera launched Cyera MCP in March so customers can build security agents on its data context.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "modules, by the pillar they feed",
+    "diagram": {
+      "title": "What feeds what at Cyera",
+      "label": "Data discovery from DSPM feeds Omni DLP, AI Guardian and Cyera Identity.",
+      "caption": "All modules draw on one map of where sensitive data sits. That shared context is the pitch for buying more than one.",
+      "nodes": [
+        {
+          "id": "dspm",
+          "label": "DSPM",
+          "sub": "data discovery",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "dlp",
+          "label": "Omni DLP",
+          "sub": "stop leaks",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "ai",
+          "label": "AI Guardian",
+          "sub": "AI use",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "id",
+          "label": "Cyera Identity",
+          "sub": "agents, machines",
+          "col": 1,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "dspm",
+          "to": "dlp"
+        },
+        {
+          "from": "dspm",
+          "to": "ai"
+        },
+        {
+          "from": "dspm",
+          "to": "id"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Bought to fill gaps",
+        "feeds": [
+          "Omni DLP",
+          "Cyera Identity"
+        ],
+        "how": "Acquired teams that became product modules.",
+        "items": [
+          {
+            "name": "Oasis Security",
+            "what": "Non-human identity and agent access, bought for $1B in cash and stock.",
+            "earn": "Now Cyera Identity",
+            "mono": "Oa",
+            "src": [
+              5,
+              9
+            ]
+          },
+          {
+            "name": "Trail Security",
+            "what": "Data detection and response that became Omni DLP, bought for $162M.",
+            "earn": "Part of DLP plan",
+            "mono": "Tr",
+            "src": [
+              8
+            ]
+          },
+          {
+            "name": "Otterize",
+            "what": "Cloud machine identity and data flow security, bought in 2025.",
+            "earn": "Folded into platform",
+            "mono": "Ot",
+            "src": [
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sales channels",
+        "feeds": [
+          "Data security (DSPM)"
+        ],
+        "how": "Where buyers purchase the core plans.",
+        "items": [
+          {
+            "name": "AWS Marketplace",
+            "what": "Packaged DSPM bundles by terabytes.",
+            "earn": "Annual package fees",
+            "logo": "si:amazonwebservices",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Cyera MCP",
+            "what": "Lets customers build their own security agents on Cyera's data context.",
+            "earn": "Not published",
+            "mono": "MCP",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet in revenue",
+    "items": [
+      {
+        "id": "cyera-identity",
+        "name": "Cyera Identity",
+        "mono": "Id",
+        "stage": "just acquired",
+        "text": "The Oasis platform for machine identities and AI agents, closed Sep 2026 at $1B.",
+        "why": "Just closed, with no published price or revenue, and the unified pitch is untested.",
+        "charges": "Not published",
+        "storyIds": [
+          "cyera-oasis-ai-security"
+        ],
+        "src": [
+          5
+        ]
+      },
+      {
+        "id": "ai-guardian",
+        "name": "AI Guardian",
+        "mono": "AI",
+        "stage": "early",
+        "text": "Security controls for AI use: posture, browser shield, AI firewall and access trail.",
+        "why": "Parts are in early availability and revenue is not split out.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          0,
+          11
+        ]
+      },
+      {
+        "id": "omni-dlp",
+        "name": "Omni DLP",
+        "mono": "DL",
+        "stage": "early",
+        "text": "Endpoint and AI-tool leak prevention that works through other vendors' event feeds.",
+        "why": "A new category for Cyera, with documented gaps against DLP incumbents.",
+        "charges": "Custom quote",
+        "storyIds": [],
+        "src": [
+          8,
+          11
+        ]
+      }
+    ]
+  },
+  "asOf": "From press, Cyera releases and third-party price summaries to Dec 15, 2026. Cyera does not publish financials; ARR is an estimate. Valuation talks are reported, not confirmed.",
+  "sources": [
+    {
+      "title": "Sacra, Cyera revenue, valuation & funding (2026)",
+      "url": "https://sacra.com/c/cyera/"
+    },
+    {
+      "title": "Verdict via Yahoo Finance, Cyera secures $600m funding round (Jun 11, 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/cyera-secures-600m-funding-round-110923022.html"
+    },
+    {
+      "title": "Calcalist, Cyera acquires Oasis Security in $1 billion deal (2026)",
+      "url": "https://www.calcalistech.com/ctechnews/article/8115vtsb5"
+    },
+    {
+      "title": "Calcalist, Cyera eyes $20 billion valuation (Oct 30, 2026)",
+      "url": "https://www.calcalistech.com/ctechnews/article/cxn04ozj6"
+    },
+    {
+      "title": "Calcalist, Cyera set for $800 million raise at $20 billion valuation (2026)",
+      "url": "https://www.calcalistech.com/ctechnews/article/j9ux237im"
+    },
+    {
+      "title": "Cyera, Completes Acquisition of Oasis Security (Sep 3, 2026)",
+      "url": "https://www.cyera.com/press-releases/cyera-completes-acquisition-of-oasis-security"
+    },
+    {
+      "title": "Nightfall, Cyera Pricing 2026",
+      "url": "https://www.nightfall.ai/blog/cyera-pricing"
+    },
+    {
+      "title": "Jazz, DSPM vendors compared (2026)",
+      "url": "https://jazz.security/dlp-explained/dlp-basics/dspm-vendors-compared/"
+    },
+    {
+      "title": "Jazz, BigID vs Cyera (2026)",
+      "url": "https://jazz.security/dlp-explained/dlp-basics/bigid-vs-cyera/"
+    },
+    {
+      "title": "SecurityWeek, Cyera Acquiring Oasis Security in $1 Billion Deal (Jul 2026)",
+      "url": "https://www.securityweek.com/cyera-acquiring-oasis-security-in-1-billion-deal/"
+    },
+    {
+      "title": "Cyera, acquires Otterize (Jun 2025)",
+      "url": "https://www.cyera.com/press-releases/cyera-acquires-otterize-a-platform-for-securing-cloud-native-non-human-identities-and-data-flows-to-expand-its-data-security-platform"
+    },
+    {
+      "title": "Jazz, Is Cyera worth it for DLP? (2026)",
+      "url": "https://jazz.security/dlp-explained/dlp-basics/is-cyera-worth-it/"
+    }
+  ]
+}

@@ -1,0 +1,499 @@
+{
+  "slug": "warner-bros",
+  "name": "Warner Bros. Discovery",
+  "mono": "WBD",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q2 2026 results.",
+  "explainer": "Warner Bros. Discovery makes film, TV and games, and sells them through HBO Max, cable networks and cinemas. About half of revenue is fees from pay-TV and streaming subscribers. A PM should care because it is mid-switch from shrinking cable to global streaming, and Paramount has agreed to buy it.",
+  "how": "Collects subscriber fees from cable and HBO Max, sells ads on both, and licenses films and shows it makes.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $37.3B",
+    "note": "Reported segments cut across these lines: Streaming $10.9B, Studios $12.6B, Global Linear Networks $17.7B, less ~$3.9B of sales between them."
+  },
+  "rows": [
+    {
+      "id": "distribution",
+      "name": "Distribution",
+      "mono": "Di",
+      "share": 52,
+      "text": "Fees from cable and satellite pay-TV providers and from HBO Max and discovery+ subscribers. Biggest line.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-subscriber carriage fees, streaming subscriptions"
+        },
+        {
+          "k": "Q2 2026",
+          "v": "Up 1% to $4.95B. Streaming growth offset pay-TV subscriber losses",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "advertising",
+      "name": "Advertising",
+      "mono": "Ad",
+      "share": 20,
+      "text": "Ads on TNT, Discovery, HGTV, CNN and other networks, plus ads in HBO Max's cheaper tier.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, sold by audience and time slot"
+        },
+        {
+          "k": "Q2 2026",
+          "v": "Down 22% to $1.72B. No NBA, linear audiences falling",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "content",
+      "name": "Content",
+      "mono": "Co",
+      "share": 26,
+      "text": "Box office, licensing of films and TV to third parties, home entertainment and games.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Theatrical share, licence fees, game sales"
+        },
+        {
+          "k": "Q2 2026",
+          "v": "Down 26% to $1.83B. Less theatrical revenue",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "mono": "+",
+      "share": 3,
+      "text": "Studio tours, consumer products and production services.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Admissions, merchandise, services"
+        },
+        {
+          "k": "Q2 2026",
+          "v": "Down 10% to $215M",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "HBO Max US pricing",
+    "sub": "monthly, as of Oct 2026",
+    "columns": [
+      "Plan",
+      "Monthly",
+      "Yearly"
+    ],
+    "rows": [
+      [
+        "Basic with Ads",
+        "$10.99",
+        "$109.99"
+      ],
+      [
+        "Standard",
+        "$18.49",
+        "$184.99"
+      ],
+      [
+        "Premium",
+        "$22.99",
+        "$229.99"
+      ]
+    ],
+    "note": "Prices from a third-party tracker; check HBO Max for current rates.",
+    "src": [
+      7
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "$37.3B revenue, FY2025",
+        "note": "Down 5% from $39.3B in 2024.",
+        "tag": "filing",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Valuation: Paramount agreed to pay $31.00 a share in cash for WBD.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "value": "131.6M streaming subs",
+        "note": "At Q4 2025. Company expects 150M+ by end of 2026.",
+        "tag": "company",
+        "src": [
+          1,
+          10
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q2 2026",
+    "sub": "Quarter to Jun 30, reported Aug 2026",
+    "items": [
+      {
+        "kind": "down",
+        "text": "Revenue fell 11% to $8.7B (12% ex-FX). Advertising fell 22% and Content 26%, while Distribution rose 1%.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Advertising fell 22% to $1.72B, because the NBA is gone and domestic linear audiences keep shrinking.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Content fell 26% to $1.83B, mainly on lower theatrical revenue at Studios.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Streaming revenue rose 10% ex-FX to $3.08B, and its Adjusted EBITDA rose 63% to $512M, as ad-lite subscribers grew.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "WBD repaid its $15B bridge loan with a $13B Term Loan B and a €1.7B Term Loan B.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Paramount agreed on Feb 27 to buy WBD at $31.00 a share, and paid Netflix a $2.8B termination fee in Q1.",
+        "src": [
+          3,
+          5
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at WBD",
+      "label": "Studios license shows and films to Streaming and Global Linear Networks. Both earn Distribution and Advertising revenue.",
+      "caption": "Studios sell content to WBD's own streaming and networks, ~$3.9B of sales between segments in 2025, which are eliminated in the total.",
+      "nodes": [
+        {
+          "id": "studios",
+          "label": "Studios",
+          "sub": "films, TV, games",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "streaming",
+          "label": "Streaming",
+          "sub": "HBO Max, discovery+",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "linear",
+          "label": "Linear networks",
+          "sub": "TNT, CNN, Discovery",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "dist",
+          "label": "Distribution",
+          "sub": "~52% of revenue",
+          "col": 2,
+          "style": "line"
+        },
+        {
+          "id": "ads",
+          "label": "Advertising",
+          "sub": "~20% of revenue",
+          "col": 2,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "studios",
+          "to": "streaming",
+          "label": "licensed content"
+        },
+        {
+          "from": "studios",
+          "to": "linear",
+          "label": "licensed content"
+        },
+        {
+          "from": "streaming",
+          "to": "dist"
+        },
+        {
+          "from": "linear",
+          "to": "dist"
+        },
+        {
+          "from": "streaming",
+          "to": "ads"
+        },
+        {
+          "from": "linear",
+          "to": "ads"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Streaming",
+        "feeds": [
+          "Distribution",
+          "Advertising"
+        ],
+        "how": "Subscription and ad-supported video. The growth engine.",
+        "items": [
+          {
+            "name": "HBO Max",
+            "what": "Global streaming service with HBO series, films and sports.",
+            "earn": "Subscriptions and ads",
+            "mono": "HM",
+            "src": [
+              1,
+              7
+            ]
+          },
+          {
+            "name": "discovery+",
+            "what": "Streaming for reality and factual shows.",
+            "earn": "Subscriptions",
+            "mono": "d+",
+            "src": [
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Global Linear Networks",
+        "feeds": [
+          "Distribution",
+          "Advertising"
+        ],
+        "how": "Pay-TV channels. Shrinking but still the biggest profit source.",
+        "items": [
+          {
+            "name": "Entertainment and lifestyle",
+            "what": "Discovery, TLC, HGTV, Food Network and others.",
+            "earn": "Carriage fees, ads",
+            "mono": "En",
+            "src": [
+              8
+            ]
+          },
+          {
+            "name": "TNT Sports",
+            "what": "Live sport, including March Madness.",
+            "earn": "Carriage fees, ads",
+            "mono": "TNT",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "CNN",
+            "what": "News channels and digital products.",
+            "earn": "Carriage fees, ads",
+            "logo": "si:cnn",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Studios",
+        "feeds": [
+          "Content",
+          "Other"
+        ],
+        "how": "Makes films, TV and games, sold to cinemas, third parties and WBD's own platforms.",
+        "items": [
+          {
+            "name": "Warner Bros. Pictures and New Line",
+            "what": "Theatrical films.",
+            "earn": "Box office, licensing",
+            "mono": "WB",
+            "src": [
+              8
+            ]
+          },
+          {
+            "name": "DC Studios",
+            "what": "Superhero films and series.",
+            "earn": "Box office, licensing, merchandise",
+            "mono": "DC",
+            "src": [
+              8
+            ]
+          },
+          {
+            "name": "Warner Bros. Television",
+            "what": "Series made for WBD and outside buyers.",
+            "earn": "Licence fees",
+            "mono": "TV",
+            "src": [
+              8
+            ]
+          },
+          {
+            "name": "Studio tours and themed experiences",
+            "what": "Harry Potter and other attractions.",
+            "earn": "Admissions, merchandise",
+            "mono": "HP",
+            "src": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Streaming and Studios",
+    "items": [
+      {
+        "id": "hbo-max-international",
+        "name": "HBO Max international rollout",
+        "mono": "HM",
+        "stage": "scaling",
+        "text": "HBO Max launches in new countries, with local-language shows and wholesale deals.",
+        "why": "International revenue per subscriber is ~$4 a month, against ~$10 in North America.",
+        "charges": "Subscription, ad-lite tier, wholesale",
+        "storyIds": [],
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "games",
+        "name": "Warner Bros. Games",
+        "mono": "G",
+        "stage": "restructuring",
+        "text": "Console and mobile games based on Harry Potter, DC, Game of Thrones and Mortal Kombat.",
+        "why": "Revenue is volatile and fell 34% ex-FX in Q4 2025 after a restructuring.",
+        "charges": "Game sales",
+        "storyIds": [],
+        "src": [
+          1,
+          8
+        ]
+      }
+    ]
+  },
+  "asOf": "From WBD's FY2025 annual report and Q2 2026 results. A later quarter may have been reported. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Warner Bros. Discovery 2025 Annual Report, consolidated statements of operations",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000130817926000356/wbd015415-ars.pdf"
+    },
+    {
+      "title": "WBD Q4 and full-year 2025 results release (8-K, Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710726000011/wbd4q25earningsrelease02.htm"
+    },
+    {
+      "title": "WBD Q2 2026 results release (8-K, Aug 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000143710726000072/wbd2q26earningsrelease08.htm"
+    },
+    {
+      "title": "WBD Form 10-Q for the quarter ended Mar 31, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000143710726000057/wbd-20260331.htm"
+    },
+    {
+      "title": "WBD Q1 2026 shareholder letter (May 6, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000143710726000055/a992wbd1q26earningsshare.htm"
+    },
+    {
+      "title": "Paramount Skydance, Paramount to acquire Warner Bros. Discovery (Feb 27, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926021911/tm2533570d75_ex99-1.htm"
+    },
+    {
+      "title": "Paramount Skydance and WBD, anticipated closing date of merger (Sep 30, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0002041610/000110465926112829/tm2626659d2_ex99-2.htm"
+    },
+    {
+      "title": "Lilach Bullock, HBO Max price 2026 (Oct 2026)",
+      "url": "https://www.lilachbullock.com/hbo-max-price/"
+    },
+    {
+      "title": "WBD Form 10-K for FY2025 (filed Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710726000020/wbd-20251231.htm"
+    },
+    {
+      "title": "WBD Q1 2026 results release (8-K, May 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000143710726000055/a991wbd1q26earningsrelea.htm"
+    },
+    {
+      "title": "WBD Q4 2025 shareholder letter (Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710726000011/wbd4q25earningssharehold.htm"
+    }
+  ]
+}

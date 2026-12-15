@@ -1,0 +1,299 @@
+{
+  "slug": "semianalysis",
+  "name": "SemiAnalysis",
+  "mono": "SA",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no split published; 2026 revenue projected at $100M+",
+  "explainer": "SemiAnalysis is an independent research firm on chips and AI infrastructure. A free and paid newsletter reaches 318,000+ readers. Most money comes from institutional data models and consulting for hyperscalers, chipmakers and AI labs. For a PM, it shows a cheap public product used to sell expensive private ones.",
+  "how": "Writes a widely read newsletter, then sells deeper data models, research and consulting to the companies it covers.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no exact split published",
+    "note": "Press reports say subscriptions are under 5% of revenue. Data models and consulting make up most of the rest. No exact shares are published."
+  },
+  "rows": [
+    {
+      "id": "newsletter",
+      "name": "Newsletter",
+      "mono": "Nl",
+      "price": {
+        "amount": "$500",
+        "unit": "per person per year; $400 first year"
+      },
+      "text": "Free and paid analysis on chips and AI. The public front door to everything else.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Annual subscription, group plans"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "data-models",
+      "name": "Industry models",
+      "mono": "Dm",
+      "price": {
+        "amount": "Quote only",
+        "unit": "scoped to the client's use"
+      },
+      "text": "Institutional data models that track the supply chain SKU by SKU, from wafer fabs to data centres.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Licence, priced by sales team"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "core-research",
+      "name": "Core Research",
+      "mono": "Cr",
+      "price": {
+        "amount": "Quote only",
+        "unit": "scoped to the client's use"
+      },
+      "text": "Deeper institutional research reports, not included in the newsletter subscription.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Institutional subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "consulting",
+      "name": "Consulting",
+      "mono": "Co",
+      "price": {
+        "amount": "Quote only",
+        "unit": "per project"
+      },
+      "text": "One-on-one projects for organisations working a specific question.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Project fee"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        4
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$100M+ projected for 2026",
+        "note": "Up from ~$20M in 2025, mostly models and consulting.",
+        "tag": "estimate",
+        "by": "The Information",
+        "src": [
+          3,
+          7
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "No priced round reported. A $400M investment fund is being raised, which is not a company valuation.",
+        "src": [
+          7
+        ]
+      },
+      {
+        "value": "318,000+ newsletter subscribers",
+        "note": "Free and paid combined. Paying share not published.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Private company, no quarterly results",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "2026 revenue is projected above $100M, about 5x the ~$20M reported for 2025, driven by data models and consulting.",
+        "src": [
+          3,
+          7
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "SemiAnalysis is raising a fund to invest in the AI infrastructure it researches, with a $400M target in a securities filing and $500M cited by Patel.",
+        "src": [
+          7,
+          4
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "It acquired Citrini Research, taking headcount to ~115 across both teams.",
+        "src": [
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Open benchmarks",
+        "feeds": [
+          "Newsletter",
+          "Industry models"
+        ],
+        "how": "Free public work that builds trust and brings in buyers of paid products.",
+        "items": [
+          {
+            "name": "InferenceMAX",
+            "what": "Open-source benchmark that re-runs nightly on hundreds of GPUs to track throughput and cost.",
+            "earn": "Free, builds credibility",
+            "mono": "IM",
+            "src": [
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Investing",
+        "feeds": [],
+        "how": "A new arm that puts money behind what the research covers.",
+        "items": [
+          {
+            "name": "SemiAnalysis Capital",
+            "what": "Venture fund for seed and Series A AI infrastructure companies.",
+            "earn": "Fund fees and returns, planned",
+            "mono": "SC",
+            "src": [
+              7,
+              4
+            ]
+          },
+          {
+            "name": "Citrini Research",
+            "what": "Investment research business acquired by SemiAnalysis.",
+            "earn": "Not published",
+            "mono": "Ci",
+            "src": [
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, outside core research",
+    "items": [
+      {
+        "id": "benchmarks",
+        "name": "Open benchmarks",
+        "mono": "IM",
+        "stage": "free",
+        "text": "InferenceMAX and related benchmarks, including a newer test where the best model scores 12%.",
+        "why": "Free to use and no revenue is reported, though it may feed sales.",
+        "charges": "Free, open source",
+        "storyIds": [
+          "semianalysis-gdpx-benchmark"
+        ],
+        "src": [
+          8
+        ]
+      },
+      {
+        "id": "capital",
+        "name": "SemiAnalysis Capital",
+        "mono": "SC",
+        "stage": "raising",
+        "text": "A venture fund investing in AI infrastructure startups.",
+        "why": "Fund is still being raised and adds no reported revenue yet.",
+        "charges": "Fund fees, planned",
+        "storyIds": [],
+        "src": [
+          7,
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From SemiAnalysis's own site and press reports to Dec 2026. Revenue figures are reported estimates, not audited. Next refresh when new revenue or fund news appears.",
+  "sources": [
+    {
+      "title": "SemiAnalysis, About (accessed Dec 2026)",
+      "url": "https://semianalysis.com/about/"
+    },
+    {
+      "title": "SemiAnalysis, Subscribe page (accessed Dec 2026)",
+      "url": "https://semianalysis.com/subscribe-to-semianalysis/?group=true&coupon=fe141654"
+    },
+    {
+      "title": "SemiAnalysis, FAQ: Newsletter, Core Research, Industry Models, Consulting (accessed Dec 2026)",
+      "url": "https://semianalysis.com/faq/"
+    },
+    {
+      "title": "KuCoin News, SemiAnalysis founder Dylan Patel, citing The Information (2026)",
+      "url": "https://www.kucoin.com/news/flash/semianalysis-founder-dylan-patel-from-beekeeper-to-semiconductor-industry-influencer"
+    },
+    {
+      "title": "Sourcery, Dylan Patel on SemiAnalysis, Citrini and the $500M fund (Nov 2026)",
+      "url": "https://www.sourcery.vc/p/breaking-dylan-patel-semianalysis"
+    },
+    {
+      "title": "Dealroom, SemiAnalysis: data centres, a $500m fund and the agent spend shift (Nov 2026)",
+      "url": "https://dealroom.co/news/talk-cBArIbI6gVA-semianalysis-data-centres-a-500m-fund-and-the-agent-spend-shift/"
+    },
+    {
+      "title": "ChainCatcher, SemiAnalysis expects revenue to exceed $100M, citing Substrate (Sep 2026)",
+      "url": "https://www.chaincatcher.com/en/article/2291013"
+    },
+    {
+      "title": "FourWeekMBA, SemiAnalysis is raising a $400 million fund (2026)",
+      "url": "https://fourweekmba.com/ai-semianalysis-400-million-fund-compute-intelligence-flywheel/"
+    },
+    {
+      "title": "Crusoe, The new AI benchmark: InferenceMAX by SemiAnalysis (Oct 2025)",
+      "url": "https://www.crusoe.ai/resources/blog/the-new-ai-benchmark-unlocking-real-world-performance-with-inferencemax-by-semianalysis"
+    }
+  ]
+}

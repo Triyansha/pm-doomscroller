@@ -1,0 +1,256 @@
+{
+  "slug": "asana",
+  "name": "Asana",
+  "mono": "As",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 FY2027 results.",
+  "explainer": "Asana sells work-management software: tasks, projects and goals for teams. It charges per user, per month, on tiered plans, and sells to large companies by sales team. Growth has slowed to ~9% a year, so AI agents (Teammates, Studio) are now bundled into paid plans. A PM should watch how a seat-priced tool prices AI.",
+  "how": "Sells seat-based subscriptions to teams, with a free tier on top and AI now bundled into paid plans, and charges extra for heavy AI use.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2026 revenue, $790.8M",
+    "note": "Asana reports one segment and one product line, subscriptions. The only revenue split it reports is by customer shipping address."
+  },
+  "rows": [
+    {
+      "id": "united-states",
+      "name": "United States",
+      "mono": "US",
+      "share": 59,
+      "text": "Subscriptions shipped to US customers. The larger and faster-growing half of the base.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription, by plan"
+        },
+        {
+          "k": "FY2026",
+          "v": "$468.3M, up from $435.8M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "international",
+      "name": "International",
+      "mono": "Int",
+      "share": 41,
+      "text": "Subscriptions shipped to customers outside the US. Management has flagged international as a recent headwind.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription, by plan"
+        },
+        {
+          "k": "FY2026",
+          "v": "$322.5M, up from $288.1M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 FY2027",
+    "sub": "Quarter to Oct 31, reported Dec 1",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Revenue rose 9% to $219.3M, above the top of guidance. Full-year guidance went up to $862M to $864M.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Asana put AI Teammates, Dash and AI Studio into every paid plan, and launched agentic apps (Client Management, Service Management, Command).",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Customers spending $100,000 or more grew 20% to 941, the fastest in six quarters, and Core customer revenue grew 12%.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Non-GAAP operating margin hit 10.4%, up ~230 basis points, as AI costs ran ~40% below plan. Gross margin was 88%.",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Overall net retention was 97%, still below 100%, though Core customers improved to 99%.",
+        "src": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "plans and products, by the line they feed",
+    "groups": [
+      {
+        "name": "Plans",
+        "feeds": [
+          "United States",
+          "International"
+        ],
+        "how": "Tiers of the same subscription, priced per user per month.",
+        "items": [
+          {
+            "name": "Personal",
+            "what": "Free plan for up to 2 users.",
+            "earn": "Free, drives upgrades",
+            "mono": "Pe",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Starter",
+            "what": "Paid plan for small teams, with AI included.",
+            "earn": "$10.99 per user, yearly",
+            "mono": "St",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Advanced",
+            "what": "Adds portfolios, goals and resource tools.",
+            "earn": "$24.99 per user, yearly",
+            "mono": "Ad",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Enterprise and Enterprise+",
+            "what": "Security, admin and scale for large companies.",
+            "earn": "Quoted by sales",
+            "mono": "En",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "AI features",
+        "feeds": [
+          "United States",
+          "International"
+        ],
+        "how": "Included in paid plans up to a limit, then metered.",
+        "items": [
+          {
+            "name": "AI Teammates",
+            "what": "AI agents that work on tasks inside a project.",
+            "earn": "Included, extra requests $0.50",
+            "mono": "AT",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Asana Dash",
+            "what": "AI assistant that finds and acts on work.",
+            "earn": "Included in paid plans",
+            "mono": "Da",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "AI Studio",
+            "what": "Builder for custom AI workflows.",
+            "earn": "Credits, paid upgrades",
+            "mono": "AS",
+            "src": [
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside subscriptions",
+    "items": [
+      {
+        "id": "agentic-apps",
+        "name": "Agentic apps",
+        "mono": "Ag",
+        "stage": "early traction",
+        "text": "Client Management, Service Management and Command: AI-run apps for specific workflows, sold beyond the core team buyer.",
+        "why": "Launched this quarter. Revenue is not reported, though Client Management deals run twice standard size.",
+        "charges": "Sold on top of plans",
+        "storyIds": [],
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "ai-studio",
+        "name": "AI Studio",
+        "mono": "AS",
+        "stage": "early revenue",
+        "text": "Builder for custom AI workflows, with credits and paid Plus and Pro tiers.",
+        "why": "AI products drove ~23% of net new ARR year to date, but are not split out of revenue.",
+        "charges": "Credits, paid tiers",
+        "storyIds": [
+          "asana-codex-enzyme"
+        ],
+        "src": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "asOf": "From Asana's FY2026 10-K and Q3 FY2027 results (Dec 1, 2026). Shares are approx. and rounded. Pricing from third-party pages and may change. Next refresh after Q4 results.",
+  "sources": [
+    {
+      "title": "Asana, Form 10-K for fiscal year ended Jan 31, 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477720/000147772026000021/asan-20260131.htm"
+    },
+    {
+      "title": "Business Wire, Asana Announces Third Quarter Fiscal 2027 Results (Dec 1, 2026)",
+      "url": "https://www.businesswire.com/news/home/20261130559057/en/Asana-Announces-Third-Quarter-Fiscal-2027-Results"
+    },
+    {
+      "title": "GuruFocus via Investing.com, Asana Q3 2027 earnings call highlights (Dec 2026)",
+      "url": "https://ca.investing.com/news/company-news/asana-inc-asan-q3-2027-earnings-call-highlights-ai-products-drive-23-of-new-arr-as--4989271"
+    },
+    {
+      "title": "Breeze, Asana AI pricing in 2026: AI Teammates, Dash and requests",
+      "url": "https://www.breeze.pm/articles/asana-ai-pricing"
+    }
+  ]
+}

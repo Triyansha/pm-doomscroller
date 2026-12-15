@@ -1,0 +1,267 @@
+{
+  "slug": "usv",
+  "name": "Union Square Ventures",
+  "mono": "USV",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "fund lines, no revenue split published",
+  "explainer": "Union Square Ventures is a New York venture firm. It raises money from outside investors, backs early-stage startups, and keeps a share of the profits. It closed $900M of new funds in Oct 2026 with four active partners. For a PM, it is a live case of a small team rebuilding its own work around AI agents, then rehiring people.",
+  "how": "Raises funds from investors, invests in startups, and earns fees and a share of the gains when they exit.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "fund sizes raised Oct 2026, $900M",
+    "note": "USV is private and does not publish fees, carry or revenue. Fund sizes are reported by press."
+  },
+  "rows": [
+    {
+      "id": "core-fund",
+      "name": "Core fund",
+      "mono": "Cf",
+      "price": {
+        "amount": "not published",
+        "unit": "management fee and carry"
+      },
+      "text": "A $500M early-stage fund that writes first checks in startups. Up from $275M in 2024.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Management fee plus share of gains, terms not published"
+        },
+        {
+          "k": "Oct 2026",
+          "v": "$500M, up from $275M in 2024",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "usv-agents-build-own",
+        "usv-analyst-human-reversal"
+      ],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "opportunity-fund",
+      "name": "Opportunity fund",
+      "mono": "Of",
+      "price": {
+        "amount": "not published",
+        "unit": "management fee and carry"
+      },
+      "text": "A $400M fund for follow-on checks in companies already in the portfolio.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Management fee plus share of gains, terms not published"
+        },
+        {
+          "k": "Oct 2026",
+          "v": "$400M, up from $350M",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "older-funds",
+      "name": "Earlier funds",
+      "mono": "Ef",
+      "price": {
+        "amount": "not published",
+        "unit": "carry on exits"
+      },
+      "text": "Older vintages still holding stakes in Twitter, Coinbase, Duolingo and others. Gains come when companies are sold or listed.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Share of exit gains, terms not published"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        4
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "not published",
+        "note": "Revenue, fees and carry are not disclosed.",
+        "src": []
+      },
+      {
+        "value": "~$1.5B",
+        "note": "Assets under management, per Dealroom.",
+        "tag": "estimate",
+        "by": "Dealroom",
+        "src": [
+          5
+        ]
+      },
+      {
+        "value": "$900M",
+        "note": "Raised across two funds, announced Oct 2026.",
+        "tag": "company",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in 2026",
+    "sub": "Private firm, no quarterly results",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "USV raised $900M across two funds: a $500M core fund, up from $275M, and a $400M opportunity fund, up from $350M.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "The active general partnership was cut to four people, to fit a plan of larger checks of about $30M with fewer staff.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "USV used agents instead of hiring junior analysts for six months, then stopped and brought junior staff back.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "how the firm earns",
+    "groups": [
+      {
+        "name": "Fund management",
+        "feeds": [
+          "Core fund",
+          "Opportunity fund"
+        ],
+        "how": "Investors commit money to funds. USV invests it and earns fees and a share of gains.",
+        "items": [
+          {
+            "name": "Early-stage investing",
+            "what": "First checks in startups on themes such as AI applications, physical-intelligence data and energy.",
+            "earn": "Fees and carry",
+            "mono": "Ei",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Follow-on investing",
+            "what": "More money into winners already in the portfolio.",
+            "earn": "Fees and carry",
+            "mono": "Fo",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Portfolio stakes",
+        "feeds": [
+          "Earlier funds"
+        ],
+        "how": "Stakes in companies that later list or sell.",
+        "items": [
+          {
+            "name": "Coinbase",
+            "what": "Listed crypto exchange, backed at Series A in 2013.",
+            "earn": "Gain on sale of shares",
+            "mono": "Cb",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Duolingo",
+            "what": "Listed language-learning app, backed in 2011.",
+            "earn": "Gain on sale of shares",
+            "logo": "si:duolingo",
+            "src": [
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside the firm",
+    "items": [
+      {
+        "id": "agent-built-software",
+        "name": "Agent-run research",
+        "mono": "Ag",
+        "stage": "in use",
+        "text": "USV rebuilt its own investing software around AI agents, and tested them in place of a junior analyst class.",
+        "why": "It does not earn revenue directly, and the firm reversed part of it after six months.",
+        "charges": "Internal, no charge",
+        "storyIds": [
+          "usv-agents-build-own",
+          "usv-analyst-human-reversal"
+        ],
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From USV's Oct 2026 fund announcement and press coverage. USV is private and does not publish fees or revenue. Next refresh after the next fund news.",
+  "sources": [
+    {
+      "title": "Dealroom, USV raises $900M, its biggest fund cycle in 20 years (Oct 2026)",
+      "url": "https://dealroom.co/news/161000-usv-raises-900m-its-biggest-fund-cycle-in-20-years/"
+    },
+    {
+      "title": "AI Weekly, USV raises $900M, shrinks partnership to four (Oct 2026)",
+      "url": "https://aiweekly.co/alerts/usv-raises-900m-shrinks-partnership-to-four-for-ai-era"
+    },
+    {
+      "title": "Axios Pro, Union Square Ventures ends experiment replacing analysts with AI (Jun 5, 2026)",
+      "url": "https://www.axios.com/pro/climate-deals/2026/06/05/union-square-ventures-usv-grossman-analysts-ai"
+    },
+    {
+      "title": "Seedtable, Union Square Ventures portfolio and investments",
+      "url": "https://seedtable.com/investors/union-square-ventures"
+    },
+    {
+      "title": "USV, Portfolio",
+      "url": "https://www.usv.com/portfolio"
+    },
+    {
+      "title": "Dealroom, Union Square Ventures investor profile",
+      "url": "https://ireland.dealroom.co/investors/union_square_ventures"
+    }
+  ]
+}

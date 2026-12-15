@@ -1,0 +1,444 @@
+{
+  "slug": "deepseek",
+  "name": "DeepSeek",
+  "mono": "DS",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no reported split; ~$1B annualized, Sep 2026 (est.)",
+  "explainer": "DeepSeek is a Hangzhou AI lab that gives its chatbot away free, publishes its model weights under an MIT license, and charges developers by the token through an API. Prices were rock-bottom until August 2026, when it raised them sharply. For a PM, it is a live test of when a price leader can start charging.",
+  "how": "Gives away the app and the weights, and bills developers per token for the hosted models, now with peak and off-peak rates.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no reported split; API earns nearly all",
+    "note": "DeepSeek publishes no revenue lines. Analysts say the API earns nearly all of it."
+  },
+  "rows": [
+    {
+      "id": "api",
+      "name": "DeepSeek API",
+      "mono": "API",
+      "price": {
+        "amount": "$0.30 in / $1.20 out",
+        "unit": "per 1M tokens, V4.1-Flash, peak"
+      },
+      "text": "Hosted V4 models for developers and companies, billed per million tokens. The only line known to earn real money.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per token, prepaid balance, peak and off-peak rates, cheap cache hits"
+        },
+        {
+          "k": "2026",
+          "v": "Prices raised Aug 16, V4-Pro output up from $0.87 to $3.96 at peak",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "chat-app",
+      "name": "Chat app",
+      "mono": "Ch",
+      "price": {
+        "amount": "Free",
+        "unit": "no subscription advertised"
+      },
+      "text": "Free web and mobile chatbot. It builds the brand and the developer pipeline, and has no paid tier.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Nothing for individuals"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        4
+      ]
+    },
+    {
+      "id": "open-weights",
+      "name": "Open weights",
+      "logo": "si:huggingface",
+      "price": {
+        "amount": "Free",
+        "unit": "MIT license, download"
+      },
+      "text": "V3, R1 and V4 models released under an MIT license. Others can host them, so DeepSeek earns no direct fee.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Nothing, drives usage and reputation"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        7,
+        9
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "API price list",
+    "sub": "per 1M tokens, uncached",
+    "columns": [
+      "Model and band",
+      "Input",
+      "Output"
+    ],
+    "rows": [
+      [
+        "V4.1-Flash, peak",
+        "$0.30",
+        "$1.20"
+      ],
+      [
+        "V4-Pro, off-peak",
+        "$0.66",
+        "$1.98"
+      ],
+      [
+        "V4-Pro, peak",
+        "$1.32",
+        "$3.96"
+      ],
+      [
+        "Cache hit, Flash",
+        "$0.006",
+        "n/a"
+      ]
+    ],
+    "note": "Peak and off-peak bands began Aug 16, 2026. Rates differ slightly between trackers.",
+    "src": [
+      2,
+      3,
+      4
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$1B annualized",
+        "note": "Revenue run rate, Sep 2026, up from ~$12M at end 2025",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "~$51.8B",
+        "note": "Post-money after June 2026 round; one tracker puts Oct 2026 at $89B",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Customer or paying developer count",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "estimates, not audited",
+      "chart": {
+        "title": "Annualized revenue",
+        "sub": "$M, Sacra estimate",
+        "label": "Annualized revenue rose from $12M at end 2025 to $450M in July 2026, $500M in August and $1,000M in September.",
+        "points": [
+          {
+            "date": "2025-12",
+            "value": 12,
+            "label": "$12M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-07",
+            "value": 450,
+            "label": "$450M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-08",
+            "value": 500,
+            "label": "$500M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 1000,
+            "label": "$1B",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "first outside money in 2026",
+          "stats": [
+            {
+              "value": "~$7.4B",
+              "note": "First external round, June 2026, ~50B yuan",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "High-Flyer",
+              "note": "Hedge fund parent funded the lab from trading profits until 2026",
+              "src": [
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Margins",
+          "sub": "first seven months of 2026",
+          "stats": [
+            {
+              "value": "~83%",
+              "note": "Gross margin on API access, Jan to Jul 2026",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "~$70.7M",
+              "note": "Recognized revenue, first seven months of 2026",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in 2026",
+    "sub": "Latest filings are not public; from press and analysts",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Annualized revenue reached ~$1B in Sep 2026, from ~$12M at the end of 2025, as API demand grew (Sacra estimate).",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "On Aug 16 DeepSeek added peak and off-peak billing and raised V4 API prices by 50% to 1,100%, ending its rock-bottom pricing.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "DeepSeek raised ~$7.4B in June, its first outside round, at ~$51.8B post-money. It had run on High-Flyer profits before that.",
+        "src": [
+          0,
+          8
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "V4 shipped in stages: preview Apr 24, V4-Flash with open weights Jul 31, V4-Pro Aug 13, V4.1-Flash Sep 10.",
+        "src": [
+          9
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "The US ordered civilian agencies to remove DeepSeek products, adding to earlier Commerce, Navy and state bans.",
+        "src": [
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Models behind the API",
+        "feeds": [
+          "DeepSeek API"
+        ],
+        "how": "The hosted models developers pay to call.",
+        "items": [
+          {
+            "name": "V4.1-Flash",
+            "what": "Small, fast model, now the default and routed in place of V4-Pro for a time.",
+            "earn": "Per token",
+            "mono": "Fl",
+            "src": [
+              3,
+              9
+            ]
+          },
+          {
+            "name": "V4-Pro",
+            "what": "The 1.6T-parameter flagship, generally available since Aug 2026.",
+            "earn": "Per token, highest rate",
+            "mono": "Pr",
+            "src": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Free and open releases",
+        "feeds": [
+          "Chat app",
+          "Open weights"
+        ],
+        "how": "Given away to build usage and trust.",
+        "items": [
+          {
+            "name": "DeepInfer",
+            "what": "Inference framework behind DeepSeek's own serving, open-sourced Oct 2026 under Apache 2.0.",
+            "earn": "Nothing direct",
+            "mono": "Di",
+            "src": [
+              5,
+              6
+            ]
+          },
+          {
+            "name": "MIT-licensed weights",
+            "what": "V3, R1 and V4 models anyone can download and host.",
+            "earn": "Nothing direct",
+            "mono": "MIT",
+            "src": [
+              7,
+              9
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, outside the API line",
+    "items": [
+      {
+        "id": "deepinfer",
+        "name": "DeepInfer",
+        "mono": "Di",
+        "stage": "open source",
+        "text": "DeepSeek's inference framework, released free under Apache 2.0 for Nvidia and Huawei chips.",
+        "why": "It earns nothing directly. It lets others run DeepSeek models cheaply, in the week the US banned them from federal use.",
+        "charges": "Free, Apache 2.0",
+        "storyIds": [
+          "deepseek-deepinfer-ban"
+        ],
+        "src": [
+          5,
+          6
+        ]
+      },
+      {
+        "id": "consumer-app",
+        "name": "Consumer monetization",
+        "mono": "Ch",
+        "stage": "pre-revenue",
+        "text": "The free chat app has no paid tier or ads advertised, despite a large user base.",
+        "why": "Revenue so far comes from the API, so the app's payoff is unproven.",
+        "charges": "Free today",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From press, pricing trackers and Sacra estimates as of Dec 2026. DeepSeek publishes no financials. Revenue and valuation figures are estimates and trackers disagree. Next refresh after V4.1-Pro ships.",
+  "sources": [
+    {
+      "title": "Sacra, DeepSeek revenue, valuation & funding (2026)",
+      "url": "https://sacra.com/c/deepseek/"
+    },
+    {
+      "title": "Multiples.vc, DeepSeek revenue, valuation, funding & investors (Oct 2026)",
+      "url": "https://multiples.vc/private-comps/deepseek"
+    },
+    {
+      "title": "ADT Magazine, DeepSeek raises API prices (Aug 20, 2026)",
+      "url": "https://adtmag.com/articles/2026/08/20/deepseek-raises-api-prices.aspx"
+    },
+    {
+      "title": "Morph, DeepSeek API pricing, official rates (Dec 2026)",
+      "url": "https://www.morphllm.com/deepseek-api"
+    },
+    {
+      "title": "Layer3 Labs, DeepSeek pricing guide (2026)",
+      "url": "https://www.layer3labs.io/guides/deepseek-pricing"
+    },
+    {
+      "title": "Techstrong.ai, Trump administration bans DeepSeek across civilian agencies (Oct 2026)",
+      "url": "https://techstrong.ai/articles/trump-administration-bans-deepseek-across-civilian-agencies-as-chinese-startup-open-sources-deepinfer-framework/"
+    },
+    {
+      "title": "KuCoin News, US bans DeepSeek from federal systems as DeepInfer is open-sourced (Oct 2026)",
+      "url": "https://www.kucoin.com/news/flash/us-bans-deepseek-ai-from-federal-systems-as-company-opens-technology-to-global-developers"
+    },
+    {
+      "title": "Wikipedia, DeepSeek (chatbot)",
+      "url": "https://en.wikipedia.org/wiki/DeepSeek_(chatbot)"
+    },
+    {
+      "title": "Taskade, DeepSeek history from High-Flyer to V4.1 Flash (2026)",
+      "url": "https://www.taskade.com/blog/deepseek-ai-history"
+    },
+    {
+      "title": "Yotta Labs, DeepSeek V4 release date, specs and access (2026)",
+      "url": "https://www.yottalabs.ai/post/deepseek-v4-release-date-specs-how-to-access-2026"
+    }
+  ]
+}

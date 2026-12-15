@@ -1,0 +1,446 @@
+{
+  "slug": "boltz",
+  "name": "Boltz",
+  "mono": "Bz",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "revenue not published; lines by how they charge",
+  "explainer": "Boltz sells AI models that design drug molecules, mainly to pharma research teams. It gave away its first models, then began charging in 2026 for a hosted platform and proprietary models, metered in \"molecular tokens\". For a PM, it shows how to turn an open-source following into usage-based revenue.",
+  "how": "Gives away base models, then charges by usage for the platform, API and proprietary models, plus custom deals with big pharma.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "revenue not published, so no shares",
+    "note": "Boltz has not published revenue or a split by line. No shares are shown."
+  },
+  "rows": [
+    {
+      "id": "boltz-lab-api",
+      "name": "Boltz Lab and API",
+      "mono": "BL",
+      "price": {
+        "amount": "Per molecular token",
+        "unit": "from ~$0.025 per molecule on some tasks"
+      },
+      "text": "Hosted platform and API where scientists run Boltz models and design agents, paid by usage.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Metered molecular tokens"
+        },
+        {
+          "k": "Since Jun 2026",
+          "v": "Paid token use up ~50x",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "boltz-molecular-tokens"
+      ],
+      "src": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "proprietary-models",
+      "name": "Proprietary models",
+      "mono": "Pm",
+      "price": {
+        "amount": "Per molecular token",
+        "unit": "tiered by compute for protein design"
+      },
+      "text": "BoltzMol-1 for small-molecule hit discovery and BoltzProt-1 for protein design. Closed, unlike earlier models.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Metered molecular tokens"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "boltz-molecular-tokens"
+      ],
+      "src": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "pharma-partnerships",
+      "name": "Pharma partnerships",
+      "mono": "Ph",
+      "price": {
+        "amount": "Not published",
+        "unit": "deal terms undisclosed"
+      },
+      "text": "Multi-year platform deals with big pharma, including custom models tuned on the partner's own data.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated, terms not published"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "id": "open-models",
+      "name": "Open models",
+      "mono": "Op",
+      "price": {
+        "amount": "Free",
+        "unit": "open source"
+      },
+      "text": "Boltz-1, Boltz-2 and BoltzGen, free to download. They build the user base, not revenue.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3,
+        6
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue or ARR is undisclosed.",
+        "src": []
+      },
+      {
+        "value": "Not published",
+        "note": "Series A valuation was not disclosed. Seed estimates run $112M to $125M.",
+        "src": [
+          3,
+          7
+        ]
+      },
+      {
+        "value": "6 of top 20 pharma",
+        "note": "Partners include Pfizer, GSK, Takeda and Bristol Myers Squibb.",
+        "tag": "company",
+        "by": "Boltz",
+        "src": [
+          1,
+          2
+        ]
+      }
+    ],
+    "full": {
+      "sub": "funding and who pays",
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "disclosed rounds",
+          "stats": [
+            {
+              "value": "$28M seed",
+              "note": "Jan 2026, led by Amplify, a16z and Zetta.",
+              "tag": "company",
+              "by": "Boltz",
+              "src": [
+                4,
+                5
+              ]
+            },
+            {
+              "value": "$110M Series A",
+              "note": "Nov 2026, led by Bessemer. Valuation not disclosed.",
+              "tag": "company",
+              "by": "Boltz",
+              "src": [
+                0,
+                1
+              ]
+            },
+            {
+              "value": "$138M total",
+              "note": "Disclosed funding in under a year.",
+              "tag": "company",
+              "by": "Boltz",
+              "src": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Who pays",
+          "sub": "customers",
+          "stats": [
+            {
+              "value": "Pharma research teams",
+              "note": "Pfizer, GSK, Takeda and BMS are named partners.",
+              "tag": "company",
+              "by": "Boltz",
+              "src": [
+                2
+              ]
+            },
+            {
+              "value": "~50x",
+              "note": "Paid token use since June, from an undisclosed base.",
+              "tag": "company",
+              "by": "Boltz",
+              "src": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in 2026",
+    "sub": "Boltz is private and reports no quarters",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Boltz raised a $110M Series A led by Bessemer in Nov 2026, bringing disclosed funding to $138M, to pay for compute, data and hiring.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Paid molecular-token use is up ~50x since June, and six of the 20 largest pharma firms are partners.",
+        "src": [
+          1,
+          6
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Molecular-token pricing began on Jun 16, alongside the first two proprietary models, BoltzMol-1 and BoltzProt-1.",
+        "src": [
+          1,
+          8
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Boltz launched as a public benefit corporation in Jan 2026 with a $28M seed, Boltz Lab and a Pfizer partnership.",
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "In Oct 2026 Boltz and Bristol Myers Squibb agreed to run Boltz Lab and proprietary models on BMS's own NVIDIA computing cluster.",
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at Boltz",
+      "label": "Free open models feed Boltz Lab and API, which feeds pharma partnerships.",
+      "caption": "Open models build trust and users. Boltz Lab turns that use into metered revenue, and big pharma users move on to custom deals.",
+      "nodes": [
+        {
+          "id": "open",
+          "label": "Open models",
+          "sub": "free",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "lab",
+          "label": "Boltz Lab and API",
+          "sub": "metered tokens",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "pharma",
+          "label": "Pharma deals",
+          "sub": "custom models",
+          "col": 2,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "open",
+          "to": "lab",
+          "label": "users move to paid"
+        },
+        {
+          "from": "lab",
+          "to": "pharma"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Open models",
+        "feeds": [
+          "Boltz Lab and API"
+        ],
+        "how": "Free models that draw scientists to the paid platform.",
+        "items": [
+          {
+            "name": "Boltz-1",
+            "what": "Predicts molecular structures.",
+            "earn": "Free, builds adoption",
+            "mono": "B1",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Boltz-2",
+            "what": "Predicts structure and binding strength.",
+            "earn": "Free, builds adoption",
+            "mono": "B2",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "BoltzGen",
+            "what": "Designs proteins.",
+            "earn": "Free, builds adoption",
+            "mono": "BG",
+            "src": [
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Inside Boltz Lab",
+        "feeds": [
+          "Boltz Lab and API",
+          "Proprietary models"
+        ],
+        "how": "Ways to run Boltz models. Paid by molecular tokens.",
+        "items": [
+          {
+            "name": "Design agents",
+            "what": "Small-molecule and protein design agents that run inside the platform.",
+            "earn": "Molecular tokens",
+            "mono": "Ag",
+            "src": [
+              4,
+              5
+            ]
+          },
+          {
+            "name": "API",
+            "what": "Connects models to a customer's existing research workflow.",
+            "earn": "Molecular tokens",
+            "mono": "API",
+            "src": [
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "custom-pharma-models",
+        "name": "Custom models on partner data",
+        "mono": "Cm",
+        "stage": "early deals",
+        "text": "Models fine-tuned on a pharma partner's historical data, such as the Pfizer deal.",
+        "why": "Terms and revenue are not published, and results are unproven.",
+        "charges": "Negotiated, not published",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      },
+      {
+        "id": "on-prem-bms",
+        "name": "On-premises deployment",
+        "mono": "On",
+        "stage": "early",
+        "text": "Boltz Lab and proprietary models run on Bristol Myers Squibb's own computing cluster.",
+        "why": "A first look at selling software inside a customer's walls. Pricing is not published.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "asOf": "From Boltz's launch post and Nov 2026 Series A coverage. Revenue is not published, so no shares are shown. Next refresh on new funding or pricing news.",
+  "sources": [
+    {
+      "title": "European Biotechnology Magazine, Boltz raises $110M after 50-fold surge in AI usage (Nov 2026)",
+      "url": "https://european-biotechnology.com/latest-news/boltz-raises-110m-after-50-fold-surge-in-ai-usage/"
+    },
+    {
+      "title": "FirstWord Pharma, Boltz bags $110M amid pharma's growing appetite for molecular AI (Nov 18, 2026)",
+      "url": "https://firstwordpharma.com/story/8456678"
+    },
+    {
+      "title": "hyper.ai, MIT AI drug startup Boltz raises $110M for token-based molecular design (Nov 2026)",
+      "url": "https://hyper.ai/en/stories/651ab2ffa414897b4830f3352c8b4c67"
+    },
+    {
+      "title": "WOWTALE, Biomolecular AI startup Boltz raises $110M Series A led by Bessemer (Nov 19, 2026)",
+      "url": "https://en.wowtale.net/2026/11/19/236089/"
+    },
+    {
+      "title": "BioPharmaTrend, Boltz PBC launches with $28M seed round and Pfizer collaboration (Jan 2026)",
+      "url": "https://www.biopharmatrend.com/news/boltz-pbc-launches-with-28m-seed-round-pfizer-collaboration-and-three-guarantees-1455/"
+    },
+    {
+      "title": "Community Jameel, MIT Jameel Clinic spinout Boltz launches new platform and agents, announces $28M seed (Jan 2026)",
+      "url": "https://www.communityjameel.org/news/mit-jameel-clinic-spinout-boltz-launches-new-platform-and-agents-announces-usd-28m-seed-round"
+    },
+    {
+      "title": "citybiz, Boltz raises $110M to put molecular-design AI within researchers' reach (Nov 2026)",
+      "url": "https://www.citybiz.co/article/938495/boltz-raises-110m-to-put-molecular-design-ai-within-researchers-reach/"
+    },
+    {
+      "title": "Dealroom, Boltz company profile (2026)",
+      "url": "https://dealroom.co/companies/boltz/"
+    },
+    {
+      "title": "Pomegra, Boltz raises $110M Series A for AI molecular design (Nov 19, 2026)",
+      "url": "https://pomegra.io/startups/boltz-raises-110m-series-a-for-ai-molecular-design-2026-11-19"
+    }
+  ]
+}

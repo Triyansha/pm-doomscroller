@@ -1,0 +1,427 @@
+{
+  "slug": "runway",
+  "name": "Runway",
+  "mono": "Rw",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "three ways to buy, no revenue split published",
+  "explainer": "Runway builds AI video models and sells them as a credit-metered web studio, an API and custom enterprise deals. Users are filmmakers, marketers and studios. It reports ~$200M ARR, doubled in five months. For a PM, it shows a model lab turning one video model into seat plans, usage pricing and robotics.",
+  "how": "Sells monthly credit plans to creators, per-credit API access to developers, and custom contracts to enterprises.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "how each line charges, no revenue split",
+    "note": "Runway does not publish revenue by line. Rows show how each line charges, not its share."
+  },
+  "rows": [
+    {
+      "id": "subscriptions",
+      "name": "Web plans",
+      "mono": "Wp",
+      "price": {
+        "amount": "$12 to $76 a month",
+        "unit": "billed yearly"
+      },
+      "text": "Monthly credit plans for creators and teams using the Runway web studio. Billed yearly; $15 to $95 monthly; Free gives 125 one-time credits.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Monthly credits: 625, 2,250 or 9,500"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "api",
+      "name": "API (Runway Dev)",
+      "mono": "Ap",
+      "price": {
+        "amount": "$0.01",
+        "unit": "per credit, pay as you go"
+      },
+      "text": "Developers and platforms buy credits to call Runway models inside their own products.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-credit usage"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        4
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "contract, scoped with Runway"
+      },
+      "text": "Custom contracts and custom-trained models for studios and brands, plus robotics deployments.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        5,
+        7
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Web plan prices",
+    "sub": "per user, per month",
+    "columns": [
+      "Plan",
+      "Yearly",
+      "Monthly",
+      "Credits"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "$0",
+        "125, one time"
+      ],
+      [
+        "Standard",
+        "$12",
+        "$15",
+        "625"
+      ],
+      [
+        "Pro",
+        "$28",
+        "$35",
+        "2,250"
+      ],
+      [
+        "Max",
+        "$76",
+        "$95",
+        "9,500"
+      ],
+      [
+        "Enterprise",
+        "Custom",
+        "Custom",
+        "Custom"
+      ]
+    ],
+    "note": "Gen-4.5 uses 12 credits per second of video. API credits cost $0.01 each.",
+    "src": [
+      2,
+      4,
+      9
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$200M ARR",
+        "note": "Sep 2026, up from ~$100M in April",
+        "tag": "company",
+        "by": "co-CEO Anastasis Germanidis",
+        "src": [
+          3
+        ]
+      },
+      {
+        "value": "$5.3B valuation",
+        "note": "Series E, $315M, Feb 2026",
+        "tag": "investor",
+        "by": "General Atlantic, lead",
+        "src": [
+          0,
+          8
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Paying customers",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "ARR, funding and who pays",
+      "chart": {
+        "title": "ARR, $M",
+        "sub": "company and press figures",
+        "label": "ARR rose from $80M in Dec 2024 to $100M in Apr 2026 and $200M in Sep 2026.",
+        "points": [
+          {
+            "date": "2024-12",
+            "value": 80,
+            "label": "$80M",
+            "tag": "estimate",
+            "by": "Specter",
+            "src": [
+              6
+            ]
+          },
+          {
+            "date": "2026-04",
+            "value": 100,
+            "label": "$100M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              7
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 200,
+            "label": "$200M",
+            "tag": "company",
+            "by": "co-CEO",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "private rounds",
+          "stats": [
+            {
+              "value": "$315M",
+              "note": "Series E, Feb 2026, at $5.3B, led by General Atlantic",
+              "tag": "investor",
+              "by": "General Atlantic",
+              "src": [
+                8
+              ]
+            },
+            {
+              "value": "$308M",
+              "note": "Series D, Apr 2025, at $3.3B",
+              "tag": "investor",
+              "by": "Seedtable",
+              "src": [
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Who pays",
+          "sub": "named customers",
+          "stats": [
+            {
+              "value": "Studios and brands",
+              "note": "Lionsgate, AMC Networks and Getty Images partner with Runway; marketing teams at Amazon and Allstate use it",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                7
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "latest disclosures, 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "ARR reached $200M in Sep 2026, double the ~$100M of five months earlier, driven by enterprise expansion.",
+        "src": [
+          3,
+          7
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Runway raised a $315M Series E in Feb 2026 at $5.3B, nearly double its prior valuation, to build world models beyond video.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "GWM-1, its general world model, ships in three variants: Worlds, Avatars and Robotics.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Aleph 2.0, a video-to-video editing model, rolled out in 2026 with clips up to 30 seconds.",
+        "src": [
+          10
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "models and tools, by the line they feed",
+    "groups": [
+      {
+        "name": "Video models",
+        "feeds": [
+          "Web plans",
+          "API (Runway Dev)"
+        ],
+        "how": "The models behind every product. Paid in credits per second of output.",
+        "items": [
+          {
+            "name": "Gen-4.5",
+            "what": "Text and image to video model.",
+            "earn": "12 credits per second",
+            "mono": "G4",
+            "src": [
+              2,
+              4
+            ]
+          },
+          {
+            "name": "Aleph 2.0",
+            "what": "Edits existing footage from a text prompt.",
+            "earn": "Credits, web and API",
+            "mono": "Al",
+            "src": [
+              10
+            ]
+          },
+          {
+            "name": "Act-Two",
+            "what": "Performance-driven character animation.",
+            "earn": "Credits",
+            "mono": "A2",
+            "src": [
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Enterprise models",
+        "feeds": [
+          "Enterprise"
+        ],
+        "how": "Custom models and deployments sold by contract.",
+        "items": [
+          {
+            "name": "Custom studio models",
+            "what": "Models trained on a studio's own library, as with Lionsgate.",
+            "earn": "Contract",
+            "mono": "Cm",
+            "src": [
+              7
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, world models",
+    "items": [
+      {
+        "id": "gwm-robotics",
+        "name": "GWM Robotics",
+        "mono": "Rb",
+        "stage": "early deployments",
+        "text": "A world model that predicts robot actions from camera and sensor input, fine-tuned per customer.",
+        "why": "Every deployment is custom-scoped and no revenue is reported.",
+        "charges": "Custom scope, 2 months free for enterprises",
+        "storyIds": [
+          "runway-world-model-backbone"
+        ],
+        "src": [
+          5
+        ]
+      },
+      {
+        "id": "gwm-worlds",
+        "name": "GWM Worlds and Avatars",
+        "mono": "Wd",
+        "stage": "early",
+        "text": "Real-time explorable environments and conversational characters built on Gen-4.5.",
+        "why": "Pricing is not published and revenue is not split out.",
+        "charges": "Not published",
+        "storyIds": [
+          "runway-world-model-backbone"
+        ],
+        "src": [
+          5
+        ]
+      }
+    ]
+  },
+  "asOf": "From Runway's pricing page, API docs and Sep 2026 ARR disclosure. Private company: revenue by line is not published. Next refresh on new funding or ARR news.",
+  "sources": [
+    {
+      "title": "Bloomberg, AI Video Startup Runway Valued at $5.3 Billion (Feb 10, 2026)",
+      "url": "https://www.bloomberg.com/news/articles/2026-02-10/ai-video-startup-runway-valued-at-5-3-billion-with-new-funding"
+    },
+    {
+      "title": "TechCrunch, Runway raises $315M at $5.3B valuation (Feb 10, 2026)",
+      "url": "https://techcrunch.com/2026/02/10/ai-video-startup-runway-raises-315m-at-5-3b-valuation-eyes-more-capable-world-models/"
+    },
+    {
+      "title": "Runway, pricing page (Dec 2026)",
+      "url": "https://runway.com/pricing"
+    },
+    {
+      "title": "PYMNTS, Runway AI hits $200 million revenue (Sep 2026)",
+      "url": "https://www.pymnts.com/news/artificial-intelligence/2026/runway-ai-hits-200-million-revenue-and-expands-robotics-capabilities/"
+    },
+    {
+      "title": "Runway Dev docs, API pricing and costs",
+      "url": "https://docs.dev.runwayml.com/guides/pricing/"
+    },
+    {
+      "title": "Runway, enterprise page (GWM-1)",
+      "url": "https://runway.com/enterprise"
+    },
+    {
+      "title": "Specter, Runway revenue and valuation (Dec 2026)",
+      "url": "https://www.tryspecter.com/revenue-valuation/runway"
+    },
+    {
+      "title": "Sacra, Runway revenue, valuation and funding",
+      "url": "https://sacra.com/c/runway/"
+    },
+    {
+      "title": "Seedtable, Runway Series E (Feb 2026)",
+      "url": "https://seedtable.com/companies/runway/funding-rounds/series-e-2026-02"
+    },
+    {
+      "title": "eesel, Runway AI pricing in 2026",
+      "url": "https://www.eesel.ai/blog/runway-ai-pricing"
+    },
+    {
+      "title": "Wikipedia, Runway (company)",
+      "url": "https://en.wikipedia.org/wiki/Runway_(company)"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "slug": "rivian",
+  "name": "Rivian",
+  "mono": "Rv",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 30, 2026",
+  "explainer": "Rivian designs and builds electric trucks, SUVs and delivery vans, sold to consumers and fleets. It is adding a second business: software and services, now ~29% of sales, mostly engineering work for a Volkswagen joint venture. Autonomy+ subscriptions come next. For a PM, it shows a carmaker turning its software stack into a product.",
+  "how": "Sells vehicles at a loss per unit today, and earns higher-margin revenue from software work for Volkswagen, service, and subscriptions.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue",
+    "note": "Regulatory credits from selling EVs sit in Automotive. Other credits, accessories and subscriptions sit in Software and services."
+  },
+  "rows": [
+    {
+      "id": "automotive",
+      "name": "Automotive",
+      "mono": "Au",
+      "share": 71,
+      "text": "New R1 trucks and SUVs, R2, and commercial vans, plus regulatory credits. Still sold at a gross loss.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Vehicle price. R2 from $48,490 to $57,990"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue up 36% to $1.55B on deliveries up 46%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "software-services",
+      "name": "Software and services",
+      "mono": "Ss",
+      "share": 29,
+      "text": "Engineering work for the Volkswagen joint venture, repair and maintenance, remarketing, subscriptions and accessories.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Development fees, service fees, subscriptions"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue up 45% to $605M. 59% came from the VW joint venture",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "rivian-point-to-point-autonomy"
+      ],
+      "src": [
+        0,
+        1
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, 2026",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Automotive revenue rose 36% to $1.55B on deliveries up 46%, as R2 ramped.",
+        "src": [
+          1,
+          5
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Software and services revenue rose 45% to $605M, with 59% from the VW joint venture.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Autonomy+ costs $49.99 a month, with Point to Point driving rolling out to subscribers.",
+        "src": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at Rivian",
+      "label": "Vehicle sales in Automotive create the installed base for Autonomy+ and services in Software and services. The VW joint venture pays Software and services directly.",
+      "caption": "Each car sold becomes a subscriber and a service customer. The Volkswagen joint venture buys the same software work.",
+      "nodes": [
+        {
+          "id": "cars",
+          "label": "Automotive",
+          "sub": "~71% of FY2025 revenue",
+          "col": 0,
+          "style": "line"
+        },
+        {
+          "id": "vw",
+          "label": "VW joint venture",
+          "sub": "59% of Q3 S&S revenue",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "ss",
+          "label": "Software, services",
+          "sub": "~29% of FY2025 revenue",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "auto-plus",
+          "label": "Autonomy+",
+          "sub": "$49.99 a month",
+          "col": 2,
+          "style": "ending"
+        }
+      ],
+      "edges": [
+        {
+          "from": "cars",
+          "to": "ss",
+          "label": "installed base"
+        },
+        {
+          "from": "vw",
+          "to": "ss",
+          "label": "development fees"
+        },
+        {
+          "from": "ss",
+          "to": "auto-plus"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Vehicle lines",
+        "feeds": [
+          "Automotive"
+        ],
+        "how": "Models sold to consumers and fleets. Paid by vehicle price.",
+        "items": [
+          {
+            "name": "R1T and R1S",
+            "what": "Flagship electric pickup and SUV.",
+            "earn": "Vehicle price",
+            "mono": "R1",
+            "src": []
+          },
+          {
+            "name": "R2",
+            "what": "Mid-size SUV, deliveries started spring 2026.",
+            "earn": "From $48,490 to $57,990",
+            "mono": "R2",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Commercial van",
+            "what": "Electric delivery vans for fleets.",
+            "earn": "Vehicle price, fleet orders",
+            "mono": "CV",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Software and service lines",
+        "feeds": [
+          "Software and services"
+        ],
+        "how": "Recurring and project revenue from cars already on the road, and from partners.",
+        "items": [
+          {
+            "name": "Volkswagen joint venture",
+            "what": "Shared electrical architecture and software, developed by Rivian for VW Group.",
+            "earn": "Development fees",
+            "mono": "VW",
+            "src": [
+              1,
+              6
+            ]
+          },
+          {
+            "name": "Autonomy+",
+            "what": "Driver assistance subscription for Gen 2 R1 and R2, with Point to Point driving rolling out.",
+            "earn": "$49.99 a month or $2,500 once",
+            "mono": "A+",
+            "src": [
+              3,
+              4
+            ]
+          },
+          {
+            "name": "Repair and maintenance",
+            "what": "Service centres, mobile service, extended contracts.",
+            "earn": "Service fees",
+            "mono": "Sv",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Remarketing",
+            "what": "Resale of used vehicles.",
+            "earn": "Resale margin",
+            "mono": "Rm",
+            "src": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Software and services",
+    "items": [
+      {
+        "id": "point-to-point",
+        "name": "Point to Point driving",
+        "mono": "P2P",
+        "stage": "rolling out",
+        "text": "Driving from address to address for Autonomy+ subscribers. Rollout began Dec 2026.",
+        "why": "It is new and Autonomy+ revenue is not split out.",
+        "charges": "Part of Autonomy+, $49.99 a month",
+        "storyIds": [
+          "rivian-point-to-point-autonomy"
+        ],
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": "driverless-rideshare",
+        "name": "Driverless rideshare vehicle",
+        "mono": "D2",
+        "stage": "concept",
+        "text": "A driverless vehicle built for rideshare, shown at Autonomy and AI Day.",
+        "why": "Pre-revenue, with no reported pricing or launch date in our sources.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      },
+      {
+        "id": "rivian-silicon",
+        "name": "In-house AI chip",
+        "mono": "Si",
+        "stage": "in vehicles",
+        "text": "Purpose-built silicon for the Rivian Autonomy Platform, with new capabilities announced Dec 2026.",
+        "why": "It is a cost and capability play, and sells nothing by itself.",
+        "charges": "Not charged separately",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From Rivian's FY2025 10-K and Q3 2026 results. Shares are approx. and rounded. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Rivian Form 10-K for FY2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000008/rivn-20251231.htm"
+    },
+    {
+      "title": "Rivian Form 8-K, Q3 2026 earnings press release (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001874178/000187417826000065/ex-9913q26rivianearningspr.htm"
+    },
+    {
+      "title": "Rivian, Introduces R2 Lineup, Sharing Full Trims and Pricing (Mar 12, 2026)",
+      "url": "https://rivian.com/newsroom/article/rivian-introduces-r2-lineup"
+    },
+    {
+      "title": "InsideEVs, How much Rivian's Autonomy+ will cost",
+      "url": "https://insideevs.com/news/781655/rivian-universal-hands-free-cost/"
+    },
+    {
+      "title": "Rivian, 2026 Autonomy & AI Day release (Dec 9, 2026)",
+      "url": "https://rivian.com/newsroom/article/2026-rivian-autonomy-and-ai-day"
+    },
+    {
+      "title": "Investing.com, Rivian Q3 2026 earnings call transcript",
+      "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-rivian-beats-q3-2026-estimates-as-r2-ramps-93CH-4985508"
+    },
+    {
+      "title": "autoevolution, Rivian software revenue with Volkswagen as main customer (Nov 2025)",
+      "url": "https://www.autoevolution.com/news/rivian-is-already-making-money-from-its-software-with-volkswagen-as-its-main-customer-260456.html"
+    }
+  ]
+}

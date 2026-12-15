@@ -1,0 +1,377 @@
+{
+  "slug": "form-energy",
+  "name": "Form Energy",
+  "mono": "FE",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no list price; implied from one deal",
+  "explainer": "Form Energy builds iron-air batteries that store power for about 100 hours, in a converted steel mill in West Virginia. It sells whole systems to utilities and data center builders, project by project. For a PM, it is a case of a hardware startup moving from pilots to giant, custom, low-volume contracts.",
+  "how": "Builds multi-day batteries in one factory and sells them as contracted projects, priced per kWh of storage.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "project contracts, no revenue published",
+    "note": "Form does not publish prices. The ~$33/kWh is press arithmetic on a reported ~$1B deal, and may differ from real terms."
+  },
+  "rows": [
+    {
+      "id": "iron-air-system",
+      "name": "100-hour iron-air system",
+      "mono": "FE",
+      "price": {
+        "amount": "~$33/kWh",
+        "unit": "implied, Google/Xcel deal"
+      },
+      "text": "Whole battery systems sold to utilities and data center builders, project by project.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-project contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "long-run-target",
+      "name": "Form's long-run target",
+      "mono": "T",
+      "price": {
+        "amount": "~$20/kWh",
+        "unit": "target cost"
+      },
+      "text": "The cost per kWh Form says it is aiming for at scale.",
+      "details": [
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        5
+      ]
+    },
+    {
+      "id": "lithium-comparison",
+      "name": "Lithium-ion for 100 hours",
+      "mono": "Li",
+      "price": {
+        "amount": "~$100/kWh",
+        "unit": "analyst comparison"
+      },
+      "text": "Analyst comparison point for the same duration of storage.",
+      "details": [
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        5
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "What it costs",
+    "sub": "implied, not a list price",
+    "columns": [
+      "Item",
+      "Unit",
+      "Price"
+    ],
+    "rows": [
+      [
+        "100-hour iron-air system",
+        "Implied capital cost",
+        "~$33/kWh (Google/Xcel, ~$1B for 30 GWh)"
+      ],
+      [
+        "Form's long-run target",
+        "Cost per kWh",
+        "~$20/kWh"
+      ],
+      [
+        "Lithium-ion for 100 hours",
+        "Analyst comparison",
+        "~$100/kWh"
+      ]
+    ],
+    "src": [
+      5,
+      6
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue or ARR. No audited or company figure found.",
+        "src": []
+      },
+      {
+        "value": "~$2.5B",
+        "note": "Post-money after the Aug 2026 Series G ($1.75B pre-money plus $750M).",
+        "tag": "estimate",
+        "by": "Axios, via Latitude Media",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "Xcel, Great River, Dominion, Georgia Power, Crusoe",
+        "note": "Named utility and data center customers; counts not published.",
+        "tag": "company",
+        "src": [
+          3,
+          4
+        ]
+      }
+    ],
+    "full": {
+      "sub": "funding and deal size",
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "equity raised",
+          "stats": [
+            {
+              "value": "$750M Series G",
+              "note": "Aug 2026, led by T. Rowe Price.",
+              "tag": "company",
+              "src": [
+                2
+              ]
+            },
+            {
+              "value": "~$1.97B",
+              "note": "Total raised across 7 priced rounds.",
+              "tag": "estimate",
+              "by": "Exa",
+              "src": [
+                2
+              ]
+            },
+            {
+              "value": "$405M Series F",
+              "note": "Oct 2024, led by T. Rowe Price; ~$3B valuation reported.",
+              "tag": "estimate",
+              "by": "StockAnalysis",
+              "src": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Deal size",
+          "sub": "contracted storage",
+          "stats": [
+            {
+              "value": "30 GWh",
+              "note": "Xcel and Google Minnesota system, 300 MW, reported ~$1B.",
+              "tag": "estimate",
+              "by": "The Information, via Teardown",
+              "src": [
+                6
+              ]
+            },
+            {
+              "value": "12 GWh",
+              "note": "Crusoe agreement, deliveries from 2027.",
+              "tag": "company",
+              "src": [
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in 2026",
+    "sub": "press reports to Dec 2026",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Form raised a $750M Series G in Aug 2026, led by T. Rowe Price, taking total funding to ~$1.97B to build out Weirton manufacturing.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Form signed a 300 MW, 30 GWh system with Xcel for a Google data center in Minnesota, reportedly ~$1B, the largest battery by energy announced.",
+        "src": [
+          5,
+          6
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Form agreed in Mar 2026 to supply 12 GWh to data center developer Crusoe starting 2027, on undisclosed terms.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "The Series G was reportedly priced at $1.75B pre-money, below the ~$3B of the 2024 Series F.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Sequoia, a new investor in the round, upsized its check to $100M after meeting the CEO.",
+        "src": [
+          8
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "customers, by the line they feed",
+    "groups": [
+      {
+        "name": "Named utility partners",
+        "feeds": [
+          "Utility projects"
+        ],
+        "how": "Utilities and public funders that have deployments with Form.",
+        "items": [
+          {
+            "name": "Xcel Energy",
+            "what": "Utility buying the 30 GWh Minnesota system.",
+            "earn": "Project contract",
+            "mono": "X",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Great River Energy",
+            "what": "Minnesota co-op utility with a Form project.",
+            "earn": "Project contract",
+            "mono": "GR",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Dominion Energy",
+            "what": "Virginia utility named as customer.",
+            "earn": "Project contract",
+            "mono": "D",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Georgia Power",
+            "what": "Georgia utility named as customer.",
+            "earn": "Project contract",
+            "mono": "GP",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Data center buyers",
+        "feeds": [
+          "Data center projects"
+        ],
+        "how": "AI campus developers that want power on tap for days.",
+        "items": [
+          {
+            "name": "Crusoe",
+            "what": "Data center developer buying 12 GWh.",
+            "earn": "Project contract",
+            "mono": "Cr",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Google",
+            "what": "Data center user behind the Xcel Minnesota system.",
+            "earn": "Pays through the Xcel project",
+            "logo": "si:google",
+            "src": [
+              5,
+              6
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, none yet reported in revenue",
+    "items": [
+      {
+        "id": "data-center-storage",
+        "name": "Storage for AI data centers",
+        "mono": "DC",
+        "stage": "early contracts",
+        "text": "Selling 100-hour batteries directly to data center builders, not just utilities.",
+        "why": "Deals are signed but deliveries start in 2027 and revenue is not published.",
+        "charges": "Per-project contract",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From press reports and company announcements to Dec 2026. Form publishes no revenue; valuation and deal prices are reported, not filed. Next refresh after the next funding or deployment news.",
+  "sources": [
+    {
+      "title": "Multiples.vc, Form Energy revenue, valuation, funding and investors (2026)",
+      "url": "https://multiples.vc/private-comps/form-energy"
+    },
+    {
+      "title": "StockAnalysis, Form Energy private company valuation (2026)",
+      "url": "https://stockanalysis.com/private/form-energy/"
+    },
+    {
+      "title": "Exa, Form Energy valuation and funding (2026)",
+      "url": "https://exa.ai/exapedia/form-energy-funding"
+    },
+    {
+      "title": "Latitude Media, Form Energy brings in more cash as it prepares for mass battery deployment (Oct 2024)",
+      "url": "https://www.latitudemedia.com/news/form-energy-brings-in-more-cash-as-it-prepares-for-mass-battery-deployment/"
+    },
+    {
+      "title": "Bloomberg, Form Energy sells batteries to Crusoe to power new data centers (Mar 24, 2026)",
+      "url": "https://www.bloomberg.com/news/articles/2026-03-24/form-energy-sells-batteries-to-crusoe-to-power-new-data-centers"
+    },
+    {
+      "title": "Facilities Dive, Facilities betting big on low-cost 100-hour iron-air batteries (Aug 26, 2026)",
+      "url": "https://www.facilitiesdive.com/news/facilities-betting-big-on-low-cost-100-hour-iron-air-batteries/828778/"
+    },
+    {
+      "title": "Teardown, Form Energy company profile (2026)",
+      "url": "https://www.teardown.ai/companies/form-energy"
+    },
+    {
+      "title": "MIT Energy Initiative, Form Energy raises $750 million (2026)",
+      "url": "https://energy.mit.edu/news-events/news/form-energy-raises-750-million"
+    },
+    {
+      "title": "Sequoia (D. Cahn), Investing in Form Energy (2026)",
+      "url": "https://dcahn.substack.com/p/investing-in-form-energy-americas"
+    }
+  ]
+}

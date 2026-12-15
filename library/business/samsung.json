@@ -1,0 +1,347 @@
+{
+  "slug": "samsung",
+  "name": "Samsung Electronics",
+  "mono": "Sa",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 30, reported Oct 29",
+  "explainer": "Samsung makes the chips inside most of the world's servers and phones, and sells the phones, TVs and appliances too. It also owns the OLED screen maker Samsung Display and the car-audio firm Harman. Memory prices now drive most of its profit, while devices earn little. A PM should study how a component business can overshadow the brand that customers know.",
+  "how": "Sells memory and logic chips to other companies, and phones, TVs and appliances to consumers, with screens and car electronics alongside.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, before inter-segment sales",
+    "note": "Segment shares are approx. and rounded, and may not add to 100. In Q3 2026 the chip division alone was ~75% of revenue."
+  },
+  "rows": [
+    {
+      "id": "dx",
+      "name": "DX, devices",
+      "mono": "DX",
+      "share": 50,
+      "text": "Galaxy phones and tablets, TVs, appliances and network gear, sold to consumers and carriers.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Hardware margin, retail and carrier sales"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "KRW 52.1T, up 8% on a year ago. Operating loss KRW 0.8T on rising component costs",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ds",
+      "name": "DS, chips",
+      "mono": "DS",
+      "share": 35,
+      "text": "DRAM and NAND memory, plus Exynos processors, image sensors and contract chip making.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-chip prices, set by the market and long-term contracts"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "KRW 147.1T, up 344% on a year ago. Operating profit KRW 106.5T",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "samsung-dram-price-hikes",
+        "samsung-cpo-optical-engine"
+      ],
+      "src": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "sdc",
+      "name": "Samsung Display",
+      "mono": "SDC",
+      "share": 8,
+      "text": "OLED panels for smartphones, including Apple and Samsung's own, plus monitors and car displays.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-panel price, to device makers"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "KRW 8.0T, down 1% on a year ago",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "harman",
+      "name": "Harman",
+      "mono": "Ha",
+      "share": 5,
+      "text": "Digital cockpits and audio for carmakers, plus consumer speakers and headphones.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Parts sold to carmakers, consumer hardware"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "KRW 4.3T, up 9% on a year ago",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 29",
+    "items": [
+      {
+        "kind": "up",
+        "text": "DS chip revenue rose 344% to KRW 147.1T, and operating profit reached KRW 106.5T, on memory prices.",
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "DX posted an operating loss of KRW 0.8T as component costs rose, though revenue grew 8% to KRW 52.1T.",
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Harman revenue rose 9% to KRW 4.3T.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Samsung Display revenue fell 1% to KRW 8.0T.",
+        "src": [
+          3
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Inside DS",
+        "feeds": [
+          "DS, chips"
+        ],
+        "how": "Named chip businesses inside the DS line. Memory is by far the largest.",
+        "items": [
+          {
+            "name": "Memory",
+            "what": "DRAM, HBM and NAND flash for servers, phones and PCs.",
+            "earn": "Per-chip price, KRW 140.7T in Q3",
+            "mono": "Me",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "System LSI",
+            "what": "Exynos phone processors and image sensors, plus custom chips.",
+            "earn": "Per-chip price, custom projects",
+            "mono": "LSI",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Foundry",
+            "what": "Makes chips designed by other companies.",
+            "earn": "Per-wafer fees",
+            "mono": "Fo",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Inside DX",
+        "feeds": [
+          "DX, devices"
+        ],
+        "how": "Consumer and carrier products. Mobile is the largest part.",
+        "items": [
+          {
+            "name": "Mobile (MX)",
+            "what": "Galaxy phones, tablets and wearables.",
+            "earn": "Hardware margin",
+            "mono": "MX",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Visual display",
+            "what": "TVs and monitors.",
+            "earn": "Hardware margin",
+            "mono": "VD",
+            "src": []
+          },
+          {
+            "name": "Digital appliances",
+            "what": "Fridges, washers and air conditioners.",
+            "earn": "Hardware margin",
+            "mono": "DA",
+            "src": []
+          },
+          {
+            "name": "Networks",
+            "what": "Telecom base-station equipment for carriers.",
+            "earn": "Equipment sales",
+            "mono": "NW",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Screens and cars",
+        "feeds": [
+          "Samsung Display",
+          "Harman"
+        ],
+        "how": "Separately reported subsidiaries selling parts to other makers.",
+        "items": [
+          {
+            "name": "OLED panels",
+            "what": "Smartphone and IT screens.",
+            "earn": "Per-panel price",
+            "mono": "OL",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Digital cockpits",
+            "what": "In-car displays and infotainment for carmakers.",
+            "earn": "Parts sold to carmakers",
+            "mono": "Ck",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Audio",
+            "what": "Car audio and portable speakers.",
+            "earn": "Parts and consumer hardware",
+            "mono": "Au",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside DS",
+    "items": [
+      {
+        "id": "cpo",
+        "name": "Co-packaged optics",
+        "mono": "CPO",
+        "stage": "pre-revenue",
+        "text": "An optical engine placed next to Samsung's chip, to move data by light between AI chips.",
+        "why": "A new product with no reported sales, aimed at AI data centers.",
+        "charges": "Not published",
+        "storyIds": [
+          "samsung-cpo-optical-engine"
+        ],
+        "src": []
+      },
+      {
+        "id": "custom-soc",
+        "name": "Custom SoC",
+        "mono": "Cu",
+        "stage": "early revenue",
+        "text": "Chips designed for outside customers and made at Samsung's foundry.",
+        "why": "New customer wins are cited, but revenue is not split out.",
+        "charges": "Per-project design and wafer fees",
+        "storyIds": [],
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From Samsung's FY2025 business report and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Amounts are in Korean won. Next refresh after Q4 results.",
+  "sources": [
+    {
+      "title": "Samsung Electronics Business Report (FY2025), London Stock Exchange RNS, Apr 30 2026",
+      "url": "https://www.rns-pdf.londonstockexchange.com/rns/5824C_1-2026-4-30.pdf"
+    },
+    {
+      "title": "Samsung Newsroom, Samsung Electronics Announces Third Quarter 2026 Results (Oct 29, 2026)",
+      "url": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results"
+    },
+    {
+      "title": "Investing.com, Samsung Q3 2026 slides: first tech firm to top 100T won profit",
+      "url": "https://uk.investing.com/news/stock-market-news/samsung-q3-2026-slides-first-tech-firm-to-top-100t-won-profit-93CH-4939721"
+    },
+    {
+      "title": "Samsung Electronics IR, Q3 2026 earnings conference presentation",
+      "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_conference_eng.pdf"
+    },
+    {
+      "title": "The Elec, Samsung posts record revenue and profit in Q4 thanks to memory (Jan 2026)",
+      "url": "https://www.thelec.net/news/articleView.html?idxno=5567"
+    },
+    {
+      "title": "Samsung Electronics IR, Q3 2026 interim report",
+      "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf"
+    },
+    {
+      "title": "Yahoo Finance, Samsung Electronics Q3 FY2026 earnings call transcript",
+      "url": "https://finance.yahoo.com/quote/SMSN.L/earnings/SMSN.L-Q3-2026-earnings_call-718820.html"
+    }
+  ]
+}

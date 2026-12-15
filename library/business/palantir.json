@@ -1,0 +1,278 @@
+{
+  "slug": "palantir",
+  "name": "Palantir",
+  "mono": "Pl",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Palantir sells data-integration and AI software to governments and large companies, and puts engineers beside the customer to build the first use cases. Government was ~54% of 2025 revenue, but US commercial passed US government in Q3 2026. For a PM, it shows how hands-on, per-deal selling can scale to very high margins.",
+  "how": "Sells a few software platforms on negotiated contracts to government and commercial customers, and lands each account with hands-on engineering help.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $4.48B",
+    "note": "Palantir reports two segments, not products. Gotham, Foundry, Apollo and AIP revenue is not split out."
+  },
+  "rows": [
+    {
+      "id": "government",
+      "name": "Government",
+      "mono": "Gv",
+      "share": 54,
+      "text": "Defense, intelligence and civilian agencies in the US and allied countries.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated contracts, often multi-year"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~50% of revenue, from 54% in FY2025. Grew 81%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "commercial",
+      "name": "Commercial",
+      "mono": "Cm",
+      "share": 46,
+      "text": "Non-government firms in energy, health care, finance, manufacturing and more. Fastest-growing line.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated platform fee, no list price"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~50% of revenue, from 46% in FY2025. Grew 113%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "palantirization-fde"
+      ],
+      "src": [
+        0,
+        1,
+        3,
+        8
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$4.48B",
+        "note": "FY2025 revenue, up 56%. Q3 2026 alone was $2.313B.",
+        "tag": "filing",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "value": "686",
+        "note": "US commercial customers at Q3 2026, up 29% year over year.",
+        "tag": "company",
+        "by": "Palantir",
+        "src": [
+          4
+        ]
+      },
+      {
+        "value": "$146M",
+        "note": "Average trailing-12-month revenue per top-20 customer, up 76%.",
+        "tag": "company",
+        "by": "Palantir",
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 2",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Revenue grew 96% to $2.313B, the first quarter above $2B, as AI demand lifted US sales 119%.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "US commercial revenue rose 148% to $984M and passed US government ($953M, up 96%) for the first time.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Government revenue grew 81% (+$513M) and commercial grew 113% (+$619M), so the two are now about equal.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Full-year 2026 revenue guidance rose to $8.530B–$8.534B, from $7.182B–$7.198B given in February.",
+        "src": [
+          2,
+          5
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "International government revenue grew 31% to $192M, far slower than the US.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Total contract value closed rose only 6% to $2.918B, and US commercial remaining deal value rose 4% on the quarter.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products and services, by the line they feed",
+    "groups": [
+      {
+        "name": "Platforms",
+        "feeds": [
+          "Government",
+          "Commercial"
+        ],
+        "how": "Four software platforms sold to both segments. Revenue is not split by platform.",
+        "items": [
+          {
+            "name": "Gotham",
+            "what": "Data analysis for defense and intelligence work.",
+            "earn": "Negotiated contracts",
+            "mono": "Go",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Foundry",
+            "what": "Central operating system that joins a customer's data and workflows.",
+            "earn": "Platform fee",
+            "mono": "Fo",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Apollo",
+            "what": "Delivers software updates to any environment, including classified ones.",
+            "earn": "Part of platform contract",
+            "mono": "Ap",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "AIP",
+            "what": "Puts AI models to work on a customer's own data and operations.",
+            "earn": "Platform fee",
+            "mono": "AI",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Hands-on engineering",
+        "feeds": [
+          "Commercial"
+        ],
+        "how": "Engineers and short workshops that land the first use case. Usually bundled into the contract.",
+        "items": [
+          {
+            "name": "Forward-deployed engineers",
+            "what": "Palantir staff who build with the customer on site.",
+            "earn": "Bundled in the contract",
+            "mono": "FDE",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "AIP bootcamps",
+            "what": "Short hands-on sessions that turn a prospect into a first deal.",
+            "earn": "Free or paid pilot, then contract",
+            "mono": "Bc",
+            "src": [
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "none called yet",
+    "items": []
+  },
+  "asOf": "From Palantir's FY2025 annual report and Q3 2026 results. Shares are approx. Q3 segment split is derived from reported growth rates. Pricing is from third-party buyer guides, not Palantir. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Palantir FY2025 Form 10-K, via companiesmarketcap (Feb 2026)",
+      "url": "https://companiesmarketcap.com/palantir/sec-reports-10k/0001321655-26-000011/"
+    },
+    {
+      "title": "TradingView, Palantir Technologies Inc. SEC 10-K report summary (2026)",
+      "url": "https://www.tradingview.com/news/tradingview:0258e93d1a5a2:0-palantir-technologies-inc-sec-10-k-report/"
+    },
+    {
+      "title": "Palantir, Q3 2026 results press release, SEC Form 8-K (Nov 2, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000045/a2026q3ex991pressrelease.htm"
+    },
+    {
+      "title": "Palantir Form 10-Q for quarter ended Sep 30, 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000048/pltr-20260930.htm"
+    },
+    {
+      "title": "GuruFocus, Palantir Q3 2026 earnings call highlights (Nov 2026)",
+      "url": "https://www.gurufocus.com/news/9164063/palantir-technologies-inc-pltr-q3-2026-earnings-call-highlights-revenue-nearly-doubles-as-us-commercial-surges-148"
+    },
+    {
+      "title": "Palantir, Q4 and FY2025 results press release, SEC Form 8-K (Feb 2, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm"
+    },
+    {
+      "title": "BD Emerson, What Palantir costs (2026)",
+      "url": "https://www.bdemerson.com/article/palantir-cost"
+    },
+    {
+      "title": "Bunny, Forward deployed engineers: how AI companies charge for them (2026)",
+      "url": "https://bunny.com/blog/forward-deployed-engineers-how-ai-companies-charge-for-them/"
+    },
+    {
+      "title": "Redress Compliance, Palantir AIP and Foundry negotiation guide (2026)",
+      "url": "https://redresscompliance.com/palantir-aip-foundry-negotiation"
+    }
+  ]
+}

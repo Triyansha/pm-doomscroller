@@ -2,6 +2,355 @@
 // Logos: Simple Icons 13.21.0 (CC0 paths; the marks remain their owners' trademarks).
 import type { BusinessModel } from '../../../shared/business';
 export const BUSINESS: Record<string, BusinessModel> = {
+ "a16z": {
+  "slug": "a16z",
+  "name": "a16z",
+  "mono": "a16",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "fee types, not reported as shares",
+  "explainer": "a16z (Andreessen Horowitz) is a venture firm. It raises money from institutions, invests in startups, and keeps a fee and a share of the gains. It also runs a large media and platform operation. For a PM, it shows how a services team and a content engine can be funded by fund size. a16z is also an interested party in what it publishes.",
+  "how": "Raises funds from investors, charges a yearly management fee on them, and takes a share of the profit when portfolio companies sell or list.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "fee types, no reported revenue split",
+   "note": "a16z is private and publishes no revenue split. Terms below come from press reports on one fund, not from the firm."
+  },
+  "rows": [
+   {
+    "id": "management-fees",
+    "name": "Management fees",
+    "mono": "Fe",
+    "price": {
+     "amount": "~2.5%",
+     "unit": "a year, reported for crypto fund III"
+    },
+    "text": "A yearly percentage of committed fund capital. Steady income that pays for the platform team.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Yearly fee on fund size, paid by limited partners"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     6
+    ]
+   },
+   {
+    "id": "carried-interest",
+    "name": "Carried interest",
+    "mono": "Ca",
+    "price": {
+     "amount": "~25% to 30%",
+     "unit": "of gains, reported for crypto fund III"
+    },
+    "text": "A share of profit on investments once the fund returns capital. Lumpy, and tied to exits.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Share of fund profit, paid by limited partners"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "$90B+ regulatory AUM",
+     "note": "After the $15B raise in Jan 2026. Later press says over $100B.",
+     "tag": "company",
+     "by": "a16z",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "value": "not published",
+     "note": "Valuation. The firm is private and has no priced round.",
+     "src": []
+    },
+    {
+     "value": "not published",
+     "note": "Number of limited partners (the firm's customers).",
+     "src": []
+    }
+   ],
+   "full": {
+    "sub": "what a16z has said",
+    "groups": [
+     {
+      "title": "The Jan 2026 raise",
+      "sub": "$15B across funds",
+      "stats": [
+       {
+        "value": "$6.75B",
+        "note": "Growth fund, ~45% of the raise",
+        "tag": "company",
+        "by": "a16z",
+        "src": [
+         1
+        ]
+       },
+       {
+        "value": "$1.7B each",
+        "note": "Apps and Infrastructure funds",
+        "tag": "company",
+        "by": "a16z",
+        "src": [
+         1
+        ]
+       },
+       {
+        "value": "~18%",
+        "note": "Share of US venture dollars raised in 2025",
+        "tag": "estimate",
+        "by": "Not Boring, PitchBook",
+        "src": [
+         0,
+         3
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed in 2026",
+   "sub": "Year to Dec 15, 2026. Private, so no quarterly results",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "a16z closed $15B of new funds in Jan 2026, taking regulatory assets under management to over $90B, and ~18% of US venture dollars raised in 2025.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "The $6.75B Growth fund is ~45% of the raise, so most new fee income now sits in later-stage investing.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "bet",
+     "text": "a16z crypto was renamed a16z Frontier in Oct 2026, widening its mandate from crypto to hardware, biology, autonomous machines and agent networks.",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "The firm moved to register as an investment adviser and bought a media network in 2025, and now says it manages over $100B.",
+     "src": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "funds and media, by the line they feed",
+   "groups": [
+    {
+     "name": "Venture funds",
+     "feeds": [
+      "Management fees",
+      "Carried interest"
+     ],
+     "how": "Each fund charges fees on commitments and earns carry on gains. Sizes are the Jan 2026 raise.",
+     "items": [
+      {
+       "name": "Growth",
+       "what": "Later-stage investing. Largest fund in the 2026 raise.",
+       "earn": "Fees and carry, $6.75B raised",
+       "mono": "Gr",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Apps",
+       "what": "Startups building AI and software applications.",
+       "earn": "Fees and carry, $1.7B raised",
+       "mono": "Ap",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Infrastructure",
+       "what": "Startups building AI and developer infrastructure.",
+       "earn": "Fees and carry, $1.7B raised",
+       "mono": "In",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "American Dynamism",
+       "what": "Startups in defence, industry and public-sector markets.",
+       "earn": "Fees and carry, $1.18B raised",
+       "mono": "AD",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Bio + Health",
+       "what": "Healthcare and biology startups.",
+       "earn": "Fees and carry, $700M raised",
+       "mono": "Bh",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Other venture strategies",
+       "what": "Remaining funds in the 2026 raise.",
+       "earn": "Fees and carry, $3B raised",
+       "mono": "Ot",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Frontier",
+     "feeds": [
+      "Management fees",
+      "Carried interest"
+     ],
+     "how": "The former crypto fund, now widened to frontier technology.",
+     "items": [
+      {
+       "name": "a16z Frontier",
+       "what": "Fund formerly called a16z crypto, with a wider mandate since Oct 2026.",
+       "earn": "Fees and carry",
+       "mono": "Fr",
+       "src": [
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Media and platform",
+     "feeds": [
+      "Management fees"
+     ],
+     "how": "No reported revenue line. Reach and brand help win deals, and fees pay for the team.",
+     "items": [
+      {
+       "name": "The a16z Show and new media",
+       "what": "Podcasts, newsletters and an in-house media studio.",
+       "earn": "No reported revenue",
+       "mono": "Md",
+       "src": [
+        3,
+        4
+       ]
+      },
+      {
+       "name": "Platform team",
+       "what": "Engineers, recruiters, PR and policy staff who serve portfolio companies.",
+       "earn": "Paid from management fees",
+       "mono": "Pl",
+       "src": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, not yet in the fee base",
+   "items": [
+    {
+     "id": "frontier",
+     "name": "a16z Frontier",
+     "mono": "Fr",
+     "stage": "widening",
+     "text": "The former crypto fund, now investing in devices, machines, biology and agent networks.",
+     "why": "A new, wider mandate announced in Oct 2026, with no track record yet.",
+     "charges": "Fees and carry, terms not published",
+     "storyIds": [
+      "jolt-crypto-agility"
+     ],
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "new-media",
+     "name": "a16z new media",
+     "mono": "Md",
+     "stage": "no revenue line",
+     "text": "In-house studio, podcasts and newsletters, including The a16z Show.",
+     "why": "It builds reach and deal flow, but the firm reports no revenue from it.",
+     "charges": "Free to audiences",
+     "storyIds": [],
+     "src": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From press reports on a16z's Jan 2026 raise and its Oct to Dec 2026 changes. a16z does not publish revenue or fee terms. Fee terms are from one reported fund. Next refresh on the next fund news.",
+  "sources": [
+   {
+    "title": "Not Boring, a16z: The Power Brokers (Jan 2026)",
+    "url": "https://www.notboring.co/p/a16z-the-power-brokers"
+   },
+   {
+    "title": "NOX Ventures on Medium, A16Z and the Architecture of AI Capital: A 2026 Edition",
+    "url": "https://medium.com/@NOX_Ventures/a16z-and-the-architecture-of-ai-capital-a-2026-edition-9d7e0dac22c9"
+   },
+   {
+    "title": "Deep Tech Capital on Substack, VC deep-dive: Andreessen Horowitz (Nov 2026)",
+    "url": "https://deeptechcapital.substack.com/p/vc-deep-dive-andreessen-horowitz"
+   },
+   {
+    "title": "TechFlow, How far is a16z from going public? (2026)",
+    "url": "https://www.techflowpost.com/en-US/article/31863"
+   },
+   {
+    "title": "mean.ceo, a16z News, December 2026",
+    "url": "https://blog.mean.ceo/a16z-news-december-2026/"
+   },
+   {
+    "title": "ChainCatcher, a16z partners on restructuring crypto into a16z Frontier (Oct 2026)",
+    "url": "https://www.chaincatcher.com/en/article/2298417"
+   },
+   {
+    "title": "lngfrm.net, a16z leak reveals VC industry transformation",
+    "url": "https://lngfrm.net/a16z-leak-reveals-vc-industry-transformation/"
+   }
+  ]
+ },
  "airbnb": {
   "slug": "airbnb",
   "name": "Airbnb",
@@ -2652,6 +3001,3374 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "asana": {
+  "slug": "asana",
+  "name": "Asana",
+  "mono": "As",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 FY2027 results.",
+  "explainer": "Asana sells work-management software: tasks, projects and goals for teams. It charges per user, per month, on tiered plans, and sells to large companies by sales team. Growth has slowed to ~9% a year, so AI agents (Teammates, Studio) are now bundled into paid plans. A PM should watch how a seat-priced tool prices AI.",
+  "how": "Sells seat-based subscriptions to teams, with a free tier on top and AI now bundled into paid plans, and charges extra for heavy AI use.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2026 revenue, $790.8M",
+   "note": "Asana reports one segment and one product line, subscriptions. The only revenue split it reports is by customer shipping address."
+  },
+  "rows": [
+   {
+    "id": "united-states",
+    "name": "United States",
+    "mono": "US",
+    "share": 59,
+    "text": "Subscriptions shipped to US customers. The larger and faster-growing half of the base.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-seat subscription, by plan"
+     },
+     {
+      "k": "FY2026",
+      "v": "$468.3M, up from $435.8M",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "international",
+    "name": "International",
+    "mono": "Int",
+    "share": 41,
+    "text": "Subscriptions shipped to customers outside the US. Management has flagged international as a recent headwind.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-seat subscription, by plan"
+     },
+     {
+      "k": "FY2026",
+      "v": "$322.5M, up from $288.1M",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 FY2027",
+   "sub": "Quarter to Oct 31, reported Dec 1",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Revenue rose 9% to $219.3M, above the top of guidance. Full-year guidance went up to $862M to $864M.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Asana put AI Teammates, Dash and AI Studio into every paid plan, and launched agentic apps (Client Management, Service Management, Command).",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Customers spending $100,000 or more grew 20% to 941, the fastest in six quarters, and Core customer revenue grew 12%.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Non-GAAP operating margin hit 10.4%, up ~230 basis points, as AI costs ran ~40% below plan. Gross margin was 88%.",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Overall net retention was 97%, still below 100%, though Core customers improved to 99%.",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "plans and products, by the line they feed",
+   "groups": [
+    {
+     "name": "Plans",
+     "feeds": [
+      "United States",
+      "International"
+     ],
+     "how": "Tiers of the same subscription, priced per user per month.",
+     "items": [
+      {
+       "name": "Personal",
+       "what": "Free plan for up to 2 users.",
+       "earn": "Free, drives upgrades",
+       "mono": "Pe",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Starter",
+       "what": "Paid plan for small teams, with AI included.",
+       "earn": "$10.99 per user, yearly",
+       "mono": "St",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Advanced",
+       "what": "Adds portfolios, goals and resource tools.",
+       "earn": "$24.99 per user, yearly",
+       "mono": "Ad",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Enterprise and Enterprise+",
+       "what": "Security, admin and scale for large companies.",
+       "earn": "Quoted by sales",
+       "mono": "En",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "AI features",
+     "feeds": [
+      "United States",
+      "International"
+     ],
+     "how": "Included in paid plans up to a limit, then metered.",
+     "items": [
+      {
+       "name": "AI Teammates",
+       "what": "AI agents that work on tasks inside a project.",
+       "earn": "Included, extra requests $0.50",
+       "mono": "AT",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Asana Dash",
+       "what": "AI assistant that finds and acts on work.",
+       "earn": "Included in paid plans",
+       "mono": "Da",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "AI Studio",
+       "what": "Builder for custom AI workflows.",
+       "earn": "Credits, paid upgrades",
+       "mono": "AS",
+       "src": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside subscriptions",
+   "items": [
+    {
+     "id": "agentic-apps",
+     "name": "Agentic apps",
+     "mono": "Ag",
+     "stage": "early traction",
+     "text": "Client Management, Service Management and Command: AI-run apps for specific workflows, sold beyond the core team buyer.",
+     "why": "Launched this quarter. Revenue is not reported, though Client Management deals run twice standard size.",
+     "charges": "Sold on top of plans",
+     "storyIds": [],
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "ai-studio",
+     "name": "AI Studio",
+     "mono": "AS",
+     "stage": "early revenue",
+     "text": "Builder for custom AI workflows, with credits and paid Plus and Pro tiers.",
+     "why": "AI products drove ~23% of net new ARR year to date, but are not split out of revenue.",
+     "charges": "Credits, paid tiers",
+     "storyIds": [
+      "asana-codex-enzyme"
+     ],
+     "src": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  "asOf": "From Asana's FY2026 10-K and Q3 FY2027 results (Dec 1, 2026). Shares are approx. and rounded. Pricing from third-party pages and may change. Next refresh after Q4 results.",
+  "sources": [
+   {
+    "title": "Asana, Form 10-K for fiscal year ended Jan 31, 2026 (SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1477720/000147772026000021/asan-20260131.htm"
+   },
+   {
+    "title": "Business Wire, Asana Announces Third Quarter Fiscal 2027 Results (Dec 1, 2026)",
+    "url": "https://www.businesswire.com/news/home/20261130559057/en/Asana-Announces-Third-Quarter-Fiscal-2027-Results"
+   },
+   {
+    "title": "GuruFocus via Investing.com, Asana Q3 2027 earnings call highlights (Dec 2026)",
+    "url": "https://ca.investing.com/news/company-news/asana-inc-asan-q3-2027-earnings-call-highlights-ai-products-drive-23-of-new-arr-as--4989271"
+   },
+   {
+    "title": "Breeze, Asana AI pricing in 2026: AI Teammates, Dash and requests",
+    "url": "https://www.breeze.pm/articles/asana-ai-pricing"
+   }
+  ]
+ },
+ "asml": {
+  "slug": "asml",
+  "name": "ASML",
+  "mono": "AS",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "ASML builds the lithography machines that print circuits onto chips, and sells them to chipmakers for logic and memory. It is the only maker of EUV systems, the tools for the most advanced chips. A quarter of sales is service and upgrades on machines already installed. For a PM, it is a case of hardware that keeps earning after the sale.",
+  "how": "Sells lithography systems for millions of euros each, then earns service, upgrades and field options on the machines it has installed.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 total net sales, €32.7B",
+   "note": "ASML reports installed base management (service and field options) at €8.2B. We split system sales into EUV and non-EUV from its 2026 growth guidance, so those two shares are approx."
+  },
+  "rows": [
+   {
+    "id": "euv",
+    "name": "EUV systems",
+    "mono": "EUV",
+    "share": 35,
+    "text": "Extreme ultraviolet scanners for the smallest chip features. ASML is the only supplier.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per system, sold to chipmakers"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "€4.1B, ~49% of system sales; 1 High-NA system included",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     3,
+     5,
+     7
+    ]
+   },
+   {
+    "id": "non-euv",
+    "name": "Non-EUV systems",
+    "mono": "DUV",
+    "share": 40,
+    "text": "DUV immersion, ArF dry, KrF and i-line scanners, plus metrology and inspection tools.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per system, sold to chipmakers"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "€4.3B of system sales; immersion DUV led the quarter and China was 23% of system sales",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "id": "installed-base",
+    "name": "Installed base management",
+    "mono": "IB",
+    "share": 25,
+    "text": "Service, spare parts, upgrades and field options on machines already at customers.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Service contracts, upgrades, field options"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "€3.3B, from €2.8B in Q2",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     3
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Oct 14",
+   "items": [
+    {
+     "kind": "up",
+     "text": "Total net sales rose to a record €11.7B from €9.3B in Q2, a ~25% step up, with gross margin at 57.5% from 54.0%.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Non-EUV system sales of €4.3B edged past EUV at €4.1B. Immersion DUV and Chinese demand drove the jump, not extra EUV units.",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "China rose to 23% of system sales from 14% in Q2, though it was 42% a year earlier. A US bill aimed at older DUV tools is still pending.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Installed base management sales were €3.3B, from €2.8B in Q2, on strong demand for EUV and DUV productivity upgrades.",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Memory was 46% of system sales and logic 54%. ASML expects memory system sales to grow ~75% in 2026 and logic ~10%.",
+     "src": [
+      3
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Guidance: Q4 sales of €14.2B to €15.2B, and €44B to €45B for 2026, up from a €34B to €39B range given in January.",
+     "src": [
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "products and services, by the line they feed",
+   "diagram": {
+    "title": "What feeds what at ASML",
+    "label": "Each EUV and DUV system sold adds to the installed base, which then earns service and upgrade revenue.",
+    "caption": "ASML says rising service revenue comes from its growing EUV installed base and customers' productivity upgrades.",
+    "nodes": [
+     {
+      "id": "euv",
+      "label": "EUV systems",
+      "sub": "sold once",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "duv",
+      "label": "Non-EUV systems",
+      "sub": "sold once",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "ib",
+      "label": "Installed base",
+      "sub": "~25% of sales",
+      "col": 1,
+      "style": "line"
+     }
+    ],
+    "edges": [
+     {
+      "from": "euv",
+      "to": "ib",
+      "label": "service, upgrades"
+     },
+     {
+      "from": "duv",
+      "to": "ib",
+      "label": "service, upgrades"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "EUV tools",
+     "feeds": [
+      "EUV systems"
+     ],
+     "how": "Scanners using extreme ultraviolet light, sold per system.",
+     "items": [
+      {
+       "name": "Low-NA EUV (NXE)",
+       "what": "Current EUV scanners for advanced logic and DRAM.",
+       "earn": "Per system, ~65 due in 2026",
+       "mono": "NXE",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "High-NA EUV (EXE)",
+       "what": "Next-generation EUV for the finest features.",
+       "earn": "Per system, 1 sold in Q3 2026",
+       "mono": "EXE",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "DUV and measurement",
+     "feeds": [
+      "Non-EUV systems"
+     ],
+     "how": "Older light sources and tools that check the chips.",
+     "items": [
+      {
+       "name": "DUV immersion",
+       "what": "Workhorse scanners for most chip layers.",
+       "earn": "Per system",
+       "mono": "Im",
+       "src": [
+        1,
+        5
+       ]
+      },
+      {
+       "name": "ArF dry, KrF, i-line",
+       "what": "Mature-node scanners with falling volumes in 2025.",
+       "earn": "Per system",
+       "mono": "Dr",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Metrology and inspection",
+       "what": "YieldStar optical and multi e-beam inspection tools.",
+       "earn": "Per system",
+       "mono": "M&I",
+       "src": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "After the sale",
+     "feeds": [
+      "Installed base management"
+     ],
+     "how": "Work on machines already installed.",
+     "items": [
+      {
+       "name": "Service and spare parts",
+       "what": "Maintenance of machines at customer fabs.",
+       "earn": "Service revenue",
+       "mono": "Sv",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Productivity upgrades",
+       "what": "Upgrades that raise EUV and DUV throughput.",
+       "earn": "Upgrade and field option fees",
+       "mono": "Up",
+       "src": [
+        1,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, not yet moving revenue",
+   "items": [
+    {
+     "id": "hybrid-bonder",
+     "name": "Hybrid bonder",
+     "mono": "HB",
+     "stage": "reported, unconfirmed",
+     "text": "A tool that bonds chips together for advanced packaging. Press reports say ASML has begun its architecture design.",
+     "why": "Not announced by ASML, and it would take ASML into packaging, next to Besi.",
+     "charges": "Per system, if launched",
+     "storyIds": [
+      "asml-hybrid-bonder"
+     ],
+     "src": [
+      6
+     ]
+    },
+    {
+     "id": "high-na",
+     "name": "High-NA EUV",
+     "mono": "EXE",
+     "stage": "early shipments",
+     "text": "The next EUV generation. One system was sold in Q3 2026.",
+     "why": "Unit volumes are still tiny against ~65 low-NA systems due in 2026.",
+     "charges": "Per system",
+     "storyIds": [],
+     "src": [
+      3
+     ]
+    }
+   ]
+  },
+  "asOf": "From ASML's FY2025 annual report, Q4 2025 and Q3 2026 results. Shares are approx., rounded, and the EUV and non-EUV split is our estimate from guidance. Next refresh after Q4 results.",
+  "sources": [
+   {
+    "title": "ASML Form 6-K, Q3 2026 results press release (Oct 14, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm"
+   },
+   {
+    "title": "ASML 2025 Annual Report, financial performance section",
+    "url": "https://ourbrand.asml.com/m/419103cb23dfeaa4/original/asml-2025-annual-report-financial-performance-section.pdf"
+   },
+   {
+    "title": "ASML Form 6-K, Q4 and full-year 2025 results (Jan 28, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026003701/pressreleasefinancialresul.htm"
+   },
+   {
+    "title": "Yahoo Finance, ASML Q3 2026 earnings call transcript (Oct 2026)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/asml-asml-q3-2026-earnings-181310686.html"
+   },
+   {
+    "title": "Tech Wire Asia, ASML China sales more than double in Q3 (Oct 2026)",
+    "url": "https://techwireasia.com/2026/10/asml-china-sales-q3-2026/"
+   },
+   {
+    "title": "456x Research, ASML Q3 deep dive (Oct 2026)",
+    "url": "https://456xresearch.substack.com/p/asml-q3-deep-dive-record-1166b-revenue"
+   },
+   {
+    "title": "SemiAnalysis, ASML is building a hybrid bonding tool (Oct 2026)",
+    "url": "https://newsletter.semianalysis.com/p/asml-is-building-a-hybrid-bonding"
+   },
+   {
+    "title": "Gurufocus, ASML Q3 2026 earnings call highlights (Oct 2026)",
+    "url": "https://www.gurufocus.com/news/9124907/asml-holding-nv-asml-q3-2026-earnings-call-highlights-record-eur117-billion-sales-demand-outpacing-supply-through-2028"
+   }
+  ]
+ },
+ "atlassian": {
+  "slug": "atlassian",
+  "name": "Atlassian",
+  "logo": "si:atlassian",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 30, reported Nov 5",
+  "explainer": "Atlassian sells team software: Jira to track work, Confluence for documents, Jira Service Management for support desks. Customers pay per seat, and now mostly in the cloud. Self-hosted Data Center is being shut down by 2029. For a PM, it is a clear case of forcing a migration, then layering AI credits on top of seats.",
+  "how": "Charges per user per month for cloud apps, is moving self-hosted customers to the cloud, and now adds metered AI credits on top.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2026 revenue",
+   "note": "Shares are approx. Server reached end of support in 2024 and no longer reports a line."
+  },
+  "rows": [
+   {
+    "id": "cloud",
+    "name": "Cloud",
+    "mono": "Cl",
+    "share": 67,
+    "text": "Hosted Jira, Confluence, Service Management and bundles, paid per seat.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per user per month"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "data-center",
+    "name": "Data Center",
+    "mono": "DC",
+    "share": 28,
+    "text": "Self-hosted apps for large, regulated customers.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Annual subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Sunsetting"
+     }
+    ],
+    "state": {
+     "kind": "sunsetting",
+     "label": "Sunsetting, end of life 2029"
+    },
+    "storyIds": [],
+    "src": [
+     2,
+     3,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "marketplace-other",
+    "name": "Marketplace and other",
+    "mono": "Mp",
+    "share": 5,
+    "text": "Revenue share from third-party apps, plus other services.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Revenue share"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     3
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "What Jira costs",
+   "sub": "Cloud list prices per user per month",
+   "columns": [
+    "Plan",
+    "Price",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "Free",
+     "$0",
+     "Up to 10 users"
+    ],
+    [
+     "Standard",
+     "$9.70",
+     "Monthly billing, from $9.05 before Oct 13 2026"
+    ],
+    [
+     "Premium",
+     "$19.60",
+     "Monthly billing, from $18.30 before Oct 13 2026"
+    ],
+    [
+     "Enterprise",
+     "Custom",
+     "Negotiated"
+    ],
+    [
+     "Teamwork Collection Premium",
+     "~$29",
+     "Annual, 50 to 250 users, includes Rovo"
+    ]
+   ],
+   "note": "Rates fall as headcount rises. Rovo credits are included per user (25 on Standard, 70 on Premium, 150 on Enterprise); pay-as-you-go billing starts Dec 3 2026.",
+   "src": [
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "quarter": {
+   "title": "What changed in Q1 FY2027",
+   "sub": "Quarter to Sep 30, reported Nov 5",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Revenue was $1,772M, which missed analyst estimates.",
+     "src": [
+      5
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Cloud list prices rose on Oct 13 2026, for example Standard to $9.70 from $9.05 a user a month.",
+     "src": [
+      8,
+      9
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Rovo AI credits move to pay-as-you-go billing from Dec 3 2026, after the credits included in each plan.",
+     "src": [
+      10
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Data Center is being retired, which pushes its customers toward Cloud.",
+     "src": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "diagram": {
+    "title": "What feeds what at Atlassian",
+    "label": "Data Center customers migrate to Cloud. Jira and Confluence seats feed Cloud. Cloud customers are upsold to Collections.",
+    "caption": "Data Center is being retired, so its customers are the main supply of new Cloud revenue. Collections bundle apps and AI credits at a higher price per seat.",
+    "nodes": [
+     {
+      "id": "dc",
+      "label": "Data Center",
+      "sub": "~28% of FY2026",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "apps",
+      "label": "Jira, Confluence",
+      "sub": "per-seat apps",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "cloud",
+      "label": "Cloud",
+      "sub": "~67% of FY2026",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "coll",
+      "label": "Collections",
+      "sub": "Teamwork, Service",
+      "col": 2,
+      "style": "ending"
+     }
+    ],
+    "edges": [
+     {
+      "from": "dc",
+      "to": "cloud",
+      "label": "migration"
+     },
+     {
+      "from": "apps",
+      "to": "cloud",
+      "label": "seats"
+     },
+     {
+      "from": "cloud",
+      "to": "coll",
+      "label": "upsell"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "Core apps",
+     "feeds": [
+      "Cloud"
+     ],
+     "how": "The per-seat products most customers start with.",
+     "items": [
+      {
+       "name": "Jira",
+       "what": "Plan and track work, for software and business teams.",
+       "earn": "Per user per month",
+       "logo": "si:jira",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "Confluence",
+       "what": "Shared documents and team wikis.",
+       "earn": "Per user per month",
+       "logo": "si:confluence",
+       "src": []
+      },
+      {
+       "name": "Jira Service Management",
+       "what": "IT and customer support desks.",
+       "earn": "Per agent per month",
+       "mono": "JSM",
+       "src": []
+      },
+      {
+       "name": "Trello",
+       "what": "Simple card boards for small teams.",
+       "earn": "Free, paid tiers per user",
+       "logo": "si:trello",
+       "src": []
+      },
+      {
+       "name": "Bitbucket",
+       "what": "Code hosting and pipelines.",
+       "earn": "Per user per month",
+       "logo": "si:bitbucket",
+       "src": []
+      },
+      {
+       "name": "Loom",
+       "what": "Short video messages.",
+       "earn": "Per creator per month",
+       "mono": "Lm",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Collections and AI",
+     "feeds": [
+      "Cloud"
+     ],
+     "how": "Bundles that raise price per seat and carry Rovo AI credits.",
+     "items": [
+      {
+       "name": "Teamwork Collection",
+       "what": "Jira, Confluence, Loom and Rovo in one bundle.",
+       "earn": "~$29 per user per month on Premium",
+       "mono": "TC",
+       "src": [
+        11,
+        4
+       ]
+      },
+      {
+       "name": "Service Collection",
+       "what": "Service Management bundled with Rovo and other apps.",
+       "earn": "Per agent per month",
+       "mono": "SC",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "Rovo credits",
+       "what": "Metered AI use inside paid Cloud plans.",
+       "earn": "Included allowance, then pay as you go",
+       "mono": "Rv",
+       "src": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Marketplace",
+     "feeds": [
+      "Marketplace and other"
+     ],
+     "how": "Third-party apps that make Atlassian tools stickier.",
+     "items": [
+      {
+       "name": "Atlassian Marketplace",
+       "what": "Apps from outside vendors for Jira, Confluence and more.",
+       "earn": "Revenue share on sales",
+       "mono": "Mp",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Inside Data Center",
+     "feeds": [
+      "Data Center"
+     ],
+     "how": "Self-hosted versions of the same apps. Atlassian does not split their revenue.",
+     "items": [
+      {
+       "name": "Jira, Confluence Data Center",
+       "what": "Self-hosted apps for large, regulated customers.",
+       "earn": "Annual subscription",
+       "mono": "DC",
+       "src": [
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Cloud and Other",
+   "items": [
+    {
+     "id": "rovo",
+     "name": "Rovo",
+     "mono": "Rv",
+     "stage": "usage billing starts",
+     "text": "AI search, chat and agents across Atlassian and outside apps, paid for in credits.",
+     "why": "Credits are bundled into seats, and revenue from metered use is not reported.",
+     "charges": "Included credits, then pay as you go",
+     "storyIds": [],
+     "src": [
+      10,
+      4
+     ]
+    },
+    {
+     "id": "teamwork-graph",
+     "name": "Teamwork Graph and MCP",
+     "mono": "TG",
+     "stage": "free to use",
+     "text": "The data layer of how teams work, opened to outside AI tools through an MCP server and CLI.",
+     "why": "Context calls are mostly free, so the payoff is lock-in, not revenue.",
+     "charges": "Mostly free, small per-call credits",
+     "storyIds": [
+      "atlassian-openai-context"
+     ],
+     "src": [
+      0,
+      10
+     ]
+    },
+    {
+     "id": "amp",
+     "name": "AMP agents",
+     "mono": "AMP",
+     "stage": "early",
+     "text": "A way to bring AI agents into teams as accountable teammates, announced with Q1 FY2027.",
+     "why": "Atlassian has not said how it will charge or how many customers use it.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      1
+     ]
+    },
+    {
+     "id": "dia",
+     "name": "Dia browser",
+     "mono": "Di",
+     "stage": "pre-revenue",
+     "text": "An AI browser from The Browser Company, which Atlassian bought.",
+     "why": "No revenue line is reported, and the link to Jira seats is unproven.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": []
+    }
+   ]
+  },
+  "asOf": "From Atlassian's FY2026 annual report and Q1 FY2027 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q2 FY2027 earnings.",
+  "sources": [
+   {
+    "title": "Atlassian Q4 and fiscal 2026 earnings release (Aug 6, 2026)",
+    "url": "https://s206.q4cdn.com/270053503/files/doc_financials/2026/q4/TEAM-Q4-2026-Earnings-Release.pdf"
+   },
+   {
+    "title": "Atlassian, Q1 fiscal 2027 results, SEC Form 8-K exhibit 99.1 (Nov 5, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000049/ex991q1fy27.htm"
+   },
+   {
+    "title": "Atlassian, Form 10-K for fiscal year ended June 30, 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001650372/000165037226000036/team-20260630.htm"
+   },
+   {
+    "title": "Moomoo, Atlassian 10-K FY2026 summary",
+    "url": "https://www.moomoo.com/news/notice/307910099/atlassian-10-k-fy2026-annual-report"
+   },
+   {
+    "title": "Atlassian, Q1 FY27 letter to shareholders (Nov 2026)",
+    "url": "https://www.atlassian.com/blog/company-news/shareholder-letter-q1fy27"
+   },
+   {
+    "title": "GuruFocus, Atlassian Q1 FY2027 earnings (Nov 2026)",
+    "url": "https://www.gurufocus.com/news/9176317/atlassian-corp-reports-q1-fy2027-earnings-gaap-eps-of-035-surpasses-estimates-revenue-misses-at-1772-million"
+   },
+   {
+    "title": "Seibert Group, Atlassian announces end of life for Data Center (Sep 9, 2025)",
+    "url": "https://solutions.seibert.group/en/products/data-center/end-of-life"
+   },
+   {
+    "title": "Atlassian, Upcoming Data Center changes (Sep 8, 2025)",
+    "url": "https://s206.q4cdn.com/270053503/files/doc_downloads/2025/09/Atlassian-Upcoming-Data-Center-changes.pdf"
+   },
+   {
+    "title": "Breeze, Atlassian pricing changes in 2026",
+    "url": "https://www.breeze.pm/articles/atlassian-pricing-changes-2026"
+   },
+   {
+    "title": "SmartSuite, Jira pricing: plans and per-user rates",
+    "url": "https://www.smartsuite.com/blog/jira-pricing"
+   },
+   {
+    "title": "Atlassian Support, How Rovo credits work",
+    "url": "https://support.atlassian.com/rovo/docs/rovo-usage-limits/"
+   },
+   {
+    "title": "Redress Compliance, Atlassian Rovo AI licensing cost",
+    "url": "https://www.redresscompliance.com/atlassian-rovo-ai-licensing-cost-negotiation.html"
+   }
+  ]
+ },
+ "block": {
+  "slug": "block",
+  "name": "Block",
+  "mono": "Bl",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Block runs two ecosystems: Square, which takes card payments and sells software and loans to sellers, and Cash App, a consumer money app with a card, buy now pay later and loans. Bitcoin sales inflate revenue but make little profit. For a PM, it shows why gross profit matters more than revenue.",
+  "how": "Takes a fee on payments, earns interest and fees on loans, and resells bitcoin at a thin spread.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 net revenue, $24.2B",
+   "note": "Bitcoin is ~35% of revenue but only ~2% of Q3 2026 gross profit. Shares are derived from reported growth and totals."
+  },
+  "rows": [
+   {
+    "id": "commerce-enablement",
+    "name": "Commerce enablement",
+    "mono": "Ce",
+    "share": 47,
+    "text": "Payments and software for sellers on Square, plus spending and buy now pay later in Cash App and Afterpay.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Processing fees, software subscriptions, merchant fees"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Revenue grew 16%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "financial-solutions",
+    "name": "Financial solutions",
+    "mono": "Fs",
+    "share": 18,
+    "text": "Lending and banking-style products: Cash App Borrow, Square Loans and related services.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Loan fees, interest, instant-transfer fees"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Revenue grew 31%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "bitcoin-ecosystem",
+    "name": "Bitcoin ecosystem",
+    "logo": "si:bitcoin",
+    "share": 35,
+    "text": "Mostly the full sale price of bitcoin bought in Cash App, plus Proto mining hardware and Bitkey.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Small spread on each purchase, withdrawal fees"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Revenue fell 11%, now 27% of revenue",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Nov 2026",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Gross profit rose 22% to $3.2B, with Cash App up 27% to $2.1B on Borrow, Afterpay and Cash App Card, and Square up 14% to $1.2B.",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Financial solutions revenue grew 31%, or $344.7M, as lending kept scaling.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Bitcoin revenue fell 11% to $1.8B, now 27% of revenue, from 33% a year ago, but only 2% of gross profit.",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Total revenue rose 10% to $6.7B, and operating income was $428.5M against $409.4M a year earlier.",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "Block raised 2026 gross profit guidance to $12.6B and targets at least 15% growth in 2027.",
+     "src": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Square",
+     "feeds": [
+      "Commerce enablement",
+      "Financial solutions"
+     ],
+     "how": "Tools for sellers. Paid by processing fees, software plans and loan fees.",
+     "items": [
+      {
+       "name": "Square payments",
+       "what": "Card acceptance and point-of-sale hardware for sellers.",
+       "earn": "Processing fees",
+       "logo": "si:square",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Square Loans",
+       "what": "Business loans offered to Square sellers.",
+       "earn": "Loan fees",
+       "mono": "SL",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Square software",
+       "what": "Subscription tools for running a business.",
+       "earn": "Subscriptions",
+       "mono": "Sw",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cash App",
+     "feeds": [
+      "Commerce enablement",
+      "Financial solutions",
+      "Bitcoin ecosystem"
+     ],
+     "how": "A consumer money app. Paid by card spend, loans and bitcoin spreads.",
+     "items": [
+      {
+       "name": "Cash App Card",
+       "what": "Debit card tied to the Cash App balance.",
+       "earn": "Interchange",
+       "logo": "si:cashapp",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Cash App Borrow",
+       "what": "Short-term loans inside the app.",
+       "earn": "Loan fees",
+       "mono": "Bo",
+       "src": [
+        0,
+        6
+       ]
+      },
+      {
+       "name": "Cash App bitcoin",
+       "what": "Buy, sell and send bitcoin.",
+       "earn": "Spread, withdrawal fees",
+       "mono": "₿",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Afterpay",
+     "feeds": [
+      "Commerce enablement"
+     ],
+     "how": "Buy now pay later, paid by merchants and some customer fees.",
+     "items": [
+      {
+       "name": "Afterpay",
+       "what": "Split purchases into instalments at checkout.",
+       "earn": "Merchant fees",
+       "mono": "Ap",
+       "src": [
+        1,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nascent businesses",
+     "feeds": [],
+     "how": "Small lines the 10-K calls nascent. Revenue is not split out.",
+     "items": [
+      {
+       "name": "TIDAL",
+       "what": "Music streaming service.",
+       "earn": "Subscriptions",
+       "logo": "si:tidal",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Proto",
+       "what": "Bitcoin-mining hardware.",
+       "earn": "Hardware sales",
+       "mono": "Pr",
+       "src": [
+        0,
+        5
+       ]
+      },
+      {
+       "name": "Bitkey",
+       "what": "Self-custody bitcoin wallet.",
+       "earn": "Hardware sales",
+       "mono": "Bk",
+       "src": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Bitcoin and Commerce",
+   "items": [
+    {
+     "id": "proto",
+     "name": "Proto",
+     "mono": "Pr",
+     "stage": "early revenue",
+     "text": "Bitcoin-mining chips and rigs, sold to miners.",
+     "why": "Costs show in the 10-K but revenue is not split out.",
+     "charges": "Hardware sales",
+     "storyIds": [],
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "bitkey",
+     "name": "Bitkey",
+     "mono": "Bk",
+     "stage": "early revenue",
+     "text": "Self-custody bitcoin wallet, relaunched in 2026 with a screen and Cash App earning.",
+     "why": "A small hardware line that does not yet move reported revenue.",
+     "charges": "Hardware sales",
+     "storyIds": [],
+     "src": [
+      5
+     ]
+    },
+    {
+     "id": "tidal",
+     "name": "TIDAL",
+     "logo": "si:tidal",
+     "stage": "nascent",
+     "text": "Music streaming, kept as a nascent ecosystem.",
+     "why": "Revenue is not split out and it sits outside Square and Cash App.",
+     "charges": "Subscription",
+     "storyIds": [],
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "asOf": "From Block's FY2025 10-K and Q3 2026 10-Q and letter. FY2025 line shares are approx., derived from reported totals and growth, and rounded.",
+  "sources": [
+   {
+    "title": "Block, Inc. Form 10-K for FY2025 (SEC, Feb 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm"
+   },
+   {
+    "title": "Block, Inc. Form 10-Q for Q3 2026 (SEC, Nov 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001512673/000162828026069524/xyz-20260930.htm"
+   },
+   {
+    "title": "Block Q3 2026 shareholder letter (Block investor relations, Nov 2026)",
+    "url": "https://s29.q4cdn.com/628966176/files/content_files/Q3-2026-Shareholder-Letter_Block.pdf"
+   },
+   {
+    "title": "Yahoo Finance, Block Q3 2026 earnings call highlights (Nov 2026)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/block-inc-xyz-q3-2026-070852490.html"
+   },
+   {
+    "title": "Benzinga, Block Q3 2026 earnings call transcript (Nov 2026)",
+    "url": "https://www.benzinga.com/news/26/11/62849488/block-q3-2026-earnings-call-transcript"
+   },
+   {
+    "title": "Block, Bitkey launch with screen and Proof of Reserves (Apr 2026)",
+    "url": "https://block.xyz/news/proto"
+   },
+   {
+    "title": "Block, Surpasses $200 Billion in Credit Provided (Jan 20, 2026)",
+    "url": "https://s23.q4cdn.com/175719177/files/doc_news/Block-Inc--Surpasses-200-Billion-in-Credit-Provided-to-Customers-Continuing-to-Address-Global-Lending-Gaps-2026.pdf"
+   }
+  ]
+ },
+ "boltz": {
+  "slug": "boltz",
+  "name": "Boltz",
+  "mono": "Bz",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "revenue not published; lines by how they charge",
+  "explainer": "Boltz sells AI models that design drug molecules, mainly to pharma research teams. It gave away its first models, then began charging in 2026 for a hosted platform and proprietary models, metered in \"molecular tokens\". For a PM, it shows how to turn an open-source following into usage-based revenue.",
+  "how": "Gives away base models, then charges by usage for the platform, API and proprietary models, plus custom deals with big pharma.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "revenue not published, so no shares",
+   "note": "Boltz has not published revenue or a split by line. No shares are shown."
+  },
+  "rows": [
+   {
+    "id": "boltz-lab-api",
+    "name": "Boltz Lab and API",
+    "mono": "BL",
+    "price": {
+     "amount": "Per molecular token",
+     "unit": "from ~$0.025 per molecule on some tasks"
+    },
+    "text": "Hosted platform and API where scientists run Boltz models and design agents, paid by usage.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Metered molecular tokens"
+     },
+     {
+      "k": "Since Jun 2026",
+      "v": "Paid token use up ~50x",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "boltz-molecular-tokens"
+    ],
+    "src": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "proprietary-models",
+    "name": "Proprietary models",
+    "mono": "Pm",
+    "price": {
+     "amount": "Per molecular token",
+     "unit": "tiered by compute for protein design"
+    },
+    "text": "BoltzMol-1 for small-molecule hit discovery and BoltzProt-1 for protein design. Closed, unlike earlier models.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Metered molecular tokens"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "boltz-molecular-tokens"
+    ],
+    "src": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "pharma-partnerships",
+    "name": "Pharma partnerships",
+    "mono": "Ph",
+    "price": {
+     "amount": "Not published",
+     "unit": "deal terms undisclosed"
+    },
+    "text": "Multi-year platform deals with big pharma, including custom models tuned on the partner's own data.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Negotiated, terms not published"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     4,
+     8
+    ]
+   },
+   {
+    "id": "open-models",
+    "name": "Open models",
+    "mono": "Op",
+    "price": {
+     "amount": "Free",
+     "unit": "open source"
+    },
+    "text": "Boltz-1, Boltz-2 and BoltzGen, free to download. They build the user base, not revenue.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Free"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     3,
+     6
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Revenue or ARR is undisclosed.",
+     "src": []
+    },
+    {
+     "value": "Not published",
+     "note": "Series A valuation was not disclosed. Seed estimates run $112M to $125M.",
+     "src": [
+      3,
+      7
+     ]
+    },
+    {
+     "value": "6 of top 20 pharma",
+     "note": "Partners include Pfizer, GSK, Takeda and Bristol Myers Squibb.",
+     "tag": "company",
+     "by": "Boltz",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "full": {
+    "sub": "funding and who pays",
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "disclosed rounds",
+      "stats": [
+       {
+        "value": "$28M seed",
+        "note": "Jan 2026, led by Amplify, a16z and Zetta.",
+        "tag": "company",
+        "by": "Boltz",
+        "src": [
+         4,
+         5
+        ]
+       },
+       {
+        "value": "$110M Series A",
+        "note": "Nov 2026, led by Bessemer. Valuation not disclosed.",
+        "tag": "company",
+        "by": "Boltz",
+        "src": [
+         0,
+         1
+        ]
+       },
+       {
+        "value": "$138M total",
+        "note": "Disclosed funding in under a year.",
+        "tag": "company",
+        "by": "Boltz",
+        "src": [
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Who pays",
+      "sub": "customers",
+      "stats": [
+       {
+        "value": "Pharma research teams",
+        "note": "Pfizer, GSK, Takeda and BMS are named partners.",
+        "tag": "company",
+        "by": "Boltz",
+        "src": [
+         2
+        ]
+       },
+       {
+        "value": "~50x",
+        "note": "Paid token use since June, from an undisclosed base.",
+        "tag": "company",
+        "by": "Boltz",
+        "src": [
+         1,
+         3
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed in 2026",
+   "sub": "Boltz is private and reports no quarters",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "Boltz raised a $110M Series A led by Bessemer in Nov 2026, bringing disclosed funding to $138M, to pay for compute, data and hiring.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Paid molecular-token use is up ~50x since June, and six of the 20 largest pharma firms are partners.",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Molecular-token pricing began on Jun 16, alongside the first two proprietary models, BoltzMol-1 and BoltzProt-1.",
+     "src": [
+      1,
+      8
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Boltz launched as a public benefit corporation in Jan 2026 with a $28M seed, Boltz Lab and a Pfizer partnership.",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "In Oct 2026 Boltz and Bristol Myers Squibb agreed to run Boltz Lab and proprietary models on BMS's own NVIDIA computing cluster.",
+     "src": [
+      6
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "diagram": {
+    "title": "What feeds what at Boltz",
+    "label": "Free open models feed Boltz Lab and API, which feeds pharma partnerships.",
+    "caption": "Open models build trust and users. Boltz Lab turns that use into metered revenue, and big pharma users move on to custom deals.",
+    "nodes": [
+     {
+      "id": "open",
+      "label": "Open models",
+      "sub": "free",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "lab",
+      "label": "Boltz Lab and API",
+      "sub": "metered tokens",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "pharma",
+      "label": "Pharma deals",
+      "sub": "custom models",
+      "col": 2,
+      "style": "line"
+     }
+    ],
+    "edges": [
+     {
+      "from": "open",
+      "to": "lab",
+      "label": "users move to paid"
+     },
+     {
+      "from": "lab",
+      "to": "pharma"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "Open models",
+     "feeds": [
+      "Boltz Lab and API"
+     ],
+     "how": "Free models that draw scientists to the paid platform.",
+     "items": [
+      {
+       "name": "Boltz-1",
+       "what": "Predicts molecular structures.",
+       "earn": "Free, builds adoption",
+       "mono": "B1",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Boltz-2",
+       "what": "Predicts structure and binding strength.",
+       "earn": "Free, builds adoption",
+       "mono": "B2",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "BoltzGen",
+       "what": "Designs proteins.",
+       "earn": "Free, builds adoption",
+       "mono": "BG",
+       "src": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Inside Boltz Lab",
+     "feeds": [
+      "Boltz Lab and API",
+      "Proprietary models"
+     ],
+     "how": "Ways to run Boltz models. Paid by molecular tokens.",
+     "items": [
+      {
+       "name": "Design agents",
+       "what": "Small-molecule and protein design agents that run inside the platform.",
+       "earn": "Molecular tokens",
+       "mono": "Ag",
+       "src": [
+        4,
+        5
+       ]
+      },
+      {
+       "name": "API",
+       "what": "Connects models to a customer's existing research workflow.",
+       "earn": "Molecular tokens",
+       "mono": "API",
+       "src": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, not yet moving revenue",
+   "items": [
+    {
+     "id": "custom-pharma-models",
+     "name": "Custom models on partner data",
+     "mono": "Cm",
+     "stage": "early deals",
+     "text": "Models fine-tuned on a pharma partner's historical data, such as the Pfizer deal.",
+     "why": "Terms and revenue are not published, and results are unproven.",
+     "charges": "Negotiated, not published",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    },
+    {
+     "id": "on-prem-bms",
+     "name": "On-premises deployment",
+     "mono": "On",
+     "stage": "early",
+     "text": "Boltz Lab and proprietary models run on Bristol Myers Squibb's own computing cluster.",
+     "why": "A first look at selling software inside a customer's walls. Pricing is not published.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      6
+     ]
+    }
+   ]
+  },
+  "asOf": "From Boltz's launch post and Nov 2026 Series A coverage. Revenue is not published, so no shares are shown. Next refresh on new funding or pricing news.",
+  "sources": [
+   {
+    "title": "European Biotechnology Magazine, Boltz raises $110M after 50-fold surge in AI usage (Nov 2026)",
+    "url": "https://european-biotechnology.com/latest-news/boltz-raises-110m-after-50-fold-surge-in-ai-usage/"
+   },
+   {
+    "title": "FirstWord Pharma, Boltz bags $110M amid pharma's growing appetite for molecular AI (Nov 18, 2026)",
+    "url": "https://firstwordpharma.com/story/8456678"
+   },
+   {
+    "title": "hyper.ai, MIT AI drug startup Boltz raises $110M for token-based molecular design (Nov 2026)",
+    "url": "https://hyper.ai/en/stories/651ab2ffa414897b4830f3352c8b4c67"
+   },
+   {
+    "title": "WOWTALE, Biomolecular AI startup Boltz raises $110M Series A led by Bessemer (Nov 19, 2026)",
+    "url": "https://en.wowtale.net/2026/11/19/236089/"
+   },
+   {
+    "title": "BioPharmaTrend, Boltz PBC launches with $28M seed round and Pfizer collaboration (Jan 2026)",
+    "url": "https://www.biopharmatrend.com/news/boltz-pbc-launches-with-28m-seed-round-pfizer-collaboration-and-three-guarantees-1455/"
+   },
+   {
+    "title": "Community Jameel, MIT Jameel Clinic spinout Boltz launches new platform and agents, announces $28M seed (Jan 2026)",
+    "url": "https://www.communityjameel.org/news/mit-jameel-clinic-spinout-boltz-launches-new-platform-and-agents-announces-usd-28m-seed-round"
+   },
+   {
+    "title": "citybiz, Boltz raises $110M to put molecular-design AI within researchers' reach (Nov 2026)",
+    "url": "https://www.citybiz.co/article/938495/boltz-raises-110m-to-put-molecular-design-ai-within-researchers-reach/"
+   },
+   {
+    "title": "Dealroom, Boltz company profile (2026)",
+    "url": "https://dealroom.co/companies/boltz/"
+   },
+   {
+    "title": "Pomegra, Boltz raises $110M Series A for AI molecular design (Nov 19, 2026)",
+    "url": "https://pomegra.io/startups/boltz-raises-110m-series-a-for-ai-molecular-design-2026-11-19"
+   }
+  ]
+ },
+ "booking-com": {
+  "slug": "booking-com",
+  "name": "Booking.com",
+  "mono": "B",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Part of public Booking Holdings. Updated after Q3 2026 results.",
+  "explainer": "Booking.com is a marketplace that lists ~4.4M places to stay and takes a commission when travelers book. It is the core of Booking Holdings, which also owns Priceline, Agoda, KAYAK and OpenTable. For a PM, it shows a marketplace moving from collecting commission to handling the payment, and using loyalty to hold the customer.",
+  "how": "Takes a commission on each booking, and increasingly collects the traveler's payment itself. Ads and other services are a small add-on.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 revenue, $26.9B (Booking Holdings)",
+   "note": "Booking.com does not report its own revenue. These are Booking Holdings lines, and Booking.com is the largest brand in them."
+  },
+  "rows": [
+   {
+    "id": "merchant",
+    "name": "Merchant revenues",
+    "mono": "Me",
+    "share": 66,
+    "text": "Booking.com collects the traveler's payment, pays the property, and keeps the margin or commission. The fast-growing line.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Commission or margin, taken at booking"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Grew 14.1% to ~$7.0B, on the shift from agency",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "agency",
+    "name": "Agency revenues",
+    "mono": "Ag",
+    "share": 30,
+    "text": "The traveler pays the property directly, and Booking.com bills the property a commission.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Commission, billed to the property"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Fell 4.1% to ~$2.5B, as bookings shift to merchant",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "advertising-other",
+    "name": "Advertising and other",
+    "mono": "Ad",
+    "share": 4,
+    "text": "Ads on KAYAK and partner sites, OpenTable restaurant fees, travel insurance and payment services.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ads, per-diner and subscription fees, insurance"
+     },
+     {
+      "k": "FY2025",
+      "v": "Grew 11.3% to ~$1.2B",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "$26.9B",
+     "note": "Booking Holdings FY2025 revenue, up 13%",
+     "tag": "filing",
+     "src": [
+      0
+     ]
+    },
+    {
+     "value": "$186.1B",
+     "note": "FY2025 gross bookings, a ~14.5% take on revenue",
+     "tag": "filing",
+     "src": [
+      0
+     ]
+    },
+    {
+     "value": "~4.4M",
+     "note": "Properties on Booking.com at end of 2025",
+     "tag": "filing",
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Nov 3",
+   "items": [
+    {
+     "kind": "down",
+     "text": "Revenue fell 1% to $8.9B because of a $900M reduction tied to an FTC matter over Priceline; without it, revenue grew 9% to $9.8B.",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Merchant revenues grew 14.1% to ~$7.0B while agency revenues fell 4.1% to ~$2.5B, as Booking.com keeps moving bookings to its own payments.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Room nights rose 7% to 345M and gross bookings rose 10% to $54.5B.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Merchant gross bookings reached 75% of the total, up 3 points, since payments carry the Connected Trip bundle.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Connected Trip transactions grew almost 20%, and Genius level 2 and 3 members are over 30% of active customers.",
+     "src": [
+      5
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Adjusted EBITDA rose 9% to $4.6B, a 47% margin, flat on last year.",
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Brands",
+     "feeds": [
+      "Merchant revenues",
+      "Agency revenues"
+     ],
+     "how": "Separate consumer brands sell the same kinds of travel in different markets.",
+     "items": [
+      {
+       "name": "Booking.com",
+       "what": "Global marketplace for hotels, homes, flights, cars and attractions.",
+       "earn": "Commission or margin",
+       "mono": "B",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Priceline",
+       "what": "Discount travel brand, mainly in North America.",
+       "earn": "Margin and commission",
+       "mono": "Pl",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Agoda",
+       "what": "Accommodation, flights and attractions, strong in Asia.",
+       "earn": "Margin and commission",
+       "mono": "Ag",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Loyalty and the Connected Trip",
+     "feeds": [
+      "Merchant revenues"
+     ],
+     "how": "Reasons to book more of a trip on Booking.com. Paid for by partners and bookings.",
+     "items": [
+      {
+       "name": "Genius",
+       "what": "Tiered loyalty program with member discounts funded by the property.",
+       "earn": "Repeat, direct bookings",
+       "mono": "G",
+       "src": [
+        5,
+        8
+       ]
+      },
+      {
+       "name": "Flights",
+       "what": "Flight booking in over 55 markets, added to stays.",
+       "earn": "Commission or margin",
+       "mono": "Fl",
+       "src": [
+        0,
+        7
+       ]
+      },
+      {
+       "name": "Payments",
+       "what": "Booking.com takes the traveler's payment and pays the property.",
+       "earn": "Payment margin, payment fee",
+       "mono": "Pa",
+       "src": [
+        1,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Property-side upsells",
+     "feeds": [
+      "Agency revenues",
+      "Merchant revenues"
+     ],
+     "how": "Extra fees that properties pay for more visibility.",
+     "items": [
+      {
+       "name": "Preferred Partner",
+       "what": "Paid ranking boost for properties.",
+       "earn": "~3 points extra commission",
+       "mono": "PP",
+       "src": [
+        10
+       ]
+      },
+      {
+       "name": "Visibility Booster",
+       "what": "Paid boost in search results.",
+       "earn": "Extra commission",
+       "mono": "VB",
+       "src": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ads and other brands",
+     "feeds": [
+      "Advertising and other"
+     ],
+     "how": "Brands that sell ads or fees rather than bookings.",
+     "items": [
+      {
+       "name": "KAYAK",
+       "what": "Travel metasearch that sends shoppers to booking sites.",
+       "earn": "Ads and referral fees",
+       "mono": "K",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "OpenTable",
+       "what": "Restaurant reservations and table management.",
+       "earn": "Per-diner and software fees",
+       "mono": "OT",
+       "src": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, across Booking Holdings",
+   "items": [
+    {
+     "id": "ai-assistants",
+     "name": "AI trip assistants",
+     "mono": "AI",
+     "stage": "scaling",
+     "text": "Conversational assistants at Booking.com, Priceline and Agoda that plan and book trips. Agoda's is live in 21 markets.",
+     "why": "The company shares engagement and conversion data, not revenue.",
+     "charges": "Free to travelers, drives bookings",
+     "storyIds": [],
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "lola-vayo",
+     "name": "Lola and Vayo",
+     "mono": "Lv",
+     "stage": "testing",
+     "text": "New AI-native brands used to test chat-based membership and proactive itinerary management.",
+     "why": "They are testbeds, and no revenue is reported.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      5
+     ]
+    }
+   ]
+  },
+  "asOf": "From Booking Holdings' FY2025 annual report and Q3 2026 results. Booking.com is not reported separately. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Booking Holdings Form 10-K for FY2025 (SEC, Feb 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm"
+   },
+   {
+    "title": "Booking Holdings Form 10-Q for Q3 2026 (SEC, Nov 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000045/bkng-20260930.htm"
+   },
+   {
+    "title": "Booking Holdings Q3 2026 earnings release (SEC, Nov 3, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000044/q3-26bkngearningsrelease.htm"
+   },
+   {
+    "title": "PhocusWire, Booking Holdings Q3 2026 earnings (Nov 2026)",
+    "url": "https://www.phocuswire.com/news/finance/booking-holdings-q3-2026-earnings"
+   },
+   {
+    "title": "Motley Fool, Booking Holdings Q3 2026 earnings call transcript (Nov 4, 2026)",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/11/04/booking-holdings-bkng-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "title": "Yahoo Finance, Booking Holdings Q3 2026 earnings call highlights (Nov 2026)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/booking-holdings-inc-bkng-q3-071042725.html"
+   },
+   {
+    "title": "Haven, Booking.com commission for hosts (read Oct 2026)",
+    "url": "https://www.bookwithhaven.com/blog/booking-com-commission-hosts"
+   },
+   {
+    "title": "Travel Weekly, Booking Holdings Q4 call on Connected Trip (Feb 2026)",
+    "url": "https://www.travelweekly.com/Travel-News/Travel-Technology/Booking-Holdings-q4-call-connected-trip"
+   },
+   {
+    "title": "Nowistay, Booking.com commission for hosts 2026",
+    "url": "https://www.nowistay.com/booking-com-commission-hosts-2026"
+   },
+   {
+    "title": "Reuters via Lufkin Daily News, Booking takes $900M revenue hit over FTC action (Nov 3, 2026)",
+    "url": "https://lufkindailynews.com/news_reuters/business/booking-holdings-takes-900-million-hit-to-quarterly-revenue-linked-to-ftc-action/article_7094fdd2-0f93-5704-8425-22944132db4d.html"
+   },
+   {
+    "title": "Kimisuite, Booking.com commissions explained (2026)",
+    "url": "https://kimisuite.com/en/blog/booking-com-commissions-explained"
+   }
+  ]
+ },
+ "boring-company": {
+  "slug": "boring-company",
+  "name": "The Boring Company",
+  "mono": "TBC",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no revenue split published",
+  "explainer": "The Boring Company digs road tunnels and runs the Vegas Loop, where human-driven Teslas carry riders for a fare. It also sells tunnels to cities and venues. It raised $3B at a $23B valuation in Sep 2026, yet publishes no revenue. For a PM, it is a test of whether cheaper construction can turn infrastructure into a product.",
+  "how": "Charges riders per trip in Las Vegas, and charges venues and governments to build and sometimes run tunnels.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "no revenue published, lines by what is live",
+   "note": "The company does not report revenue. Lines below are ordered by our read of what is live today, not by size."
+  },
+  "rows": [
+   {
+    "id": "vegas-loop-fares",
+    "name": "Vegas Loop fares",
+    "mono": "VL",
+    "price": {
+     "amount": "$4.25",
+     "unit": "per standard ride; $12.50 day pass"
+    },
+    "text": "Riders pay per trip to cross the Strip area in Teslas driven through tunnels.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per ride, round trip $7.00, day pass"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     1
+    ]
+   },
+   {
+    "id": "airport-rides",
+    "name": "Airport rides",
+    "mono": "AP",
+    "price": {
+     "amount": "$12",
+     "unit": "per ride to the airport"
+    },
+    "text": "Loop stations link to Harry Reid airport by surface road. Opened May 2026.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per ride"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "lvcc-loop-contract",
+    "name": "Convention Center Loop contract",
+    "mono": "CC",
+    "price": {
+     "amount": "$48.6M",
+     "unit": "2019 build; ~$4.5M a year to run"
+    },
+    "text": "The convention authority paid for the tunnel build and pays TBC ~$4.5M a year to run it. Rides inside are free.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Fixed contract, paid by the LVCVA"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     9,
+     5,
+     11
+    ]
+   },
+   {
+    "id": "tunnel-construction",
+    "name": "Tunnel construction for clients",
+    "mono": "TC",
+    "price": {
+     "amount": "Contract price",
+     "unit": "per project, not published"
+    },
+    "text": "TBC digs tunnels for cities and governments, such as Nashville and Dubai, with its own Prufrock machines.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Build contract, sometimes plus operations"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "boring-company-cost-down"
+    ],
+    "src": [
+     6,
+     3,
+     8
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "not published",
+     "note": "Revenue. Not disclosed; the LVCVA is reported to pay ~$4.5M a year to run the Convention Center Loop.",
+     "src": [
+      5
+     ]
+    },
+    {
+     "value": "$23B",
+     "note": "Valuation after the $3B Series D, Sep 2026.",
+     "tag": "company",
+     "by": "The Boring Company",
+     "src": [
+      4
+     ]
+    },
+    {
+     "value": "3.5M+ riders",
+     "note": "Cumulative Vegas Loop passengers, per a Feb 2026 reply to the Nevada Legislature.",
+     "tag": "company",
+     "by": "The Boring Company",
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "private company, no quarterly report",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "TBC raised $3B at a $23B valuation in Sep 2026, in a round led by the UAE, up from ~$20B in the talks reported in July.",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "It plans to dig 150+ km of tunnels in the UAE, and has signed with Dubai's transport authority for the first Dubai Loop phase.",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "A Vegas Loop station opened at the Fontainebleau in May 2026, with $12 airport rides, the first above-ground link in the network.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Nashville's Music City Loop now has a third tunnel boring machine working, and a fourth due in December.",
+     "src": [
+      8
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "The company says the Vegas Loop has carried over 3.5M passengers in total, and ~40,000 riders on peak convention days.",
+     "src": [
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Vegas Loop network",
+     "feeds": [
+      "Vegas Loop fares",
+      "Airport rides"
+     ],
+     "how": "Stations and links that add riders to the fare business.",
+     "items": [
+      {
+       "name": "Resort stations",
+       "what": "Stops at casinos such as Resorts World, Westgate and Fontainebleau.",
+       "earn": "Fares from riders",
+       "mono": "RS",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Day pass",
+       "what": "Unlimited rides for a day, aimed at visitors.",
+       "earn": "$12.50 a pass",
+       "mono": "DP",
+       "src": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Construction tools",
+     "feeds": [
+      "Tunnel construction"
+     ],
+     "how": "Equipment TBC builds itself to cut the cost of digging.",
+     "items": [
+      {
+       "name": "Prufrock",
+       "what": "TBC's own tunnel boring machine, now digging in Nashville.",
+       "earn": "Lowers build cost",
+       "mono": "Pr",
+       "src": [
+        7,
+        8
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, no revenue yet",
+   "items": [
+    {
+     "id": "music-city-loop",
+     "name": "Music City Loop",
+     "mono": "MC",
+     "stage": "under construction",
+     "text": "A ~10-mile tunnel between downtown Nashville and the airport, with several Prufrock machines digging.",
+     "why": "No riders yet, and only a small part of the Vegas plan is built.",
+     "charges": "Not published",
+     "storyIds": [
+      "boring-company-cost-down"
+     ],
+     "src": [
+      8,
+      6
+     ]
+    },
+    {
+     "id": "dubai-loop",
+     "name": "Dubai and UAE Loops",
+     "mono": "DB",
+     "stage": "early contract",
+     "text": "A first Dubai Loop phase, and plans for 150+ km of tunnels in the UAE.",
+     "why": "Signed and funded, but nothing is open and contract terms are not published.",
+     "charges": "Build contract, not published",
+     "storyIds": [],
+     "src": [
+      3,
+      6
+     ]
+    }
+   ]
+  },
+  "asOf": "From company statements, TechCrunch and CNBC on the Sep 2026 round, and Las Vegas press. TBC publishes no financials. Next refresh after the next funding or opening news.",
+  "sources": [
+   {
+    "title": "EVXL, Boring Company director puts numbers on the Vegas Loop (Jul 27, 2026)",
+    "url": "https://evxl.co/2026/07/27/boring-company-vegas-loop-baier-numbers/"
+   },
+   {
+    "title": "All Things Elon, Boring Company opens Fontainebleau station and airport transit (May 30, 2026)",
+    "url": "https://www.allthings-elon.com/articles/boring-company-vegas-loop-fontainebleau-airport-2026"
+   },
+   {
+    "title": "Vegas Daily Drop, The Franchise Underground, chapter 14 (Dec 2026)",
+    "url": "https://vegasdailydrop.com/the-franchise-underground/chapter-14-public-transit-to-private-systems-equity-and-access/"
+   },
+   {
+    "title": "TechCrunch, The Boring Company raises $3B in round led by UAE (Sep 10, 2026)",
+    "url": "https://techcrunch.com/2026/09/10/the-boring-company-raises-3b-in-round-led-by-uae/"
+   },
+   {
+    "title": "CNBC, Boring Co. turns to Middle East, $23 billion valuation (Sep 10, 2026)",
+    "url": "https://www.cnbc.com/2026/09/10/elon-musk-boring-co-uae-valuation.html"
+   },
+   {
+    "title": "Tunnels talks of record, how TBC is funded",
+    "url": "https://tunnels.talksofrecord.com/funding/"
+   },
+   {
+    "title": "Wikipedia, The Boring Company",
+    "url": "https://en.wikipedia.org/wiki/The_Boring_Company"
+   },
+   {
+    "title": "Teslarati, Prufrock MB2 ready in Nashville (Jun 16, 2026)",
+    "url": "https://www.teslarati.com/boring-company-prufrock-mb2-music-city-loop/"
+   },
+   {
+    "title": "Tennessee Star, next Nashville tunnel machines (Nov 23, 2026)",
+    "url": "https://tennesseestar.com/news/boring-company-announces-timelines-for-next-nashville-tunnel-machines/khousler/2026/11/23/"
+   },
+   {
+    "title": "CNBC, Boring Co. lands first paying customer, $48.6M contract (May 23, 2019)",
+    "url": "https://www.cnbc.com/2019/05/23/boring-co-lands-first-paying-customer-a-48point6-million-contract-in-las-vegas.html"
+   },
+   {
+    "title": "Wikipedia, Vegas Loop",
+    "url": "https://en.wikipedia.org/wiki/Vegas_Loop"
+   },
+   {
+    "title": "Teslarati, TBC gets $6.25M for LVCC Loop operations",
+    "url": "https://www.teslarati.com/elon-musk-boring-company-las-vegas-loop-new-funding/"
+   }
+  ]
+ },
+ "canva": {
+  "slug": "canva",
+  "name": "Canva",
+  "mono": "Cv",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no revenue split published; ~$4B ARR (estimate)",
+  "explainer": "Canva is a design tool for people who are not designers. Over 260M people use it monthly, and about 31M pay. It sells seats: Pro for individuals, Business and Enterprise for teams. Free tools and its own AI models feed the paid funnel. A PM should study how a free tier turns a tiny share of users into billions.",
+  "how": "Gives the editor away free, then charges per seat for Pro, Business and Enterprise features and AI credits.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "price tiers; no revenue split published",
+   "note": "Canva does not report revenue by plan. Only the ~$500M business-customer ARR is disclosed, about one-eighth of the total."
+  },
+  "rows": [
+   {
+    "id": "free",
+    "name": "Canva Free",
+    "mono": "Fr",
+    "price": {
+     "amount": "$0",
+     "unit": "no time limit"
+    },
+    "text": "The free editor. It brings in most of the 265M+ monthly users and feeds every paid plan.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Nothing; upsell to paid plans"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Canva Pro",
+    "mono": "Pr",
+    "price": {
+     "amount": "$18 a month, $144 a year",
+     "unit": "per person, US"
+    },
+    "text": "Premium templates, background removal, resizing and more AI credits for one person.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Subscription, one seat"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "canva-craft-own-model"
+    ],
+    "src": [
+     3
+    ]
+   },
+   {
+    "id": "business",
+    "name": "Canva Business",
+    "mono": "Bz",
+    "price": {
+     "amount": "$25 a month, $250 a year",
+     "unit": "per person, US"
+    },
+    "text": "The renamed Teams plan: shared brand controls and collaboration for groups. Teams is closed to new sign-ups.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-seat subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3
+    ]
+   },
+   {
+    "id": "enterprise",
+    "name": "Canva Enterprise",
+    "mono": "En",
+    "price": {
+     "amount": "Contact sales",
+     "unit": "custom contract"
+    },
+    "text": "Large-organisation plan with custom contracts. Canva's business-customer ARR is ~$500M, after doubling in 2025.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Negotiated seats"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     3
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$4B ARR",
+     "note": "Annual recurring revenue; Canva ended 2025 at over $4B, up 36%.",
+     "tag": "estimate",
+     "by": "Sacra",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "value": "~$42B",
+     "note": "Last priced in the Aug 2025 share sale; some investors now mark it lower.",
+     "tag": "investor",
+     "by": "Aug 2025 share sale",
+     "src": [
+      2
+     ]
+    },
+    {
+     "value": "265M+ monthly users, 31M+ paid",
+     "note": "As of the end of 2025.",
+     "tag": "company",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "full": {
+    "sub": "more on the numbers",
+    "groups": [
+     {
+      "title": "Growth",
+      "sub": "2026 so far",
+      "stats": [
+       {
+        "value": "$921.9M",
+        "note": "June 2026 quarter revenue, up 25.2%.",
+        "tag": "company",
+        "src": [
+         2
+        ]
+       },
+       {
+        "value": "~20%",
+        "note": "Expected 2026 growth, cut from 30% in Aug 2026.",
+        "tag": "company",
+        "src": [
+         1,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Who pays",
+      "sub": "business versus individuals",
+      "stats": [
+       {
+        "value": "~$500M",
+        "note": "ARR from business customers with 25+ seats, about one-eighth of the total.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+         0
+        ]
+       },
+       {
+        "value": "~12%",
+        "note": "Share of monthly users who pay: ~31M of ~265M.",
+        "tag": "estimate",
+        "by": "Mean.ceo",
+        "src": [
+         6
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Latest reported quarter: June 2026; news to Nov 2026",
+   "items": [
+    {
+     "kind": "down",
+     "text": "Canva cut its 2026 growth forecast to ~20% from 30% in Aug 2026, after June-quarter revenue of $921.9M grew 25.2%.",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "In Nov 2026 Canva laid off 1,271 people, 22% of its workforce.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Canva released Craft in Oct 2026, its first image model built in-house. It runs in the editor and through a public API.",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "kind": "bet",
+     "text": "Affinity became one free app, with about seven million downloads, to pull pro designers toward Canva.",
+     "src": [
+      8,
+      4
+     ]
+    },
+    {
+     "kind": "bet",
+     "text": "Cavalry, a motion tool bought in Feb 2026, was made free in April 2026.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Pro now lists at $18 a month or $144 a year in the US, and Teams became per-seat Business at $25 a month.",
+     "src": [
+      3
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the plan they feed",
+   "groups": [
+    {
+     "name": "Free creative tools",
+     "feeds": [
+      "Canva Free",
+      "Canva Pro"
+     ],
+     "how": "Given away to widen the funnel and lower the cost of leaving Adobe.",
+     "items": [
+      {
+       "name": "Affinity",
+       "what": "Vector, photo and layout app, now one free desktop app tied to a Canva account.",
+       "earn": "Free; optional paid AI",
+       "mono": "Af",
+       "src": [
+        4,
+        8
+       ]
+      },
+      {
+       "name": "Cavalry",
+       "what": "Professional motion-graphics software, bought Feb 2026.",
+       "earn": "Free",
+       "mono": "Cv",
+       "src": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "name": "AI models",
+     "feeds": [
+      "Canva Pro",
+      "Business"
+     ],
+     "how": "Own models cut reliance on outside AI labs and sit behind paid AI credits.",
+     "items": [
+      {
+       "name": "Canva Craft",
+       "what": "Image model built from scratch for design work, in the editor and via API.",
+       "earn": "Plan credits, API",
+       "mono": "Cr",
+       "src": [
+        5
+       ]
+      },
+      {
+       "name": "Canva Design Model",
+       "what": "Design-specific foundation model behind Magic Layers, which makes flat images editable.",
+       "earn": "Inside paid AI features",
+       "mono": "DM",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, not yet moving revenue",
+   "items": [
+    {
+     "id": "craft",
+     "name": "Canva Craft",
+     "mono": "Cr",
+     "stage": "just launched",
+     "text": "Canva's own image model, live for all users and open to developers through an API.",
+     "why": "No revenue is reported, and its job is lower AI cost and a stronger paid tier.",
+     "charges": "Plan credits, API",
+     "storyIds": [
+      "canva-craft-own-model"
+     ],
+     "src": [
+      5
+     ]
+    },
+    {
+     "id": "affinity",
+     "name": "Affinity",
+     "mono": "Af",
+     "stage": "free",
+     "text": "Pro design suite given away free, tied to a Canva account.",
+     "why": "Free by design, so its payoff is paid Canva upgrades, not sales.",
+     "charges": "Free; optional paid AI",
+     "storyIds": [],
+     "src": [
+      4,
+      8
+     ]
+    },
+    {
+     "id": "cavalry",
+     "name": "Cavalry",
+     "mono": "Ca",
+     "stage": "free",
+     "text": "Motion-graphics tool acquired in Feb 2026 and made free in April.",
+     "why": "Subscriptions were removed, so it earns nothing directly.",
+     "charges": "Free",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From Sacra, press and Canva pages as of Dec 2026. Canva is private and publishes no revenue split; ARR is an estimate. Prices are US list prices and change often.",
+  "sources": [
+   {
+    "title": "Sacra, Canva revenue, valuation & funding (2026)",
+    "url": "https://sacra.com/c/canva/"
+   },
+   {
+    "title": "Wikipedia, Canva (accessed Dec 2026)",
+    "url": "https://en.wikipedia.org/wiki/Canva"
+   },
+   {
+    "title": "Leadwave, Canva in 2026: revenue, valuation, funding (2026)",
+    "url": "https://getleadwave.io/dossier/canva"
+   },
+   {
+    "title": "Enrich Labs, Canva Pricing 2026 (Nov 2026)",
+    "url": "https://www.enrichlabs.ai/blog/canva-pricing"
+   },
+   {
+    "title": "TechRadar, Canva makes Cavalry free (Apr 16, 2026)",
+    "url": "https://www.techradar.com/pro/plot-twist-canva-just-made-another-premium-tool-completely-free-for-creators-i-didnt-expect-this-one-but-ill-take-it"
+   },
+   {
+    "title": "Canva, Introducing Canva Craft (Oct 2026)",
+    "url": "https://www.canva.com/ai-research/craft-api/"
+   },
+   {
+    "title": "Mean.ceo, Canva usage statistics (2026)",
+    "url": "https://blog.mean.ceo/canva-usage-statistics/"
+   },
+   {
+    "title": "Zurb Radar, Canva made Affinity free (Sep 17, 2026)",
+    "url": "https://radar.zurb.com/article/canva-made-affinity-free-and-got-seven-million-downloads"
+   },
+   {
+    "title": "ThatPainter, What has Canva done to the Affinity apps (Aug 10, 2026)",
+    "url": "https://thatpainter.com/what-has-canva-done-to-the-affinity-apps-the-complete-2026-answer/"
+   }
+  ]
+ },
+ "chatprd": {
+  "slug": "chatprd",
+  "name": "ChatPRD",
+  "mono": "CP",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "price list by plan, billed yearly",
+  "explainer": "ChatPRD is an AI writer and coach for product managers. It turns rough ideas into PRDs, critiques drafts and pushes specs to tools like Notion and Linear. It sells per-seat subscriptions and has no outside funding. For a PM, it is a case study in AI margins: every user costs compute, so free trials became a liability.",
+  "how": "Sells monthly or yearly subscriptions to individual PMs and teams, with a thin free tier, and pays model costs on every chat.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "price list by plan, no revenue split",
+   "note": "ChatPRD does not publish revenue or a split by plan, so no shares are shown."
+  },
+  "rows": [
+   {
+    "id": "pro",
+    "name": "Pro",
+    "mono": "Pro",
+    "price": {
+     "amount": "$15 a month",
+     "unit": "billed yearly, $179 a year"
+    },
+    "text": "Individual PMs and founders who write many specs. Custom templates and saved project knowledge.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-user subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "chatprd-token-fraud"
+    ],
+    "src": [
+     0,
+     6
+    ]
+   },
+   {
+    "id": "teams",
+    "name": "Teams",
+    "mono": "Tm",
+    "price": {
+     "amount": "$29 a seat a month",
+     "unit": "billed yearly, $349 a seat a year"
+    },
+    "text": "Shared projects and document collaboration for product teams.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-seat subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     6
+    ]
+   },
+   {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "mono": "En",
+    "price": {
+     "amount": "Custom",
+     "unit": "quoted by sales"
+    },
+    "text": "Larger companies. Pricing is quoted on request.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Negotiated contract"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "free",
+    "name": "Free plan",
+    "mono": "Fr",
+    "price": {
+     "amount": "$0",
+     "unit": "3 limited chats"
+    },
+    "text": "Three chats of limited length. The funnel into paid plans.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Free, limited"
+     },
+     {
+      "k": "Free trials",
+      "v": "Turned off after token fraud",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "chatprd-token-fraud"
+    ],
+    "src": [
+     0,
+     2,
+     3
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "Price list",
+   "sub": "yearly billing rates",
+   "columns": [
+    "Plan",
+    "Monthly rate",
+    "Yearly total"
+   ],
+   "rows": [
+    [
+     "Free",
+     "$0",
+     "$0"
+    ],
+    [
+     "Pro",
+     "$15",
+     "$179"
+    ],
+    [
+     "Teams",
+     "$29 a seat",
+     "$349 a seat"
+    ],
+    [
+     "Enterprise",
+     "Custom",
+     "Custom"
+    ]
+   ],
+   "note": "Monthly rates are the yearly-billing equivalent. Month-to-month billing costs more, and ChatPRD advertises savings of up to 25% for paying yearly.",
+   "src": [
+    0,
+    6
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Revenue or ARR. Claire Vo said in 2024 it was six figures.",
+     "tag": "company",
+     "by": "Claire Vo, Jun 2024",
+     "src": [
+      8
+     ]
+    },
+    {
+     "value": "Not published",
+     "note": "Valuation. Bootstrapped, no venture capital taken.",
+     "src": []
+    },
+    {
+     "value": "100,000+ users",
+     "note": "Company claim as of June 2026. 750,000+ documents created.",
+     "tag": "company",
+     "by": "ChatPRD",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "full": {
+    "sub": "what is known",
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "none raised",
+      "stats": [
+       {
+        "value": "$0 venture capital",
+        "note": "Founder Claire Vo says she took no venture capital and runs it as the only full-time human.",
+        "tag": "company",
+        "by": "Claire Vo",
+        "src": [
+         5
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Cost of fraud",
+      "sub": "compute lost to abuse",
+      "stats": [
+       {
+        "value": "Tens of thousands of dollars",
+        "note": "Token fraud cost over roughly a year, per the founder.",
+        "tag": "company",
+        "by": "Claire Vo",
+        "src": [
+         3
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed in late 2026",
+   "sub": "private company, no quarterly report",
+   "items": [
+    {
+     "kind": "shut",
+     "text": "ChatPRD turned off free trials for good after token fraud cost it tens of thousands of dollars over about a year.",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Trial farming, promo-code abuse, card fraud and resellers kept going even with a card on file, which is why the trial was cut.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Pro is still $15 a month billed yearly, unchanged since early 2026, with Teams at $29 a seat.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Spreadsheet (.xlsx) upload and smarter multi-connector integrations shipped in March 2026.",
+     "src": [
+      7
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the plan they feed",
+   "groups": [
+    {
+     "name": "Integrations",
+     "feeds": [
+      "Pro",
+      "Teams"
+     ],
+     "how": "Connectors that push specs into the tools PMs already use. They make paid plans stickier.",
+     "items": [
+      {
+       "name": "Notion, Linear, Slack",
+       "what": "Send finished PRDs and tickets to where the team works.",
+       "earn": "Included in plans",
+       "mono": "Int",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "API and MCP",
+       "what": "Lets other AI tools and coding agents use ChatPRD.",
+       "earn": "Included in plans",
+       "mono": "MCP",
+       "src": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Free trials",
+     "feeds": [
+      "Pro"
+     ],
+     "how": "Tried to convert users to paid plans, but were farmed for compute.",
+     "shut": true,
+     "items": [
+      {
+       "name": "Free trials",
+       "what": "Time-limited access to paid features, even with a card on file.",
+       "earn": "Shut down after fraud",
+       "mono": "Tr",
+       "src": [
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call",
+   "items": [
+    {
+     "id": "mcp-api",
+     "name": "API and MCP access",
+     "mono": "MCP",
+     "stage": "early",
+     "text": "Connects ChatPRD to coding agents and other AI tools so specs flow straight into builds.",
+     "why": "No separate price or revenue is published, and MCP access was also abused by fraudsters.",
+     "charges": "Included in plans",
+     "storyIds": [
+      "chatprd-token-fraud"
+     ],
+     "src": [
+      3,
+      7
+     ]
+    }
+   ]
+  },
+  "asOf": "From ChatPRD's pricing as listed by reviewers in Sep 2026, the founder's Nov 2026 posts and press. Revenue is not published. Next refresh on a pricing change.",
+  "sources": [
+   {
+    "title": "UXMagic, ChatPRD review 2026: features, pricing and alternatives (Sep 2026)",
+    "url": "https://uxmagic.ai/blog/chatprd-review"
+   },
+   {
+    "title": "Ry Walker Research, ChatPRD (2026)",
+    "url": "https://rywalker.com/research/chatprd"
+   },
+   {
+    "title": "ChatPRD, How I AI: token fraud is eating AI margins (Nov 2026)",
+    "url": "https://www.chatprd.ai/how-i-ai/token-fraud-is-eating-ai-margins-here-s-how-claire-vo-is-fighting-it"
+   },
+   {
+    "title": "Lenny's Newsletter, Claire Vo: How I fight token fraud as a solo founder (Nov 2026)",
+    "url": "https://www.lennysnewsletter.com/p/how-i-fight-token-fraud-as-a-solo"
+   },
+   {
+    "title": "Inc42, The growing toll of token frauds (Nov 25, 2026)",
+    "url": "https://inc42.com/features/the-growing-toll-of-token-frauds/"
+   },
+   {
+    "title": "Solofounders, Claire Vo: 100k users, nine AI employees",
+    "url": "https://solofounders.com/people/claire-vo"
+   },
+   {
+    "title": "PM Prompt, ChatPRD pricing compared (2026)",
+    "url": "https://pmprompt.com/compare/chatprd-pricing"
+   },
+   {
+    "title": "ChatPRD blog, Changelog: all the releases from March 2026 (Apr 1, 2026)",
+    "url": "https://www.chatprd.ai/blog/changelog-all-the-releases-from-march-2026"
+   },
+   {
+    "title": "Dan Shipper on X, Claire Vo and ChatPRD (Jun 2024)",
+    "url": "https://x.com/danshipper/status/1803774520664195444"
+   }
+  ]
+ },
  "clay": {
   "slug": "clay",
   "name": "Clay",
@@ -3059,6 +6776,874 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Medium, Clay didn't just change its pricing",
     "url": "https://medium.com/@adeayoadewale/clay-didnt-just-change-its-pricing-it-revealed-its-architecture-ad47ac12c92d"
+   }
+  ]
+ },
+ "cloudflare": {
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "mono": "CF",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Cloudflare runs a global network that sits in front of websites and apps. It sells security, speed, zero trust and a developer platform on top, to ~332,000 paying customers. Large customers bring about three quarters of revenue. For a PM, it shows how a free tier feeds self-serve plans, enterprise contracts and usage-based pricing.",
+  "how": "Gives away a free plan, sells flat-rate plans and enterprise contracts for security and speed, and bills usage for developer products.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "product lines, FY2025 10-K",
+   "note": "Cloudflare does not report revenue by product, so shares are approx. US ~49% of FY2025 revenue; large customers ~75% of Q3 2026 revenue."
+  },
+  "rows": [
+   {
+    "id": "application-services",
+    "name": "Application security and performance",
+    "mono": "AS",
+    "share": 60,
+    "text": "CDN, DNS, DDoS, WAF and bot management in front of websites and apps. The original business.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Free, $20 Pro, $200 Business per domain a month (billed annually), Enterprise by quote"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "cloudflare-vuln-remediation"
+    ],
+    "src": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "zero-trust",
+    "name": "Zero Trust and network services",
+    "mono": "ZT",
+    "share": 25,
+    "text": "Secure access to company apps, web filtering, and private network links, sold as a replacement for VPNs and appliances.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per user for Zero Trust, custom contracts for network services"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     11
+    ]
+   },
+   {
+    "id": "developer-platform",
+    "name": "Developer platform",
+    "mono": "Wk",
+    "share": 15,
+    "text": "Workers, R2 storage, databases and AI inference for building apps on Cloudflare's network.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "$5 a month minimum, then usage"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Drove growth; gross margin fell 290 bps to 72.4% on its lower-margin mix",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     4,
+     5,
+     8
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Nov 5",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Revenue growth hit a record ~39%, led by large customers and the developer platform.",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Gross margin fell 290 bps to 72.4% on a lower-margin mix.",
+     "src": [
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Free plan",
+     "feeds": [
+      "App security, performance"
+     ],
+     "how": "Millions of free users. Some upgrade to paid plans, which is the main way new customers arrive.",
+     "items": [
+      {
+       "name": "Free plan",
+       "what": "CDN, DNS and basic DDoS protection for personal and low-risk sites.",
+       "earn": "$0, upgrades to Pro",
+       "mono": "Fr",
+       "src": [
+        1,
+        3
+       ]
+      },
+      {
+       "name": "Pro and Business",
+       "what": "Self-serve plans per domain with a WAF and more support.",
+       "earn": "$20 and $200 a month, annual",
+       "mono": "Pr",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Security tools",
+     "feeds": [
+      "App security, performance",
+      "Zero Trust, network"
+     ],
+     "how": "Products that protect sites, apps and employees.",
+     "items": [
+      {
+       "name": "WAF and DDoS",
+       "what": "Filters attacks before they reach a site.",
+       "earn": "In plans, higher tiers on Enterprise",
+       "mono": "WF",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Bot Management",
+       "what": "Identifies bots, including AI crawlers.",
+       "earn": "Enterprise contracts",
+       "mono": "Bt",
+       "src": [
+        11
+       ]
+      },
+      {
+       "name": "Cloudflare One",
+       "what": "Zero Trust access and gateway for employees.",
+       "earn": "Per user",
+       "mono": "1",
+       "src": [
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Inside the developer platform",
+     "feeds": [
+      "Developer platform"
+     ],
+     "how": "Named products billed by use, with free tiers.",
+     "items": [
+      {
+       "name": "Workers",
+       "what": "Run code on Cloudflare's network.",
+       "earn": "$5 a month, then $0.30 per million requests over the included 10M",
+       "mono": "Wk",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "R2",
+       "what": "Object storage with no egress fees.",
+       "earn": "$0.015 per GB-month",
+       "mono": "R2",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "Workers AI",
+       "what": "Run AI models on Cloudflare's network.",
+       "earn": "Usage-based",
+       "mono": "AI",
+       "src": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, in developer and security",
+   "items": [
+    {
+     "id": "pay-per-crawl",
+     "name": "Pay per crawl",
+     "mono": "PC",
+     "stage": "early",
+     "text": "Lets publishers charge AI crawlers for access to their content, built on Bot Management.",
+     "why": "Management points to it as an on-ramp, but no revenue is reported.",
+     "charges": "Per crawl, set by publisher",
+     "storyIds": [],
+     "src": [
+      12
+     ]
+    },
+    {
+     "id": "agent-payments",
+     "name": "Agent payment rails",
+     "mono": "AP",
+     "stage": "early",
+     "text": "Infrastructure for agent-driven commerce, where software agents pay for content and compute.",
+     "why": "Pitched as a future market, and revenue is not split out.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      10,
+      13
+     ]
+    }
+   ]
+  },
+  "asOf": "From Cloudflare's FY2025 10-K and Q3 2026 results. Plan prices are list prices from third-party summaries. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Cloudflare Q3 2026 results, Form 8-K exhibit 99.1 (Nov 5, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000060/q326exhibit991.htm"
+   },
+   {
+    "title": "Cloudflare Form 10-K for FY2025 (SEC, Feb 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm"
+   },
+   {
+    "title": "Cloudflare Q4 and FY2025 results, Form 8-K exhibit 99.1 (Feb 10, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000008/q425exhibit991.htm"
+   },
+   {
+    "title": "SpendHound, Cloudflare pricing 2026",
+    "url": "https://www.spendhound.com/marketplace/cloudflare-pricing"
+   },
+   {
+    "title": "AI Stack Guides, Cloudflare pricing 2026-2027",
+    "url": "https://aistackguides.com/blog/cloudflare-pricing-2026"
+   },
+   {
+    "title": "Benzinga, Cloudflare Q3 2026 earnings call transcript (Nov 2026)",
+    "url": "https://www.benzinga.com/news/26/11/62961393/cloudflare-q3-2026-earnings-call-transcript"
+   },
+   {
+    "title": "Motley Fool, Cloudflare Q4 2025 earnings call transcript (Feb 10, 2026)",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/02/10/cloudflare-net-q4-2025-earnings-call-transcript/"
+   },
+   {
+    "title": "AlphaSense, Cloudflare Q3 2026 earnings analysis",
+    "url": "https://www.alpha-sense.com/earnings/net/"
+   },
+   {
+    "title": "GuruFocus, Cloudflare Q3 2026 earnings call highlights (Nov 2026)",
+    "url": "https://www.gurufocus.com/news/9178613/cloudflare-inc-net-q3-2026-earnings-call-highlights-record-39-revenue-growth-highestever-operating-margin-and-the-rise-of-the-agentic-internet"
+   },
+   {
+    "title": "Yahoo Finance, Cloudflare Q3 FY2026 earnings call transcript (Nov 2026)",
+    "url": "https://finance.yahoo.com/quote/NET/earnings/NET-Q3-2026-earnings_call-726816.html"
+   },
+   {
+    "title": "Cloudflare Q2 2026 results, Form 8-K exhibit 99.1 (Aug 6, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000053/q226exhibit991.htm"
+   },
+   {
+    "title": "UnderDefense, Cloudflare pricing 2026 guide for security products",
+    "url": "https://underdefense.com/industry-pricings/cloudflare-ultimate-guide-for-security-products/"
+   },
+   {
+    "title": "StockAnalysis, Cloudflare Q3 2026 earnings call transcript",
+    "url": "https://stockanalysis.com/stocks/net/transcripts/726816-q3-2026/"
+   },
+   {
+    "title": "Yahoo Finance, Cloudflare Q3 2026 earnings call highlights (Nov 2026)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-inc-net-q3-2026-052238415.html"
+   }
+  ]
+ },
+ "cnbc": {
+  "slug": "cnbc",
+  "name": "CNBC",
+  "mono": "CN",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "share of Versant FY2025 revenue, $6.69B",
+  "explainer": "CNBC is a business news network owned by Versant, the cable-network company that separated from Comcast in January 2026. Its money comes mostly from pay TV fees and TV advertising, and both are shrinking. CNBC does not report its own revenue. For a PM, it is a live case of a cable brand turning into a subscription product.",
+  "how": "Cable and satellite companies pay per subscriber, advertisers pay for audiences, and CNBC is now adding paid digital subscriptions.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of Versant FY2025 revenue, $6.69B",
+   "note": "CNBC is one brand inside Versant, next to MS NOW, USA Network and Golf Channel. Versant does not split revenue by brand."
+  },
+  "rows": [
+   {
+    "id": "linear-distribution",
+    "name": "Linear distribution",
+    "mono": "Ld",
+    "share": 61,
+    "text": "Fees that cable, satellite and streaming TV bundles pay to carry Versant's networks, CNBC included.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-subscriber carriage fees"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Down 5.8% to $935M. Fewer subscribers, higher rates",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "advertising",
+    "name": "Advertising",
+    "mono": "Ad",
+    "share": 24,
+    "text": "Ads on the networks and on sites and apps, including cnbc.com. Biggest swing factor for a news brand.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ad sales, plus page and app visits"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Down 5.3% to $373M. 2025 had the Ryder Cup",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "platforms",
+    "name": "Platforms",
+    "mono": "Pl",
+    "share": 12,
+    "text": "Digital businesses such as Fandango and GolfNow. The only line that grew in 2025.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ticketing fees, bookings, subscriptions"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Up 9.6% to $245M. Up 17% excluding deal effects",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "content-licensing",
+    "name": "Content licensing and other",
+    "mono": "Cl",
+    "share": 3,
+    "text": "Licensing owned shows, and audio feeds and podcasts, to other networks, streamers and platforms.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Licence fees"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Down 24% to $41M",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     4
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "CNBC digital subscriptions",
+   "sub": "US list prices, new tiers from Jan 11, 2027",
+   "columns": [
+    "Plan",
+    "Monthly",
+    "Annual"
+   ],
+   "rows": [
+    [
+     "CNBC (replaces CNBC+)",
+     "$14.99",
+     "$149.99"
+    ],
+    [
+     "CNBC Alpha (replaces Pro)",
+     "$34.99",
+     "$299.99"
+    ]
+   ],
+   "note": "Existing Pro users move to Alpha automatically. Investing Club with Jim Cramer stays a separate membership.",
+   "src": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Nov 3. Versant-wide",
+   "items": [
+    {
+     "kind": "down",
+     "text": "Versant revenue fell 4.2% to $1,594M and net income fell to $47M from $80M, on pay TV declines, separation costs and interest.",
+     "src": [
+      2,
+      9
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Linear distribution fell 5.8% to $935M, as subscriber losses outran contractual rate increases.",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Advertising fell 5.3% to $373M, partly because the Ryder Cup was held in 2025 and not in 2026.",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Platforms rose 9.6% to $245M, or ~17% excluding a divestiture and an acquisition, led by Fandango ticketing.",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Versant said 75% of its network subscribers are under contract into 2028 and beyond, which steadies the largest line.",
+     "src": [
+      3
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "CNBC announced Dec 9 that CNBC ($14.99 a month) and CNBC Alpha ($34.99 a month) replace CNBC+ and Pro on Jan 11, 2027.",
+     "src": [
+      5
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "CNBC on air and online",
+     "feeds": [
+      "Linear distribution",
+      "Advertising",
+      "Content licensing"
+     ],
+     "how": "The core CNBC products. Paid by TV carriage fees, ads and licence deals.",
+     "items": [
+      {
+       "name": "CNBC channel",
+       "what": "Live US business news on cable, satellite and TV streaming bundles.",
+       "earn": "Carriage fees and ads",
+       "mono": "CN",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "cnbc.com and apps",
+       "what": "Free articles, video and markets data.",
+       "earn": "Display and video ads",
+       "mono": "Web",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Audio and podcasts",
+       "what": "Programme audio feeds and original podcasts.",
+       "earn": "Licence fees",
+       "mono": "Au",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Digital subscriptions",
+     "feeds": [],
+     "how": "Paid products for investors. Versant does not say which reported line holds them.",
+     "items": [
+      {
+       "name": "CNBC Pro",
+       "what": "Pro-only reporting, Pro Talks and a livestream. Becomes CNBC Alpha.",
+       "earn": "$34.99 a month or $299.99 a year",
+       "mono": "Pro",
+       "src": [
+        5,
+        8
+       ]
+      },
+      {
+       "name": "CNBC+",
+       "what": "Livestream of the channel with newsletters. Becomes CNBC.",
+       "earn": "$14.99 a month or $149.99 a year",
+       "mono": "C+",
+       "src": [
+        5
+       ]
+      },
+      {
+       "name": "Investing Club",
+       "what": "Jim Cramer's trade alerts, ratings and meetings, a separate membership.",
+       "earn": "Subscription",
+       "mono": "IC",
+       "src": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sister brands in Versant",
+     "feeds": [
+      "Linear distribution",
+      "Advertising",
+      "Platforms"
+     ],
+     "how": "Other Versant businesses. CNBC shares a parent and a reporting line with them.",
+     "items": [
+      {
+       "name": "MS NOW, USA, Golf Channel",
+       "what": "Sister pay TV networks.",
+       "earn": "Carriage fees and ads",
+       "mono": "TV",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Fandango",
+       "what": "Movie ticketing, home entertainment and a free streaming service.",
+       "earn": "Ticketing fees and ads",
+       "mono": "Fd",
+       "src": [
+        2,
+        3
+       ]
+      },
+      {
+       "name": "GolfNow",
+       "what": "Tee-time booking for golf courses.",
+       "earn": "Booking fees, GolfPass subscriptions",
+       "mono": "GN",
+       "src": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, in Platforms and Advertising",
+   "items": [
+    {
+     "id": "cnbc-alpha",
+     "name": "CNBC Alpha",
+     "mono": "Al",
+     "stage": "launching Jan 2027",
+     "text": "Premium tier for retail investors: stock picks, a portfolio dashboard and the AI research tool CNBC IQ.",
+     "why": "Subscriber numbers and targets are not disclosed, and the tier starts Jan 11, 2027.",
+     "charges": "$34.99 a month or $299.99 a year",
+     "storyIds": [],
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "cnbc-dtc",
+     "name": "CNBC (standard tier)",
+     "mono": "CN",
+     "stage": "launching Jan 2027",
+     "text": "Livestream of the channel with articles, newsletters and live Q&As, in 160+ countries.",
+     "why": "It tests whether cable viewers pay for CNBC directly, and revenue is not reported.",
+     "charges": "$14.99 a month or $149.99 a year",
+     "storyIds": [],
+     "src": [
+      5
+     ]
+    },
+    {
+     "id": "cnbc-corporate",
+     "name": "Corporate offering",
+     "mono": "Co",
+     "stage": "in the works",
+     "text": "A planned version of CNBC's investing tools for business customers.",
+     "why": "It has been described as in the works, with no price or date.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      6
+     ]
+    }
+   ]
+  },
+  "asOf": "From Versant's FY2025 annual report and Q3 2026 results, plus CNBC's Dec 9, 2026 announcement. Shares are Versant-wide, approx., and rounded. CNBC's own revenue is not published. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Versant Media, full-year 2025 results release (Mar 3, 2026)",
+    "url": "https://investors.versantmedia.com/node/7201/pdf"
+   },
+   {
+    "title": "Versant Media Group Form 10-K for FY2025 (SEC, Mar 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/2067876/000206787626000010/vsnt-20251231.htm"
+   },
+   {
+    "title": "Versant Media, Q3 2026 results release (Nov 3, 2026)",
+    "url": "https://investors.versantmedia.com/static-files/f4b3ab94-0005-4b97-8cdf-7dfafd7a320f"
+   },
+   {
+    "title": "CNBC, Versant earnings beat expectations as digital platforms drive growth (Nov 3, 2026)",
+    "url": "https://www.cnbc.com/2026/11/03/versant-vsnt-q3-2026-earnings.html"
+   },
+   {
+    "title": "Investing.com, Versant Media Q3 2026 earnings call transcript (Nov 2026)",
+    "url": "https://uk.investing.com/news/stock-market-news/earnings-call-transcript-versant-media-q3-2026-results-show-growth-pockets-93CH-4952764"
+   },
+   {
+    "title": "CNBC press release, new digital subscription products including CNBC Alpha (Dec 9, 2026)",
+    "url": "https://www.cnbc.com/2026/12/09/cnbc-to-launch-new-digital-subscription-products-including-cnbc-alpha-for-retail-investors-on-january-11-.html"
+   },
+   {
+    "title": "TheWrap via Yahoo, CNBC bets on investing tools to grow beyond cable (Dec 2026)",
+    "url": "https://uk.finance.yahoo.com/news/cnbc-bets-investing-tools-grow-130100993.html"
+   },
+   {
+    "title": "Investing.com, Versant at Wells Fargo TMT Summit (Dec 2026)",
+    "url": "https://in.investing.com/news/stock-market-news/versant-media-at-wells-fargo-tmt-summit-digital-pivot-gains-pace-93CH-5749592"
+   },
+   {
+    "title": "CNBC help centre, How much does CNBC Pro cost?",
+    "url": "https://cnbc.zendesk.com/hc/en-us/articles/8987976818715-How-much-does-CNBC-Pro-cost"
+   },
+   {
+    "title": "Variety, Versant Q3 profit drop (Nov 3, 2026)",
+    "url": "https://variety.com/2026/tv/news/versant-q3-profit-drop-ms-now-cnbc-1236938298/"
+   }
+  ]
+ },
+ "coderabbit": {
+  "slug": "coderabbit",
+  "name": "CodeRabbit",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "Private. Updated after the $100M ARR announcement, Nov 2026.",
+  "explainer": "CodeRabbit reviews pull requests with AI and comments on them in GitHub, GitLab and other tools. Engineering teams pay per developer who opens pull requests. It passed ~$100M ARR in about a year. For a PM, it is a case of a free open-source funnel turning into seats, then agents and governance.",
+  "how": "Free reviews on open source pull in developers, then teams pay a monthly seat per developer, and large firms buy custom Enterprise deals.",
+  "mix": {
+   "title": "How it charges",
+   "sub": "list prices by plan, per developer",
+   "note": "Revenue is not split by plan. Prices are from the pricing page and may change."
+  },
+  "rows": [
+   {
+    "id": "free",
+    "name": "Free",
+    "mono": "Fr",
+    "price": {
+     "amount": "$0",
+     "unit": "per developer / month"
+    },
+    "text": "Basic AI pull request summaries and reviews, free on public repos.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Free"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Pro",
+    "mono": "Pr",
+    "price": {
+     "amount": "~$24",
+     "unit": "per developer / month"
+    },
+    "text": "Full AI reviews on private repos for teams, billed per seat.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-seat subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "mono": "En",
+    "price": {
+     "amount": "Custom",
+     "unit": "quoted per contract"
+    },
+    "text": "Custom deals for large firms with governance, self-hosting and support.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Negotiated contract"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$100M ARR",
+     "note": "Annual recurring revenue, passed in about a year.",
+     "tag": "company",
+     "src": [
+      1
+     ]
+    },
+    {
+     "value": "Not published",
+     "note": "Valuation.",
+     "src": []
+    },
+    {
+     "value": "Not published",
+     "note": "Customer count.",
+     "src": []
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Latest company announcement, Nov 2026",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "CodeRabbit said it passed ~$100M ARR in about a year, driven by paid seats from teams that started on the free plan.",
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the plan they feed",
+   "groups": []
+  },
+  "bets": {
+   "sub": "our call",
+   "items": []
+  },
+  "asOf": "From CodeRabbit's pricing page and company announcements. Prices are list prices and may change. Next refresh after the next funding or ARR news.",
+  "sources": [
+   {
+    "title": "CodeRabbit, pricing page",
+    "url": "https://www.coderabbit.ai/pricing"
+   },
+   {
+    "title": "CodeRabbit blog",
+    "url": "https://www.coderabbit.ai/blog"
    }
   ]
  },
@@ -3883,6 +8468,527 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "cyera": {
+  "slug": "cyera",
+  "name": "Cyera",
+  "mono": "Cy",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "private, no revenue split published",
+  "explainer": "Cyera sells data security software to large enterprises. It finds and classifies sensitive data across cloud, SaaS and on-prem stores, then stops leaks. It now adds controls for AI tools and for machine and agent identities. For a PM, it shows how a point product (DSPM) becomes a platform through acquisitions.",
+  "how": "Annual subscriptions priced mostly by terabytes of data scanned, with new modules for data loss prevention, AI and identity sold into the same accounts.",
+  "mix": {
+   "title": "What it sells",
+   "sub": "product pillars, no revenue split published",
+   "note": "Cyera does not publish revenue by product. Rows are product pillars, not reported lines."
+  },
+  "rows": [
+   {
+    "id": "dspm",
+    "name": "Data security (DSPM)",
+    "mono": "DS",
+    "price": {
+     "amount": "$50,000 to $250,000 a year",
+     "unit": "AWS Marketplace, up to 25TB to 250TB"
+    },
+    "text": "Finds, classifies and fixes risky sensitive data across cloud, SaaS and on-prem stores. The original product.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Annual subscription by TB stored; custom quote direct"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     6,
+     7
+    ]
+   },
+   {
+    "id": "dlp",
+    "name": "Data loss prevention (Omni DLP)",
+    "mono": "DL",
+    "price": {
+     "amount": "Custom quote",
+     "unit": "per plan"
+    },
+    "text": "Blocks sensitive data leaving through endpoints, browsers and AI tools. Built on the Trail Security purchase.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Custom quote, sold as a second plan"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     6,
+     8,
+     11
+    ]
+   },
+   {
+    "id": "ai-security",
+    "name": "AI Guardian",
+    "mono": "AI",
+    "price": {
+     "amount": "Not published",
+     "unit": "sold on quote"
+    },
+    "text": "Security for how staff and agents use AI: AI posture, browser shield, AI firewall and access trail.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Not published"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "identity",
+    "name": "Cyera Identity",
+    "mono": "Id",
+    "price": {
+     "amount": "Not published",
+     "unit": "sold on quote"
+    },
+    "text": "Access control for machine identities and AI agents. This is the Oasis Security platform, bought for $1B.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Not published"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "cyera-oasis-ai-security"
+    ],
+    "src": [
+     5
+    ]
+   },
+   {
+    "id": "addons",
+    "name": "Add-ons",
+    "mono": "+",
+    "price": {
+     "amount": "DataWatcher 12% of total spend",
+     "unit": "AWS Security Hub listing"
+    },
+    "text": "Data subject request automation and DataWatcher, sold on top of the core plans.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Optional add-ons"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     6
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "List pricing",
+   "sub": "public AWS listings; direct is custom",
+   "columns": [
+    "Package",
+    "Scope",
+    "Price"
+   ],
+   "rows": [
+    [
+     "DSPM, AWS Marketplace",
+     "Up to 25TB, 12 months",
+     "$50,000 a year"
+    ],
+    [
+     "DSPM, AWS Marketplace",
+     "Up to 250TB, 12 months",
+     "$250,000 a year"
+    ],
+    [
+     "DSPM, AWS Security Hub",
+     "250 to 500TB",
+     "$73 per TB a month"
+    ],
+    [
+     "DSPM, AWS Security Hub",
+     "501 to 1,000TB",
+     "$65 per TB a month"
+    ],
+    [
+     "DSPM, AWS Security Hub",
+     "Over 1,000TB",
+     "$53 per TB a month"
+    ],
+    [
+     "DataWatcher add-on",
+     "Optional",
+     "12% of total spend"
+    ],
+    [
+     "DLP and direct DSPM",
+     "Custom quote",
+     "Not published"
+    ]
+   ],
+   "note": "Cyera's own pricing page shows DSPM and DLP as two plans on request. Prices above come from third-party summaries of AWS listings.",
+   "src": [
+    6,
+    7
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$150M ARR",
+     "note": "Sacra estimate for May 2026. Calcalist cites an estimate above $200M.",
+     "tag": "estimate",
+     "by": "Sacra",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "value": "$12B valuation",
+     "note": "Series G of $600M, June 2026. Talks at $20B reported in Oct and Nov.",
+     "tag": "company",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "value": "Not published",
+     "note": "Customers named by press include Paramount, Chipotle, Valvoline, Hollister and DocuSign.",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "full": {
+    "sub": "funding and pricing detail",
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "raised to date",
+      "stats": [
+       {
+        "value": "$2.7B+",
+        "note": "Total raised, per the multiples.vc tracker; Cyera said over $2B in June.",
+        "tag": "estimate",
+        "by": "multiples.vc",
+        "src": [
+         1
+        ]
+       },
+       {
+        "value": "$400M Series F",
+        "note": "Led by Blackstone at $9B, Jan 2026.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+         0
+        ]
+       },
+       {
+        "value": "~$800M at $20B",
+        "note": "Reported round in talks, including $300M from Cyberstarts.",
+        "tag": "estimate",
+        "by": "Calcalist",
+        "src": [
+         4
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed in the last six months",
+   "sub": "private company, so events not quarters",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "Cyera reportedly held talks to raise ~$800M at a $20B valuation, nearly double the $12B set in June.",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Cyera closed its $1B purchase of Oasis Security on Sep 3, which now runs as Cyera Identity, to govern what humans, machines and AI agents can reach.",
+     "src": [
+      5
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "Cyera raised $600M at a $12B valuation in June, lifting its total raised above $2B.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Sacra estimates ARR reached ~$150M in May 2026, as DSPM customers bought adjacent products.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Cyera launched Cyera MCP in March so customers can build security agents on its data context.",
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "modules, by the pillar they feed",
+   "diagram": {
+    "title": "What feeds what at Cyera",
+    "label": "Data discovery from DSPM feeds Omni DLP, AI Guardian and Cyera Identity.",
+    "caption": "All modules draw on one map of where sensitive data sits. That shared context is the pitch for buying more than one.",
+    "nodes": [
+     {
+      "id": "dspm",
+      "label": "DSPM",
+      "sub": "data discovery",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "dlp",
+      "label": "Omni DLP",
+      "sub": "stop leaks",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "ai",
+      "label": "AI Guardian",
+      "sub": "AI use",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "id",
+      "label": "Cyera Identity",
+      "sub": "agents, machines",
+      "col": 1,
+      "style": "line"
+     }
+    ],
+    "edges": [
+     {
+      "from": "dspm",
+      "to": "dlp"
+     },
+     {
+      "from": "dspm",
+      "to": "ai"
+     },
+     {
+      "from": "dspm",
+      "to": "id"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "Bought to fill gaps",
+     "feeds": [
+      "Omni DLP",
+      "Cyera Identity"
+     ],
+     "how": "Acquired teams that became product modules.",
+     "items": [
+      {
+       "name": "Oasis Security",
+       "what": "Non-human identity and agent access, bought for $1B in cash and stock.",
+       "earn": "Now Cyera Identity",
+       "mono": "Oa",
+       "src": [
+        5,
+        9
+       ]
+      },
+      {
+       "name": "Trail Security",
+       "what": "Data detection and response that became Omni DLP, bought for $162M.",
+       "earn": "Part of DLP plan",
+       "mono": "Tr",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "Otterize",
+       "what": "Cloud machine identity and data flow security, bought in 2025.",
+       "earn": "Folded into platform",
+       "mono": "Ot",
+       "src": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sales channels",
+     "feeds": [
+      "Data security (DSPM)"
+     ],
+     "how": "Where buyers purchase the core plans.",
+     "items": [
+      {
+       "name": "AWS Marketplace",
+       "what": "Packaged DSPM bundles by terabytes.",
+       "earn": "Annual package fees",
+       "logo": "si:amazonwebservices",
+       "src": [
+        6
+       ]
+      },
+      {
+       "name": "Cyera MCP",
+       "what": "Lets customers build their own security agents on Cyera's data context.",
+       "earn": "Not published",
+       "mono": "MCP",
+       "src": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, not yet in revenue",
+   "items": [
+    {
+     "id": "cyera-identity",
+     "name": "Cyera Identity",
+     "mono": "Id",
+     "stage": "just acquired",
+     "text": "The Oasis platform for machine identities and AI agents, closed Sep 2026 at $1B.",
+     "why": "Just closed, with no published price or revenue, and the unified pitch is untested.",
+     "charges": "Not published",
+     "storyIds": [
+      "cyera-oasis-ai-security"
+     ],
+     "src": [
+      5
+     ]
+    },
+    {
+     "id": "ai-guardian",
+     "name": "AI Guardian",
+     "mono": "AI",
+     "stage": "early",
+     "text": "Security controls for AI use: posture, browser shield, AI firewall and access trail.",
+     "why": "Parts are in early availability and revenue is not split out.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      0,
+      11
+     ]
+    },
+    {
+     "id": "omni-dlp",
+     "name": "Omni DLP",
+     "mono": "DL",
+     "stage": "early",
+     "text": "Endpoint and AI-tool leak prevention that works through other vendors' event feeds.",
+     "why": "A new category for Cyera, with documented gaps against DLP incumbents.",
+     "charges": "Custom quote",
+     "storyIds": [],
+     "src": [
+      8,
+      11
+     ]
+    }
+   ]
+  },
+  "asOf": "From press, Cyera releases and third-party price summaries to Dec 15, 2026. Cyera does not publish financials; ARR is an estimate. Valuation talks are reported, not confirmed.",
+  "sources": [
+   {
+    "title": "Sacra, Cyera revenue, valuation & funding (2026)",
+    "url": "https://sacra.com/c/cyera/"
+   },
+   {
+    "title": "Verdict via Yahoo Finance, Cyera secures $600m funding round (Jun 11, 2026)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cyera-secures-600m-funding-round-110923022.html"
+   },
+   {
+    "title": "Calcalist, Cyera acquires Oasis Security in $1 billion deal (2026)",
+    "url": "https://www.calcalistech.com/ctechnews/article/8115vtsb5"
+   },
+   {
+    "title": "Calcalist, Cyera eyes $20 billion valuation (Oct 30, 2026)",
+    "url": "https://www.calcalistech.com/ctechnews/article/cxn04ozj6"
+   },
+   {
+    "title": "Calcalist, Cyera set for $800 million raise at $20 billion valuation (2026)",
+    "url": "https://www.calcalistech.com/ctechnews/article/j9ux237im"
+   },
+   {
+    "title": "Cyera, Completes Acquisition of Oasis Security (Sep 3, 2026)",
+    "url": "https://www.cyera.com/press-releases/cyera-completes-acquisition-of-oasis-security"
+   },
+   {
+    "title": "Nightfall, Cyera Pricing 2026",
+    "url": "https://www.nightfall.ai/blog/cyera-pricing"
+   },
+   {
+    "title": "Jazz, DSPM vendors compared (2026)",
+    "url": "https://jazz.security/dlp-explained/dlp-basics/dspm-vendors-compared/"
+   },
+   {
+    "title": "Jazz, BigID vs Cyera (2026)",
+    "url": "https://jazz.security/dlp-explained/dlp-basics/bigid-vs-cyera/"
+   },
+   {
+    "title": "SecurityWeek, Cyera Acquiring Oasis Security in $1 Billion Deal (Jul 2026)",
+    "url": "https://www.securityweek.com/cyera-acquiring-oasis-security-in-1-billion-deal/"
+   },
+   {
+    "title": "Cyera, acquires Otterize (Jun 2025)",
+    "url": "https://www.cyera.com/press-releases/cyera-acquires-otterize-a-platform-for-securing-cloud-native-non-human-identities-and-data-flows-to-expand-its-data-security-platform"
+   },
+   {
+    "title": "Jazz, Is Cyera worth it for DLP? (2026)",
+    "url": "https://jazz.security/dlp-explained/dlp-basics/is-cyera-worth-it/"
+   }
+  ]
+ },
  "databricks": {
   "slug": "databricks",
   "name": "Databricks",
@@ -4050,6 +9156,450 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Databricks, pricing page",
     "url": "https://www.databricks.com/product/pricing"
+   }
+  ]
+ },
+ "deepseek": {
+  "slug": "deepseek",
+  "name": "DeepSeek",
+  "mono": "DS",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no reported split; ~$1B annualized, Sep 2026 (est.)",
+  "explainer": "DeepSeek is a Hangzhou AI lab that gives its chatbot away free, publishes its model weights under an MIT license, and charges developers by the token through an API. Prices were rock-bottom until August 2026, when it raised them sharply. For a PM, it is a live test of when a price leader can start charging.",
+  "how": "Gives away the app and the weights, and bills developers per token for the hosted models, now with peak and off-peak rates.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "no reported split; API earns nearly all",
+   "note": "DeepSeek publishes no revenue lines. Analysts say the API earns nearly all of it."
+  },
+  "rows": [
+   {
+    "id": "api",
+    "name": "DeepSeek API",
+    "mono": "API",
+    "price": {
+     "amount": "$0.30 in / $1.20 out",
+     "unit": "per 1M tokens, V4.1-Flash, peak"
+    },
+    "text": "Hosted V4 models for developers and companies, billed per million tokens. The only line known to earn real money.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per token, prepaid balance, peak and off-peak rates, cheap cache hits"
+     },
+     {
+      "k": "2026",
+      "v": "Prices raised Aug 16, V4-Pro output up from $0.87 to $3.96 at peak",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "chat-app",
+    "name": "Chat app",
+    "mono": "Ch",
+    "price": {
+     "amount": "Free",
+     "unit": "no subscription advertised"
+    },
+    "text": "Free web and mobile chatbot. It builds the brand and the developer pipeline, and has no paid tier.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Nothing for individuals"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     4
+    ]
+   },
+   {
+    "id": "open-weights",
+    "name": "Open weights",
+    "logo": "si:huggingface",
+    "price": {
+     "amount": "Free",
+     "unit": "MIT license, download"
+    },
+    "text": "V3, R1 and V4 models released under an MIT license. Others can host them, so DeepSeek earns no direct fee.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Nothing, drives usage and reputation"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     7,
+     9
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "API price list",
+   "sub": "per 1M tokens, uncached",
+   "columns": [
+    "Model and band",
+    "Input",
+    "Output"
+   ],
+   "rows": [
+    [
+     "V4.1-Flash, peak",
+     "$0.30",
+     "$1.20"
+    ],
+    [
+     "V4-Pro, off-peak",
+     "$0.66",
+     "$1.98"
+    ],
+    [
+     "V4-Pro, peak",
+     "$1.32",
+     "$3.96"
+    ],
+    [
+     "Cache hit, Flash",
+     "$0.006",
+     "n/a"
+    ]
+   ],
+   "note": "Peak and off-peak bands began Aug 16, 2026. Rates differ slightly between trackers.",
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$1B annualized",
+     "note": "Revenue run rate, Sep 2026, up from ~$12M at end 2025",
+     "tag": "estimate",
+     "by": "Sacra",
+     "src": [
+      0
+     ]
+    },
+    {
+     "value": "~$51.8B",
+     "note": "Post-money after June 2026 round; one tracker puts Oct 2026 at $89B",
+     "tag": "estimate",
+     "by": "Sacra",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "not published",
+     "note": "Customer or paying developer count",
+     "src": []
+    }
+   ],
+   "full": {
+    "sub": "estimates, not audited",
+    "chart": {
+     "title": "Annualized revenue",
+     "sub": "$M, Sacra estimate",
+     "label": "Annualized revenue rose from $12M at end 2025 to $450M in July 2026, $500M in August and $1,000M in September.",
+     "points": [
+      {
+       "date": "2025-12",
+       "value": 12,
+       "label": "$12M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      },
+      {
+       "date": "2026-07",
+       "value": 450,
+       "label": "$450M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      },
+      {
+       "date": "2026-08",
+       "value": 500,
+       "label": "$500M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      },
+      {
+       "date": "2026-09",
+       "value": 1000,
+       "label": "$1B",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "first outside money in 2026",
+      "stats": [
+       {
+        "value": "~$7.4B",
+        "note": "First external round, June 2026, ~50B yuan",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+         0
+        ]
+       },
+       {
+        "value": "High-Flyer",
+        "note": "Hedge fund parent funded the lab from trading profits until 2026",
+        "src": [
+         8
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Margins",
+      "sub": "first seven months of 2026",
+      "stats": [
+       {
+        "value": "~83%",
+        "note": "Gross margin on API access, Jan to Jul 2026",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+         0
+        ]
+       },
+       {
+        "value": "~$70.7M",
+        "note": "Recognized revenue, first seven months of 2026",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+         0
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed in 2026",
+   "sub": "Latest filings are not public; from press and analysts",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Annualized revenue reached ~$1B in Sep 2026, from ~$12M at the end of 2025, as API demand grew (Sacra estimate).",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "On Aug 16 DeepSeek added peak and off-peak billing and raised V4 API prices by 50% to 1,100%, ending its rock-bottom pricing.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "DeepSeek raised ~$7.4B in June, its first outside round, at ~$51.8B post-money. It had run on High-Flyer profits before that.",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "V4 shipped in stages: preview Apr 24, V4-Flash with open weights Jul 31, V4-Pro Aug 13, V4.1-Flash Sep 10.",
+     "src": [
+      9
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "The US ordered civilian agencies to remove DeepSeek products, adding to earlier Commerce, Navy and state bans.",
+     "src": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Models behind the API",
+     "feeds": [
+      "DeepSeek API"
+     ],
+     "how": "The hosted models developers pay to call.",
+     "items": [
+      {
+       "name": "V4.1-Flash",
+       "what": "Small, fast model, now the default and routed in place of V4-Pro for a time.",
+       "earn": "Per token",
+       "mono": "Fl",
+       "src": [
+        3,
+        9
+       ]
+      },
+      {
+       "name": "V4-Pro",
+       "what": "The 1.6T-parameter flagship, generally available since Aug 2026.",
+       "earn": "Per token, highest rate",
+       "mono": "Pr",
+       "src": [
+        3,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Free and open releases",
+     "feeds": [
+      "Chat app",
+      "Open weights"
+     ],
+     "how": "Given away to build usage and trust.",
+     "items": [
+      {
+       "name": "DeepInfer",
+       "what": "Inference framework behind DeepSeek's own serving, open-sourced Oct 2026 under Apache 2.0.",
+       "earn": "Nothing direct",
+       "mono": "Di",
+       "src": [
+        5,
+        6
+       ]
+      },
+      {
+       "name": "MIT-licensed weights",
+       "what": "V3, R1 and V4 models anyone can download and host.",
+       "earn": "Nothing direct",
+       "mono": "MIT",
+       "src": [
+        7,
+        9
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, outside the API line",
+   "items": [
+    {
+     "id": "deepinfer",
+     "name": "DeepInfer",
+     "mono": "Di",
+     "stage": "open source",
+     "text": "DeepSeek's inference framework, released free under Apache 2.0 for Nvidia and Huawei chips.",
+     "why": "It earns nothing directly. It lets others run DeepSeek models cheaply, in the week the US banned them from federal use.",
+     "charges": "Free, Apache 2.0",
+     "storyIds": [
+      "deepseek-deepinfer-ban"
+     ],
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "consumer-app",
+     "name": "Consumer monetization",
+     "mono": "Ch",
+     "stage": "pre-revenue",
+     "text": "The free chat app has no paid tier or ads advertised, despite a large user base.",
+     "why": "Revenue so far comes from the API, so the app's payoff is unproven.",
+     "charges": "Free today",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From press, pricing trackers and Sacra estimates as of Dec 2026. DeepSeek publishes no financials. Revenue and valuation figures are estimates and trackers disagree. Next refresh after V4.1-Pro ships.",
+  "sources": [
+   {
+    "title": "Sacra, DeepSeek revenue, valuation & funding (2026)",
+    "url": "https://sacra.com/c/deepseek/"
+   },
+   {
+    "title": "Multiples.vc, DeepSeek revenue, valuation, funding & investors (Oct 2026)",
+    "url": "https://multiples.vc/private-comps/deepseek"
+   },
+   {
+    "title": "ADT Magazine, DeepSeek raises API prices (Aug 20, 2026)",
+    "url": "https://adtmag.com/articles/2026/08/20/deepseek-raises-api-prices.aspx"
+   },
+   {
+    "title": "Morph, DeepSeek API pricing, official rates (Dec 2026)",
+    "url": "https://www.morphllm.com/deepseek-api"
+   },
+   {
+    "title": "Layer3 Labs, DeepSeek pricing guide (2026)",
+    "url": "https://www.layer3labs.io/guides/deepseek-pricing"
+   },
+   {
+    "title": "Techstrong.ai, Trump administration bans DeepSeek across civilian agencies (Oct 2026)",
+    "url": "https://techstrong.ai/articles/trump-administration-bans-deepseek-across-civilian-agencies-as-chinese-startup-open-sources-deepinfer-framework/"
+   },
+   {
+    "title": "KuCoin News, US bans DeepSeek from federal systems as DeepInfer is open-sourced (Oct 2026)",
+    "url": "https://www.kucoin.com/news/flash/us-bans-deepseek-ai-from-federal-systems-as-company-opens-technology-to-global-developers"
+   },
+   {
+    "title": "Wikipedia, DeepSeek (chatbot)",
+    "url": "https://en.wikipedia.org/wiki/DeepSeek_(chatbot)"
+   },
+   {
+    "title": "Taskade, DeepSeek history from High-Flyer to V4.1 Flash (2026)",
+    "url": "https://www.taskade.com/blog/deepseek-ai-history"
+   },
+   {
+    "title": "Yotta Labs, DeepSeek V4 release date, specs and access (2026)",
+    "url": "https://www.yottalabs.ai/post/deepseek-v4-release-date-specs-how-to-access-2026"
    }
   ]
  },
@@ -4421,6 +9971,341 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Yahoo Finance, DoorDash Q3 2026 earnings call transcript (Oct 2026)",
     "url": "https://finance.yahoo.com/markets/stocks/articles/doordash-dash-q3-2026-earnings-012759663.html"
+   }
+  ]
+ },
+ "dropbox": {
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "logo": "si:dropbox",
+  "mono": "Db",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "FY2025 revenue, $2.521B, one reported segment",
+  "explainer": "Dropbox sells paid file storage and sharing to individuals, teams and businesses, billed per licence. Around 18.2 million people pay, at ~$139 a year each. Growth has stalled near zero, so it is adding e-signature, document sharing and the Dash AI search tool. For a PM, it is a case of reinventing a mature subscription product.",
+  "how": "Charges a subscription per user for storage and collaboration, and sells signing, document sharing and AI search as add-ons.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "FY2025 revenue, $2.521B, not split by share",
+   "note": "Dropbox does not report revenue by product, so rows carry no share. Almost all revenue is subscriptions, billed up front and recognised over the term."
+  },
+  "rows": [
+   {
+    "id": "core-plans",
+    "name": "Dropbox plans",
+    "logo": "si:dropbox",
+    "text": "Storage, sync and sharing for individuals, teams and companies. The bulk of revenue and all the paying-user count.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-user subscription: Plus $9.99, Standard $15, Advanced $24 a month on annual billing"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "18.20M paying users, up from 18.07M. ARPU $138.76, from $139.07",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "dropbox-riviera-platform",
+     "dropbox-agent-undo"
+    ],
+    "src": [
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "sign",
+    "name": "Dropbox Sign",
+    "mono": "Si",
+    "text": "E-signature for teams and developers, sold globally in several product lines, plus an API.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-seat plans, or per-request for the API"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "docsend",
+    "name": "DocSend",
+    "mono": "DS",
+    "text": "Secure document sharing with viewer analytics and data rooms, sold mainly in the US.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-licence plans: Personal, Standard, Advanced, Data Rooms, Enterprise"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2
+    ]
+   },
+   {
+    "id": "dash",
+    "name": "Dash",
+    "mono": "Da",
+    "text": "AI search and workspace tool that connects a team's apps and files. Not reported separately.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per seat: Teams $15, Business $35 a month; pricing page removed Oct 2026"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "dropbox-dash-eval-loop",
+     "dropbox-reclaim-agent-platform"
+    ],
+    "src": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "formswift",
+    "name": "FormSwift",
+    "mono": "FS",
+    "text": "Online form and document tools for consumers, bought in 2022. Wind-down finished at the end of Q3 2026.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Subscription"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Revenue up 0.5% with it, 1.0% without. Its wind-down cut ARR by $10.4M in the quarter",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Sunsetting"
+     }
+    ],
+    "state": {
+     "kind": "shut",
+     "label": "Shut, wound down by end of Q3 2026"
+    },
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Nov 2026",
+   "items": [
+    {
+     "kind": "down",
+     "text": "Revenue was $637.3M, up only 0.5%, or 1.0% without FormSwift, which Dropbox has been shutting down.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "shut",
+     "text": "FormSwift's wind-down finished, and cut ARR by $10.4M in the quarter. Without it, ARR rose $4.7M.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Total ARR reached $2.555B, up 0.8%, or 1.9% without FormSwift.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Paying users rose 20,000 in the quarter to 18.20M, helped by the Simple plan and slightly by Teams.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Dash's public price list ($15 Teams, $35 Business per user a month) was gone by Oct 23, with its link now landing on the storage plans page.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Non-GAAP operating margin was 42.2%, ahead of guidance, with GAAP margin at 27.5%.",
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Document workflow",
+     "feeds": [
+      "Dropbox Sign",
+      "DocSend"
+     ],
+     "how": "Products that sell to the same teams who store files in Dropbox.",
+     "items": [
+      {
+       "name": "Sign API",
+       "what": "E-signature built into other companies' software.",
+       "earn": "Per request",
+       "mono": "SA",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Replay",
+       "what": "Video review and feedback tool.",
+       "earn": "Separate plans",
+       "mono": "Re",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "DocSend Data Rooms",
+       "what": "Secure rooms for deal documents.",
+       "earn": "Per-licence plan",
+       "mono": "DR",
+       "src": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Inside Dropbox plans",
+     "feeds": [
+      "Dropbox plans"
+     ],
+     "how": "Named tiers inside the core line. Dropbox does not split their revenue.",
+     "items": [
+      {
+       "name": "Plus",
+       "what": "Single-person storage plan.",
+       "earn": "$9.99 a month, annual",
+       "mono": "+",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Standard and Advanced",
+       "what": "Team plans with more admin controls.",
+       "earn": "$15 and $24 per user a month, annual",
+       "mono": "St",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Enterprise",
+       "what": "Custom plan for large companies.",
+       "earn": "Quoted",
+       "mono": "En",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Closed",
+     "feeds": [
+      "Dropbox plans"
+     ],
+     "how": "Tried and wound down.",
+     "shut": true,
+     "items": [
+      {
+       "name": "FormSwift",
+       "what": "Online forms and document tools. Investment cut from early 2025, closed by end of Q3 2026.",
+       "earn": "Was a subscription",
+       "mono": "FS",
+       "src": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside the core plans",
+   "items": [
+    {
+     "id": "dash",
+     "name": "Dash",
+     "mono": "Da",
+     "stage": "early revenue",
+     "text": "AI search and agent workspace across a company's apps. Sold per seat, outside the storage plans.",
+     "why": "Revenue is not reported, and its public price page disappeared in Oct 2026.",
+     "charges": "$15 or $35 per user a month, until Oct 2026",
+     "storyIds": [
+      "dropbox-dash-eval-loop",
+      "dropbox-reclaim-agent-platform"
+     ],
+     "src": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From Dropbox's FY2025 annual report and Q3 2026 results. Pricing is from third-party captures of Dropbox pages and may have changed. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Dropbox Form 8-K, Q3 2026 results release (Nov 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001467623/000146762326000058/q32026er-exhibit991q2xq4.htm"
+   },
+   {
+    "title": "Dropbox, Q4 and fiscal 2025 results (Feb 19, 2026)",
+    "url": "https://www.nasdaq.com/press-release/dropbox-announces-fourth-quarter-and-fiscal-2025-results-2026-02-19"
+   },
+   {
+    "title": "Dropbox Form 10-K for FY2025 (Feb 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm"
+   },
+   {
+    "title": "usagepricing.com, Dropbox pricing (2026)",
+    "url": "https://www.usagepricing.com/blueprint/dropbox"
+   },
+   {
+    "title": "usagepricing.com, Dash pricing page removed (Oct 23, 2026)",
+    "url": "https://www.usagepricing.com/blueprint/activity/dropbox-2026-10-23-dash-pricing-page-removed"
    }
   ]
  },
@@ -6961,6 +12846,565 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "flapping-airplanes": {
+  "slug": "flapping-airplanes",
+  "name": "Flapping Airplanes",
+  "mono": "FA",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no reported revenue; funded by venture rounds",
+  "explainer": "Flapping Airplanes is an AI research lab launched in Jan 2026. It is trying to train models that need far less data than today's. It has no product or price yet, and lives on venture money. A PM should care because it bets that cheaper training, not more scale, opens new markets like robotics.",
+  "how": "It sells nothing yet; investors fund research into data-efficient models, and the payoff would be cheaper AI for whole industries.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "no revenue; equity funding only",
+   "note": "No revenue lines are published. The only money in is equity: a $180M seed and a ~$1B Series A."
+  },
+  "rows": [
+   {
+    "id": "research",
+    "name": "Foundational research",
+    "mono": "R",
+    "price": {
+     "amount": "Not published",
+     "unit": "no product or pricing yet"
+    },
+    "text": "Work on data-efficient training, including new loss functions and alternatives to gradient descent. No product on sale.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Nothing yet; funded by investors"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "flapping-airplanes-research-bet"
+    ],
+    "src": [
+     0,
+     2
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Revenue or ARR. No product on sale.",
+     "src": []
+    },
+    {
+     "value": "~$6B",
+     "note": "Valuation at the ~$1B Series A, up from $1.5B at seed.",
+     "tag": "investor",
+     "by": "TechCrunch via Yahoo",
+     "src": [
+      1
+     ]
+    },
+    {
+     "value": "Not published",
+     "note": "Customers.",
+     "src": []
+    }
+   ],
+   "full": {
+    "sub": "funding is the only money in",
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "equity rounds",
+      "stats": [
+       {
+        "value": "$180M seed",
+        "note": "From GV, Sequoia and Index, Jan 2026.",
+        "tag": "company",
+        "src": [
+         2
+        ]
+       },
+       {
+        "value": "~$1B Series A",
+        "note": "At ~$6B valuation, with Sequoia, GV and Kleiner Perkins.",
+        "tag": "investor",
+        "by": "TechCrunch via Yahoo",
+        "src": [
+         1
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Private company, no quarterly results",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "Raised a ~$1B Series A at a ~$6B valuation about nine months after launch, with Sequoia, GV and Kleiner Perkins.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Valuation roughly quadrupled from the $1.5B set at the seed round.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Launched on Jan 28, 2026 with a $180M seed from GV, Sequoia and Index.",
+     "src": [
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "no smaller businesses yet",
+   "groups": [
+    {
+     "name": "Research agenda",
+     "feeds": [
+      "Foundational research"
+     ],
+     "how": "Ideas the lab says it is exploring. None earns money yet.",
+     "items": [
+      {
+       "name": "Data efficiency",
+       "what": "Models that learn from far less data; the lab estimates humans are 100,000x to 1,000,000x more sample efficient.",
+       "earn": "Not yet; funded by investors",
+       "mono": "De",
+       "src": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, the whole company",
+   "items": [
+    {
+     "id": "data-efficient-models",
+     "name": "Data-efficient models",
+     "mono": "De",
+     "stage": "pre-revenue",
+     "text": "Train capable models without ingesting half the internet, so they cost less to train and run.",
+     "why": "No product, price or revenue is published; the thesis is unproven.",
+     "charges": "Not published",
+     "storyIds": [
+      "flapping-airplanes-research-bet"
+     ],
+     "src": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "asOf": "From the company's launch post and press coverage of the seed and Series A. No filings exist. Next refresh when a product or pricing appears.",
+  "sources": [
+   {
+    "title": "Yahoo Finance (TechCrunch), Flapping Airplanes and the promise of research-driven AI, Jan 29, 2026",
+    "url": "https://finance.yahoo.com/news/flapping-airplanes-promise-research-driven-152229164.html"
+   },
+   {
+    "title": "Yahoo Finance (TechCrunch), Year-old AI lab Flapping Airplanes raises $1B at a $6B valuation, Oct 2026",
+    "url": "https://finance.yahoo.com/technology/ai/articles/old-ai-lab-flapping-airplanes-205740096.html"
+   },
+   {
+    "title": "Flapping Airplanes on X, launch posts, Jan 28, 2026",
+    "url": "https://x.com/flappyairplanes/status/2016564440892924187"
+   }
+  ]
+ },
+ "form-energy": {
+  "slug": "form-energy",
+  "name": "Form Energy",
+  "mono": "FE",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no list price; implied from one deal",
+  "explainer": "Form Energy builds iron-air batteries that store power for about 100 hours, in a converted steel mill in West Virginia. It sells whole systems to utilities and data center builders, project by project. For a PM, it is a case of a hardware startup moving from pilots to giant, custom, low-volume contracts.",
+  "how": "Builds multi-day batteries in one factory and sells them as contracted projects, priced per kWh of storage.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "project contracts, no revenue published",
+   "note": "Form does not publish prices. The ~$33/kWh is press arithmetic on a reported ~$1B deal, and may differ from real terms."
+  },
+  "rows": [
+   {
+    "id": "iron-air-system",
+    "name": "100-hour iron-air system",
+    "mono": "FE",
+    "price": {
+     "amount": "~$33/kWh",
+     "unit": "implied, Google/Xcel deal"
+    },
+    "text": "Whole battery systems sold to utilities and data center builders, project by project.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-project contract"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     5,
+     6
+    ]
+   },
+   {
+    "id": "long-run-target",
+    "name": "Form's long-run target",
+    "mono": "T",
+    "price": {
+     "amount": "~$20/kWh",
+     "unit": "target cost"
+    },
+    "text": "The cost per kWh Form says it is aiming for at scale.",
+    "details": [
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     5
+    ]
+   },
+   {
+    "id": "lithium-comparison",
+    "name": "Lithium-ion for 100 hours",
+    "mono": "Li",
+    "price": {
+     "amount": "~$100/kWh",
+     "unit": "analyst comparison"
+    },
+    "text": "Analyst comparison point for the same duration of storage.",
+    "details": [
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     5
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "What it costs",
+   "sub": "implied, not a list price",
+   "columns": [
+    "Item",
+    "Unit",
+    "Price"
+   ],
+   "rows": [
+    [
+     "100-hour iron-air system",
+     "Implied capital cost",
+     "~$33/kWh (Google/Xcel, ~$1B for 30 GWh)"
+    ],
+    [
+     "Form's long-run target",
+     "Cost per kWh",
+     "~$20/kWh"
+    ],
+    [
+     "Lithium-ion for 100 hours",
+     "Analyst comparison",
+     "~$100/kWh"
+    ]
+   ],
+   "src": [
+    5,
+    6
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Revenue or ARR. No audited or company figure found.",
+     "src": []
+    },
+    {
+     "value": "~$2.5B",
+     "note": "Post-money after the Aug 2026 Series G ($1.75B pre-money plus $750M).",
+     "tag": "estimate",
+     "by": "Axios, via Latitude Media",
+     "src": [
+      1
+     ]
+    },
+    {
+     "value": "Xcel, Great River, Dominion, Georgia Power, Crusoe",
+     "note": "Named utility and data center customers; counts not published.",
+     "tag": "company",
+     "src": [
+      3,
+      4
+     ]
+    }
+   ],
+   "full": {
+    "sub": "funding and deal size",
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "equity raised",
+      "stats": [
+       {
+        "value": "$750M Series G",
+        "note": "Aug 2026, led by T. Rowe Price.",
+        "tag": "company",
+        "src": [
+         2
+        ]
+       },
+       {
+        "value": "~$1.97B",
+        "note": "Total raised across 7 priced rounds.",
+        "tag": "estimate",
+        "by": "Exa",
+        "src": [
+         2
+        ]
+       },
+       {
+        "value": "$405M Series F",
+        "note": "Oct 2024, led by T. Rowe Price; ~$3B valuation reported.",
+        "tag": "estimate",
+        "by": "StockAnalysis",
+        "src": [
+         1,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Deal size",
+      "sub": "contracted storage",
+      "stats": [
+       {
+        "value": "30 GWh",
+        "note": "Xcel and Google Minnesota system, 300 MW, reported ~$1B.",
+        "tag": "estimate",
+        "by": "The Information, via Teardown",
+        "src": [
+         6
+        ]
+       },
+       {
+        "value": "12 GWh",
+        "note": "Crusoe agreement, deliveries from 2027.",
+        "tag": "company",
+        "src": [
+         4
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed in 2026",
+   "sub": "press reports to Dec 2026",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "Form raised a $750M Series G in Aug 2026, led by T. Rowe Price, taking total funding to ~$1.97B to build out Weirton manufacturing.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Form signed a 300 MW, 30 GWh system with Xcel for a Google data center in Minnesota, reportedly ~$1B, the largest battery by energy announced.",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Form agreed in Mar 2026 to supply 12 GWh to data center developer Crusoe starting 2027, on undisclosed terms.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "The Series G was reportedly priced at $1.75B pre-money, below the ~$3B of the 2024 Series F.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "Sequoia, a new investor in the round, upsized its check to $100M after meeting the CEO.",
+     "src": [
+      8
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "customers, by the line they feed",
+   "groups": [
+    {
+     "name": "Named utility partners",
+     "feeds": [
+      "Utility projects"
+     ],
+     "how": "Utilities and public funders that have deployments with Form.",
+     "items": [
+      {
+       "name": "Xcel Energy",
+       "what": "Utility buying the 30 GWh Minnesota system.",
+       "earn": "Project contract",
+       "mono": "X",
+       "src": [
+        5
+       ]
+      },
+      {
+       "name": "Great River Energy",
+       "what": "Minnesota co-op utility with a Form project.",
+       "earn": "Project contract",
+       "mono": "GR",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Dominion Energy",
+       "what": "Virginia utility named as customer.",
+       "earn": "Project contract",
+       "mono": "D",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Georgia Power",
+       "what": "Georgia utility named as customer.",
+       "earn": "Project contract",
+       "mono": "GP",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Data center buyers",
+     "feeds": [
+      "Data center projects"
+     ],
+     "how": "AI campus developers that want power on tap for days.",
+     "items": [
+      {
+       "name": "Crusoe",
+       "what": "Data center developer buying 12 GWh.",
+       "earn": "Project contract",
+       "mono": "Cr",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "Google",
+       "what": "Data center user behind the Xcel Minnesota system.",
+       "earn": "Pays through the Xcel project",
+       "logo": "si:google",
+       "src": [
+        5,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, none yet reported in revenue",
+   "items": [
+    {
+     "id": "data-center-storage",
+     "name": "Storage for AI data centers",
+     "mono": "DC",
+     "stage": "early contracts",
+     "text": "Selling 100-hour batteries directly to data center builders, not just utilities.",
+     "why": "Deals are signed but deliveries start in 2027 and revenue is not published.",
+     "charges": "Per-project contract",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From press reports and company announcements to Dec 2026. Form publishes no revenue; valuation and deal prices are reported, not filed. Next refresh after the next funding or deployment news.",
+  "sources": [
+   {
+    "title": "Multiples.vc, Form Energy revenue, valuation, funding and investors (2026)",
+    "url": "https://multiples.vc/private-comps/form-energy"
+   },
+   {
+    "title": "StockAnalysis, Form Energy private company valuation (2026)",
+    "url": "https://stockanalysis.com/private/form-energy/"
+   },
+   {
+    "title": "Exa, Form Energy valuation and funding (2026)",
+    "url": "https://exa.ai/exapedia/form-energy-funding"
+   },
+   {
+    "title": "Latitude Media, Form Energy brings in more cash as it prepares for mass battery deployment (Oct 2024)",
+    "url": "https://www.latitudemedia.com/news/form-energy-brings-in-more-cash-as-it-prepares-for-mass-battery-deployment/"
+   },
+   {
+    "title": "Bloomberg, Form Energy sells batteries to Crusoe to power new data centers (Mar 24, 2026)",
+    "url": "https://www.bloomberg.com/news/articles/2026-03-24/form-energy-sells-batteries-to-crusoe-to-power-new-data-centers"
+   },
+   {
+    "title": "Facilities Dive, Facilities betting big on low-cost 100-hour iron-air batteries (Aug 26, 2026)",
+    "url": "https://www.facilitiesdive.com/news/facilities-betting-big-on-low-cost-100-hour-iron-air-batteries/828778/"
+   },
+   {
+    "title": "Teardown, Form Energy company profile (2026)",
+    "url": "https://www.teardown.ai/companies/form-energy"
+   },
+   {
+    "title": "MIT Energy Initiative, Form Energy raises $750 million (2026)",
+    "url": "https://energy.mit.edu/news-events/news/form-energy-raises-750-million"
+   },
+   {
+    "title": "Sequoia (D. Cahn), Investing in Form Energy (2026)",
+    "url": "https://dcahn.substack.com/p/investing-in-form-energy-americas"
+   }
+  ]
+ },
  "gamma": {
   "slug": "gamma",
   "name": "Gamma",
@@ -7116,6 +13560,184 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Gamma pricing page",
     "url": "https://gamma.app/pricing"
+   }
+  ]
+ },
+ "github": {
+  "slug": "github",
+  "name": "GitHub",
+  "logo": "si:github",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "Owned by Microsoft. No separate financials. Updated Dec 2026.",
+  "explainer": "GitHub hosts code for developers and charges teams per seat for collaboration, automation and security tools. Copilot, its AI coding assistant, is the growth engine and adds metered usage on top of seats. A PM should watch how a seat product turns into a partly metered one.",
+  "how": "Free hosting pulls developers in, paid seats monetise teams, and Copilot sells AI on top.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "private, revenue by line not published",
+   "note": "Microsoft does not report GitHub revenue as a separate line."
+  },
+  "rows": [
+   {
+    "id": "plans",
+    "name": "GitHub plans",
+    "logo": "si:github",
+    "price": {
+     "amount": "$0 / $4 / $21",
+     "unit": "per user / month"
+    },
+    "text": "Free, Team and Enterprise plans for hosting code and working in teams.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per seat, by plan"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "copilot",
+    "name": "Copilot",
+    "mono": "Co",
+    "price": {
+     "amount": "$10 / $19 / $39",
+     "unit": "per user / month"
+    },
+    "text": "AI coding assistant sold to individuals and organisations.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per seat, with metered extras"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "security",
+    "name": "Advanced Security",
+    "mono": "AS",
+    "price": {
+     "amount": "Add-on",
+     "unit": "per active committer / month"
+    },
+    "text": "Code scanning and secret protection add-ons for paying teams.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per committer"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Revenue or ARR",
+     "src": []
+    },
+    {
+     "value": "Not published",
+     "note": "Valuation, owned by Microsoft",
+     "src": []
+    },
+    {
+     "value": "Not published",
+     "note": "Paying customers",
+     "src": []
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "No quarterly results published",
+   "items": [
+    {
+     "kind": "price",
+     "text": "Copilot has several paid tiers beside the Free plan, listed on the pricing page.",
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Developer tools",
+     "feeds": [
+      "GitHub plans"
+     ],
+     "how": "Features that make paid seats worth keeping.",
+     "items": [
+      {
+       "name": "Actions",
+       "what": "Automation and CI/CD runs for repositories.",
+       "earn": "Included minutes, then usage",
+       "mono": "Ac",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Codespaces",
+       "what": "Cloud development environments.",
+       "earn": "Usage-based",
+       "mono": "Cs",
+       "src": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Copilot",
+   "items": [
+    {
+     "id": "copilot-agents",
+     "name": "Copilot agents",
+     "mono": "CA",
+     "stage": "early revenue",
+     "text": "AI agents that take coding tasks and open pull requests.",
+     "why": "Revenue is not split out and pricing is still shifting.",
+     "charges": "Seat plus metered usage",
+     "storyIds": [],
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "asOf": "From GitHub's public pricing page. Prices are list prices and may change. GitHub revenue is not reported separately.",
+  "sources": [
+   {
+    "title": "GitHub pricing page",
+    "url": "https://github.com/pricing"
    }
   ]
  },
@@ -7802,6 +14424,282 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Origin Notes, Granola's GTM playbook",
     "url": "https://originnotes.substack.com/p/granola-gtm-playbook"
+   }
+  ]
+ },
+ "greylock": {
+  "slug": "greylock",
+  "name": "Greylock",
+  "mono": "Gl",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no reported revenue split; private firm",
+  "explainer": "Greylock is a Silicon Valley venture firm, founded in 1965. It raises funds from outside investors and backs startups at pre-seed, seed and Series A, mostly in AI, software and consumer. It earns fees for managing each fund and a share of the profits. A PM should care because its partners work like product advisers to founders.",
+  "how": "Raises a fund from limited partners, invests it in about 25 startups, and keeps fees plus a share of the gains.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "no revenue published; lines by charge type",
+   "note": "Greylock publishes no financials. Fee and carry terms are not published, so rows show charges, not shares."
+  },
+  "rows": [
+   {
+    "id": "management-fees",
+    "name": "Management fees",
+    "mono": "Fe",
+    "price": {
+     "amount": "not published",
+     "unit": "fee on committed capital"
+    },
+    "text": "Annual fees paid by the limited partners who back each fund. They cover salaries and running costs.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Annual fee on each fund's committed capital"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "carried-interest",
+    "name": "Carried interest",
+    "mono": "Ci",
+    "price": {
+     "amount": "not published",
+     "unit": "share of fund profits"
+    },
+    "text": "A share of the profit when portfolio companies are sold or go public. The long-run source of returns.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Share of fund profits after returning capital"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "tin-can-greylock-seed"
+    ],
+    "src": [
+     0,
+     1,
+     3
+    ]
+   },
+   {
+    "id": "gp-commitment",
+    "name": "Partner capital",
+    "mono": "GP",
+    "price": {
+     "amount": "not published",
+     "unit": "partner commitment"
+    },
+    "text": "Partners may invest their own money alongside the fund. Greylock does not publish the amounts.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Returns on partners' own capital"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "not published",
+     "note": "Fee and carry income are not disclosed.",
+     "src": []
+    },
+    {
+     "value": "not published",
+     "note": "Greylock is a partnership with no valuation.",
+     "src": []
+    },
+    {
+     "value": "$1.5B",
+     "note": "Greylock 18, its newest fund, closed Jul 2026.",
+     "tag": "company",
+     "by": "Greylock",
+     "src": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed in 2026",
+   "sub": "Fund 18 announced Jul 2026",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "Greylock closed Greylock 18 at $1.5B, 50% above its $1B 2023 fund, and says it could have raised a multiple of that.",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "About 15% of Greylock 18 is planned for later-stage startups, though the firm says it stays an early-stage investor.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "The firm caps each fund at roughly 25 investments, so a bigger fund means bigger checks per company, not more companies.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "bet",
+     "text": "It led Tin Can's $12M seed in Dec 2025, a screen-free landline phone for kids that sells for $100.",
+     "src": [
+      3,
+      5
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "programs and products around the funds",
+   "groups": [
+    {
+     "name": "Funds",
+     "feeds": [
+      "Management fees",
+      "Carried interest"
+     ],
+     "how": "Each fund is a separate pool of limited-partner money, with its own fees and profit share.",
+     "items": [
+      {
+       "name": "Greylock 18",
+       "what": "$1.5B early-stage fund, focused on AI-first companies, announced Jul 2026.",
+       "earn": "Fees and carry",
+       "mono": "G18",
+       "src": [
+        1,
+        4
+       ]
+      },
+      {
+       "name": "Greylock 17",
+       "what": "$1B early-stage fund raised in 2023 for pre-seed, seed and Series A.",
+       "earn": "Fees and carry",
+       "mono": "G17",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Seed extension",
+       "what": "$500M raised in 2021 for seed-stage investing only.",
+       "earn": "Fees and carry",
+       "mono": "Sd",
+       "src": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Founder support",
+     "feeds": [
+      "Carried interest"
+     ],
+     "how": "Programs that win deals early. Not charged to founders.",
+     "items": [
+      {
+       "name": "Greylock Edge",
+       "what": "Program for founders with early revenue and product-market fit, launched 2023.",
+       "earn": "Wins deals, no fee",
+       "mono": "Ed",
+       "src": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside carried interest",
+   "items": [
+    {
+     "id": "tin-can",
+     "name": "Tin Can",
+     "mono": "TC",
+     "stage": "seed",
+     "text": "Greylock led the $12M seed round for a Wi-Fi landline phone for kids, $100 plus an optional $10 monthly plan.",
+     "why": "A hardware and consumer bet, outside Greylock's usual software pattern, with no exit yet.",
+     "charges": "Gains only if Tin Can is sold or lists",
+     "storyIds": [
+      "tin-can-greylock-seed"
+     ],
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "id": "greylock-edge",
+     "name": "Greylock Edge",
+     "mono": "Ed",
+     "stage": "program",
+     "text": "Support program for founders with early revenue, launched with Fund 17.",
+     "why": "It adds no fee line we can see. Its payoff is deal flow.",
+     "charges": "No charge published",
+     "storyIds": [],
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "asOf": "From Greylock announcements and press coverage to Dec 2026. Fee and carry terms are not published. Next refresh after the next fund or large deal.",
+  "sources": [
+   {
+    "title": "TechCrunch, Greylock secures $1B for its 17th fund (Oct 3, 2023)",
+    "url": "https://techcrunch.com/2023/10/03/greylock-1b-venture-capital-founders-program/"
+   },
+   {
+    "title": "TechCrunch, Why Greylock capped its new fund at $1.5B (Jul 15, 2026)",
+    "url": "https://techcrunch.com/2026/07/15/why-greylock-capped-its-new-fund-at-1-5b-when-it-says-it-could-have-raised-more/"
+   },
+   {
+    "title": "Seedlist, Greylock Partners profile",
+    "url": "https://seedlist.com/firms/greylock.html"
+   },
+   {
+    "title": "GeekWire, Tin Can dials up another $12M (Dec 2025)",
+    "url": "https://www.geekwire.com/2025/tin-can-dials-up-another-12m-to-meet-soaring-demand-for-landline-style-phone-for-kids/"
+   },
+   {
+    "title": "Saam Motamedi on X, announcing Greylock 18 (Jul 2026)",
+    "url": "https://x.com/saammotamedi/status/2077060681459995005"
+   },
+   {
+    "title": "Morning Brew, Startup Tin Can is bringing back landlines",
+    "url": "https://www.morningbrew.com/stories/tin-can-bringing-back-landlines-beat-screen-time"
    }
   ]
  },
@@ -8697,6 +15595,382 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "incident-io": {
+  "slug": "incident-io",
+  "name": "incident.io",
+  "mono": "io",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "list prices per user per month, annual billing",
+  "explainer": "incident.io sells software that helps engineering teams handle outages: paging the right person, running the response in Slack or Teams, and updating status pages. It charges per user, with on-call as an add-on. Its AI investigation agent is the new layer. A PM should care because it shows a seat-based tool adding AI.",
+  "how": "Charges per user for incident response, adds on-call as a paid extra, and is layering an AI investigation agent on top.",
+  "mix": {
+   "title": "What it sells",
+   "sub": "products by list price, no revenue split",
+   "note": "Revenue by product is not published. Viewers who join Slack incident channels are free."
+  },
+  "rows": [
+   {
+    "id": "response",
+    "name": "Incident response",
+    "mono": "IR",
+    "price": {
+     "amount": "$15 to $25",
+     "unit": "per user per month, annual; Basic free"
+    },
+    "text": "Run an incident inside Slack or Microsoft Teams, with workflows, roles and AI-drafted post-mortems.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per user: Team $15, Pro $25; Enterprise custom"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "on-call",
+    "name": "On-call",
+    "mono": "OC",
+    "price": {
+     "amount": "$10 to $20",
+     "unit": "per user per month, annual"
+    },
+    "text": "Schedules and alert routing, so the right engineer is paged. Sold as an add-on to response.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Add-on: $10 on Team, $20 on Pro; $20 standalone"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "status-pages",
+    "name": "Status pages",
+    "mono": "SP",
+    "price": {
+     "amount": "Included",
+     "unit": "in paid plans"
+    },
+    "text": "Public and internal pages that tell customers what is down. Bundled in paid plans.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Bundled; one public page on Basic"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1
+    ]
+   },
+   {
+    "id": "investigations",
+    "name": "Investigations (AI SRE)",
+    "mono": "AI",
+    "price": {
+     "amount": "Not published",
+     "unit": "Pro add-on"
+    },
+    "text": "An agent that starts root cause analysis the moment an incident is declared.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Add-on, price not published"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     7,
+     9
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "Plans",
+   "sub": "per user per month, annual billing",
+   "columns": [
+    "Plan",
+    "Response",
+    "On-call add-on"
+   ],
+   "rows": [
+    [
+     "Basic",
+     "Free",
+     "Single-team on-call included"
+    ],
+    [
+     "Team",
+     "$15 ($19 monthly)",
+     "+$10"
+    ],
+    [
+     "Pro",
+     "$25",
+     "+$20"
+    ],
+    [
+     "Enterprise",
+     "Custom",
+     "Custom"
+    ]
+   ],
+   "note": "Investigations is a Pro add-on with no published price.",
+   "src": [
+    0,
+    1,
+    9
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Revenue or ARR. A billing vendor case study mentions a path to $100M ARR.",
+     "src": [
+      5
+     ]
+    },
+    {
+     "value": "~$400M",
+     "note": "Reported valuation at the Apr 2025 Series B.",
+     "tag": "estimate",
+     "by": "Maginative",
+     "src": [
+      2
+     ]
+    },
+    {
+     "value": "600+ orgs",
+     "note": "Customers as of Apr 2025, per Insight Partners.",
+     "tag": "investor",
+     "by": "Insight Partners",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "full": {
+    "sub": "funding and customers",
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "disclosed rounds",
+      "stats": [
+       {
+        "value": "$62M Series B",
+        "note": "Led by Insight Partners, with Index Ventures and Point Nine.",
+        "tag": "company",
+        "by": "incident.io",
+        "src": [
+         3
+        ]
+       },
+       {
+        "value": "~$96M total",
+        "note": "Total raised to date.",
+        "tag": "company",
+        "by": "incident.io",
+        "src": [
+         3
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Latest moves, to mid-Nov 2026",
+   "items": [
+    {
+     "kind": "new",
+     "text": "Investigations, the AI root cause agent, became generally available on Aug 5, built on a platform called Nexus.",
+     "src": [
+      7
+     ]
+    },
+    {
+     "kind": "bet",
+     "text": "The chat agent and Investigations are being merged into one agent identity, per the Nov 17 changelog.",
+     "src": [
+      8
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "In July the AI SRE product was renamed Investigations; the company now also pitches incident coverage of CI pipelines.",
+     "src": [
+      8
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "AI investigations are a Pro add-on with no published price. Team is $15 a user and Pro $25, annual.",
+     "src": [
+      1,
+      9
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "products inside the lines above",
+   "groups": [
+    {
+     "name": "Inside response",
+     "feeds": [
+      "Incident response"
+     ],
+     "how": "Features that make the per-user seat worth paying for.",
+     "items": [
+      {
+       "name": "Slack and Teams app",
+       "what": "Declare and run incidents from chat.",
+       "earn": "Per-user seat",
+       "mono": "Sl",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "AI post-mortems",
+       "what": "Drafts the write-up after an incident, on Pro.",
+       "earn": "Included in Pro",
+       "mono": "PM",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "AI layer",
+     "feeds": [
+      "Investigations (AI SRE)"
+     ],
+     "how": "Agent products built on the Nexus platform.",
+     "items": [
+      {
+       "name": "Nexus",
+       "what": "The model of a customer's systems and teams that its agents reason over.",
+       "earn": "Not sold alone",
+       "mono": "Nx",
+       "src": [
+        7
+       ]
+      },
+      {
+       "name": "Agent",
+       "what": "Chat and proactive agent across Slack, Teams, web and mobile.",
+       "earn": "Higher tiers",
+       "mono": "Ag",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside the AI layer",
+   "items": [
+    {
+     "id": "investigations",
+     "name": "Investigations",
+     "mono": "AI",
+     "stage": "early revenue",
+     "text": "Agentic root cause analysis that fires when an incident is declared.",
+     "why": "Sold as an unpriced add-on, so its share of revenue is unknown.",
+     "charges": "Pro add-on, price not published",
+     "storyIds": [],
+     "src": [
+      7,
+      9
+     ]
+    },
+    {
+     "id": "agent",
+     "name": "incident.io agent",
+     "mono": "Ag",
+     "stage": "early",
+     "text": "One agent that answers questions and acts across the platform, on demand or in the background.",
+     "why": "Being merged with Investigations, with no separate pricing shown.",
+     "charges": "Higher tiers, price not published",
+     "storyIds": [],
+     "src": [
+      8
+     ]
+    }
+   ]
+  },
+  "asOf": "From incident.io pricing as reported by third parties, funding news and product coverage to Nov 2026. Revenue is not published. Next refresh on new pricing or funding.",
+  "sources": [
+   {
+    "title": "incident.io blog, pricing breakdown (2026)",
+    "url": "https://incident.io/blog/incident-io-pricing-breakdown"
+   },
+   {
+    "title": "Dupple, incident.io pricing 2026",
+    "url": "https://dupple.com/learn/incident-io-pricing"
+   },
+   {
+    "title": "Maginative, Incident.io raises $62M (Apr 2025)",
+    "url": "https://www.maginative.com/article/incident-io-raises-62m-to-build-ai-agents-that-keep-systems-running/"
+   },
+   {
+    "title": "incident.io blog, raises $62M (Apr 2025)",
+    "url": "https://incident.io/blog/incident.io-raises-62m"
+   },
+   {
+    "title": "Insight Partners, how incident.io is building resilient engineering",
+    "url": "https://www.insightpartners.com/ideas/incidentio-leadership-story/"
+   },
+   {
+    "title": "Sequence, why incident.io migrated from Stripe Billing",
+    "url": "https://www.sequencehq.com/customers/why-incident.io-migrated-from-stripe-billing-to-sequence"
+   },
+   {
+    "title": "incident.io blog, introducing AI SRE (2025)",
+    "url": "https://incident.io/blog/introducing-ai-sre"
+   },
+   {
+    "title": "AI SRE Weekly, Edition 1 (2026)",
+    "url": "https://aisreweekly.substack.com/p/ai-sre-weekly-edition-1"
+   },
+   {
+    "title": "AI SRE Weekly, Nov 19, 2026",
+    "url": "https://aisreweekly.substack.com/p/ai-sre-weekly-nov-19-2026-the-pager"
+   },
+   {
+    "title": "Naveed Kumbhar, AI SRE agents guide (Oct 29, 2026)",
+    "url": "https://blog.naveedkumbhar.com/ai-sre-agent-incident-response-guide/"
+   }
+  ]
+ },
  "instacart": {
   "slug": "instacart",
   "name": "Instacart (Maplebear Inc.)",
@@ -8961,6 +16235,864 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Morningstar/PR Newswire, Instacart Q3 2026 results (Oct 29, 2026)",
     "url": "https://www.morningstar.com/news/pr-newswire/20261029sf83874/instacart-announces-third-quarter-2026-financial-results"
+   }
+  ]
+ },
+ "intel": {
+  "slug": "intel",
+  "name": "Intel",
+  "logo": "si:intel",
+  "mono": "In",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 26, reported Oct 29",
+  "explainer": "Intel designs processors for PCs and data centers, and makes most of them in its own factories. It is now trying to sell that manufacturing to other chip designers too. Nearly all foundry revenue is still Intel selling to itself. For a PM, it is a case of a product team and a factory sharing one P&L.",
+  "how": "Sells PC and server chips built in its own fabs, and is trying to turn those fabs into a contract manufacturer for others.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 revenue, external basis",
+   "note": "Intel Foundry reported $17.8B, but ~$17.5B was sold to Intel's own product groups and is eliminated. Only external foundry revenue is shown here."
+  },
+  "rows": [
+   {
+    "id": "ccpg",
+    "name": "Client Computing and Physical AI (CCPG)",
+    "mono": "CC",
+    "share": 61,
+    "text": "Core and Core Ultra processors for laptops and desktops, plus chips for robots and edge devices. Biggest line.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-chip price to PC makers"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "$8.1B, down 5% on lower client volume",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "intel-panther-lake-powervia"
+    ],
+    "src": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "dcai",
+    "name": "Data Center and AI (DCAI)",
+    "mono": "DC",
+    "share": 32,
+    "text": "Xeon server chips, networking and custom silicon for cloud and enterprise customers.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-chip price, hyperscale volume deals"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "$7.3B, up 78%, on premium mix and price rises",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "foundry",
+    "name": "Intel Foundry (external)",
+    "mono": "IF",
+    "share": 1,
+    "text": "Chip manufacturing and packaging. Almost all of it supplies Intel's own products. Outside customers are small so far.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Wafer and packaging fees"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "External revenue $411M, up $118M on Q2, from a one-off customer program",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "intel-node-schedule"
+    ],
+    "src": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "all-other",
+    "name": "All other",
+    "mono": "+",
+    "share": 7,
+    "text": "Mobileye driver-assist chips, IMS mask tools and start-ups. Altera was sold down in Sep 2025.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-chip price, tool sales"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "$0.7B, down 30% after Altera left the books",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     2,
+     5
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 26, reported Oct 29",
+   "items": [
+    {
+     "kind": "up",
+     "text": "DCAI revenue rose 78% to $7.3B on premium mix and price rises.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "CCPG revenue fell 5% to $8.1B on lower client volume.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "External foundry revenue was $411M, up $118M on Q2, from a one-off customer program.",
+     "src": [
+      3
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "All other fell 30% to $0.7B after Altera left the books.",
+     "src": [
+      2,
+      5
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "diagram": {
+    "title": "What feeds what at Intel",
+    "label": "Intel Foundry makes the chips Intel sells through CCPG and DCAI. Intersegment sales were ~$17.7B in FY2025, against ~$0.3B of external foundry revenue.",
+    "caption": "Foundry books most of its revenue by selling wafers and packaging to Intel's own product groups. Those sales cancel out in the consolidated total.",
+    "nodes": [
+     {
+      "id": "foundry",
+      "label": "Intel Foundry",
+      "sub": "$17.8B, ~$17.5B internal",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "ccpg",
+      "label": "CCPG",
+      "sub": "~61% of revenue",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "dcai",
+      "label": "DCAI",
+      "sub": "~32% of revenue",
+      "col": 1,
+      "style": "line"
+     }
+    ],
+    "edges": [
+     {
+      "from": "foundry",
+      "to": "ccpg",
+      "label": "wafers, packaging"
+     },
+     {
+      "from": "foundry",
+      "to": "dcai",
+      "label": "wafers, packaging"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "Client chips",
+     "feeds": [
+      "CCPG"
+     ],
+     "how": "Processors sold to PC makers, who build them into laptops and desktops.",
+     "items": [
+      {
+       "name": "Core Ultra",
+       "what": "Laptop and desktop processors, including the Panther Lake generation (Core Ultra Series 3).",
+       "earn": "Per-chip price",
+       "mono": "CU",
+       "src": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Server chips",
+     "feeds": [
+      "Data Center and AI (DCAI)"
+     ],
+     "how": "Chips for cloud and enterprise servers, plus networking and custom silicon.",
+     "items": [
+      {
+       "name": "Xeon",
+       "what": "Server CPUs for cloud, enterprise and AI hosts.",
+       "earn": "Per-chip price",
+       "mono": "Xe",
+       "src": [
+        2,
+        3
+       ]
+      },
+      {
+       "name": "Custom silicon (ASICs)",
+       "what": "Purpose-built chips designed for large customers.",
+       "earn": "Per-chip price",
+       "mono": "AS",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "Networking",
+       "what": "Network and edge silicon folded into DCAI in 2025.",
+       "earn": "Per-chip price",
+       "mono": "Nw",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Outside the main segments",
+     "feeds": [
+      "All other"
+     ],
+     "how": "Businesses Intel owns, or part-owns, that report outside the main segments.",
+     "items": [
+      {
+       "name": "Mobileye",
+       "what": "Driver-assistance chips and software for carmakers.",
+       "earn": "Per-chip price",
+       "mono": "Mb",
+       "src": [
+        5
+       ]
+      },
+      {
+       "name": "IMS Nanofabrication",
+       "what": "Mask-writing tools for advanced lithography.",
+       "earn": "Equipment sales",
+       "mono": "IM",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Altera",
+       "what": "Programmable chips (FPGAs). Intel sold 51% in Sep 2025 and no longer consolidates it.",
+       "earn": "Minority stake",
+       "mono": "Al",
+       "src": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Intel Foundry and CCPG",
+   "items": [
+    {
+     "id": "external-foundry",
+     "name": "Intel 14A foundry",
+     "mono": "14A",
+     "stage": "risk production 2026",
+     "text": "Intel's next process node, offered to outside chip designers as well as Intel's own products.",
+     "why": "External foundry revenue is ~$0.3B a year against a segment that loses ~$1.9B a quarter.",
+     "charges": "Wafer and packaging fees",
+     "storyIds": [
+      "intel-node-schedule"
+     ],
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "physical-ai",
+     "name": "Physical AI",
+     "mono": "PAI",
+     "stage": "early",
+     "text": "Chips and software for robots and factory equipment, now named in the CCPG segment.",
+     "why": "No revenue is split out and it sits inside a client chip segment.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "asOf": "From Intel's FY2025 10-K and Q3 2026 results. Shares are approx., use external revenue, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Intel Form 10-K for FY2025, SEC",
+    "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"
+   },
+   {
+    "title": "Intel Reports Fourth-Quarter and Full-Year 2025 Financial Results, Intel investor relations (Jan 2026)",
+    "url": "https://www.intc.com/news-events/press-releases/detail/1759/intel-reports-fourth-quarter-and-full-year-2025-financial"
+   },
+   {
+    "title": "Intel Reports Third-Quarter 2026 Financial Results, Intel investor relations (Oct 29, 2026)",
+    "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results"
+   },
+   {
+    "title": "Intel Q3 2026 earnings call transcript, Yahoo Finance (Oct 29, 2026)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/intel-intc-q3-2026-earnings-142918068.html"
+   },
+   {
+    "title": "Intel Form 10-Q for Q3 2026, SEC (Oct 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000050863/000005086326000191/intc-20260926.htm"
+   },
+   {
+    "title": "Intel Form 10-Q for Q1 2026, SEC (Apr 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000050863/000005086326000079/intc-20260328.htm"
+   }
+  ]
+ },
+ "intercom": {
+  "slug": "intercom",
+  "name": "Amazon",
+  "logo": "si:amazon",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Amazon runs an online store, and charges independent sellers to sell, store and ship through it. It also rents computing power to other companies through AWS: about 18% of sales, but most of the operating income. Prime, ads and devices like Echo and Kindle tie the rest together. For a PM, it is the clearest case of one business feeding another.",
+  "how": "Sells things, takes a cut when others sell things, and rents out computing. Ads and Prime sit on top of all three.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 net sales, $716.9B",
+   "note": "Devices, Prime Video, Twitch and Audible have no reported line. Device sales sit inside Online stores."
+  },
+  "rows": [
+   {
+    "id": "online-stores",
+    "name": "Online stores",
+    "logo": "si:amazon",
+    "share": 38,
+    "text": "Amazon’s own inventory, devices included, sold to shoppers. Biggest line, thinnest margin.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Retail margin"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "seller-services",
+    "name": "Seller services",
+    "mono": "Ss",
+    "share": 24,
+    "text": "Commissions, storage and shipping paid by independent sellers.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Take rate, fulfilment fees"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "aws",
+    "name": "AWS",
+    "logo": "si:amazonwebservices",
+    "share": 18,
+    "text": "Cloud and AI computing for companies. The biggest source of operating income.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Usage-based, commit discounts"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "~23% of sales, from ~18%. Grew 39%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     3
+    ]
+   },
+   {
+    "id": "advertising",
+    "name": "Advertising",
+    "mono": "Ad",
+    "share": 10,
+    "text": "Sponsored listings, plus ads on Prime Video, Twitch and Fire TV.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ads, bought by brands and sellers"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Grew 12% ex-FX",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "subscriptions",
+    "name": "Subscriptions",
+    "mono": "Pr",
+    "share": 7,
+    "text": "Prime, Audible, Music, Kindle Unlimited and others.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "physical-stores",
+    "name": "Physical stores",
+    "mono": "WF",
+    "share": 3,
+    "text": "Whole Foods Market and other physical stores.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Retail margin"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "other",
+    "name": "Other",
+    "mono": "+",
+    "share": 1,
+    "text": "Co-branded credit cards, health care, licensing and shipping services. Most early bets sit here.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Mixed"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Oct 29",
+   "items": [
+    {
+     "kind": "up",
+     "text": "AWS is now ~23% of sales, from ~18% a year ago. It grew 39% to $46.0B, its fastest in nearly five years, on AI demand.",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Net sales rose 12% to $201.9B, and operating margin hit 13.9%, Amazon’s highest ever.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "AWS operating income rose to $17.8B from $11.4B a year ago.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Alexa+ is free with Prime in the US, or $19.99 a month for everyone else, since Feb 2026.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Retail growth looked softer because Prime Day moved into Q2 for most large countries, from Q3 in 2025.",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "diagram": {
+    "title": "What feeds what at Amazon",
+    "label": "Devices, sold near cost, feed Online stores, Prime in Subscriptions, and Advertising. Prime also feeds Advertising through Prime Video ads.",
+    "caption": "Devices are mostly sold near cost to pull people into Prime, shopping and ads. Prime Video then carries ads by default.",
+    "nodes": [
+     {
+      "id": "devices",
+      "label": "Devices",
+      "sub": "sold near cost",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "stores",
+      "label": "Online stores",
+      "sub": "~38% of sales",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "prime",
+      "label": "Prime",
+      "sub": "in Subscriptions, ~7%",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "ads",
+      "label": "Advertising",
+      "sub": "~10% of sales",
+      "col": 1,
+      "style": "line"
+     }
+    ],
+    "edges": [
+     {
+      "from": "devices",
+      "to": "stores"
+     },
+     {
+      "from": "devices",
+      "to": "prime"
+     },
+     {
+      "from": "devices",
+      "to": "ads"
+     },
+     {
+      "from": "prime",
+      "to": "ads",
+      "label": "Prime Video ads",
+      "faint": true
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "Devices",
+     "feeds": [
+      "Prime",
+      "shopping",
+      "ads"
+     ],
+     "how": "Mostly sold near cost to pull people into Prime, shopping and ads.",
+     "items": [
+      {
+       "name": "Echo",
+       "what": "Smart speakers and displays for homes.",
+       "earn": "Near cost, drives Alexa+",
+       "mono": "E",
+       "src": []
+      },
+      {
+       "name": "Kindle",
+       "what": "E-readers for book buyers.",
+       "earn": "Hardware and ebooks",
+       "mono": "K",
+       "src": []
+      },
+      {
+       "name": "Fire TV",
+       "what": "Streaming sticks and TVs.",
+       "earn": "Ads and Prime Video",
+       "mono": "TV",
+       "src": []
+      },
+      {
+       "name": "Ring",
+       "what": "Video doorbells and security cameras.",
+       "earn": "Hardware and subscription",
+       "logo": "si:ring",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Prime perks",
+     "feeds": [
+      "Subscriptions"
+     ],
+     "how": "Reasons to keep paying for Prime. Paid by the Prime fee, add-ons and ads.",
+     "items": [
+      {
+       "name": "Prime Video",
+       "what": "Films, series and live sport.",
+       "earn": "Prime, ads and add-ons",
+       "mono": "PV",
+       "src": []
+      },
+      {
+       "name": "Amazon Music",
+       "what": "Music streaming, basic tier in Prime.",
+       "earn": "Prime and subscription",
+       "mono": "M",
+       "src": []
+      },
+      {
+       "name": "Audible",
+       "what": "Audiobooks and podcasts.",
+       "earn": "Subscription",
+       "logo": "si:audible",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Places to show ads",
+     "feeds": [
+      "Advertising"
+     ],
+     "how": "Screens and feeds that carry ads.",
+     "items": [
+      {
+       "name": "Twitch",
+       "what": "Live streaming, mostly gaming.",
+       "earn": "Ads and channel subscriptions",
+       "logo": "si:twitch",
+       "src": []
+      },
+      {
+       "name": "Alexa for Shopping",
+       "what": "AI shopping assistant in the search bar, replacing Rufus.",
+       "earn": "Helps ads and sales",
+       "logo": "si:amazonalexa",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Seller and business tools",
+     "feeds": [
+      "Seller services",
+      "Online stores"
+     ],
+     "how": "Services that make the marketplace bigger or stickier. Paid by fees.",
+     "items": [
+      {
+       "name": "Fulfillment by Amazon",
+       "what": "Storage, packing and shipping for independent sellers.",
+       "earn": "Fulfilment fees",
+       "mono": "FBA",
+       "src": []
+      },
+      {
+       "name": "Buy with Prime",
+       "what": "Prime checkout and delivery on brands’ own websites.",
+       "earn": "Fees",
+       "mono": "BP",
+       "src": []
+      },
+      {
+       "name": "Amazon Pay",
+       "what": "Amazon checkout on other merchants’ sites.",
+       "earn": "Payment fees",
+       "logo": "si:amazonpay",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Inside AWS",
+     "feeds": [
+      "AWS"
+     ],
+     "how": "Named products inside the AWS line. AWS does not split their revenue.",
+     "items": [
+      {
+       "name": "Bedrock",
+       "what": "Models from several AI labs through one API.",
+       "earn": "Usage-based",
+       "mono": "Br",
+       "src": []
+      },
+      {
+       "name": "Trainium",
+       "what": "Amazon’s own AI chips, rented out through AWS. We count it as a bet.",
+       "earn": "Usage-based",
+       "mono": "Tr",
+       "src": []
+      },
+      {
+       "name": "Lambda",
+       "what": "Run code without managing servers.",
+       "earn": "Usage-based",
+       "logo": "si:awslambda",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Other and AWS",
+   "items": [
+    {
+     "id": "alexa-plus",
+     "name": "Alexa+",
+     "logo": "si:amazonalexa",
+     "stage": "bundled",
+     "text": "The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.",
+     "why": "Its job is to make the device business pay, which is not yet shown.",
+     "charges": "Bundled in Prime, or $19.99 a month",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    },
+    {
+     "id": "trainium",
+     "name": "Trainium",
+     "mono": "Tr",
+     "stage": "early revenue",
+     "text": "Amazon’s own AI chips, sold as AWS capacity and now aimed at wider sale.",
+     "why": "Revenue is not split out, and the pitch rests on cost per token.",
+     "charges": "Usage-based",
+     "storyIds": [],
+     "src": []
+    },
+    {
+     "id": "leo",
+     "name": "Amazon Leo",
+     "mono": "Leo",
+     "stage": "pre-revenue",
+     "text": "Satellite internet for homes, businesses and governments, formerly Project Kuiper.",
+     "why": "The network is still being launched and revenue is not reported.",
+     "charges": "Subscription, planned",
+     "storyIds": [],
+     "src": []
+    }
+   ]
+  },
+  "asOf": "From Amazon’s FY2025 annual report and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Amazon 2025 Annual Report (10-K)",
+    "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf"
+   },
+   {
+    "title": "About Amazon, Q3 2026 earnings report (Oct 29, 2026)",
+    "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+   },
+   {
+    "title": "Amazon investor relations, Q3 2026 results release (Oct 2026)",
+    "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+   },
+   {
+    "title": "sec-api.io, Amazon Q3 2026 earnings filing analysis",
+    "url": "https://sec-api.io/insights/amazon-amzn-q3-2026-earnings-sec-filing-analysis"
+   },
+   {
+    "title": "9to5Toys, Alexa+ for everyone in the US (Feb 4, 2026)",
+    "url": "https://9to5toys.com/2026/02/04/amazon-announces-alexa-access-everyone-us-free/"
    }
   ]
  },
@@ -10276,6 +18408,337 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "We Inc, Lovable pricing in 2026",
     "url": "https://we.inc/pricing-guides/lovable-pricing"
+   }
+  ]
+ },
+ "lyft": {
+  "slug": "lyft",
+  "name": "Lyft",
+  "logo": "si:lyft",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 30, reported Nov 2026",
+  "explainer": "Lyft runs a ridesharing marketplace in North America and, since buying Freenow, in Europe. It takes a cut of each ride from drivers. Bikes, scooters, car rental, ads and a rider membership sit around it. For a PM, it is a clear case of a thin-margin marketplace trying to add autonomous cars as a partner, not a rival.",
+  "how": "Matches riders with drivers and keeps a share of each fare, then adds memberships, rentals, bikes and ads on top.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 revenue",
+   "note": "Lyft reports one segment. Rideshare is \"approximately 85% or more\" of revenue, so the Other share is a remainder. Revenue is net of driver incentives."
+  },
+  "rows": [
+   {
+    "id": "rideshare",
+    "name": "Rideshare marketplace",
+    "mono": "Rd",
+    "share": 85,
+    "text": "Rides in cars, taxis, private hire and chauffeurs, in North America and Europe. Lyft keeps fees and commissions.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Service fee and commission on each ride"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Rides up 10% to 273.5M. Gross Bookings up 17%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "lyft-gated-pickup"
+    ],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "rental",
+    "name": "Rental revenue",
+    "mono": "Fx",
+    "share": 7,
+    "text": "Flexdrive car rentals to drivers, plus shared bikes and scooters rented by the ride.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Rental fees, per-ride fees"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "other",
+    "name": "Other",
+    "mono": "+",
+    "share": 8,
+    "text": "Memberships, ads, licensing and data deals, bike hardware and software sales. Not split out.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Subscriptions, ad fees, licences, hardware sales"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     4
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Nov 2026",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Gross Bookings rose 17% to $5.6B, with Rides up 10% to 273.5M and Active Riders up 10% to 31.6M.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Revenue rose only 8% to $1.8B, because $69.1M of legal, tax and regulatory reserves was booked against it; without it, $1.9B.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Adjusted EBITDA rose 47% to $203.9M, a 3.6% margin on Gross Bookings, from 2.9%.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Net result swung to a $9.7M loss from income a year ago, after $117.9M of reserve and settlement charges.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Waymo cars joined the Lyft app in Nashville in September, and a permanent AV depot opened in October.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Lyft Go, a US membership, was announced with up to 8% back in Lyft Credits on every ride.",
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Rideshare reach",
+     "feeds": [
+      "Rideshare marketplace"
+     ],
+     "how": "Markets and ride types that widen the marketplace. Paid by commission.",
+     "items": [
+      {
+       "name": "Freenow by Lyft",
+       "what": "European taxi and multimobility app, bought in 2025 for ~$197M.",
+       "earn": "Commission on taxi and ride bookings",
+       "mono": "Fn",
+       "src": [
+        5
+       ]
+      },
+      {
+       "name": "Alcove and TBR Global",
+       "what": "Premium chauffeur brand for corporate travel programs, launching early 2027.",
+       "earn": "Chauffeur fares",
+       "mono": "Al",
+       "src": [
+        1,
+        2
+       ]
+      },
+      {
+       "name": "Lyft Urban Solutions",
+       "what": "Runs bike and scooter systems and city mobility programs.",
+       "earn": "Contract fees",
+       "mono": "LU",
+       "src": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Membership",
+     "feeds": [
+      "Other"
+     ],
+     "how": "Paid plans that bring riders back more often.",
+     "items": [
+      {
+       "name": "Lyft Pink",
+       "what": "Rider membership with priority pickup and member pricing.",
+       "earn": "$9.99 a month or $99 a year",
+       "mono": "Pk",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "Lyft Pink All Access",
+       "what": "Adds Black-tier savings and more bike and scooter use.",
+       "earn": "$199 a year",
+       "mono": "AA",
+       "src": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Fleet and light vehicles",
+     "feeds": [
+      "Rental revenue"
+     ],
+     "how": "Vehicles Lyft owns or operates.",
+     "items": [
+      {
+       "name": "Flexdrive",
+       "what": "Car rentals for drivers, now positioned as fleet operations for autonomous cars.",
+       "earn": "Rental fees",
+       "mono": "Fx",
+       "src": [
+        0,
+        2
+       ]
+      },
+      {
+       "name": "Bikes and scooters",
+       "what": "Shared bikes and scooters for short trips.",
+       "earn": "Per-ride fees",
+       "mono": "Bk",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ads",
+     "feeds": [
+      "Other"
+     ],
+     "how": "Places in the app and cars that carry ads.",
+     "items": [
+      {
+       "name": "Lyft Media",
+       "what": "In-car tablets and sponsored listings in the app.",
+       "earn": "Ad fees",
+       "mono": "Md",
+       "src": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Rideshare and Other",
+   "items": [
+    {
+     "id": "av-hybrid",
+     "name": "Autonomous partnerships",
+     "mono": "AV",
+     "stage": "early revenue",
+     "text": "Waymo in Nashville, Baidu in London planned for 2027, plus May Mobility and Tensor. Lyft runs the fleet depot.",
+     "why": "Revenue from AV rides is not reported and the model is unproven.",
+     "charges": "Ride fares, fleet fees",
+     "storyIds": [],
+     "src": [
+      2
+     ]
+    },
+    {
+     "id": "alcove",
+     "name": "Alcove",
+     "mono": "Al",
+     "stage": "pre-revenue",
+     "text": "Global premium chauffeur brand for corporate travel, launching early 2027.",
+     "why": "It launches in 2027 and no revenue is reported.",
+     "charges": "Chauffeur fares",
+     "storyIds": [],
+     "src": [
+      1
+     ]
+    },
+    {
+     "id": "lyft-go",
+     "name": "Lyft Go",
+     "mono": "Go",
+     "stage": "announced",
+     "text": "US rider membership with up to 8% back in Lyft Credits on every ride.",
+     "why": "Just announced, and its effect on rides or margin is unknown.",
+     "charges": "Membership, details not stated",
+     "storyIds": [],
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "asOf": "From Lyft's FY2025 10-K and Q3 2026 results. Shares are approx. and rounded. Rideshare is \"approximately 85% or more\" of revenue per the filing, so Other is a remainder. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Lyft Form 10-K for FY2025 (SEC, Feb 11, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/lyft-20251231.htm"
+   },
+   {
+    "title": "Lyft Q3 2026 results press release, Form 8-K (SEC, Nov 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001759509/000162828026071043/lyft-20260930xpressrelease.htm"
+   },
+   {
+    "title": "Lyft Q3 2026 prepared remarks (Lyft, Nov 2026)",
+    "url": "https://www.lyft.com/blog/posts/lyft-q3-2026-earnings-prepared-remarks"
+   },
+   {
+    "title": "Lyft Q4 and full-year 2025 results, Form 8-K (SEC, Feb 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006817/lyft-2025x12x31pressreleas.htm"
+   },
+   {
+    "title": "Lilach Bullock, Lyft Pink price and perks (Oct 2026)",
+    "url": "https://www.lilachbullock.com/lyft-pink/"
+   },
+   {
+    "title": "Engadget, Lyft completes its $197 million acquisition of Freenow (2025)",
+    "url": "https://www.engadget.com/transportation/lyft-completes-its-197-million-acquisition-of-europes-freenow-152420370.html"
+   },
+   {
+    "title": "Lyft Form 10-Q for Q2 2026 (SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001759509/000162828026054499/lyft-20260630.htm"
+   },
+   {
+    "title": "Lyft Q2 2026 results press release, Form 8-K (SEC, Aug 6, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001759509/000162828026054305/lyft-20260630xpressrelease.htm"
    }
   ]
  },
@@ -14022,6 +22485,777 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "palantir": {
+  "slug": "palantir",
+  "name": "Palantir",
+  "mono": "Pl",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Palantir sells data-integration and AI software to governments and large companies, and puts engineers beside the customer to build the first use cases. Government was ~54% of 2025 revenue, but US commercial passed US government in Q3 2026. For a PM, it shows how hands-on, per-deal selling can scale to very high margins.",
+  "how": "Sells a few software platforms on negotiated contracts to government and commercial customers, and lands each account with hands-on engineering help.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 revenue, $4.48B",
+   "note": "Palantir reports two segments, not products. Gotham, Foundry, Apollo and AIP revenue is not split out."
+  },
+  "rows": [
+   {
+    "id": "government",
+    "name": "Government",
+    "mono": "Gv",
+    "share": 54,
+    "text": "Defense, intelligence and civilian agencies in the US and allied countries.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Negotiated contracts, often multi-year"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "~50% of revenue, from 54% in FY2025. Grew 81%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     3
+    ]
+   },
+   {
+    "id": "commercial",
+    "name": "Commercial",
+    "mono": "Cm",
+    "share": 46,
+    "text": "Non-government firms in energy, health care, finance, manufacturing and more. Fastest-growing line.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Negotiated platform fee, no list price"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "~50% of revenue, from 46% in FY2025. Grew 113%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "palantirization-fde"
+    ],
+    "src": [
+     0,
+     1,
+     3,
+     8
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "$4.48B",
+     "note": "FY2025 revenue, up 56%. Q3 2026 alone was $2.313B.",
+     "tag": "filing",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "value": "686",
+     "note": "US commercial customers at Q3 2026, up 29% year over year.",
+     "tag": "company",
+     "by": "Palantir",
+     "src": [
+      4
+     ]
+    },
+    {
+     "value": "$146M",
+     "note": "Average trailing-12-month revenue per top-20 customer, up 76%.",
+     "tag": "company",
+     "by": "Palantir",
+     "src": [
+      4
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Nov 2",
+   "items": [
+    {
+     "kind": "up",
+     "text": "Revenue grew 96% to $2.313B, the first quarter above $2B, as AI demand lifted US sales 119%.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "US commercial revenue rose 148% to $984M and passed US government ($953M, up 96%) for the first time.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Government revenue grew 81% (+$513M) and commercial grew 113% (+$619M), so the two are now about equal.",
+     "src": [
+      3
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Full-year 2026 revenue guidance rose to $8.530B–$8.534B, from $7.182B–$7.198B given in February.",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "International government revenue grew 31% to $192M, far slower than the US.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Total contract value closed rose only 6% to $2.918B, and US commercial remaining deal value rose 4% on the quarter.",
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "products and services, by the line they feed",
+   "groups": [
+    {
+     "name": "Platforms",
+     "feeds": [
+      "Government",
+      "Commercial"
+     ],
+     "how": "Four software platforms sold to both segments. Revenue is not split by platform.",
+     "items": [
+      {
+       "name": "Gotham",
+       "what": "Data analysis for defense and intelligence work.",
+       "earn": "Negotiated contracts",
+       "mono": "Go",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Foundry",
+       "what": "Central operating system that joins a customer's data and workflows.",
+       "earn": "Platform fee",
+       "mono": "Fo",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Apollo",
+       "what": "Delivers software updates to any environment, including classified ones.",
+       "earn": "Part of platform contract",
+       "mono": "Ap",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "AIP",
+       "what": "Puts AI models to work on a customer's own data and operations.",
+       "earn": "Platform fee",
+       "mono": "AI",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Hands-on engineering",
+     "feeds": [
+      "Commercial"
+     ],
+     "how": "Engineers and short workshops that land the first use case. Usually bundled into the contract.",
+     "items": [
+      {
+       "name": "Forward-deployed engineers",
+       "what": "Palantir staff who build with the customer on site.",
+       "earn": "Bundled in the contract",
+       "mono": "FDE",
+       "src": [
+        7
+       ]
+      },
+      {
+       "name": "AIP bootcamps",
+       "what": "Short hands-on sessions that turn a prospect into a first deal.",
+       "earn": "Free or paid pilot, then contract",
+       "mono": "Bc",
+       "src": [
+        7,
+        8
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "none called yet",
+   "items": []
+  },
+  "asOf": "From Palantir's FY2025 annual report and Q3 2026 results. Shares are approx. Q3 segment split is derived from reported growth rates. Pricing is from third-party buyer guides, not Palantir. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Palantir FY2025 Form 10-K, via companiesmarketcap (Feb 2026)",
+    "url": "https://companiesmarketcap.com/palantir/sec-reports-10k/0001321655-26-000011/"
+   },
+   {
+    "title": "TradingView, Palantir Technologies Inc. SEC 10-K report summary (2026)",
+    "url": "https://www.tradingview.com/news/tradingview:0258e93d1a5a2:0-palantir-technologies-inc-sec-10-k-report/"
+   },
+   {
+    "title": "Palantir, Q3 2026 results press release, SEC Form 8-K (Nov 2, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000045/a2026q3ex991pressrelease.htm"
+   },
+   {
+    "title": "Palantir Form 10-Q for quarter ended Sep 30, 2026 (SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000048/pltr-20260930.htm"
+   },
+   {
+    "title": "GuruFocus, Palantir Q3 2026 earnings call highlights (Nov 2026)",
+    "url": "https://www.gurufocus.com/news/9164063/palantir-technologies-inc-pltr-q3-2026-earnings-call-highlights-revenue-nearly-doubles-as-us-commercial-surges-148"
+   },
+   {
+    "title": "Palantir, Q4 and FY2025 results press release, SEC Form 8-K (Feb 2, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm"
+   },
+   {
+    "title": "BD Emerson, What Palantir costs (2026)",
+    "url": "https://www.bdemerson.com/article/palantir-cost"
+   },
+   {
+    "title": "Bunny, Forward deployed engineers: how AI companies charge for them (2026)",
+    "url": "https://bunny.com/blog/forward-deployed-engineers-how-ai-companies-charge-for-them/"
+   },
+   {
+    "title": "Redress Compliance, Palantir AIP and Foundry negotiation guide (2026)",
+    "url": "https://redresscompliance.com/palantir-aip-foundry-negotiation"
+   }
+  ]
+ },
+ "paramount": {
+  "slug": "paramount",
+  "name": "Amazon",
+  "logo": "si:amazon",
+  "kind": "public",
+  "checked": "2026-12-13",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Amazon runs an online store, and charges independent sellers to sell, store and ship through it. It also rents computing power to other companies through AWS: about 18% of sales, but most of the operating income. Prime, ads and devices like Echo and Kindle tie the rest together. For a PM, it is the clearest case of one business feeding another.",
+  "how": "Sells things, takes a cut when others sell things, and rents out computing. Ads and Prime sit on top of all three.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 net sales, $716.9B",
+   "note": "Devices, Prime Video, Twitch and Audible have no reported line. Device sales sit inside Online stores."
+  },
+  "rows": [
+   {
+    "id": "online-stores",
+    "name": "Online stores",
+    "logo": "si:amazon",
+    "share": 38,
+    "text": "Amazon’s own inventory, devices included, sold to shoppers. Biggest line, thinnest margin.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Retail margin"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "seller-services",
+    "name": "Seller services",
+    "mono": "Ss",
+    "share": 24,
+    "text": "Commissions, storage and shipping paid by independent sellers.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Take rate, fulfilment fees"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "aws",
+    "name": "AWS",
+    "logo": "si:amazonwebservices",
+    "share": 18,
+    "text": "Cloud and AI computing for companies. The biggest source of operating income.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Usage-based, commit discounts"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "~23% of sales, from ~18%. Grew 39%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     3
+    ]
+   },
+   {
+    "id": "advertising",
+    "name": "Advertising",
+    "mono": "Ad",
+    "share": 10,
+    "text": "Sponsored listings, plus ads on Prime Video, Twitch and Fire TV.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ads, bought by brands and sellers"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Grew 12% ex-FX",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "subscriptions",
+    "name": "Subscriptions",
+    "mono": "Pr",
+    "share": 7,
+    "text": "Prime, Audible, Music, Kindle Unlimited and others.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "physical-stores",
+    "name": "Physical stores",
+    "mono": "WF",
+    "share": 3,
+    "text": "Whole Foods Market and other physical stores.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Retail margin"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "other",
+    "name": "Other",
+    "mono": "+",
+    "share": 1,
+    "text": "Co-branded credit cards, health care, licensing and shipping services. Most early bets sit here.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Mixed"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Oct 29",
+   "items": [
+    {
+     "kind": "up",
+     "text": "AWS is now ~23% of sales, from ~18% a year ago. It grew 39% to $46.0B, its fastest in nearly five years, on AI demand.",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Net sales rose 12% to $201.9B, and operating margin hit 13.9%, Amazon’s highest ever.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "AWS operating income rose to $17.8B from $11.4B a year ago.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Alexa+ is free with Prime in the US, or $19.99 a month for everyone else, since Feb 2026.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Retail growth looked softer because Prime Day moved into Q2 for most large countries, from Q3 in 2025.",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "diagram": {
+    "title": "What feeds what at Amazon",
+    "label": "Devices, sold near cost, feed Online stores, Prime in Subscriptions, and Advertising. Prime also feeds Advertising through Prime Video ads.",
+    "caption": "Devices are mostly sold near cost to pull people into Prime, shopping and ads. Prime Video then carries ads by default.",
+    "nodes": [
+     {
+      "id": "devices",
+      "label": "Devices",
+      "sub": "sold near cost",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "stores",
+      "label": "Online stores",
+      "sub": "~38% of sales",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "prime",
+      "label": "Prime",
+      "sub": "in Subscriptions, ~7%",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "ads",
+      "label": "Advertising",
+      "sub": "~10% of sales",
+      "col": 1,
+      "style": "line"
+     }
+    ],
+    "edges": [
+     {
+      "from": "devices",
+      "to": "stores"
+     },
+     {
+      "from": "devices",
+      "to": "prime"
+     },
+     {
+      "from": "devices",
+      "to": "ads"
+     },
+     {
+      "from": "prime",
+      "to": "ads",
+      "label": "Prime Video ads",
+      "faint": true
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "Devices",
+     "feeds": [
+      "Prime",
+      "shopping",
+      "ads"
+     ],
+     "how": "Mostly sold near cost to pull people into Prime, shopping and ads.",
+     "items": [
+      {
+       "name": "Echo",
+       "what": "Smart speakers and displays for homes.",
+       "earn": "Near cost, drives Alexa+",
+       "mono": "E",
+       "src": []
+      },
+      {
+       "name": "Kindle",
+       "what": "E-readers for book buyers.",
+       "earn": "Hardware and ebooks",
+       "mono": "K",
+       "src": []
+      },
+      {
+       "name": "Fire TV",
+       "what": "Streaming sticks and TVs.",
+       "earn": "Ads and Prime Video",
+       "mono": "TV",
+       "src": []
+      },
+      {
+       "name": "Ring",
+       "what": "Video doorbells and security cameras.",
+       "earn": "Hardware and subscription",
+       "logo": "si:ring",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Prime perks",
+     "feeds": [
+      "Subscriptions"
+     ],
+     "how": "Reasons to keep paying for Prime. Paid by the Prime fee, add-ons and ads.",
+     "items": [
+      {
+       "name": "Prime Video",
+       "what": "Films, series and live sport.",
+       "earn": "Prime, ads and add-ons",
+       "mono": "PV",
+       "src": []
+      },
+      {
+       "name": "Amazon Music",
+       "what": "Music streaming, basic tier in Prime.",
+       "earn": "Prime and subscription",
+       "mono": "M",
+       "src": []
+      },
+      {
+       "name": "Audible",
+       "what": "Audiobooks and podcasts.",
+       "earn": "Subscription",
+       "logo": "si:audible",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Places to show ads",
+     "feeds": [
+      "Advertising"
+     ],
+     "how": "Screens and feeds that carry ads.",
+     "items": [
+      {
+       "name": "Twitch",
+       "what": "Live streaming, mostly gaming.",
+       "earn": "Ads and channel subscriptions",
+       "logo": "si:twitch",
+       "src": []
+      },
+      {
+       "name": "Alexa for Shopping",
+       "what": "AI shopping assistant in the search bar, replacing Rufus.",
+       "earn": "Helps ads and sales",
+       "logo": "si:amazonalexa",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Seller and business tools",
+     "feeds": [
+      "Seller services",
+      "Online stores"
+     ],
+     "how": "Services that make the marketplace bigger or stickier. Paid by fees.",
+     "items": [
+      {
+       "name": "Fulfillment by Amazon",
+       "what": "Storage, packing and shipping for independent sellers.",
+       "earn": "Fulfilment fees",
+       "mono": "FBA",
+       "src": []
+      },
+      {
+       "name": "Buy with Prime",
+       "what": "Prime checkout and delivery on brands’ own websites.",
+       "earn": "Fees",
+       "mono": "BP",
+       "src": []
+      },
+      {
+       "name": "Amazon Pay",
+       "what": "Amazon checkout on other merchants’ sites.",
+       "earn": "Payment fees",
+       "logo": "si:amazonpay",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Inside AWS",
+     "feeds": [
+      "AWS"
+     ],
+     "how": "Named products inside the AWS line. AWS does not split their revenue.",
+     "items": [
+      {
+       "name": "Bedrock",
+       "what": "Models from several AI labs through one API.",
+       "earn": "Usage-based",
+       "mono": "Br",
+       "src": []
+      },
+      {
+       "name": "Trainium",
+       "what": "Amazon’s own AI chips, rented out through AWS. We count it as a bet.",
+       "earn": "Usage-based",
+       "mono": "Tr",
+       "src": []
+      },
+      {
+       "name": "Lambda",
+       "what": "Run code without managing servers.",
+       "earn": "Usage-based",
+       "logo": "si:awslambda",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Other and AWS",
+   "items": [
+    {
+     "id": "alexa-plus",
+     "name": "Alexa+",
+     "logo": "si:amazonalexa",
+     "stage": "bundled",
+     "text": "The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.",
+     "why": "Its job is to make the device business pay, which is not yet shown.",
+     "charges": "Bundled in Prime, or $19.99 a month",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    },
+    {
+     "id": "trainium",
+     "name": "Trainium",
+     "mono": "Tr",
+     "stage": "early revenue",
+     "text": "Amazon’s own AI chips, sold as AWS capacity and now aimed at wider sale.",
+     "why": "Revenue is not split out, and the pitch rests on cost per token.",
+     "charges": "Usage-based",
+     "storyIds": [],
+     "src": []
+    },
+    {
+     "id": "leo",
+     "name": "Amazon Leo",
+     "mono": "Leo",
+     "stage": "pre-revenue",
+     "text": "Satellite internet for homes, businesses and governments, formerly Project Kuiper.",
+     "why": "The network is still being launched and revenue is not reported.",
+     "charges": "Subscription, planned",
+     "storyIds": [],
+     "src": []
+    }
+   ]
+  },
+  "asOf": "From Amazon’s FY2025 annual report and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Amazon 2025 Annual Report (10-K)",
+    "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf"
+   },
+   {
+    "title": "About Amazon, Q3 2026 earnings report (Oct 29, 2026)",
+    "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+   },
+   {
+    "title": "Amazon investor relations, Q3 2026 results release (Oct 2026)",
+    "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+   },
+   {
+    "title": "sec-api.io, Amazon Q3 2026 earnings filing analysis",
+    "url": "https://sec-api.io/insights/amazon-amzn-q3-2026-earnings-sec-filing-analysis"
+   },
+   {
+    "title": "9to5Toys, Alexa+ for everyone in the US (Feb 4, 2026)",
+    "url": "https://9to5toys.com/2026/02/04/amazon-announces-alexa-access-everyone-us-free/"
+   }
+  ]
+ },
  "perplexity": {
   "slug": "perplexity",
   "name": "Perplexity",
@@ -14752,6 +23986,263 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "railway": {
+  "slug": "railway",
+  "name": "Railway",
+  "mono": "Rw",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "Private. Plan fee counts toward usage.",
+  "explainer": "Railway is a cloud platform where developers deploy apps, databases and AI sandboxes from a repo, and pay per second for what runs. It now runs on its own data centers, with a team of 48. A PM should care: it shows how usage billing, owned hardware and AI-agent users can fit together.",
+  "how": "A small monthly plan fee that counts toward usage, plus per-second charges for CPU, memory, storage and network.",
+  "mix": {
+   "title": "How it charges",
+   "sub": "monthly plan fee plus metered usage",
+   "note": "Each month you pay the larger of the plan fee or actual usage. Usage rates are the same on Hobby and Pro."
+  },
+  "rows": [
+   {
+    "id": "usage",
+    "name": "Metered usage",
+    "mono": "Us",
+    "price": {
+     "amount": "Per second",
+     "unit": "CPU, memory, storage, network"
+    },
+    "text": "Per-second charges for CPU, memory, storage and network.",
+    "details": [],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "hobby",
+    "name": "Hobby plan",
+    "mono": "Hb",
+    "price": {
+     "amount": "$5",
+     "unit": "per month"
+    },
+    "text": "Small monthly fee that counts toward usage.",
+    "details": [],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Pro plan",
+    "mono": "Pr",
+    "price": {
+     "amount": "$20",
+     "unit": "per workspace / month"
+    },
+    "text": "Team plan, same usage rates as Hobby.",
+    "details": [],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "Plans",
+   "sub": "fee counts toward usage",
+   "columns": [
+    "Plan",
+    "Monthly fee",
+    "Included usage"
+   ],
+   "rows": [
+    [
+     "Free",
+     "$0",
+     "$1"
+    ],
+    [
+     "Hobby",
+     "$5",
+     "$5"
+    ],
+    [
+     "Pro",
+     "$20 per workspace",
+     "$20"
+    ]
+   ],
+   "src": [
+    0
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$100M ARR",
+     "note": "Sep 2026, up from $20M at end of 2025",
+     "tag": "estimate",
+     "by": "Sacra",
+     "src": [
+      1
+     ]
+    },
+    {
+     "value": "not published",
+     "note": "Valuation of the Jan 2026 Series B",
+     "src": []
+    },
+    {
+     "value": "2M+ users",
+     "note": "Reported in Jan 2026. Founder cites 5M+ users later.",
+     "tag": "company",
+     "src": [
+      1,
+      5
+     ]
+    }
+   ],
+   "full": {
+    "sub": "funding and usage",
+    "groups": []
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "2026 news",
+   "items": [
+    {
+     "kind": "new",
+     "text": "Railway moved onto its own bare-metal data centers, run by a team of 48.",
+     "src": [
+      3
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "ARR is estimated at ~$100M in Sep 2026, up from $20M at end of 2025.",
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Platform and infrastructure",
+     "feeds": [
+      "Metered usage"
+     ],
+     "how": "What customers deploy on, and what Railway runs it on.",
+     "items": [
+      {
+       "name": "Railway Metal",
+       "what": "Railway's own bare-metal data centers in the US and Europe, replacing Google Cloud.",
+       "earn": "Lowers cost of usage revenue",
+       "mono": "Mt",
+       "src": [
+        3,
+        4
+       ]
+      },
+      {
+       "name": "Templates",
+       "what": "One-click deployment templates that bring developers on from repos.",
+       "earn": "Drives usage",
+       "mono": "Tp",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Agent workloads",
+     "feeds": [
+      "Metered usage"
+     ],
+     "how": "Environments built for AI agents rather than people.",
+     "items": [
+      {
+       "name": "Sandboxes",
+       "what": "Isolated VMs where agents run code.",
+       "earn": "Metered, higher rates",
+       "mono": "Sb",
+       "src": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside usage revenue",
+   "items": [
+    {
+     "id": "metal",
+     "name": "Railway Metal",
+     "mono": "Mt",
+     "stage": "live, scaling",
+     "text": "Own servers in own data centers, run remotely by under 50 people.",
+     "why": "The payoff depends on keeping machines busy, and margins are not published.",
+     "charges": "Folded into usage pricing",
+     "storyIds": [
+      "railway-bare-metal"
+     ],
+     "src": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "agent-sandboxes",
+     "name": "Sandboxes for agents",
+     "mono": "Sb",
+     "stage": "early revenue",
+     "text": "Priced VMs for AI agents, at $50 per vCPU and GB a month.",
+     "why": "Revenue is not split out, and idle memory billing is untested at scale.",
+     "charges": "Usage-based",
+     "storyIds": [],
+     "src": [
+      0,
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From Railway pricing coverage, Sacra estimates and the Dec 2026 Pragmatic Engineer interview. Revenue is an outside estimate; Railway publishes no financials. Next refresh on new funding or pricing news.",
+  "sources": [
+   {
+    "title": "Beam, Railway pricing explained (Nov 2026)",
+    "url": "https://www.beam.cloud/blog/railway-pricing"
+   },
+   {
+    "title": "Sacra, Railway revenue, funding and news (2026)",
+    "url": "https://sacra.com/c/railway/"
+   },
+   {
+    "title": "Multiples, Railway funding, investors and competitors (2026)",
+    "url": "https://multiples.vc/private-comps/railway"
+   },
+   {
+    "title": "The Pragmatic Engineer, Building a bare-metal cloud provider with 48 people: Railway (Dec 2026)",
+    "url": "https://newsletter.pragmaticengineer.com/p/building-a-bare-metal-cloud-provider"
+   },
+   {
+    "title": "AI Intel Desk, How Railway built a bare-metal cloud with 48 people (Dec 2026)",
+    "url": "https://aiinteldesk.substack.com/p/worth-watching-how-railway-built"
+   },
+   {
+    "title": "Antoine Buteau, Daily digest (Dec 9, 2026)",
+    "url": "https://www.antoinebuteau.com/daily-digest-2026-12-09/"
+   }
+  ]
+ },
  "ramp": {
   "slug": "ramp",
   "name": "Ramp",
@@ -15306,6 +24797,262 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "reddit": {
+  "slug": "reddit",
+  "name": "Reddit",
+  "logo": "si:reddit",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Reddit hosts thousands of topic communities where people post and discuss, free to use. It sells ads against that attention, about 94% of revenue, and licenses its archive to AI companies. For a PM, it shows what happens when a business built on search traffic meets AI answers, and why it now pushes logins.",
+  "how": "Gives away community discussion, sells ads next to it, and sells the archive as data to AI companies.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 revenue, $2.20B",
+   "note": "Reddit reports two lines. Data licensing sits inside Other, with Premium and other smaller items. Shares are rounded."
+  },
+  "rows": [
+   {
+    "id": "advertising",
+    "name": "Advertising",
+    "mono": "Ad",
+    "share": 94,
+    "text": "Promoted posts and other ads placed in feeds and conversations, bought by brands and performance advertisers.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ads, bought by advertisers"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "$847M, up 54%, on pricing and impressions",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "reddit-login-wall"
+    ],
+    "src": [
+     0,
+     5,
+     2
+    ]
+   },
+   {
+    "id": "other-revenue",
+    "name": "Other revenue",
+    "mono": "Ot",
+    "share": 6,
+    "text": "Data licensing to AI companies, plus Premium subscriptions and other small items.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Licensing fees, subscriptions"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "$48M, up 35%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     5,
+     2
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Oct 29",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Revenue rose 53% to $895M, with advertising up 54% to $847M on higher pricing and more impressions.",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Net income hit $283M, 32% of revenue, up over 70% on the year.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Search referral traffic fell by more than 1 million visits a week in October, which Reddit blames on Google AI Overviews and AI Mode.",
+     "src": [
+      4,
+      3
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Reddit plans to test a mostly logged-in experience from Q4 2026, because logged-in and app users drive over 80% of monetization.",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Other revenue, which holds data licensing, rose 35% to $48M.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Q4 guidance of $1.00B to $1.03B revenue, up 38% to 42%, came in below analyst forecasts and shares fell.",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Daily active uniques grew 12% to 130.3M and weekly active uniques 16% to 515.2M.",
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Data licensing",
+     "feeds": [
+      "Other revenue"
+     ],
+     "how": "Fees from AI companies that train on or surface Reddit posts. Part of Other revenue, not split out.",
+     "items": [
+      {
+       "name": "Google licensing deal",
+       "what": "Lets Google use Reddit content for AI training and search. Renewal is reportedly open.",
+       "earn": "Reportedly ~$60M a year",
+       "mono": "G",
+       "src": [
+        6
+       ]
+      },
+      {
+       "name": "OpenAI licensing deal",
+       "what": "Gives OpenAI access to Reddit content for models and ChatGPT.",
+       "earn": "Licensing fee",
+       "logo": "si:openai",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Consumer subscriptions",
+     "feeds": [
+      "Other revenue"
+     ],
+     "how": "Paid extras for users, small next to ads.",
+     "items": [
+      {
+       "name": "Reddit Premium",
+       "what": "Ad-free browsing and perks for individual users.",
+       "earn": "Monthly subscription",
+       "mono": "Pr",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Ad products",
+     "feeds": [
+      "Advertising"
+     ],
+     "how": "Formats and tools that let advertisers buy attention inside communities.",
+     "items": [
+      {
+       "name": "Promoted posts and conversation ads",
+       "what": "Paid posts that look like native content in feeds and threads.",
+       "earn": "Ad auctions",
+       "mono": "Ad",
+       "src": []
+      },
+      {
+       "name": "Machine translation",
+       "what": "Auto-translated posts that bring non-English users to the platform.",
+       "earn": "More users, more ads",
+       "mono": "Tr",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, in Other revenue and Ads",
+   "items": [
+    {
+     "id": "reddit-answers",
+     "name": "Reddit Answers",
+     "mono": "RA",
+     "stage": "early",
+     "text": "An AI search and answer tool that draws on Reddit threads, launched in Q4 2024.",
+     "why": "No revenue is reported for it. Its job is to keep users on Reddit as search traffic falls.",
+     "charges": "Free, no direct charge",
+     "storyIds": [],
+     "src": [
+      7
+     ]
+    }
+   ]
+  },
+  "asOf": "From Reddit's FY2025 10-K and Q3 2026 results. Shares are approx., rounded. Next refresh after Q4 2026 earnings.",
+  "sources": [
+   {
+    "title": "Reddit, Form 10-K for FY2025 (SEC, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000022/rddt-20251231.htm"
+   },
+   {
+    "title": "Reddit, Q3 2026 results press release, Form 8-K (Oct 29, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001713445/000171344526000114/earningspressreleaseq326.htm"
+   },
+   {
+    "title": "Reddit, Q3 2026 letter to shareholders (Oct 29, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001713445/000171344526000114/exhibit992q326.htm"
+   },
+   {
+    "title": "CNBC, Reddit shares sink on weak guidance, login test (Oct 29, 2026)",
+    "url": "https://www.cnbc.com/2026/10/29/reddit-rddt-q3-2026.html"
+   },
+   {
+    "title": "Motley Fool, Reddit Q3 2026 earnings call transcript (Oct 30, 2026)",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/10/30/reddit-rddt-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "title": "Yahoo Finance, Reddit reports Q4 and full year 2025 results (Feb 2026)",
+    "url": "https://finance.yahoo.com/news/reddit-reports-fourth-quarter-full-210600452.html"
+   },
+   {
+    "title": "Something Inc, Reddit AI citations at risk: the Google deal explained (Jul 2026)",
+    "url": "https://somethinginc.com/blog/reddit-google-ai-deal-at-risk/"
+   },
+   {
+    "title": "Reddit, Q4 2024 letter to shareholders (Feb 12, 2025)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344525000016/exhibit992q424.htm"
+   }
+  ]
+ },
  "replit": {
   "slug": "replit",
   "name": "Replit",
@@ -15570,6 +25317,322 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Coworker, Replit pricing in 2026",
     "url": "https://coworker.ai/blog/replit-pricing"
+   }
+  ]
+ },
+ "rivian": {
+  "slug": "rivian",
+  "name": "Rivian",
+  "mono": "Rv",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 30, 2026",
+  "explainer": "Rivian designs and builds electric trucks, SUVs and delivery vans, sold to consumers and fleets. It is adding a second business: software and services, now ~29% of sales, mostly engineering work for a Volkswagen joint venture. Autonomy+ subscriptions come next. For a PM, it shows a carmaker turning its software stack into a product.",
+  "how": "Sells vehicles at a loss per unit today, and earns higher-margin revenue from software work for Volkswagen, service, and subscriptions.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 revenue",
+   "note": "Regulatory credits from selling EVs sit in Automotive. Other credits, accessories and subscriptions sit in Software and services."
+  },
+  "rows": [
+   {
+    "id": "automotive",
+    "name": "Automotive",
+    "mono": "Au",
+    "share": 71,
+    "text": "New R1 trucks and SUVs, R2, and commercial vans, plus regulatory credits. Still sold at a gross loss.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Vehicle price. R2 from $48,490 to $57,990"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Revenue up 36% to $1.55B on deliveries up 46%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "software-services",
+    "name": "Software and services",
+    "mono": "Ss",
+    "share": 29,
+    "text": "Engineering work for the Volkswagen joint venture, repair and maintenance, remarketing, subscriptions and accessories.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Development fees, service fees, subscriptions"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Revenue up 45% to $605M. 59% came from the VW joint venture",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "rivian-point-to-point-autonomy"
+    ],
+    "src": [
+     0,
+     1
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, 2026",
+   "items": [
+    {
+     "kind": "up",
+     "text": "Automotive revenue rose 36% to $1.55B on deliveries up 46%, as R2 ramped.",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Software and services revenue rose 45% to $605M, with 59% from the VW joint venture.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Autonomy+ costs $49.99 a month, with Point to Point driving rolling out to subscribers.",
+     "src": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "diagram": {
+    "title": "What feeds what at Rivian",
+    "label": "Vehicle sales in Automotive create the installed base for Autonomy+ and services in Software and services. The VW joint venture pays Software and services directly.",
+    "caption": "Each car sold becomes a subscriber and a service customer. The Volkswagen joint venture buys the same software work.",
+    "nodes": [
+     {
+      "id": "cars",
+      "label": "Automotive",
+      "sub": "~71% of FY2025 revenue",
+      "col": 0,
+      "style": "line"
+     },
+     {
+      "id": "vw",
+      "label": "VW joint venture",
+      "sub": "59% of Q3 S&S revenue",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "ss",
+      "label": "Software, services",
+      "sub": "~29% of FY2025 revenue",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "auto-plus",
+      "label": "Autonomy+",
+      "sub": "$49.99 a month",
+      "col": 2,
+      "style": "ending"
+     }
+    ],
+    "edges": [
+     {
+      "from": "cars",
+      "to": "ss",
+      "label": "installed base"
+     },
+     {
+      "from": "vw",
+      "to": "ss",
+      "label": "development fees"
+     },
+     {
+      "from": "ss",
+      "to": "auto-plus"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "Vehicle lines",
+     "feeds": [
+      "Automotive"
+     ],
+     "how": "Models sold to consumers and fleets. Paid by vehicle price.",
+     "items": [
+      {
+       "name": "R1T and R1S",
+       "what": "Flagship electric pickup and SUV.",
+       "earn": "Vehicle price",
+       "mono": "R1",
+       "src": []
+      },
+      {
+       "name": "R2",
+       "what": "Mid-size SUV, deliveries started spring 2026.",
+       "earn": "From $48,490 to $57,990",
+       "mono": "R2",
+       "src": [
+        2
+       ]
+      },
+      {
+       "name": "Commercial van",
+       "what": "Electric delivery vans for fleets.",
+       "earn": "Vehicle price, fleet orders",
+       "mono": "CV",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Software and service lines",
+     "feeds": [
+      "Software and services"
+     ],
+     "how": "Recurring and project revenue from cars already on the road, and from partners.",
+     "items": [
+      {
+       "name": "Volkswagen joint venture",
+       "what": "Shared electrical architecture and software, developed by Rivian for VW Group.",
+       "earn": "Development fees",
+       "mono": "VW",
+       "src": [
+        1,
+        6
+       ]
+      },
+      {
+       "name": "Autonomy+",
+       "what": "Driver assistance subscription for Gen 2 R1 and R2, with Point to Point driving rolling out.",
+       "earn": "$49.99 a month or $2,500 once",
+       "mono": "A+",
+       "src": [
+        3,
+        4
+       ]
+      },
+      {
+       "name": "Repair and maintenance",
+       "what": "Service centres, mobile service, extended contracts.",
+       "earn": "Service fees",
+       "mono": "Sv",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Remarketing",
+       "what": "Resale of used vehicles.",
+       "earn": "Resale margin",
+       "mono": "Rm",
+       "src": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Software and services",
+   "items": [
+    {
+     "id": "point-to-point",
+     "name": "Point to Point driving",
+     "mono": "P2P",
+     "stage": "rolling out",
+     "text": "Driving from address to address for Autonomy+ subscribers. Rollout began Dec 2026.",
+     "why": "It is new and Autonomy+ revenue is not split out.",
+     "charges": "Part of Autonomy+, $49.99 a month",
+     "storyIds": [
+      "rivian-point-to-point-autonomy"
+     ],
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "driverless-rideshare",
+     "name": "Driverless rideshare vehicle",
+     "mono": "D2",
+     "stage": "concept",
+     "text": "A driverless vehicle built for rideshare, shown at Autonomy and AI Day.",
+     "why": "Pre-revenue, with no reported pricing or launch date in our sources.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    },
+    {
+     "id": "rivian-silicon",
+     "name": "In-house AI chip",
+     "mono": "Si",
+     "stage": "in vehicles",
+     "text": "Purpose-built silicon for the Rivian Autonomy Platform, with new capabilities announced Dec 2026.",
+     "why": "It is a cost and capability play, and sells nothing by itself.",
+     "charges": "Not charged separately",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From Rivian's FY2025 10-K and Q3 2026 results. Shares are approx. and rounded. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Rivian Form 10-K for FY2025 (SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000008/rivn-20251231.htm"
+   },
+   {
+    "title": "Rivian Form 8-K, Q3 2026 earnings press release (SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001874178/000187417826000065/ex-9913q26rivianearningspr.htm"
+   },
+   {
+    "title": "Rivian, Introduces R2 Lineup, Sharing Full Trims and Pricing (Mar 12, 2026)",
+    "url": "https://rivian.com/newsroom/article/rivian-introduces-r2-lineup"
+   },
+   {
+    "title": "InsideEVs, How much Rivian's Autonomy+ will cost",
+    "url": "https://insideevs.com/news/781655/rivian-universal-hands-free-cost/"
+   },
+   {
+    "title": "Rivian, 2026 Autonomy & AI Day release (Dec 9, 2026)",
+    "url": "https://rivian.com/newsroom/article/2026-rivian-autonomy-and-ai-day"
+   },
+   {
+    "title": "Investing.com, Rivian Q3 2026 earnings call transcript",
+    "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-rivian-beats-q3-2026-estimates-as-r2-ramps-93CH-4985508"
+   },
+   {
+    "title": "autoevolution, Rivian software revenue with Volkswagen as main customer (Nov 2025)",
+    "url": "https://www.autoevolution.com/news/rivian-is-already-making-money-from-its-software-with-volkswagen-as-its-main-customer-260456.html"
    }
   ]
  },
@@ -16002,6 +26065,780 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "6ix, Robinhood Markets Q3 quarterly results (Oct 2026)",
     "url": "https://6ix.com/news/robinhood-markets-q3-quarterly-results-20fb6a"
+   }
+  ]
+ },
+ "runway": {
+  "slug": "runway",
+  "name": "Runway",
+  "mono": "Rw",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "three ways to buy, no revenue split published",
+  "explainer": "Runway builds AI video models and sells them as a credit-metered web studio, an API and custom enterprise deals. Users are filmmakers, marketers and studios. It reports ~$200M ARR, doubled in five months. For a PM, it shows a model lab turning one video model into seat plans, usage pricing and robotics.",
+  "how": "Sells monthly credit plans to creators, per-credit API access to developers, and custom contracts to enterprises.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "how each line charges, no revenue split",
+   "note": "Runway does not publish revenue by line. Rows show how each line charges, not its share."
+  },
+  "rows": [
+   {
+    "id": "subscriptions",
+    "name": "Web plans",
+    "mono": "Wp",
+    "price": {
+     "amount": "$12 to $76 a month",
+     "unit": "billed yearly"
+    },
+    "text": "Monthly credit plans for creators and teams using the Runway web studio. Billed yearly; $15 to $95 monthly; Free gives 125 one-time credits.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Monthly credits: 625, 2,250 or 9,500"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     9
+    ]
+   },
+   {
+    "id": "api",
+    "name": "API (Runway Dev)",
+    "mono": "Ap",
+    "price": {
+     "amount": "$0.01",
+     "unit": "per credit, pay as you go"
+    },
+    "text": "Developers and platforms buy credits to call Runway models inside their own products.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-credit usage"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     4
+    ]
+   },
+   {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "mono": "En",
+    "price": {
+     "amount": "Custom",
+     "unit": "contract, scoped with Runway"
+    },
+    "text": "Custom contracts and custom-trained models for studios and brands, plus robotics deployments.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Negotiated contract"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     5,
+     7
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "Web plan prices",
+   "sub": "per user, per month",
+   "columns": [
+    "Plan",
+    "Yearly",
+    "Monthly",
+    "Credits"
+   ],
+   "rows": [
+    [
+     "Free",
+     "$0",
+     "$0",
+     "125, one time"
+    ],
+    [
+     "Standard",
+     "$12",
+     "$15",
+     "625"
+    ],
+    [
+     "Pro",
+     "$28",
+     "$35",
+     "2,250"
+    ],
+    [
+     "Max",
+     "$76",
+     "$95",
+     "9,500"
+    ],
+    [
+     "Enterprise",
+     "Custom",
+     "Custom",
+     "Custom"
+    ]
+   ],
+   "note": "Gen-4.5 uses 12 credits per second of video. API credits cost $0.01 each.",
+   "src": [
+    2,
+    4,
+    9
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$200M ARR",
+     "note": "Sep 2026, up from ~$100M in April",
+     "tag": "company",
+     "by": "co-CEO Anastasis Germanidis",
+     "src": [
+      3
+     ]
+    },
+    {
+     "value": "$5.3B valuation",
+     "note": "Series E, $315M, Feb 2026",
+     "tag": "investor",
+     "by": "General Atlantic, lead",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "value": "not published",
+     "note": "Paying customers",
+     "src": []
+    }
+   ],
+   "full": {
+    "sub": "ARR, funding and who pays",
+    "chart": {
+     "title": "ARR, $M",
+     "sub": "company and press figures",
+     "label": "ARR rose from $80M in Dec 2024 to $100M in Apr 2026 and $200M in Sep 2026.",
+     "points": [
+      {
+       "date": "2024-12",
+       "value": 80,
+       "label": "$80M",
+       "tag": "estimate",
+       "by": "Specter",
+       "src": [
+        6
+       ]
+      },
+      {
+       "date": "2026-04",
+       "value": 100,
+       "label": "$100M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        7
+       ]
+      },
+      {
+       "date": "2026-09",
+       "value": 200,
+       "label": "$200M",
+       "tag": "company",
+       "by": "co-CEO",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "private rounds",
+      "stats": [
+       {
+        "value": "$315M",
+        "note": "Series E, Feb 2026, at $5.3B, led by General Atlantic",
+        "tag": "investor",
+        "by": "General Atlantic",
+        "src": [
+         8
+        ]
+       },
+       {
+        "value": "$308M",
+        "note": "Series D, Apr 2025, at $3.3B",
+        "tag": "investor",
+        "by": "Seedtable",
+        "src": [
+         8
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Who pays",
+      "sub": "named customers",
+      "stats": [
+       {
+        "value": "Studios and brands",
+        "note": "Lionsgate, AMC Networks and Getty Images partner with Runway; marketing teams at Amazon and Allstate use it",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+         7
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "latest disclosures, 2026",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "ARR reached $200M in Sep 2026, double the ~$100M of five months earlier, driven by enterprise expansion.",
+     "src": [
+      3,
+      7
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "Runway raised a $315M Series E in Feb 2026 at $5.3B, nearly double its prior valuation, to build world models beyond video.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "GWM-1, its general world model, ships in three variants: Worlds, Avatars and Robotics.",
+     "src": [
+      5
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Aleph 2.0, a video-to-video editing model, rolled out in 2026 with clips up to 30 seconds.",
+     "src": [
+      10
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "models and tools, by the line they feed",
+   "groups": [
+    {
+     "name": "Video models",
+     "feeds": [
+      "Web plans",
+      "API (Runway Dev)"
+     ],
+     "how": "The models behind every product. Paid in credits per second of output.",
+     "items": [
+      {
+       "name": "Gen-4.5",
+       "what": "Text and image to video model.",
+       "earn": "12 credits per second",
+       "mono": "G4",
+       "src": [
+        2,
+        4
+       ]
+      },
+      {
+       "name": "Aleph 2.0",
+       "what": "Edits existing footage from a text prompt.",
+       "earn": "Credits, web and API",
+       "mono": "Al",
+       "src": [
+        10
+       ]
+      },
+      {
+       "name": "Act-Two",
+       "what": "Performance-driven character animation.",
+       "earn": "Credits",
+       "mono": "A2",
+       "src": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Enterprise models",
+     "feeds": [
+      "Enterprise"
+     ],
+     "how": "Custom models and deployments sold by contract.",
+     "items": [
+      {
+       "name": "Custom studio models",
+       "what": "Models trained on a studio's own library, as with Lionsgate.",
+       "earn": "Contract",
+       "mono": "Cm",
+       "src": [
+        7
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, world models",
+   "items": [
+    {
+     "id": "gwm-robotics",
+     "name": "GWM Robotics",
+     "mono": "Rb",
+     "stage": "early deployments",
+     "text": "A world model that predicts robot actions from camera and sensor input, fine-tuned per customer.",
+     "why": "Every deployment is custom-scoped and no revenue is reported.",
+     "charges": "Custom scope, 2 months free for enterprises",
+     "storyIds": [
+      "runway-world-model-backbone"
+     ],
+     "src": [
+      5
+     ]
+    },
+    {
+     "id": "gwm-worlds",
+     "name": "GWM Worlds and Avatars",
+     "mono": "Wd",
+     "stage": "early",
+     "text": "Real-time explorable environments and conversational characters built on Gen-4.5.",
+     "why": "Pricing is not published and revenue is not split out.",
+     "charges": "Not published",
+     "storyIds": [
+      "runway-world-model-backbone"
+     ],
+     "src": [
+      5
+     ]
+    }
+   ]
+  },
+  "asOf": "From Runway's pricing page, API docs and Sep 2026 ARR disclosure. Private company: revenue by line is not published. Next refresh on new funding or ARR news.",
+  "sources": [
+   {
+    "title": "Bloomberg, AI Video Startup Runway Valued at $5.3 Billion (Feb 10, 2026)",
+    "url": "https://www.bloomberg.com/news/articles/2026-02-10/ai-video-startup-runway-valued-at-5-3-billion-with-new-funding"
+   },
+   {
+    "title": "TechCrunch, Runway raises $315M at $5.3B valuation (Feb 10, 2026)",
+    "url": "https://techcrunch.com/2026/02/10/ai-video-startup-runway-raises-315m-at-5-3b-valuation-eyes-more-capable-world-models/"
+   },
+   {
+    "title": "Runway, pricing page (Dec 2026)",
+    "url": "https://runway.com/pricing"
+   },
+   {
+    "title": "PYMNTS, Runway AI hits $200 million revenue (Sep 2026)",
+    "url": "https://www.pymnts.com/news/artificial-intelligence/2026/runway-ai-hits-200-million-revenue-and-expands-robotics-capabilities/"
+   },
+   {
+    "title": "Runway Dev docs, API pricing and costs",
+    "url": "https://docs.dev.runwayml.com/guides/pricing/"
+   },
+   {
+    "title": "Runway, enterprise page (GWM-1)",
+    "url": "https://runway.com/enterprise"
+   },
+   {
+    "title": "Specter, Runway revenue and valuation (Dec 2026)",
+    "url": "https://www.tryspecter.com/revenue-valuation/runway"
+   },
+   {
+    "title": "Sacra, Runway revenue, valuation and funding",
+    "url": "https://sacra.com/c/runway/"
+   },
+   {
+    "title": "Seedtable, Runway Series E (Feb 2026)",
+    "url": "https://seedtable.com/companies/runway/funding-rounds/series-e-2026-02"
+   },
+   {
+    "title": "eesel, Runway AI pricing in 2026",
+    "url": "https://www.eesel.ai/blog/runway-ai-pricing"
+   },
+   {
+    "title": "Wikipedia, Runway (company)",
+    "url": "https://en.wikipedia.org/wiki/Runway_(company)"
+   }
+  ]
+ },
+ "samsung": {
+  "slug": "samsung",
+  "name": "Samsung Electronics",
+  "mono": "Sa",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 30, reported Oct 29",
+  "explainer": "Samsung makes the chips inside most of the world's servers and phones, and sells the phones, TVs and appliances too. It also owns the OLED screen maker Samsung Display and the car-audio firm Harman. Memory prices now drive most of its profit, while devices earn little. A PM should study how a component business can overshadow the brand that customers know.",
+  "how": "Sells memory and logic chips to other companies, and phones, TVs and appliances to consumers, with screens and car electronics alongside.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 revenue, before inter-segment sales",
+   "note": "Segment shares are approx. and rounded, and may not add to 100. In Q3 2026 the chip division alone was ~75% of revenue."
+  },
+  "rows": [
+   {
+    "id": "dx",
+    "name": "DX, devices",
+    "mono": "DX",
+    "share": 50,
+    "text": "Galaxy phones and tablets, TVs, appliances and network gear, sold to consumers and carriers.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Hardware margin, retail and carrier sales"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "KRW 52.1T, up 8% on a year ago. Operating loss KRW 0.8T on rising component costs",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "ds",
+    "name": "DS, chips",
+    "mono": "DS",
+    "share": 35,
+    "text": "DRAM and NAND memory, plus Exynos processors, image sensors and contract chip making.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-chip prices, set by the market and long-term contracts"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "KRW 147.1T, up 344% on a year ago. Operating profit KRW 106.5T",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "samsung-dram-price-hikes",
+     "samsung-cpo-optical-engine"
+    ],
+    "src": [
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "sdc",
+    "name": "Samsung Display",
+    "mono": "SDC",
+    "share": 8,
+    "text": "OLED panels for smartphones, including Apple and Samsung's own, plus monitors and car displays.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-panel price, to device makers"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "KRW 8.0T, down 1% on a year ago",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "harman",
+    "name": "Harman",
+    "mono": "Ha",
+    "share": 5,
+    "text": "Digital cockpits and audio for carmakers, plus consumer speakers and headphones.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Parts sold to carmakers, consumer hardware"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "KRW 4.3T, up 9% on a year ago",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2,
+     3
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Oct 29",
+   "items": [
+    {
+     "kind": "up",
+     "text": "DS chip revenue rose 344% to KRW 147.1T, and operating profit reached KRW 106.5T, on memory prices.",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "DX posted an operating loss of KRW 0.8T as component costs rose, though revenue grew 8% to KRW 52.1T.",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Harman revenue rose 9% to KRW 4.3T.",
+     "src": [
+      3
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Samsung Display revenue fell 1% to KRW 8.0T.",
+     "src": [
+      3
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Inside DS",
+     "feeds": [
+      "DS, chips"
+     ],
+     "how": "Named chip businesses inside the DS line. Memory is by far the largest.",
+     "items": [
+      {
+       "name": "Memory",
+       "what": "DRAM, HBM and NAND flash for servers, phones and PCs.",
+       "earn": "Per-chip price, KRW 140.7T in Q3",
+       "mono": "Me",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "System LSI",
+       "what": "Exynos phone processors and image sensors, plus custom chips.",
+       "earn": "Per-chip price, custom projects",
+       "mono": "LSI",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Foundry",
+       "what": "Makes chips designed by other companies.",
+       "earn": "Per-wafer fees",
+       "mono": "Fo",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Inside DX",
+     "feeds": [
+      "DX, devices"
+     ],
+     "how": "Consumer and carrier products. Mobile is the largest part.",
+     "items": [
+      {
+       "name": "Mobile (MX)",
+       "what": "Galaxy phones, tablets and wearables.",
+       "earn": "Hardware margin",
+       "mono": "MX",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Visual display",
+       "what": "TVs and monitors.",
+       "earn": "Hardware margin",
+       "mono": "VD",
+       "src": []
+      },
+      {
+       "name": "Digital appliances",
+       "what": "Fridges, washers and air conditioners.",
+       "earn": "Hardware margin",
+       "mono": "DA",
+       "src": []
+      },
+      {
+       "name": "Networks",
+       "what": "Telecom base-station equipment for carriers.",
+       "earn": "Equipment sales",
+       "mono": "NW",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Screens and cars",
+     "feeds": [
+      "Samsung Display",
+      "Harman"
+     ],
+     "how": "Separately reported subsidiaries selling parts to other makers.",
+     "items": [
+      {
+       "name": "OLED panels",
+       "what": "Smartphone and IT screens.",
+       "earn": "Per-panel price",
+       "mono": "OL",
+       "src": [
+        2
+       ]
+      },
+      {
+       "name": "Digital cockpits",
+       "what": "In-car displays and infotainment for carmakers.",
+       "earn": "Parts sold to carmakers",
+       "mono": "Ck",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Audio",
+       "what": "Car audio and portable speakers.",
+       "earn": "Parts and consumer hardware",
+       "mono": "Au",
+       "src": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside DS",
+   "items": [
+    {
+     "id": "cpo",
+     "name": "Co-packaged optics",
+     "mono": "CPO",
+     "stage": "pre-revenue",
+     "text": "An optical engine placed next to Samsung's chip, to move data by light between AI chips.",
+     "why": "A new product with no reported sales, aimed at AI data centers.",
+     "charges": "Not published",
+     "storyIds": [
+      "samsung-cpo-optical-engine"
+     ],
+     "src": []
+    },
+    {
+     "id": "custom-soc",
+     "name": "Custom SoC",
+     "mono": "Cu",
+     "stage": "early revenue",
+     "text": "Chips designed for outside customers and made at Samsung's foundry.",
+     "why": "New customer wins are cited, but revenue is not split out.",
+     "charges": "Per-project design and wafer fees",
+     "storyIds": [],
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "asOf": "From Samsung's FY2025 business report and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Amounts are in Korean won. Next refresh after Q4 results.",
+  "sources": [
+   {
+    "title": "Samsung Electronics Business Report (FY2025), London Stock Exchange RNS, Apr 30 2026",
+    "url": "https://www.rns-pdf.londonstockexchange.com/rns/5824C_1-2026-4-30.pdf"
+   },
+   {
+    "title": "Samsung Newsroom, Samsung Electronics Announces Third Quarter 2026 Results (Oct 29, 2026)",
+    "url": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results"
+   },
+   {
+    "title": "Investing.com, Samsung Q3 2026 slides: first tech firm to top 100T won profit",
+    "url": "https://uk.investing.com/news/stock-market-news/samsung-q3-2026-slides-first-tech-firm-to-top-100t-won-profit-93CH-4939721"
+   },
+   {
+    "title": "Samsung Electronics IR, Q3 2026 earnings conference presentation",
+    "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_conference_eng.pdf"
+   },
+   {
+    "title": "The Elec, Samsung posts record revenue and profit in Q4 thanks to memory (Jan 2026)",
+    "url": "https://www.thelec.net/news/articleView.html?idxno=5567"
+   },
+   {
+    "title": "Samsung Electronics IR, Q3 2026 interim report",
+    "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf"
+   },
+   {
+    "title": "Yahoo Finance, Samsung Electronics Q3 FY2026 earnings call transcript",
+    "url": "https://finance.yahoo.com/quote/SMSN.L/earnings/SMSN.L-Q3-2026-earnings_call-718820.html"
    }
   ]
  },
@@ -16473,6 +27310,635 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "semianalysis": {
+  "slug": "semianalysis",
+  "name": "SemiAnalysis",
+  "mono": "SA",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no split published; 2026 revenue projected at $100M+",
+  "explainer": "SemiAnalysis is an independent research firm on chips and AI infrastructure. A free and paid newsletter reaches 318,000+ readers. Most money comes from institutional data models and consulting for hyperscalers, chipmakers and AI labs. For a PM, it shows a cheap public product used to sell expensive private ones.",
+  "how": "Writes a widely read newsletter, then sells deeper data models, research and consulting to the companies it covers.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "no exact split published",
+   "note": "Press reports say subscriptions are under 5% of revenue. Data models and consulting make up most of the rest. No exact shares are published."
+  },
+  "rows": [
+   {
+    "id": "newsletter",
+    "name": "Newsletter",
+    "mono": "Nl",
+    "price": {
+     "amount": "$500",
+     "unit": "per person per year; $400 first year"
+    },
+    "text": "Free and paid analysis on chips and AI. The public front door to everything else.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Annual subscription, group plans"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1,
+     6
+    ]
+   },
+   {
+    "id": "data-models",
+    "name": "Industry models",
+    "mono": "Dm",
+    "price": {
+     "amount": "Quote only",
+     "unit": "scoped to the client's use"
+    },
+    "text": "Institutional data models that track the supply chain SKU by SKU, from wafer fabs to data centres.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Licence, priced by sales team"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "core-research",
+    "name": "Core Research",
+    "mono": "Cr",
+    "price": {
+     "amount": "Quote only",
+     "unit": "scoped to the client's use"
+    },
+    "text": "Deeper institutional research reports, not included in the newsletter subscription.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Institutional subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2
+    ]
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting",
+    "mono": "Co",
+    "price": {
+     "amount": "Quote only",
+     "unit": "per project"
+    },
+    "text": "One-on-one projects for organisations working a specific question.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Project fee"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     4
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "$100M+ projected for 2026",
+     "note": "Up from ~$20M in 2025, mostly models and consulting.",
+     "tag": "estimate",
+     "by": "The Information",
+     "src": [
+      3,
+      7
+     ]
+    },
+    {
+     "value": "not published",
+     "note": "No priced round reported. A $400M investment fund is being raised, which is not a company valuation.",
+     "src": [
+      7
+     ]
+    },
+    {
+     "value": "318,000+ newsletter subscribers",
+     "note": "Free and paid combined. Paying share not published.",
+     "tag": "company",
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Private company, no quarterly results",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "2026 revenue is projected above $100M, about 5x the ~$20M reported for 2025, driven by data models and consulting.",
+     "src": [
+      3,
+      7
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "SemiAnalysis is raising a fund to invest in the AI infrastructure it researches, with a $400M target in a securities filing and $500M cited by Patel.",
+     "src": [
+      7,
+      4
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "It acquired Citrini Research, taking headcount to ~115 across both teams.",
+     "src": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Open benchmarks",
+     "feeds": [
+      "Newsletter",
+      "Industry models"
+     ],
+     "how": "Free public work that builds trust and brings in buyers of paid products.",
+     "items": [
+      {
+       "name": "InferenceMAX",
+       "what": "Open-source benchmark that re-runs nightly on hundreds of GPUs to track throughput and cost.",
+       "earn": "Free, builds credibility",
+       "mono": "IM",
+       "src": [
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Investing",
+     "feeds": [],
+     "how": "A new arm that puts money behind what the research covers.",
+     "items": [
+      {
+       "name": "SemiAnalysis Capital",
+       "what": "Venture fund for seed and Series A AI infrastructure companies.",
+       "earn": "Fund fees and returns, planned",
+       "mono": "SC",
+       "src": [
+        7,
+        4
+       ]
+      },
+      {
+       "name": "Citrini Research",
+       "what": "Investment research business acquired by SemiAnalysis.",
+       "earn": "Not published",
+       "mono": "Ci",
+       "src": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, outside core research",
+   "items": [
+    {
+     "id": "benchmarks",
+     "name": "Open benchmarks",
+     "mono": "IM",
+     "stage": "free",
+     "text": "InferenceMAX and related benchmarks, including a newer test where the best model scores 12%.",
+     "why": "Free to use and no revenue is reported, though it may feed sales.",
+     "charges": "Free, open source",
+     "storyIds": [
+      "semianalysis-gdpx-benchmark"
+     ],
+     "src": [
+      8
+     ]
+    },
+    {
+     "id": "capital",
+     "name": "SemiAnalysis Capital",
+     "mono": "SC",
+     "stage": "raising",
+     "text": "A venture fund investing in AI infrastructure startups.",
+     "why": "Fund is still being raised and adds no reported revenue yet.",
+     "charges": "Fund fees, planned",
+     "storyIds": [],
+     "src": [
+      7,
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From SemiAnalysis's own site and press reports to Dec 2026. Revenue figures are reported estimates, not audited. Next refresh when new revenue or fund news appears.",
+  "sources": [
+   {
+    "title": "SemiAnalysis, About (accessed Dec 2026)",
+    "url": "https://semianalysis.com/about/"
+   },
+   {
+    "title": "SemiAnalysis, Subscribe page (accessed Dec 2026)",
+    "url": "https://semianalysis.com/subscribe-to-semianalysis/?group=true&coupon=fe141654"
+   },
+   {
+    "title": "SemiAnalysis, FAQ: Newsletter, Core Research, Industry Models, Consulting (accessed Dec 2026)",
+    "url": "https://semianalysis.com/faq/"
+   },
+   {
+    "title": "KuCoin News, SemiAnalysis founder Dylan Patel, citing The Information (2026)",
+    "url": "https://www.kucoin.com/news/flash/semianalysis-founder-dylan-patel-from-beekeeper-to-semiconductor-industry-influencer"
+   },
+   {
+    "title": "Sourcery, Dylan Patel on SemiAnalysis, Citrini and the $500M fund (Nov 2026)",
+    "url": "https://www.sourcery.vc/p/breaking-dylan-patel-semianalysis"
+   },
+   {
+    "title": "Dealroom, SemiAnalysis: data centres, a $500m fund and the agent spend shift (Nov 2026)",
+    "url": "https://dealroom.co/news/talk-cBArIbI6gVA-semianalysis-data-centres-a-500m-fund-and-the-agent-spend-shift/"
+   },
+   {
+    "title": "ChainCatcher, SemiAnalysis expects revenue to exceed $100M, citing Substrate (Sep 2026)",
+    "url": "https://www.chaincatcher.com/en/article/2291013"
+   },
+   {
+    "title": "FourWeekMBA, SemiAnalysis is raising a $400 million fund (2026)",
+    "url": "https://fourweekmba.com/ai-semianalysis-400-million-fund-compute-intelligence-flywheel/"
+   },
+   {
+    "title": "Crusoe, The new AI benchmark: InferenceMAX by SemiAnalysis (Oct 2025)",
+    "url": "https://www.crusoe.ai/resources/blog/the-new-ai-benchmark-unlocking-real-world-performance-with-inferencemax-by-semianalysis"
+   }
+  ]
+ },
+ "sequoia": {
+  "slug": "sequoia",
+  "name": "Sequoia Capital",
+  "mono": "Sq",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "fee streams, not reported by share",
+  "explainer": "Sequoia is a venture firm. It invests other people's money in startups, from seed to late stage, and keeps a fee plus a share of the profit. It manages ~$82B. A PM should care because its fund design, with an evergreen structure and one-company funds, shapes who gets funded and how long they can stay private.",
+  "how": "Raises money from investors, backs startups, and earns annual management fees plus a cut of the gains.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "fee streams, not reported by share",
+   "note": "Sequoia is private and does not publish revenue. Fee rates are from press reports and may differ by fund."
+  },
+  "rows": [
+   {
+    "id": "venture-sub-funds",
+    "name": "Seed and venture sub-funds",
+    "mono": "Vn",
+    "price": {
+     "amount": "~2% + 30% carry",
+     "unit": "management fee plus share of gains"
+    },
+    "text": "Early-stage money for startups, held inside the Sequoia Capital Fund structure.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Management fee plus carried interest, as reported"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     4
+    ]
+   },
+   {
+    "id": "growth-expansion",
+    "name": "Growth and expansion funds",
+    "mono": "Gr",
+    "price": {
+     "amount": "~$7B",
+     "unit": "new expansion fund, raised 2026"
+    },
+    "text": "Later-stage cheques, mainly in AI, in the US and Europe.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Management fee plus carried interest"
+     },
+     {
+      "k": "2026",
+      "v": "~$7B raised, nearly double the $3.4B 2022 vehicle",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "evergreen-fund",
+    "name": "The Sequoia Fund (evergreen)",
+    "mono": "Ev",
+    "price": {
+     "amount": "<1% + hurdle",
+     "unit": "fee; performance fee over hurdle"
+    },
+    "text": "A permanent master fund with no 10-year cycle. It holds winners, including listed shares, for as long as it likes.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Under 1% fee, performance fee over a high hurdle, as reported"
+     },
+     {
+      "k": "Size",
+      "v": "$19.6B as of Feb 2025"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     4,
+     5
+    ]
+   },
+   {
+    "id": "stripe-fund",
+    "name": "Stripe-only fund",
+    "mono": "St",
+    "price": {
+     "amount": "not published",
+     "unit": "fee terms"
+    },
+    "text": "A new fund for Sequoia's Stripe stake that lets investors sell and Sequoia buy more.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Not published"
+     },
+     {
+      "k": "Dec 2026",
+      "v": "Being raised at a $159B Stripe valuation, per Axios",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Fee revenue. Sequoia is private.",
+     "src": []
+    },
+    {
+     "value": "$82.2B",
+     "note": "Regulatory assets under management, Form ADV, Nov 2026",
+     "tag": "filing",
+     "src": [
+      3
+     ]
+    },
+    {
+     "value": "~$10B",
+     "note": "New funds raised, announced Nov 2026",
+     "tag": "company",
+     "by": "Sequoia",
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed in late 2026",
+   "sub": "Private firm, so news not quarterly results",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "Sequoia said on Nov 4 it had raised ~$10B in new funds, alongside a reset that merges early-stage and growth investing.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "It raised ~$7B for its expansion strategy, nearly double the $3.4B vehicle from 2022, to back AI companies.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Sequoia is raising billions for a Stripe-only fund, valuing Stripe at $159B, so investors can sell while Sequoia keeps buying.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "shut",
+     "text": "It shut its Arc accelerator and Scouts programs and closed its London office as part of the Nov 2026 reset.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Form ADV filed Nov 4, 2026 shows $82.2B in regulatory assets under management.",
+     "src": [
+      3
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "programs and structures, by the fee line they feed",
+   "groups": [
+    {
+     "name": "Fund structure",
+     "feeds": [
+      "Seed and venture sub-funds",
+      "The Sequoia Fund (evergreen)"
+     ],
+     "how": "One master fund acts as sole investor in several sub-funds, per press reports.",
+     "items": [
+      {
+       "name": "Sequoia Capital Fund",
+       "what": "Evergreen master fund that is the single investor in the sub-funds.",
+       "earn": "Fees and carry",
+       "mono": "SCF",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "Seed and venture",
+       "what": "Sub-funds that back early startups.",
+       "earn": "Fee and carry",
+       "mono": "Sd",
+       "src": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Late-stage and special vehicles",
+     "feeds": [
+      "Growth and expansion funds",
+      "Stripe-only fund"
+     ],
+     "how": "Larger cheques into proven companies.",
+     "items": [
+      {
+       "name": "Expansion strategy",
+       "what": "Late-stage investing in the US and Europe, focused on AI.",
+       "earn": "Fee and carry",
+       "mono": "Ex",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Stripe fund",
+       "what": "Dedicated fund for the Stripe stake.",
+       "earn": "Not published",
+       "logo": "si:stripe",
+       "src": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Closed programs",
+     "feeds": [
+      "Seed and venture sub-funds"
+     ],
+     "how": "Early-stage programs Sequoia tried and shut in Nov 2026.",
+     "shut": true,
+     "items": [
+      {
+       "name": "Arc",
+       "what": "A batch accelerator for early startups. Shut Nov 2026.",
+       "earn": "Fed the seed pipeline",
+       "mono": "Ar",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Scouts",
+       "what": "A program of outside scouts who source deals. Shut Nov 2026.",
+       "earn": "Fed the seed pipeline",
+       "mono": "Sc",
+       "src": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, new vehicles",
+   "items": [
+    {
+     "id": "stripe-fund-bet",
+     "name": "Stripe-only fund",
+     "logo": "si:stripe",
+     "stage": "raising",
+     "text": "A dedicated vehicle for Stripe shares, letting investors cash out while Sequoia buys more.",
+     "why": "Terms are not published and it depends on Stripe staying private.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "asOf": "From Sequoia's Form ADV data and Nov to Dec 2026 press. Fee rates are as reported by press and not confirmed by Sequoia. Next refresh on new fund news.",
+  "sources": [
+   {
+    "title": "TechCrunch, Sequoia has raised $7B to expand its AI bets (Apr 16, 2026)",
+    "url": "https://techcrunch.com/2026/04/16/new-leaders-new-fund-sequoia-has-raised-7b-to-expand-its-ai-bets/"
+   },
+   {
+    "title": "Securities.io, Sequoia raises about $10 billion in new funds (Nov 4, 2026)",
+    "url": "https://www.securities.io/sequoia-raises-about-10-billion-in-new-funds-amid-firmwide-reset/"
+   },
+   {
+    "title": "TechCrunch, Sequoia raises massive new Stripe-only fund (Dec 15, 2026)",
+    "url": "https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/"
+   },
+   {
+    "title": "FormDS, Sequoia Capital Form ADV (filed Nov 4, 2026)",
+    "url": "https://www.formds.com/investment-advisers/sequoia-capital-operations-llc"
+   },
+   {
+    "title": "Fintech Inside, The Venture Capital Industry is Changing (#95)",
+    "url": "https://fintechinside.substack.com/p/ninetyfive"
+   },
+   {
+    "title": "Bloomberg Law, Sequoia evergreen fund grows to almost $20 billion (Feb 6, 2025)",
+    "url": "https://news.bloomberglaw.com/private-equity/sequoia-capitals-evergreen-fund-grows-to-almost-20-billion"
+   }
+  ]
+ },
  "shopify": {
   "slug": "shopify",
   "name": "Shopify",
@@ -16776,6 +28242,421 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "slack": {
+  "slug": "slack",
+  "name": "Slack",
+  "logo": "si:slack",
+  "mono": "Sl",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "list price per user a month, billed annually",
+  "explainer": "Slack is a workplace chat tool that teams pay for by the seat. Salesforce bought it in 2021 and now pitches it as the place where people and AI agents work together. Revenue is not reported on its own. A PM should watch how AI features are gated across plans: Slackbot is bundled, capped, then metered.",
+  "how": "Charges per active user a month on four tiers, and moves AI from a paid add-on into the higher plans, with metered credits above the caps.",
+  "mix": {
+   "title": "What customers pay",
+   "sub": "list price per user a month",
+   "note": "Salesforce reports Slack inside one line, \"Agentforce 360 Platform, Slack and Other\", so there is no revenue split by plan."
+  },
+  "rows": [
+   {
+    "id": "free",
+    "name": "Free",
+    "mono": "Fr",
+    "price": {
+     "amount": "$0",
+     "unit": "per user a month"
+    },
+    "text": "Entry plan for small teams. Limited history, a gateway to paid plans.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Free, with a limited Slackbot trial"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     9,
+     10
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Pro",
+    "mono": "Pr",
+    "price": {
+     "amount": "$7.25",
+     "unit": "per user a month, annual ($8.75 monthly)"
+    },
+    "text": "The default paid plan for growing teams. Billed only for active users.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per active seat"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     4,
+     5
+    ]
+   },
+   {
+    "id": "business-plus",
+    "name": "Business+",
+    "mono": "B+",
+    "price": {
+     "amount": "$15",
+     "unit": "per user a month, annual ($18 monthly)"
+    },
+    "text": "Adds admin controls and the full AI set, including Slackbot at 15 messages per user a week.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per active seat, Flex Credits above the Slackbot cap"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "slack-ai-multi-cloud"
+    ],
+    "src": [
+     4,
+     9,
+     10
+    ]
+   },
+   {
+    "id": "enterprise-plus",
+    "name": "Enterprise+",
+    "mono": "E+",
+    "price": {
+     "amount": "$45",
+     "unit": "per user a month, annual list"
+    },
+    "text": "For large organisations: enterprise search across connected apps, security and governance.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per seat, sold through sales"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "slack-agent-context-channels"
+    ],
+    "src": [
+     4,
+     5
+    ]
+   },
+   {
+    "id": "slackbot-credits",
+    "name": "Slackbot and agents",
+    "mono": "Sb",
+    "price": {
+     "amount": "Bundled",
+     "unit": "in Business+/Enterprise+; Flex Credits"
+    },
+    "text": "The AI agent inside Slack. Bundled in plans for now, with usage-based pricing flagged for newer features.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Bundled, then metered"
+     },
+     {
+      "k": "Q3 FY2027",
+      "v": "2M+ monthly users, up 75% on the prior quarter",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "slack-ai-multi-cloud",
+     "slack-agent-context-channels"
+    ],
+    "src": [
+     0,
+     6,
+     10
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Salesforce reports Slack inside a $8.88B line that also holds Informatica and the platform",
+     "tag": "filing",
+     "src": [
+      2
+     ]
+    },
+    {
+     "value": "$27.1B",
+     "note": "Salesforce's purchase price for Slack, closed 2021",
+     "tag": "filing",
+     "src": [
+      8
+     ]
+    },
+    {
+     "value": "Not published",
+     "note": "Slack customer count is not reported",
+     "src": []
+    }
+   ],
+   "full": {
+    "sub": "what Salesforce has said",
+    "chart": {
+     "title": "Slack revenue",
+     "sub": "$M",
+     "label": "Slack revenue, last standalone figure and an estimate that applies Salesforce's ~2.5x claim to it.",
+     "points": [
+      {
+       "date": "2021-01",
+       "value": 902.6,
+       "label": "$903M",
+       "tag": "company",
+       "src": [
+        3
+       ]
+      },
+      {
+       "date": "2026-09",
+       "value": 2300,
+       "label": "~$2.3B",
+       "tag": "estimate",
+       "by": "usecarly",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    "groups": [
+     {
+      "title": "Revenue clues",
+      "sub": "no standalone figure since the deal",
+      "stats": [
+       {
+        "value": "$902.6M",
+        "note": "Last reported standalone Slack revenue, before the Salesforce deal",
+        "tag": "company",
+        "src": [
+         3
+        ]
+       },
+       {
+        "value": "~2.5x",
+        "note": "Slack revenue since acquisition, per Salesforce's Sep 2026 Dreamforce deck. No baseline given",
+        "tag": "company",
+        "src": [
+         3
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed in Q3 FY2027",
+   "sub": "Salesforce quarter reported Dec 2, 2026",
+   "items": [
+    {
+     "kind": "up",
+     "text": "Slack new logos grew 41% year over year, four points faster than the prior quarter, as customers bought it to run agents beside staff.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Slackbot passed 2 million monthly active users, up 75% quarter over quarter.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Slack now hosts 238,000 third-party agents, and it appeared in all of Salesforce's top 10 deals.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Slack opened Slackbot to Free and Pro at 15 messages per user a week in Nov 2026, then tested pulling it back.",
+     "src": [
+      7
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "Enterprise+ now lists at $45 per user a month, and Business+ customers can buy Flex Credits to raise Slackbot limits.",
+     "src": [
+      4,
+      10
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the plan they feed",
+   "groups": [
+    {
+     "name": "AI and agents",
+     "feeds": [
+      "Business+",
+      "Enterprise+",
+      "Slackbot and agents"
+     ],
+     "how": "The AI layer that justifies the higher tiers.",
+     "items": [
+      {
+       "name": "Slackbot",
+       "what": "Personal AI agent that searches, summarises and runs tasks.",
+       "earn": "Bundled, Flex Credits above cap",
+       "mono": "Sb",
+       "src": [
+        5,
+        6
+       ]
+      },
+      {
+       "name": "AI search and recaps",
+       "what": "Answers, channel recaps, translations and file summaries.",
+       "earn": "Included in Business+",
+       "mono": "AI",
+       "src": [
+        5
+       ]
+      },
+      {
+       "name": "Enterprise search",
+       "what": "Search across connected apps such as other work tools.",
+       "earn": "Enterprise+ only",
+       "mono": "Es",
+       "src": [
+        5
+       ]
+      },
+      {
+       "name": "Third-party agents",
+       "what": "Agents from partners that work in channels.",
+       "earn": "Pull more seats",
+       "mono": "Ag",
+       "src": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call",
+   "items": [
+    {
+     "id": "slackbot-metered",
+     "name": "Slackbot usage pricing",
+     "logo": "si:slack",
+     "stage": "early revenue",
+     "text": "Slack may move advanced Slackbot features released after June 2026 to consumption pricing, with 30 days' notice.",
+     "why": "Credit revenue is not reported, and the caps are still moving.",
+     "charges": "Flex Credits, usage-based",
+     "storyIds": [
+      "slack-ai-multi-cloud"
+     ],
+     "src": [
+      6,
+      10
+     ]
+    },
+    {
+     "id": "agent-infrastructure",
+     "name": "Slack as agent infrastructure",
+     "mono": "Ag",
+     "stage": "early",
+     "text": "Slack as the shared workspace where teams run agents from many vendors.",
+     "why": "Agent counts are up, but no revenue is tied to them.",
+     "charges": "Not published",
+     "storyIds": [
+      "slack-agent-context-channels",
+      "slack-agentic-e2e-testing"
+     ],
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "asOf": "From Salesforce's FY2026 10-K and Q3 FY2027 results, plus Slack's published prices as listed by third-party trackers in Oct to Dec 2026. Slack revenue is not reported. Next refresh after Q4 FY2027 earnings.",
+  "sources": [
+   {
+    "title": "Salesforce, Record Third Quarter Fiscal 2027 Results (Dec 2, 2026)",
+    "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/"
+   },
+   {
+    "title": "Yahoo Finance, Salesforce Q3 FY2027 earnings call highlights (Dec 2026)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-inc-crm-q3-2027-002030359.html"
+   },
+   {
+    "title": "Salesforce, Form 10-K for FY2026 (SEC, Mar 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm"
+   },
+   {
+    "title": "Carly, Slack statistics 2026",
+    "url": "https://www.usecarly.com/blog/slack-statistics/"
+   },
+   {
+    "title": "Ando, Slack pricing explained (2026)",
+    "url": "https://www.ando.so/blog/slack-pricing-explained"
+   },
+   {
+    "title": "iamglad.ai, Slack AI pricing guide (Oct 2026)",
+    "url": "https://iamglad.ai/guides/slack-ai-pricing"
+   },
+   {
+    "title": "Salesfix, Slack 2026 Salesforce updates",
+    "url": "https://www.salesfix.com.au/blog/blog-slack-2026-salesforce-updates/"
+   },
+   {
+    "title": "PricingSaaS, Slack tested pulling Slackbot off Free and Pro (Nov 19, 2026)",
+    "url": "https://pricingsaas.com/news/article/slack-tested-pulling-slackbot-off-free-and-pro-plans"
+   },
+   {
+    "title": "10kvi, Salesforce FY2026 annual report analysis",
+    "url": "https://10kvi.com/wp-content/uploads/2026/09/crm-annual-report-analysis-fy2026.html"
+   },
+   {
+    "title": "Superdupr, Slack pricing in 2026 (updated Dec 7, 2026)",
+    "url": "https://superdupr.com/blog/slack-pricing"
+   },
+   {
+    "title": "Startupcredits.fyi, Slack pricing (Dec 2026)",
+    "url": "https://startupcredits.fyi/blog/slack-pricing/"
+   }
+  ]
+ },
  "snap": {
   "slug": "snap",
   "name": "Snap Inc.",
@@ -17060,6 +28941,311 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Snap Q1 2026 investor letter, 8-K (SEC, 2026)",
     "url": "https://www.sec.gov/Archives/edgar/data/0001564408/000156440826000024/snapincq12026investorlet.htm"
+   }
+  ]
+ },
+ "soundcloud": {
+  "slug": "soundcloud",
+  "name": "SoundCloud",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "price list by line; no revenue split published",
+  "explainer": "SoundCloud is a music streaming site where artists upload their own tracks and fans listen free or pay. It earns from listener subscriptions, ads and paid plans for artists. Plans for artists include distribution and 100% royalties. For a PM, it shows a two-sided product that charges both sides, and now bets on selling direct.",
+  "how": "Charges listeners for ad-free, offline listening, shows ads to free listeners, and sells artists paid tools and distribution.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "no revenue by line published",
+   "note": "SoundCloud does not publish revenue by line, so no shares are shown."
+  },
+  "rows": [
+   {
+    "id": "listener-subscriptions",
+    "name": "Listener subscriptions",
+    "mono": "Go",
+    "price": {
+     "amount": "$4.99 / $11.99",
+     "unit": "per month, Go / Go+"
+    },
+    "text": "Go and Go+ for fans who want ad-free, offline listening to the full catalog.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Monthly subscription, 30-day Go+ trial"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "soundcloud-library-sync"
+    ],
+    "src": [
+     2,
+     6
+    ]
+   },
+   {
+    "id": "advertising",
+    "name": "Advertising",
+    "mono": "Ad",
+    "price": {
+     "amount": "Free",
+     "unit": "to listeners, ad-supported"
+    },
+    "text": "Ads on the free tier, where some Go-only tracks stop after a few plays.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ads, with an upsell to Go"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     10
+    ]
+   },
+   {
+    "id": "artist-subscriptions",
+    "name": "Artist subscriptions",
+    "mono": "Ar",
+    "price": {
+     "amount": "$3.25 / $8.25",
+     "unit": "per month, Artist / Pro"
+    },
+    "text": "Paid plans for creators: uploads, distribution to other services and monetization.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Annual subscription, $39 or $99 a year"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Revenue or ARR. SoundCloud has not released recent group figures.",
+     "src": []
+    },
+    {
+     "value": ">$1B",
+     "note": "Price owners Raine and Temasek reportedly sought in a 2024 sale exploration.",
+     "tag": "estimate",
+     "by": "Sky News via Dexerto",
+     "src": [
+      5
+     ]
+    },
+    {
+     "value": "Not published",
+     "note": "Paying subscribers and monthly users.",
+     "src": []
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed in 2026",
+   "sub": "No quarterly results. Product and pricing news",
+   "items": [
+    {
+     "kind": "new",
+     "text": "SoundCloud began a beta of direct music sales with no commission, open to a small group of Artist Pro creators.",
+     "src": [
+      3,
+      9
+     ]
+    },
+    {
+     "kind": "bet",
+     "text": "SoundCloud acquired Nina Protocol in July 2026, after the indie music platform shut down; terms were not disclosed.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "The Artist plan sits between free Basic and Artist Pro, at $3.25 a month billed yearly.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Move Your Music lets free and paid users import playlists and likes from other services into the mobile app.",
+     "src": [
+      6
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "SoundCloud launched its 2026 Playback year-end recap on Dec 3, for listeners and artists.",
+     "src": [
+      8
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller products, by the line they feed",
+   "groups": [
+    {
+     "name": "Artist tools",
+     "feeds": [
+      "Artist subscriptions"
+     ],
+     "how": "Features that give artists a reason to pay for a plan.",
+     "items": [
+      {
+       "name": "Distribution",
+       "what": "Sends tracks to other music services.",
+       "earn": "Included in artist plans",
+       "mono": "Di",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Fan-powered royalties",
+       "what": "Pays artists from their own fans’ listening, not total streams.",
+       "earn": "Pays artists; drives uploads",
+       "mono": "FP",
+       "src": [
+        7
+       ]
+      },
+      {
+       "name": "Direct music purchases",
+       "what": "Fans buy and download tracks from artist profiles.",
+       "earn": "No commission in beta",
+       "mono": "Bu",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Listener features",
+     "feeds": [
+      "Listener subscriptions"
+     ],
+     "how": "Tools that bring fans in and keep them.",
+     "items": [
+      {
+       "name": "Move Your Music",
+       "what": "Imports playlists and likes from Spotify, Apple Music and others.",
+       "earn": "Feeds Go and Go+",
+       "mono": "MY",
+       "src": [
+        6
+       ]
+      },
+      {
+       "name": "Playback",
+       "what": "Year-end listening recap.",
+       "earn": "Engagement",
+       "mono": "Pb",
+       "src": [
+        8
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, not yet moving revenue",
+   "items": [
+    {
+     "id": "direct-purchases",
+     "name": "Direct music purchases",
+     "mono": "Bu",
+     "stage": "beta",
+     "text": "Artist Pro creators sell downloads from their profiles. SoundCloud takes no commission.",
+     "why": "A tiny beta that earns SoundCloud nothing directly; it pulls artists toward paid plans.",
+     "charges": "No commission, beta",
+     "storyIds": [],
+     "src": [
+      3,
+      9
+     ]
+    },
+    {
+     "id": "nina-protocol",
+     "name": "Nina Protocol",
+     "mono": "Ni",
+     "stage": "acquired",
+     "text": "Indie music platform, bought after it shut down, with its editorial archive and genre map.",
+     "why": "Terms are undisclosed and no revenue line is tied to it.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": [
+      4
+     ]
+    }
+   ]
+  },
+  "asOf": "From SoundCloud pricing pages and press through Dec 2026. SoundCloud publishes no revenue by line; the valuation is a 2024 press report. Go+ prices vary by source; the checkout page is used.",
+  "sources": [
+   {
+    "title": "Music Week, SoundCloud launches affordable artist subscription plan",
+    "url": "https://www.musicweek.com/digital/read/soundcloud-launches-affordable-artist-subscription-plan-for-emerging-talent/091078"
+   },
+   {
+    "title": "SoundCloud, artist plans pricing page",
+    "url": "https://soundcloud.com/getstarted/pricing/"
+   },
+   {
+    "title": "SoundCloud, Go and Go+ checkout page",
+    "url": "https://checkout.soundcloud.com/go"
+   },
+   {
+    "title": "The Source, SoundCloud launches direct music purchases (Aug 28, 2026)",
+    "url": "https://thesource.com/2026/08/28/soundcloud-direct-music-purchases-artist-pro/"
+   },
+   {
+    "title": "TechCrunch, SoundCloud acquires Nina Protocol (Jul 22, 2026)",
+    "url": "https://techcrunch.com/2026/07/22/soundcloud-acquires-decentralized-music-platform-nina-protocol-months-after-its-shutdown/"
+   },
+   {
+    "title": "Dexerto, SoundCloud reportedly up for sale, citing Sky News (Jan 8, 2024)",
+    "url": "https://www.dexerto.com/tech/soundcloud-reportedly-up-for-sale-with-massive-1b-valuation-2465001/"
+   },
+   {
+    "title": "SoundCloud Help, Move Your Music to SoundCloud",
+    "url": "https://help.soundcloud.com/hc/en-us/articles/35649172918811-Move-Your-Music-to-SoundCloud"
+   },
+   {
+    "title": "AVC, Fan Powered Royalties (Mar 2021)",
+    "url": "https://avc.com/2021/03/fan-powered-royalties/"
+   },
+   {
+    "title": "Hits Daily Double, SoundCloud's Playback tracks your year (Dec 3, 2026)",
+    "url": "https://www.hitsdailydouble.com/news/streaming/soundcloud-playback-2026-12-03"
+   },
+   {
+    "title": "We Rave You, SoundCloud direct music sales with no commission (Sep 2026)",
+    "url": "https://weraveyou.com/2026/09/soundcloud-direct-music-purchases-zero-commission/"
+   },
+   {
+    "title": "Unstore, Is SoundCloud worth it in 2026",
+    "url": "https://unstore.io/discover/is-soundcloud-worth-it-2026/"
    }
   ]
  },
@@ -17367,6 +29553,461 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Investing.com, Spotify Q3 2026 slides (Oct 2026)",
     "url": "https://www.investing.com/news/company-news/spotify-q3-2026-slides-margins-expand-as-ad-revenue-accelerates-93CH-4966363"
+   }
+  ]
+ },
+ "standard-intelligence": {
+  "slug": "standard-intelligence",
+  "name": "Standard Intelligence",
+  "mono": "SI",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no revenue lines published",
+  "explainer": "Standard Intelligence is a six-person San Francisco lab building models that learn to use computers from raw screen video, not text. It has published no prices or revenue and is funded by a $75M round. For a PM, it is a clean case of a lab betting on a new training method before choosing a product.",
+  "how": "Raises venture money to train models, ships research and open-source releases, and has not yet published a way to charge for them.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "no revenue published",
+   "note": "Funding is the only known source of cash. Revenue, customers and pricing are not published."
+  },
+  "rows": [
+   {
+    "id": "fdm",
+    "name": "FDM-1 computer-use model",
+    "mono": "FD",
+    "price": {
+     "amount": "Not published",
+     "unit": "no public pricing or API"
+    },
+    "text": "A foundation model trained on 11 million hours of screen video. It predicts the next mouse move, click and keystroke.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Not published"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "standard-intelligence-pixel-pretraining"
+    ],
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "hertz-dev",
+    "name": "hertz-dev",
+    "mono": "hz",
+    "price": {
+     "amount": "Free",
+     "unit": "open source"
+    },
+    "text": "Open-source 8.5B-parameter model for conversational speech, released as a research base model.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Free, open source"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Revenue or ARR",
+     "src": []
+    },
+    {
+     "value": "~$500M",
+     "note": "Valuation after the $75M round",
+     "tag": "estimate",
+     "by": "Dealroom",
+     "src": [
+      0
+     ]
+    },
+    {
+     "value": "Not published",
+     "note": "Customers",
+     "src": []
+    }
+   ],
+   "full": {
+    "sub": "what we know",
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "private round",
+      "stats": [
+       {
+        "value": "$75M",
+        "note": "Round led by Sequoia and Spark Capital, with angels including Andrej Karpathy.",
+        "tag": "company",
+        "src": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Team",
+      "sub": "size",
+      "stats": [
+       {
+        "value": "~6 people",
+        "note": "Employee count listed by a data aggregator.",
+        "tag": "estimate",
+        "by": "StockAnalysis",
+        "src": [
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Funding news, no quarterly results",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "Standard Intelligence raised $75M from Sequoia and Spark Capital, to scale compute for FDM-1 and fund longer-term research.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "Dealroom lists the round at a ~$500M valuation, an estimate not confirmed by the company.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "FDM-1 launched in 2026, trained on 11 million hours of computer-use video.",
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "no smaller businesses yet",
+   "groups": [
+    {
+     "name": "Research releases",
+     "feeds": [
+      "FDM-1 computer-use model",
+      "hertz-dev"
+     ],
+     "how": "Open releases and papers that build the lab's name. Nothing is charged yet.",
+     "items": [
+      {
+       "name": "Pixel pretraining",
+       "what": "Training an agent on screen video instead of text.",
+       "earn": "Not monetised",
+       "mono": "Px",
+       "src": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside FDM-1",
+   "items": [
+    {
+     "id": "fdm-series",
+     "name": "FDM model series",
+     "mono": "FD",
+     "stage": "pre-revenue",
+     "text": "Computer-use models trained directly on video, aimed at general computer tasks.",
+     "why": "No pricing, product or customers are published; the pitch rests on scaling compute.",
+     "charges": "Not published",
+     "storyIds": [
+      "standard-intelligence-pixel-pretraining"
+     ],
+     "src": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  "asOf": "From public funding posts and press as of Dec 2026. The company has published no financials. Next refresh when it names a product or price.",
+  "sources": [
+   {
+    "title": "Dealroom, Standard Intelligence company information (2026)",
+    "url": "https://app.dealroom.co/companies/standard_intelligence"
+   },
+   {
+    "title": "Standard Intelligence on X, $75M funding announcement (2026)",
+    "url": "https://x.com/si_pbc/status/2049894469122818383"
+   },
+   {
+    "title": "StockAnalysis, Standard Intelligence valuation, funding and news (2026)",
+    "url": "https://stockanalysis.com/private/standard-intelligence/"
+   },
+   {
+    "title": "Sonya Huang (Sequoia), Standard Intelligence's $75M Series A (2026)",
+    "url": "https://x.com/sonyatweetybird/article/2049875617479618712"
+   }
+  ]
+ },
+ "stratechery": {
+  "slug": "stratechery",
+  "name": "Stratechery",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "Private company, no quarterly results",
+  "explainer": "Stratechery is Ben Thompson's analysis of tech and media strategy. Weekly articles are free. Paying readers get a daily update, interviews and a bundle of podcasts for $15 a month. Revenue is mostly subscriptions, with no ads. For a PM, it is a clean case of free content feeding a bundled subscription.",
+  "how": "Gives away weekly articles, then sells one bundled subscription, to individuals and to teams at volume discounts.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "subscriptions, revenue by line not published",
+   "note": "Stratechery does not publish revenue by line. Subscriptions are the main source; outside estimates only cover 2020."
+  },
+  "rows": [
+   {
+    "id": "plus-individual",
+    "name": "Stratechery Plus",
+    "mono": "S+",
+    "price": {
+     "amount": "$15 / month or $150 / year",
+     "unit": "per subscriber"
+    },
+    "text": "One paid plan: the subscriber-only Stratechery Update, interviews and five podcasts.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Subscription, monthly or annual, auto-renewing"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   },
+   {
+    "id": "team",
+    "name": "Team subscriptions",
+    "mono": "Tm",
+    "price": {
+     "amount": "$150 to $75 / year",
+     "unit": "per seat, by volume"
+    },
+    "text": "Annual licences for companies, cheaper per seat as the team grows.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Annual seats: $150 for 1-4, $135 for 5-49, $75 for 1,000+"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     1
+    ]
+   },
+   {
+    "id": "free-articles",
+    "name": "Free weekly articles",
+    "mono": "Fr",
+    "price": {
+     "amount": "$0",
+     "unit": "free account"
+    },
+    "text": "Free account with weekly articles by email or RSS. The funnel into Plus.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Free, upgrades to Plus"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     4
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$3M+ a year",
+     "note": "Outside estimate of 2020 revenue; no later figure published",
+     "tag": "estimate",
+     "by": "Hyperlinked (Medium), Fortune",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "value": "not published",
+     "note": "Valuation. Self-funded, no outside investors listed",
+     "src": []
+    },
+    {
+     "value": "~25,000 paid",
+     "note": "Members counted in the forum software in Feb 2020; no later count",
+     "tag": "estimate",
+     "by": "Hyperlinked (Medium)",
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed recently",
+   "sub": "Private company, no quarterly results",
+   "items": [
+    {
+     "kind": "price",
+     "text": "Plus costs $15 a month or $150 a year, with team seats from $150 down to $75 a year by volume.",
+     "src": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "podcasts and free content, by the line they feed",
+   "groups": [
+    {
+     "name": "Bundled podcasts",
+     "feeds": [
+      "Stratechery Plus"
+     ],
+     "how": "Shows that add reasons to stay subscribed. Paid through the Plus fee.",
+     "items": [
+      {
+       "name": "Sharp Tech",
+       "what": "Podcast with Andrew Sharp on how technology works and its effects.",
+       "earn": "Inside Plus",
+       "mono": "ST",
+       "src": [
+        5
+       ]
+      },
+      {
+       "name": "Dithering",
+       "what": "Twice-weekly 15-minute podcast with John Gruber.",
+       "earn": "Inside Plus",
+       "mono": "Di",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Sharp China",
+       "what": "Weekly podcast on China with Bill Bishop.",
+       "earn": "Inside Plus",
+       "mono": "SC",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Greatest of All Talk",
+       "what": "NBA and national parks podcast with Ben Golliver.",
+       "earn": "Inside Plus",
+       "mono": "GA",
+       "src": [
+        0
+       ]
+      },
+      {
+       "name": "Asianometry",
+       "what": "Podcast bundled into Plus.",
+       "earn": "Inside Plus",
+       "mono": "As",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Free content",
+     "feeds": [
+      "Free weekly articles"
+     ],
+     "how": "Public writing that builds the audience before any payment.",
+     "items": [
+      {
+       "name": "Weekly Articles",
+       "what": "Free articles and a free podcast feed for account holders.",
+       "earn": "Funnel to Plus",
+       "mono": "WA",
+       "src": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "none we can see",
+   "items": []
+  },
+  "asOf": "From Stratechery's own pricing pages and press. Revenue and subscriber figures are outside estimates from 2020 and are not current. Next refresh on any pricing change.",
+  "sources": [
+   {
+    "title": "Stratechery, Stratechery Plus pricing page (Dec 2026)",
+    "url": "https://stratechery.com/stratechery-plus/"
+   },
+   {
+    "title": "Stratechery Passport, team subscription pricing",
+    "url": "https://stratechery.passport.online/member/team/4ycW4SE71Cy6ryrijywbTG"
+   },
+   {
+    "title": "Hyperlinked (Medium), Stratechery should have crossed $3 million in profits in 2020",
+    "url": "https://medium.com/hyperlinked/ben-thompsons-stratechery-should-be-crossing-3-million-in-profits-this-year-c146433f0458"
+   },
+   {
+    "title": "Fortune, Creator 25: Ben Thompson / Stratechery (2021)",
+    "url": "https://fortune.com/ranking/creator-25/2021/ben-thompson-stratechery"
+   },
+   {
+    "title": "Stratechery, Introducing Passport (2021)",
+    "url": "https://stratechery.com/2021/passport/"
+   },
+   {
+    "title": "Stratechery, Sharp Tech and Stratechery Plus (Sep 20, 2022)",
+    "url": "https://stratechery.com/2022/sharp-tech-and-stratechery-plus/"
    }
   ]
  },
@@ -18637,6 +31278,344 @@ export const BUSINESS: Record<string, BusinessModel> = {
    }
   ]
  },
+ "techcrunch": {
+  "slug": "techcrunch",
+  "name": "TechCrunch",
+  "mono": "TC",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no revenue split published",
+  "explainer": "TechCrunch is a free tech news site covering startups, venture capital and AI. Founders, investors and brands pay for the audience it builds: through sponsorship, ads and, increasingly, paid events like Disrupt. Regent, a private equity firm, bought it from Yahoo in 2025. A PM can learn how a media brand turns attention into conference tickets.",
+  "how": "Free news builds a startup audience, then events and sponsors charge for access to it.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "no revenue split published",
+   "note": "TechCrunch is private and does not publish revenue by line. Lines below are listed by price, not share."
+  },
+  "rows": [
+   {
+    "id": "events",
+    "name": "Events",
+    "mono": "Ev",
+    "price": {
+     "amount": "$949 to $999",
+     "unit": "per Disrupt 2026 pass"
+    },
+    "text": "Disrupt, Founder Summit and StrictlyVC gatherings for founders and investors. The best-documented paid product.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Tickets, tiered by role; group and student passes"
+     },
+     {
+      "k": "Oct 2026",
+      "v": "Mid-event 50% off for the last two days of Disrupt",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     2,
+     3,
+     6
+    ]
+   },
+   {
+    "id": "sponsorship",
+    "name": "Sponsorship and advertising",
+    "mono": "Ad",
+    "price": {
+     "amount": "Not published",
+     "unit": "negotiated per sponsor"
+    },
+    "text": "Brands pay to reach founders and investors through the site, newsletters, podcasts and event stages.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Sponsorship and ads"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "startup-packages",
+    "name": "Startup exhibition packages",
+    "mono": "SA",
+    "price": {
+     "amount": "Priced separately",
+     "unit": "from the Disrupt pass"
+    },
+    "text": "Startups buy booth space at Disrupt, such as Startup Alley, and pitch slots at Startup Battlefield.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Exhibitor fee"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     9
+    ]
+   },
+   {
+    "id": "tc-plus",
+    "name": "TechCrunch+",
+    "mono": "TC+",
+    "price": {
+     "amount": "$15 / $99",
+     "unit": "per month / per year, when offered"
+    },
+    "text": "Paid membership with investor surveys and fundraising advice. Wound down in 2024 after layoffs.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Subscription"
+     },
+     {
+      "k": "Stage",
+      "v": "Sunsetting"
+     }
+    ],
+    "state": {
+     "kind": "shut",
+     "label": "Shut, wound down 2024"
+    },
+    "storyIds": [],
+    "src": [
+     5,
+     8
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "Not published",
+     "note": "Revenue. Regent has not disclosed it.",
+     "src": []
+    },
+    {
+     "value": "Not published",
+     "note": "Valuation. Regent did not disclose the Yahoo deal price.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "~10,000",
+     "note": "Attendees at Disrupt 2025, per the organiser.",
+     "tag": "company",
+     "by": "TechCrunch",
+     "src": [
+      6
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed lately",
+   "sub": "Latest events, to Dec 2026",
+   "items": [
+    {
+     "kind": "grow",
+     "text": "Disrupt 2026 ran Oct 13 to 15 at Moscone West in San Francisco, after ~10,000 people came to Disrupt 2025.",
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "kind": "price",
+     "text": "For the last two days of Disrupt 2026, passes went 50% off, to $525 for Attendee and $550 for Founder, to fill seats.",
+     "src": [
+      3
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Founder Summit 2026 ran in Boston on Nov 4, and StrictlyVC Mountain View is set for Feb 4, 2027, with a 2027 waitlist open.",
+     "src": [
+      7
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "Regent, a private equity firm, bought TechCrunch from Yahoo in 2025 for an undisclosed amount.",
+     "src": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Event brands",
+     "feeds": [
+      "Events"
+     ],
+     "how": "Paid gatherings that sell tickets and sponsor slots.",
+     "items": [
+      {
+       "name": "TechCrunch Disrupt",
+       "what": "Three-day startup conference in San Francisco.",
+       "earn": "Tickets, sponsors, booths",
+       "mono": "D",
+       "src": [
+        2,
+        6
+       ]
+      },
+      {
+       "name": "Founder Summit",
+       "what": "One-day event for early-stage founders, in Boston in 2026.",
+       "earn": "Tickets and sponsors",
+       "mono": "FS",
+       "src": [
+        7
+       ]
+      },
+      {
+       "name": "StrictlyVC",
+       "what": "Investor-focused newsletter and city events, bought in 2023.",
+       "earn": "Sponsorships and tickets",
+       "mono": "SV",
+       "src": [
+        4,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Startup showcases",
+     "feeds": [
+      "Startup exhibition packages"
+     ],
+     "how": "Places where startups pay to be seen.",
+     "items": [
+      {
+       "name": "Startup Battlefield",
+       "what": "Pitch competition for early startups, run at Disrupt.",
+       "earn": "Startup fees, sponsors",
+       "mono": "SB",
+       "src": [
+        3
+       ]
+      },
+      {
+       "name": "Startup Alley",
+       "what": "Exhibition floor at Disrupt.",
+       "earn": "Exhibitor packages",
+       "mono": "SA",
+       "src": [
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Shut: paid membership",
+     "feeds": [
+      "TechCrunch+"
+     ],
+     "how": "Tried selling analysis directly to readers.",
+     "shut": true,
+     "items": [
+      {
+       "name": "TC+",
+       "what": "Members-only articles, started in 2019 as ExtraCrunch and closed in 2024.",
+       "earn": "$15 a month or $99 a year",
+       "mono": "TC+",
+       "src": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call",
+   "items": [
+    {
+     "id": "sponsor-series",
+     "name": "Sponsor-led event series",
+     "mono": "SE",
+     "stage": "early",
+     "text": "Brand-backed events such as Stripe x Startup Battlefield, held in Aug 2026 outside the big conferences.",
+     "why": "Pay terms are not published and it has no stated revenue yet.",
+     "charges": "Sponsor fees, not published",
+     "storyIds": [],
+     "src": [
+      7
+     ]
+    }
+   ]
+  },
+  "asOf": "From TechCrunch event pages and press coverage to Dec 2026. Revenue is not published, so there are no shares. Pass prices change by date.",
+  "sources": [
+   {
+    "title": "MediaPost, Yahoo sells TechCrunch to investment firm Regent (Mar 24, 2025)",
+    "url": "https://www.mediapost.com/publications/article/404443/None"
+   },
+   {
+    "title": "Yahoo Finance UK, Yahoo sells TechCrunch to investment firm Regent (Mar 21, 2025)",
+    "url": "https://uk.finance.yahoo.com/news/yahoo-sells-techcrunch-investment-firm-163846417.html"
+   },
+   {
+    "title": "TechCrunch, Disrupt 2026 tickets",
+    "url": "https://techcrunch.com/events/techcrunch-disrupt/tickets/?amp=&amp=&amp=&amp=&promo=post_01Aspeakers_06272025"
+   },
+   {
+    "title": "TechCrunch, Save 50% on your Disrupt 2026 ticket (Oct 14, 2026)",
+    "url": "https://techcrunch.com/2026/10/14/save-50-on-your-techcrunch-disrupt-2026-ticket-and-join-the-last-two-days-in-san-francisco/"
+   },
+   {
+    "title": "Axios, TechCrunch acquires StrictlyVC (Aug 29, 2023)",
+    "url": "https://www.axios.com/2023/08/29/techcrunch-acquires-strictlyvc-connie-loizos"
+   },
+   {
+    "title": "Talking Biz News, TechCrunch is ending its paid subscription product TC+ (Jan 30, 2024)",
+    "url": "https://talkingbiznews.com/media-news/techcrunch-is-ending-its-paid-subscription-product-tc/"
+   },
+   {
+    "title": "DevX, TechCrunch Disrupt 2025 hits San Francisco (Oct 2025)",
+    "url": "https://www.devx.com/daily-news/techcrunch-disrupt-2025-hits-san-francisco/"
+   },
+   {
+    "title": "TechCrunch, events archive",
+    "url": "https://techcrunch.com/events/"
+   },
+   {
+    "title": "Subscription Insider, TechCrunch+ membership ending",
+    "url": "https://www.subscriptioninsider.com/topics/industry-announcements/techcrunch-subscription-service-ending-amid-broader-industry-shifts"
+   },
+   {
+    "title": "Founderpath, TechCrunch Disrupt 2026",
+    "url": "https://founderpath.com/events/saas/techcrunch-disrupt/2026-sf"
+   }
+  ]
+ },
  "uber": {
   "slug": "uber",
   "name": "Uber",
@@ -18909,6 +31888,273 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "CNBC, Uber beats on revenue (Nov 4, 2026)",
     "url": "https://www.cnbc.com/2026/11/04/uber-stock-q3-2026-earnings.html"
+   }
+  ]
+ },
+ "usv": {
+  "slug": "usv",
+  "name": "Union Square Ventures",
+  "mono": "USV",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "fund lines, no revenue split published",
+  "explainer": "Union Square Ventures is a New York venture firm. It raises money from outside investors, backs early-stage startups, and keeps a share of the profits. It closed $900M of new funds in Oct 2026 with four active partners. For a PM, it is a live case of a small team rebuilding its own work around AI agents, then rehiring people.",
+  "how": "Raises funds from investors, invests in startups, and earns fees and a share of the gains when they exit.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "fund sizes raised Oct 2026, $900M",
+   "note": "USV is private and does not publish fees, carry or revenue. Fund sizes are reported by press."
+  },
+  "rows": [
+   {
+    "id": "core-fund",
+    "name": "Core fund",
+    "mono": "Cf",
+    "price": {
+     "amount": "not published",
+     "unit": "management fee and carry"
+    },
+    "text": "A $500M early-stage fund that writes first checks in startups. Up from $275M in 2024.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Management fee plus share of gains, terms not published"
+     },
+     {
+      "k": "Oct 2026",
+      "v": "$500M, up from $275M in 2024",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [
+     "usv-agents-build-own",
+     "usv-analyst-human-reversal"
+    ],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "opportunity-fund",
+    "name": "Opportunity fund",
+    "mono": "Of",
+    "price": {
+     "amount": "not published",
+     "unit": "management fee and carry"
+    },
+    "text": "A $400M fund for follow-on checks in companies already in the portfolio.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Management fee plus share of gains, terms not published"
+     },
+     {
+      "k": "Oct 2026",
+      "v": "$400M, up from $350M",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "older-funds",
+    "name": "Earlier funds",
+    "mono": "Ef",
+    "price": {
+     "amount": "not published",
+     "unit": "carry on exits"
+    },
+    "text": "Older vintages still holding stakes in Twitter, Coinbase, Duolingo and others. Gains come when companies are sold or listed.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Share of exit gains, terms not published"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     3,
+     4
+    ]
+   }
+  ],
+  "numbers": {
+   "stats": [
+    {
+     "value": "not published",
+     "note": "Revenue, fees and carry are not disclosed.",
+     "src": []
+    },
+    {
+     "value": "~$1.5B",
+     "note": "Assets under management, per Dealroom.",
+     "tag": "estimate",
+     "by": "Dealroom",
+     "src": [
+      5
+     ]
+    },
+    {
+     "value": "$900M",
+     "note": "Raised across two funds, announced Oct 2026.",
+     "tag": "company",
+     "src": [
+      0
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed in 2026",
+   "sub": "Private firm, no quarterly results",
+   "items": [
+    {
+     "kind": "fund",
+     "text": "USV raised $900M across two funds: a $500M core fund, up from $275M, and a $400M opportunity fund, up from $350M.",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "The active general partnership was cut to four people, to fit a plan of larger checks of about $30M with fewer staff.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "bet",
+     "text": "USV used agents instead of hiring junior analysts for six months, then stopped and brought junior staff back.",
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "how the firm earns",
+   "groups": [
+    {
+     "name": "Fund management",
+     "feeds": [
+      "Core fund",
+      "Opportunity fund"
+     ],
+     "how": "Investors commit money to funds. USV invests it and earns fees and a share of gains.",
+     "items": [
+      {
+       "name": "Early-stage investing",
+       "what": "First checks in startups on themes such as AI applications, physical-intelligence data and energy.",
+       "earn": "Fees and carry",
+       "mono": "Ei",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Follow-on investing",
+       "what": "More money into winners already in the portfolio.",
+       "earn": "Fees and carry",
+       "mono": "Fo",
+       "src": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Portfolio stakes",
+     "feeds": [
+      "Earlier funds"
+     ],
+     "how": "Stakes in companies that later list or sell.",
+     "items": [
+      {
+       "name": "Coinbase",
+       "what": "Listed crypto exchange, backed at Series A in 2013.",
+       "earn": "Gain on sale of shares",
+       "mono": "Cb",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "Duolingo",
+       "what": "Listed language-learning app, backed in 2011.",
+       "earn": "Gain on sale of shares",
+       "logo": "si:duolingo",
+       "src": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside the firm",
+   "items": [
+    {
+     "id": "agent-built-software",
+     "name": "Agent-run research",
+     "mono": "Ag",
+     "stage": "in use",
+     "text": "USV rebuilt its own investing software around AI agents, and tested them in place of a junior analyst class.",
+     "why": "It does not earn revenue directly, and the firm reversed part of it after six months.",
+     "charges": "Internal, no charge",
+     "storyIds": [
+      "usv-agents-build-own",
+      "usv-analyst-human-reversal"
+     ],
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  "asOf": "From USV's Oct 2026 fund announcement and press coverage. USV is private and does not publish fees or revenue. Next refresh after the next fund news.",
+  "sources": [
+   {
+    "title": "Dealroom, USV raises $900M, its biggest fund cycle in 20 years (Oct 2026)",
+    "url": "https://dealroom.co/news/161000-usv-raises-900m-its-biggest-fund-cycle-in-20-years/"
+   },
+   {
+    "title": "AI Weekly, USV raises $900M, shrinks partnership to four (Oct 2026)",
+    "url": "https://aiweekly.co/alerts/usv-raises-900m-shrinks-partnership-to-four-for-ai-era"
+   },
+   {
+    "title": "Axios Pro, Union Square Ventures ends experiment replacing analysts with AI (Jun 5, 2026)",
+    "url": "https://www.axios.com/pro/climate-deals/2026/06/05/union-square-ventures-usv-grossman-analysts-ai"
+   },
+   {
+    "title": "Seedtable, Union Square Ventures portfolio and investments",
+    "url": "https://seedtable.com/investors/union-square-ventures"
+   },
+   {
+    "title": "USV, Portfolio",
+    "url": "https://www.usv.com/portfolio"
+   },
+   {
+    "title": "Dealroom, Union Square Ventures investor profile",
+    "url": "https://ireland.dealroom.co/investors/union_square_ventures"
    }
   ]
  },
@@ -19378,6 +32624,921 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "SaaStr, How Vercel hit $9.3B",
     "url": "https://www.saastr.com/how-vercel-hit-9-3b-and-replit-hit-3b-after-a-decade-the-long-paths-to-ai-overnight-success/"
+   }
+  ]
+ },
+ "warner-bros": {
+  "slug": "warner-bros",
+  "name": "Warner Bros. Discovery",
+  "mono": "WBD",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q2 2026 results.",
+  "explainer": "Warner Bros. Discovery makes film, TV and games, and sells them through HBO Max, cable networks and cinemas. About half of revenue is fees from pay-TV and streaming subscribers. A PM should care because it is mid-switch from shrinking cable to global streaming, and Paramount has agreed to buy it.",
+  "how": "Collects subscriber fees from cable and HBO Max, sells ads on both, and licenses films and shows it makes.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 revenue, $37.3B",
+   "note": "Reported segments cut across these lines: Streaming $10.9B, Studios $12.6B, Global Linear Networks $17.7B, less ~$3.9B of sales between them."
+  },
+  "rows": [
+   {
+    "id": "distribution",
+    "name": "Distribution",
+    "mono": "Di",
+    "share": 52,
+    "text": "Fees from cable and satellite pay-TV providers and from HBO Max and discovery+ subscribers. Biggest line.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-subscriber carriage fees, streaming subscriptions"
+     },
+     {
+      "k": "Q2 2026",
+      "v": "Up 1% to $4.95B. Streaming growth offset pay-TV subscriber losses",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "advertising",
+    "name": "Advertising",
+    "mono": "Ad",
+    "share": 20,
+    "text": "Ads on TNT, Discovery, HGTV, CNN and other networks, plus ads in HBO Max's cheaper tier.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ads, sold by audience and time slot"
+     },
+     {
+      "k": "Q2 2026",
+      "v": "Down 22% to $1.72B. No NBA, linear audiences falling",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "content",
+    "name": "Content",
+    "mono": "Co",
+    "share": 26,
+    "text": "Box office, licensing of films and TV to third parties, home entertainment and games.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Theatrical share, licence fees, game sales"
+     },
+     {
+      "k": "Q2 2026",
+      "v": "Down 26% to $1.83B. Less theatrical revenue",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "other",
+    "name": "Other",
+    "mono": "+",
+    "share": 3,
+    "text": "Studio tours, consumer products and production services.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Admissions, merchandise, services"
+     },
+     {
+      "k": "Q2 2026",
+      "v": "Down 10% to $215M",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     2
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "HBO Max US pricing",
+   "sub": "monthly, as of Oct 2026",
+   "columns": [
+    "Plan",
+    "Monthly",
+    "Yearly"
+   ],
+   "rows": [
+    [
+     "Basic with Ads",
+     "$10.99",
+     "$109.99"
+    ],
+    [
+     "Standard",
+     "$18.49",
+     "$184.99"
+    ],
+    [
+     "Premium",
+     "$22.99",
+     "$229.99"
+    ]
+   ],
+   "note": "Prices from a third-party tracker; check HBO Max for current rates.",
+   "src": [
+    7
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "$37.3B revenue, FY2025",
+     "note": "Down 5% from $39.3B in 2024.",
+     "tag": "filing",
+     "src": [
+      0
+     ]
+    },
+    {
+     "value": "Not published",
+     "note": "Valuation: Paramount agreed to pay $31.00 a share in cash for WBD.",
+     "src": [
+      5
+     ]
+    },
+    {
+     "value": "131.6M streaming subs",
+     "note": "At Q4 2025. Company expects 150M+ by end of 2026.",
+     "tag": "company",
+     "src": [
+      1,
+      10
+     ]
+    }
+   ]
+  },
+  "quarter": {
+   "title": "What changed in Q2 2026",
+   "sub": "Quarter to Jun 30, reported Aug 2026",
+   "items": [
+    {
+     "kind": "down",
+     "text": "Revenue fell 11% to $8.7B (12% ex-FX). Advertising fell 22% and Content 26%, while Distribution rose 1%.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Advertising fell 22% to $1.72B, because the NBA is gone and domestic linear audiences keep shrinking.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Content fell 26% to $1.83B, mainly on lower theatrical revenue at Studios.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Streaming revenue rose 10% ex-FX to $3.08B, and its Adjusted EBITDA rose 63% to $512M, as ad-lite subscribers grew.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "WBD repaid its $15B bridge loan with a $13B Term Loan B and a €1.7B Term Loan B.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Paramount agreed on Feb 27 to buy WBD at $31.00 a share, and paid Netflix a $2.8B termination fee in Q1.",
+     "src": [
+      3,
+      5
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "diagram": {
+    "title": "What feeds what at WBD",
+    "label": "Studios license shows and films to Streaming and Global Linear Networks. Both earn Distribution and Advertising revenue.",
+    "caption": "Studios sell content to WBD's own streaming and networks, ~$3.9B of sales between segments in 2025, which are eliminated in the total.",
+    "nodes": [
+     {
+      "id": "studios",
+      "label": "Studios",
+      "sub": "films, TV, games",
+      "col": 0,
+      "style": "src"
+     },
+     {
+      "id": "streaming",
+      "label": "Streaming",
+      "sub": "HBO Max, discovery+",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "linear",
+      "label": "Linear networks",
+      "sub": "TNT, CNN, Discovery",
+      "col": 1,
+      "style": "line"
+     },
+     {
+      "id": "dist",
+      "label": "Distribution",
+      "sub": "~52% of revenue",
+      "col": 2,
+      "style": "line"
+     },
+     {
+      "id": "ads",
+      "label": "Advertising",
+      "sub": "~20% of revenue",
+      "col": 2,
+      "style": "line"
+     }
+    ],
+    "edges": [
+     {
+      "from": "studios",
+      "to": "streaming",
+      "label": "licensed content"
+     },
+     {
+      "from": "studios",
+      "to": "linear",
+      "label": "licensed content"
+     },
+     {
+      "from": "streaming",
+      "to": "dist"
+     },
+     {
+      "from": "linear",
+      "to": "dist"
+     },
+     {
+      "from": "streaming",
+      "to": "ads"
+     },
+     {
+      "from": "linear",
+      "to": "ads"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "Streaming",
+     "feeds": [
+      "Distribution",
+      "Advertising"
+     ],
+     "how": "Subscription and ad-supported video. The growth engine.",
+     "items": [
+      {
+       "name": "HBO Max",
+       "what": "Global streaming service with HBO series, films and sports.",
+       "earn": "Subscriptions and ads",
+       "mono": "HM",
+       "src": [
+        1,
+        7
+       ]
+      },
+      {
+       "name": "discovery+",
+       "what": "Streaming for reality and factual shows.",
+       "earn": "Subscriptions",
+       "mono": "d+",
+       "src": [
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Global Linear Networks",
+     "feeds": [
+      "Distribution",
+      "Advertising"
+     ],
+     "how": "Pay-TV channels. Shrinking but still the biggest profit source.",
+     "items": [
+      {
+       "name": "Entertainment and lifestyle",
+       "what": "Discovery, TLC, HGTV, Food Network and others.",
+       "earn": "Carriage fees, ads",
+       "mono": "En",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "TNT Sports",
+       "what": "Live sport, including March Madness.",
+       "earn": "Carriage fees, ads",
+       "mono": "TNT",
+       "src": [
+        4
+       ]
+      },
+      {
+       "name": "CNN",
+       "what": "News channels and digital products.",
+       "earn": "Carriage fees, ads",
+       "logo": "si:cnn",
+       "src": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Studios",
+     "feeds": [
+      "Content",
+      "Other"
+     ],
+     "how": "Makes films, TV and games, sold to cinemas, third parties and WBD's own platforms.",
+     "items": [
+      {
+       "name": "Warner Bros. Pictures and New Line",
+       "what": "Theatrical films.",
+       "earn": "Box office, licensing",
+       "mono": "WB",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "DC Studios",
+       "what": "Superhero films and series.",
+       "earn": "Box office, licensing, merchandise",
+       "mono": "DC",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "Warner Bros. Television",
+       "what": "Series made for WBD and outside buyers.",
+       "earn": "Licence fees",
+       "mono": "TV",
+       "src": [
+        8
+       ]
+      },
+      {
+       "name": "Studio tours and themed experiences",
+       "what": "Harry Potter and other attractions.",
+       "earn": "Admissions, merchandise",
+       "mono": "HP",
+       "src": [
+        8
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Streaming and Studios",
+   "items": [
+    {
+     "id": "hbo-max-international",
+     "name": "HBO Max international rollout",
+     "mono": "HM",
+     "stage": "scaling",
+     "text": "HBO Max launches in new countries, with local-language shows and wholesale deals.",
+     "why": "International revenue per subscriber is ~$4 a month, against ~$10 in North America.",
+     "charges": "Subscription, ad-lite tier, wholesale",
+     "storyIds": [],
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "games",
+     "name": "Warner Bros. Games",
+     "mono": "G",
+     "stage": "restructuring",
+     "text": "Console and mobile games based on Harry Potter, DC, Game of Thrones and Mortal Kombat.",
+     "why": "Revenue is volatile and fell 34% ex-FX in Q4 2025 after a restructuring.",
+     "charges": "Game sales",
+     "storyIds": [],
+     "src": [
+      1,
+      8
+     ]
+    }
+   ]
+  },
+  "asOf": "From WBD's FY2025 annual report and Q2 2026 results. A later quarter may have been reported. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "Warner Bros. Discovery 2025 Annual Report, consolidated statements of operations",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000130817926000356/wbd015415-ars.pdf"
+   },
+   {
+    "title": "WBD Q4 and full-year 2025 results release (8-K, Feb 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710726000011/wbd4q25earningsrelease02.htm"
+   },
+   {
+    "title": "WBD Q2 2026 results release (8-K, Aug 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000143710726000072/wbd2q26earningsrelease08.htm"
+   },
+   {
+    "title": "WBD Form 10-Q for the quarter ended Mar 31, 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000143710726000057/wbd-20260331.htm"
+   },
+   {
+    "title": "WBD Q1 2026 shareholder letter (May 6, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000143710726000055/a992wbd1q26earningsshare.htm"
+   },
+   {
+    "title": "Paramount Skydance, Paramount to acquire Warner Bros. Discovery (Feb 27, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926021911/tm2533570d75_ex99-1.htm"
+   },
+   {
+    "title": "Paramount Skydance and WBD, anticipated closing date of merger (Sep 30, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0002041610/000110465926112829/tm2626659d2_ex99-2.htm"
+   },
+   {
+    "title": "Lilach Bullock, HBO Max price 2026 (Oct 2026)",
+    "url": "https://www.lilachbullock.com/hbo-max-price/"
+   },
+   {
+    "title": "WBD Form 10-K for FY2025 (filed Feb 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710726000020/wbd-20251231.htm"
+   },
+   {
+    "title": "WBD Q1 2026 results release (8-K, May 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000143710726000055/a991wbd1q26earningsrelea.htm"
+   },
+   {
+    "title": "WBD Q4 2025 shareholder letter (Feb 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710726000011/wbd4q25earningssharehold.htm"
+   }
+  ]
+ },
+ "waymo": {
+  "slug": "waymo",
+  "name": "Waymo",
+  "logo": "si:waymo",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no revenue split published",
+  "explainer": "Waymo runs driverless taxis. Riders pay a fare per trip, in Waymo's own app or through Uber in some cities. It owns the cars and the driving software, so every ride carries vehicle, charging and cleaning costs. Revenue is small next to its $126B valuation. A PM should watch it as a test of unit economics before scale.",
+  "how": "Sells rides in driverless cars it owns and runs, in its own app and through Uber, and spends heavily to add cities and vehicles.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "no revenue split published",
+   "note": "Alphabet reports Waymo inside Other Bets, which was $372M of revenue in Q3 2026 and also holds GFiber. Waymo's own revenue is not reported."
+  },
+  "rows": [
+   {
+    "id": "waymo-app-rides",
+    "name": "Rides in the Waymo app",
+    "mono": "Wm",
+    "price": {
+     "amount": "~$19.69 average fare",
+     "unit": "per ride, SF Bay Area, Obi, early 2026"
+    },
+    "text": "Per-trip fares from riders who hail a driverless car in Waymo's own app. The core business.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-trip fare, set by distance, time and demand"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Alphabet Other Bets revenue $372M, up 8%",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "waymo-uber-rides",
+    "name": "Rides through Uber",
+    "logo": "si:uber",
+    "price": {
+     "amount": "Standard UberX pricing",
+     "unit": "per ride"
+    },
+    "text": "In Austin and Atlanta, riders book Waymo cars inside the Uber app instead of Waymo's.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Per-trip fare, booked in Uber's app"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     8
+    ]
+   },
+   {
+    "id": "waymo-via",
+    "name": "Waymo Via",
+    "mono": "Vi",
+    "price": {
+     "amount": "Not applicable",
+     "unit": "closed"
+    },
+    "text": "Self-driving trucks and local delivery. Alphabet shut the trucking arm.",
+    "details": [
+     {
+      "k": "Stage",
+      "v": "Shut"
+     }
+    ],
+    "state": {
+     "kind": "shut",
+     "label": "Shut, trucking closed"
+    },
+    "storyIds": [],
+    "src": [
+     9
+    ]
+   }
+  ],
+  "pricing": {
+   "title": "What a ride costs",
+   "sub": "average fares, early 2026",
+   "columns": [
+    "Service",
+    "Average fare"
+   ],
+   "rows": [
+    [
+     "Waymo",
+     "$19.69"
+    ],
+    [
+     "Uber (UberX)",
+     "$17.47"
+    ],
+    [
+     "Lyft",
+     "$15.47"
+    ]
+   ],
+   "note": "Obi tracker data, SF Bay Area. Waymo's premium narrowed to ~13% over Uber, from 30-40% in 2025.",
+   "src": [
+    4
+   ]
+  },
+  "numbers": {
+   "stats": [
+    {
+     "value": "~$355M annualized",
+     "note": "Revenue run rate, Feb 2026. Waymo does not publish revenue.",
+     "tag": "estimate",
+     "by": "Sacra",
+     "src": [
+      3
+     ]
+    },
+    {
+     "value": "$126B",
+     "note": "Post-money valuation, Series D, Feb 2026.",
+     "tag": "company",
+     "src": [
+      1
+     ]
+    },
+    {
+     "value": "~500,000 paid rides a week",
+     "note": "Rides across 10 US cities as of Mar 2026. Customer count not published.",
+     "tag": "company",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "full": {
+    "sub": "revenue and funding",
+    "chart": {
+     "title": "Annualized revenue",
+     "sub": "$M, estimate",
+     "label": "Sacra estimates of Waymo annualized revenue: $125M at end 2024, $284M at end 2025, $355M in Feb 2026.",
+     "points": [
+      {
+       "date": "2024-12",
+       "value": 125,
+       "label": "$125M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        3
+       ]
+      },
+      {
+       "date": "2025-12",
+       "value": 284,
+       "label": "$284M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        3
+       ]
+      },
+      {
+       "date": "2026-02",
+       "value": 355,
+       "label": "$355M",
+       "tag": "estimate",
+       "by": "Sacra",
+       "src": [
+        3
+       ]
+      }
+     ]
+    },
+    "groups": [
+     {
+      "title": "Funding",
+      "sub": "Series D, Feb 2026",
+      "stats": [
+       {
+        "value": "$16B",
+        "note": "Led by Dragoneer, DST Global and Sequoia. Alphabet funded most of it.",
+        "tag": "company",
+        "src": [
+         1
+        ]
+       },
+       {
+        "value": "$2.05B",
+        "note": "Q3 2026 operating loss in Alphabet Other Bets, which includes Waymo.",
+        "tag": "filing",
+        "src": [
+         0
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported by Alphabet Oct 28",
+   "items": [
+    {
+     "kind": "down",
+     "text": "Other Bets, which holds Waymo, lost $2.05B in operating income, up from $1.43B a year ago, as Waymo grows its fleet and cities.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Other Bets revenue was $372M, up 8% from a year earlier and ~0.3% of Alphabet's $127.6B.",
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "Waymo now serves 15 major US cities, opened San Antonio, San Diego and Tampa, and plans Canada, Germany, Singapore and Spain.",
+     "src": [
+      0
+     ]
+    },
+    {
+     "kind": "new",
+     "text": "The Zeekr-built Ojai vehicle reached public riders in July 2026, with paid Ojai rides in Phoenix from July 29.",
+     "src": [
+      6
+     ]
+    },
+    {
+     "kind": "fund",
+     "text": "Waymo raised $16B at a $126B valuation in Feb 2026, to expand to 20+ cities including first international markets.",
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Cars and driver",
+     "feeds": [
+      "Rides in the Waymo app",
+      "Rides through Uber"
+     ],
+     "how": "What Waymo builds or buys to deliver a ride. Paid by ride fares.",
+     "items": [
+      {
+       "name": "Waymo Driver",
+       "what": "The self-driving software and sensors in every car.",
+       "earn": "Inside the fare",
+       "mono": "Dr",
+       "src": []
+      },
+      {
+       "name": "Ojai",
+       "what": "Zeekr-built vehicle designed for Waymo, now carrying paid riders.",
+       "earn": "Inside the fare",
+       "mono": "Oj",
+       "src": [
+        6
+       ]
+      },
+      {
+       "name": "Hyundai Ioniq 5",
+       "what": "A further vehicle option, with production expected in coming months.",
+       "earn": "Inside the fare",
+       "mono": "Hy",
+       "src": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Closed",
+     "feeds": [
+      "Waymo Via"
+     ],
+     "how": "Tried and closed.",
+     "shut": true,
+     "items": [
+      {
+       "name": "Waymo Via trucking",
+       "what": "Autonomous freight trucks. Alphabet shut the division.",
+       "earn": "Was freight fees",
+       "mono": "Vi",
+       "src": [
+        9
+       ]
+      },
+      {
+       "name": "Detroit factory",
+       "what": "Vehicle upfitting plant run with Magna. Closed after work moved south.",
+       "earn": "Cost centre",
+       "mono": "De",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, not yet moving revenue",
+   "items": [
+    {
+     "id": "international",
+     "name": "International cities",
+     "mono": "Int",
+     "stage": "planned",
+     "text": "Waymo plans service in London and Tokyo, and in Canada, Germany, Singapore and Spain.",
+     "why": "No overseas ride revenue is reported yet.",
+     "charges": "Per-trip fare, planned",
+     "storyIds": [],
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "ojai",
+     "name": "Ojai vehicle",
+     "mono": "Oj",
+     "stage": "early rollout",
+     "text": "Waymo's new Zeekr-built car, now taking paid riders in Phoenix.",
+     "why": "Its job is lower cost per car, which is not yet shown.",
+     "charges": "Same fare as other cars",
+     "storyIds": [],
+     "src": [
+      6,
+      10
+     ]
+    },
+    {
+     "id": "one-million",
+     "name": "1M weekly rides goal",
+     "mono": "1M",
+     "stage": "scaling",
+     "text": "Waymo aims to pass one million paid rides a week by end of 2026, up from ~500,000.",
+     "why": "Scale is the pitch, but revenue per ride and losses are not published.",
+     "charges": "Per-trip fare",
+     "storyIds": [],
+     "src": [
+      7,
+      2
+     ]
+    }
+   ]
+  },
+  "asOf": "From Alphabet's Q3 2026 results (Oct 28, 2026), Waymo's Feb 2026 funding round and third-party estimates. Waymo does not publish its own revenue. Next refresh after Alphabet Q4 results.",
+  "sources": [
+   {
+    "title": "CNBC, As Waymo expands overseas, it remains a niche cash-burning business (Oct 28, 2026)",
+    "url": "https://www.cnbc.com/2026/10/28/as-waymo-expands-overseas-it-remains-a-niche-cash-burning-business.html"
+   },
+   {
+    "title": "Electrek, Waymo raises $16 billion round at $126 billion valuation (Feb 2, 2026)",
+    "url": "https://electrek.co/2026/02/02/waymo-raises-16-billion-round-at-126-billion-valuation-plans-expansion/"
+   },
+   {
+    "title": "TechCrunch, Waymo's skyrocketing ridership in one chart (Mar 27, 2026)",
+    "url": "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/"
+   },
+   {
+    "title": "Sacra, Waymo revenue, valuation and funding (2026)",
+    "url": "https://sacra.com/research/waymo/"
+   },
+   {
+    "title": "Robotaxi Atlas, Is Waymo cheaper than Uber? (Obi data, 2026)",
+    "url": "https://www.robotaxiatlas.com/waymo-vs-uber-price/"
+   },
+   {
+    "title": "Fortune, Waymo's backers valued it at $126 billion; Other Bets brought in $372 million (Oct 30, 2026)",
+    "url": "https://fortune.com/2026/10/30/waymo-126-billion-alphabet-372-million-2-05-billion-google/"
+   },
+   {
+    "title": "FutureSearch, Waymo fact sheet (Nov 2026)",
+    "url": "https://futuresearch.ai/fact-sheets/waymo/"
+   },
+   {
+    "title": "Investing.com via Yahoo Finance, Waymo eyes 1 million paid rides per week (Feb 12, 2026)",
+    "url": "https://finance.yahoo.com/news/waymo-eyes-1-million-paid-152515066.html"
+   },
+   {
+    "title": "NextGenAuto, Robotaxi vs Uber and Lyft cost (2026)",
+    "url": "https://www.nextgenauto.us/robotaxi-vs-uber-lyft-cost"
+   },
+   {
+    "title": "Road to Autonomy, Waymo Via shutdown and the universal driver",
+    "url": "https://www.roadtoautonomy.com/waymo-via-shutdown-universal-driver/"
+   },
+   {
+    "title": "Understanding Robots, How Waymo plans to grow its fleet (2026)",
+    "url": "https://www.understandingrobots.org/p/how-waymo-plans-to-grow-its-fleet"
    }
   ]
  },
@@ -20013,6 +34174,10 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
   "title": "Apple TV",
   "path": "M20.57 17.735h-1.815l-3.34-9.203h1.633l2.02 5.987c.075.231.273.9.586 2.012l.297-.997.33-1.006 2.094-6.004H24zm-5.344-.066a5.76 5.76 0 0 1-1.55.207c-1.23 0-1.84-.693-1.84-2.087V9.646h-1.063V8.532h1.121V7.081l1.476-.602v2.062h1.707v1.113H13.38v5.805c0 .446.074.75.214.932.14.182.396.264.75.264.207 0 .495-.041.883-.115zm-7.29-5.343c.017 1.764 1.55 2.358 1.567 2.366-.017.042-.248.842-.808 1.658-.487.71-.99 1.418-1.79 1.435-.783.016-1.03-.462-1.93-.462-.89 0-1.17.445-1.913.478-.758.025-1.344-.775-1.838-1.484-.998-1.451-1.765-4.098-.734-5.88.51-.89 1.426-1.451 2.416-1.46.75-.016 1.468.512 1.93.512.461 0 1.327-.627 2.234-.536.38.016 1.452.157 2.136 1.154-.058.033-1.278.743-1.27 2.219M6.468 7.988c.404-.495.685-1.18.61-1.864-.585.025-1.294.388-1.723.883-.38.437-.71 1.138-.619 1.806.652.05 1.328-.338 1.732-.825Z"
  },
+ "atlassian": {
+  "title": "Atlassian",
+  "path": "M7.12 11.084a.683.683 0 00-1.16.126L.075 22.974a.703.703 0 00.63 1.018h8.19a.678.678 0 00.63-.39c1.767-3.65.696-9.203-2.406-12.52zM11.434.386a15.515 15.515 0 00-.906 15.317l3.95 7.9a.703.703 0 00.628.388h8.19a.703.703 0 00.63-1.017L12.63.38a.664.664 0 00-1.196.006z"
+ },
  "audible": {
   "title": "Audible",
   "path": "M12.008 17.362L24 9.885v2.028l-11.992 7.509L0 11.912V9.886l12.008 7.477zm0-9.378c-2.709 0-5.085 1.363-6.448 3.47.111-.111.175-.175.286-.254 3.374-2.804 8.237-2.17 10.883 1.362l1.758-1.124c-1.394-2.044-3.786-3.454-6.48-3.454m0 3.47a4.392 4.392 0 0 0-3.548 1.821 3.597 3.597 0 0 1 2.139-.697c1.299 0 2.455.666 3.232 1.79l1.679-1.045c-.729-1.157-2.028-1.87-3.501-1.87M3.897 8.412c4.943-3.897 11.929-2.836 15.652 2.344l.031.032 1.822-1.125a11.214 11.214 0 0 0-9.394-5.085c-3.897 0-7.366 1.996-9.394 5.085.364-.412.824-.903 1.283-1.251"
@@ -20021,9 +34186,33 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
   "title": "AWS Lambda",
   "path": "M4.9855 0c-.2941.0031-.5335.2466-.534.5482L4.446 5.456c0 .1451.06.2835.159.3891a.5322.5322 0 0 0 .3806.1562h3.4282l8.197 17.6805a.5365.5365 0 0 0 .4885.3181h5.811c.2969 0 .5426-.2448.5426-.5482V18.544c0-.3035-.2392-.5482-.5425-.5482h-2.0138L12.7394.3153C12.647.124 12.4564 0 12.2452 0h-7.254Zm.5397 1.0907h6.3678l8.16 17.6804a.5365.5365 0 0 0 .4885.3181h1.8178v3.8173H17.437L9.2402 5.226a.536.536 0 0 0-.4885-.318H5.5223Zm2.0137 8.2366c-.2098.0011-.3937.1193-.4857.3096L.6002 23.2133a.5506.5506 0 0 0 .0313.5282.5334.5334 0 0 0 .4544.25h6.169a.5468.5468 0 0 0 .497-.3096l3.38-7.166a.5405.5405 0 0 0-.0029-.4686L8.036 9.637a.5468.5468 0 0 0-.4942-.3096Zm.0057 1.8036 2.488 5.1522-3.1214 6.6206H1.9465Z"
  },
+ "bitbucket": {
+  "title": "Bitbucket",
+  "path": "M.778 1.213a.768.768 0 00-.768.892l3.263 19.81c.084.5.515.868 1.022.873H19.95a.772.772 0 00.77-.646l3.27-20.03a.768.768 0 00-.768-.891zM14.52 15.53H9.522L8.17 8.466h7.561z"
+ },
+ "bitcoin": {
+  "title": "Bitcoin",
+  "path": "M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"
+ },
+ "cashapp": {
+  "title": "Cash App",
+  "path": "M23.59 3.475a5.1 5.1 0 00-3.05-3.05c-1.31-.42-2.5-.42-4.92-.42H8.36c-2.4 0-3.61 0-4.9.4a5.1 5.1 0 00-3.05 3.06C0 4.765 0 5.965 0 8.365v7.27c0 2.41 0 3.6.4 4.9a5.1 5.1 0 003.05 3.05c1.3.41 2.5.41 4.9.41h7.28c2.41 0 3.61 0 4.9-.4a5.1 5.1 0 003.06-3.06c.41-1.3.41-2.5.41-4.9v-7.25c0-2.41 0-3.61-.41-4.91zm-6.17 4.63l-.93.93a.5.5 0 01-.67.01 5 5 0 00-3.22-1.18c-.97 0-1.94.32-1.94 1.21 0 .9 1.04 1.2 2.24 1.65 2.1.7 3.84 1.58 3.84 3.64 0 2.24-1.74 3.78-4.58 3.95l-.26 1.2a.49.49 0 01-.48.39H9.63l-.09-.01a.5.5 0 01-.38-.59l.28-1.27a6.54 6.54 0 01-2.88-1.57v-.01a.48.48 0 010-.68l1-.97a.49.49 0 01.67 0c.91.86 2.13 1.34 3.39 1.32 1.3 0 2.17-.55 2.17-1.42 0-.87-.88-1.1-2.54-1.72-1.76-.63-3.43-1.52-3.43-3.6 0-2.42 2.01-3.6 4.39-3.71l.25-1.23a.48.48 0 01.48-.38h1.78l.1.01c.26.06.43.31.37.57l-.27 1.37c.9.3 1.75.77 2.48 1.39l.02.02c.19.2.19.5 0 .68z"
+ },
+ "cnn": {
+  "title": "CNN",
+  "path": "M23.9962 15.514c0 2.0638-2.6676 3.0547-4.0789.6576-.1012-.173-2.3252-4.0032-2.3252-4.0032v3.3457c0 2.0637-2.6663 3.0546-4.0776.6575-.1025-.173-2.3253-4.0032-2.3253-4.0032v3.1547c0 1.4318-.8498 2.2073-2.1791 2.2073H5.5299a5.5299 5.5299 0 010-11.0598h1.7946v1.328H5.5299a4.2019 4.2019 0 100 8.4038h3.4494a.8973.8973 0 00.8794-.878V8.524a.2692.2692 0 01.1935-.273c.141-.0384.2897.0487.3987.2333l2.1522 3.7084c1.251 2.1573 2.0728 3.5738 2.083 3.5892.2807.4742.6986.5576.9973.4755a.7973.7973 0 00.582-.787v-6.945a.2705.2705 0 01.191-.2744c.1397-.0384.287.0487.3947.2333l1.9946 3.4366 2.242 3.8648c.2191.3717.5242.5038.7896.5038a.7691.7691 0 00.2063-.0282.7986.7986 0 00.591-.791V6.4707H24zM8.0026 13.9695V8.4857c0-2.0638 2.6675-3.0546 4.0788-.6563.1025.173 2.3253 4.002 2.3253 4.002V8.4856c0-2.0638 2.6662-3.0546 4.0775-.6563.1026.173 2.3253 4.002 2.3253 4.002V6.4705H22.14v8.9999a.2705.2705 0 01-.1935.2743c-.141.0384-.2897-.0487-.3987-.2333a1360.4277 1360.4277 0 01-2.2406-3.8622l-1.9946-3.434c-.2794-.4744-.696-.5577-.9921-.477a.7986.7986 0 00-.5833.7858v6.9464a.2718.2718 0 01-.1935.2743c-.1423.0384-.291-.0487-.3987-.2333-.0192-.032-1.069-1.8407-2.083-3.5892a6211.7971 6211.7971 0 00-2.1535-3.711c-.2794-.4755-.6973-.5575-.996-.4768a.7999.7999 0 00-.5845.7858v6.8002a.3717.3717 0 01-.3487.3474h-3.452a3.6712 3.6712 0 010-7.3424H7.322v1.328H5.5427a2.3432 2.3432 0 100 4.6864H7.636a.364.364 0 00.3666-.3705Z"
+ },
+ "confluence": {
+  "title": "Confluence",
+  "path": "M.87 18.257c-.248.382-.53.875-.763 1.245a.764.764 0 0 0 .255 1.04l4.965 3.054a.764.764 0 0 0 1.058-.26c.199-.332.454-.763.733-1.221 1.967-3.247 3.945-2.853 7.508-1.146l4.957 2.337a.764.764 0 0 0 1.028-.382l2.364-5.346a.764.764 0 0 0-.382-1 599.851 599.851 0 0 1-4.965-2.361C10.911 10.97 5.224 11.185.87 18.257zM23.131 5.743c.249-.405.531-.875.764-1.25a.764.764 0 0 0-.256-1.034L18.675.404a.764.764 0 0 0-1.058.26c-.195.335-.451.763-.734 1.225-1.966 3.246-3.945 2.85-7.508 1.146L4.437.694a.764.764 0 0 0-1.027.382L1.046 6.422a.764.764 0 0 0 .382 1c1.039.49 3.105 1.467 4.965 2.361 6.698 3.246 12.392 3.029 16.738-4.04z"
+ },
  "doordash": {
   "title": "DoorDash",
   "path": "M23.071 8.409a6.09 6.09 0 00-5.396-3.228H.584A.589.589 0 00.17 6.184L3.894 9.93a1.752 1.752 0 001.242.516h12.049a1.554 1.554 0 11.031 3.108H8.91a.589.589 0 00-.415 1.003l3.725 3.747a1.75 1.75 0 001.242.516h3.757c4.887 0 8.584-5.225 5.852-10.413"
+ },
+ "dropbox": {
+  "title": "Dropbox",
+  "path": "M6 1.807L0 5.629l6 3.822 6.001-3.822L6 1.807zM18 1.807l-6 3.822 6 3.822 6-3.822-6-3.822zM0 13.274l6 3.822 6.001-3.822L6 9.452l-6 3.822zM18 9.452l-6 3.822 6 3.822 6-3.822-6-3.822zM6 18.371l6.001 3.822 6-3.822-6-3.822L6 18.371z"
  },
  "duolingo": {
   "title": "Duolingo",
@@ -20077,9 +34266,21 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
   "title": "Instagram",
   "path": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"
  },
+ "intel": {
+  "title": "Intel",
+  "path": "M20.42 7.345v9.18h1.651v-9.18zM0 7.475v1.737h1.737V7.474zm9.78.352v6.053c0 .513.044.945.13 1.292.087.34.235.618.44.828.203.21.475.359.803.451.334.093.754.136 1.255.136h.216v-1.533c-.24 0-.445-.012-.593-.037a.672.672 0 0 1-.39-.173.693.693 0 0 1-.173-.377 4.002 4.002 0 0 1-.037-.606v-2.182h1.193v-1.416h-1.193V7.827zm-3.505 2.312c-.396 0-.76.08-1.082.241-.327.161-.6.384-.822.668l-.087.117v-.902H2.658v6.256h1.639v-3.214c.018-.588.16-1.02.433-1.299.29-.297.642-.445 1.044-.445.476 0 .841.149 1.082.433.235.284.359.686.359 1.2v3.324h1.663V12.97c.006-.89-.229-1.595-.686-2.09-.458-.495-1.1-.742-1.917-.742zm10.065.006a3.252 3.252 0 0 0-2.306.946c-.29.29-.525.637-.692 1.033a3.145 3.145 0 0 0-.254 1.273c0 .452.08.878.241 1.274.161.395.39.742.674 1.032.284.29.637.526 1.045.693.408.173.86.26 1.342.26 1.397 0 2.262-.637 2.782-1.23l-1.187-.904c-.248.297-.841.699-1.583.699-.464 0-.847-.105-1.138-.321a1.588 1.588 0 0 1-.593-.872l-.019-.056h4.915v-.587c0-.451-.08-.872-.235-1.267a3.393 3.393 0 0 0-.661-1.033 3.013 3.013 0 0 0-1.02-.692 3.345 3.345 0 0 0-1.311-.248zm-16.297.118v6.256h1.651v-6.256zm16.278 1.286c1.132 0 1.664.797 1.664 1.255l-3.32.006c0-.458.525-1.255 1.656-1.261zm7.073 3.814a.606.606 0 0 0-.606.606.606.606 0 0 0 .606.606.606.606 0 0 0 .606-.606.606.606 0 0 0-.606-.606zm-.008.105a.5.5 0 0 1 .002 0 .5.5 0 0 1 .5.501.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .498-.5zm-.233.155v.699h.13v-.285h.093l.173.285h.136l-.18-.297a.191.191 0 0 0 .118-.056c.03-.03.05-.074.05-.136 0-.068-.02-.117-.063-.154-.037-.038-.105-.056-.185-.056zm.13.099h.154c.019 0 .037.006.056.012a.064.064 0 0 1 .037.031c.013.013.012.031.012.056a.124.124 0 0 1-.012.055.164.164 0 0 1-.037.031c-.019.006-.037.013-.056.013h-.154Z"
+ },
+ "jira": {
+  "title": "Jira",
+  "path": "M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"
+ },
  "linear": {
   "title": "Linear",
   "path": "M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"
+ },
+ "lyft": {
+  "title": "Lyft",
+  "path": "M4.38 15.883c.036.042.125.135.125.135s-.094.059-.152.086a3.046 3.046 0 0 1-1.28.286C1.593 16.39 0 15.29 0 12.878v-8.78h3.512v9.365c0 .95.306 1.781.867 2.42zM24 11.122V7.61h-1.253c-.524-2.76-3.425-4.574-6.341-3.484-1.624.607-2.943 2.548-2.943 4.282v7.979a1608.8 1608.8 0 0 0 .153 0 3.495 3.495 0 0 0 2.38-1.077c.632-.658.98-1.522.98-2.432h1.463V9.366h-1.463V8.4c0-.375.198-.726.526-.909.9-.5 1.815.143 1.815.996v3.22c0 1.273.48 2.456 1.354 3.329a4.666 4.666 0 0 0 3.178 1.351H24v-3.51a1.17 1.17 0 0 1-1.17-1.17v-.586H24zm-14.927 1.17a.585.585 0 0 1-1.17 0V7.61H4.39v5.853a2.928 2.928 0 0 0 4.83 2.224c-.055.433-.294.792-.69 1.04-.373.234-.857.357-1.402.357a3.83 3.83 0 0 1-1.65-.382s-.093-.044-.21-.11v3.119a6.65 6.65 0 0 0 2.468.484c1.312 0 2.51-.41 3.371-1.155.967-.836 1.478-2.056 1.478-3.528V7.61H9.073v4.683z"
  },
  "messenger": {
   "title": "Messenger",
@@ -20113,6 +34314,10 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
   "title": "Pinterest",
   "path": "M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"
  },
+ "reddit": {
+  "title": "Reddit",
+  "path": "M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"
+ },
  "replit": {
   "title": "Replit",
   "path": "M2 1.5A1.5 1.5 0 0 1 3.5 0h7A1.5 1.5 0 0 1 12 1.5V8H3.5A1.5 1.5 0 0 1 2 6.5ZM12 8h8.5A1.5 1.5 0 0 1 22 9.5v5a1.5 1.5 0 0 1-1.5 1.5H12ZM2 17.5A1.5 1.5 0 0 1 3.5 16H12v6.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 2 22.5Z"
@@ -20129,6 +34334,10 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
   "title": "Shopify",
   "path": "M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"
  },
+ "slack": {
+  "title": "Slack",
+  "path": "M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"
+ },
  "snapchat": {
   "title": "Snapchat",
   "path": "M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"
@@ -20136,6 +34345,10 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
  "spotify": {
   "title": "Spotify",
   "path": "M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"
+ },
+ "square": {
+  "title": "Square",
+  "path": "M4.01 0A4.01 4.01 0 000 4.01v15.98c0 2.21 1.8 4 4.01 4.01h15.98C22.2 24 24 22.2 24 19.99V4A4.01 4.01 0 0019.99 0H4zm1.62 4.36h12.74c.7 0 1.26.57 1.26 1.27v12.74c0 .7-.56 1.27-1.26 1.27H5.63c-.7 0-1.26-.57-1.26-1.27V5.63a1.27 1.27 0 011.26-1.27zm3.83 4.35a.73.73 0 00-.73.73v5.09c0 .4.32.72.72.72h5.1a.73.73 0 00.73-.72V9.44a.73.73 0 00-.73-.73h-5.1Z"
  },
  "stripe": {
   "title": "Stripe",
@@ -20148,6 +34361,14 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
  "threads": {
   "title": "Threads",
   "path": "M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"
+ },
+ "tidal": {
+  "title": "Tidal",
+  "path": "M12.012 3.992L8.008 7.996 4.004 3.992 0 7.996 4.004 12l4.004-4.004L12.012 12l-4.004 4.004 4.004 4.004 4.004-4.004L12.012 12l4.004-4.004-4.004-4.004zM16.042 7.996l3.979-3.979L24 7.996l-3.979 3.979z"
+ },
+ "trello": {
+  "title": "Trello",
+  "path": "M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"
  },
  "twitch": {
   "title": "Twitch",

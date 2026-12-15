@@ -152,20 +152,32 @@ const companySlugs = (root: string) =>
     .sort();
 const nameOf = (md: string, slug: string) => md.match(/^name:\s*(.+)$/m)?.[1]?.trim() ?? slug;
 
+type Entity = { slug: string; name: string; kind?: string; home?: string; mission?: string; missionUrl?: string };
+/** Companies known only from library/companies/entities.json (no library page): a short stand-in page. */
+function entityPages(root: string): Map<string, string> {
+  const p = join(root, 'library', 'companies', 'entities.json');
+  if (!existsSync(p)) return new Map();
+  const raw = JSON.parse(readFileSync(p, 'utf8')) as Entity[] | { entities: Entity[] };
+  const list = Array.isArray(raw) ? raw : raw.entities;
+  return new Map(list.map((e) => [e.slug, [`name: ${e.name}`, `kind: ${e.kind ?? 'company'}`, e.home ? `home: ${e.home}` : '', e.mission ? `mission: ${e.mission} (${e.missionUrl ?? ''})` : '', '', 'No library page yet: research the company from its own site, filings and reputable press.'].filter(Boolean).join('\n')]));
+}
+
 export type BusinessOpts = { dryRun: boolean; maxUsd: number; slugs?: string[]; today: string };
 export type BusinessSummary = { candidates: number; sent: number; written: string[]; rejected: string[]; worstUsd: number; usd: number };
 export type BusinessDeps = { db: Db; llm?: Llm; root: string; log: (s: string) => void };
 
 export async function generateBusinessModels(d: BusinessDeps, o: BusinessOpts): Promise<BusinessSummary> {
   const sum: BusinessSummary = { candidates: 0, sent: 0, written: [], rejected: [], worstUsd: 0, usd: 0 };
-  const all = companySlugs(d.root);
+  const entities = entityPages(d.root);
+  const all = [...companySlugs(d.root), ...[...entities.keys()].filter((k) => !existsSync(join(d.root, 'library', 'companies', `${k}.md`)))];
   const unknown = (o.slugs ?? []).filter((s) => !all.includes(s));
   if (unknown.length) throw new Error(`no library page for: ${unknown.join(', ')}`);
   const slugs = o.slugs?.length ? o.slugs : all;
   const example = readFileSync(join(d.root, 'library', 'business', 'amazon.json'), 'utf8');
   const plan: { slug: string; req: LlmRequest; ids: Set<string> }[] = [];
   for (const slug of slugs) {
-    const md = readFileSync(join(d.root, 'library', 'companies', `${slug}.md`), 'utf8');
+    const mdPath = join(d.root, 'library', 'companies', `${slug}.md`);
+    const md = existsSync(mdPath) ? readFileSync(mdPath, 'utf8') : entities.get(slug)!;
     const list = await publishedStories(d.db, slug);
     const req = buildBusinessRequest({ slug, name: nameOf(md, slug), companyMd: md, stories: list, example, today: o.today });
     const worst = worstUsd(req);

@@ -1,0 +1,349 @@
+{
+  "slug": "a16z",
+  "name": "a16z",
+  "mono": "a16",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "fee types, not reported as shares",
+  "explainer": "a16z (Andreessen Horowitz) is a venture firm. It raises money from institutions, invests in startups, and keeps a fee and a share of the gains. It also runs a large media and platform operation. For a PM, it shows how a services team and a content engine can be funded by fund size. a16z is also an interested party in what it publishes.",
+  "how": "Raises funds from investors, charges a yearly management fee on them, and takes a share of the profit when portfolio companies sell or list.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "fee types, no reported revenue split",
+    "note": "a16z is private and publishes no revenue split. Terms below come from press reports on one fund, not from the firm."
+  },
+  "rows": [
+    {
+      "id": "management-fees",
+      "name": "Management fees",
+      "mono": "Fe",
+      "price": {
+        "amount": "~2.5%",
+        "unit": "a year, reported for crypto fund III"
+      },
+      "text": "A yearly percentage of committed fund capital. Steady income that pays for the platform team.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Yearly fee on fund size, paid by limited partners"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "carried-interest",
+      "name": "Carried interest",
+      "mono": "Ca",
+      "price": {
+        "amount": "~25% to 30%",
+        "unit": "of gains, reported for crypto fund III"
+      },
+      "text": "A share of profit on investments once the fund returns capital. Lumpy, and tied to exits.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Share of fund profit, paid by limited partners"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$90B+ regulatory AUM",
+        "note": "After the $15B raise in Jan 2026. Later press says over $100B.",
+        "tag": "company",
+        "by": "a16z",
+        "src": [
+          0,
+          4
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Valuation. The firm is private and has no priced round.",
+        "src": []
+      },
+      {
+        "value": "not published",
+        "note": "Number of limited partners (the firm's customers).",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "what a16z has said",
+      "groups": [
+        {
+          "title": "The Jan 2026 raise",
+          "sub": "$15B across funds",
+          "stats": [
+            {
+              "value": "$6.75B",
+              "note": "Growth fund, ~45% of the raise",
+              "tag": "company",
+              "by": "a16z",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "$1.7B each",
+              "note": "Apps and Infrastructure funds",
+              "tag": "company",
+              "by": "a16z",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "~18%",
+              "note": "Share of US venture dollars raised in 2025",
+              "tag": "estimate",
+              "by": "Not Boring, PitchBook",
+              "src": [
+                0,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in 2026",
+    "sub": "Year to Dec 15, 2026. Private, so no quarterly results",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "a16z closed $15B of new funds in Jan 2026, taking regulatory assets under management to over $90B, and ~18% of US venture dollars raised in 2025.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "The $6.75B Growth fund is ~45% of the raise, so most new fee income now sits in later-stage investing.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "a16z crypto was renamed a16z Frontier in Oct 2026, widening its mandate from crypto to hardware, biology, autonomous machines and agent networks.",
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "The firm moved to register as an investment adviser and bought a media network in 2025, and now says it manages over $100B.",
+        "src": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "funds and media, by the line they feed",
+    "groups": [
+      {
+        "name": "Venture funds",
+        "feeds": [
+          "Management fees",
+          "Carried interest"
+        ],
+        "how": "Each fund charges fees on commitments and earns carry on gains. Sizes are the Jan 2026 raise.",
+        "items": [
+          {
+            "name": "Growth",
+            "what": "Later-stage investing. Largest fund in the 2026 raise.",
+            "earn": "Fees and carry, $6.75B raised",
+            "mono": "Gr",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Apps",
+            "what": "Startups building AI and software applications.",
+            "earn": "Fees and carry, $1.7B raised",
+            "mono": "Ap",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Infrastructure",
+            "what": "Startups building AI and developer infrastructure.",
+            "earn": "Fees and carry, $1.7B raised",
+            "mono": "In",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "American Dynamism",
+            "what": "Startups in defence, industry and public-sector markets.",
+            "earn": "Fees and carry, $1.18B raised",
+            "mono": "AD",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Bio + Health",
+            "what": "Healthcare and biology startups.",
+            "earn": "Fees and carry, $700M raised",
+            "mono": "Bh",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Other venture strategies",
+            "what": "Remaining funds in the 2026 raise.",
+            "earn": "Fees and carry, $3B raised",
+            "mono": "Ot",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Frontier",
+        "feeds": [
+          "Management fees",
+          "Carried interest"
+        ],
+        "how": "The former crypto fund, now widened to frontier technology.",
+        "items": [
+          {
+            "name": "a16z Frontier",
+            "what": "Fund formerly called a16z crypto, with a wider mandate since Oct 2026.",
+            "earn": "Fees and carry",
+            "mono": "Fr",
+            "src": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Media and platform",
+        "feeds": [
+          "Management fees"
+        ],
+        "how": "No reported revenue line. Reach and brand help win deals, and fees pay for the team.",
+        "items": [
+          {
+            "name": "The a16z Show and new media",
+            "what": "Podcasts, newsletters and an in-house media studio.",
+            "earn": "No reported revenue",
+            "mono": "Md",
+            "src": [
+              3,
+              4
+            ]
+          },
+          {
+            "name": "Platform team",
+            "what": "Engineers, recruiters, PR and policy staff who serve portfolio companies.",
+            "earn": "Paid from management fees",
+            "mono": "Pl",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet in the fee base",
+    "items": [
+      {
+        "id": "frontier",
+        "name": "a16z Frontier",
+        "mono": "Fr",
+        "stage": "widening",
+        "text": "The former crypto fund, now investing in devices, machines, biology and agent networks.",
+        "why": "A new, wider mandate announced in Oct 2026, with no track record yet.",
+        "charges": "Fees and carry, terms not published",
+        "storyIds": [
+          "jolt-crypto-agility"
+        ],
+        "src": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": "new-media",
+        "name": "a16z new media",
+        "mono": "Md",
+        "stage": "no revenue line",
+        "text": "In-house studio, podcasts and newsletters, including The a16z Show.",
+        "why": "It builds reach and deal flow, but the firm reports no revenue from it.",
+        "charges": "Free to audiences",
+        "storyIds": [],
+        "src": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From press reports on a16z's Jan 2026 raise and its Oct to Dec 2026 changes. a16z does not publish revenue or fee terms. Fee terms are from one reported fund. Next refresh on the next fund news.",
+  "sources": [
+    {
+      "title": "Not Boring, a16z: The Power Brokers (Jan 2026)",
+      "url": "https://www.notboring.co/p/a16z-the-power-brokers"
+    },
+    {
+      "title": "NOX Ventures on Medium, A16Z and the Architecture of AI Capital: A 2026 Edition",
+      "url": "https://medium.com/@NOX_Ventures/a16z-and-the-architecture-of-ai-capital-a-2026-edition-9d7e0dac22c9"
+    },
+    {
+      "title": "Deep Tech Capital on Substack, VC deep-dive: Andreessen Horowitz (Nov 2026)",
+      "url": "https://deeptechcapital.substack.com/p/vc-deep-dive-andreessen-horowitz"
+    },
+    {
+      "title": "TechFlow, How far is a16z from going public? (2026)",
+      "url": "https://www.techflowpost.com/en-US/article/31863"
+    },
+    {
+      "title": "mean.ceo, a16z News, December 2026",
+      "url": "https://blog.mean.ceo/a16z-news-december-2026/"
+    },
+    {
+      "title": "ChainCatcher, a16z partners on restructuring crypto into a16z Frontier (Oct 2026)",
+      "url": "https://www.chaincatcher.com/en/article/2298417"
+    },
+    {
+      "title": "lngfrm.net, a16z leak reveals VC industry transformation",
+      "url": "https://lngfrm.net/a16z-leak-reveals-vc-industry-transformation/"
+    }
+  ]
+}

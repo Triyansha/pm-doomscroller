@@ -1,0 +1,416 @@
+{
+  "slug": "waymo",
+  "name": "Waymo",
+  "logo": "si:waymo",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no revenue split published",
+  "explainer": "Waymo runs driverless taxis. Riders pay a fare per trip, in Waymo's own app or through Uber in some cities. It owns the cars and the driving software, so every ride carries vehicle, charging and cleaning costs. Revenue is small next to its $126B valuation. A PM should watch it as a test of unit economics before scale.",
+  "how": "Sells rides in driverless cars it owns and runs, in its own app and through Uber, and spends heavily to add cities and vehicles.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue split published",
+    "note": "Alphabet reports Waymo inside Other Bets, which was $372M of revenue in Q3 2026 and also holds GFiber. Waymo's own revenue is not reported."
+  },
+  "rows": [
+    {
+      "id": "waymo-app-rides",
+      "name": "Rides in the Waymo app",
+      "mono": "Wm",
+      "price": {
+        "amount": "~$19.69 average fare",
+        "unit": "per ride, SF Bay Area, Obi, early 2026"
+      },
+      "text": "Per-trip fares from riders who hail a driverless car in Waymo's own app. The core business.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-trip fare, set by distance, time and demand"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Alphabet Other Bets revenue $372M, up 8%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "waymo-uber-rides",
+      "name": "Rides through Uber",
+      "logo": "si:uber",
+      "price": {
+        "amount": "Standard UberX pricing",
+        "unit": "per ride"
+      },
+      "text": "In Austin and Atlanta, riders book Waymo cars inside the Uber app instead of Waymo's.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-trip fare, booked in Uber's app"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        8
+      ]
+    },
+    {
+      "id": "waymo-via",
+      "name": "Waymo Via",
+      "mono": "Vi",
+      "price": {
+        "amount": "Not applicable",
+        "unit": "closed"
+      },
+      "text": "Self-driving trucks and local delivery. Alphabet shut the trucking arm.",
+      "details": [
+        {
+          "k": "Stage",
+          "v": "Shut"
+        }
+      ],
+      "state": {
+        "kind": "shut",
+        "label": "Shut, trucking closed"
+      },
+      "storyIds": [],
+      "src": [
+        9
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "What a ride costs",
+    "sub": "average fares, early 2026",
+    "columns": [
+      "Service",
+      "Average fare"
+    ],
+    "rows": [
+      [
+        "Waymo",
+        "$19.69"
+      ],
+      [
+        "Uber (UberX)",
+        "$17.47"
+      ],
+      [
+        "Lyft",
+        "$15.47"
+      ]
+    ],
+    "note": "Obi tracker data, SF Bay Area. Waymo's premium narrowed to ~13% over Uber, from 30-40% in 2025.",
+    "src": [
+      4
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$355M annualized",
+        "note": "Revenue run rate, Feb 2026. Waymo does not publish revenue.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          3
+        ]
+      },
+      {
+        "value": "$126B",
+        "note": "Post-money valuation, Series D, Feb 2026.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "~500,000 paid rides a week",
+        "note": "Rides across 10 US cities as of Mar 2026. Customer count not published.",
+        "tag": "company",
+        "src": [
+          2
+        ]
+      }
+    ],
+    "full": {
+      "sub": "revenue and funding",
+      "chart": {
+        "title": "Annualized revenue",
+        "sub": "$M, estimate",
+        "label": "Sacra estimates of Waymo annualized revenue: $125M at end 2024, $284M at end 2025, $355M in Feb 2026.",
+        "points": [
+          {
+            "date": "2024-12",
+            "value": 125,
+            "label": "$125M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              3
+            ]
+          },
+          {
+            "date": "2025-12",
+            "value": 284,
+            "label": "$284M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              3
+            ]
+          },
+          {
+            "date": "2026-02",
+            "value": 355,
+            "label": "$355M",
+            "tag": "estimate",
+            "by": "Sacra",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "Series D, Feb 2026",
+          "stats": [
+            {
+              "value": "$16B",
+              "note": "Led by Dragoneer, DST Global and Sequoia. Alphabet funded most of it.",
+              "tag": "company",
+              "src": [
+                1
+              ]
+            },
+            {
+              "value": "$2.05B",
+              "note": "Q3 2026 operating loss in Alphabet Other Bets, which includes Waymo.",
+              "tag": "filing",
+              "src": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported by Alphabet Oct 28",
+    "items": [
+      {
+        "kind": "down",
+        "text": "Other Bets, which holds Waymo, lost $2.05B in operating income, up from $1.43B a year ago, as Waymo grows its fleet and cities.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Other Bets revenue was $372M, up 8% from a year earlier and ~0.3% of Alphabet's $127.6B.",
+        "src": [
+          0,
+          5
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Waymo now serves 15 major US cities, opened San Antonio, San Diego and Tampa, and plans Canada, Germany, Singapore and Spain.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "The Zeekr-built Ojai vehicle reached public riders in July 2026, with paid Ojai rides in Phoenix from July 29.",
+        "src": [
+          6
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Waymo raised $16B at a $126B valuation in Feb 2026, to expand to 20+ cities including first international markets.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Cars and driver",
+        "feeds": [
+          "Rides in the Waymo app",
+          "Rides through Uber"
+        ],
+        "how": "What Waymo builds or buys to deliver a ride. Paid by ride fares.",
+        "items": [
+          {
+            "name": "Waymo Driver",
+            "what": "The self-driving software and sensors in every car.",
+            "earn": "Inside the fare",
+            "mono": "Dr",
+            "src": []
+          },
+          {
+            "name": "Ojai",
+            "what": "Zeekr-built vehicle designed for Waymo, now carrying paid riders.",
+            "earn": "Inside the fare",
+            "mono": "Oj",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "Hyundai Ioniq 5",
+            "what": "A further vehicle option, with production expected in coming months.",
+            "earn": "Inside the fare",
+            "mono": "Hy",
+            "src": [
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Closed",
+        "feeds": [
+          "Waymo Via"
+        ],
+        "how": "Tried and closed.",
+        "shut": true,
+        "items": [
+          {
+            "name": "Waymo Via trucking",
+            "what": "Autonomous freight trucks. Alphabet shut the division.",
+            "earn": "Was freight fees",
+            "mono": "Vi",
+            "src": [
+              9
+            ]
+          },
+          {
+            "name": "Detroit factory",
+            "what": "Vehicle upfitting plant run with Magna. Closed after work moved south.",
+            "earn": "Cost centre",
+            "mono": "De",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "international",
+        "name": "International cities",
+        "mono": "Int",
+        "stage": "planned",
+        "text": "Waymo plans service in London and Tokyo, and in Canada, Germany, Singapore and Spain.",
+        "why": "No overseas ride revenue is reported yet.",
+        "charges": "Per-trip fare, planned",
+        "storyIds": [],
+        "src": [
+          0,
+          5
+        ]
+      },
+      {
+        "id": "ojai",
+        "name": "Ojai vehicle",
+        "mono": "Oj",
+        "stage": "early rollout",
+        "text": "Waymo's new Zeekr-built car, now taking paid riders in Phoenix.",
+        "why": "Its job is lower cost per car, which is not yet shown.",
+        "charges": "Same fare as other cars",
+        "storyIds": [],
+        "src": [
+          6,
+          10
+        ]
+      },
+      {
+        "id": "one-million",
+        "name": "1M weekly rides goal",
+        "mono": "1M",
+        "stage": "scaling",
+        "text": "Waymo aims to pass one million paid rides a week by end of 2026, up from ~500,000.",
+        "why": "Scale is the pitch, but revenue per ride and losses are not published.",
+        "charges": "Per-trip fare",
+        "storyIds": [],
+        "src": [
+          7,
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From Alphabet's Q3 2026 results (Oct 28, 2026), Waymo's Feb 2026 funding round and third-party estimates. Waymo does not publish its own revenue. Next refresh after Alphabet Q4 results.",
+  "sources": [
+    {
+      "title": "CNBC, As Waymo expands overseas, it remains a niche cash-burning business (Oct 28, 2026)",
+      "url": "https://www.cnbc.com/2026/10/28/as-waymo-expands-overseas-it-remains-a-niche-cash-burning-business.html"
+    },
+    {
+      "title": "Electrek, Waymo raises $16 billion round at $126 billion valuation (Feb 2, 2026)",
+      "url": "https://electrek.co/2026/02/02/waymo-raises-16-billion-round-at-126-billion-valuation-plans-expansion/"
+    },
+    {
+      "title": "TechCrunch, Waymo's skyrocketing ridership in one chart (Mar 27, 2026)",
+      "url": "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/"
+    },
+    {
+      "title": "Sacra, Waymo revenue, valuation and funding (2026)",
+      "url": "https://sacra.com/research/waymo/"
+    },
+    {
+      "title": "Robotaxi Atlas, Is Waymo cheaper than Uber? (Obi data, 2026)",
+      "url": "https://www.robotaxiatlas.com/waymo-vs-uber-price/"
+    },
+    {
+      "title": "Fortune, Waymo's backers valued it at $126 billion; Other Bets brought in $372 million (Oct 30, 2026)",
+      "url": "https://fortune.com/2026/10/30/waymo-126-billion-alphabet-372-million-2-05-billion-google/"
+    },
+    {
+      "title": "FutureSearch, Waymo fact sheet (Nov 2026)",
+      "url": "https://futuresearch.ai/fact-sheets/waymo/"
+    },
+    {
+      "title": "Investing.com via Yahoo Finance, Waymo eyes 1 million paid rides per week (Feb 12, 2026)",
+      "url": "https://finance.yahoo.com/news/waymo-eyes-1-million-paid-152515066.html"
+    },
+    {
+      "title": "NextGenAuto, Robotaxi vs Uber and Lyft cost (2026)",
+      "url": "https://www.nextgenauto.us/robotaxi-vs-uber-lyft-cost"
+    },
+    {
+      "title": "Road to Autonomy, Waymo Via shutdown and the universal driver",
+      "url": "https://www.roadtoautonomy.com/waymo-via-shutdown-universal-driver/"
+    },
+    {
+      "title": "Understanding Robots, How Waymo plans to grow its fleet (2026)",
+      "url": "https://www.understandingrobots.org/p/how-waymo-plans-to-grow-its-fleet"
+    }
+  ]
+}

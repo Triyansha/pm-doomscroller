@@ -1,0 +1,330 @@
+{
+  "slug": "sequoia",
+  "name": "Sequoia Capital",
+  "mono": "Sq",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "fee streams, not reported by share",
+  "explainer": "Sequoia is a venture firm. It invests other people's money in startups, from seed to late stage, and keeps a fee plus a share of the profit. It manages ~$82B. A PM should care because its fund design, with an evergreen structure and one-company funds, shapes who gets funded and how long they can stay private.",
+  "how": "Raises money from investors, backs startups, and earns annual management fees plus a cut of the gains.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "fee streams, not reported by share",
+    "note": "Sequoia is private and does not publish revenue. Fee rates are from press reports and may differ by fund."
+  },
+  "rows": [
+    {
+      "id": "venture-sub-funds",
+      "name": "Seed and venture sub-funds",
+      "mono": "Vn",
+      "price": {
+        "amount": "~2% + 30% carry",
+        "unit": "management fee plus share of gains"
+      },
+      "text": "Early-stage money for startups, held inside the Sequoia Capital Fund structure.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Management fee plus carried interest, as reported"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        4
+      ]
+    },
+    {
+      "id": "growth-expansion",
+      "name": "Growth and expansion funds",
+      "mono": "Gr",
+      "price": {
+        "amount": "~$7B",
+        "unit": "new expansion fund, raised 2026"
+      },
+      "text": "Later-stage cheques, mainly in AI, in the US and Europe.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Management fee plus carried interest"
+        },
+        {
+          "k": "2026",
+          "v": "~$7B raised, nearly double the $3.4B 2022 vehicle",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "evergreen-fund",
+      "name": "The Sequoia Fund (evergreen)",
+      "mono": "Ev",
+      "price": {
+        "amount": "<1% + hurdle",
+        "unit": "fee; performance fee over hurdle"
+      },
+      "text": "A permanent master fund with no 10-year cycle. It holds winners, including listed shares, for as long as it likes.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Under 1% fee, performance fee over a high hurdle, as reported"
+        },
+        {
+          "k": "Size",
+          "v": "$19.6B as of Feb 2025"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "stripe-fund",
+      "name": "Stripe-only fund",
+      "mono": "St",
+      "price": {
+        "amount": "not published",
+        "unit": "fee terms"
+      },
+      "text": "A new fund for Sequoia's Stripe stake that lets investors sell and Sequoia buy more.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Not published"
+        },
+        {
+          "k": "Dec 2026",
+          "v": "Being raised at a $159B Stripe valuation, per Axios",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Fee revenue. Sequoia is private.",
+        "src": []
+      },
+      {
+        "value": "$82.2B",
+        "note": "Regulatory assets under management, Form ADV, Nov 2026",
+        "tag": "filing",
+        "src": [
+          3
+        ]
+      },
+      {
+        "value": "~$10B",
+        "note": "New funds raised, announced Nov 2026",
+        "tag": "company",
+        "by": "Sequoia",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in late 2026",
+    "sub": "Private firm, so news not quarterly results",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Sequoia said on Nov 4 it had raised ~$10B in new funds, alongside a reset that merges early-stage and growth investing.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "It raised ~$7B for its expansion strategy, nearly double the $3.4B vehicle from 2022, to back AI companies.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Sequoia is raising billions for a Stripe-only fund, valuing Stripe at $159B, so investors can sell while Sequoia keeps buying.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "shut",
+        "text": "It shut its Arc accelerator and Scouts programs and closed its London office as part of the Nov 2026 reset.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Form ADV filed Nov 4, 2026 shows $82.2B in regulatory assets under management.",
+        "src": [
+          3
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "programs and structures, by the fee line they feed",
+    "groups": [
+      {
+        "name": "Fund structure",
+        "feeds": [
+          "Seed and venture sub-funds",
+          "The Sequoia Fund (evergreen)"
+        ],
+        "how": "One master fund acts as sole investor in several sub-funds, per press reports.",
+        "items": [
+          {
+            "name": "Sequoia Capital Fund",
+            "what": "Evergreen master fund that is the single investor in the sub-funds.",
+            "earn": "Fees and carry",
+            "mono": "SCF",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Seed and venture",
+            "what": "Sub-funds that back early startups.",
+            "earn": "Fee and carry",
+            "mono": "Sd",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Late-stage and special vehicles",
+        "feeds": [
+          "Growth and expansion funds",
+          "Stripe-only fund"
+        ],
+        "how": "Larger cheques into proven companies.",
+        "items": [
+          {
+            "name": "Expansion strategy",
+            "what": "Late-stage investing in the US and Europe, focused on AI.",
+            "earn": "Fee and carry",
+            "mono": "Ex",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Stripe fund",
+            "what": "Dedicated fund for the Stripe stake.",
+            "earn": "Not published",
+            "logo": "si:stripe",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Closed programs",
+        "feeds": [
+          "Seed and venture sub-funds"
+        ],
+        "how": "Early-stage programs Sequoia tried and shut in Nov 2026.",
+        "shut": true,
+        "items": [
+          {
+            "name": "Arc",
+            "what": "A batch accelerator for early startups. Shut Nov 2026.",
+            "earn": "Fed the seed pipeline",
+            "mono": "Ar",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Scouts",
+            "what": "A program of outside scouts who source deals. Shut Nov 2026.",
+            "earn": "Fed the seed pipeline",
+            "mono": "Sc",
+            "src": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, new vehicles",
+    "items": [
+      {
+        "id": "stripe-fund-bet",
+        "name": "Stripe-only fund",
+        "logo": "si:stripe",
+        "stage": "raising",
+        "text": "A dedicated vehicle for Stripe shares, letting investors cash out while Sequoia buys more.",
+        "why": "Terms are not published and it depends on Stripe staying private.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From Sequoia's Form ADV data and Nov to Dec 2026 press. Fee rates are as reported by press and not confirmed by Sequoia. Next refresh on new fund news.",
+  "sources": [
+    {
+      "title": "TechCrunch, Sequoia has raised $7B to expand its AI bets (Apr 16, 2026)",
+      "url": "https://techcrunch.com/2026/04/16/new-leaders-new-fund-sequoia-has-raised-7b-to-expand-its-ai-bets/"
+    },
+    {
+      "title": "Securities.io, Sequoia raises about $10 billion in new funds (Nov 4, 2026)",
+      "url": "https://www.securities.io/sequoia-raises-about-10-billion-in-new-funds-amid-firmwide-reset/"
+    },
+    {
+      "title": "TechCrunch, Sequoia raises massive new Stripe-only fund (Dec 15, 2026)",
+      "url": "https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/"
+    },
+    {
+      "title": "FormDS, Sequoia Capital Form ADV (filed Nov 4, 2026)",
+      "url": "https://www.formds.com/investment-advisers/sequoia-capital-operations-llc"
+    },
+    {
+      "title": "Fintech Inside, The Venture Capital Industry is Changing (#95)",
+      "url": "https://fintechinside.substack.com/p/ninetyfive"
+    },
+    {
+      "title": "Bloomberg Law, Sequoia evergreen fund grows to almost $20 billion (Feb 6, 2025)",
+      "url": "https://news.bloomberglaw.com/private-equity/sequoia-capitals-evergreen-fund-grows-to-almost-20-billion"
+    }
+  ]
+}

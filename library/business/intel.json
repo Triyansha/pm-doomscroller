@@ -1,0 +1,365 @@
+{
+  "slug": "intel",
+  "name": "Intel",
+  "logo": "si:intel",
+  "mono": "In",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 26, reported Oct 29",
+  "explainer": "Intel designs processors for PCs and data centers, and makes most of them in its own factories. It is now trying to sell that manufacturing to other chip designers too. Nearly all foundry revenue is still Intel selling to itself. For a PM, it is a case of a product team and a factory sharing one P&L.",
+  "how": "Sells PC and server chips built in its own fabs, and is trying to turn those fabs into a contract manufacturer for others.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, external basis",
+    "note": "Intel Foundry reported $17.8B, but ~$17.5B was sold to Intel's own product groups and is eliminated. Only external foundry revenue is shown here."
+  },
+  "rows": [
+    {
+      "id": "ccpg",
+      "name": "Client Computing and Physical AI (CCPG)",
+      "mono": "CC",
+      "share": 61,
+      "text": "Core and Core Ultra processors for laptops and desktops, plus chips for robots and edge devices. Biggest line.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-chip price to PC makers"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$8.1B, down 5% on lower client volume",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "intel-panther-lake-powervia"
+      ],
+      "src": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "dcai",
+      "name": "Data Center and AI (DCAI)",
+      "mono": "DC",
+      "share": 32,
+      "text": "Xeon server chips, networking and custom silicon for cloud and enterprise customers.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-chip price, hyperscale volume deals"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$7.3B, up 78%, on premium mix and price rises",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "foundry",
+      "name": "Intel Foundry (external)",
+      "mono": "IF",
+      "share": 1,
+      "text": "Chip manufacturing and packaging. Almost all of it supplies Intel's own products. Outside customers are small so far.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Wafer and packaging fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "External revenue $411M, up $118M on Q2, from a one-off customer program",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "intel-node-schedule"
+      ],
+      "src": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "all-other",
+      "name": "All other",
+      "mono": "+",
+      "share": 7,
+      "text": "Mobileye driver-assist chips, IMS mask tools and start-ups. Altera was sold down in Sep 2025.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-chip price, tool sales"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$0.7B, down 30% after Altera left the books",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        2,
+        5
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 26, reported Oct 29",
+    "items": [
+      {
+        "kind": "up",
+        "text": "DCAI revenue rose 78% to $7.3B on premium mix and price rises.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "CCPG revenue fell 5% to $8.1B on lower client volume.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "External foundry revenue was $411M, up $118M on Q2, from a one-off customer program.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "All other fell 30% to $0.7B after Altera left the books.",
+        "src": [
+          2,
+          5
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at Intel",
+      "label": "Intel Foundry makes the chips Intel sells through CCPG and DCAI. Intersegment sales were ~$17.7B in FY2025, against ~$0.3B of external foundry revenue.",
+      "caption": "Foundry books most of its revenue by selling wafers and packaging to Intel's own product groups. Those sales cancel out in the consolidated total.",
+      "nodes": [
+        {
+          "id": "foundry",
+          "label": "Intel Foundry",
+          "sub": "$17.8B, ~$17.5B internal",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "ccpg",
+          "label": "CCPG",
+          "sub": "~61% of revenue",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "dcai",
+          "label": "DCAI",
+          "sub": "~32% of revenue",
+          "col": 1,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "foundry",
+          "to": "ccpg",
+          "label": "wafers, packaging"
+        },
+        {
+          "from": "foundry",
+          "to": "dcai",
+          "label": "wafers, packaging"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Client chips",
+        "feeds": [
+          "CCPG"
+        ],
+        "how": "Processors sold to PC makers, who build them into laptops and desktops.",
+        "items": [
+          {
+            "name": "Core Ultra",
+            "what": "Laptop and desktop processors, including the Panther Lake generation (Core Ultra Series 3).",
+            "earn": "Per-chip price",
+            "mono": "CU",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Server chips",
+        "feeds": [
+          "Data Center and AI (DCAI)"
+        ],
+        "how": "Chips for cloud and enterprise servers, plus networking and custom silicon.",
+        "items": [
+          {
+            "name": "Xeon",
+            "what": "Server CPUs for cloud, enterprise and AI hosts.",
+            "earn": "Per-chip price",
+            "mono": "Xe",
+            "src": [
+              2,
+              3
+            ]
+          },
+          {
+            "name": "Custom silicon (ASICs)",
+            "what": "Purpose-built chips designed for large customers.",
+            "earn": "Per-chip price",
+            "mono": "AS",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Networking",
+            "what": "Network and edge silicon folded into DCAI in 2025.",
+            "earn": "Per-chip price",
+            "mono": "Nw",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Outside the main segments",
+        "feeds": [
+          "All other"
+        ],
+        "how": "Businesses Intel owns, or part-owns, that report outside the main segments.",
+        "items": [
+          {
+            "name": "Mobileye",
+            "what": "Driver-assistance chips and software for carmakers.",
+            "earn": "Per-chip price",
+            "mono": "Mb",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "IMS Nanofabrication",
+            "what": "Mask-writing tools for advanced lithography.",
+            "earn": "Equipment sales",
+            "mono": "IM",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Altera",
+            "what": "Programmable chips (FPGAs). Intel sold 51% in Sep 2025 and no longer consolidates it.",
+            "earn": "Minority stake",
+            "mono": "Al",
+            "src": [
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Intel Foundry and CCPG",
+    "items": [
+      {
+        "id": "external-foundry",
+        "name": "Intel 14A foundry",
+        "mono": "14A",
+        "stage": "risk production 2026",
+        "text": "Intel's next process node, offered to outside chip designers as well as Intel's own products.",
+        "why": "External foundry revenue is ~$0.3B a year against a segment that loses ~$1.9B a quarter.",
+        "charges": "Wafer and packaging fees",
+        "storyIds": [
+          "intel-node-schedule"
+        ],
+        "src": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "physical-ai",
+        "name": "Physical AI",
+        "mono": "PAI",
+        "stage": "early",
+        "text": "Chips and software for robots and factory equipment, now named in the CCPG segment.",
+        "why": "No revenue is split out and it sits inside a client chip segment.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From Intel's FY2025 10-K and Q3 2026 results. Shares are approx., use external revenue, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Intel Form 10-K for FY2025, SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"
+    },
+    {
+      "title": "Intel Reports Fourth-Quarter and Full-Year 2025 Financial Results, Intel investor relations (Jan 2026)",
+      "url": "https://www.intc.com/news-events/press-releases/detail/1759/intel-reports-fourth-quarter-and-full-year-2025-financial"
+    },
+    {
+      "title": "Intel Reports Third-Quarter 2026 Financial Results, Intel investor relations (Oct 29, 2026)",
+      "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results"
+    },
+    {
+      "title": "Intel Q3 2026 earnings call transcript, Yahoo Finance (Oct 29, 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/intel-intc-q3-2026-earnings-142918068.html"
+    },
+    {
+      "title": "Intel Form 10-Q for Q3 2026, SEC (Oct 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000050863/000005086326000191/intc-20260926.htm"
+    },
+    {
+      "title": "Intel Form 10-Q for Q1 2026, SEC (Apr 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000050863/000005086326000079/intc-20260328.htm"
+    }
+  ]
+}

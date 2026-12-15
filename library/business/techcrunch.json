@@ -1,0 +1,338 @@
+{
+  "slug": "techcrunch",
+  "name": "TechCrunch",
+  "mono": "TC",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no revenue split published",
+  "explainer": "TechCrunch is a free tech news site covering startups, venture capital and AI. Founders, investors and brands pay for the audience it builds: through sponsorship, ads and, increasingly, paid events like Disrupt. Regent, a private equity firm, bought it from Yahoo in 2025. A PM can learn how a media brand turns attention into conference tickets.",
+  "how": "Free news builds a startup audience, then events and sponsors charge for access to it.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue split published",
+    "note": "TechCrunch is private and does not publish revenue by line. Lines below are listed by price, not share."
+  },
+  "rows": [
+    {
+      "id": "events",
+      "name": "Events",
+      "mono": "Ev",
+      "price": {
+        "amount": "$949 to $999",
+        "unit": "per Disrupt 2026 pass"
+      },
+      "text": "Disrupt, Founder Summit and StrictlyVC gatherings for founders and investors. The best-documented paid product.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Tickets, tiered by role; group and student passes"
+        },
+        {
+          "k": "Oct 2026",
+          "v": "Mid-event 50% off for the last two days of Disrupt",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "sponsorship",
+      "name": "Sponsorship and advertising",
+      "mono": "Ad",
+      "price": {
+        "amount": "Not published",
+        "unit": "negotiated per sponsor"
+      },
+      "text": "Brands pay to reach founders and investors through the site, newsletters, podcasts and event stages.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Sponsorship and ads"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": "startup-packages",
+      "name": "Startup exhibition packages",
+      "mono": "SA",
+      "price": {
+        "amount": "Priced separately",
+        "unit": "from the Disrupt pass"
+      },
+      "text": "Startups buy booth space at Disrupt, such as Startup Alley, and pitch slots at Startup Battlefield.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Exhibitor fee"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        9
+      ]
+    },
+    {
+      "id": "tc-plus",
+      "name": "TechCrunch+",
+      "mono": "TC+",
+      "price": {
+        "amount": "$15 / $99",
+        "unit": "per month / per year, when offered"
+      },
+      "text": "Paid membership with investor surveys and fundraising advice. Wound down in 2024 after layoffs.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Sunsetting"
+        }
+      ],
+      "state": {
+        "kind": "shut",
+        "label": "Shut, wound down 2024"
+      },
+      "storyIds": [],
+      "src": [
+        5,
+        8
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue. Regent has not disclosed it.",
+        "src": []
+      },
+      {
+        "value": "Not published",
+        "note": "Valuation. Regent did not disclose the Yahoo deal price.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "value": "~10,000",
+        "note": "Attendees at Disrupt 2025, per the organiser.",
+        "tag": "company",
+        "by": "TechCrunch",
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest events, to Dec 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Disrupt 2026 ran Oct 13 to 15 at Moscone West in San Francisco, after ~10,000 people came to Disrupt 2025.",
+        "src": [
+          2,
+          6
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "For the last two days of Disrupt 2026, passes went 50% off, to $525 for Attendee and $550 for Founder, to fill seats.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Founder Summit 2026 ran in Boston on Nov 4, and StrictlyVC Mountain View is set for Feb 4, 2027, with a 2027 waitlist open.",
+        "src": [
+          7
+        ]
+      },
+      {
+        "kind": "fund",
+        "text": "Regent, a private equity firm, bought TechCrunch from Yahoo in 2025 for an undisclosed amount.",
+        "src": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Event brands",
+        "feeds": [
+          "Events"
+        ],
+        "how": "Paid gatherings that sell tickets and sponsor slots.",
+        "items": [
+          {
+            "name": "TechCrunch Disrupt",
+            "what": "Three-day startup conference in San Francisco.",
+            "earn": "Tickets, sponsors, booths",
+            "mono": "D",
+            "src": [
+              2,
+              6
+            ]
+          },
+          {
+            "name": "Founder Summit",
+            "what": "One-day event for early-stage founders, in Boston in 2026.",
+            "earn": "Tickets and sponsors",
+            "mono": "FS",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "StrictlyVC",
+            "what": "Investor-focused newsletter and city events, bought in 2023.",
+            "earn": "Sponsorships and tickets",
+            "mono": "SV",
+            "src": [
+              4,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Startup showcases",
+        "feeds": [
+          "Startup exhibition packages"
+        ],
+        "how": "Places where startups pay to be seen.",
+        "items": [
+          {
+            "name": "Startup Battlefield",
+            "what": "Pitch competition for early startups, run at Disrupt.",
+            "earn": "Startup fees, sponsors",
+            "mono": "SB",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Startup Alley",
+            "what": "Exhibition floor at Disrupt.",
+            "earn": "Exhibitor packages",
+            "mono": "SA",
+            "src": [
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Shut: paid membership",
+        "feeds": [
+          "TechCrunch+"
+        ],
+        "how": "Tried selling analysis directly to readers.",
+        "shut": true,
+        "items": [
+          {
+            "name": "TC+",
+            "what": "Members-only articles, started in 2019 as ExtraCrunch and closed in 2024.",
+            "earn": "$15 a month or $99 a year",
+            "mono": "TC+",
+            "src": [
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "sponsor-series",
+        "name": "Sponsor-led event series",
+        "mono": "SE",
+        "stage": "early",
+        "text": "Brand-backed events such as Stripe x Startup Battlefield, held in Aug 2026 outside the big conferences.",
+        "why": "Pay terms are not published and it has no stated revenue yet.",
+        "charges": "Sponsor fees, not published",
+        "storyIds": [],
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "asOf": "From TechCrunch event pages and press coverage to Dec 2026. Revenue is not published, so there are no shares. Pass prices change by date.",
+  "sources": [
+    {
+      "title": "MediaPost, Yahoo sells TechCrunch to investment firm Regent (Mar 24, 2025)",
+      "url": "https://www.mediapost.com/publications/article/404443/None"
+    },
+    {
+      "title": "Yahoo Finance UK, Yahoo sells TechCrunch to investment firm Regent (Mar 21, 2025)",
+      "url": "https://uk.finance.yahoo.com/news/yahoo-sells-techcrunch-investment-firm-163846417.html"
+    },
+    {
+      "title": "TechCrunch, Disrupt 2026 tickets",
+      "url": "https://techcrunch.com/events/techcrunch-disrupt/tickets/?amp=&amp=&amp=&amp=&promo=post_01Aspeakers_06272025"
+    },
+    {
+      "title": "TechCrunch, Save 50% on your Disrupt 2026 ticket (Oct 14, 2026)",
+      "url": "https://techcrunch.com/2026/10/14/save-50-on-your-techcrunch-disrupt-2026-ticket-and-join-the-last-two-days-in-san-francisco/"
+    },
+    {
+      "title": "Axios, TechCrunch acquires StrictlyVC (Aug 29, 2023)",
+      "url": "https://www.axios.com/2023/08/29/techcrunch-acquires-strictlyvc-connie-loizos"
+    },
+    {
+      "title": "Talking Biz News, TechCrunch is ending its paid subscription product TC+ (Jan 30, 2024)",
+      "url": "https://talkingbiznews.com/media-news/techcrunch-is-ending-its-paid-subscription-product-tc/"
+    },
+    {
+      "title": "DevX, TechCrunch Disrupt 2025 hits San Francisco (Oct 2025)",
+      "url": "https://www.devx.com/daily-news/techcrunch-disrupt-2025-hits-san-francisco/"
+    },
+    {
+      "title": "TechCrunch, events archive",
+      "url": "https://techcrunch.com/events/"
+    },
+    {
+      "title": "Subscription Insider, TechCrunch+ membership ending",
+      "url": "https://www.subscriptioninsider.com/topics/industry-announcements/techcrunch-subscription-service-ending-amid-broader-industry-shifts"
+    },
+    {
+      "title": "Founderpath, TechCrunch Disrupt 2026",
+      "url": "https://founderpath.com/events/saas/techcrunch-disrupt/2026-sf"
+    }
+  ]
+}

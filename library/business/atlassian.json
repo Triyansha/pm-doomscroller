@@ -1,0 +1,459 @@
+{
+  "slug": "atlassian",
+  "name": "Atlassian",
+  "logo": "si:atlassian",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 30, reported Nov 5",
+  "explainer": "Atlassian sells team software: Jira to track work, Confluence for documents, Jira Service Management for support desks. Customers pay per seat, and now mostly in the cloud. Self-hosted Data Center is being shut down by 2029. For a PM, it is a clear case of forcing a migration, then layering AI credits on top of seats.",
+  "how": "Charges per user per month for cloud apps, is moving self-hosted customers to the cloud, and now adds metered AI credits on top.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2026 revenue",
+    "note": "Shares are approx. Server reached end of support in 2024 and no longer reports a line."
+  },
+  "rows": [
+    {
+      "id": "cloud",
+      "name": "Cloud",
+      "mono": "Cl",
+      "share": 67,
+      "text": "Hosted Jira, Confluence, Service Management and bundles, paid per seat.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per user per month"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "data-center",
+      "name": "Data Center",
+      "mono": "DC",
+      "share": 28,
+      "text": "Self-hosted apps for large, regulated customers.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Annual subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Sunsetting"
+        }
+      ],
+      "state": {
+        "kind": "sunsetting",
+        "label": "Sunsetting, end of life 2029"
+      },
+      "storyIds": [],
+      "src": [
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "marketplace-other",
+      "name": "Marketplace and other",
+      "mono": "Mp",
+      "share": 5,
+      "text": "Revenue share from third-party apps, plus other services.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Revenue share"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "What Jira costs",
+    "sub": "Cloud list prices per user per month",
+    "columns": [
+      "Plan",
+      "Price",
+      "Notes"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "Up to 10 users"
+      ],
+      [
+        "Standard",
+        "$9.70",
+        "Monthly billing, from $9.05 before Oct 13 2026"
+      ],
+      [
+        "Premium",
+        "$19.60",
+        "Monthly billing, from $18.30 before Oct 13 2026"
+      ],
+      [
+        "Enterprise",
+        "Custom",
+        "Negotiated"
+      ],
+      [
+        "Teamwork Collection Premium",
+        "~$29",
+        "Annual, 50 to 250 users, includes Rovo"
+      ]
+    ],
+    "note": "Rates fall as headcount rises. Rovo credits are included per user (25 on Standard, 70 on Premium, 150 on Enterprise); pay-as-you-go billing starts Dec 3 2026.",
+    "src": [
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q1 FY2027",
+    "sub": "Quarter to Sep 30, reported Nov 5",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Revenue was $1,772M, which missed analyst estimates.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Cloud list prices rose on Oct 13 2026, for example Standard to $9.70 from $9.05 a user a month.",
+        "src": [
+          8,
+          9
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Rovo AI credits move to pay-as-you-go billing from Dec 3 2026, after the credits included in each plan.",
+        "src": [
+          10
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Data Center is being retired, which pushes its customers toward Cloud.",
+        "src": [
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at Atlassian",
+      "label": "Data Center customers migrate to Cloud. Jira and Confluence seats feed Cloud. Cloud customers are upsold to Collections.",
+      "caption": "Data Center is being retired, so its customers are the main supply of new Cloud revenue. Collections bundle apps and AI credits at a higher price per seat.",
+      "nodes": [
+        {
+          "id": "dc",
+          "label": "Data Center",
+          "sub": "~28% of FY2026",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "apps",
+          "label": "Jira, Confluence",
+          "sub": "per-seat apps",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "cloud",
+          "label": "Cloud",
+          "sub": "~67% of FY2026",
+          "col": 1,
+          "style": "line"
+        },
+        {
+          "id": "coll",
+          "label": "Collections",
+          "sub": "Teamwork, Service",
+          "col": 2,
+          "style": "ending"
+        }
+      ],
+      "edges": [
+        {
+          "from": "dc",
+          "to": "cloud",
+          "label": "migration"
+        },
+        {
+          "from": "apps",
+          "to": "cloud",
+          "label": "seats"
+        },
+        {
+          "from": "cloud",
+          "to": "coll",
+          "label": "upsell"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "Core apps",
+        "feeds": [
+          "Cloud"
+        ],
+        "how": "The per-seat products most customers start with.",
+        "items": [
+          {
+            "name": "Jira",
+            "what": "Plan and track work, for software and business teams.",
+            "earn": "Per user per month",
+            "logo": "si:jira",
+            "src": [
+              8
+            ]
+          },
+          {
+            "name": "Confluence",
+            "what": "Shared documents and team wikis.",
+            "earn": "Per user per month",
+            "logo": "si:confluence",
+            "src": []
+          },
+          {
+            "name": "Jira Service Management",
+            "what": "IT and customer support desks.",
+            "earn": "Per agent per month",
+            "mono": "JSM",
+            "src": []
+          },
+          {
+            "name": "Trello",
+            "what": "Simple card boards for small teams.",
+            "earn": "Free, paid tiers per user",
+            "logo": "si:trello",
+            "src": []
+          },
+          {
+            "name": "Bitbucket",
+            "what": "Code hosting and pipelines.",
+            "earn": "Per user per month",
+            "logo": "si:bitbucket",
+            "src": []
+          },
+          {
+            "name": "Loom",
+            "what": "Short video messages.",
+            "earn": "Per creator per month",
+            "mono": "Lm",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Collections and AI",
+        "feeds": [
+          "Cloud"
+        ],
+        "how": "Bundles that raise price per seat and carry Rovo AI credits.",
+        "items": [
+          {
+            "name": "Teamwork Collection",
+            "what": "Jira, Confluence, Loom and Rovo in one bundle.",
+            "earn": "~$29 per user per month on Premium",
+            "mono": "TC",
+            "src": [
+              11,
+              4
+            ]
+          },
+          {
+            "name": "Service Collection",
+            "what": "Service Management bundled with Rovo and other apps.",
+            "earn": "Per agent per month",
+            "mono": "SC",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Rovo credits",
+            "what": "Metered AI use inside paid Cloud plans.",
+            "earn": "Included allowance, then pay as you go",
+            "mono": "Rv",
+            "src": [
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Marketplace",
+        "feeds": [
+          "Marketplace and other"
+        ],
+        "how": "Third-party apps that make Atlassian tools stickier.",
+        "items": [
+          {
+            "name": "Atlassian Marketplace",
+            "what": "Apps from outside vendors for Jira, Confluence and more.",
+            "earn": "Revenue share on sales",
+            "mono": "Mp",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Inside Data Center",
+        "feeds": [
+          "Data Center"
+        ],
+        "how": "Self-hosted versions of the same apps. Atlassian does not split their revenue.",
+        "items": [
+          {
+            "name": "Jira, Confluence Data Center",
+            "what": "Self-hosted apps for large, regulated customers.",
+            "earn": "Annual subscription",
+            "mono": "DC",
+            "src": [
+              6
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Cloud and Other",
+    "items": [
+      {
+        "id": "rovo",
+        "name": "Rovo",
+        "mono": "Rv",
+        "stage": "usage billing starts",
+        "text": "AI search, chat and agents across Atlassian and outside apps, paid for in credits.",
+        "why": "Credits are bundled into seats, and revenue from metered use is not reported.",
+        "charges": "Included credits, then pay as you go",
+        "storyIds": [],
+        "src": [
+          10,
+          4
+        ]
+      },
+      {
+        "id": "teamwork-graph",
+        "name": "Teamwork Graph and MCP",
+        "mono": "TG",
+        "stage": "free to use",
+        "text": "The data layer of how teams work, opened to outside AI tools through an MCP server and CLI.",
+        "why": "Context calls are mostly free, so the payoff is lock-in, not revenue.",
+        "charges": "Mostly free, small per-call credits",
+        "storyIds": [
+          "atlassian-openai-context"
+        ],
+        "src": [
+          0,
+          10
+        ]
+      },
+      {
+        "id": "amp",
+        "name": "AMP agents",
+        "mono": "AMP",
+        "stage": "early",
+        "text": "A way to bring AI agents into teams as accountable teammates, announced with Q1 FY2027.",
+        "why": "Atlassian has not said how it will charge or how many customers use it.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          1
+        ]
+      },
+      {
+        "id": "dia",
+        "name": "Dia browser",
+        "mono": "Di",
+        "stage": "pre-revenue",
+        "text": "An AI browser from The Browser Company, which Atlassian bought.",
+        "why": "No revenue line is reported, and the link to Jira seats is unproven.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": []
+      }
+    ]
+  },
+  "asOf": "From Atlassian's FY2026 annual report and Q1 FY2027 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q2 FY2027 earnings.",
+  "sources": [
+    {
+      "title": "Atlassian Q4 and fiscal 2026 earnings release (Aug 6, 2026)",
+      "url": "https://s206.q4cdn.com/270053503/files/doc_financials/2026/q4/TEAM-Q4-2026-Earnings-Release.pdf"
+    },
+    {
+      "title": "Atlassian, Q1 fiscal 2027 results, SEC Form 8-K exhibit 99.1 (Nov 5, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000049/ex991q1fy27.htm"
+    },
+    {
+      "title": "Atlassian, Form 10-K for fiscal year ended June 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001650372/000165037226000036/team-20260630.htm"
+    },
+    {
+      "title": "Moomoo, Atlassian 10-K FY2026 summary",
+      "url": "https://www.moomoo.com/news/notice/307910099/atlassian-10-k-fy2026-annual-report"
+    },
+    {
+      "title": "Atlassian, Q1 FY27 letter to shareholders (Nov 2026)",
+      "url": "https://www.atlassian.com/blog/company-news/shareholder-letter-q1fy27"
+    },
+    {
+      "title": "GuruFocus, Atlassian Q1 FY2027 earnings (Nov 2026)",
+      "url": "https://www.gurufocus.com/news/9176317/atlassian-corp-reports-q1-fy2027-earnings-gaap-eps-of-035-surpasses-estimates-revenue-misses-at-1772-million"
+    },
+    {
+      "title": "Seibert Group, Atlassian announces end of life for Data Center (Sep 9, 2025)",
+      "url": "https://solutions.seibert.group/en/products/data-center/end-of-life"
+    },
+    {
+      "title": "Atlassian, Upcoming Data Center changes (Sep 8, 2025)",
+      "url": "https://s206.q4cdn.com/270053503/files/doc_downloads/2025/09/Atlassian-Upcoming-Data-Center-changes.pdf"
+    },
+    {
+      "title": "Breeze, Atlassian pricing changes in 2026",
+      "url": "https://www.breeze.pm/articles/atlassian-pricing-changes-2026"
+    },
+    {
+      "title": "SmartSuite, Jira pricing: plans and per-user rates",
+      "url": "https://www.smartsuite.com/blog/jira-pricing"
+    },
+    {
+      "title": "Atlassian Support, How Rovo credits work",
+      "url": "https://support.atlassian.com/rovo/docs/rovo-usage-limits/"
+    },
+    {
+      "title": "Redress Compliance, Atlassian Rovo AI licensing cost",
+      "url": "https://www.redresscompliance.com/atlassian-rovo-ai-licensing-cost-negotiation.html"
+    }
+  ]
+}

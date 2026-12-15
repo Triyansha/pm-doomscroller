@@ -1,0 +1,376 @@
+{
+  "slug": "incident-io",
+  "name": "incident.io",
+  "mono": "io",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "list prices per user per month, annual billing",
+  "explainer": "incident.io sells software that helps engineering teams handle outages: paging the right person, running the response in Slack or Teams, and updating status pages. It charges per user, with on-call as an add-on. Its AI investigation agent is the new layer. A PM should care because it shows a seat-based tool adding AI.",
+  "how": "Charges per user for incident response, adds on-call as a paid extra, and is layering an AI investigation agent on top.",
+  "mix": {
+    "title": "What it sells",
+    "sub": "products by list price, no revenue split",
+    "note": "Revenue by product is not published. Viewers who join Slack incident channels are free."
+  },
+  "rows": [
+    {
+      "id": "response",
+      "name": "Incident response",
+      "mono": "IR",
+      "price": {
+        "amount": "$15 to $25",
+        "unit": "per user per month, annual; Basic free"
+      },
+      "text": "Run an incident inside Slack or Microsoft Teams, with workflows, roles and AI-drafted post-mortems.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per user: Team $15, Pro $25; Enterprise custom"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "on-call",
+      "name": "On-call",
+      "mono": "OC",
+      "price": {
+        "amount": "$10 to $20",
+        "unit": "per user per month, annual"
+      },
+      "text": "Schedules and alert routing, so the right engineer is paged. Sold as an add-on to response.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Add-on: $10 on Team, $20 on Pro; $20 standalone"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "status-pages",
+      "name": "Status pages",
+      "mono": "SP",
+      "price": {
+        "amount": "Included",
+        "unit": "in paid plans"
+      },
+      "text": "Public and internal pages that tell customers what is down. Bundled in paid plans.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Bundled; one public page on Basic"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1
+      ]
+    },
+    {
+      "id": "investigations",
+      "name": "Investigations (AI SRE)",
+      "mono": "AI",
+      "price": {
+        "amount": "Not published",
+        "unit": "Pro add-on"
+      },
+      "text": "An agent that starts root cause analysis the moment an incident is declared.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Add-on, price not published"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        7,
+        9
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Plans",
+    "sub": "per user per month, annual billing",
+    "columns": [
+      "Plan",
+      "Response",
+      "On-call add-on"
+    ],
+    "rows": [
+      [
+        "Basic",
+        "Free",
+        "Single-team on-call included"
+      ],
+      [
+        "Team",
+        "$15 ($19 monthly)",
+        "+$10"
+      ],
+      [
+        "Pro",
+        "$25",
+        "+$20"
+      ],
+      [
+        "Enterprise",
+        "Custom",
+        "Custom"
+      ]
+    ],
+    "note": "Investigations is a Pro add-on with no published price.",
+    "src": [
+      0,
+      1,
+      9
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue or ARR. A billing vendor case study mentions a path to $100M ARR.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "value": "~$400M",
+        "note": "Reported valuation at the Apr 2025 Series B.",
+        "tag": "estimate",
+        "by": "Maginative",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "600+ orgs",
+        "note": "Customers as of Apr 2025, per Insight Partners.",
+        "tag": "investor",
+        "by": "Insight Partners",
+        "src": [
+          4
+        ]
+      }
+    ],
+    "full": {
+      "sub": "funding and customers",
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "disclosed rounds",
+          "stats": [
+            {
+              "value": "$62M Series B",
+              "note": "Led by Insight Partners, with Index Ventures and Point Nine.",
+              "tag": "company",
+              "by": "incident.io",
+              "src": [
+                3
+              ]
+            },
+            {
+              "value": "~$96M total",
+              "note": "Total raised to date.",
+              "tag": "company",
+              "by": "incident.io",
+              "src": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest moves, to mid-Nov 2026",
+    "items": [
+      {
+        "kind": "new",
+        "text": "Investigations, the AI root cause agent, became generally available on Aug 5, built on a platform called Nexus.",
+        "src": [
+          7
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "The chat agent and Investigations are being merged into one agent identity, per the Nov 17 changelog.",
+        "src": [
+          8
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "In July the AI SRE product was renamed Investigations; the company now also pitches incident coverage of CI pipelines.",
+        "src": [
+          8
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "AI investigations are a Pro add-on with no published price. Team is $15 a user and Pro $25, annual.",
+        "src": [
+          1,
+          9
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products inside the lines above",
+    "groups": [
+      {
+        "name": "Inside response",
+        "feeds": [
+          "Incident response"
+        ],
+        "how": "Features that make the per-user seat worth paying for.",
+        "items": [
+          {
+            "name": "Slack and Teams app",
+            "what": "Declare and run incidents from chat.",
+            "earn": "Per-user seat",
+            "mono": "Sl",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "AI post-mortems",
+            "what": "Drafts the write-up after an incident, on Pro.",
+            "earn": "Included in Pro",
+            "mono": "PM",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "AI layer",
+        "feeds": [
+          "Investigations (AI SRE)"
+        ],
+        "how": "Agent products built on the Nexus platform.",
+        "items": [
+          {
+            "name": "Nexus",
+            "what": "The model of a customer's systems and teams that its agents reason over.",
+            "earn": "Not sold alone",
+            "mono": "Nx",
+            "src": [
+              7
+            ]
+          },
+          {
+            "name": "Agent",
+            "what": "Chat and proactive agent across Slack, Teams, web and mobile.",
+            "earn": "Higher tiers",
+            "mono": "Ag",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside the AI layer",
+    "items": [
+      {
+        "id": "investigations",
+        "name": "Investigations",
+        "mono": "AI",
+        "stage": "early revenue",
+        "text": "Agentic root cause analysis that fires when an incident is declared.",
+        "why": "Sold as an unpriced add-on, so its share of revenue is unknown.",
+        "charges": "Pro add-on, price not published",
+        "storyIds": [],
+        "src": [
+          7,
+          9
+        ]
+      },
+      {
+        "id": "agent",
+        "name": "incident.io agent",
+        "mono": "Ag",
+        "stage": "early",
+        "text": "One agent that answers questions and acts across the platform, on demand or in the background.",
+        "why": "Being merged with Investigations, with no separate pricing shown.",
+        "charges": "Higher tiers, price not published",
+        "storyIds": [],
+        "src": [
+          8
+        ]
+      }
+    ]
+  },
+  "asOf": "From incident.io pricing as reported by third parties, funding news and product coverage to Nov 2026. Revenue is not published. Next refresh on new pricing or funding.",
+  "sources": [
+    {
+      "title": "incident.io blog, pricing breakdown (2026)",
+      "url": "https://incident.io/blog/incident-io-pricing-breakdown"
+    },
+    {
+      "title": "Dupple, incident.io pricing 2026",
+      "url": "https://dupple.com/learn/incident-io-pricing"
+    },
+    {
+      "title": "Maginative, Incident.io raises $62M (Apr 2025)",
+      "url": "https://www.maginative.com/article/incident-io-raises-62m-to-build-ai-agents-that-keep-systems-running/"
+    },
+    {
+      "title": "incident.io blog, raises $62M (Apr 2025)",
+      "url": "https://incident.io/blog/incident.io-raises-62m"
+    },
+    {
+      "title": "Insight Partners, how incident.io is building resilient engineering",
+      "url": "https://www.insightpartners.com/ideas/incidentio-leadership-story/"
+    },
+    {
+      "title": "Sequence, why incident.io migrated from Stripe Billing",
+      "url": "https://www.sequencehq.com/customers/why-incident.io-migrated-from-stripe-billing-to-sequence"
+    },
+    {
+      "title": "incident.io blog, introducing AI SRE (2025)",
+      "url": "https://incident.io/blog/introducing-ai-sre"
+    },
+    {
+      "title": "AI SRE Weekly, Edition 1 (2026)",
+      "url": "https://aisreweekly.substack.com/p/ai-sre-weekly-edition-1"
+    },
+    {
+      "title": "AI SRE Weekly, Nov 19, 2026",
+      "url": "https://aisreweekly.substack.com/p/ai-sre-weekly-nov-19-2026-the-pager"
+    },
+    {
+      "title": "Naveed Kumbhar, AI SRE agents guide (Oct 29, 2026)",
+      "url": "https://blog.naveedkumbhar.com/ai-sre-agent-incident-response-guide/"
+    }
+  ]
+}

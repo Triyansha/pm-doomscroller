@@ -1,0 +1,142 @@
+{
+  "slug": "coderabbit",
+  "name": "CodeRabbit",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "Private. Updated after the $100M ARR announcement, Nov 2026.",
+  "explainer": "CodeRabbit reviews pull requests with AI and comments on them in GitHub, GitLab and other tools. Engineering teams pay per developer who opens pull requests. It passed ~$100M ARR in about a year. For a PM, it is a case of a free open-source funnel turning into seats, then agents and governance.",
+  "how": "Free reviews on open source pull in developers, then teams pay a monthly seat per developer, and large firms buy custom Enterprise deals.",
+  "mix": {
+    "title": "How it charges",
+    "sub": "list prices by plan, per developer",
+    "note": "Revenue is not split by plan. Prices are from the pricing page and may change."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Free",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "per developer / month"
+      },
+      "text": "Basic AI pull request summaries and reviews, free on public repos.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "~$24",
+        "unit": "per developer / month"
+      },
+      "text": "Full AI reviews on private repos for teams, billed per seat.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "quoted per contract"
+      },
+      "text": "Custom deals for large firms with governance, self-hosting and support.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$100M ARR",
+        "note": "Annual recurring revenue, passed in about a year.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Valuation.",
+        "src": []
+      },
+      {
+        "value": "Not published",
+        "note": "Customer count.",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest company announcement, Nov 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "CodeRabbit said it passed ~$100M ARR in about a year, driven by paid seats from teams that started on the free plan.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the plan they feed",
+    "groups": []
+  },
+  "bets": {
+    "sub": "our call",
+    "items": []
+  },
+  "asOf": "From CodeRabbit's pricing page and company announcements. Prices are list prices and may change. Next refresh after the next funding or ARR news.",
+  "sources": [
+    {
+      "title": "CodeRabbit, pricing page",
+      "url": "https://www.coderabbit.ai/pricing"
+    },
+    {
+      "title": "CodeRabbit blog",
+      "url": "https://www.coderabbit.ai/blog"
+    }
+  ]
+}

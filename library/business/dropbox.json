@@ -1,0 +1,335 @@
+{
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "logo": "si:dropbox",
+  "mono": "Db",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "FY2025 revenue, $2.521B, one reported segment",
+  "explainer": "Dropbox sells paid file storage and sharing to individuals, teams and businesses, billed per licence. Around 18.2 million people pay, at ~$139 a year each. Growth has stalled near zero, so it is adding e-signature, document sharing and the Dash AI search tool. For a PM, it is a case of reinventing a mature subscription product.",
+  "how": "Charges a subscription per user for storage and collaboration, and sells signing, document sharing and AI search as add-ons.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "FY2025 revenue, $2.521B, not split by share",
+    "note": "Dropbox does not report revenue by product, so rows carry no share. Almost all revenue is subscriptions, billed up front and recognised over the term."
+  },
+  "rows": [
+    {
+      "id": "core-plans",
+      "name": "Dropbox plans",
+      "logo": "si:dropbox",
+      "text": "Storage, sync and sharing for individuals, teams and companies. The bulk of revenue and all the paying-user count.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-user subscription: Plus $9.99, Standard $15, Advanced $24 a month on annual billing"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "18.20M paying users, up from 18.07M. ARPU $138.76, from $139.07",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "dropbox-riviera-platform",
+        "dropbox-agent-undo"
+      ],
+      "src": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "sign",
+      "name": "Dropbox Sign",
+      "mono": "Si",
+      "text": "E-signature for teams and developers, sold globally in several product lines, plus an API.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat plans, or per-request for the API"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "docsend",
+      "name": "DocSend",
+      "mono": "DS",
+      "text": "Secure document sharing with viewer analytics and data rooms, sold mainly in the US.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-licence plans: Personal, Standard, Advanced, Data Rooms, Enterprise"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2
+      ]
+    },
+    {
+      "id": "dash",
+      "name": "Dash",
+      "mono": "Da",
+      "text": "AI search and workspace tool that connects a team's apps and files. Not reported separately.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat: Teams $15, Business $35 a month; pricing page removed Oct 2026"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "dropbox-dash-eval-loop",
+        "dropbox-reclaim-agent-platform"
+      ],
+      "src": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "formswift",
+      "name": "FormSwift",
+      "mono": "FS",
+      "text": "Online form and document tools for consumers, bought in 2022. Wind-down finished at the end of Q3 2026.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Revenue up 0.5% with it, 1.0% without. Its wind-down cut ARR by $10.4M in the quarter",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Sunsetting"
+        }
+      ],
+      "state": {
+        "kind": "shut",
+        "label": "Shut, wound down by end of Q3 2026"
+      },
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 2026",
+    "items": [
+      {
+        "kind": "down",
+        "text": "Revenue was $637.3M, up only 0.5%, or 1.0% without FormSwift, which Dropbox has been shutting down.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "shut",
+        "text": "FormSwift's wind-down finished, and cut ARR by $10.4M in the quarter. Without it, ARR rose $4.7M.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Total ARR reached $2.555B, up 0.8%, or 1.9% without FormSwift.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Paying users rose 20,000 in the quarter to 18.20M, helped by the Simple plan and slightly by Teams.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Dash's public price list ($15 Teams, $35 Business per user a month) was gone by Oct 23, with its link now landing on the storage plans page.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Non-GAAP operating margin was 42.2%, ahead of guidance, with GAAP margin at 27.5%.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Document workflow",
+        "feeds": [
+          "Dropbox Sign",
+          "DocSend"
+        ],
+        "how": "Products that sell to the same teams who store files in Dropbox.",
+        "items": [
+          {
+            "name": "Sign API",
+            "what": "E-signature built into other companies' software.",
+            "earn": "Per request",
+            "mono": "SA",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Replay",
+            "what": "Video review and feedback tool.",
+            "earn": "Separate plans",
+            "mono": "Re",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "DocSend Data Rooms",
+            "what": "Secure rooms for deal documents.",
+            "earn": "Per-licence plan",
+            "mono": "DR",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Inside Dropbox plans",
+        "feeds": [
+          "Dropbox plans"
+        ],
+        "how": "Named tiers inside the core line. Dropbox does not split their revenue.",
+        "items": [
+          {
+            "name": "Plus",
+            "what": "Single-person storage plan.",
+            "earn": "$9.99 a month, annual",
+            "mono": "+",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Standard and Advanced",
+            "what": "Team plans with more admin controls.",
+            "earn": "$15 and $24 per user a month, annual",
+            "mono": "St",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Enterprise",
+            "what": "Custom plan for large companies.",
+            "earn": "Quoted",
+            "mono": "En",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Closed",
+        "feeds": [
+          "Dropbox plans"
+        ],
+        "how": "Tried and wound down.",
+        "shut": true,
+        "items": [
+          {
+            "name": "FormSwift",
+            "what": "Online forms and document tools. Investment cut from early 2025, closed by end of Q3 2026.",
+            "earn": "Was a subscription",
+            "mono": "FS",
+            "src": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside the core plans",
+    "items": [
+      {
+        "id": "dash",
+        "name": "Dash",
+        "mono": "Da",
+        "stage": "early revenue",
+        "text": "AI search and agent workspace across a company's apps. Sold per seat, outside the storage plans.",
+        "why": "Revenue is not reported, and its public price page disappeared in Oct 2026.",
+        "charges": "$15 or $35 per user a month, until Oct 2026",
+        "storyIds": [
+          "dropbox-dash-eval-loop",
+          "dropbox-reclaim-agent-platform"
+        ],
+        "src": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From Dropbox's FY2025 annual report and Q3 2026 results. Pricing is from third-party captures of Dropbox pages and may have changed. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Dropbox Form 8-K, Q3 2026 results release (Nov 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001467623/000146762326000058/q32026er-exhibit991q2xq4.htm"
+    },
+    {
+      "title": "Dropbox, Q4 and fiscal 2025 results (Feb 19, 2026)",
+      "url": "https://www.nasdaq.com/press-release/dropbox-announces-fourth-quarter-and-fiscal-2025-results-2026-02-19"
+    },
+    {
+      "title": "Dropbox Form 10-K for FY2025 (Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm"
+    },
+    {
+      "title": "usagepricing.com, Dropbox pricing (2026)",
+      "url": "https://www.usagepricing.com/blueprint/dropbox"
+    },
+    {
+      "title": "usagepricing.com, Dash pricing page removed (Oct 23, 2026)",
+      "url": "https://www.usagepricing.com/blueprint/activity/dropbox-2026-10-23-dash-pricing-page-removed"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "slug": "reddit",
+  "name": "Reddit",
+  "logo": "si:reddit",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "Reddit hosts thousands of topic communities where people post and discuss, free to use. It sells ads against that attention, about 94% of revenue, and licenses its archive to AI companies. For a PM, it shows what happens when a business built on search traffic meets AI answers, and why it now pushes logins.",
+  "how": "Gives away community discussion, sells ads next to it, and sells the archive as data to AI companies.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $2.20B",
+    "note": "Reddit reports two lines. Data licensing sits inside Other, with Premium and other smaller items. Shares are rounded."
+  },
+  "rows": [
+    {
+      "id": "advertising",
+      "name": "Advertising",
+      "mono": "Ad",
+      "share": 94,
+      "text": "Promoted posts and other ads placed in feeds and conversations, bought by brands and performance advertisers.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, bought by advertisers"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$847M, up 54%, on pricing and impressions",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "reddit-login-wall"
+      ],
+      "src": [
+        0,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "other-revenue",
+      "name": "Other revenue",
+      "mono": "Ot",
+      "share": 6,
+      "text": "Data licensing to AI companies, plus Premium subscriptions and other small items.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Licensing fees, subscriptions"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$48M, up 35%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        5,
+        2
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 29",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Revenue rose 53% to $895M, with advertising up 54% to $847M on higher pricing and more impressions.",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Net income hit $283M, 32% of revenue, up over 70% on the year.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Search referral traffic fell by more than 1 million visits a week in October, which Reddit blames on Google AI Overviews and AI Mode.",
+        "src": [
+          4,
+          3
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Reddit plans to test a mostly logged-in experience from Q4 2026, because logged-in and app users drive over 80% of monetization.",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Other revenue, which holds data licensing, rose 35% to $48M.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Q4 guidance of $1.00B to $1.03B revenue, up 38% to 42%, came in below analyst forecasts and shares fell.",
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Daily active uniques grew 12% to 130.3M and weekly active uniques 16% to 515.2M.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Data licensing",
+        "feeds": [
+          "Other revenue"
+        ],
+        "how": "Fees from AI companies that train on or surface Reddit posts. Part of Other revenue, not split out.",
+        "items": [
+          {
+            "name": "Google licensing deal",
+            "what": "Lets Google use Reddit content for AI training and search. Renewal is reportedly open.",
+            "earn": "Reportedly ~$60M a year",
+            "mono": "G",
+            "src": [
+              6
+            ]
+          },
+          {
+            "name": "OpenAI licensing deal",
+            "what": "Gives OpenAI access to Reddit content for models and ChatGPT.",
+            "earn": "Licensing fee",
+            "logo": "si:openai",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Consumer subscriptions",
+        "feeds": [
+          "Other revenue"
+        ],
+        "how": "Paid extras for users, small next to ads.",
+        "items": [
+          {
+            "name": "Reddit Premium",
+            "what": "Ad-free browsing and perks for individual users.",
+            "earn": "Monthly subscription",
+            "mono": "Pr",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Ad products",
+        "feeds": [
+          "Advertising"
+        ],
+        "how": "Formats and tools that let advertisers buy attention inside communities.",
+        "items": [
+          {
+            "name": "Promoted posts and conversation ads",
+            "what": "Paid posts that look like native content in feeds and threads.",
+            "earn": "Ad auctions",
+            "mono": "Ad",
+            "src": []
+          },
+          {
+            "name": "Machine translation",
+            "what": "Auto-translated posts that bring non-English users to the platform.",
+            "earn": "More users, more ads",
+            "mono": "Tr",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, in Other revenue and Ads",
+    "items": [
+      {
+        "id": "reddit-answers",
+        "name": "Reddit Answers",
+        "mono": "RA",
+        "stage": "early",
+        "text": "An AI search and answer tool that draws on Reddit threads, launched in Q4 2024.",
+        "why": "No revenue is reported for it. Its job is to keep users on Reddit as search traffic falls.",
+        "charges": "Free, no direct charge",
+        "storyIds": [],
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "asOf": "From Reddit's FY2025 10-K and Q3 2026 results. Shares are approx., rounded. Next refresh after Q4 2026 earnings.",
+  "sources": [
+    {
+      "title": "Reddit, Form 10-K for FY2025 (SEC, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000022/rddt-20251231.htm"
+    },
+    {
+      "title": "Reddit, Q3 2026 results press release, Form 8-K (Oct 29, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001713445/000171344526000114/earningspressreleaseq326.htm"
+    },
+    {
+      "title": "Reddit, Q3 2026 letter to shareholders (Oct 29, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001713445/000171344526000114/exhibit992q326.htm"
+    },
+    {
+      "title": "CNBC, Reddit shares sink on weak guidance, login test (Oct 29, 2026)",
+      "url": "https://www.cnbc.com/2026/10/29/reddit-rddt-q3-2026.html"
+    },
+    {
+      "title": "Motley Fool, Reddit Q3 2026 earnings call transcript (Oct 30, 2026)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/10/30/reddit-rddt-q3-2026-earnings-call-transcript/"
+    },
+    {
+      "title": "Yahoo Finance, Reddit reports Q4 and full year 2025 results (Feb 2026)",
+      "url": "https://finance.yahoo.com/news/reddit-reports-fourth-quarter-full-210600452.html"
+    },
+    {
+      "title": "Something Inc, Reddit AI citations at risk: the Google deal explained (Jul 2026)",
+      "url": "https://somethinginc.com/blog/reddit-google-ai-deal-at-risk/"
+    },
+    {
+      "title": "Reddit, Q4 2024 letter to shareholders (Feb 12, 2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344525000016/exhibit992q424.htm"
+    }
+  ]
+}

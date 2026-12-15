@@ -1,0 +1,374 @@
+{
+  "slug": "chatprd",
+  "name": "ChatPRD",
+  "mono": "CP",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "price list by plan, billed yearly",
+  "explainer": "ChatPRD is an AI writer and coach for product managers. It turns rough ideas into PRDs, critiques drafts and pushes specs to tools like Notion and Linear. It sells per-seat subscriptions and has no outside funding. For a PM, it is a case study in AI margins: every user costs compute, so free trials became a liability.",
+  "how": "Sells monthly or yearly subscriptions to individual PMs and teams, with a thin free tier, and pays model costs on every chat.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "price list by plan, no revenue split",
+    "note": "ChatPRD does not publish revenue or a split by plan, so no shares are shown."
+  },
+  "rows": [
+    {
+      "id": "pro",
+      "name": "Pro",
+      "mono": "Pro",
+      "price": {
+        "amount": "$15 a month",
+        "unit": "billed yearly, $179 a year"
+      },
+      "text": "Individual PMs and founders who write many specs. Custom templates and saved project knowledge.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-user subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "chatprd-token-fraud"
+      ],
+      "src": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "teams",
+      "name": "Teams",
+      "mono": "Tm",
+      "price": {
+        "amount": "$29 a seat a month",
+        "unit": "billed yearly, $349 a seat a year"
+      },
+      "text": "Shared projects and document collaboration for product teams.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Custom",
+        "unit": "quoted by sales"
+      },
+      "text": "Larger companies. Pricing is quoted on request.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated contract"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "free",
+      "name": "Free plan",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "3 limited chats"
+      },
+      "text": "Three chats of limited length. The funnel into paid plans.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, limited"
+        },
+        {
+          "k": "Free trials",
+          "v": "Turned off after token fraud",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "chatprd-token-fraud"
+      ],
+      "src": [
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "Price list",
+    "sub": "yearly billing rates",
+    "columns": [
+      "Plan",
+      "Monthly rate",
+      "Yearly total"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "$0"
+      ],
+      [
+        "Pro",
+        "$15",
+        "$179"
+      ],
+      [
+        "Teams",
+        "$29 a seat",
+        "$349 a seat"
+      ],
+      [
+        "Enterprise",
+        "Custom",
+        "Custom"
+      ]
+    ],
+    "note": "Monthly rates are the yearly-billing equivalent. Month-to-month billing costs more, and ChatPRD advertises savings of up to 25% for paying yearly.",
+    "src": [
+      0,
+      6
+    ]
+  },
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue or ARR. Claire Vo said in 2024 it was six figures.",
+        "tag": "company",
+        "by": "Claire Vo, Jun 2024",
+        "src": [
+          8
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Valuation. Bootstrapped, no venture capital taken.",
+        "src": []
+      },
+      {
+        "value": "100,000+ users",
+        "note": "Company claim as of June 2026. 750,000+ documents created.",
+        "tag": "company",
+        "by": "ChatPRD",
+        "src": [
+          1
+        ]
+      }
+    ],
+    "full": {
+      "sub": "what is known",
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "none raised",
+          "stats": [
+            {
+              "value": "$0 venture capital",
+              "note": "Founder Claire Vo says she took no venture capital and runs it as the only full-time human.",
+              "tag": "company",
+              "by": "Claire Vo",
+              "src": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Cost of fraud",
+          "sub": "compute lost to abuse",
+          "stats": [
+            {
+              "value": "Tens of thousands of dollars",
+              "note": "Token fraud cost over roughly a year, per the founder.",
+              "tag": "company",
+              "by": "Claire Vo",
+              "src": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in late 2026",
+    "sub": "private company, no quarterly report",
+    "items": [
+      {
+        "kind": "shut",
+        "text": "ChatPRD turned off free trials for good after token fraud cost it tens of thousands of dollars over about a year.",
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Trial farming, promo-code abuse, card fraud and resellers kept going even with a card on file, which is why the trial was cut.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Pro is still $15 a month billed yearly, unchanged since early 2026, with Teams at $29 a seat.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Spreadsheet (.xlsx) upload and smarter multi-connector integrations shipped in March 2026.",
+        "src": [
+          7
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the plan they feed",
+    "groups": [
+      {
+        "name": "Integrations",
+        "feeds": [
+          "Pro",
+          "Teams"
+        ],
+        "how": "Connectors that push specs into the tools PMs already use. They make paid plans stickier.",
+        "items": [
+          {
+            "name": "Notion, Linear, Slack",
+            "what": "Send finished PRDs and tickets to where the team works.",
+            "earn": "Included in plans",
+            "mono": "Int",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "API and MCP",
+            "what": "Lets other AI tools and coding agents use ChatPRD.",
+            "earn": "Included in plans",
+            "mono": "MCP",
+            "src": [
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Free trials",
+        "feeds": [
+          "Pro"
+        ],
+        "how": "Tried to convert users to paid plans, but were farmed for compute.",
+        "shut": true,
+        "items": [
+          {
+            "name": "Free trials",
+            "what": "Time-limited access to paid features, even with a card on file.",
+            "earn": "Shut down after fraud",
+            "mono": "Tr",
+            "src": [
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "mcp-api",
+        "name": "API and MCP access",
+        "mono": "MCP",
+        "stage": "early",
+        "text": "Connects ChatPRD to coding agents and other AI tools so specs flow straight into builds.",
+        "why": "No separate price or revenue is published, and MCP access was also abused by fraudsters.",
+        "charges": "Included in plans",
+        "storyIds": [
+          "chatprd-token-fraud"
+        ],
+        "src": [
+          3,
+          7
+        ]
+      }
+    ]
+  },
+  "asOf": "From ChatPRD's pricing as listed by reviewers in Sep 2026, the founder's Nov 2026 posts and press. Revenue is not published. Next refresh on a pricing change.",
+  "sources": [
+    {
+      "title": "UXMagic, ChatPRD review 2026: features, pricing and alternatives (Sep 2026)",
+      "url": "https://uxmagic.ai/blog/chatprd-review"
+    },
+    {
+      "title": "Ry Walker Research, ChatPRD (2026)",
+      "url": "https://rywalker.com/research/chatprd"
+    },
+    {
+      "title": "ChatPRD, How I AI: token fraud is eating AI margins (Nov 2026)",
+      "url": "https://www.chatprd.ai/how-i-ai/token-fraud-is-eating-ai-margins-here-s-how-claire-vo-is-fighting-it"
+    },
+    {
+      "title": "Lenny's Newsletter, Claire Vo: How I fight token fraud as a solo founder (Nov 2026)",
+      "url": "https://www.lennysnewsletter.com/p/how-i-fight-token-fraud-as-a-solo"
+    },
+    {
+      "title": "Inc42, The growing toll of token frauds (Nov 25, 2026)",
+      "url": "https://inc42.com/features/the-growing-toll-of-token-frauds/"
+    },
+    {
+      "title": "Solofounders, Claire Vo: 100k users, nine AI employees",
+      "url": "https://solofounders.com/people/claire-vo"
+    },
+    {
+      "title": "PM Prompt, ChatPRD pricing compared (2026)",
+      "url": "https://pmprompt.com/compare/chatprd-pricing"
+    },
+    {
+      "title": "ChatPRD blog, Changelog: all the releases from March 2026 (Apr 1, 2026)",
+      "url": "https://www.chatprd.ai/blog/changelog-all-the-releases-from-march-2026"
+    },
+    {
+      "title": "Dan Shipper on X, Claire Vo and ChatPRD (Jun 2024)",
+      "url": "https://x.com/danshipper/status/1803774520664195444"
+    }
+  ]
+}

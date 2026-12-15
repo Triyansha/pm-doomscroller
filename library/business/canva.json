@@ -1,0 +1,397 @@
+{
+  "slug": "canva",
+  "name": "Canva",
+  "mono": "Cv",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no revenue split published; ~$4B ARR (estimate)",
+  "explainer": "Canva is a design tool for people who are not designers. Over 260M people use it monthly, and about 31M pay. It sells seats: Pro for individuals, Business and Enterprise for teams. Free tools and its own AI models feed the paid funnel. A PM should study how a free tier turns a tiny share of users into billions.",
+  "how": "Gives the editor away free, then charges per seat for Pro, Business and Enterprise features and AI credits.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "price tiers; no revenue split published",
+    "note": "Canva does not report revenue by plan. Only the ~$500M business-customer ARR is disclosed, about one-eighth of the total."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Canva Free",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "no time limit"
+      },
+      "text": "The free editor. It brings in most of the 265M+ monthly users and feeds every paid plan.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Nothing; upsell to paid plans"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Canva Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "$18 a month, $144 a year",
+        "unit": "per person, US"
+      },
+      "text": "Premium templates, background removal, resizing and more AI credits for one person.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription, one seat"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "canva-craft-own-model"
+      ],
+      "src": [
+        3
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Canva Business",
+      "mono": "Bz",
+      "price": {
+        "amount": "$25 a month, $250 a year",
+        "unit": "per person, US"
+      },
+      "text": "The renamed Teams plan: shared brand controls and collaboration for groups. Teams is closed to new sign-ups.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-seat subscription"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        3
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Canva Enterprise",
+      "mono": "En",
+      "price": {
+        "amount": "Contact sales",
+        "unit": "custom contract"
+      },
+      "text": "Large-organisation plan with custom contracts. Canva's business-customer ARR is ~$500M, after doubling in 2025.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Negotiated seats"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        3
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$4B ARR",
+        "note": "Annual recurring revenue; Canva ended 2025 at over $4B, up 36%.",
+        "tag": "estimate",
+        "by": "Sacra",
+        "src": [
+          0,
+          2
+        ]
+      },
+      {
+        "value": "~$42B",
+        "note": "Last priced in the Aug 2025 share sale; some investors now mark it lower.",
+        "tag": "investor",
+        "by": "Aug 2025 share sale",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "265M+ monthly users, 31M+ paid",
+        "note": "As of the end of 2025.",
+        "tag": "company",
+        "src": [
+          1
+        ]
+      }
+    ],
+    "full": {
+      "sub": "more on the numbers",
+      "groups": [
+        {
+          "title": "Growth",
+          "sub": "2026 so far",
+          "stats": [
+            {
+              "value": "$921.9M",
+              "note": "June 2026 quarter revenue, up 25.2%.",
+              "tag": "company",
+              "src": [
+                2
+              ]
+            },
+            {
+              "value": "~20%",
+              "note": "Expected 2026 growth, cut from 30% in Aug 2026.",
+              "tag": "company",
+              "src": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Who pays",
+          "sub": "business versus individuals",
+          "stats": [
+            {
+              "value": "~$500M",
+              "note": "ARR from business customers with 25+ seats, about one-eighth of the total.",
+              "tag": "estimate",
+              "by": "Sacra",
+              "src": [
+                0
+              ]
+            },
+            {
+              "value": "~12%",
+              "note": "Share of monthly users who pay: ~31M of ~265M.",
+              "tag": "estimate",
+              "by": "Mean.ceo",
+              "src": [
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Latest reported quarter: June 2026; news to Nov 2026",
+    "items": [
+      {
+        "kind": "down",
+        "text": "Canva cut its 2026 growth forecast to ~20% from 30% in Aug 2026, after June-quarter revenue of $921.9M grew 25.2%.",
+        "src": [
+          1,
+          2
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "In Nov 2026 Canva laid off 1,271 people, 22% of its workforce.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Canva released Craft in Oct 2026, its first image model built in-house. It runs in the editor and through a public API.",
+        "src": [
+          2,
+          5
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "Affinity became one free app, with about seven million downloads, to pull pro designers toward Canva.",
+        "src": [
+          8,
+          4
+        ]
+      },
+      {
+        "kind": "bet",
+        "text": "Cavalry, a motion tool bought in Feb 2026, was made free in April 2026.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Pro now lists at $18 a month or $144 a year in the US, and Teams became per-seat Business at $25 a month.",
+        "src": [
+          3
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the plan they feed",
+    "groups": [
+      {
+        "name": "Free creative tools",
+        "feeds": [
+          "Canva Free",
+          "Canva Pro"
+        ],
+        "how": "Given away to widen the funnel and lower the cost of leaving Adobe.",
+        "items": [
+          {
+            "name": "Affinity",
+            "what": "Vector, photo and layout app, now one free desktop app tied to a Canva account.",
+            "earn": "Free; optional paid AI",
+            "mono": "Af",
+            "src": [
+              4,
+              8
+            ]
+          },
+          {
+            "name": "Cavalry",
+            "what": "Professional motion-graphics software, bought Feb 2026.",
+            "earn": "Free",
+            "mono": "Cv",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "AI models",
+        "feeds": [
+          "Canva Pro",
+          "Business"
+        ],
+        "how": "Own models cut reliance on outside AI labs and sit behind paid AI credits.",
+        "items": [
+          {
+            "name": "Canva Craft",
+            "what": "Image model built from scratch for design work, in the editor and via API.",
+            "earn": "Plan credits, API",
+            "mono": "Cr",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Canva Design Model",
+            "what": "Design-specific foundation model behind Magic Layers, which makes flat images editable.",
+            "earn": "Inside paid AI features",
+            "mono": "DM",
+            "src": []
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "craft",
+        "name": "Canva Craft",
+        "mono": "Cr",
+        "stage": "just launched",
+        "text": "Canva's own image model, live for all users and open to developers through an API.",
+        "why": "No revenue is reported, and its job is lower AI cost and a stronger paid tier.",
+        "charges": "Plan credits, API",
+        "storyIds": [
+          "canva-craft-own-model"
+        ],
+        "src": [
+          5
+        ]
+      },
+      {
+        "id": "affinity",
+        "name": "Affinity",
+        "mono": "Af",
+        "stage": "free",
+        "text": "Pro design suite given away free, tied to a Canva account.",
+        "why": "Free by design, so its payoff is paid Canva upgrades, not sales.",
+        "charges": "Free; optional paid AI",
+        "storyIds": [],
+        "src": [
+          4,
+          8
+        ]
+      },
+      {
+        "id": "cavalry",
+        "name": "Cavalry",
+        "mono": "Ca",
+        "stage": "free",
+        "text": "Motion-graphics tool acquired in Feb 2026 and made free in April.",
+        "why": "Subscriptions were removed, so it earns nothing directly.",
+        "charges": "Free",
+        "storyIds": [],
+        "src": [
+          4
+        ]
+      }
+    ]
+  },
+  "asOf": "From Sacra, press and Canva pages as of Dec 2026. Canva is private and publishes no revenue split; ARR is an estimate. Prices are US list prices and change often.",
+  "sources": [
+    {
+      "title": "Sacra, Canva revenue, valuation & funding (2026)",
+      "url": "https://sacra.com/c/canva/"
+    },
+    {
+      "title": "Wikipedia, Canva (accessed Dec 2026)",
+      "url": "https://en.wikipedia.org/wiki/Canva"
+    },
+    {
+      "title": "Leadwave, Canva in 2026: revenue, valuation, funding (2026)",
+      "url": "https://getleadwave.io/dossier/canva"
+    },
+    {
+      "title": "Enrich Labs, Canva Pricing 2026 (Nov 2026)",
+      "url": "https://www.enrichlabs.ai/blog/canva-pricing"
+    },
+    {
+      "title": "TechRadar, Canva makes Cavalry free (Apr 16, 2026)",
+      "url": "https://www.techradar.com/pro/plot-twist-canva-just-made-another-premium-tool-completely-free-for-creators-i-didnt-expect-this-one-but-ill-take-it"
+    },
+    {
+      "title": "Canva, Introducing Canva Craft (Oct 2026)",
+      "url": "https://www.canva.com/ai-research/craft-api/"
+    },
+    {
+      "title": "Mean.ceo, Canva usage statistics (2026)",
+      "url": "https://blog.mean.ceo/canva-usage-statistics/"
+    },
+    {
+      "title": "Zurb Radar, Canva made Affinity free (Sep 17, 2026)",
+      "url": "https://radar.zurb.com/article/canva-made-affinity-free-and-got-seven-million-downloads"
+    },
+    {
+      "title": "ThatPainter, What has Canva done to the Affinity apps (Aug 10, 2026)",
+      "url": "https://thatpainter.com/what-has-canva-done-to-the-affinity-apps-the-complete-2026-answer/"
+    }
+  ]
+}

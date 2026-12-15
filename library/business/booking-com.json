@@ -1,0 +1,389 @@
+{
+  "slug": "booking-com",
+  "name": "Booking.com",
+  "mono": "B",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Part of public Booking Holdings. Updated after Q3 2026 results.",
+  "explainer": "Booking.com is a marketplace that lists ~4.4M places to stay and takes a commission when travelers book. It is the core of Booking Holdings, which also owns Priceline, Agoda, KAYAK and OpenTable. For a PM, it shows a marketplace moving from collecting commission to handling the payment, and using loyalty to hold the customer.",
+  "how": "Takes a commission on each booking, and increasingly collects the traveler's payment itself. Ads and other services are a small add-on.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue, $26.9B (Booking Holdings)",
+    "note": "Booking.com does not report its own revenue. These are Booking Holdings lines, and Booking.com is the largest brand in them."
+  },
+  "rows": [
+    {
+      "id": "merchant",
+      "name": "Merchant revenues",
+      "mono": "Me",
+      "share": 66,
+      "text": "Booking.com collects the traveler's payment, pays the property, and keeps the margin or commission. The fast-growing line.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Commission or margin, taken at booking"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Grew 14.1% to ~$7.0B, on the shift from agency",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "agency",
+      "name": "Agency revenues",
+      "mono": "Ag",
+      "share": 30,
+      "text": "The traveler pays the property directly, and Booking.com bills the property a commission.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Commission, billed to the property"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Fell 4.1% to ~$2.5B, as bookings shift to merchant",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "advertising-other",
+      "name": "Advertising and other",
+      "mono": "Ad",
+      "share": 4,
+      "text": "Ads on KAYAK and partner sites, OpenTable restaurant fees, travel insurance and payment services.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, per-diner and subscription fees, insurance"
+        },
+        {
+          "k": "FY2025",
+          "v": "Grew 11.3% to ~$1.2B",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "$26.9B",
+        "note": "Booking Holdings FY2025 revenue, up 13%",
+        "tag": "filing",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "$186.1B",
+        "note": "FY2025 gross bookings, a ~14.5% take on revenue",
+        "tag": "filing",
+        "src": [
+          0
+        ]
+      },
+      {
+        "value": "~4.4M",
+        "note": "Properties on Booking.com at end of 2025",
+        "tag": "filing",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 3",
+    "items": [
+      {
+        "kind": "down",
+        "text": "Revenue fell 1% to $8.9B because of a $900M reduction tied to an FTC matter over Priceline; without it, revenue grew 9% to $9.8B.",
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Merchant revenues grew 14.1% to ~$7.0B while agency revenues fell 4.1% to ~$2.5B, as Booking.com keeps moving bookings to its own payments.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Room nights rose 7% to 345M and gross bookings rose 10% to $54.5B.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Merchant gross bookings reached 75% of the total, up 3 points, since payments carry the Connected Trip bundle.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Connected Trip transactions grew almost 20%, and Genius level 2 and 3 members are over 30% of active customers.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Adjusted EBITDA rose 9% to $4.6B, a 47% margin, flat on last year.",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Brands",
+        "feeds": [
+          "Merchant revenues",
+          "Agency revenues"
+        ],
+        "how": "Separate consumer brands sell the same kinds of travel in different markets.",
+        "items": [
+          {
+            "name": "Booking.com",
+            "what": "Global marketplace for hotels, homes, flights, cars and attractions.",
+            "earn": "Commission or margin",
+            "mono": "B",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Priceline",
+            "what": "Discount travel brand, mainly in North America.",
+            "earn": "Margin and commission",
+            "mono": "Pl",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Agoda",
+            "what": "Accommodation, flights and attractions, strong in Asia.",
+            "earn": "Margin and commission",
+            "mono": "Ag",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Loyalty and the Connected Trip",
+        "feeds": [
+          "Merchant revenues"
+        ],
+        "how": "Reasons to book more of a trip on Booking.com. Paid for by partners and bookings.",
+        "items": [
+          {
+            "name": "Genius",
+            "what": "Tiered loyalty program with member discounts funded by the property.",
+            "earn": "Repeat, direct bookings",
+            "mono": "G",
+            "src": [
+              5,
+              8
+            ]
+          },
+          {
+            "name": "Flights",
+            "what": "Flight booking in over 55 markets, added to stays.",
+            "earn": "Commission or margin",
+            "mono": "Fl",
+            "src": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "Payments",
+            "what": "Booking.com takes the traveler's payment and pays the property.",
+            "earn": "Payment margin, payment fee",
+            "mono": "Pa",
+            "src": [
+              1,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Property-side upsells",
+        "feeds": [
+          "Agency revenues",
+          "Merchant revenues"
+        ],
+        "how": "Extra fees that properties pay for more visibility.",
+        "items": [
+          {
+            "name": "Preferred Partner",
+            "what": "Paid ranking boost for properties.",
+            "earn": "~3 points extra commission",
+            "mono": "PP",
+            "src": [
+              10
+            ]
+          },
+          {
+            "name": "Visibility Booster",
+            "what": "Paid boost in search results.",
+            "earn": "Extra commission",
+            "mono": "VB",
+            "src": [
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ads and other brands",
+        "feeds": [
+          "Advertising and other"
+        ],
+        "how": "Brands that sell ads or fees rather than bookings.",
+        "items": [
+          {
+            "name": "KAYAK",
+            "what": "Travel metasearch that sends shoppers to booking sites.",
+            "earn": "Ads and referral fees",
+            "mono": "K",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "OpenTable",
+            "what": "Restaurant reservations and table management.",
+            "earn": "Per-diner and software fees",
+            "mono": "OT",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, across Booking Holdings",
+    "items": [
+      {
+        "id": "ai-assistants",
+        "name": "AI trip assistants",
+        "mono": "AI",
+        "stage": "scaling",
+        "text": "Conversational assistants at Booking.com, Priceline and Agoda that plan and book trips. Agoda's is live in 21 markets.",
+        "why": "The company shares engagement and conversion data, not revenue.",
+        "charges": "Free to travelers, drives bookings",
+        "storyIds": [],
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": "lola-vayo",
+        "name": "Lola and Vayo",
+        "mono": "Lv",
+        "stage": "testing",
+        "text": "New AI-native brands used to test chat-based membership and proactive itinerary management.",
+        "why": "They are testbeds, and no revenue is reported.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          5
+        ]
+      }
+    ]
+  },
+  "asOf": "From Booking Holdings' FY2025 annual report and Q3 2026 results. Booking.com is not reported separately. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Booking Holdings Form 10-K for FY2025 (SEC, Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm"
+    },
+    {
+      "title": "Booking Holdings Form 10-Q for Q3 2026 (SEC, Nov 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000045/bkng-20260930.htm"
+    },
+    {
+      "title": "Booking Holdings Q3 2026 earnings release (SEC, Nov 3, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000044/q3-26bkngearningsrelease.htm"
+    },
+    {
+      "title": "PhocusWire, Booking Holdings Q3 2026 earnings (Nov 2026)",
+      "url": "https://www.phocuswire.com/news/finance/booking-holdings-q3-2026-earnings"
+    },
+    {
+      "title": "Motley Fool, Booking Holdings Q3 2026 earnings call transcript (Nov 4, 2026)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/11/04/booking-holdings-bkng-q3-2026-earnings-call-transcript/"
+    },
+    {
+      "title": "Yahoo Finance, Booking Holdings Q3 2026 earnings call highlights (Nov 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/booking-holdings-inc-bkng-q3-071042725.html"
+    },
+    {
+      "title": "Haven, Booking.com commission for hosts (read Oct 2026)",
+      "url": "https://www.bookwithhaven.com/blog/booking-com-commission-hosts"
+    },
+    {
+      "title": "Travel Weekly, Booking Holdings Q4 call on Connected Trip (Feb 2026)",
+      "url": "https://www.travelweekly.com/Travel-News/Travel-Technology/Booking-Holdings-q4-call-connected-trip"
+    },
+    {
+      "title": "Nowistay, Booking.com commission for hosts 2026",
+      "url": "https://www.nowistay.com/booking-com-commission-hosts-2026"
+    },
+    {
+      "title": "Reuters via Lufkin Daily News, Booking takes $900M revenue hit over FTC action (Nov 3, 2026)",
+      "url": "https://lufkindailynews.com/news_reuters/business/booking-holdings-takes-900-million-hit-to-quarterly-revenue-linked-to-ftc-action/article_7094fdd2-0f93-5704-8425-22944132db4d.html"
+    },
+    {
+      "title": "Kimisuite, Booking.com commissions explained (2026)",
+      "url": "https://kimisuite.com/en/blog/booking-com-commissions-explained"
+    }
+  ]
+}

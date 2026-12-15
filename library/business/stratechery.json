@@ -1,0 +1,239 @@
+{
+  "slug": "stratechery",
+  "name": "Stratechery",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "Private company, no quarterly results",
+  "explainer": "Stratechery is Ben Thompson's analysis of tech and media strategy. Weekly articles are free. Paying readers get a daily update, interviews and a bundle of podcasts for $15 a month. Revenue is mostly subscriptions, with no ads. For a PM, it is a clean case of free content feeding a bundled subscription.",
+  "how": "Gives away weekly articles, then sells one bundled subscription, to individuals and to teams at volume discounts.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "subscriptions, revenue by line not published",
+    "note": "Stratechery does not publish revenue by line. Subscriptions are the main source; outside estimates only cover 2020."
+  },
+  "rows": [
+    {
+      "id": "plus-individual",
+      "name": "Stratechery Plus",
+      "mono": "S+",
+      "price": {
+        "amount": "$15 / month or $150 / year",
+        "unit": "per subscriber"
+      },
+      "text": "One paid plan: the subscriber-only Stratechery Update, interviews and five podcasts.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription, monthly or annual, auto-renewing"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Team subscriptions",
+      "mono": "Tm",
+      "price": {
+        "amount": "$150 to $75 / year",
+        "unit": "per seat, by volume"
+      },
+      "text": "Annual licences for companies, cheaper per seat as the team grows.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Annual seats: $150 for 1-4, $135 for 5-49, $75 for 1,000+"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1
+      ]
+    },
+    {
+      "id": "free-articles",
+      "name": "Free weekly articles",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "free account"
+      },
+      "text": "Free account with weekly articles by email or RSS. The funnel into Plus.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, upgrades to Plus"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        4
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "~$3M+ a year",
+        "note": "Outside estimate of 2020 revenue; no later figure published",
+        "tag": "estimate",
+        "by": "Hyperlinked (Medium), Fortune",
+        "src": [
+          2,
+          3
+        ]
+      },
+      {
+        "value": "not published",
+        "note": "Valuation. Self-funded, no outside investors listed",
+        "src": []
+      },
+      {
+        "value": "~25,000 paid",
+        "note": "Members counted in the forum software in Feb 2020; no later count",
+        "tag": "estimate",
+        "by": "Hyperlinked (Medium)",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed recently",
+    "sub": "Private company, no quarterly results",
+    "items": [
+      {
+        "kind": "price",
+        "text": "Plus costs $15 a month or $150 a year, with team seats from $150 down to $75 a year by volume.",
+        "src": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "podcasts and free content, by the line they feed",
+    "groups": [
+      {
+        "name": "Bundled podcasts",
+        "feeds": [
+          "Stratechery Plus"
+        ],
+        "how": "Shows that add reasons to stay subscribed. Paid through the Plus fee.",
+        "items": [
+          {
+            "name": "Sharp Tech",
+            "what": "Podcast with Andrew Sharp on how technology works and its effects.",
+            "earn": "Inside Plus",
+            "mono": "ST",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Dithering",
+            "what": "Twice-weekly 15-minute podcast with John Gruber.",
+            "earn": "Inside Plus",
+            "mono": "Di",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Sharp China",
+            "what": "Weekly podcast on China with Bill Bishop.",
+            "earn": "Inside Plus",
+            "mono": "SC",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Greatest of All Talk",
+            "what": "NBA and national parks podcast with Ben Golliver.",
+            "earn": "Inside Plus",
+            "mono": "GA",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Asianometry",
+            "what": "Podcast bundled into Plus.",
+            "earn": "Inside Plus",
+            "mono": "As",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Free content",
+        "feeds": [
+          "Free weekly articles"
+        ],
+        "how": "Public writing that builds the audience before any payment.",
+        "items": [
+          {
+            "name": "Weekly Articles",
+            "what": "Free articles and a free podcast feed for account holders.",
+            "earn": "Funnel to Plus",
+            "mono": "WA",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "none we can see",
+    "items": []
+  },
+  "asOf": "From Stratechery's own pricing pages and press. Revenue and subscriber figures are outside estimates from 2020 and are not current. Next refresh on any pricing change.",
+  "sources": [
+    {
+      "title": "Stratechery, Stratechery Plus pricing page (Dec 2026)",
+      "url": "https://stratechery.com/stratechery-plus/"
+    },
+    {
+      "title": "Stratechery Passport, team subscription pricing",
+      "url": "https://stratechery.passport.online/member/team/4ycW4SE71Cy6ryrijywbTG"
+    },
+    {
+      "title": "Hyperlinked (Medium), Stratechery should have crossed $3 million in profits in 2020",
+      "url": "https://medium.com/hyperlinked/ben-thompsons-stratechery-should-be-crossing-3-million-in-profits-this-year-c146433f0458"
+    },
+    {
+      "title": "Fortune, Creator 25: Ben Thompson / Stratechery (2021)",
+      "url": "https://fortune.com/ranking/creator-25/2021/ben-thompson-stratechery"
+    },
+    {
+      "title": "Stratechery, Introducing Passport (2021)",
+      "url": "https://stratechery.com/2021/passport/"
+    },
+    {
+      "title": "Stratechery, Sharp Tech and Stratechery Plus (Sep 20, 2022)",
+      "url": "https://stratechery.com/2022/sharp-tech-and-stratechery-plus/"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "slug": "lyft",
+  "name": "Lyft",
+  "logo": "si:lyft",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Quarter to Sep 30, reported Nov 2026",
+  "explainer": "Lyft runs a ridesharing marketplace in North America and, since buying Freenow, in Europe. It takes a cut of each ride from drivers. Bikes, scooters, car rental, ads and a rider membership sit around it. For a PM, it is a clear case of a thin-margin marketplace trying to add autonomous cars as a partner, not a rival.",
+  "how": "Matches riders with drivers and keeps a share of each fare, then adds memberships, rentals, bikes and ads on top.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 revenue",
+    "note": "Lyft reports one segment. Rideshare is \"approximately 85% or more\" of revenue, so the Other share is a remainder. Revenue is net of driver incentives."
+  },
+  "rows": [
+    {
+      "id": "rideshare",
+      "name": "Rideshare marketplace",
+      "mono": "Rd",
+      "share": 85,
+      "text": "Rides in cars, taxis, private hire and chauffeurs, in North America and Europe. Lyft keeps fees and commissions.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Service fee and commission on each ride"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Rides up 10% to 273.5M. Gross Bookings up 17%",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "lyft-gated-pickup"
+      ],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "rental",
+      "name": "Rental revenue",
+      "mono": "Fx",
+      "share": 7,
+      "text": "Flexdrive car rentals to drivers, plus shared bikes and scooters rented by the ride.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Rental fees, per-ride fees"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "mono": "+",
+      "share": 8,
+      "text": "Memberships, ads, licensing and data deals, bike hardware and software sales. Not split out.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscriptions, ad fees, licences, hardware sales"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        4
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 2026",
+    "items": [
+      {
+        "kind": "grow",
+        "text": "Gross Bookings rose 17% to $5.6B, with Rides up 10% to 273.5M and Active Riders up 10% to 31.6M.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Revenue rose only 8% to $1.8B, because $69.1M of legal, tax and regulatory reserves was booked against it; without it, $1.9B.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Adjusted EBITDA rose 47% to $203.9M, a 3.6% margin on Gross Bookings, from 2.9%.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Net result swung to a $9.7M loss from income a year ago, after $117.9M of reserve and settlement charges.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Waymo cars joined the Lyft app in Nashville in September, and a permanent AV depot opened in October.",
+        "src": [
+          2
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Lyft Go, a US membership, was announced with up to 8% back in Lyft Credits on every ride.",
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller businesses, by the line they feed",
+    "groups": [
+      {
+        "name": "Rideshare reach",
+        "feeds": [
+          "Rideshare marketplace"
+        ],
+        "how": "Markets and ride types that widen the marketplace. Paid by commission.",
+        "items": [
+          {
+            "name": "Freenow by Lyft",
+            "what": "European taxi and multimobility app, bought in 2025 for ~$197M.",
+            "earn": "Commission on taxi and ride bookings",
+            "mono": "Fn",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Alcove and TBR Global",
+            "what": "Premium chauffeur brand for corporate travel programs, launching early 2027.",
+            "earn": "Chauffeur fares",
+            "mono": "Al",
+            "src": [
+              1,
+              2
+            ]
+          },
+          {
+            "name": "Lyft Urban Solutions",
+            "what": "Runs bike and scooter systems and city mobility programs.",
+            "earn": "Contract fees",
+            "mono": "LU",
+            "src": [
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Membership",
+        "feeds": [
+          "Other"
+        ],
+        "how": "Paid plans that bring riders back more often.",
+        "items": [
+          {
+            "name": "Lyft Pink",
+            "what": "Rider membership with priority pickup and member pricing.",
+            "earn": "$9.99 a month or $99 a year",
+            "mono": "Pk",
+            "src": [
+              4
+            ]
+          },
+          {
+            "name": "Lyft Pink All Access",
+            "what": "Adds Black-tier savings and more bike and scooter use.",
+            "earn": "$199 a year",
+            "mono": "AA",
+            "src": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fleet and light vehicles",
+        "feeds": [
+          "Rental revenue"
+        ],
+        "how": "Vehicles Lyft owns or operates.",
+        "items": [
+          {
+            "name": "Flexdrive",
+            "what": "Car rentals for drivers, now positioned as fleet operations for autonomous cars.",
+            "earn": "Rental fees",
+            "mono": "Fx",
+            "src": [
+              0,
+              2
+            ]
+          },
+          {
+            "name": "Bikes and scooters",
+            "what": "Shared bikes and scooters for short trips.",
+            "earn": "Per-ride fees",
+            "mono": "Bk",
+            "src": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ads",
+        "feeds": [
+          "Other"
+        ],
+        "how": "Places in the app and cars that carry ads.",
+        "items": [
+          {
+            "name": "Lyft Media",
+            "what": "In-car tablets and sponsored listings in the app.",
+            "earn": "Ad fees",
+            "mono": "Md",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Rideshare and Other",
+    "items": [
+      {
+        "id": "av-hybrid",
+        "name": "Autonomous partnerships",
+        "mono": "AV",
+        "stage": "early revenue",
+        "text": "Waymo in Nashville, Baidu in London planned for 2027, plus May Mobility and Tensor. Lyft runs the fleet depot.",
+        "why": "Revenue from AV rides is not reported and the model is unproven.",
+        "charges": "Ride fares, fleet fees",
+        "storyIds": [],
+        "src": [
+          2
+        ]
+      },
+      {
+        "id": "alcove",
+        "name": "Alcove",
+        "mono": "Al",
+        "stage": "pre-revenue",
+        "text": "Global premium chauffeur brand for corporate travel, launching early 2027.",
+        "why": "It launches in 2027 and no revenue is reported.",
+        "charges": "Chauffeur fares",
+        "storyIds": [],
+        "src": [
+          1
+        ]
+      },
+      {
+        "id": "lyft-go",
+        "name": "Lyft Go",
+        "mono": "Go",
+        "stage": "announced",
+        "text": "US rider membership with up to 8% back in Lyft Credits on every ride.",
+        "why": "Just announced, and its effect on rides or margin is unknown.",
+        "charges": "Membership, details not stated",
+        "storyIds": [],
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "asOf": "From Lyft's FY2025 10-K and Q3 2026 results. Shares are approx. and rounded. Rideshare is \"approximately 85% or more\" of revenue per the filing, so Other is a remainder. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Lyft Form 10-K for FY2025 (SEC, Feb 11, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/lyft-20251231.htm"
+    },
+    {
+      "title": "Lyft Q3 2026 results press release, Form 8-K (SEC, Nov 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001759509/000162828026071043/lyft-20260930xpressrelease.htm"
+    },
+    {
+      "title": "Lyft Q3 2026 prepared remarks (Lyft, Nov 2026)",
+      "url": "https://www.lyft.com/blog/posts/lyft-q3-2026-earnings-prepared-remarks"
+    },
+    {
+      "title": "Lyft Q4 and full-year 2025 results, Form 8-K (SEC, Feb 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006817/lyft-2025x12x31pressreleas.htm"
+    },
+    {
+      "title": "Lilach Bullock, Lyft Pink price and perks (Oct 2026)",
+      "url": "https://www.lilachbullock.com/lyft-pink/"
+    },
+    {
+      "title": "Engadget, Lyft completes its $197 million acquisition of Freenow (2025)",
+      "url": "https://www.engadget.com/transportation/lyft-completes-its-197-million-acquisition-of-europes-freenow-152420370.html"
+    },
+    {
+      "title": "Lyft Form 10-Q for Q2 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001759509/000162828026054499/lyft-20260630.htm"
+    },
+    {
+      "title": "Lyft Q2 2026 results press release, Form 8-K (SEC, Aug 6, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001759509/000162828026054305/lyft-20260630xpressrelease.htm"
+    }
+  ]
+}

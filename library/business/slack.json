@@ -1,0 +1,415 @@
+{
+  "slug": "slack",
+  "name": "Slack",
+  "logo": "si:slack",
+  "mono": "Sl",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "list price per user a month, billed annually",
+  "explainer": "Slack is a workplace chat tool that teams pay for by the seat. Salesforce bought it in 2021 and now pitches it as the place where people and AI agents work together. Revenue is not reported on its own. A PM should watch how AI features are gated across plans: Slackbot is bundled, capped, then metered.",
+  "how": "Charges per active user a month on four tiers, and moves AI from a paid add-on into the higher plans, with metered credits above the caps.",
+  "mix": {
+    "title": "What customers pay",
+    "sub": "list price per user a month",
+    "note": "Salesforce reports Slack inside one line, \"Agentforce 360 Platform, Slack and Other\", so there is no revenue split by plan."
+  },
+  "rows": [
+    {
+      "id": "free",
+      "name": "Free",
+      "mono": "Fr",
+      "price": {
+        "amount": "$0",
+        "unit": "per user a month"
+      },
+      "text": "Entry plan for small teams. Limited history, a gateway to paid plans.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Free, with a limited Slackbot trial"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "mono": "Pr",
+      "price": {
+        "amount": "$7.25",
+        "unit": "per user a month, annual ($8.75 monthly)"
+      },
+      "text": "The default paid plan for growing teams. Billed only for active users.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per active seat"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "business-plus",
+      "name": "Business+",
+      "mono": "B+",
+      "price": {
+        "amount": "$15",
+        "unit": "per user a month, annual ($18 monthly)"
+      },
+      "text": "Adds admin controls and the full AI set, including Slackbot at 15 messages per user a week.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per active seat, Flex Credits above the Slackbot cap"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "slack-ai-multi-cloud"
+      ],
+      "src": [
+        4,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "enterprise-plus",
+      "name": "Enterprise+",
+      "mono": "E+",
+      "price": {
+        "amount": "$45",
+        "unit": "per user a month, annual list"
+      },
+      "text": "For large organisations: enterprise search across connected apps, security and governance.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, sold through sales"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [
+        "slack-agent-context-channels"
+      ],
+      "src": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "slackbot-credits",
+      "name": "Slackbot and agents",
+      "mono": "Sb",
+      "price": {
+        "amount": "Bundled",
+        "unit": "in Business+/Enterprise+; Flex Credits"
+      },
+      "text": "The AI agent inside Slack. Bundled in plans for now, with usage-based pricing flagged for newer features.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Bundled, then metered"
+        },
+        {
+          "k": "Q3 FY2027",
+          "v": "2M+ monthly users, up 75% on the prior quarter",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "slack-ai-multi-cloud",
+        "slack-agent-context-channels"
+      ],
+      "src": [
+        0,
+        6,
+        10
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Salesforce reports Slack inside a $8.88B line that also holds Informatica and the platform",
+        "tag": "filing",
+        "src": [
+          2
+        ]
+      },
+      {
+        "value": "$27.1B",
+        "note": "Salesforce's purchase price for Slack, closed 2021",
+        "tag": "filing",
+        "src": [
+          8
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Slack customer count is not reported",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "what Salesforce has said",
+      "chart": {
+        "title": "Slack revenue",
+        "sub": "$M",
+        "label": "Slack revenue, last standalone figure and an estimate that applies Salesforce's ~2.5x claim to it.",
+        "points": [
+          {
+            "date": "2021-01",
+            "value": 902.6,
+            "label": "$903M",
+            "tag": "company",
+            "src": [
+              3
+            ]
+          },
+          {
+            "date": "2026-09",
+            "value": 2300,
+            "label": "~$2.3B",
+            "tag": "estimate",
+            "by": "usecarly",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": "Revenue clues",
+          "sub": "no standalone figure since the deal",
+          "stats": [
+            {
+              "value": "$902.6M",
+              "note": "Last reported standalone Slack revenue, before the Salesforce deal",
+              "tag": "company",
+              "src": [
+                3
+              ]
+            },
+            {
+              "value": "~2.5x",
+              "note": "Slack revenue since acquisition, per Salesforce's Sep 2026 Dreamforce deck. No baseline given",
+              "tag": "company",
+              "src": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed in Q3 FY2027",
+    "sub": "Salesforce quarter reported Dec 2, 2026",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Slack new logos grew 41% year over year, four points faster than the prior quarter, as customers bought it to run agents beside staff.",
+        "src": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Slackbot passed 2 million monthly active users, up 75% quarter over quarter.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Slack now hosts 238,000 third-party agents, and it appeared in all of Salesforce's top 10 deals.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Slack opened Slackbot to Free and Pro at 15 messages per user a week in Nov 2026, then tested pulling it back.",
+        "src": [
+          7
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "Enterprise+ now lists at $45 per user a month, and Business+ customers can buy Flex Credits to raise Slackbot limits.",
+        "src": [
+          4,
+          10
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the plan they feed",
+    "groups": [
+      {
+        "name": "AI and agents",
+        "feeds": [
+          "Business+",
+          "Enterprise+",
+          "Slackbot and agents"
+        ],
+        "how": "The AI layer that justifies the higher tiers.",
+        "items": [
+          {
+            "name": "Slackbot",
+            "what": "Personal AI agent that searches, summarises and runs tasks.",
+            "earn": "Bundled, Flex Credits above cap",
+            "mono": "Sb",
+            "src": [
+              5,
+              6
+            ]
+          },
+          {
+            "name": "AI search and recaps",
+            "what": "Answers, channel recaps, translations and file summaries.",
+            "earn": "Included in Business+",
+            "mono": "AI",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Enterprise search",
+            "what": "Search across connected apps such as other work tools.",
+            "earn": "Enterprise+ only",
+            "mono": "Es",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Third-party agents",
+            "what": "Agents from partners that work in channels.",
+            "earn": "Pull more seats",
+            "mono": "Ag",
+            "src": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call",
+    "items": [
+      {
+        "id": "slackbot-metered",
+        "name": "Slackbot usage pricing",
+        "logo": "si:slack",
+        "stage": "early revenue",
+        "text": "Slack may move advanced Slackbot features released after June 2026 to consumption pricing, with 30 days' notice.",
+        "why": "Credit revenue is not reported, and the caps are still moving.",
+        "charges": "Flex Credits, usage-based",
+        "storyIds": [
+          "slack-ai-multi-cloud"
+        ],
+        "src": [
+          6,
+          10
+        ]
+      },
+      {
+        "id": "agent-infrastructure",
+        "name": "Slack as agent infrastructure",
+        "mono": "Ag",
+        "stage": "early",
+        "text": "Slack as the shared workspace where teams run agents from many vendors.",
+        "why": "Agent counts are up, but no revenue is tied to them.",
+        "charges": "Not published",
+        "storyIds": [
+          "slack-agent-context-channels",
+          "slack-agentic-e2e-testing"
+        ],
+        "src": [
+          1
+        ]
+      }
+    ]
+  },
+  "asOf": "From Salesforce's FY2026 10-K and Q3 FY2027 results, plus Slack's published prices as listed by third-party trackers in Oct to Dec 2026. Slack revenue is not reported. Next refresh after Q4 FY2027 earnings.",
+  "sources": [
+    {
+      "title": "Salesforce, Record Third Quarter Fiscal 2027 Results (Dec 2, 2026)",
+      "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/"
+    },
+    {
+      "title": "Yahoo Finance, Salesforce Q3 FY2027 earnings call highlights (Dec 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-inc-crm-q3-2027-002030359.html"
+    },
+    {
+      "title": "Salesforce, Form 10-K for FY2026 (SEC, Mar 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm"
+    },
+    {
+      "title": "Carly, Slack statistics 2026",
+      "url": "https://www.usecarly.com/blog/slack-statistics/"
+    },
+    {
+      "title": "Ando, Slack pricing explained (2026)",
+      "url": "https://www.ando.so/blog/slack-pricing-explained"
+    },
+    {
+      "title": "iamglad.ai, Slack AI pricing guide (Oct 2026)",
+      "url": "https://iamglad.ai/guides/slack-ai-pricing"
+    },
+    {
+      "title": "Salesfix, Slack 2026 Salesforce updates",
+      "url": "https://www.salesfix.com.au/blog/blog-slack-2026-salesforce-updates/"
+    },
+    {
+      "title": "PricingSaaS, Slack tested pulling Slackbot off Free and Pro (Nov 19, 2026)",
+      "url": "https://pricingsaas.com/news/article/slack-tested-pulling-slackbot-off-free-and-pro-plans"
+    },
+    {
+      "title": "10kvi, Salesforce FY2026 annual report analysis",
+      "url": "https://10kvi.com/wp-content/uploads/2026/09/crm-annual-report-analysis-fy2026.html"
+    },
+    {
+      "title": "Superdupr, Slack pricing in 2026 (updated Dec 7, 2026)",
+      "url": "https://superdupr.com/blog/slack-pricing"
+    },
+    {
+      "title": "Startupcredits.fyi, Slack pricing (Dec 2026)",
+      "url": "https://startupcredits.fyi/blog/slack-pricing/"
+    }
+  ]
+}

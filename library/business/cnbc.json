@@ -1,0 +1,416 @@
+{
+  "slug": "cnbc",
+  "name": "CNBC",
+  "mono": "CN",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "share of Versant FY2025 revenue, $6.69B",
+  "explainer": "CNBC is a business news network owned by Versant, the cable-network company that separated from Comcast in January 2026. Its money comes mostly from pay TV fees and TV advertising, and both are shrinking. CNBC does not report its own revenue. For a PM, it is a live case of a cable brand turning into a subscription product.",
+  "how": "Cable and satellite companies pay per subscriber, advertisers pay for audiences, and CNBC is now adding paid digital subscriptions.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of Versant FY2025 revenue, $6.69B",
+    "note": "CNBC is one brand inside Versant, next to MS NOW, USA Network and Golf Channel. Versant does not split revenue by brand."
+  },
+  "rows": [
+    {
+      "id": "linear-distribution",
+      "name": "Linear distribution",
+      "mono": "Ld",
+      "share": 61,
+      "text": "Fees that cable, satellite and streaming TV bundles pay to carry Versant's networks, CNBC included.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per-subscriber carriage fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Down 5.8% to $935M. Fewer subscribers, higher rates",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "advertising",
+      "name": "Advertising",
+      "mono": "Ad",
+      "share": 24,
+      "text": "Ads on the networks and on sites and apps, including cnbc.com. Biggest swing factor for a news brand.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ad sales, plus page and app visits"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Down 5.3% to $373M. 2025 had the Ryder Cup",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "platforms",
+      "name": "Platforms",
+      "mono": "Pl",
+      "share": 12,
+      "text": "Digital businesses such as Fandango and GolfNow. The only line that grew in 2025.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ticketing fees, bookings, subscriptions"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Up 9.6% to $245M. Up 17% excluding deal effects",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "content-licensing",
+      "name": "Content licensing and other",
+      "mono": "Cl",
+      "share": 3,
+      "text": "Licensing owned shows, and audio feeds and podcasts, to other networks, streamers and platforms.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Licence fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Down 24% to $41M",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        4
+      ]
+    }
+  ],
+  "pricing": {
+    "title": "CNBC digital subscriptions",
+    "sub": "US list prices, new tiers from Jan 11, 2027",
+    "columns": [
+      "Plan",
+      "Monthly",
+      "Annual"
+    ],
+    "rows": [
+      [
+        "CNBC (replaces CNBC+)",
+        "$14.99",
+        "$149.99"
+      ],
+      [
+        "CNBC Alpha (replaces Pro)",
+        "$34.99",
+        "$299.99"
+      ]
+    ],
+    "note": "Existing Pro users move to Alpha automatically. Investing Club with Jim Cramer stays a separate membership.",
+    "src": [
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Nov 3. Versant-wide",
+    "items": [
+      {
+        "kind": "down",
+        "text": "Versant revenue fell 4.2% to $1,594M and net income fell to $47M from $80M, on pay TV declines, separation costs and interest.",
+        "src": [
+          2,
+          9
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Linear distribution fell 5.8% to $935M, as subscriber losses outran contractual rate increases.",
+        "src": [
+          2,
+          4
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Advertising fell 5.3% to $373M, partly because the Ryder Cup was held in 2025 and not in 2026.",
+        "src": [
+          2,
+          4
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Platforms rose 9.6% to $245M, or ~17% excluding a divestiture and an acquisition, led by Fandango ticketing.",
+        "src": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Versant said 75% of its network subscribers are under contract into 2028 and beyond, which steadies the largest line.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "price",
+        "text": "CNBC announced Dec 9 that CNBC ($14.99 a month) and CNBC Alpha ($34.99 a month) replace CNBC+ and Pro on Jan 11, 2027.",
+        "src": [
+          5
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "CNBC on air and online",
+        "feeds": [
+          "Linear distribution",
+          "Advertising",
+          "Content licensing"
+        ],
+        "how": "The core CNBC products. Paid by TV carriage fees, ads and licence deals.",
+        "items": [
+          {
+            "name": "CNBC channel",
+            "what": "Live US business news on cable, satellite and TV streaming bundles.",
+            "earn": "Carriage fees and ads",
+            "mono": "CN",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "cnbc.com and apps",
+            "what": "Free articles, video and markets data.",
+            "earn": "Display and video ads",
+            "mono": "Web",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Audio and podcasts",
+            "what": "Programme audio feeds and original podcasts.",
+            "earn": "Licence fees",
+            "mono": "Au",
+            "src": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Digital subscriptions",
+        "feeds": [],
+        "how": "Paid products for investors. Versant does not say which reported line holds them.",
+        "items": [
+          {
+            "name": "CNBC Pro",
+            "what": "Pro-only reporting, Pro Talks and a livestream. Becomes CNBC Alpha.",
+            "earn": "$34.99 a month or $299.99 a year",
+            "mono": "Pro",
+            "src": [
+              5,
+              8
+            ]
+          },
+          {
+            "name": "CNBC+",
+            "what": "Livestream of the channel with newsletters. Becomes CNBC.",
+            "earn": "$14.99 a month or $149.99 a year",
+            "mono": "C+",
+            "src": [
+              5
+            ]
+          },
+          {
+            "name": "Investing Club",
+            "what": "Jim Cramer's trade alerts, ratings and meetings, a separate membership.",
+            "earn": "Subscription",
+            "mono": "IC",
+            "src": [
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sister brands in Versant",
+        "feeds": [
+          "Linear distribution",
+          "Advertising",
+          "Platforms"
+        ],
+        "how": "Other Versant businesses. CNBC shares a parent and a reporting line with them.",
+        "items": [
+          {
+            "name": "MS NOW, USA, Golf Channel",
+            "what": "Sister pay TV networks.",
+            "earn": "Carriage fees and ads",
+            "mono": "TV",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "Fandango",
+            "what": "Movie ticketing, home entertainment and a free streaming service.",
+            "earn": "Ticketing fees and ads",
+            "mono": "Fd",
+            "src": [
+              2,
+              3
+            ]
+          },
+          {
+            "name": "GolfNow",
+            "what": "Tee-time booking for golf courses.",
+            "earn": "Booking fees, GolfPass subscriptions",
+            "mono": "GN",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, in Platforms and Advertising",
+    "items": [
+      {
+        "id": "cnbc-alpha",
+        "name": "CNBC Alpha",
+        "mono": "Al",
+        "stage": "launching Jan 2027",
+        "text": "Premium tier for retail investors: stock picks, a portfolio dashboard and the AI research tool CNBC IQ.",
+        "why": "Subscriber numbers and targets are not disclosed, and the tier starts Jan 11, 2027.",
+        "charges": "$34.99 a month or $299.99 a year",
+        "storyIds": [],
+        "src": [
+          5,
+          6
+        ]
+      },
+      {
+        "id": "cnbc-dtc",
+        "name": "CNBC (standard tier)",
+        "mono": "CN",
+        "stage": "launching Jan 2027",
+        "text": "Livestream of the channel with articles, newsletters and live Q&As, in 160+ countries.",
+        "why": "It tests whether cable viewers pay for CNBC directly, and revenue is not reported.",
+        "charges": "$14.99 a month or $149.99 a year",
+        "storyIds": [],
+        "src": [
+          5
+        ]
+      },
+      {
+        "id": "cnbc-corporate",
+        "name": "Corporate offering",
+        "mono": "Co",
+        "stage": "in the works",
+        "text": "A planned version of CNBC's investing tools for business customers.",
+        "why": "It has been described as in the works, with no price or date.",
+        "charges": "Not published",
+        "storyIds": [],
+        "src": [
+          6
+        ]
+      }
+    ]
+  },
+  "asOf": "From Versant's FY2025 annual report and Q3 2026 results, plus CNBC's Dec 9, 2026 announcement. Shares are Versant-wide, approx., and rounded. CNBC's own revenue is not published. Next refresh after Q4 earnings.",
+  "sources": [
+    {
+      "title": "Versant Media, full-year 2025 results release (Mar 3, 2026)",
+      "url": "https://investors.versantmedia.com/node/7201/pdf"
+    },
+    {
+      "title": "Versant Media Group Form 10-K for FY2025 (SEC, Mar 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2067876/000206787626000010/vsnt-20251231.htm"
+    },
+    {
+      "title": "Versant Media, Q3 2026 results release (Nov 3, 2026)",
+      "url": "https://investors.versantmedia.com/static-files/f4b3ab94-0005-4b97-8cdf-7dfafd7a320f"
+    },
+    {
+      "title": "CNBC, Versant earnings beat expectations as digital platforms drive growth (Nov 3, 2026)",
+      "url": "https://www.cnbc.com/2026/11/03/versant-vsnt-q3-2026-earnings.html"
+    },
+    {
+      "title": "Investing.com, Versant Media Q3 2026 earnings call transcript (Nov 2026)",
+      "url": "https://uk.investing.com/news/stock-market-news/earnings-call-transcript-versant-media-q3-2026-results-show-growth-pockets-93CH-4952764"
+    },
+    {
+      "title": "CNBC press release, new digital subscription products including CNBC Alpha (Dec 9, 2026)",
+      "url": "https://www.cnbc.com/2026/12/09/cnbc-to-launch-new-digital-subscription-products-including-cnbc-alpha-for-retail-investors-on-january-11-.html"
+    },
+    {
+      "title": "TheWrap via Yahoo, CNBC bets on investing tools to grow beyond cable (Dec 2026)",
+      "url": "https://uk.finance.yahoo.com/news/cnbc-bets-investing-tools-grow-130100993.html"
+    },
+    {
+      "title": "Investing.com, Versant at Wells Fargo TMT Summit (Dec 2026)",
+      "url": "https://in.investing.com/news/stock-market-news/versant-media-at-wells-fargo-tmt-summit-digital-pivot-gains-pace-93CH-5749592"
+    },
+    {
+      "title": "CNBC help centre, How much does CNBC Pro cost?",
+      "url": "https://cnbc.zendesk.com/hc/en-us/articles/8987976818715-How-much-does-CNBC-Pro-cost"
+    },
+    {
+      "title": "Variety, Versant Q3 profit drop (Nov 3, 2026)",
+      "url": "https://variety.com/2026/tv/news/versant-q3-profit-drop-ms-now-cnbc-1236938298/"
+    }
+  ]
+}

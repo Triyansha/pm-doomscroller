@@ -1,0 +1,332 @@
+{
+  "slug": "boring-company",
+  "name": "The Boring Company",
+  "mono": "TBC",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no revenue split published",
+  "explainer": "The Boring Company digs road tunnels and runs the Vegas Loop, where human-driven Teslas carry riders for a fare. It also sells tunnels to cities and venues. It raised $3B at a $23B valuation in Sep 2026, yet publishes no revenue. For a PM, it is a test of whether cheaper construction can turn infrastructure into a product.",
+  "how": "Charges riders per trip in Las Vegas, and charges venues and governments to build and sometimes run tunnels.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue published, lines by what is live",
+    "note": "The company does not report revenue. Lines below are ordered by our read of what is live today, not by size."
+  },
+  "rows": [
+    {
+      "id": "vegas-loop-fares",
+      "name": "Vegas Loop fares",
+      "mono": "VL",
+      "price": {
+        "amount": "$4.25",
+        "unit": "per standard ride; $12.50 day pass"
+      },
+      "text": "Riders pay per trip to cross the Strip area in Teslas driven through tunnels.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per ride, round trip $7.00, day pass"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "airport-rides",
+      "name": "Airport rides",
+      "mono": "AP",
+      "price": {
+        "amount": "$12",
+        "unit": "per ride to the airport"
+      },
+      "text": "Loop stations link to Harry Reid airport by surface road. Opened May 2026.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per ride"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "lvcc-loop-contract",
+      "name": "Convention Center Loop contract",
+      "mono": "CC",
+      "price": {
+        "amount": "$48.6M",
+        "unit": "2019 build; ~$4.5M a year to run"
+      },
+      "text": "The convention authority paid for the tunnel build and pays TBC ~$4.5M a year to run it. Rides inside are free.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Fixed contract, paid by the LVCVA"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        9,
+        5,
+        11
+      ]
+    },
+    {
+      "id": "tunnel-construction",
+      "name": "Tunnel construction for clients",
+      "mono": "TC",
+      "price": {
+        "amount": "Contract price",
+        "unit": "per project, not published"
+      },
+      "text": "TBC digs tunnels for cities and governments, such as Nashville and Dubai, with its own Prufrock machines.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Build contract, sometimes plus operations"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "boring-company-cost-down"
+      ],
+      "src": [
+        6,
+        3,
+        8
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "not published",
+        "note": "Revenue. Not disclosed; the LVCVA is reported to pay ~$4.5M a year to run the Convention Center Loop.",
+        "src": [
+          5
+        ]
+      },
+      {
+        "value": "$23B",
+        "note": "Valuation after the $3B Series D, Sep 2026.",
+        "tag": "company",
+        "by": "The Boring Company",
+        "src": [
+          4
+        ]
+      },
+      {
+        "value": "3.5M+ riders",
+        "note": "Cumulative Vegas Loop passengers, per a Feb 2026 reply to the Nevada Legislature.",
+        "tag": "company",
+        "by": "The Boring Company",
+        "src": [
+          2
+        ]
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "private company, no quarterly report",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "TBC raised $3B at a $23B valuation in Sep 2026, in a round led by the UAE, up from ~$20B in the talks reported in July.",
+        "src": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "It plans to dig 150+ km of tunnels in the UAE, and has signed with Dubai's transport authority for the first Dubai Loop phase.",
+        "src": [
+          3,
+          6
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "A Vegas Loop station opened at the Fontainebleau in May 2026, with $12 airport rides, the first above-ground link in the network.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Nashville's Music City Loop now has a third tunnel boring machine working, and a fourth due in December.",
+        "src": [
+          8
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "The company says the Vegas Loop has carried over 3.5M passengers in total, and ~40,000 riders on peak convention days.",
+        "src": [
+          2,
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Vegas Loop network",
+        "feeds": [
+          "Vegas Loop fares",
+          "Airport rides"
+        ],
+        "how": "Stations and links that add riders to the fare business.",
+        "items": [
+          {
+            "name": "Resort stations",
+            "what": "Stops at casinos such as Resorts World, Westgate and Fontainebleau.",
+            "earn": "Fares from riders",
+            "mono": "RS",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Day pass",
+            "what": "Unlimited rides for a day, aimed at visitors.",
+            "earn": "$12.50 a pass",
+            "mono": "DP",
+            "src": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Construction tools",
+        "feeds": [
+          "Tunnel construction"
+        ],
+        "how": "Equipment TBC builds itself to cut the cost of digging.",
+        "items": [
+          {
+            "name": "Prufrock",
+            "what": "TBC's own tunnel boring machine, now digging in Nashville.",
+            "earn": "Lowers build cost",
+            "mono": "Pr",
+            "src": [
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, no revenue yet",
+    "items": [
+      {
+        "id": "music-city-loop",
+        "name": "Music City Loop",
+        "mono": "MC",
+        "stage": "under construction",
+        "text": "A ~10-mile tunnel between downtown Nashville and the airport, with several Prufrock machines digging.",
+        "why": "No riders yet, and only a small part of the Vegas plan is built.",
+        "charges": "Not published",
+        "storyIds": [
+          "boring-company-cost-down"
+        ],
+        "src": [
+          8,
+          6
+        ]
+      },
+      {
+        "id": "dubai-loop",
+        "name": "Dubai and UAE Loops",
+        "mono": "DB",
+        "stage": "early contract",
+        "text": "A first Dubai Loop phase, and plans for 150+ km of tunnels in the UAE.",
+        "why": "Signed and funded, but nothing is open and contract terms are not published.",
+        "charges": "Build contract, not published",
+        "storyIds": [],
+        "src": [
+          3,
+          6
+        ]
+      }
+    ]
+  },
+  "asOf": "From company statements, TechCrunch and CNBC on the Sep 2026 round, and Las Vegas press. TBC publishes no financials. Next refresh after the next funding or opening news.",
+  "sources": [
+    {
+      "title": "EVXL, Boring Company director puts numbers on the Vegas Loop (Jul 27, 2026)",
+      "url": "https://evxl.co/2026/07/27/boring-company-vegas-loop-baier-numbers/"
+    },
+    {
+      "title": "All Things Elon, Boring Company opens Fontainebleau station and airport transit (May 30, 2026)",
+      "url": "https://www.allthings-elon.com/articles/boring-company-vegas-loop-fontainebleau-airport-2026"
+    },
+    {
+      "title": "Vegas Daily Drop, The Franchise Underground, chapter 14 (Dec 2026)",
+      "url": "https://vegasdailydrop.com/the-franchise-underground/chapter-14-public-transit-to-private-systems-equity-and-access/"
+    },
+    {
+      "title": "TechCrunch, The Boring Company raises $3B in round led by UAE (Sep 10, 2026)",
+      "url": "https://techcrunch.com/2026/09/10/the-boring-company-raises-3b-in-round-led-by-uae/"
+    },
+    {
+      "title": "CNBC, Boring Co. turns to Middle East, $23 billion valuation (Sep 10, 2026)",
+      "url": "https://www.cnbc.com/2026/09/10/elon-musk-boring-co-uae-valuation.html"
+    },
+    {
+      "title": "Tunnels talks of record, how TBC is funded",
+      "url": "https://tunnels.talksofrecord.com/funding/"
+    },
+    {
+      "title": "Wikipedia, The Boring Company",
+      "url": "https://en.wikipedia.org/wiki/The_Boring_Company"
+    },
+    {
+      "title": "Teslarati, Prufrock MB2 ready in Nashville (Jun 16, 2026)",
+      "url": "https://www.teslarati.com/boring-company-prufrock-mb2-music-city-loop/"
+    },
+    {
+      "title": "Tennessee Star, next Nashville tunnel machines (Nov 23, 2026)",
+      "url": "https://tennesseestar.com/news/boring-company-announces-timelines-for-next-nashville-tunnel-machines/khousler/2026/11/23/"
+    },
+    {
+      "title": "CNBC, Boring Co. lands first paying customer, $48.6M contract (May 23, 2019)",
+      "url": "https://www.cnbc.com/2019/05/23/boring-co-lands-first-paying-customer-a-48point6-million-contract-in-las-vegas.html"
+    },
+    {
+      "title": "Wikipedia, Vegas Loop",
+      "url": "https://en.wikipedia.org/wiki/Vegas_Loop"
+    },
+    {
+      "title": "Teslarati, TBC gets $6.25M for LVCC Loop operations",
+      "url": "https://www.teslarati.com/elon-musk-boring-company-las-vegas-loop-new-funding/"
+    }
+  ]
+}

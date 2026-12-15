@@ -1,0 +1,360 @@
+{
+  "slug": "asml",
+  "name": "ASML",
+  "mono": "AS",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "ASML builds the lithography machines that print circuits onto chips, and sells them to chipmakers for logic and memory. It is the only maker of EUV systems, the tools for the most advanced chips. A quarter of sales is service and upgrades on machines already installed. For a PM, it is a case of hardware that keeps earning after the sale.",
+  "how": "Sells lithography systems for millions of euros each, then earns service, upgrades and field options on the machines it has installed.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "share of FY2025 total net sales, €32.7B",
+    "note": "ASML reports installed base management (service and field options) at €8.2B. We split system sales into EUV and non-EUV from its 2026 growth guidance, so those two shares are approx."
+  },
+  "rows": [
+    {
+      "id": "euv",
+      "name": "EUV systems",
+      "mono": "EUV",
+      "share": 35,
+      "text": "Extreme ultraviolet scanners for the smallest chip features. ASML is the only supplier.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per system, sold to chipmakers"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "€4.1B, ~49% of system sales; 1 High-NA system included",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "non-euv",
+      "name": "Non-EUV systems",
+      "mono": "DUV",
+      "share": 40,
+      "text": "DUV immersion, ArF dry, KrF and i-line scanners, plus metrology and inspection tools.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per system, sold to chipmakers"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "€4.3B of system sales; immersion DUV led the quarter and China was 23% of system sales",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "installed-base",
+      "name": "Installed base management",
+      "mono": "IB",
+      "share": 25,
+      "text": "Service, spare parts, upgrades and field options on machines already at customers.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Service contracts, upgrades, field options"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "€3.3B, from €2.8B in Q2",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1,
+        3
+      ]
+    }
+  ],
+  "quarter": {
+    "title": "What changed in Q3 2026",
+    "sub": "Quarter to Sep 30, reported Oct 14",
+    "items": [
+      {
+        "kind": "up",
+        "text": "Total net sales rose to a record €11.7B from €9.3B in Q2, a ~25% step up, with gross margin at 57.5% from 54.0%.",
+        "src": [
+          0
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Non-EUV system sales of €4.3B edged past EUV at €4.1B. Immersion DUV and Chinese demand drove the jump, not extra EUV units.",
+        "src": [
+          3,
+          5
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "China rose to 23% of system sales from 14% in Q2, though it was 42% a year earlier. A US bill aimed at older DUV tools is still pending.",
+        "src": [
+          4
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Installed base management sales were €3.3B, from €2.8B in Q2, on strong demand for EUV and DUV productivity upgrades.",
+        "src": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Memory was 46% of system sales and logic 54%. ASML expects memory system sales to grow ~75% in 2026 and logic ~10%.",
+        "src": [
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Guidance: Q4 sales of €14.2B to €15.2B, and €44B to €45B for 2026, up from a €34B to €39B range given in January.",
+        "src": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "products and services, by the line they feed",
+    "diagram": {
+      "title": "What feeds what at ASML",
+      "label": "Each EUV and DUV system sold adds to the installed base, which then earns service and upgrade revenue.",
+      "caption": "ASML says rising service revenue comes from its growing EUV installed base and customers' productivity upgrades.",
+      "nodes": [
+        {
+          "id": "euv",
+          "label": "EUV systems",
+          "sub": "sold once",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "duv",
+          "label": "Non-EUV systems",
+          "sub": "sold once",
+          "col": 0,
+          "style": "src"
+        },
+        {
+          "id": "ib",
+          "label": "Installed base",
+          "sub": "~25% of sales",
+          "col": 1,
+          "style": "line"
+        }
+      ],
+      "edges": [
+        {
+          "from": "euv",
+          "to": "ib",
+          "label": "service, upgrades"
+        },
+        {
+          "from": "duv",
+          "to": "ib",
+          "label": "service, upgrades"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "name": "EUV tools",
+        "feeds": [
+          "EUV systems"
+        ],
+        "how": "Scanners using extreme ultraviolet light, sold per system.",
+        "items": [
+          {
+            "name": "Low-NA EUV (NXE)",
+            "what": "Current EUV scanners for advanced logic and DRAM.",
+            "earn": "Per system, ~65 due in 2026",
+            "mono": "NXE",
+            "src": [
+              3
+            ]
+          },
+          {
+            "name": "High-NA EUV (EXE)",
+            "what": "Next-generation EUV for the finest features.",
+            "earn": "Per system, 1 sold in Q3 2026",
+            "mono": "EXE",
+            "src": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DUV and measurement",
+        "feeds": [
+          "Non-EUV systems"
+        ],
+        "how": "Older light sources and tools that check the chips.",
+        "items": [
+          {
+            "name": "DUV immersion",
+            "what": "Workhorse scanners for most chip layers.",
+            "earn": "Per system",
+            "mono": "Im",
+            "src": [
+              1,
+              5
+            ]
+          },
+          {
+            "name": "ArF dry, KrF, i-line",
+            "what": "Mature-node scanners with falling volumes in 2025.",
+            "earn": "Per system",
+            "mono": "Dr",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Metrology and inspection",
+            "what": "YieldStar optical and multi e-beam inspection tools.",
+            "earn": "Per system",
+            "mono": "M&I",
+            "src": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "After the sale",
+        "feeds": [
+          "Installed base management"
+        ],
+        "how": "Work on machines already installed.",
+        "items": [
+          {
+            "name": "Service and spare parts",
+            "what": "Maintenance of machines at customer fabs.",
+            "earn": "Service revenue",
+            "mono": "Sv",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Productivity upgrades",
+            "what": "Upgrades that raise EUV and DUV throughput.",
+            "earn": "Upgrade and field option fees",
+            "mono": "Up",
+            "src": [
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, not yet moving revenue",
+    "items": [
+      {
+        "id": "hybrid-bonder",
+        "name": "Hybrid bonder",
+        "mono": "HB",
+        "stage": "reported, unconfirmed",
+        "text": "A tool that bonds chips together for advanced packaging. Press reports say ASML has begun its architecture design.",
+        "why": "Not announced by ASML, and it would take ASML into packaging, next to Besi.",
+        "charges": "Per system, if launched",
+        "storyIds": [
+          "asml-hybrid-bonder"
+        ],
+        "src": [
+          6
+        ]
+      },
+      {
+        "id": "high-na",
+        "name": "High-NA EUV",
+        "mono": "EXE",
+        "stage": "early shipments",
+        "text": "The next EUV generation. One system was sold in Q3 2026.",
+        "why": "Unit volumes are still tiny against ~65 low-NA systems due in 2026.",
+        "charges": "Per system",
+        "storyIds": [],
+        "src": [
+          3
+        ]
+      }
+    ]
+  },
+  "asOf": "From ASML's FY2025 annual report, Q4 2025 and Q3 2026 results. Shares are approx., rounded, and the EUV and non-EUV split is our estimate from guidance. Next refresh after Q4 results.",
+  "sources": [
+    {
+      "title": "ASML Form 6-K, Q3 2026 results press release (Oct 14, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm"
+    },
+    {
+      "title": "ASML 2025 Annual Report, financial performance section",
+      "url": "https://ourbrand.asml.com/m/419103cb23dfeaa4/original/asml-2025-annual-report-financial-performance-section.pdf"
+    },
+    {
+      "title": "ASML Form 6-K, Q4 and full-year 2025 results (Jan 28, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026003701/pressreleasefinancialresul.htm"
+    },
+    {
+      "title": "Yahoo Finance, ASML Q3 2026 earnings call transcript (Oct 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/asml-asml-q3-2026-earnings-181310686.html"
+    },
+    {
+      "title": "Tech Wire Asia, ASML China sales more than double in Q3 (Oct 2026)",
+      "url": "https://techwireasia.com/2026/10/asml-china-sales-q3-2026/"
+    },
+    {
+      "title": "456x Research, ASML Q3 deep dive (Oct 2026)",
+      "url": "https://456xresearch.substack.com/p/asml-q3-deep-dive-record-1166b-revenue"
+    },
+    {
+      "title": "SemiAnalysis, ASML is building a hybrid bonding tool (Oct 2026)",
+      "url": "https://newsletter.semianalysis.com/p/asml-is-building-a-hybrid-bonding"
+    },
+    {
+      "title": "Gurufocus, ASML Q3 2026 earnings call highlights (Oct 2026)",
+      "url": "https://www.gurufocus.com/news/9124907/asml-holding-nv-asml-q3-2026-earnings-call-highlights-record-eur117-billion-sales-demand-outpacing-supply-through-2028"
+    }
+  ]
+}

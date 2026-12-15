@@ -1,0 +1,182 @@
+{
+  "slug": "flapping-airplanes",
+  "name": "Flapping Airplanes",
+  "mono": "FA",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "no reported revenue; funded by venture rounds",
+  "explainer": "Flapping Airplanes is an AI research lab launched in Jan 2026. It is trying to train models that need far less data than today's. It has no product or price yet, and lives on venture money. A PM should care because it bets that cheaper training, not more scale, opens new markets like robotics.",
+  "how": "It sells nothing yet; investors fund research into data-efficient models, and the payoff would be cheaper AI for whole industries.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "no revenue; equity funding only",
+    "note": "No revenue lines are published. The only money in is equity: a $180M seed and a ~$1B Series A."
+  },
+  "rows": [
+    {
+      "id": "research",
+      "name": "Foundational research",
+      "mono": "R",
+      "price": {
+        "amount": "Not published",
+        "unit": "no product or pricing yet"
+      },
+      "text": "Work on data-efficient training, including new loss functions and alternatives to gradient descent. No product on sale.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Nothing yet; funded by investors"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "flapping-airplanes-research-bet"
+      ],
+      "src": [
+        0,
+        2
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue or ARR. No product on sale.",
+        "src": []
+      },
+      {
+        "value": "~$6B",
+        "note": "Valuation at the ~$1B Series A, up from $1.5B at seed.",
+        "tag": "investor",
+        "by": "TechCrunch via Yahoo",
+        "src": [
+          1
+        ]
+      },
+      {
+        "value": "Not published",
+        "note": "Customers.",
+        "src": []
+      }
+    ],
+    "full": {
+      "sub": "funding is the only money in",
+      "groups": [
+        {
+          "title": "Funding",
+          "sub": "equity rounds",
+          "stats": [
+            {
+              "value": "$180M seed",
+              "note": "From GV, Sequoia and Index, Jan 2026.",
+              "tag": "company",
+              "src": [
+                2
+              ]
+            },
+            {
+              "value": "~$1B Series A",
+              "note": "At ~$6B valuation, with Sequoia, GV and Kleiner Perkins.",
+              "tag": "investor",
+              "by": "TechCrunch via Yahoo",
+              "src": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "Private company, no quarterly results",
+    "items": [
+      {
+        "kind": "fund",
+        "text": "Raised a ~$1B Series A at a ~$6B valuation about nine months after launch, with Sequoia, GV and Kleiner Perkins.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "up",
+        "text": "Valuation roughly quadrupled from the $1.5B set at the seed round.",
+        "src": [
+          1
+        ]
+      },
+      {
+        "kind": "new",
+        "text": "Launched on Jan 28, 2026 with a $180M seed from GV, Sequoia and Index.",
+        "src": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "no smaller businesses yet",
+    "groups": [
+      {
+        "name": "Research agenda",
+        "feeds": [
+          "Foundational research"
+        ],
+        "how": "Ideas the lab says it is exploring. None earns money yet.",
+        "items": [
+          {
+            "name": "Data efficiency",
+            "what": "Models that learn from far less data; the lab estimates humans are 100,000x to 1,000,000x more sample efficient.",
+            "earn": "Not yet; funded by investors",
+            "mono": "De",
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, the whole company",
+    "items": [
+      {
+        "id": "data-efficient-models",
+        "name": "Data-efficient models",
+        "mono": "De",
+        "stage": "pre-revenue",
+        "text": "Train capable models without ingesting half the internet, so they cost less to train and run.",
+        "why": "No product, price or revenue is published; the thesis is unproven.",
+        "charges": "Not published",
+        "storyIds": [
+          "flapping-airplanes-research-bet"
+        ],
+        "src": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "asOf": "From the company's launch post and press coverage of the seed and Series A. No filings exist. Next refresh when a product or pricing appears.",
+  "sources": [
+    {
+      "title": "Yahoo Finance (TechCrunch), Flapping Airplanes and the promise of research-driven AI, Jan 29, 2026",
+      "url": "https://finance.yahoo.com/news/flapping-airplanes-promise-research-driven-152229164.html"
+    },
+    {
+      "title": "Yahoo Finance (TechCrunch), Year-old AI lab Flapping Airplanes raises $1B at a $6B valuation, Oct 2026",
+      "url": "https://finance.yahoo.com/technology/ai/articles/old-ai-lab-flapping-airplanes-205740096.html"
+    },
+    {
+      "title": "Flapping Airplanes on X, launch posts, Jan 28, 2026",
+      "url": "https://x.com/flappyairplanes/status/2016564440892924187"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "logo": "si:github",
+  "kind": "private",
+  "checked": "2026-12-15",
+  "sub": "Owned by Microsoft. No separate financials. Updated Dec 2026.",
+  "explainer": "GitHub hosts code for developers and charges teams per seat for collaboration, automation and security tools. Copilot, its AI coding assistant, is the growth engine and adds metered usage on top of seats. A PM should watch how a seat product turns into a partly metered one.",
+  "how": "Free hosting pulls developers in, paid seats monetise teams, and Copilot sells AI on top.",
+  "mix": {
+    "title": "Where the money comes from",
+    "sub": "private, revenue by line not published",
+    "note": "Microsoft does not report GitHub revenue as a separate line."
+  },
+  "rows": [
+    {
+      "id": "plans",
+      "name": "GitHub plans",
+      "logo": "si:github",
+      "price": {
+        "amount": "$0 / $4 / $21",
+        "unit": "per user / month"
+      },
+      "text": "Free, Team and Enterprise plans for hosting code and working in teams.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, by plan"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "mono": "Co",
+      "price": {
+        "amount": "$10 / $19 / $39",
+        "unit": "per user / month"
+      },
+      "text": "AI coding assistant sold to individuals and organisations.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per seat, with metered extras"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Advanced Security",
+      "mono": "AS",
+      "price": {
+        "amount": "Add-on",
+        "unit": "per active committer / month"
+      },
+      "text": "Code scanning and secret protection add-ons for paying teams.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Per committer"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0
+      ]
+    }
+  ],
+  "numbers": {
+    "stats": [
+      {
+        "value": "Not published",
+        "note": "Revenue or ARR",
+        "src": []
+      },
+      {
+        "value": "Not published",
+        "note": "Valuation, owned by Microsoft",
+        "src": []
+      },
+      {
+        "value": "Not published",
+        "note": "Paying customers",
+        "src": []
+      }
+    ]
+  },
+  "quarter": {
+    "title": "What changed lately",
+    "sub": "No quarterly results published",
+    "items": [
+      {
+        "kind": "price",
+        "text": "Copilot has several paid tiers beside the Free plan, listed on the pricing page.",
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "map": {
+    "sub": "smaller products, by the line they feed",
+    "groups": [
+      {
+        "name": "Developer tools",
+        "feeds": [
+          "GitHub plans"
+        ],
+        "how": "Features that make paid seats worth keeping.",
+        "items": [
+          {
+            "name": "Actions",
+            "what": "Automation and CI/CD runs for repositories.",
+            "earn": "Included minutes, then usage",
+            "mono": "Ac",
+            "src": [
+              0
+            ]
+          },
+          {
+            "name": "Codespaces",
+            "what": "Cloud development environments.",
+            "earn": "Usage-based",
+            "mono": "Cs",
+            "src": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bets": {
+    "sub": "our call, inside Copilot",
+    "items": [
+      {
+        "id": "copilot-agents",
+        "name": "Copilot agents",
+        "mono": "CA",
+        "stage": "early revenue",
+        "text": "AI agents that take coding tasks and open pull requests.",
+        "why": "Revenue is not split out and pricing is still shifting.",
+        "charges": "Seat plus metered usage",
+        "storyIds": [],
+        "src": [
+          0
+        ]
+      }
+    ]
+  },
+  "asOf": "From GitHub's public pricing page. Prices are list prices and may change. GitHub revenue is not reported separately.",
+  "sources": [
+    {
+      "title": "GitHub pricing page",
+      "url": "https://github.com/pricing"
+    }
+  ]
+}

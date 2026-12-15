@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowSquareOut, Cards, CheckCircle, Newspaper, Target, BookmarkSimple } from '@phosphor-icons/react';
+import { ArrowSquareOut, Cards, CheckCircle, Funnel, Newspaper, Target, BookmarkSimple } from '@phosphor-icons/react';
 import type { Story } from '../types';
 import type { TimelineNode } from '../../../shared/timeline';
 import { companyBySlug } from '../data/companies';
@@ -12,6 +12,7 @@ import { useDialog } from '../dialog';
 import { Strip } from './Chrome';
 import { BUSINESS } from '../data/business.generated';
 import { BusinessModel, type StoryLinkProps } from './BusinessModel';
+import { storySaved } from '../feed-nav';
 
 // A company as a map: the company at the top, a timeline spine running down through everything the library
 // holds on it (PRD-v2 C2). Data comes from GET /api/company/:slug/timeline; offline or on an error the page
@@ -57,11 +58,17 @@ export function CompanyPage({
   stories,
   onClose,
   onOpenStory,
+  onFilter,
+  backLabel = 'Back to the feed',
 }: {
   slug: string;
   stories: Story[];
   onClose: () => void;
-  onOpenStory: (id: string) => void;
+  /** false when the story is not loaded in the feed: the page opens its source instead */
+  onOpenStory: (id: string) => boolean | void;
+  /** show only this company's stories in the feed */
+  onFilter?: () => void;
+  backLabel?: string;
 }) {
   const c = companyBySlug(slug);
   const model = BUSINESS[slug];
@@ -160,7 +167,7 @@ export function CompanyPage({
   const primary = (c?.links || []).filter((l) => l.label !== '_publisher');
 
   const open = (it: Item) => {
-    if (it.storyId) return onOpenStory(it.storyId);
+    if (it.storyId && onOpenStory(it.storyId) !== false) return;
     if (it.embedPolicy) return setReading(it);
     const href = sourceHref(it.url);
     if (href) window.open(href, '_blank', 'noopener,noreferrer');
@@ -178,10 +185,17 @@ export function CompanyPage({
   };
 
   let lastYear = '';
+  // the feed, narrowed to this company (owner, 2026-12-15: a tap on the Companies list now opens this page)
+  const feedBtn =
+    onFilter && counts.story > 0 ? (
+      <button type="button" className="pill cpage-feed" onClick={onFilter}>
+        <Funnel size={14} weight="bold" aria-hidden="true" /> Only {c?.name || slug} in the feed
+      </button>
+    ) : null;
   const node = (it: Item) => <Node it={it} story={it.storyId ? storyById.get(it.storyId) : undefined} onOpen={open} />;
   return (
     <div className="cpage" role="dialog" aria-modal="true" aria-label={`${c?.name || slug}: everything in your library`} tabIndex={-1} ref={ref}>
-      <Strip back={{ label: 'Back to the feed', onClick: onClose }} />
+      <Strip back={{ label: backLabel, onClick: onClose }} />
       <div
         className="cpage-scroll"
         ref={scroller}
@@ -196,6 +210,7 @@ export function CompanyPage({
             <h2 id="cpage-stories-h">Stories</h2>
             {primary.length > 0 && <PrimarySources primary={primary} />}
             <Legend counts={counts} />
+            {feedBtn}
             {only && (
               <div className="cpage-filter">
                 <span aria-live="polite">
@@ -225,6 +240,7 @@ export function CompanyPage({
           )}
           {primary.length > 0 && <PrimarySources primary={primary} />}
           <Legend counts={counts} />
+          {feedBtn}
         </div>
         )}
 
@@ -302,7 +318,7 @@ function Node({ it, story, onOpen }: { it: Item; story?: Story; onOpen: (it: Ite
   const { s } = useStore();
   const n = story?.slides.length;
   const done = !!(story && s.finished[story.id]);
-  const saved = !!(story && s.bookmarks.includes(story.id));
+  const saved = !!story && storySaved(s.bookmarks, story.id);
   const started = !!story && !done && ((s.doneSlides[story.id]?.length ?? 0) > 0 || (s.slidePos[story.id] ?? 0) > 0);
   const label = it.kind === 'story' && n ? `Story, ${n} slides` : KIND_LABEL[it.kind];
   const progress = started && n ? `Slide ${Math.min((s.slidePos[story!.id] ?? 0) + 1, n)} of ${n}` : '';

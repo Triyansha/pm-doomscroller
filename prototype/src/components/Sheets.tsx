@@ -38,6 +38,7 @@ import { nextRunLabel } from '../../../shared/schedule';
 import type { CostPayload, CostLine } from '../../../shared/cost';
 import { SKILL_LABEL } from '../data/skills';
 import { Page } from './Chrome';
+import { savedSlides } from '../feed-nav';
 
 const STEPS: { key: JobState; label: string }[] = [
   { key: 'queued', label: 'Sent' },
@@ -579,7 +580,7 @@ export const SHORTCUTS: [string, string][] = [
   ['k / ArrowUp', 'Previous story'],
   ['l / ArrowRight', 'Next slide'],
   ['h / ArrowLeft', 'Previous slide'],
-  ['b', 'Bookmark or unbookmark this story'],
+  ['b', 'Save or unsave the slide on screen'],
   ['o', 'Open the full source'],
   ['m', 'Jump to the mind map'],
   ['?', 'Show this list'],
@@ -822,7 +823,8 @@ export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost, onOpen
   const streak = s.streak;
   const stats = skillStats(stories, s);
   const skills = Object.entries(SKILL_LABEL).map(([k, label]) => ({ k, label, finished: stats[k]?.finished ?? 0, answered: stats[k]?.answered ?? 0, accuracy: stats[k]?.accuracy ?? null }));
-  const saved = s.bookmarks.map((b) => stories.find((x) => x.id === b)).filter(Boolean) as Story[];
+  // one row per saved slide (owner, 2026-12-15); a bookmark from before is the story's first slide
+  const saved = savedSlides(s.bookmarks, (id) => stories.find((x) => x.id === id));
   const inProgress = stories.filter((x) => s.doneSlides[x.id]?.length && !s.finished[x.id]);
   const badges = Object.entries(BADGES).filter(([k]) => !k.startsWith('comp-') || s.achievements.includes(k));
   return (
@@ -904,10 +906,16 @@ export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost, onOpen
       {saved.length ? (
         <ul className="rows">
           {saved.map((x) => (
-            <li key={x.id}>
-              <button className="story-row" onClick={() => onOpenStory(x.id)}>
+            <li key={x.key}>
+              <button className="story-row saved-row" onClick={() => onOpenStory(x.story.id, x.index)}>
                 <BookmarkSimple size={14} weight="fill" aria-hidden="true" />
-                <span className="row-title">{x.slides[0].h}</span>
+                <span className="row-title">{x.story.slides[x.index]!.h}</span>
+                <span className="row-meta">
+                  <span>
+                    Slide {x.index + 1} of {x.story.slides.length}
+                    {x.index > 0 ? ` · ${x.story.slides[0]!.h}` : ''}
+                  </span>
+                </span>
               </button>
             </li>
           ))}

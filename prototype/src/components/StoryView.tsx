@@ -7,16 +7,15 @@ import { useStore } from '../store';
 import { themeStyle } from '../theme';
 import { scrollBehavior } from '../motion';
 import { companyBySlug } from '../data/companies';
+import { savedKeyFor, tapTarget, toggleKeyFor } from '../feed-nav';
 
 export interface StoryNav {
   next: () => void;
   prev: () => void;
   goTo: (i: number, smooth?: boolean) => void;
+  /** the slide on screen */
+  index: () => number;
 }
-
-const EDGE_KINDS = new Set(['text', 'metric', 'evidence']);
-const EDGE = 0.2;
-const TAP_SLOP = 10;
 
 const fmtDate = (iso: string) =>
   new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -88,7 +87,7 @@ export function StoryView({
   }, [active, idx, story, markSlide, setPosition]);
 
   useEffect(() => {
-    registerNav(story.id, { next: () => go(idx + 1), prev: () => go(idx - 1), goTo: (i: number, smooth = true) => go(i, smooth) });
+    registerNav(story.id, { next: () => go(idx + 1), prev: () => go(idx - 1), goTo: (i: number, smooth = true) => go(i, smooth), index: () => idx });
     return () => registerNav(story.id, null);
   }, [story.id, idx, go, registerNav]);
 
@@ -120,26 +119,31 @@ export function StoryView({
   // up to 2 related stories; ids that are not loaded are hidden
   const related = useMemo(() => (story.related || []).map(storyOf).filter((x): x is Story => !!x).slice(0, 2), [story.related, storyOf]);
 
-  // Edge taps (F4 AC2): on plain reading slides only, the outer 20% goes back or forward. A tap is a
-  // click whose pointer barely moved (< 10 px), so a swipe never counts; links and buttons keep their own click.
+  // Tap to move (owner, 2026-12-15: "tap is for left-right, scroll is for top-bottom"): on every slide, a tap
+  // on the left 30% goes back and anywhere else goes forward. A tap is a click whose pointer barely moved
+  // (< 10 px), so a swipe never counts; quiz options, links, buttons and the map's branches keep their own click.
   const down = useRef<{ x: number; y: number } | null>(null);
-  const onEdgeTap = (e: ReactMouseEvent<HTMLElement>, kind: string) => {
+  const onTap = (e: ReactMouseEvent<HTMLElement>, i: number) => {
     const d = down.current;
     down.current = null;
-    if (!EDGE_KINDS.has(kind)) return;
-    if ((e.target as HTMLElement).closest('a, button, summary, input, textarea, select, label, details, [role="button"]')) return;
-    if (e.clientX === 0 && e.clientY === 0) return; // a synthesized click (keyboard), not a tap
-    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) >= TAP_SLOP) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const f = (e.clientX - r.left) / r.width;
-    if (f <= EDGE) go(idx - 1);
-    else if (f >= 1 - EDGE) go(idx + 1);
+    const to = tapTarget({
+      target: e.target as Element,
+      within: e.currentTarget,
+      clientX: e.clientX,
+      clientY: e.clientY,
+      down: d,
+      rect: e.currentTarget.getBoundingClientRect(),
+      index: i,
+      count: story.slides.length,
+      selection: window.getSelection?.()?.toString(),
+    });
+    if (to !== null) go(to);
   };
 
   const done = new Set(s.doneSlides[story.id] || []);
   const pub = story.source;
-  const storyKey = story.id;
-  const saved = s.bookmarks.includes(storyKey);
+  // bookmarks are per slide (owner, 2026-12-15); an old story-level bookmark stands for the first slide
+  const savedAt = (i: number) => savedKeyFor(s.bookmarks, story, i) !== null;
   const style = themeStyle(story.theme) as CSSProperties;
 
   return (
@@ -180,7 +184,7 @@ export function StoryView({
             <FitInner
               live={Math.abs(i - idx) <= 2}
               onPointerDown={(e) => (down.current = { x: e.clientX, y: e.clientY })}
-              onClick={(e) => onEdgeTap(e, sl.kind)}
+              onClick={(e) => onTap(e, i)}
             >
               {Math.abs(i - idx) <= 2 ? <SlideBody story={story} slide={sl} index={i} jump={jump} where={whereOf(i)} openStory={openStory} related={related} goTo={go} /> : <h2 className="s-h">{sl.h}</h2>}
             </FitInner>
@@ -206,12 +210,12 @@ export function StoryView({
                 </button>
               )}
               <button
-                className={`icon-btn${saved ? ' on' : ''}`}
-                onClick={() => toggleBookmark(storyKey)}
-                aria-pressed={saved}
-                aria-label={saved ? 'Remove bookmark' : 'Bookmark this story'}
+                className={`icon-btn${savedAt(i) ? ' on' : ''}`}
+                onClick={() => toggleBookmark(toggleKeyFor(s.bookmarks, story, i))}
+                aria-pressed={savedAt(i)}
+                aria-label={savedAt(i) ? 'Remove this slide from saved' : 'Save this slide'}
               >
-                <BookmarkSimple size={19} weight={saved ? 'fill' : 'regular'} />
+                <BookmarkSimple size={19} weight={savedAt(i) ? 'fill' : 'regular'} />
               </button>
               <button className="icon-btn" onClick={() => onRead(story)} aria-label="Read the full original">
                 <BookOpenText size={19} />
@@ -234,7 +238,9 @@ export function StoryView({
 }
 
 /** Most fit steps (styles.css .slide-inner[data-fit]); each tightens spacing and type, never below 14px body text. */
-const MAX_FIT = 3;
+const MAX_FIT = 4;
+/** Overflow this small is the box's own bottom padding, not text: the slide does not scroll for it. */
+const FIT_SLACK = 12;
 
 /**
  * The slide's scroll box. When its content is taller than the box (long text, or a device whose fonts run
@@ -246,9 +252,15 @@ function FitInner({ live, children, ...rest }: { live: boolean; children: ReactN
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el || !live) return;
+    // A slide that fits must not be a scroll box at all: one that scrolls by a few pixels catches the
+    // vertical swipe meant for the feed, so the reader had to swipe twice to reach the next story
+    // (owner, 2026-12-15, figure-index-human-data slide 1). data-still="1" keeps scrolling for real overflow.
     const fit = () => {
       el.dataset.fit = '0';
+      delete el.dataset.still;
       for (let f = 1; f <= MAX_FIT && el.scrollHeight - el.clientHeight > 2; f++) el.dataset.fit = String(f);
+      if (el.scrollHeight - el.clientHeight > FIT_SLACK) el.dataset.still = '1';
+      else el.scrollTop = 0;
     };
     fit();
     let alive = true;

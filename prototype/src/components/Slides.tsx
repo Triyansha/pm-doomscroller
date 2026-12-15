@@ -29,7 +29,7 @@ import type {
 import { Diagram, type DEdge, type DNode } from './Diagram';
 import { useStore } from '../store';
 import { SKILL_LABEL } from '../data/skills';
-import { CueBlock, CueIconBadge } from './Cue';
+import { CueBlock, CueIconBadge, FitFigure, charsStyle } from './Cue';
 import { sourceHref } from '../source-url';
 import { Logo } from './Logo';
 import { callitOrder } from '../../../shared/callit';
@@ -143,8 +143,8 @@ function TextView({ story, slide, index, where, jump }: SlideProps & { slide: Te
       {where && <MapEcho where={where} jump={jump} />}
       {index > 0 && !slide.big && !slide.compare && <CueIconBadge icon={slide.icon} />}
       {slide.big && (
-        <div className="s-big" aria-label={`${slide.big} ${slide.bigLabel || ''}`}>
-          <span>{slide.big}</span>
+        <div className="s-big" style={charsStyle(slide.big)} aria-label={`${slide.big} ${slide.bigLabel || ''}`}>
+          <FitFigure text={slide.big} />
           {slide.bigLabel && <small>{slide.bigLabel}</small>}
         </div>
       )}

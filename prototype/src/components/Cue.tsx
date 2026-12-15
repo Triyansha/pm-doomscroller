@@ -5,6 +5,7 @@ import {
   FilmSlate, MagnifyingGlass, Brain, Plug, Stack, Crown, Ticket, Flask, ChatCircleText, Tag, Barricade, Door, PuzzlePiece,
   Rocket, Anchor, Funnel, Sliders, Question, Trophy, Globe, Buildings, Code, Heart, XCircle,
 } from '@phosphor-icons/react';
+import { useLayoutEffect, useRef, type CSSProperties } from 'react';
 import type { CueIcon, TextSlide } from '../types';
 
 export const CUE_ICONS: Record<CueIcon, Icon> = {
@@ -32,15 +33,76 @@ export function CueIconBadge({ icon }: { icon?: CueIcon }) {
   );
 }
 
+/**
+ * How wide a big figure sets, in ems of its own font, a little generous (wide display faces, tabular digits).
+ * The CSS sizes .s-big and .cmp-v to min(their usual size, container width / this), so "$1,234,567,890" or
+ * "102.4 Tbps" shrinks to fit the phone on one line instead of breaking mid-number (owner, 2026-12-15).
+ */
+export function numWidth(v: string): number {
+  let w = 0;
+  for (const ch of v) w += /[\s.,:;'’|!·]/.test(ch) ? 0.34 : /[MW%@]/.test(ch) ? 0.92 : /[mw]/.test(ch) ? 0.82 : /[il1Ijtf()[\]]/.test(ch) ? 0.48 : 0.64;
+  return Math.max(1, Math.round(w * 100) / 100);
+}
+export const charsStyle = (...values: string[]) => ({ ['--chars' as string]: String(Math.max(...values.map(numWidth))) }) as CSSProperties;
+
+/**
+ * A big figure. numWidth's guess sizes it before layout; then, with the real font, a figure still wider than
+ * its box gets --fix (a scale under 1) so it sits on one line whatever the theme's face. Wrapping stays the
+ * last resort (overflow-wrap in styles.css) for a figure that would go below a readable size.
+ */
+export function FitFigure({ text, className }: { text: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.setProperty('--fix', '1');
+      el.style.whiteSpace = 'nowrap';
+      // scrollWidth is rounded: any excess at all, even 1 px, wraps the last glyph, so aim a little under
+      if (el.clientWidth && el.scrollWidth > el.clientWidth) el.style.setProperty('--fix', String(Math.max(0.5, Math.floor((0.97 * el.clientWidth / el.scrollWidth) * 1000) / 1000)));
+      el.style.whiteSpace = '';
+    };
+    fit();
+    let alive = true;
+    document.fonts?.ready.then(() => alive && fit());
+    // a theme's face can start loading after this mounts (ready has already resolved): measure again when it lands
+    const onFonts = () => alive && fit();
+    document.fonts?.addEventListener?.('loadingdone', onFonts);
+    const offFonts = () => document.fonts?.removeEventListener?.('loadingdone', onFonts);
+    if (typeof ResizeObserver === 'undefined' || !el.parentElement) return () => void ((alive = false), offFonts());
+    // the box changes with the phone's width and with the slide's fit steps (StoryView FitInner)
+    let last = el.parentElement.clientWidth;
+    const ro = new ResizeObserver(() => {
+      const w = el.parentElement?.clientWidth ?? 0;
+      if (w !== last) (last = w), fit();
+    });
+    ro.observe(el.parentElement);
+    const mo = new MutationObserver(() => fit());
+    const slide = el.closest('.slide-inner');
+    if (slide) mo.observe(slide, { attributes: true, attributeFilter: ['data-fit'] });
+    return () => {
+      alive = false;
+      offFonts();
+      ro.disconnect();
+      mo.disconnect();
+    };
+  }, [text]);
+  return (
+    <span ref={ref} className={className}>
+      {text}
+    </span>
+  );
+}
+
 // The thing to remember, plus an optional quote or side-by-side numbers.
 export function CueBlock({ slide }: { slide: TextSlide }) {
   return (
     <>
       {slide.compare && (
-        <div className="cue-compare" role="group" aria-label={`${slide.compare.a.label}: ${slide.compare.a.value}; ${slide.compare.b.label}: ${slide.compare.b.value}`}>
+        <div className="cue-compare" style={charsStyle(slide.compare.a.value, slide.compare.b.value)} role="group" aria-label={`${slide.compare.a.label}: ${slide.compare.a.value}; ${slide.compare.b.label}: ${slide.compare.b.value}`}>
           {[slide.compare.a, slide.compare.b].map((c, i) => (
             <div key={i} className={`cmp cmp-${i}`}>
-              <span className="cmp-v">{c.value}</span>
+              <FitFigure className="cmp-v" text={c.value} />
               <span className="cmp-l">{c.label}</span>
             </div>
           ))}

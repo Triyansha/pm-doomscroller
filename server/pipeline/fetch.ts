@@ -298,7 +298,8 @@ async function sourceForUrl(ctx: RunCtx, url: string, origin: 'user' | 'discover
 }
 
 /**
- * Queued article submissions (Task 21 fills the table) become items before any feed is fetched.
+ * Queued article submissions (Task 21 fills the table) become items before any feed is fetched,
+ * under the submission's own source_id when it has one, else the source matching the URL's host.
  * The item has no text yet (extraction, Task 14, fetches the page); the submission moves to
  * `ingested` (or `duplicate` when the link is already an item, `invalid` when it isn't a URL).
  */
@@ -318,7 +319,8 @@ async function takeSubmissions(ctx: RunCtx, t: Tally): Promise<number> {
     let result: DedupeResult = 'duplicate';
     if (!existing) {
       result = await dedupeItem(ctx.db, {
-        sourceId: await sourceForUrl(ctx, url),
+        // a submission queued with its source already chosen (tools/add-research-papers.ts) keeps it
+        sourceId: s.sourceId ?? (await sourceForUrl(ctx, url)),
         kind: 'article',
         url: s.rawUrl?.trim() || url,
         normalizedUrl: url,

@@ -32,6 +32,7 @@ import { SKILL_LABEL } from '../data/skills';
 import { CueBlock, CueIconBadge } from './Cue';
 import { sourceHref } from '../source-url';
 import { Logo } from './Logo';
+import { callitOrder } from '../../../shared/callit';
 
 export function Cite({ cite }: { cite?: { label: string; url: string } }) {
   if (!cite) return null;
@@ -414,7 +415,9 @@ function CallItView({ story, slide }: SlideProps & { slide: CallItSlide }) {
       <Head slide={slide} />
       <p className="callit-q">{slide.prompt}</p>
       <div className="callit-opts">
-        {slide.options.map((o, i) => {
+        {/* shown in callitOrder (shared/callit.ts); `i` stays the stored index, so earlier answers still match */}
+        {callitOrder(story.id, slide).map((i) => {
+          const o = slide.options[i]!;
           const state = done ? (o.correct ? 'right' : done.pick === i ? 'wrong' : 'dim') : '';
           return (
             <button key={i} className={`opt ${state}`} disabled={!!done} onClick={() => call(story.id, slide.id, i, o.correct)} aria-pressed={done?.pick === i}>

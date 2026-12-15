@@ -9,7 +9,7 @@ import { themeStyle } from './theme';
 import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
 import { sectionInView } from './components/BusinessModel';
-import { fetchNewStories, laneOf, type Lane } from './api';
+import { fetchNewStories, isLane, laneOf, type Lane } from './api';
 import { insertAfterCurrent } from '../../shared/rank';
 import { companyBySlug } from './data/companies';
 import { levelOf, useStore } from './store';
@@ -37,7 +37,7 @@ const LANE_KEY = 'pmds:lane';
 function readLane(): Lane | null {
   try {
     const v = localStorage.getItem(LANE_KEY);
-    return v === 'company' || v === 'blog' ? v : null;
+    return isLane(v) ? v : null;
   } catch {
     return null;
   }
@@ -50,9 +50,13 @@ function writeLane(l: Lane | null) {
     /* private mode: not remembered */
   }
 }
-/** A story's lane from the server, else (offline, bundled stories) 'company' when a company published it. */
+/**
+ * A story's lane from the server, else (offline, bundled stories) 'research' for an arXiv paper,
+ * 'company' when a company published it, 'blog' otherwise.
+ */
 function storyLane(st: Story): Lane {
   return laneOf(st.id, () => {
+    if (/^https?:\/\/(www\.)?arxiv\.org\//i.test(st.source.url)) return 'research';
     const c = st.source.publisherSlug ? companyBySlug(st.source.publisherSlug) : undefined;
     return c && !c.links.some((l) => l.label === '_publisher') ? 'company' : 'blog';
   });

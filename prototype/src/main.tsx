@@ -73,8 +73,8 @@ if (key) {
     const welcomeName = takeWelcomeParam();
     const welcome = shouldWelcome({ param: welcomeName !== null, role });
     // 'offline': the owner's unlocked browser (or vite dev, which has no api/) can't reach the feed,
-    // so the bundled stories render with a quiet chip.
-    const stories = feed.kind === 'ok' ? feed.stories : newestFirst(STORIES);
+    // so the stories this device saved last time (else the bundled ones) render with a quiet chip.
+    const stories = feed.kind === 'ok' ? feed.stories : feed.kind === 'failed' && feed.cached?.length ? feed.cached : newestFirst(STORIES);
     root.render(
       <StrictMode>
         <StoreProvider stories={stories}>

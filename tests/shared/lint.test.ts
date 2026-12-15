@@ -229,3 +229,20 @@ describe('hook restates heading (owner, 2026-12-12)', () => {
     expect(restates('Whoever shapes your needs sees intent first', 'Requirements are an output, not an input')).toBe(false);
   });
 });
+
+describe('closing-repeat and the dropped "argue the one you did not pick" device (owner, 2026-12-15)', () => {
+  it('the valid fixture and every bundled story end on something new', () => {
+    expect(errs(valid())).not.toContain('closing-repeat');
+    for (const st of STORIES) expect(errs(st)).not.toContain('closing-repeat');
+  });
+
+  it('a closing stance that restates slide 1 fails', () => {
+    const st = withSlide(valid(), 'close', { stance: 'Acme made checkout the cheapest step, and that is the whole lesson.' });
+    expect(errs(st)).toContain('closing-repeat');
+  });
+
+  it('telling the reader to argue the option they did not pick is banned', () => {
+    for (const text of ['Now argue the one you did not pick.', "Argue the path you didn't choose.", 'Try to argue the side you rejected.'])
+      expect(errs(withSlide(valid(), 'close', { stance: text }))).toContain('banned');
+  });
+});

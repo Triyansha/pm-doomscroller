@@ -31,12 +31,12 @@ export const RESEARCH_SOURCE = {
 
 export const PAPERS: { url: string; note: string }[] = [
   {
-    url: 'https://arxiv.org/abs/2612.15804',
+    url: 'https://arxiv.org/html/2612.15804',
     note: 'LBNL: Module Map-Assisted Double Metric Learning for graph construction in GNN particle tracking (HL-LHC), ~7.6x faster',
   },
-  { url: 'https://arxiv.org/abs/2612.15734', note: 'NVIDIA: HealDA v2, AI data assimilation that beats ERA5 starts by ~3 h of lead time' },
+  { url: 'https://arxiv.org/html/2612.15734', note: 'NVIDIA: HealDA v2, AI data assimilation that beats ERA5 starts by ~3 h of lead time' },
   {
-    url: 'https://arxiv.org/abs/2612.15914',
+    url: 'https://arxiv.org/html/2612.15914',
     note: 'AstraZeneca + EPFL: human-AI coding agent, 13th of 100 in the OpenADMET PXR potency challenge',
   },
   { url: 'https://ai100.stanford.edu/reports/2026-report', note: 'Stanford AI100 third report (2026): AI Goes Mainstream' },

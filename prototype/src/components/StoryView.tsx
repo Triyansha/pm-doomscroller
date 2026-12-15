@@ -239,8 +239,8 @@ export function StoryView({
 
 /** Most fit steps (styles.css .slide-inner[data-fit]); each tightens spacing and type, never below 14px body text. */
 const MAX_FIT = 4;
-/** Overflow this small is the box's own bottom padding, not text: the slide does not scroll for it. */
-const FIT_SLACK = 12;
+/** Overflow this small (sub-pixel rounding) is not content: the slide does not scroll for it. Anything more is real text and must stay reachable (layout audit, 360x640). */
+const FIT_SLACK = 2;
 
 /**
  * The slide's scroll box. When its content is taller than the box (long text, or a device whose fonts run

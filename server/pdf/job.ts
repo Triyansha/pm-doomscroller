@@ -64,6 +64,7 @@ import { PDF_JOB_ACTIVE, type PdfJobStatus, type PdfJobView } from '../../shared
 import { MODEL_HAIKU, MODEL_SONNET, type ModelId, type Usage } from '../../shared/pricing.js';
 import type { Story } from '../../shared/schema.js';
 import { urlsIn } from '../../shared/url-normalize.js';
+import { withKnownCompanies } from '../library/known-companies.js';
 
 export type { PdfJobStatus };
 export type PdfJob = typeof pdfJobs.$inferSelect;
@@ -202,7 +203,7 @@ async function readStep({ ctx, job, item }: StepIn): Promise<Outcome> {
   let triage: StoredTriage | null = null;
   let length: 10 | 25 | 50 = DEFAULT_LENGTH;
   const srcRows = await ctx.db.select({ slug: sources.companySlug }).from(sources);
-  const slugList = [...new Set(srcRows.map((s) => s.slug).filter((s): s is string => !!s))].sort();
+  const slugList = withKnownCompanies(srcRows.map((s) => s.slug).filter((s): s is string => !!s));
   const triageReq: LlmRequest = {
     model: MODEL_HAIKU,
     system: [{ text: systemText(slugList), cache: true }],

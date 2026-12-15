@@ -1,74 +1,32 @@
 {
   "slug": "alphabet",
-  "name": "Amazon",
-  "logo": "si:amazon",
+  "name": "Alphabet (Google)",
+  "logo": "si:google",
   "kind": "public",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "sub": "Public. Updated after Q3 2026 results.",
-  "explainer": "Amazon runs an online store, and charges independent sellers to sell, store and ship through it. It also rents computing power to other companies through AWS: about 18% of sales, but most of the operating income. Prime, ads and devices like Echo and Kindle tie the rest together. For a PM, it is the clearest case of one business feeding another.",
-  "how": "Sells things, takes a cut when others sell things, and rents out computing. Ads and Prime sit on top of all three.",
+  "explainer": "Alphabet sells ads on Google Search, YouTube and partner sites. That is about 73% of revenue. It also rents AI and cloud computing to companies, and sells subscriptions to consumers. Google Cloud now doubles year on year. For a PM, it shows a company rebuilding the product that funds it, Search, around AI.",
+  "how": "Sells ads against intent and attention, rents out computing and AI models, and adds subscriptions on top.",
   "mix": {
     "title": "Where the money comes from",
-    "sub": "share of FY2025 net sales, $716.9B",
-    "note": "Devices, Prime Video, Twitch and Audible have no reported line. Device sales sit inside Online stores."
+    "sub": "share of FY2025 revenues, $402.8B",
+    "note": "Other Bets is under 1% and rounds to 0. Hedging losses are not shown. Shares are approx."
   },
   "rows": [
     {
-      "id": "online-stores",
-      "name": "Online stores",
-      "logo": "si:amazon",
-      "share": 38,
-      "text": "Amazon's own inventory, devices included, sold to shoppers. Biggest line, thinnest margin.",
+      "id": "search",
+      "name": "Google Search & other",
+      "logo": "si:google",
+      "share": 56,
+      "text": "Ads on Google Search, plus Gmail, Maps and Play. Includes traffic from default-search partners.",
       "details": [
         {
           "k": "Charges",
-          "v": "Retail margin"
-        },
-        {
-          "k": "Stage",
-          "v": "Core"
-        }
-      ],
-      "storyIds": [],
-      "src": [
-        0
-      ]
-    },
-    {
-      "id": "seller-services",
-      "name": "Seller services",
-      "mono": "Ss",
-      "share": 24,
-      "text": "Commissions, storage and shipping paid by independent sellers.",
-      "details": [
-        {
-          "k": "Charges",
-          "v": "Take rate, fulfilment fees"
-        },
-        {
-          "k": "Stage",
-          "v": "Core"
-        }
-      ],
-      "storyIds": [],
-      "src": [
-        0
-      ]
-    },
-    {
-      "id": "aws",
-      "name": "AWS",
-      "logo": "si:amazonwebservices",
-      "share": 18,
-      "text": "Cloud and AI computing for companies. The biggest source of operating income.",
-      "details": [
-        {
-          "k": "Charges",
-          "v": "Usage-based, commit discounts"
+          "v": "Ads, paid per click"
         },
         {
           "k": "Q3 2026",
-          "v": "~23% of sales, from ~18%. Grew 39%",
+          "v": "Grew 12% to $63.4B",
           "tone": "up"
         },
         {
@@ -79,24 +37,77 @@
       "storyIds": [],
       "src": [
         0,
-        1,
-        3
+        1
       ]
     },
     {
-      "id": "advertising",
-      "name": "Advertising",
-      "mono": "Ad",
+      "id": "youtube-ads",
+      "name": "YouTube ads",
+      "logo": "si:youtube",
       "share": 10,
-      "text": "Sponsored listings, plus ads on Prime Video, Twitch and Fire TV.",
+      "text": "Ads shown on YouTube videos and Shorts.",
       "details": [
         {
           "k": "Charges",
-          "v": "Ads, bought by brands and sellers"
+          "v": "Ads, bought by brands"
         },
         {
           "k": "Q3 2026",
-          "v": "Grew 12% ex-FX",
+          "v": "Grew 9% to $11.2B",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "network",
+      "name": "Google Network",
+      "mono": "Nw",
+      "share": 7,
+      "text": "Ads Google places on other publishers' sites and apps, through AdSense, AdMob and Ad Manager.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ads, with a share paid to publishers"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "Grew 1% to $7.5B",
+          "tone": "up"
+        },
+        {
+          "k": "Stage",
+          "v": "Core"
+        }
+      ],
+      "storyIds": [],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "subscriptions-platforms-devices",
+      "name": "Subscriptions, platforms, and devices",
+      "mono": "Sub",
+      "share": 12,
+      "text": "YouTube subscriptions, Google One, Google Play sales and Pixel phones.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Subscription, store fees, hardware"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~$14.3B, up ~11%",
           "tone": "up"
         },
         {
@@ -107,101 +118,118 @@
       "storyIds": [],
       "src": [
         0,
-        2
+        1,
+        4
       ]
     },
     {
-      "id": "subscriptions",
-      "name": "Subscriptions",
-      "mono": "Pr",
-      "share": 7,
-      "text": "Prime, Audible, Music, Kindle Unlimited and others.",
+      "id": "cloud",
+      "name": "Google Cloud",
+      "logo": "si:googlecloud",
+      "share": 15,
+      "text": "Cloud computing, AI models and chips, and Workspace, sold to companies.",
       "details": [
         {
           "k": "Charges",
-          "v": "Subscription"
+          "v": "Usage-based fees, subscriptions, TPU system sales"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "~24% of revenue, from ~15%. Grew 103%",
+          "tone": "up"
         },
         {
           "k": "Stage",
-          "v": "Core"
+          "v": "Growing"
+        }
+      ],
+      "storyIds": [
+        "gemini-enterprise-shared-agents"
+      ],
+      "src": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "other-bets",
+      "name": "Other Bets",
+      "mono": "OB",
+      "share": 0,
+      "text": "Autonomous driving and internet services, run apart from Google. Loss-making.",
+      "details": [
+        {
+          "k": "Charges",
+          "v": "Ride fares, internet service fees"
+        },
+        {
+          "k": "Q3 2026",
+          "v": "$372M revenue, $2.0B operating loss",
+          "tone": "down"
+        },
+        {
+          "k": "Stage",
+          "v": "Growing"
         }
       ],
       "storyIds": [],
       "src": [
         0,
-        4
-      ]
-    },
-    {
-      "id": "physical-stores",
-      "name": "Physical stores",
-      "mono": "WF",
-      "share": 3,
-      "text": "Whole Foods Market and other physical stores.",
-      "details": [
-        {
-          "k": "Charges",
-          "v": "Retail margin"
-        },
-        {
-          "k": "Stage",
-          "v": "Core"
-        }
-      ],
-      "storyIds": [],
-      "src": [
-        0
-      ]
-    },
-    {
-      "id": "other",
-      "name": "Other",
-      "mono": "+",
-      "share": 1,
-      "text": "Co-branded credit cards, health care, licensing and shipping services.",
-      "details": [
-        {
-          "k": "Charges",
-          "v": "Mixed"
-        }
-      ],
-      "storyIds": [],
-      "src": [
-        0
+        2,
+        3
       ]
     }
   ],
   "quarter": {
     "title": "What changed in Q3 2026",
-    "sub": "Quarter to Sep 30, reported Oct 29",
+    "sub": "Quarter to Sep 30, reported Oct 28",
     "items": [
       {
         "kind": "up",
-        "text": "AWS is now ~23% of sales, from ~18% a year ago. It grew 39% to $46.0B, its fastest in nearly five years, on AI demand.",
+        "text": "Google Cloud revenue rose 103% to $30.7B, ~24% of the total from ~15% a year ago, on AI infrastructure, AI solutions and TPU system sales.",
         "src": [
           1,
           3
         ]
       },
       {
-        "kind": "grow",
-        "text": "Net sales rose 12% to $201.9B, and operating margin hit 13.9%, Amazon's highest ever.",
+        "kind": "up",
+        "text": "Cloud operating income more than tripled to $11.1B, a 36.2% margin against 23.7%, and its backlog reached $561B.",
         "src": [
-          1
+          2,
+          3
+        ]
+      },
+      {
+        "kind": "grow",
+        "text": "Revenue rose 25% to $127.6B and operating income rose 30% to $40.6B, a 31.8% margin.",
+        "src": [
+          3
         ]
       },
       {
         "kind": "up",
-        "text": "AWS operating income rose to $17.8B from $11.4B a year ago.",
+        "text": "Search & other grew 12% to $63.4B, adding $6.8B, as AI features lifted query volume.",
         "src": [
-          1
+          1,
+          2
         ]
       },
       {
-        "kind": "price",
-        "text": "Alexa+ is free with Prime in the US, or $19.99 a month for everyone else, since Feb 2026.",
+        "kind": "down",
+        "text": "Free cash flow was negative $9.1B for the quarter, as AI spending rose.",
         "src": [
-          4
+          3
+        ]
+      },
+      {
+        "kind": "down",
+        "text": "Other Bets lost $2.0B on $372M of revenue, against a $1.4B loss a year earlier.",
+        "src": [
+          2,
+          3
         ]
       }
     ]
@@ -210,105 +238,201 @@
     "sub": "smaller businesses, by the line they feed",
     "groups": [
       {
-        "name": "Devices",
+        "name": "Places to show ads",
         "feeds": [
-          "Prime",
-          "shopping",
-          "ads"
+          "Search & other",
+          "YouTube ads",
+          "Google Network"
         ],
-        "how": "Mostly sold near cost to pull people into Prime, shopping and ads.",
+        "how": "Surfaces that carry ads. Paid by advertisers.",
         "items": [
           {
-            "name": "Echo",
-            "what": "Smart speakers and displays for homes.",
-            "earn": "Near cost, drives Alexa+",
-            "mono": "E",
+            "name": "AI Overviews and AI Mode",
+            "what": "AI answers at the top of Search, with ads placed in them.",
+            "earn": "Ads",
+            "mono": "AI",
             "src": []
           },
           {
-            "name": "Kindle",
-            "what": "E-readers for book buyers.",
-            "earn": "Hardware and ebooks",
-            "mono": "K",
+            "name": "Gmail and Maps",
+            "what": "Free apps that carry search and local ads.",
+            "earn": "Ads",
+            "logo": "si:googlemaps",
+            "src": []
+          },
+          {
+            "name": "YouTube Shorts",
+            "what": "Short vertical video feed.",
+            "earn": "Ads",
+            "logo": "si:youtube",
+            "src": []
+          },
+          {
+            "name": "AdMob and AdSense",
+            "what": "Ad tools for app makers and website owners.",
+            "earn": "Ads, shared with publishers",
+            "mono": "Ad",
             "src": []
           }
         ]
       },
       {
-        "name": "Inside AWS",
+        "name": "Consumer subscriptions and stores",
         "feeds": [
-          "AWS"
+          "Subscriptions, platforms"
         ],
-        "how": "Named products inside the AWS line. AWS does not split their revenue.",
+        "how": "Things consumers pay for directly.",
         "items": [
           {
-            "name": "Bedrock",
-            "what": "Models from several AI labs through one API.",
-            "earn": "Usage-based",
-            "mono": "Br",
+            "name": "YouTube Premium, Music and TV",
+            "what": "Ad-free video, music and live TV.",
+            "earn": "Subscription",
+            "logo": "si:youtubemusic",
             "src": []
           },
           {
-            "name": "Lambda",
-            "what": "Run code without managing servers.",
-            "earn": "Usage-based",
-            "logo": "si:awslambda",
+            "name": "Google One",
+            "what": "Storage, plus access to the most capable Gemini models.",
+            "earn": "Subscription",
+            "mono": "1",
+            "src": [
+              1
+            ]
+          },
+          {
+            "name": "Google Play",
+            "what": "Android app store.",
+            "earn": "Fees on app and in-app sales",
+            "logo": "si:googleplay",
             "src": []
+          },
+          {
+            "name": "Pixel",
+            "what": "Google's own phones and devices.",
+            "earn": "Hardware",
+            "logo": "si:google",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Inside Google Cloud",
+        "feeds": [
+          "Google Cloud"
+        ],
+        "how": "Named products inside the Cloud line. Alphabet does not split their revenue.",
+        "items": [
+          {
+            "name": "Google Cloud Platform",
+            "what": "Computing, storage, data and AI services.",
+            "earn": "Usage-based fees",
+            "logo": "si:googlecloud",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "Google Workspace",
+            "what": "Gmail, Docs and Meet for businesses.",
+            "earn": "Per-user subscription",
+            "logo": "si:googleworkspace",
+            "src": [
+              2
+            ]
+          },
+          {
+            "name": "TPU systems",
+            "what": "Google's AI chips, now sold as systems to third parties.",
+            "earn": "Product sales",
+            "mono": "TPU",
+            "src": [
+              2,
+              3
+            ]
+          },
+          {
+            "name": "Gemini Enterprise",
+            "what": "AI agents that work as shared team members.",
+            "earn": "Subscription",
+            "mono": "GE",
+            "src": []
+          }
+        ]
+      },
+      {
+        "name": "Inside Other Bets",
+        "feeds": [
+          "Other Bets"
+        ],
+        "how": "Autonomous transport and internet services, sold in small volumes.",
+        "items": [
+          {
+            "name": "Waymo",
+            "what": "Robotaxi rides in US cities.",
+            "earn": "Ride fares",
+            "mono": "Wm",
+            "src": [
+              0,
+              3
+            ]
           }
         ]
       }
     ]
   },
   "bets": {
-    "sub": "our call, inside Other and AWS",
+    "sub": "our call, inside Cloud and Other Bets",
     "items": [
       {
-        "id": "alexa-plus",
-        "name": "Alexa+",
-        "logo": "si:amazonalexa",
-        "stage": "bundled",
-        "text": "The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.",
-        "why": "Its job is to make the device business pay, which is not yet shown.",
-        "charges": "Bundled in Prime, or $19.99 a month",
-        "storyIds": [],
-        "src": [
-          4
-        ]
+        "id": "gemini-enterprise",
+        "name": "Gemini Enterprise",
+        "mono": "GE",
+        "stage": "early revenue",
+        "text": "AI agents that share work across a team, sold to companies through Google Cloud.",
+        "why": "Revenue is not split out of Cloud, and the shared-seat model is new.",
+        "charges": "Subscription",
+        "storyIds": [
+          "gemini-enterprise-shared-agents"
+        ],
+        "src": []
       },
       {
-        "id": "trainium",
-        "name": "Trainium",
-        "mono": "Tr",
+        "id": "waymo",
+        "name": "Waymo",
+        "mono": "Wm",
         "stage": "early revenue",
-        "text": "Amazon's own AI chips, sold as AWS capacity.",
-        "why": "Revenue is not split out, and the pitch rests on cost per token.",
-        "charges": "Usage-based",
+        "text": "Robotaxi service, reported inside Other Bets.",
+        "why": "Other Bets earned $372M in Q3 and lost $2.0B.",
+        "charges": "Ride fares",
         "storyIds": [],
-        "src": []
+        "src": [
+          2,
+          3
+        ]
       }
     ]
   },
-  "asOf": "From Amazon's FY2025 annual report and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "asOf": "From Alphabet's FY2025 10-K and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
   "sources": [
     {
-      "title": "Amazon 2025 Annual Report (10-K)",
-      "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf"
+      "title": "Alphabet Form 10-K for FY2025 (SEC, filed Feb 5, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
     },
     {
-      "title": "About Amazon, Q3 2026 earnings report (Oct 29, 2026)",
-      "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+      "title": "Alphabet Form 10-Q for Q3 2026 (SEC, Oct 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm"
     },
     {
-      "title": "Amazon investor relations, Q3 2026 results release (Oct 2026)",
-      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+      "title": "Alphabet Q3 2026 results, 8-K Exhibit 99.1 (SEC, Oct 28, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm"
     },
     {
-      "title": "sec-api.io, Amazon Q3 2026 earnings filing analysis",
-      "url": "https://sec-api.io/insights/amazon-amzn-q3-2026-earnings-sec-filing-analysis"
+      "title": "AlphaSense, Alphabet Q3 2026 earnings highlights (Oct 2026)",
+      "url": "https://www.alpha-sense.com/earnings/goog/"
     },
     {
-      "title": "9to5Toys, Alexa+ for everyone in the US (Feb 4, 2026)",
-      "url": "https://9to5toys.com/2026/02/04/amazon-announces-alexa-access-everyone-us-free/"
+      "title": "Alphabet Q1 2026 results, 8-K Exhibit 99.1 (SEC, Apr 29, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000043/googexhibit991q12026.htm"
     }
   ]
 }

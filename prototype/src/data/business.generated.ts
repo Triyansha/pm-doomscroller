@@ -423,75 +423,33 @@ export const BUSINESS: Record<string, BusinessModel> = {
  },
  "alphabet": {
   "slug": "alphabet",
-  "name": "Amazon",
-  "logo": "si:amazon",
+  "name": "Alphabet (Google)",
+  "logo": "si:google",
   "kind": "public",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "sub": "Public. Updated after Q3 2026 results.",
-  "explainer": "Amazon runs an online store, and charges independent sellers to sell, store and ship through it. It also rents computing power to other companies through AWS: about 18% of sales, but most of the operating income. Prime, ads and devices like Echo and Kindle tie the rest together. For a PM, it is the clearest case of one business feeding another.",
-  "how": "Sells things, takes a cut when others sell things, and rents out computing. Ads and Prime sit on top of all three.",
+  "explainer": "Alphabet sells ads on Google Search, YouTube and partner sites. That is about 73% of revenue. It also rents AI and cloud computing to companies, and sells subscriptions to consumers. Google Cloud now doubles year on year. For a PM, it shows a company rebuilding the product that funds it, Search, around AI.",
+  "how": "Sells ads against intent and attention, rents out computing and AI models, and adds subscriptions on top.",
   "mix": {
    "title": "Where the money comes from",
-   "sub": "share of FY2025 net sales, $716.9B",
-   "note": "Devices, Prime Video, Twitch and Audible have no reported line. Device sales sit inside Online stores."
+   "sub": "share of FY2025 revenues, $402.8B",
+   "note": "Other Bets is under 1% and rounds to 0. Hedging losses are not shown. Shares are approx."
   },
   "rows": [
    {
-    "id": "online-stores",
-    "name": "Online stores",
-    "logo": "si:amazon",
-    "share": 38,
-    "text": "Amazon's own inventory, devices included, sold to shoppers. Biggest line, thinnest margin.",
+    "id": "search",
+    "name": "Google Search & other",
+    "logo": "si:google",
+    "share": 56,
+    "text": "Ads on Google Search, plus Gmail, Maps and Play. Includes traffic from default-search partners.",
     "details": [
      {
       "k": "Charges",
-      "v": "Retail margin"
-     },
-     {
-      "k": "Stage",
-      "v": "Core"
-     }
-    ],
-    "storyIds": [],
-    "src": [
-     0
-    ]
-   },
-   {
-    "id": "seller-services",
-    "name": "Seller services",
-    "mono": "Ss",
-    "share": 24,
-    "text": "Commissions, storage and shipping paid by independent sellers.",
-    "details": [
-     {
-      "k": "Charges",
-      "v": "Take rate, fulfilment fees"
-     },
-     {
-      "k": "Stage",
-      "v": "Core"
-     }
-    ],
-    "storyIds": [],
-    "src": [
-     0
-    ]
-   },
-   {
-    "id": "aws",
-    "name": "AWS",
-    "logo": "si:amazonwebservices",
-    "share": 18,
-    "text": "Cloud and AI computing for companies. The biggest source of operating income.",
-    "details": [
-     {
-      "k": "Charges",
-      "v": "Usage-based, commit discounts"
+      "v": "Ads, paid per click"
      },
      {
       "k": "Q3 2026",
-      "v": "~23% of sales, from ~18%. Grew 39%",
+      "v": "Grew 12% to $63.4B",
       "tone": "up"
      },
      {
@@ -502,24 +460,77 @@ export const BUSINESS: Record<string, BusinessModel> = {
     "storyIds": [],
     "src": [
      0,
-     1,
-     3
+     1
     ]
    },
    {
-    "id": "advertising",
-    "name": "Advertising",
-    "mono": "Ad",
+    "id": "youtube-ads",
+    "name": "YouTube ads",
+    "logo": "si:youtube",
     "share": 10,
-    "text": "Sponsored listings, plus ads on Prime Video, Twitch and Fire TV.",
+    "text": "Ads shown on YouTube videos and Shorts.",
     "details": [
      {
       "k": "Charges",
-      "v": "Ads, bought by brands and sellers"
+      "v": "Ads, bought by brands"
      },
      {
       "k": "Q3 2026",
-      "v": "Grew 12% ex-FX",
+      "v": "Grew 9% to $11.2B",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "network",
+    "name": "Google Network",
+    "mono": "Nw",
+    "share": 7,
+    "text": "Ads Google places on other publishers' sites and apps, through AdSense, AdMob and Ad Manager.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ads, with a share paid to publishers"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Grew 1% to $7.5B",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "subscriptions-platforms-devices",
+    "name": "Subscriptions, platforms, and devices",
+    "mono": "Sub",
+    "share": 12,
+    "text": "YouTube subscriptions, Google One, Google Play sales and Pixel phones.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Subscription, store fees, hardware"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "~$14.3B, up ~11%",
       "tone": "up"
      },
      {
@@ -530,101 +541,118 @@ export const BUSINESS: Record<string, BusinessModel> = {
     "storyIds": [],
     "src": [
      0,
-     2
+     1,
+     4
     ]
    },
    {
-    "id": "subscriptions",
-    "name": "Subscriptions",
-    "mono": "Pr",
-    "share": 7,
-    "text": "Prime, Audible, Music, Kindle Unlimited and others.",
+    "id": "cloud",
+    "name": "Google Cloud",
+    "logo": "si:googlecloud",
+    "share": 15,
+    "text": "Cloud computing, AI models and chips, and Workspace, sold to companies.",
     "details": [
      {
       "k": "Charges",
-      "v": "Subscription"
+      "v": "Usage-based fees, subscriptions, TPU system sales"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "~24% of revenue, from ~15%. Grew 103%",
+      "tone": "up"
      },
      {
       "k": "Stage",
-      "v": "Core"
+      "v": "Growing"
+     }
+    ],
+    "storyIds": [
+     "gemini-enterprise-shared-agents"
+    ],
+    "src": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "other-bets",
+    "name": "Other Bets",
+    "mono": "OB",
+    "share": 0,
+    "text": "Autonomous driving and internet services, run apart from Google. Loss-making.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Ride fares, internet service fees"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "$372M revenue, $2.0B operating loss",
+      "tone": "down"
+     },
+     {
+      "k": "Stage",
+      "v": "Growing"
      }
     ],
     "storyIds": [],
     "src": [
      0,
-     4
-    ]
-   },
-   {
-    "id": "physical-stores",
-    "name": "Physical stores",
-    "mono": "WF",
-    "share": 3,
-    "text": "Whole Foods Market and other physical stores.",
-    "details": [
-     {
-      "k": "Charges",
-      "v": "Retail margin"
-     },
-     {
-      "k": "Stage",
-      "v": "Core"
-     }
-    ],
-    "storyIds": [],
-    "src": [
-     0
-    ]
-   },
-   {
-    "id": "other",
-    "name": "Other",
-    "mono": "+",
-    "share": 1,
-    "text": "Co-branded credit cards, health care, licensing and shipping services.",
-    "details": [
-     {
-      "k": "Charges",
-      "v": "Mixed"
-     }
-    ],
-    "storyIds": [],
-    "src": [
-     0
+     2,
+     3
     ]
    }
   ],
   "quarter": {
    "title": "What changed in Q3 2026",
-   "sub": "Quarter to Sep 30, reported Oct 29",
+   "sub": "Quarter to Sep 30, reported Oct 28",
    "items": [
     {
      "kind": "up",
-     "text": "AWS is now ~23% of sales, from ~18% a year ago. It grew 39% to $46.0B, its fastest in nearly five years, on AI demand.",
+     "text": "Google Cloud revenue rose 103% to $30.7B, ~24% of the total from ~15% a year ago, on AI infrastructure, AI solutions and TPU system sales.",
      "src": [
       1,
       3
      ]
     },
     {
-     "kind": "grow",
-     "text": "Net sales rose 12% to $201.9B, and operating margin hit 13.9%, Amazon's highest ever.",
+     "kind": "up",
+     "text": "Cloud operating income more than tripled to $11.1B, a 36.2% margin against 23.7%, and its backlog reached $561B.",
      "src": [
-      1
+      2,
+      3
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Revenue rose 25% to $127.6B and operating income rose 30% to $40.6B, a 31.8% margin.",
+     "src": [
+      3
      ]
     },
     {
      "kind": "up",
-     "text": "AWS operating income rose to $17.8B from $11.4B a year ago.",
+     "text": "Search & other grew 12% to $63.4B, adding $6.8B, as AI features lifted query volume.",
      "src": [
-      1
+      1,
+      2
      ]
     },
     {
-     "kind": "price",
-     "text": "Alexa+ is free with Prime in the US, or $19.99 a month for everyone else, since Feb 2026.",
+     "kind": "down",
+     "text": "Free cash flow was negative $9.1B for the quarter, as AI spending rose.",
      "src": [
-      4
+      3
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "Other Bets lost $2.0B on $372M of revenue, against a $1.4B loss a year earlier.",
+     "src": [
+      2,
+      3
      ]
     }
    ]
@@ -633,105 +661,201 @@ export const BUSINESS: Record<string, BusinessModel> = {
    "sub": "smaller businesses, by the line they feed",
    "groups": [
     {
-     "name": "Devices",
+     "name": "Places to show ads",
      "feeds": [
-      "Prime",
-      "shopping",
-      "ads"
+      "Search & other",
+      "YouTube ads",
+      "Google Network"
      ],
-     "how": "Mostly sold near cost to pull people into Prime, shopping and ads.",
+     "how": "Surfaces that carry ads. Paid by advertisers.",
      "items": [
       {
-       "name": "Echo",
-       "what": "Smart speakers and displays for homes.",
-       "earn": "Near cost, drives Alexa+",
-       "mono": "E",
+       "name": "AI Overviews and AI Mode",
+       "what": "AI answers at the top of Search, with ads placed in them.",
+       "earn": "Ads",
+       "mono": "AI",
        "src": []
       },
       {
-       "name": "Kindle",
-       "what": "E-readers for book buyers.",
-       "earn": "Hardware and ebooks",
-       "mono": "K",
+       "name": "Gmail and Maps",
+       "what": "Free apps that carry search and local ads.",
+       "earn": "Ads",
+       "logo": "si:googlemaps",
+       "src": []
+      },
+      {
+       "name": "YouTube Shorts",
+       "what": "Short vertical video feed.",
+       "earn": "Ads",
+       "logo": "si:youtube",
+       "src": []
+      },
+      {
+       "name": "AdMob and AdSense",
+       "what": "Ad tools for app makers and website owners.",
+       "earn": "Ads, shared with publishers",
+       "mono": "Ad",
        "src": []
       }
      ]
     },
     {
-     "name": "Inside AWS",
+     "name": "Consumer subscriptions and stores",
      "feeds": [
-      "AWS"
+      "Subscriptions, platforms"
      ],
-     "how": "Named products inside the AWS line. AWS does not split their revenue.",
+     "how": "Things consumers pay for directly.",
      "items": [
       {
-       "name": "Bedrock",
-       "what": "Models from several AI labs through one API.",
-       "earn": "Usage-based",
-       "mono": "Br",
+       "name": "YouTube Premium, Music and TV",
+       "what": "Ad-free video, music and live TV.",
+       "earn": "Subscription",
+       "logo": "si:youtubemusic",
        "src": []
       },
       {
-       "name": "Lambda",
-       "what": "Run code without managing servers.",
-       "earn": "Usage-based",
-       "logo": "si:awslambda",
+       "name": "Google One",
+       "what": "Storage, plus access to the most capable Gemini models.",
+       "earn": "Subscription",
+       "mono": "1",
+       "src": [
+        1
+       ]
+      },
+      {
+       "name": "Google Play",
+       "what": "Android app store.",
+       "earn": "Fees on app and in-app sales",
+       "logo": "si:googleplay",
        "src": []
+      },
+      {
+       "name": "Pixel",
+       "what": "Google's own phones and devices.",
+       "earn": "Hardware",
+       "logo": "si:google",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Inside Google Cloud",
+     "feeds": [
+      "Google Cloud"
+     ],
+     "how": "Named products inside the Cloud line. Alphabet does not split their revenue.",
+     "items": [
+      {
+       "name": "Google Cloud Platform",
+       "what": "Computing, storage, data and AI services.",
+       "earn": "Usage-based fees",
+       "logo": "si:googlecloud",
+       "src": [
+        2
+       ]
+      },
+      {
+       "name": "Google Workspace",
+       "what": "Gmail, Docs and Meet for businesses.",
+       "earn": "Per-user subscription",
+       "logo": "si:googleworkspace",
+       "src": [
+        2
+       ]
+      },
+      {
+       "name": "TPU systems",
+       "what": "Google's AI chips, now sold as systems to third parties.",
+       "earn": "Product sales",
+       "mono": "TPU",
+       "src": [
+        2,
+        3
+       ]
+      },
+      {
+       "name": "Gemini Enterprise",
+       "what": "AI agents that work as shared team members.",
+       "earn": "Subscription",
+       "mono": "GE",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Inside Other Bets",
+     "feeds": [
+      "Other Bets"
+     ],
+     "how": "Autonomous transport and internet services, sold in small volumes.",
+     "items": [
+      {
+       "name": "Waymo",
+       "what": "Robotaxi rides in US cities.",
+       "earn": "Ride fares",
+       "mono": "Wm",
+       "src": [
+        0,
+        3
+       ]
       }
      ]
     }
    ]
   },
   "bets": {
-   "sub": "our call, inside Other and AWS",
+   "sub": "our call, inside Cloud and Other Bets",
    "items": [
     {
-     "id": "alexa-plus",
-     "name": "Alexa+",
-     "logo": "si:amazonalexa",
-     "stage": "bundled",
-     "text": "The generative-AI Alexa. Free with Prime, $19.99 a month otherwise.",
-     "why": "Its job is to make the device business pay, which is not yet shown.",
-     "charges": "Bundled in Prime, or $19.99 a month",
-     "storyIds": [],
-     "src": [
-      4
-     ]
+     "id": "gemini-enterprise",
+     "name": "Gemini Enterprise",
+     "mono": "GE",
+     "stage": "early revenue",
+     "text": "AI agents that share work across a team, sold to companies through Google Cloud.",
+     "why": "Revenue is not split out of Cloud, and the shared-seat model is new.",
+     "charges": "Subscription",
+     "storyIds": [
+      "gemini-enterprise-shared-agents"
+     ],
+     "src": []
     },
     {
-     "id": "trainium",
-     "name": "Trainium",
-     "mono": "Tr",
+     "id": "waymo",
+     "name": "Waymo",
+     "mono": "Wm",
      "stage": "early revenue",
-     "text": "Amazon's own AI chips, sold as AWS capacity.",
-     "why": "Revenue is not split out, and the pitch rests on cost per token.",
-     "charges": "Usage-based",
+     "text": "Robotaxi service, reported inside Other Bets.",
+     "why": "Other Bets earned $372M in Q3 and lost $2.0B.",
+     "charges": "Ride fares",
      "storyIds": [],
-     "src": []
+     "src": [
+      2,
+      3
+     ]
     }
    ]
   },
-  "asOf": "From Amazon's FY2025 annual report and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
+  "asOf": "From Alphabet's FY2025 10-K and Q3 2026 results. Shares are approx., rounded, and may not add to 100. Next refresh after Q4 earnings.",
   "sources": [
    {
-    "title": "Amazon 2025 Annual Report (10-K)",
-    "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf"
+    "title": "Alphabet Form 10-K for FY2025 (SEC, filed Feb 5, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
    },
    {
-    "title": "About Amazon, Q3 2026 earnings report (Oct 29, 2026)",
-    "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+    "title": "Alphabet Form 10-Q for Q3 2026 (SEC, Oct 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm"
    },
    {
-    "title": "Amazon investor relations, Q3 2026 results release (Oct 2026)",
-    "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+    "title": "Alphabet Q3 2026 results, 8-K Exhibit 99.1 (SEC, Oct 28, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm"
    },
    {
-    "title": "sec-api.io, Amazon Q3 2026 earnings filing analysis",
-    "url": "https://sec-api.io/insights/amazon-amzn-q3-2026-earnings-sec-filing-analysis"
+    "title": "AlphaSense, Alphabet Q3 2026 earnings highlights (Oct 2026)",
+    "url": "https://www.alpha-sense.com/earnings/goog/"
    },
    {
-    "title": "9to5Toys, Alexa+ for everyone in the US (Feb 4, 2026)",
-    "url": "https://9to5toys.com/2026/02/04/amazon-announces-alexa-access-everyone-us-free/"
+    "title": "Alphabet Q1 2026 results, 8-K Exhibit 99.1 (SEC, Apr 29, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000043/googexhibit991q12026.htm"
    }
   ]
  },
@@ -6597,6 +6721,243 @@ export const BUSINESS: Record<string, BusinessModel> = {
    {
     "title": "Figure, Nscale strategic partnership (Sep 2026)",
     "url": "https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership"
+   }
+  ]
+ },
+ "fis": {
+  "slug": "fis",
+  "name": "FIS",
+  "mono": "FIS",
+  "kind": "public",
+  "checked": "2026-12-15",
+  "sub": "Public. Updated after Q3 2026 results.",
+  "explainer": "FIS sells the software and processing that banks run on: core accounts, card issuing, payments, and trading and risk tools for capital markets firms. Contracts are multi-year and mostly recurring. Banking is about 70% of revenue. For a PM, it shows what a platform vendor does when it swaps a stake for a product line and then misses guidance.",
+  "how": "Banks pay FIS multi-year fees to process their accounts, cards and payments, and capital markets firms pay for software and managed services.",
+  "mix": {
+   "title": "Where the money comes from",
+   "sub": "share of FY2025 revenue, $10.7B",
+   "note": "Banking now includes Issuer Solutions, bought in Jan 2026, so the mix has shifted toward Banking."
+  },
+  "rows": [
+   {
+    "id": "banking",
+    "name": "Banking Solutions",
+    "mono": "Bk",
+    "share": 68,
+    "text": "Core processing, card issuing, payments and digital software for banks and credit unions.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Multi-year processing contracts, volume and license fees"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Revenue up 41% to ~$2.5B, with the Issuer Solutions deal in the base",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "capital-markets",
+    "name": "Capital Market Solutions",
+    "mono": "CM",
+    "share": 30,
+    "text": "Buy-side, sell-side, treasury, risk and lending software for financial firms and corporates.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Licences, recurring fees, managed services"
+     },
+     {
+      "k": "Q3 2026",
+      "v": "Revenue up 3% to $823M",
+      "tone": "up"
+     },
+     {
+      "k": "Stage",
+      "v": "Core"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "corporate-other",
+    "name": "Corporate and Other",
+    "mono": "+",
+    "share": 2,
+    "text": "Corporate overhead and certain non-core businesses being sold.",
+    "details": [
+     {
+      "k": "Charges",
+      "v": "Mixed"
+     },
+     {
+      "k": "Stage",
+      "v": "Sunsetting"
+     }
+    ],
+    "storyIds": [],
+    "src": [
+     0
+    ]
+   }
+  ],
+  "quarter": {
+   "title": "What changed in Q3 2026",
+   "sub": "Quarter to Sep 30, reported Nov 4",
+   "items": [
+    {
+     "kind": "up",
+     "text": "Revenue rose 27% to $3.5B, but only 3.7% on a pro forma basis, because Issuer Solutions joined in January.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "up",
+     "text": "Banking Solutions revenue rose 41% to ~$2.5B, largely from the acquired issuing business.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "down",
+     "text": "FIS cut its 2026 outlook again: pro forma revenue growth is now 3.1-3.6% and Adjusted EPS growth 1.2-2.4%.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "grow",
+     "text": "Capital Market Solutions revenue rose 3% to $823M, with segment EBITDA margin up 180 bps to 54.0%.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "kind": "shut",
+     "text": "FIS closed the sale of a non-core prepaid business while its portfolio review continues.",
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  "map": {
+   "sub": "smaller businesses, by the line they feed",
+   "groups": [
+    {
+     "name": "Inside Banking",
+     "feeds": [
+      "Banking Solutions"
+     ],
+     "how": "Named products inside the Banking line. FIS does not split their revenue.",
+     "items": [
+      {
+       "name": "Total Issuing Solutions",
+       "what": "Card issuer processing, formerly Global Payments' Issuer Solutions (TSYS).",
+       "earn": "Per-account and transaction fees",
+       "mono": "TI",
+       "src": []
+      },
+      {
+       "name": "Core banking",
+       "what": "Account and transaction processing for banks and credit unions.",
+       "earn": "Multi-year processing fees",
+       "mono": "Co",
+       "src": []
+      },
+      {
+       "name": "AML Investigations Agent",
+       "what": "AI agent built with Anthropic; analysts confirm every case closure.",
+       "earn": "Priced to banks, terms not published",
+       "mono": "AI",
+       "src": []
+      }
+     ]
+    },
+    {
+     "name": "Inside Capital Markets",
+     "feeds": [
+      "Capital Market Solutions"
+     ],
+     "how": "Trading, treasury and risk tools, some under review for sale.",
+     "items": [
+      {
+       "name": "Buy- and sell-side software",
+       "what": "Trading, risk and lending platforms.",
+       "earn": "Licences and recurring fees",
+       "mono": "Tr",
+       "src": []
+      }
+     ]
+    }
+   ]
+  },
+  "bets": {
+   "sub": "our call, inside Banking",
+   "items": [
+    {
+     "id": "aml-agent",
+     "name": "AML Investigations Agent",
+     "mono": "AI",
+     "stage": "early revenue",
+     "text": "AI agent for financial-crime cases, sold to any US bank including non-clients. Generally available since late in the year.",
+     "why": "Revenue is not reported, and sales to non-clients are new.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": []
+    },
+    {
+     "id": "stablecoin",
+     "name": "Stablecoin and tokenized deposits",
+     "mono": "St",
+     "stage": "early",
+     "text": "Circle USDC partnership and tokenized deposit tools for banks.",
+     "why": "No revenue is reported; it is a defence against stablecoins.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": []
+    },
+    {
+     "id": "agentic-commerce",
+     "name": "Agentic commerce for issuers",
+     "mono": "Ag",
+     "stage": "early",
+     "text": "Offering for card issuers built with Visa and Mastercard for AI-agent purchases.",
+     "why": "Rollout timing is unverified and revenue is not reported.",
+     "charges": "Not published",
+     "storyIds": [],
+     "src": []
+    }
+   ]
+  },
+  "asOf": "From FIS's FY2025 10-K and Q3 2026 results. Shares are approx., rounded, and may not add to 100. FY2025 excludes Issuer Solutions. Next refresh after Q4 earnings.",
+  "sources": [
+   {
+    "title": "FIS FY2025 annual report (Form 10-K), SEC, Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000013/fis-20251231.htm"
+   },
+   {
+    "title": "FIS Reports Third Quarter 2026 Results, 8-K Ex. 99.1 (Nov 4, 2026)",
+    "url": "https://www.investor.fisglobal.com/news-releases/news-release-details/fis-reports-third-quarter-2026-results"
+   },
+   {
+    "title": "FIS Reports Full Year 2025 Results and Introduces 2026 Outlook, FIS investor relations (Feb 2026)",
+    "url": "https://www.investor.fisglobal.com/news-releases/news-release-details/fis-reports-full-year-2025-results-and-introduces-2026-outlook"
    }
   ]
  },
@@ -19696,6 +20057,14 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
   "title": "Google Gemini",
   "path": "M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"
  },
+ "googlemaps": {
+  "title": "Google Maps",
+  "path": "M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"
+ },
+ "googleplay": {
+  "title": "Google Play",
+  "path": "M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"
+ },
  "huggingface": {
   "title": "Hugging Face",
   "path": "M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"
@@ -19799,5 +20168,13 @@ export const SI_LOGOS: Record<string, { title: string; path: string }> = {
  "whatsapp": {
   "title": "WhatsApp",
   "path": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+ },
+ "youtube": {
+  "title": "YouTube",
+  "path": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+ },
+ "youtubemusic": {
+  "title": "YouTube Music",
+  "path": "M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"
  }
 };

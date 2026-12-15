@@ -8,6 +8,7 @@ import {
   decideForRun, estimateLevels, itemCost, medianRunCost, prefixChars, relatedCandidates, remainingRuns, selectingStep, submitGeneration, STORY_TOOL,
 } from '../../server/pipeline/generate';
 import { buildSystemPrompt } from '../../server/pipeline/prompt';
+import { withKnownCompanies } from '../../server/library/known-companies';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage } from '../../shared/pricing';
 import { SCHEMA_VERSION, storyJsonSchema } from '../../shared/schema';
 import { makeTestDb } from '../helpers/db';
@@ -55,7 +56,7 @@ describe('submitGeneration', () => {
     const [req] = llm.batches[batchId]!;
     expect(req!.params.system).toHaveLength(1);
     expect(req!.params.system[0]!.cache).toBe(true);
-    expect(req!.params.system[0]!.text).toBe(buildSystemPrompt('.', ['exa']).text);
+    expect(req!.params.system[0]!.text).toBe(buildSystemPrompt('.', withKnownCompanies(['exa'])).text);
   });
   it('every item gets maxTokens 20000, including legacy 10/25 triage rows', async () => {
     const a = await add(50);
@@ -86,7 +87,7 @@ describe('submitGeneration', () => {
     const r = await run();
     expect(r.batchId).toBe(batchId);
     const g = (r.counts as { generation: { items: Record<string, { generatorVersion: string; model: string; maxTokens: number }> } }).generation;
-    const { version } = buildSystemPrompt('.', ['exa']);
+    const { version } = buildSystemPrompt('.', withKnownCompanies(['exa']));
     expect(g.items[a]).toEqual({ model: MODEL_SONNET, maxTokens: 20000, generatorVersion: `${MODEL_SONNET}@${version}/guide@v0/schema@${SCHEMA_VERSION}` });
   });
   it('is a no-op when the run already has a batch', async () => {
@@ -132,7 +133,7 @@ describe('submit failures', () => {
     const b = await add(25);
     await db.update(items).set({ selectedRunId: runId, selectedRank: 0 }).where(eq(items.id, a));
     await db.update(items).set({ selectedRunId: runId, selectedRank: 1 }).where(eq(items.id, b));
-    const one = itemCost(MODEL_SONNET, { length: 25, userChars: 2_000 }, prefixChars(buildSystemPrompt('.', ['exa']).text));
+    const one = itemCost(MODEL_SONNET, { length: 25, userChars: 2_000 }, prefixChars(buildSystemPrompt('.', withKnownCompanies(['exa'])).text));
     const batchId = (await submitGeneration(ctx, [a, b], dec(), one * 1.5))!;
     expect(llm.batches[batchId]!.map((r) => r.customId)).toEqual([a]);
     expect(await state(b)).toMatchObject({ status: 'triaged', selectedRunId: null });

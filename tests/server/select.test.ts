@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import { items, runs, sources, stories, submissions } from '../../server/db/schema';
 import type { Db } from '../../server/db/client';
 import { makeRunCtx, type RunCtx } from '../../server/run';
-import { selectItems } from '../../server/pipeline/select';
+import { MAX_ITEM_AGE_DAYS, selectItems, tooOld } from '../../server/pipeline/select';
 import type { BudgetDecision } from '../../server/budget';
 import { makeTestDb } from '../helpers/db';
 import { fakeLlm } from '../helpers/fake-llm';
@@ -33,11 +33,12 @@ function scoresFor(total: number) {
   for (const key of k) { o[key] = Math.min(3, left); left -= o[key]!; }
   return o;
 }
-async function add(total: number, o: { subjects?: string[]; competencies?: string[]; status?: string; sub?: boolean } = {}) {
+async function add(total: number, o: { subjects?: string[]; competencies?: string[]; status?: string; sub?: boolean; daysOld?: number } = {}) {
   n++;
   const [r] = await db.insert(items).values({
     sourceId, kind: 'article', url: `https://x.test/${n}`, normalizedUrl: `https://x.test/${n}`, title: `P${n}`,
     status: o.status ?? 'triaged',
+    ...(o.daysOld !== undefined ? { publishedAt: new Date(NOW.getTime() - o.daysOld * DAY) } : {}),
     triage: { scores: scoresFor(total), decision: 'd', subjects: o.subjects ?? [`s${n}`], mentions: [], competencies: o.competencies ?? ['strategy'], length: 25, reason: 'r' },
   }).returning();
   if (o.sub) await db.insert(submissions).values({ kind: 'article', status: 'ingested', itemId: r!.id });
@@ -47,6 +48,25 @@ async function publish(competencies: string[], daysAgo: number) {
   await db.insert(stories).values({ json: {} as never, competencies, status: 'published', publishedAt: new Date(NOW.getTime() - daysAgo * DAY) });
 }
 const status = async (id: string) => (await db.select().from(items).where(eq(items.id, id)))[0]!.status;
+
+describe('freshness guard', () => {
+  it('tooOld: past the limit is old; undated is never old', () => {
+    expect(tooOld(new Date(NOW.getTime() - (MAX_ITEM_AGE_DAYS + 1) * DAY), NOW)).toBe(true);
+    expect(tooOld(new Date(NOW.getTime() - (MAX_ITEM_AGE_DAYS - 1) * DAY), NOW)).toBe(false);
+    expect(tooOld(null, NOW)).toBe(false);
+  });
+  it('a twice-daily run leaves out feed items older than the limit, whatever they score', async () => {
+    const old = await add(18, { daysOld: MAX_ITEM_AGE_DAYS + 30 });
+    const fresh = await add(10, { daysOld: 2 });
+    const undated = await add(9);
+    expect(await selectItems(ctx, dec(3))).toEqual([fresh, undated]);
+    expect(await status(old)).toBe('triaged');
+  });
+  it('an old submission is still taken (every link the owner adds is ingested)', async () => {
+    const s = await add(5, { sub: true, daysOld: 400 });
+    expect(await selectItems(ctx, dec(3))).toEqual([s]);
+  });
+});
 
 describe('selectItems', () => {
   it('accepts the triage jsonb as triage stores it (with total)', async () => {

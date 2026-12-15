@@ -4,11 +4,11 @@ name: Amazon
 status: public
 ticker: NASDAQ: AMZN
 domain: amazon.com
-logo: simple-icons:amazon
+logo: press-kit:aboutamazon.com  # smile mark only, see research/logos-and-icons.md §5
 sectors: [e-commerce, marketplace, cloud, subscription, advertising, consumer-ai, devices]
 ---
 # Amazon
-**Mission:** "We seek to be Earth's most customer-centric company." ([source: Amazon 10-K FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm))
+**Mission:** "Amazon's mission is to be Earth's most customer-centric company." ([source: About Amazon, About us](https://www.aboutamazon.com/about-us), checked 2026-12-15; the [10-K FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm) words it "We seek to be Earth's most customer-centric company.")
 
 ## Why it matters to a PM
 - **Prime as the bundle that funds everything.** Shipping, video, music and now Alexa+ are included in Prime ($14.99/mo). Non-Prime users can pay $19.99/mo for Alexa+ alone ([About Amazon](https://www.aboutamazon.com/news/devices/alexa-plus-available-free-prime-members-us)). Pricing case: what do you put in the bundle, and what do you sell à la carte?

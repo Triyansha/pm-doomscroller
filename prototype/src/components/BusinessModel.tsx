@@ -1,6 +1,8 @@
 import { useId, type ReactNode } from 'react';
 import { byPrice, splitRows, togetherShare, type BusinessBet, type BusinessDiagram, type BusinessMapGroup, type BusinessModel as Model, type BusinessRow, type BusinessStat, type Tag } from '../../../shared/business';
+import { ArrowSquareOut } from '@phosphor-icons/react';
 import { SI_LOGOS } from '../data/business.generated';
+import { companyBySlug } from '../data/companies';
 import { Logo } from './Logo';
 
 // The business-model section at the top of a company page, as approved in round 3 of the mockups
@@ -512,6 +514,7 @@ export function BusinessModel({ model: m, links }: { model: Model; links: StoryL
   const groups = [...m.map.groups.filter((g) => !g.shut), ...m.map.groups.filter((g) => g.shut)];
   const q = m.quarter.items;
   const lead = QUARTER_LABEL[q[0]!.kind]!;
+  const { mission = '', missionUrl = '' } = companyBySlug(m.slug) ?? {};
   const checked = new Date(m.checked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   return (
     <div className="bm">
@@ -519,7 +522,18 @@ export function BusinessModel({ model: m, links }: { model: Model; links: StoryL
         <Tile logo={m.logo} mono={m.mono} name={m.name} size={44} company={m.logo ? undefined : m.slug} />
         <div>
           <h1>{m.name}</h1>
-          <p>{m.sub}</p>
+          {/* the tagline is the company's own mission statement (owner, 2026-12-15), with its source */}
+          {mission ? (
+            <p className="bm-mission">
+              {mission}
+              {missionUrl && (
+                <a href={missionUrl} target="_blank" rel="noreferrer" aria-label="Mission source">
+                  <ArrowSquareOut size={12} />
+                </a>
+              )}
+            </p>
+          ) : null}
+          <p className="bm-sub">{m.sub}</p>
         </div>
         {priv && <span className="bm-pill">Private, no audited numbers</span>}
       </div>

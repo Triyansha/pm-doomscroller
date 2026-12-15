@@ -53,6 +53,7 @@ import { markBackfillItems, type ItemWindow } from '../server/pipeline/window.js
 import { parseCompanyFile, parseFrontmatter, parsePublicationFile } from '../server/library/parse.js';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage } from '../shared/pricing.js';
 import { normalizeUrl } from '../shared/url.js';
+import { withKnownCompanies } from '../server/library/known-companies.js';
 
 export const RUN_PREFIX = 'backfill-';
 export const MONTHLY_CAP_USD = 100;
@@ -146,7 +147,7 @@ export function planChunks(plan: PlanItem[], r: Range, cap: number, perRunCap: n
 /** Per-item and per-story worst-case USD (the guard's basis) and the TD §10 expected figures. */
 export async function unitCosts(db: Db): Promise<{ worst: Units; expected: Units; triagePrefixChars: number; storyPrefixChars: number; companySlugs: number }> {
   const rows = await db.select({ s: sources.companySlug }).from(sources);
-  const slugs = [...new Set(rows.map((r) => r.s).filter((s): s is string => !!s))].sort();
+  const slugs = withKnownCompanies(rows.map((r) => r.s).filter((s): s is string => !!s));
   const triagePrefixChars = systemText(slugs).length + JSON.stringify(triageInputSchema()).length;
   const storyPrefixChars = prefixChars(buildSystemPrompt('.', slugs).text);
   const worst: Units = {

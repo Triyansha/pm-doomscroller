@@ -2,16 +2,18 @@ import type { Icon } from '@phosphor-icons/react';
 import {
   ShoppingCart, Megaphone, Scales, ShieldCheck, TrendUp, TrendDown, UsersThree, Robot, CurrencyDollar, LockSimple,
   Lightning, Target, Compass, Eye, Handshake, Clock, MapTrifold, Database, Gauge, Warning, Gift, Storefront, Car,
-  FilmSlate, MagnifyingGlass, Brain, Plug, Stack, Crown, Ticket, Flask, ChatCircleText, Tag, Barricade, Door, PuzzlePiece,
+  FilmSlate, MagnifyingGlass, Brain, Plug, Cards, Crown, Ticket, Flask, ChatCircleText, Tag, Barricade, Door, PuzzlePiece,
   Rocket, Anchor, Funnel, Sliders, Question, Trophy, Globe, Buildings, Code, Heart, XCircle,
 } from '@phosphor-icons/react';
 import type { CueIcon, TextSlide } from '../types';
 
+// No cue glyph may look like a company mark: Phosphor's Stack (three stacked rhombi) read as the Databricks
+// logo on stories that never mention Databricks (owner, 2026-12-15), so 'stack' draws stacked cards.
 export const CUE_ICONS: Record<CueIcon, Icon> = {
   cart: ShoppingCart, megaphone: Megaphone, scales: Scales, shield: ShieldCheck, 'trend-up': TrendUp, 'trend-down': TrendDown,
   users: UsersThree, robot: Robot, money: CurrencyDollar, lock: LockSimple, lightning: Lightning, target: Target, compass: Compass,
   eye: Eye, handshake: Handshake, clock: Clock, map: MapTrifold, database: Database, gauge: Gauge, warning: Warning, gift: Gift,
-  storefront: Storefront, car: Car, film: FilmSlate, search: MagnifyingGlass, brain: Brain, plug: Plug, stack: Stack, crown: Crown,
+  storefront: Storefront, car: Car, film: FilmSlate, search: MagnifyingGlass, brain: Brain, plug: Plug, stack: Cards, crown: Crown,
   ticket: Ticket, flask: Flask, chat: ChatCircleText, tag: Tag, fence: Barricade, door: Door, puzzle: PuzzlePiece, rocket: Rocket,
   anchor: Anchor, funnel: Funnel, sliders: Sliders, question: Question, trophy: Trophy, globe: Globe, buildings: Buildings,
   code: Code, heart: Heart, 'x-circle': XCircle,

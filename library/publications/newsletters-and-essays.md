@@ -598,3 +598,5 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 | [cnbc.com](https://cnbc.com) | Not found | none | reader | unknown | 2026-12-11 |
 | [techcrunch.com](https://techcrunch.com) | Not found | none | reader | unknown | 2026-12-11 |
 | [paymentsdive.com](https://paymentsdive.com) | Not found | none | external | unknown | 2026-12-14 |
+| [claude.com](https://claude.com) | Not found | none | reader | unknown | 2026-12-15 |
+| [blog.google](https://blog.google) | Not found | none | iframe | unknown | 2026-12-15 |

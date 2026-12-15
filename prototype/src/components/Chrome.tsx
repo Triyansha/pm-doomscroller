@@ -3,7 +3,7 @@
 // that opens Profile and a menu button; the menu (a panel on a phone, a dropdown on a computer); the lane and
 // filter tags; and the full chrome pages (Companies, Profile) that share the strip with a Back button.
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowLeft, ArrowUp, CaretRight, Coins, Flame, Lightning, List, MagnifyingGlass, Plus, SquaresFour, UsersThree, X, ArrowsDownUp } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowUp, CaretRight, Coins, Flame, Funnel, Lightning, List, MagnifyingGlass, Plus, SquaresFour, UsersThree, X, ArrowsDownUp } from '@phosphor-icons/react';
 import { useDialog } from '../dialog';
 import { COMPANIES } from '../data/companies';
 import { Logo } from './Logo';
@@ -170,7 +170,7 @@ const KEYS: [string[], string][] = [
   [['←', '→'], 'Slides in a story'],
   [['M'], 'Mind map'],
   [['O'], 'Open the reader'],
-  [['B'], 'Bookmark'],
+  [['B'], 'Save this slide'],
   [['?'], 'All shortcuts'],
   [['Esc'], 'Close this menu'],
 ];
@@ -304,7 +304,7 @@ export function Page({ title, onClose, children, className = '' }: { title: stri
   );
 }
 
-/** Companies, a full page from the menu: search, then a tile per company. Tap filters the feed; hold (or i) opens its page. */
+/** Companies, a full page from the menu: search, then a tile per company. A tap opens its page; the funnel filters the feed. */
 export function CompaniesPage({ filter, setFilter, onOpen, onClose }: { filter: string | null; setFilter: (s: string | null) => void; onOpen: (s: string) => void; onClose: () => void }) {
   const [q, setQ] = useState('');
   const all = useMemo(() => COMPANIES.filter((c) => !c.links.some((l) => l.label === '_publisher')), []);
@@ -316,7 +316,7 @@ export function CompaniesPage({ filter, setFilter, onOpen, onClose }: { filter: 
         <span className="sr-only">Search companies</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${all.length} companies`} autoComplete="off" />
       </label>
-      <p className="gpage-lede">Tap a mark to filter the feed. Hold it, or tap i, for its page.</p>
+      <p className="gpage-lede">Tap a company for its page. The funnel shows only its stories in the feed.</p>
       <ul className="co-grid">
         {!q.trim() && (
           <li>
@@ -328,18 +328,13 @@ export function CompaniesPage({ filter, setFilter, onOpen, onClose }: { filter: 
         )}
         {shown.map((c) => (
           <li key={c.slug}>
-            <button
-              className={`co-tile${filter === c.slug ? ' on' : ''}`}
-              onClick={() => (setFilter(c.slug), onClose())}
-              onContextMenu={(e) => (e.preventDefault(), onOpen(c.slug))}
-              aria-pressed={filter === c.slug}
-              aria-label={`Filter feed to ${c.name}`}
-            >
+            {/* the whole tile opens the company (owner, 2026-12-15); the small button narrows the feed */}
+            <button className={`co-tile${filter === c.slug ? ' on' : ''}`} onClick={() => onOpen(c.slug)} aria-label={`About ${c.name}: its posts and coverage`}>
               <span className="co-mark" aria-hidden="true"><Logo slug={c.slug} size={20} /></span>
               <span>{c.name}</span>
             </button>
-            <button className="co-info" onClick={() => onOpen(c.slug)} aria-label={`About ${c.name}: its posts and coverage`}>
-              i
+            <button className="co-info co-filter" onClick={() => (setFilter(c.slug), onClose())} aria-pressed={filter === c.slug} aria-label={`Filter feed to ${c.name}`}>
+              <Funnel size={13} weight={filter === c.slug ? 'fill' : 'bold'} aria-hidden="true" />
             </button>
           </li>
         ))}

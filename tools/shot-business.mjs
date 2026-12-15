@@ -23,7 +23,7 @@ for (const slug of slugs) {
   p.on('pageerror', (e) => errs.push(String(e)));
   await p.goto(url, { waitUntil: 'networkidle' });
   await p.click('button[aria-label="Companies and filters"]');
-  const name = await p.evaluate((s) => [...document.querySelectorAll('.co-info')].find((b) => b.getAttribute('aria-label').toLowerCase().startsWith(`about ${s}`))?.getAttribute('aria-label'), slug);
+  const name = await p.evaluate((s) => [...document.querySelectorAll('.co-tile')].find((b) => b.getAttribute('aria-label').toLowerCase().startsWith(`about ${s}`))?.getAttribute('aria-label'), slug);
   await p.click(`button[aria-label="${name}"]`);
   await p.waitForSelector('.cpage .bm');
   await p.waitForTimeout(500);

@@ -56,7 +56,8 @@ const inner = (el: HTMLElement, i: number) => el.querySelectorAll('.slide')[i]!.
 const lastScroll = () => (scrollTo.mock.calls.at(-1)?.[0] as { left: number } | undefined)?.left;
 
 describe('edge taps', () => {
-  it('advances on a text slide but not on a callit', async () => {
+  // owner, 2026-12-15: "tap on right moves to the next slide, tap on left to the previous", on every slide
+  it('the left 30% goes back and the rest goes forward, on every kind of slide', async () => {
     const { el } = await renderStory(2);
     fireEvent.click(inner(el, 2), { clientX: 395, clientY: 300 });
     expect(lastScroll()).toBe(3 * W);
@@ -65,11 +66,14 @@ describe('edge taps', () => {
     expect(lastScroll()).toBe(1 * W);
     scrollTo.mockReset();
     fireEvent.click(inner(el, 2), { clientX: 200, clientY: 300 });
-    expect(scrollTo).not.toHaveBeenCalled();
+    expect(lastScroll()).toBe(3 * W);
 
     document.body.innerHTML = '';
-    const r = await renderStory(3);
+    const r = await renderStory(3); // a callit: the slide moves, an option does not
     fireEvent.click(inner(r.el, 3), { clientX: 395, clientY: 300 });
+    expect(lastScroll()).toBe(4 * W);
+    scrollTo.mockReset();
+    fireEvent.click(inner(r.el, 3).querySelector('.opt')!, { clientX: 395, clientY: 300 });
     expect(scrollTo).not.toHaveBeenCalled();
   });
 

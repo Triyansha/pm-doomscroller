@@ -10,7 +10,7 @@ import { StaleBanner } from './components/StaleBanner';
 import { CompanyPage } from './components/CompanyPage';
 import { sectionInView } from './components/BusinessModel';
 import { fetchNewStories, laneOf, type Lane } from './api';
-import { insertAfterCurrent } from '../../shared/rank';
+import { matchesFilter, newestFirstMerged, planOpen, toggleKeyFor } from './feed-nav';
 import { companyBySlug } from './data/companies';
 import { levelOf, useStore } from './store';
 import { opensAtTop, shouldApplyRemotePosition } from './resume';
@@ -18,8 +18,8 @@ import { scrollBehavior } from './motion';
 import type { Story } from './types';
 
 type Overlay =
-  | { k: 'feedback'; from?: string; section?: string } // from: the company page it was opened on, which stays open under it; section: the part of it in view
-  | { k: 'company'; slug: string }
+  | { k: 'feedback'; from?: string; via?: 'companies'; section?: string } // from: the company page it was opened on, which stays open under it (via: how that page was reached); section: the part of it in view
+  | { k: 'company'; slug: string; from?: 'companies' } // from: opened from the Companies page, so Back goes there
   | { k: 'reader'; story: Story }
   | { k: 'submit' }
   | { k: 'cost' }
@@ -67,19 +67,14 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const [welcome, setWelcome] = useState(showWelcome && !audit);
   const store = useStore();
   const { s, toasts, toggleBookmark } = store;
-  // F6: ordered once, when the app opens. Stories that arrive later never reshuffle it.
-  // Newest arrival first: /api/feed already sends stories by publish time, so a story about an older
-  // article still lands at the top on the run that brings it in (owner, 2026-12-12). The bundled
-  // offline stories have no publish time and are sorted by article date in main.tsx.
-  const [ordered, setOrdered] = useState(stories);
-  const sRef = useRef(s);
-  sRef.current = s;
-  const activeRef = useRef<string | null>(null);
-  // Stories that arrive in /api/feed after the app opened; the ones already in `stories` are not
-  // repeated. Written from your PDFs (private): newest first at the top of the feed, with a toast,
-  // because you just sent the file. Daily stories: ranked and inserted right after the story on
-  // screen, never above it (insertAfterCurrent).
-  const [userStories, setUserStories] = useState<Story[]>([]);
+  const bookmarks = s.bookmarks;
+  // The feed is newest first, always (owner, 2026-12-15): by publish time when the server sends one, else by
+  // the article's date (feed-nav.ts newestFirstMerged). Stories that arrive later (daily runs, your PDFs) are
+  // merged in and the whole list re-sorted, so nothing lands out of order; the story on screen stays on
+  // screen when one lands above it (the anchor below).
+  const [ordered, setOrdered] = useState(() => newestFirstMerged(stories));
+  // the same list, current at once (openStory right after a merge, before the re-render)
+  const orderedRef = useRef(ordered);
   const seenUser = useRef<Set<string>>(new Set(stories.map((x) => x.id)));
   // An hour of slack for a phone clock that runs ahead of the server's.
   const since = useRef(new Date(Date.now() - 60 * 60_000));
@@ -87,11 +82,9 @@ export default function App({ stories, offline = false, audit = false, stale, ro
     const got = (await fetchNewStories(since.current)).filter((x) => !seenUser.current.has(x.id));
     if (!got.length) return;
     got.forEach((x) => seenUser.current.add(x.id));
-    const pdf = got.filter((x) => x.private === true);
-    const daily = got.filter((x) => x.private !== true);
-    pdf.forEach((x) => store.notify(`New story from your PDF: ${x.slides[0].h}`));
-    if (pdf.length) setUserStories((prev) => [...pdf, ...prev]);
-    if (daily.length) setOrdered((prev) => insertAfterCurrent(prev, activeRef.current, daily, sRef.current, new Date()));
+    got.filter((x) => x.private === true).forEach((x) => store.notify(`New story from your PDF: ${x.slides[0].h}`));
+    orderedRef.current = newestFirstMerged(orderedRef.current, got);
+    setOrdered(orderedRef.current);
   }, [store]);
   useEffect(() => {
     if (audit) return;
@@ -106,17 +99,29 @@ export default function App({ stories, offline = false, audit = false, stale, ro
       document.removeEventListener('visibilitychange', onShow);
     };
   }, [loadUser, audit]);
-  const allStories = useMemo(() => [...userStories, ...ordered], [userStories, ordered]);
-  const [filter, setFilter] = useState<string | null>(null);
+  const allStories = ordered;
+  const [filter, setFilterState] = useState<string | null>(null);
   // Companies | Blogs filter on top of the feed (owner, 2026-12-12), remembered on this device. It is set
   // from the menu and shown as a tag under the strip (glass D1); the audit mode shows its one story unfiltered.
   const [laneState, setLaneState] = useState<Lane | null>(readLane);
   const lane = audit ? null : laneState;
+  // Where the feed goes after the next render: the top, or a story (and slide). The feed's length changes
+  // with the lane and the filter, so moving has to wait until the new list is drawn (the layout effect below).
+  const pendingNav = useRef<{ to: 'top' } | { to: 'story'; id: string; slide?: number } | null>(null);
+  const [navTick, setNavTick] = useState(0);
+  const navigate = useCallback((n: NonNullable<typeof pendingNav.current>) => {
+    pendingNav.current = n;
+    setNavTick((t) => t + 1);
+  }, []);
   const setLane = useCallback((l: Lane | null) => {
     setLaneState(l);
     writeLane(l);
-    feed.current?.scrollTo({ top: 0, behavior: scrollBehavior(false) });
-  }, []);
+    navigate({ to: 'top' });
+  }, [navigate]);
+  // Back from a filtered feed or a story opened from a company (owner, 2026-12-15): where to return to.
+  // beforeFilter: the story you were reading before the filter, which the feed goes back to when it clears.
+  const [back, setBack] = useState<{ label: string; to: Overlay; clearFilter?: boolean } | null>(null);
+  const beforeFilter = useRef<string | null>(null);
   // the glass menu (top right of the strip); it opens over the feed and over the chrome pages
   const [menuOpen, setMenuOpen] = useState(false);
   const wide = useWide();
@@ -124,16 +129,28 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   // Something new on top that you haven't seen: open there instead of where you left off (owner, 2026-12-12).
   const startTop = useRef(!audit && opensAtTop(ordered[0]?.id, s.seenStories));
   const [active, setActive] = useState<string>(() => !startTop.current && s.position?.story && stories.some((x) => x.id === s.position!.story) ? s.position.story : ordered[0].id);
+  const activeRef = useRef<string | null>(active);
   activeRef.current = active;
   const feed = useRef<HTMLDivElement>(null);
   const navs = useRef<Record<string, StoryNav | null>>({});
   const resumed = useRef(false);
 
-  const visible = useMemo(() => {
-    let all = [...userStories, ...ordered];
-    if (lane) all = all.filter((x) => storyLane(x) === lane);
-    return filter ? all.filter((x) => x.subjects.includes(filter) || x.mentions?.includes(filter) || x.source.publisherSlug === filter) : all;
-  }, [ordered, filter, userStories, lane]);
+  const visible = useMemo(() => ordered.filter((x) => (!lane || storyLane(x) === lane) && matchesFilter(x, filter)), [ordered, filter, lane]);
+
+  /** Filter the feed to a company (from the Companies page or a company page), starting at its newest story. */
+  const setFilter = useCallback((slug: string | null) => {
+    if (slug) {
+      if (!filter) beforeFilter.current = activeRef.current;
+      setFilterState(slug);
+      navigate({ to: 'top' });
+    } else {
+      setFilterState(null);
+      const was = beforeFilter.current;
+      beforeFilter.current = null;
+      setBack((b) => (b?.clearFilter ? null : b));
+      navigate(was ? { to: 'story', id: was } : { to: 'top' });
+    }
+  }, [filter, navigate]);
 
   // A slide jump into a story that is not drawn yet waits here until that story mounts (FEED_WINDOW).
   const pendingJump = useRef<{ id: string; slide: number } | null>(null);
@@ -193,17 +210,65 @@ export default function App({ stories, offline = false, audit = false, stale, ro
     requestAnimationFrame(() => jumpToSlide(remote.story, remote.slide, false));
   }, [firstServerState, hasUserMoved, visible, scrollToStory, jumpToSlide]);
 
+  /**
+   * Open story `id` (at `slide`) in the feed. False when it is not loaded, so the caller can open its source.
+   * A lane or filter that hides it is cleared first. The feed then jumps there in one step once the new list
+   * is drawn: the old version scrolled smoothly 60 ms later, before the list had settled, and a story the
+   * lane hid never opened at all, so the story already on screen stayed (owner, 2026-12-15: "I click on
+   * some article and some other article opens").
+   */
   const openStory = useCallback(
-    (id: string, slide?: number) => {
+    (id: string, slide?: number): boolean => {
+      const plan = planOpen(id, orderedRef.current, { lane, filter }, storyLane);
+      if (!plan) return false;
       setOverlay(null);
-      if (filter && !visible.some((x) => x.id === id)) setFilter(null);
-      setTimeout(() => {
-        scrollToStory(id);
-        if (slide !== undefined) setTimeout(() => jumpToSlide(id, slide), 350);
-      }, 60);
+      if (plan.clearLane) {
+        setLaneState(null);
+        writeLane(null);
+      }
+      if (plan.clearFilter) {
+        setFilterState(null);
+        beforeFilter.current = null;
+        setBack((b) => (b?.clearFilter ? null : b));
+      }
+      navigate({ to: 'story', id, slide });
+      return true;
     },
-    [filter, visible, scrollToStory, jumpToSlide],
+    [lane, filter, navigate],
   );
+
+  // Carry out a pending move once the list it needs is drawn; otherwise keep the story on screen where it is
+  // when stories land above it (a merge of new stories) or the list changes around it.
+  const anchor = useRef<{ id: string; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const root = feed.current;
+    if (!root) return;
+    const at = (id: string) => root.querySelector<HTMLElement>(`.feed-item[data-id="${id.replace(/["\\]/g, "\\$&")}"]`);
+    const nav = pendingNav.current;
+    if (nav) {
+      pendingNav.current = null;
+      const id = nav.to === 'top' ? visible[0]?.id : visible.some((x) => x.id === nav.id) ? nav.id : visible[0]?.id;
+      if (id) {
+        const el = at(id);
+        root.scrollTo({ top: nav.to === 'top' ? 0 : el?.offsetTop ?? 0, behavior: 'instant' as ScrollBehavior });
+        if (id !== active) setActive(id);
+        if (nav.to === 'story' && nav.slide !== undefined && id === nav.id) jumpToSlide(id, nav.slide, false);
+        anchor.current = el ? { id, top: el.offsetTop } : null;
+        return;
+      }
+    }
+    const a = anchor.current;
+    if (a && a.id === active) {
+      const el = at(a.id);
+      if (el && el.offsetTop !== a.top) root.scrollTo({ top: root.scrollTop + el.offsetTop - a.top, behavior: 'instant' as ScrollBehavior });
+    } else if (!visible.some((x) => x.id === active) && visible[0]) {
+      // the story on screen left the list: start at the top rather than wherever the old scroll lands
+      root.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      setActive(visible[0].id);
+    }
+    const el = at(active);
+    anchor.current = el ? { id: active, top: el.offsetTop } : null;
+  }, [visible, active, navTick, jumpToSlide]);
 
   // keyboard: up/down (or j/k) between stories, left/right (or h/l) within a story
   useEffect(() => {
@@ -228,7 +293,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         const st = visible[i];
         if (!st) return;
         e.preventDefault();
-        if (k === 'b') toggleBookmark(st.id);
+        if (k === 'b') toggleBookmark(toggleKeyFor(bookmarks, st, navs.current[st.id]?.index() ?? 0)); // the slide on screen
         else if (k === 'o') setOverlay({ k: 'reader', story: st });
         else {
           const at = st.slides.findIndex((x) => x.kind === 'mindmap');
@@ -241,7 +306,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [overlay, menuOpen, visible, active, scrollToStory, toggleBookmark]);
+  }, [overlay, menuOpen, visible, active, scrollToStory, toggleBookmark, bookmarks]);
 
   const storyOf = useCallback((id: string) => allStories.find((x) => x.id === id) ?? null, [allStories]);
 
@@ -253,7 +318,9 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const slideIndex = activeStory ? s.slidePos[activeStory.id] || 0 : undefined;
   // On a company page (owner, 2026-12-12) the note is about that page, not the story behind it.
   const fromCompany = overlay?.k === 'feedback' ? overlay.from : undefined;
-  const companySlug = overlay?.k === 'company' ? overlay.slug : fromCompany;
+  // the company page on screen, or under the feedback sheet opened from it
+  const companyOverlay: Extract<Overlay, { k: 'company' }> | null =
+    overlay?.k === 'company' ? overlay : overlay?.k === 'feedback' && overlay.from ? { k: 'company', slug: overlay.from, ...(overlay.via ? { from: overlay.via } : {}) } : null;
   const section = overlay?.k === 'feedback' ? overlay.section : undefined;
   const feedbackContext = fromCompany ? { screen: `company:${fromCompany}`, ...(section ? { section } : {}) } : {
     screen: filter ? `feed:${filter}` : 'feed',
@@ -274,8 +341,19 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const goHome = useCallback(() => {
     setMenuOpen(false);
     setOverlay(null);
+    setBack(null);
     feed.current?.scrollTo({ top: 0, behavior: scrollBehavior(true) });
   }, []);
+  // Back in the strip over the feed: to the company page or the Companies page the feed was left from.
+  const goBack = useCallback(() => {
+    if (!back) return;
+    setBack(null);
+    if (back.clearFilter) setFilter(null);
+    setOverlay(back.to);
+  }, [back, setFilter]);
+  const companyName = (slug: string) => companyBySlug(slug)?.name ?? slug;
+  /** A company page's Back: to the Companies page when it was opened from there, else to the feed. */
+  const closeCompany = useCallback(() => setOverlay((o) => (o?.k === 'company' && o.from === 'companies' ? { k: 'companies' } : null)), []);
   const openFromMenu = useCallback((o: Overlay) => {
     setMenuOpen(false);
     setOverlay(o);
@@ -325,7 +403,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
     <ChromeProvider value={chrome}>
     <div className="app" ref={app}>
       <a href="#feed" className="skip">Skip to feed</a>
-      <Strip tint={tint} tags={wide ? tags(true) : undefined} />
+      <Strip tint={tint} tags={wide ? tags(true) : undefined} back={back && !audit ? { label: back.label, onClick: goBack } : undefined} />
       <div className="under-strip" ref={under}>
         {!wide && tags(false)}
         {stale && !audit && <StaleBanner message={stale} className={`glass ${tintClass(tint)}`} style={tintStyle(tint)} />}
@@ -360,7 +438,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
       {/* sits under every sheet (z-index), so the story's own self-check sheet covers it too; bottom left, in the footer row */}
       <FeedbackButton hidden={!!overlay || welcome || menuOpen} className={`fb-fab glass ${tintClass(tint)}`} style={tintStyle(tint)} onOpen={() => setOverlay({ k: 'feedback' })} />
       {/* company pages get their own duckling, above the page (owner, 2026-12-12) */}
-      {overlay?.k === 'company' && !menuOpen && <FeedbackButton hidden={false} className={`fb-fab on-page glass ${tintClass(CHROME_TINT)}`} style={tintStyle(CHROME_TINT)} onOpen={() => setOverlay({ k: 'feedback', from: overlay.slug, section: sectionInView(document.querySelector<HTMLElement>('.cpage-scroll')) })} />}
+      {overlay?.k === 'company' && !menuOpen && <FeedbackButton hidden={false} className={`fb-fab on-page glass ${tintClass(CHROME_TINT)}`} style={tintStyle(CHROME_TINT)} onOpen={() => setOverlay({ k: 'feedback', from: overlay.slug, via: overlay.from, section: sectionInView(document.querySelector<HTMLElement>('.cpage-scroll')) })} />}
 
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => (
@@ -370,7 +448,24 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         ))}
       </div>
 
-      {companySlug && <CompanyPage slug={companySlug} stories={allStories} onClose={close} onOpenStory={(id) => openStory(id)} />}
+      {companyOverlay && (
+        <CompanyPage
+          slug={companyOverlay.slug}
+          stories={allStories}
+          backLabel={companyOverlay.from === 'companies' ? 'Back to Companies' : 'Back to the feed'}
+          onClose={closeCompany}
+          onOpenStory={(id) => {
+            const ok = openStory(id);
+            if (ok) setBack({ label: `Back to ${companyName(companyOverlay.slug)}`, to: companyOverlay });
+            return ok;
+          }}
+          onFilter={() => {
+            setFilter(companyOverlay.slug);
+            setOverlay(null);
+            setBack({ label: `Back to ${companyName(companyOverlay.slug)}`, to: companyOverlay, clearFilter: true });
+          }}
+        />
+      )}
       {overlay?.k === 'reader' && <ReaderSheet story={overlay.story} onClose={close} />}
       {overlay?.k === 'keys' && <ShortcutSheet onClose={close} />}
       {welcome && (
@@ -385,10 +480,18 @@ export default function App({ stories, offline = false, audit = false, stale, ro
       {overlay?.k === 'submit' && owner && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
       {overlay?.k === 'cost' && owner && <CostSheet onClose={close} />}
       {overlay?.k === 'testers' && owner && <TestersSheet onClose={close} />}
-      {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={fromCompany ? () => setOverlay({ k: 'company', slug: fromCompany }) : close} />}
+      {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={companyOverlay ? () => setOverlay(companyOverlay) : close} />}
       {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} onOpenCost={owner ? () => setOverlay({ k: 'cost' }) : undefined} onOpenTesters={owner ? () => setOverlay({ k: 'testers' }) : undefined} />}
       {overlay?.k === 'companies' && (
-        <CompaniesPage filter={filter} setFilter={setFilter} onOpen={(slug) => setOverlay({ k: 'company', slug })} onClose={close} />
+        <CompaniesPage
+          filter={filter}
+          setFilter={(slug) => {
+            setFilter(slug);
+            if (slug) setBack({ label: 'Back to Companies', to: { k: 'companies' }, clearFilter: true });
+          }}
+          onOpen={(slug) => setOverlay({ k: 'company', slug, from: 'companies' })}
+          onClose={close}
+        />
       )}
       {menuOpen && (
         <Menu

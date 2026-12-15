@@ -145,7 +145,7 @@ describe('the lane tag', () => {
 });
 
 describe('the Companies page', () => {
-  it('opens from the menu with search and tiles; a tile filters the feed and shows a tag; i opens the company page', async () => {
+  it('opens from the menu with search and tiles; the funnel filters the feed and shows a tag; the tile opens the company page', async () => {
     const el = await renderApp();
     await click(el.querySelector('.strip-menu'));
     await click(row('Companies'));
@@ -163,11 +163,11 @@ describe('the Companies page', () => {
     expect([...el.querySelectorAll('.feed-item[data-id]')].map((x) => (x as HTMLElement).dataset.id)).toEqual(['co-story']);
     await click(el.querySelector('button[aria-label="Clear the Figma filter"]'));
     expect([...el.querySelectorAll('.feed-item[data-id]')]).toHaveLength(2);
-    // the company page from its info button
+    // the company page from its tile, with Back to the Companies page it came from
     await click(el.querySelector('.strip-menu'));
     await click(row('Companies'));
-    await click(document.querySelector('button[aria-label="About Figma: its posts and coverage"]'));
-    expect(document.querySelector('.cpage .strip button[aria-label="Back to the feed"]')).not.toBeNull();
+    await click(document.querySelector('.co-tile[aria-label="About Figma: its posts and coverage"]'));
+    expect(document.querySelector('.cpage .strip button[aria-label="Back to Companies"]')).not.toBeNull();
   });
 });
 

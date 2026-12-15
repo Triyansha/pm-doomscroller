@@ -1,0 +1,984 @@
+<title>Skateboarding Robot, Step by Step</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif&display=swap">
+<style>
+/* Layout: a working prototype. Short intro, then the reader: a concept ladder (left; a chip row on phones)
+   beside one phone that steps through the story. Every concept has four slides: the idea, a hands-on demo,
+   how the paper uses it, and a check. Underlined words open an explainer sheet inside the phone.
+   Page tokens follow the viewer's theme, dark first like the app; the phone holds one story paper
+   (fixed light: concrete grey, grip-tape orange), as the app renders it. */
+:root {
+  --bg: oklch(13% 0.02 275);
+  --panel: oklch(17% 0.03 275);
+  --fg: oklch(95% 0.01 260);
+  --muted: oklch(74% 0.03 270);
+  --rule: oklch(30% 0.04 275);
+  --mark: oklch(86% 0.14 198);
+  --done: oklch(76% 0.15 155);
+  --frame: oklch(7% 0.01 275);
+  --shadow: oklch(4% 0.01 275 / 0.6);
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+
+  --p-paper: oklch(94% 0.006 250);
+  --p-ink: oklch(21% 0.02 260);
+  --p-muted: oklch(43% 0.02 255);
+  --p-rule: oklch(84% 0.01 250);
+  --p-card: oklch(98.5% 0.004 250);
+  --p-accent: oklch(52% 0.17 42);
+  --p-accent-soft: oklch(52% 0.17 42 / 0.12);
+  --p-on-accent: oklch(98% 0.01 60);
+  --p-cool: oklch(50% 0.1 205);
+  --p-good: oklch(48% 0.12 155);
+  --p-bad: oklch(52% 0.18 25);
+  --p-scrim: oklch(20% 0.02 260 / 0.35);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: oklch(97% 0.006 260); --panel: oklch(99.5% 0.003 260); --fg: oklch(20% 0.03 270); --muted: oklch(44% 0.025 270);
+    --rule: oklch(87% 0.012 265); --mark: oklch(50% 0.1 205); --done: oklch(48% 0.12 155); --frame: oklch(22% 0.03 275);
+    --shadow: oklch(30% 0.02 275 / 0.25); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: oklch(97% 0.006 260); --panel: oklch(99.5% 0.003 260); --fg: oklch(20% 0.03 270); --muted: oklch(44% 0.025 270);
+  --rule: oklch(87% 0.012 265); --mark: oklch(50% 0.1 205); --done: oklch(48% 0.12 155); --frame: oklch(22% 0.03 275);
+  --shadow: oklch(30% 0.02 275 / 0.25); color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; margin: 0; overflow-x: clip; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 36px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 36px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: 6px; }
+input[type="range"] { width: 100%; accent-color: var(--p-accent); min-height: 32px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.intro { display: grid; gap: 14px; max-width: 72ch; }
+.intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 6vw, 56px); line-height: 1.02; }
+.intro p { color: var(--muted); font-size: 16.5px; }
+.intro .src { font-size: 13.5px; }
+
+/* reader */
+.reader { display: grid; grid-template-columns: minmax(0, 300px) auto; gap: 36px; align-items: start; justify-content: center; }
+@media (max-width: 820px) { .reader { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+.ladder { display: grid; gap: 0; position: sticky; top: max(16px, env(safe-area-inset-top, 0px)); }
+.ladder h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin-bottom: 4px; }
+.ladder .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.ladder ol { list-style: none; padding: 0; margin: 0; display: grid; }
+.rung { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 10px; text-align: left; padding: 8px 6px 8px 0; width: 100%; min-height: 44px; border-radius: 10px; }
+.rung::before { content: ""; position: absolute; left: 13px; top: 34px; bottom: -8px; width: 2px; background: var(--rule); }
+.ladder li:last-child .rung::before { display: none; }
+.rung .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; border: 1.5px solid var(--rule); background: var(--bg); position: relative; z-index: 1; }
+.rung b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.rung small { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.rung.on .n { border-color: var(--mark); color: var(--mark); }
+.rung.on b { color: var(--mark); }
+.rung.done .n { background: var(--done); border-color: var(--done); color: var(--bg); }
+.rung.lit .n { border-color: var(--mark); }
+.rung:hover b { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 820px) {
+  .ladder { position: static; }
+  .ladder .sub { margin-bottom: 8px; }
+  .ladder ol { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .ladder li { flex: none; }
+  .rung { grid-template-columns: 26px auto; padding: 6px 12px 6px 6px; border: 1px solid var(--rule); border-radius: 999px; align-items: center; }
+  .rung::before, .rung small { display: none; }
+  .rung .n { width: 26px; height: 26px; }
+  .rung b { font-size: 13px; white-space: nowrap; }
+}
+
+/* phone */
+.phone { position: relative; width: min(360px, 100%); height: 720px; border-radius: 32px; background: var(--frame); padding: 8px; box-shadow: 0 18px 40px var(--shadow); justify-self: center; }
+.screen { position: relative; height: 100%; border-radius: 25px; overflow: hidden; background: var(--p-paper); color: var(--p-ink); display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 14px 10px; font-size: 12.5px; font-weight: 600; border-bottom: 1px solid var(--p-rule); background: color-mix(in oklch, var(--p-paper) 80%, white); }
+.bar .name { flex: 1; white-space: nowrap; }
+.streak { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; opacity: .8; }
+.burger { width: 18px; height: 12px; display: grid; gap: 3px; } .burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+.where { flex: none; display: flex; justify-content: space-between; gap: 8px; padding: 8px 18px 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--p-muted); }
+.where b { color: var(--p-accent); font-weight: 500; }
+.progress { flex: none; height: 3px; margin: 8px 18px 0; border-radius: 2px; background: var(--p-rule); overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--p-accent); width: 0; transition: width .25s; }
+.slides { flex: 1; min-height: 0; position: relative; }
+.slide { position: absolute; inset: 0; padding: 14px 18px 12px; display: flex; flex-direction: column; gap: 11px; overflow-y: auto; scrollbar-width: thin; }
+.nav { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px 12px; border-top: 1px solid var(--p-rule); }
+.nav button { min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 600; padding: 0 14px; }
+.nav .back { border: 1px solid var(--p-rule); }
+.nav .next { flex: 1; background: var(--p-ink); color: var(--p-paper); }
+.nav button:disabled { opacity: .35; cursor: default; }
+
+.step { display: inline-flex; width: fit-content; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--p-card); border: 1px solid var(--p-rule); color: var(--p-muted); }
+.step.idea { color: var(--p-ink); }
+.step.try { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-on-accent); }
+.step.paper { background: var(--p-ink); border-color: var(--p-ink); color: var(--p-paper); }
+.step.check { border-color: var(--p-good); color: var(--p-good); }
+.builds { font-size: 12px; color: var(--p-muted); }
+.builds b { color: var(--p-ink); font-weight: 600; }
+.h { font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.05; }
+.h.sm { font-size: 23px; }
+.t { font-size: 14.5px; line-height: 1.5; }
+.note { font-size: 12px; line-height: 1.4; color: var(--p-muted); }
+.hook { padding-top: 10px; border-top: 1px solid var(--p-rule); font-size: 13px; line-height: 1.42; }
+.hook b { color: var(--p-accent); font-weight: 600; }
+.card { border-radius: 14px; background: var(--p-card); border: 1px solid var(--p-rule); padding: 12px; display: grid; gap: 8px; }
+.big { font-family: var(--serif); font-size: 46px; line-height: 0.95; font-variant-numeric: tabular-nums; color: var(--p-accent); }
+.big small { display: block; font-family: var(--ui); font-size: 12.5px; line-height: 1.35; color: var(--p-muted); margin-top: 4px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pill { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--p-rule); background: var(--p-card); font-size: 13px; font-weight: 600; }
+.pill.solid { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-on-accent); }
+.pill[aria-pressed="true"] { background: var(--p-ink); color: var(--p-paper); border-color: var(--p-ink); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 12.5px; }
+.kv dt { color: var(--p-muted); }
+.kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* tappable words + sheet */
+.w { display: inline; font-weight: 500; color: var(--p-ink); text-decoration: underline dotted var(--p-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; line-height: inherit; }
+.w:hover, .w[aria-expanded="true"] { background: var(--p-accent-soft); border-radius: 3px; }
+.sheet-scrim { position: absolute; inset: 0; background: var(--p-scrim); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 5; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--p-card); border-radius: 20px 20px 0 0; padding: 10px 16px 16px; display: grid; gap: 8px; transform: translateY(105%); transition: transform .24s cubic-bezier(.2,.7,.2,1); box-shadow: 0 -12px 28px oklch(20% 0.02 260 / 0.18); max-height: 80%; overflow: auto; }
+.screen.open .sheet { transform: none; }
+.screen.open .sheet-scrim { opacity: 1; pointer-events: auto; }
+.grab { justify-self: center; width: 36px; height: 4px; border-radius: 2px; background: var(--p-rule); }
+.sheet-top { display: flex; align-items: baseline; gap: 8px; }
+.sheet-top b { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.05; flex: 1; }
+.x { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--p-paper); font-size: 18px; line-height: 1; flex: none; }
+.sheet p { font-size: 13.5px; line-height: 1.45; }
+.sheet .ex { padding: 8px 10px; border-radius: 10px; background: var(--p-paper); font-size: 12.5px; }
+.sheet .ex::before { content: "Picture it: "; font-weight: 600; }
+.sheet .here { font-size: 12.5px; color: var(--p-muted); }
+.sheet .here::before { content: "In this paper: "; font-weight: 600; color: var(--p-ink); }
+.sheet .pm { font-size: 12.5px; color: var(--p-accent); font-weight: 600; }
+.sheet .learnt { font-size: 12px; color: var(--p-good); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet-scrim, .progress i { transition: none; } }
+
+/* checks */
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--p-rule); background: var(--p-card); font-size: 13.5px; min-height: 44px; line-height: 1.35; }
+.opt.right { border-color: var(--p-good); box-shadow: inset 0 0 0 1px var(--p-good); }
+.opt.wrong { border-color: var(--p-bad); opacity: .75; }
+.verdict { font-size: 13px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; background: var(--p-card); border-left: 3px solid var(--p-good); }
+.verdict.no { border-left-color: var(--p-bad); }
+
+/* visuals */
+.joints { display: flex; height: 34px; border-radius: 8px; overflow: hidden; gap: 2px; }
+.joints span { display: grid; place-items: center; font-size: 11px; font-family: var(--mono); color: var(--p-on-accent); }
+.loop { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 6px; align-items: center; font-size: 12px; text-align: center; }
+.loop .bx { padding: 10px 6px; border-radius: 10px; background: var(--p-card); border: 1px solid var(--p-rule); line-height: 1.3; }
+.loop .bx.mid { background: var(--p-ink); color: var(--p-paper); border-color: var(--p-ink); }
+.loop .ar { color: var(--p-muted); }
+.dots { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: var(--p-cool); opacity: .8; }
+.ticks { display: flex; gap: 1px; height: 22px; align-items: end; }
+.ticks i { flex: 1; height: 40%; background: var(--p-rule); }
+.ticks i.d { height: 100%; background: var(--p-accent); }
+.meter { height: 14px; border-radius: 4px; background: color-mix(in oklch, var(--p-ink) 7%, transparent); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--p-accent); transition: width .2s; }
+.tries { display: flex; flex-wrap: wrap; gap: 3px; min-height: 14px; }
+.tries i { width: 8px; height: 8px; border-radius: 50%; background: var(--p-rule); }
+.tries i.g { background: var(--p-good); }
+.tries i.m { background: var(--p-accent); }
+.stg { display: flex; gap: 3px; }
+.stg span { flex: 1; text-align: center; font-size: 10.5px; font-family: var(--mono); padding: 8px 0; border-radius: 6px; background: var(--p-card); border: 1px solid var(--p-rule); }
+.stg span.hit { background: var(--p-good); color: var(--p-on-accent); border-color: var(--p-good); }
+.stg span.fail { background: var(--p-bad); color: var(--p-on-accent); border-color: var(--p-bad); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.side { border-radius: 12px; padding: 10px; display: grid; gap: 4px; align-content: start; }
+.side.teach { background: var(--p-ink); color: var(--p-paper); }
+.side.stud { background: var(--p-card); border: 1px solid var(--p-rule); }
+.side .num { font-family: var(--serif); font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.side small { font-size: 11.5px; line-height: 1.35; opacity: .85; }
+.side ul { margin: 2px 0 0; padding-left: 14px; font-size: 11.5px; line-height: 1.4; }
+.drift svg { width: 100%; height: auto; display: block; border-radius: 12px; background: var(--p-card); border: 1px solid var(--p-rule); }
+.rounds { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; align-items: end; height: 54px; }
+.rounds i { display: block; border-radius: 3px 3px 0 0; background: var(--p-cool); position: relative; }
+.rounds i b { position: absolute; left: 0; right: 0; bottom: 0; background: var(--p-ink); border-radius: 3px 3px 0 0; }
+.legend { display: flex; gap: 12px; font-size: 11.5px; color: var(--p-muted); flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c, var(--p-ink)); }
+.win { display: flex; gap: 2px; align-items: end; height: 36px; }
+.win i { flex: 1; border-radius: 2px; background: var(--p-rule); height: 30%; }
+.win i.on { background: var(--p-cool); }
+.win i.now { background: var(--p-accent); height: 100%; }
+.cmp { display: grid; gap: 8px; }
+.cmp .lab { display: flex; justify-content: space-between; font-size: 12px; gap: 8px; }
+.cmp .lab b { font-variant-numeric: tabular-nums; }
+.trk { height: 12px; border-radius: 4px; background: color-mix(in oklch, var(--p-ink) 7%, transparent); overflow: hidden; }
+.trk i { display: block; height: 100%; border-radius: 4px; background: var(--p-ink); transition: width .2s; }
+.trk.hi i { background: var(--p-accent); }
+.line4 { display: flex; gap: 4px; }
+.line4 span { flex: 1; padding: 8px 4px; border-radius: 8px; text-align: center; font-size: 11px; line-height: 1.25; background: var(--p-card); border: 1px solid var(--p-rule); }
+.line4 span b { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--p-accent); }
+.rand { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rand div { padding: 8px 10px; border-radius: 10px; background: var(--p-card); border: 1px solid var(--p-rule); font-size: 11.5px; color: var(--p-muted); }
+.rand b { display: block; font-size: 15px; color: var(--p-ink); font-variant-numeric: tabular-nums; }
+.recipe { display: grid; gap: 6px; }
+.rstep { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 13px; line-height: 1.4; }
+.rstep .n { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-family: var(--mono); font-size: 11px; background: var(--p-ink); color: var(--p-paper); }
+.rstep small { display: block; color: var(--p-muted); font-size: 11.5px; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; border-top: 1px solid var(--rule); }
+.notes div { padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 4px; min-width: 0; }
+.notes b { font-weight: 600; }
+.notes span { color: var(--muted); font-size: 15px; }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">PM Doomscroller · research papers · round 3</span>
+    <h1>How a robot learned to skateboard, one idea at a time</h1>
+    <p>Ten ideas, each built on the ones before. Every idea gets four steps: the idea, a demo you can poke, how the paper uses it, and a quick check. Tap an underlined word whenever you want its explainer. Use the buttons, your arrow keys, or jump with the ladder.</p>
+    <p class="src">Paper: <a href="https://arxiv.org/abs/2612.13867" target="_blank" rel="noreferrer">arXiv 2612.13867</a>, Thibault, Melek and Mombaur (University of Waterloo and KIT), 8 Dec 2026 · picked from <a href="https://alphasignal.ai/?sort=latest" target="_blank" rel="noreferrer">AlphaSignal, latest</a>. Figures come from the paper unless marked “our estimate” or “illustration”.</p>
+  </header>
+
+  <div class="reader">
+    <nav class="ladder" aria-label="Ideas in this story">
+      <h2>Ten ideas</h2>
+      <p class="sub">Each builds on the ones before it. Green means you passed its check.</p>
+      <ol id="ladder"></ol>
+    </nav>
+
+    <div class="phone"><div class="screen" id="screen">
+      <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="where" aria-live="polite"><span id="where-c"></span><b id="where-n"></b></div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+      <div class="slides" id="slides">
+
+<!-- 0 cover -->
+<section class="slide" data-c="0">
+  <span class="step idea">Research paper · Waterloo + KIT · Dec 2026</span>
+  <h3 class="h">A robot learned four skateboard tricks in a row, without ever seeing the board</h3>
+  <p class="t">By the end of this story you’ll understand ten ideas that show up in almost every robotics and AI paper. No background needed.</p>
+  <div class="card">
+    <p class="t"><b>The result:</b> a robot lands an ollie, a kickflip, a manual and a pop shove-it, one after another, about 4 times in 10. For now it does this only in a <button class="w" data-t="sim">simulator</button>.</p>
+  </div>
+  <p class="note">About 12 minutes. Tap any underlined word for its explainer; we’ll also teach each one properly as it comes up.</p>
+  <p class="hook"><b>So what:</b> robots learning one skill is becoming routine. Chaining skills without a fall is what makes a robot useful.</p>
+</section>
+
+<!-- C1 what the robot controls -->
+<section class="slide" data-c="1">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: nothing. This is the first rung.</span>
+  <h3 class="h sm">A robot is a set of joints, each turned by a motor</h3>
+  <p class="t">Every elbow, knee and hip is a joint. Software tells each motor what angle to hold, and the motor pushes toward it, a bit like a spring.</p>
+  <p class="note">The robot in this paper has 29 joints:</p>
+  <div class="joints" aria-label="29 joints: 6 in each leg, 3 in the waist, 7 in each arm">
+    <span style="flex:6;background:var(--p-ink)">leg 6</span><span style="flex:6;background:var(--p-ink)">leg 6</span><span style="flex:3;background:var(--p-cool)">waist 3</span><span style="flex:7;background:var(--p-accent)">arm 7</span><span style="flex:7;background:var(--p-accent)">arm 7</span>
+  </div>
+  <p class="t">So moving the robot means sending 29 numbers, one target angle per joint.</p>
+</section>
+<section class="slide" data-c="1">
+  <span class="step idea">Idea, continued</span>
+  <h3 class="h sm">The policy is the robot’s decision rule</h3>
+  <p class="t">A <button class="w" data-t="policy">policy</button> takes what the robot senses right now and turns it into those 29 targets. Then the robot senses again, and the policy decides again.</p>
+  <div class="loop" aria-label="Sense, then policy, then 29 joint targets, repeated">
+    <span class="bx">Sense<br><small>tilt, joint angles</small></span><span class="ar">→</span><span class="bx mid">Policy<br><small>the decision rule</small></span><span class="ar">→</span><span class="bx">Act<br><small>29 targets</small></span>
+  </div>
+  <p class="t">Here it runs 50 times a second, once every 0.02 seconds.</p>
+  <p class="hook"><b>Remember:</b> “training a robot” means improving its policy. Everything that follows is a way to do that.</p>
+</section>
+<section class="slide" data-c="1">
+  <span class="step try">Try it</span>
+  <h3 class="h sm">How many decisions does one trick take?</h3>
+  <p class="t">Drag to set how long a trick lasts. The policy decides 50 times a second, and each decision sets all 29 joints.</p>
+  <label class="note" for="secs">Trick length: <b id="secs-v">4.0</b> seconds</label>
+  <input id="secs" type="range" min="1" max="6" step="0.5" value="4">
+  <div class="split">
+    <div class="card"><span class="big" id="secs-d">200</span><span class="note">decisions</span></div>
+    <div class="card"><span class="big" id="secs-j">5,800</span><span class="note">joint targets</span></div>
+  </div>
+  <div class="ticks" id="secs-t" aria-hidden="true"></div>
+  <p class="note">Each bar is one decision. In the paper, an ollie, kickflip or pop shove-it practice run lasts 4.0 seconds and a manual 4.5.</p>
+</section>
+<section class="slide" data-c="1">
+  <span class="step paper">In this paper</span>
+  <h3 class="h sm">A Unitree G1 on a 2 kg skateboard</h3>
+  <dl class="kv">
+    <dt>Robot</dt><dd><button class="w" data-t="g1">Unitree G1</button>, about 33 kg, 29 joints</dd>
+    <dt>Board</dt><dd>2.08 kg, wheels and trucks modelled in detail</dd>
+    <dt>Decisions</dt><dd>50 a second</dd>
+    <dt>Tricks</dt><dd>ollie, kickflip, pop shove-it, manual</dd>
+  </dl>
+  <p class="t">The hard part: the board isn’t attached. It only touches the robot when the robot pushes on it, so it can roll away, flip or slip out from under a foot.</p>
+  <p class="hook"><b>So what:</b> the policy has to control a loose object with its body, which is what the paper calls whole-body loco-manipulation.</p>
+</section>
+<section class="slide" data-c="1">
+  <span class="step check">Check</span>
+  <h3 class="h sm">What does a robot’s policy do?</h3>
+  <div class="opts" data-check="1">
+    <button class="opt" data-ok="0" data-why="The motors hold the angles. The policy is what chooses those angles.">Holds each joint at its angle</button>
+    <button class="opt" data-ok="1" data-why="Right. It reads the robot’s senses and picks 29 joint targets, 50 times a second.">Turns what it senses into joint targets</button>
+    <button class="opt" data-ok="0" data-why="That’s the simulator’s job, coming next. The policy only decides what to do.">Works out the physics of the board</button>
+  </div>
+  <p class="verdict" hidden></p>
+</section>
+
+<!-- C2 simulator -->
+<section class="slide" data-c="2">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: <b>1 · joints and policy</b></span>
+  <h3 class="h sm">Practise in a video game with real physics</h3>
+  <p class="t">A <button class="w" data-t="sim">simulator</button> works out gravity, friction and collisions, so a robot can fall a million times and nothing breaks.</p>
+  <p class="t">It also runs much finer than the robot thinks. Physics here updates 1,600 times a second, so between two decisions of the policy the simulator takes 32 tiny physics steps.</p>
+  <div class="card"><span class="big">32<small>physics steps for every decision the robot makes</small></span></div>
+</section>
+<section class="slide" data-c="2">
+  <span class="step try">Try it</span>
+  <h3 class="h sm">8,192 robots practising at once</h3>
+  <p class="t">A graphics chip can run thousands of copies of the robot at the same time. Each dot here stands for 32 robots.</p>
+  <div class="dots" id="dots" aria-label="256 dots, each one 32 robots, 8,192 in all"></div>
+  <p class="t">Each trick needed 441 to 550 million practice steps. For one robot practising alone, at 50 decisions a second:</p>
+  <div class="card"><span class="big">~127 days<small>of non-stop skating for the ollie alone (our estimate: 550 million ÷ 50 a second)</small></span></div>
+  <p class="note">With 8,192 copies on one NVIDIA RTX 5090, that shrinks to hours.</p>
+</section>
+<section class="slide" data-c="2">
+  <span class="step paper">In this paper</span>
+  <h3 class="h sm">MuJoCo, on one graphics chip</h3>
+  <p class="t">The authors use MuJoCo, a physics simulator widely used for robots, in a version built to run on graphics chips.</p>
+  <dl class="kv">
+    <dt>Physics</dt><dd>1,600 steps a second</dd>
+    <dt>Copies at once</dt><dd>8,192</dd>
+    <dt>Hardware</dt><dd>one NVIDIA RTX 5090</dd>
+    <dt>Real robot</dt><dd>not tested yet</dd>
+  </dl>
+  <p class="hook"><b>So what:</b> cheap simulated practice is why robot learning moved so fast. The catch, which we come back to in idea 10: a simulator is never exactly the real world.</p>
+</section>
+<section class="slide" data-c="2">
+  <span class="step check">Check</span>
+  <h3 class="h sm">Why train in a simulator first?</h3>
+  <div class="opts" data-check="2">
+    <button class="opt" data-ok="0" data-why="It isn’t. The gap between simulator and reality is a big open problem, covered in idea 10.">It matches the real world exactly</button>
+    <button class="opt" data-ok="1" data-why="Right. Falls cost nothing, and thousands of copies practise in parallel.">Practice is free, safe and massively parallel</button>
+    <button class="opt" data-ok="0" data-why="Robots can learn on hardware too. It’s just slow, costly and breaks things.">Real robots can’t learn at all</button>
+  </div>
+  <p class="verdict" hidden></p>
+</section>
+
+<!-- C3 reinforcement learning -->
+<section class="slide" data-c="3">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: <b>1 · policy</b>, <b>2 · simulator</b></span>
+  <h3 class="h sm">Learning by trial and error, with a score</h3>
+  <p class="t"><button class="w" data-t="rl">Reinforcement learning</button> works like training a dog with treats. The policy tries something, the simulator scores it with a <button class="w" data-t="reward">reward</button>, and the policy shifts a little toward whatever scored higher.</p>
+  <p class="t">Repeat that hundreds of millions of times and clumsy flailing turns into a kickflip.</p>
+  <p class="hook"><b>Remember:</b> nobody programs the moves. People only write the score, and the policy finds moves that earn it.</p>
+</section>
+<section class="slide" data-c="3">
+  <span class="step try">Try it</span>
+  <h3 class="h sm">Find the best crouch before the jump</h3>
+  <p class="t">Before an ollie the robot crouches. Too shallow and it can’t pop; too deep and it’s slow. Pick a depth and try it. The score is hidden until you try.</p>
+  <label class="note" for="crouch">Crouch depth: <b id="crouch-v">30</b>%</label>
+  <input id="crouch" type="range" min="0" max="100" value="30">
+  <div class="row"><button class="pill solid" id="crouch-try">Try it</button><button class="pill" id="crouch-auto">Let it try 200 times</button></div>
+  <div class="meter" aria-hidden="true"><i id="crouch-m"></i></div>
+  <p class="note" id="crouch-r" aria-live="polite">Score: not tried yet</p>
+  <div class="tries" id="crouch-h" aria-hidden="true"></div>
+  <p class="note">Illustration: one knob instead of 29 joints, and a made-up score. Real reinforcement learning tunes all the knobs at once.</p>
+</section>
+<section class="slide" data-c="3">
+  <span class="step paper">In this paper</span>
+  <h3 class="h sm">Four specialists, one per trick</h3>
+  <p class="t">Each trick gets its own <button class="w" data-t="specialist">specialist</button> policy, trained with <button class="w" data-t="ppo">PPO</button>, a popular reinforcement learning method. None of them copy a human skater: the method is <button class="w" data-t="reffree">reference-free</button>.</p>
+  <div class="split">
+    <div class="card"><b>Ollie</b><span class="note">63 of 64 landed</span></div>
+    <div class="card"><b>Pop shove-it</b><span class="note">64 of 64 landed</span></div>
+    <div class="card"><b>Kickflip</b><span class="note">62 of 64 landed</span></div>
+    <div class="card"><b>Manual</b><span class="note">61 of 64 held</span></div>
+  </div>
+  <p class="note">Each tested on 64 attempts in the simulator. The kickflip spins the board 366° against a 360° target.</p>
+</section>
+<section class="slide" data-c="3">
+  <span class="step check">Check</span>
+  <h3 class="h sm">In reinforcement learning, what do the engineers write by hand?</h3>
+  <div class="opts" data-check="3">
+    <button class="opt" data-ok="0" data-why="That’s the old way. Here the policy discovers the moves itself.">The exact moves for each trick</button>
+    <button class="opt" data-ok="0" data-why="This paper is reference-free: no human recordings at all.">Recordings of a human skater</button>
+    <button class="opt" data-ok="1" data-why="Right. They write the score, and trial and error finds moves that earn it.">The score that rates each attempt</button>
+  </div>
+  <p class="verdict" hidden></p>
+</section>
+
+<!-- C4 reward stages -->
+<section class="slide" data-c="4">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: <b>3 · reinforcement learning</b></span>
+  <h3 class="h sm">Points along the way, not only at the finish</h3>
+  <p class="t">If the robot only scores when it lands a whole kickflip, it almost never scores at first. A flailing beginner never lands one, so it never learns which moves helped.</p>
+  <p class="t">The fix is to break the trick into stages and give points for each stage reached. People call this a dense reward.</p>
+  <p class="hook"><b>Like:</b> a teacher giving marks for each step of the working, not only for the final answer.</p>
+</section>
+<section class="slide" data-c="4">
+  <span class="step try">Try it</span>
+  <h3 class="h sm">Same attempt, two ways to score it</h3>
+  <p class="t">This attempt crouched and popped well, then fell in the air. Switch the scoring:</p>
+  <div class="row" role="group" aria-label="Scoring"><button class="pill" id="sc-land" aria-pressed="true">Landing only</button><button class="pill" id="sc-stage" aria-pressed="false">Five stages</button></div>
+  <div class="stg" id="sc-stg" aria-hidden="true"><span>ride</span><span>crouch</span><span>pop</span><span>air</span><span>land</span></div>
+  <div class="card"><span class="big" id="sc-pts">0 points</span><span class="note" id="sc-msg">Nothing to learn from: this attempt looks the same as falling at the start.</span></div>
+  <p class="note">Illustration: the paper uses stage rewards like these, with its own weights.</p>
+</section>
+<section class="slide" data-c="4">
+  <span class="step paper">In this paper</span>
+  <h3 class="h sm">Five stages per trick, tracked step by step</h3>
+  <p class="t">Airborne tricks: ride, crouch, pop, air, land. The manual: ride, shift, lift, hold, set down.</p>
+  <p class="t">A <button class="w" data-t="fsm">state machine</button> watches each attempt and tracks which stage it has reached. In the authors’ words, these stage rewards “encourage discovery” of each trick.</p>
+  <p class="hook"><b>So what:</b> what you score is what you get. Designing the score is a product decision, the same as picking a team’s metrics.</p>
+</section>
+<section class="slide" data-c="4">
+  <span class="step check">Check</span>
+  <h3 class="h sm">Why reward each stage instead of only the landing?</h3>
+  <div class="opts" data-check="4">
+    <button class="opt" data-ok="1" data-why="Right. Partial credit lets early, clumsy attempts teach the policy something.">Beginners almost never land, so they’d learn nothing</button>
+    <button class="opt" data-ok="0" data-why="Stage points help it learn; they don’t make the simulator run faster.">It makes the simulator run faster</button>
+    <button class="opt" data-ok="0" data-why="The landing still counts. Stages add points on the way to it.">Landing doesn’t matter for skateboarding</button>
+  </div>
+  <p class="verdict" hidden></p>
+</section>
+
+<!-- C5 privileged teacher -->
+<section class="slide" data-c="5">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: <b>2 · simulator</b>, <b>3 · reinforcement learning</b></span>
+  <h3 class="h sm">In the simulator, you can cheat</h3>
+  <p class="t">The simulator knows everything: where the board is to the millimetre, how fast it spins, every force on every wheel. A real robot can only feel its own body, its <button class="w" data-t="proprio">proprioception</button>.</p>
+  <p class="t">The specialists were trained with that extra information, called <button class="w" data-t="priv">privileged data</button>. It makes learning much easier, but a real robot will never have it.</p>
+</section>
+<section class="slide" data-c="5">
+  <span class="step try">Compare</span>
+  <h3 class="h sm">What each one sees, every 0.02 seconds</h3>
+  <div class="split">
+    <div class="side teach"><span class="num">349</span><small>numbers a specialist sees</small><ul><li>exact board position</li><li>board speed and spin</li><li>every contact and force</li><li>plus everything on the right</li></ul></div>
+    <div class="side stud"><span class="num">147</span><small>numbers a real robot can measure</small><ul><li>joint angles and speeds</li><li>body tilt (from an IMU)</li><li>its own last moves</li></ul></div>
+  </div>
+  <p class="t">So the specialists become <button class="w" data-t="ts">teachers</button>, and a new student policy has to learn the same skills from the 147 numbers alone.</p>
+  <p class="note">The paper counts 349 or 356 teacher numbers depending on the trick.</p>
+</section>
+<section class="slide" data-c="5">
+  <span class="step check">Check</span>
+  <h3 class="h sm">Why can’t the specialists drive a real robot as they are?</h3>
+  <div class="opts" data-check="5">
+    <button class="opt" data-ok="0" data-why="They’re small enough. The problem is what they need to see.">They’re too big to run on the robot</button>
+    <button class="opt" data-ok="1" data-why="Right. A real G1 has no camera on the board and no foot sensors, so that information doesn’t exist.">They rely on information a real robot can’t measure</button>
+    <button class="opt" data-ok="0" data-why="Each one only knows its own trick, which is a problem, but not the main one.">They only know one trick each</button>
+  </div>
+  <p class="verdict" hidden></p>
+</section>
+
+<!-- C6 behaviour cloning -->
+<section class="slide" data-c="6">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: <b>5 · the cheating teacher</b></span>
+  <h3 class="h sm">Step one for the student: copy the teacher</h3>
+  <p class="t">The teachers skate, and every moment is saved as a pair: what the robot felt, and what the teacher did. The student studies those pairs until it does the same in the same situation.</p>
+  <p class="t">That’s <button class="w" data-t="bc">behaviour cloning</button>. Here, about 7.4 million moments.</p>
+  <p class="hook"><b>Like:</b> learning to cook by watching a chef’s every move.</p>
+</section>
+<section class="slide" data-c="6">
+  <span class="step try">Try it</span>
+  <h3 class="h sm">Small mistakes add up</h3>
+  <p class="t">A copy is never perfect. Each small error takes the student somewhere the teacher never went, where it has nothing to copy, so the next error is bigger.</p>
+  <div class="drift"><svg viewBox="0 0 300 150" role="img" aria-labelledby="drift-t"><title id="drift-t">The teacher’s path stays straight; the copy drifts further off with each step</title>
+    <line x1="10" y1="120" x2="290" y2="120" stroke="oklch(84% 0.01 250)" stroke-width="1"/>
+    <path d="M10 75 L290 75" stroke="oklch(21% 0.02 260)" stroke-width="3" fill="none"/>
+    <path id="drift-p" d="M10 75 C 80 76, 140 70, 190 58 S 260 30, 290 18" stroke="oklch(52% 0.18 25)" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+    <text x="14" y="68" font-size="11" fill="oklch(21% 0.02 260)" font-family="Geist, sans-serif">teacher</text>
+    <text id="drift-l" x="196" y="24" font-size="11" fill="oklch(52% 0.18 25)" font-family="Geist, sans-serif">copy, off course</text>
+    <text x="14" y="138" font-size="10" fill="oklch(43% 0.02 255)" font-family="Geist Mono, monospace">time →</text>
+  </svg></div>
+  <button class="pill" id="drift-fix" aria-pressed="false">Add corrections (idea 7)</button>
+  <p class="note" id="drift-n">Illustration of the idea, not the paper’s data.</p>
+</section>
+<section class="slide" data-c="6">
+  <span class="step check">Check</span>
+  <h3 class="h sm">Why does a pure copy drift off course?</h3>
+  <div class="opts" data-check="6">
+    <button class="opt" data-ok="1" data-why="Right. Each slip lands it in situations the teacher never showed, so it has nothing to copy there.">It ends up where the teacher never went</button>
+    <button class="opt" data-ok="0" data-why="7.4 million moments is plenty. The problem is which moments they are.">It didn’t study enough examples</button>
+    <button class="opt" data-ok="0" data-why="The teachers are strong: 61 to 64 landings out of 64.">The teachers were bad at skating</button>
+  </div>
+  <p class="verdict" hidden></p>
+</section>
+
+<!-- C7 DAgger -->
+<section class="slide" data-c="7">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: <b>6 · copying</b></span>
+  <h3 class="h sm">Step two: learn from your own mistakes</h3>
+  <p class="t">Now the student skates, wobbles and all. At every moment the teacher marks what it would have done in the student’s exact spot. Those corrections join the study pile, and the student trains again.</p>
+  <p class="t">This is <button class="w" data-t="dagger">DAgger</button>. The student finally gets examples of the very places it goes wrong.</p>
+  <p class="hook"><b>Like:</b> a driving instructor who lets you drive, then talks through each of your mistakes.</p>
+</section>
+<section class="slide" data-c="7">
+  <span class="step try">See it</span>
+  <h3 class="h sm">Who’s skating, round by round</h3>
+  <p class="t">In the first rounds the teacher still takes over some moves, to keep the student from falling too soon. Then the student skates alone, and the teacher only marks corrections.</p>
+  <div class="rounds" id="rounds" aria-label="Round 1: teacher takes half the moves. Round 2: a quarter. Rounds 3 to 12: the student skates alone."></div>
+  <div class="legend"><span style="--c: var(--p-ink)">teacher’s moves</span><span style="--c: var(--p-cool)">student’s moves</span></div>
+  <p class="note">12 rounds, each collecting 1,024 full lines. Teacher share: 50%, then 25%, then 0.</p>
+</section>
+<section class="slide" data-c="7">
+  <span class="step paper">In this paper</span>
+  <h3 class="h sm">Without this step, nothing worked</h3>
+  <div class="card"><span class="big">0 full lines<small>landed by the student before any round of corrections</small></span></div>
+  <p class="t">The authors call DAgger “an essential pipeline stage”. The result is one <button class="w" data-t="generalist">generalist</button> that rides the whole line. Moving skills from teachers into one student like this is called <button class="w" data-t="distill">distillation</button>.</p>
+  <p class="hook"><b>So what:</b> learning from your own mistakes beats studying perfect examples. It holds for teams as much as robots.</p>
+</section>
+<section class="slide" data-c="7">
+  <span class="step check">Check</span>
+  <h3 class="h sm">What does DAgger give the student that copying didn’t?</h3>
+  <div class="opts" data-check="7">
+    <button class="opt" data-ok="0" data-why="The student never gets the privileged data. That’s the whole point.">Access to the teacher’s extra information</button>
+    <button class="opt" data-ok="1" data-why="Right. The teacher labels the exact spots the student wobbles into.">Corrections in the places it actually goes wrong</button>
+    <button class="opt" data-ok="0" data-why="It does collect more, but what matters is where the new examples come from.">Just more of the same examples</button>
+  </div>
+  <p class="verdict" hidden></p>
+</section>
+
+<!-- C8 history window and transformer -->
+<section class="slide" data-c="8">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: <b>1 · policy</b>, and the attention paper from round 1</span>
+  <h3 class="h sm">One snapshot isn’t enough; the student needs memory</h3>
+  <p class="t">A single photo can’t tell you whether a ball is rising or falling. Without seeing the board, the student has to work out what the board is doing from how its own body moved over the last moments.</p>
+  <p class="t">How far back it looks is its <button class="w" data-t="history">history window</button>. The student reads that window with a small <button class="w" data-t="transformer">transformer</button>, the same building block inside chatbots.</p>
+</section>
+<section class="slide" data-c="8">
+  <span class="step try">Try it · real results</span>
+  <h3 class="h sm">How much memory helps</h3>
+  <label class="note" for="hist">History window: <b id="hist-v">32 steps (0.64 s)</b></label>
+  <input id="hist" type="range" min="0" max="5" step="1" value="4">
+  <div class="win" id="hist-w" aria-hidden="true"></div>
+  <div class="cmp">
+    <div><div class="lab"><span>Transformer: full lines landed</span><b id="hist-tp">40.0%</b></div><span class="trk hi"><i id="hist-tb"></i></span></div>
+    <div><div class="lab"><span>Older design (<button class="w" data-t="mlp">MLP</button>): full lines</span><b id="hist-mp">18.1%</b></div><span class="trk"><i id="hist-mb"></i></span></div>
+  </div>
+  <dl class="kv"><dt>Transformer size</dt><dd id="hist-ts">0.62M parameters</dd><dt>MLP size</dt><dd id="hist-ms">2.84M parameters</dd></dl>
+  <p class="note">From the paper’s Table IV: 768 lines per setting. The transformer stays the same size; the MLP grows as the window grows.</p>
+</section>
+<section class="slide" data-c="8">
+  <span class="step paper">In this paper</span>
+  <h3 class="h sm">A tiny transformer, chosen with care</h3>
+  <p class="t">The student looks back 32 steps (0.64 seconds) using a transformer with 3 layers and 4 attention heads: about 0.62 million <button class="w" data-t="params">parameters</button>.</p>
+  <p class="t">Both designs level off from about 16 steps. Past that, extra memory adds little.</p>
+  <p class="hook"><b>So what:</b> a newer design can be both better and smaller. Worth asking when someone says “we need a bigger model”.</p>
+</section>
+<section class="slide" data-c="8">
+  <span class="step check">Check</span>
+  <h3 class="h sm">Why does the student need a history window at all?</h3>
+  <div class="opts" data-check="8">
+    <button class="opt" data-ok="1" data-why="Right. Movement over time reveals what one snapshot can’t, like whether the board is tipping.">One moment can’t show which way things are moving</button>
+    <button class="opt" data-ok="0" data-why="The window holds the robot’s own recent senses, not saved tricks.">To store every trick it has learned</button>
+    <button class="opt" data-ok="0" data-why="It does the opposite: the transformer stays small however long the window.">Longer windows make the model smaller</button>
+  </div>
+  <p class="verdict" hidden></p>
+</section>
+
+<!-- C9 measuring the whole job -->
+<section class="slide" data-c="9">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: <b>3 to 8</b>, all of it</span>
+  <h3 class="h sm">Score the whole job, not each step</h3>
+  <p class="t">The test is a <button class="w" data-t="line">trick line</button>: four tricks in a fixed order. A fall ends the line.</p>
+  <div class="line4"><span><b>1</b>ollie</span><span><b>2</b>kickflip</span><span><b>3</b>manual</span><span><b>4</b>pop shove-it</span></div>
+  <p class="t">Each landed trick adds 0.25 to the line score, so a perfect line scores 1.0. A full line means all four landed.</p>
+</section>
+<section class="slide" data-c="9">
+  <span class="step try">Try it</span>
+  <h3 class="h sm">Why small misses add up</h3>
+  <label class="note" for="cp">Each trick lands <b id="cp-v">80%</b> of the time</label>
+  <input id="cp" type="range" min="50" max="99" value="80">
+  <label class="note" for="cn">Tricks in a row: <b id="cn-v">4</b></label>
+  <input id="cn" type="range" min="1" max="8" value="4">
+  <div class="card"><span class="big" id="cp-out">41%<small>of attempts land every trick</small></span></div>
+  <p class="note">Illustration: multiply the chances (0.8 × 0.8 × 0.8 × 0.8 ≈ 0.41). Real tricks aren’t independent, but the lesson holds.</p>
+</section>
+<section class="slide" data-c="9">
+  <span class="step paper">In this paper</span>
+  <h3 class="h sm">What the student actually achieved</h3>
+  <div class="cmp">
+    <div><div class="lab"><span>Teachers, seeing everything</span><b>85.5%</b></div><span class="trk"><i style="width:85.5%"></i></span></div>
+    <div><div class="lab"><span>Student + a motion sensor on the board</span><b>57.8%</b></div><span class="trk"><i style="width:57.8%"></i></span></div>
+    <div><div class="lab"><span>Student, transformer</span><b>42.1%</b></div><span class="trk hi"><i style="width:42.1%"></i></span></div>
+    <div><div class="lab"><span>Student, MLP</span><b>24.5%</b></div><span class="trk"><i style="width:24.5%"></i></span></div>
+  </div>
+  <p class="note">Full lines landed. Student rows use a 64-step window; line scores 0.684 and 0.564. The board sensor (an <button class="w" data-t="imu">IMU</button>) is from the paper’s discussion.</p>
+  <p class="hook"><b>So what:</b> the gap from 42% to 85.5% is the price of not seeing the board.</p>
+</section>
+<section class="slide" data-c="9">
+  <span class="step check">Check</span>
+  <h3 class="h sm">A student lands 42% of full lines. Roughly how often does it land each trick?</h3>
+  <div class="opts" data-check="9">
+    <button class="opt" data-ok="0" data-why="Each trick has to be far more reliable than the whole line.">About 42% of the time</button>
+    <button class="opt" data-ok="1" data-why="Right. 0.8 to the power of 4 is about 0.41. A line needs every trick, so each one has to be far more reliable.">About 80% of the time</button>
+    <button class="opt" data-ok="0" data-why="That would land the line about 4 times in 5, not 4 in 10.">About 95% of the time</button>
+  </div>
+  <p class="verdict" hidden></p>
+  <p class="note">Rough maths: it assumes each trick is equally hard and independent.</p>
+</section>
+
+<!-- C10 sim to real -->
+<section class="slide" data-c="10">
+  <span class="step idea">Idea</span>
+  <span class="builds">Builds on: <b>2 · simulator</b></span>
+  <h3 class="h sm">A simulator is never exactly real</h3>
+  <p class="t">Real motors react a little late. A real board is a bit heavier or grippier than the model. A policy that relies on the simulator’s exact physics can fail on the first real ride. Getting across that gap is called <button class="w" data-t="s2r">sim to real</button>.</p>
+  <p class="t">The usual fix is <button class="w" data-t="dr">domain randomisation</button>: change the simulator a little on every practice run so the policy can’t count on any one exact setup.</p>
+</section>
+<section class="slide" data-c="10">
+  <span class="step try">Try it</span>
+  <h3 class="h sm">Shuffle the world</h3>
+  <p class="t">Each press starts a new practice run with slightly different physics.</p>
+  <div class="rand" aria-live="polite">
+    <div>Board weight<b id="dr-m">2.08 kg</b></div>
+    <div>Wheel grip<b id="dr-f">100%</b></div>
+    <div>Motor delay<b id="dr-d">0 ms</b></div>
+    <div>Ground<b id="dr-g">flat</b></div>
+  </div>
+  <button class="pill solid" id="dr-go">New practice run</button>
+  <p class="note">Illustration: 2.08 kg is the paper’s board; the ranges are made up. The authors list this as future work for a real robot.</p>
+</section>
+<section class="slide" data-c="10">
+  <span class="step paper">In this paper</span>
+  <h3 class="h sm">What the authors say is still missing</h3>
+  <p class="t">All results are in simulation. To move to a real G1, they say they would need:</p>
+  <ul class="t" style="margin:0;padding-left:18px;display:grid;gap:4px">
+    <li>domain randomisation for motor delays and board differences</li>
+    <li>better estimates of the robot’s own speed</li>
+    <li>measurements of the real board’s properties</li>
+  </ul>
+  <p class="t">And without eyes on the board or touch in the feet, the robot senses the board poorly. Human skaters use both.</p>
+  <p class="hook"><b>So what:</b> “works in simulation” is an early milestone, not a launch date.</p>
+</section>
+<section class="slide" data-c="10">
+  <span class="step check">Check</span>
+  <h3 class="h sm">A robotics startup demos a skill in simulation. What should a PM ask first?</h3>
+  <div class="opts" data-check="10">
+    <button class="opt" data-ok="0" data-why="Practice volume matters less than whether the skill survives the real world.">How many hours did it practise?</button>
+    <button class="opt" data-ok="0" data-why="Model size doesn’t tell you whether it works on hardware.">How big is the model?</button>
+    <button class="opt" data-ok="1" data-why="Right. Sim to real is where timelines slip, so ask what was tested on hardware.">What has it done on a real robot?</button>
+  </div>
+  <p class="verdict" hidden></p>
+</section>
+
+<!-- wrap-up -->
+<section class="slide" data-c="11">
+  <span class="step paper">The whole recipe</span>
+  <h3 class="h sm">All ten ideas in one picture</h3>
+  <div class="recipe">
+    <div class="rstep"><span class="n">1</span><span>Build the robot and board in a simulator<small>ideas 1 and 2</small></span></div>
+    <div class="rstep"><span class="n">2</span><span>Train one cheating specialist per trick, scoring each stage<small>ideas 3, 4 and 5</small></span></div>
+    <div class="rstep"><span class="n">3</span><span>A student copies them, then learns from its own mistakes<small>ideas 6 and 7</small></span></div>
+    <div class="rstep"><span class="n">4</span><span>The student uses memory to sense the board it can’t see<small>idea 8</small></span></div>
+    <div class="rstep"><span class="n">5</span><span>Judge it on whole lines, then plan the move to a real robot<small>ideas 9 and 10</small></span></div>
+  </div>
+  <p class="hook"><b>Why it matters:</b> robot makers like Figure AI and Physical Intelligence use the same pattern: train skills one by one, then merge them into one robot brain that runs on the robot’s own senses.</p>
+</section>
+<section class="slide" data-c="11">
+  <span class="step check">Final call</span>
+  <h3 class="h sm">Your warehouse robot gets each of its 4 steps right 90% of the time. How often does it finish the whole job?</h3>
+  <div class="opts" data-check="11">
+    <button class="opt" data-ok="0" data-why="Each step’s chance multiplies, so the whole job is lower.">About 90% of the time</button>
+    <button class="opt" data-ok="1" data-why="Right. 0.9 × 0.9 × 0.9 × 0.9 ≈ 0.66. That’s why the paper scores full lines, not single tricks.">About 66% of the time</button>
+    <button class="opt" data-ok="0" data-why="That would be four steps at about 77% each.">About 36% of the time</button>
+  </div>
+  <p class="verdict" hidden></p>
+  <p class="note">Words you tapped today: <b id="learnt">none yet</b></p>
+</section>
+
+      </div>
+      <div class="nav"><button class="back" id="back">Back</button><button class="next" id="next">Next</button></div>
+    </div></div>
+  </div>
+
+  <section class="notes" aria-label="Notes">
+    <div><b>How this differs from round 2</b><span>Ten ideas in order instead of ten loose slides. Each idea says which earlier ones it builds on, and the ladder marks the ones you’ve passed.</span></div>
+    <div><b>Demos</b><span>Five you can poke: decisions per trick, trial and error, two ways to score, history window (real numbers from the paper) and how small misses add up.</span></div>
+    <div><b>In the real app</b><span>Ideas you’ve passed would stay learned, so a later robotics paper skips them or shrinks them to a reminder.</span></div>
+    <div><b>Size</b><span>42 slides for this paper. Papers that reuse ideas you know would be shorter.</span></div>
+  </section>
+</div>
+
+<template id="sheet-tpl">
+  <div class="sheet-scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-labelledby="sheet-title">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="sheet-top"><b id="sheet-title"></b><button class="x" data-close aria-label="Close">×</button></div>
+    <p class="def"></p>
+    <p class="ex"></p>
+    <p class="here"></p>
+    <p class="pm"></p>
+    <p class="learnt" hidden></p>
+  </div>
+</template>
+
+<script>
+(function () {
+  var CONCEPTS = [
+    ['Start', 'The paper in one line', ''],
+    ['Joints and policy', 'What the robot controls', ''],
+    ['Simulator', 'Practice in a physics game', '1'],
+    ['Reinforcement learning', 'Trial and error with a score', '1, 2'],
+    ['Reward stages', 'Points along the way', '3'],
+    ['The cheating teacher', 'Privileged data', '2, 3'],
+    ['Copying', 'Behaviour cloning', '5'],
+    ['Learning from mistakes', 'DAgger', '6'],
+    ['Memory', 'History window and transformer', '1'],
+    ['Whole-job scoring', 'Trick lines and compounding', '3–8'],
+    ['Sim to real', 'Domain randomisation', '2'],
+    ['Wrap-up', 'The recipe and a final call', 'all']
+  ];
+  var T = {
+    sim: ['Simulator', 'Software that recreates physics so a robot can practise in a virtual world.', 'A flight simulator for a robot’s body. A fall costs nothing.', 'MuJoCo, updating physics 1,600 times a second.', 'Cheap practice is why robot learning moves fast. The question is always how much carries over to reality.'],
+    policy: ['Policy', 'The robot’s decision rule: what it senses goes in, what to do comes out.', 'A driver’s habits: see a red light, press the brake.', 'Each policy outputs target angles for the G1’s joints, 50 times a second.', '“Training a robot” always means improving its policy.'],
+    g1: ['Unitree G1', 'A small humanoid robot sold by Unitree, a Chinese robot maker.', 'Roughly child-sized: about 33 kg in the paper’s model.', 'The only robot used, and only in simulation.', 'Cheap, widely sold robots let university labs do work that once needed a big company.'],
+    rl: ['Reinforcement learning', 'Learning by trial and error: try, get a score, shift toward what scored higher.', 'Training a dog with treats, millions of times over.', 'Each specialist practised 441 to 550 million steps.', 'The same idea makes chatbots more helpful, by scoring answers people prefer.'],
+    reward: ['Reward', 'The score that tells a learning policy how well an attempt went.', 'Points in a game. The player chases more of them.', 'Points for each stage of a trick, from riding to landing.', 'What you reward is what you get, for robots and for teams.'],
+    specialist: ['Specialist', 'A policy trained to do one narrow job very well.', 'A coach who only teaches kickflips.', 'Four, one per trick.', 'Specialists are easier to train. Combining them is the hard part, and the paper’s real contribution.'],
+    ppo: ['PPO', 'Proximal policy optimisation: a popular reinforcement learning method that improves the policy in small, safe steps.', 'Adjusting a recipe a pinch at a time instead of rewriting it.', 'Used to train all four specialists.', 'It’s the workhorse method. Seeing it in a paper means “standard trial-and-error training”.'],
+    reffree: ['Reference-free', 'Learning a skill without a recording of a person to copy.', 'Learning a dance from its rules, not from a video.', 'No motion capture of human skaters at all.', 'Recordings are costly to collect, so skipping them makes new skills cheaper to add.'],
+    fsm: ['State machine', 'A simple tracker that knows which stage something is in and what counts as moving to the next.', 'A parcel tracker: ordered, packed, shipped, delivered.', 'It follows each attempt through ride, crouch, pop, air, land.', 'The same tool runs checkout flows and order statuses in apps you build.'],
+    proprio: ['Proprioception', 'Your body’s sense of where its own parts are, without looking.', 'Shut your eyes and touch your nose.', 'The student gets only the robot’s own senses: 147 numbers.', 'Robots that rely on their own senses need fewer extra cameras, so they’re cheaper and tougher.'],
+    priv: ['Privileged data', 'Information the simulator has that a real robot could never measure.', 'Exam answers the teacher has but the student doesn’t.', 'Board position, speed and every force: 349 numbers versus 147.', 'It speeds up learning, as long as you later teach a version that works without it.'],
+    ts: ['Teacher and student', 'A strong model trains a weaker or smaller one by example.', 'An apprentice working under a master’s eye.', 'Four cheating teachers train one student that only uses the robot’s senses.', 'This is how big AI models are shrunk into small ones that run on a phone.'],
+    bc: ['Behaviour cloning', 'Learning by copying an expert’s action in each situation.', 'Learning to cook by copying a chef’s every move.', 'About 7.4 million moments recorded from the teachers.', 'Fast to train, but the copy drifts in situations the expert never showed it.'],
+    dagger: ['DAgger', 'Short for “dataset aggregation”. The student acts; the teacher labels what it should have done in the spots the student actually reached.', 'An instructor talking you through your own driving mistakes.', '12 rounds. With none, the student landed no full lines.', 'Learning from your own mistakes beats studying perfect examples.'],
+    generalist: ['Generalist', 'One model that does many jobs, instead of one model per job.', 'One skater who knows every trick.', 'One student that rides the whole line.', 'One generalist is cheaper to run and update than a pile of specialists.'],
+    distill: ['Distillation', 'Moving skill from a big or better-informed model into a smaller or less-informed one.', 'An expert writing a cheat sheet a beginner can use.', 'Four teachers’ skills go into one student.', 'It’s how companies ship AI cheap enough to run on a device or at scale.'],
+    history: ['History window', 'How far back a model looks before deciding what to do next.', 'Remembering the last few seconds of a conversation, not the whole day.', '32 steps, 0.64 seconds. Gains level off from about 16 steps.', 'More memory costs more computing. Use the shortest window that works.'],
+    transformer: ['Transformer', 'The design inside chatbots: each input looks at the others and decides which matter most.', 'Reading a whole sentence at once and noticing which words relate.', 'A small one reads the student’s last 32 moments.', 'One building block now runs text, images and robots, so progress spreads between fields.'],
+    mlp: ['MLP', 'Multilayer perceptron: an older, simpler model that passes numbers through a few layers.', 'A plain calculator chain, versus a transformer’s “look at everything”.', 'The comparison design: 24.5% full lines against 42.1%, and up to 5.51M parameters.', 'Newer designs can be both better and smaller.'],
+    params: ['Parameters', 'The adjustable numbers inside a model. Training tunes them; more usually means bigger and costlier.', 'The knobs on a giant mixing desk.', 'About 0.62 million in the student, tiny by AI standards.', 'Small models run on the robot itself, with no connection needed.'],
+    line: ['Trick line', 'A set sequence of tricks done back to back. A fall ends it.', 'A gymnastics routine, not a single move.', 'Ollie, kickflip, manual, pop shove-it, in that order.', 'Judging the whole sequence shows real reliability; single steps hide it.'],
+    imu: ['IMU', 'Inertial measurement unit: a small sensor that feels tilt and acceleration, like the one that rotates your phone screen.', 'Your inner ear, as a chip.', 'The robot has one in its body. Adding one to the board lifted full lines to 57.8%.', 'A cheap extra sensor can beat a lot of clever software.'],
+    s2r: ['Sim to real', 'Moving a skill learned in a simulator onto a physical robot.', 'A pilot moving from simulator to real plane.', 'Not done yet: every result is in simulation.', 'This is where robot timelines slip. Plan for it as its own milestone.'],
+    dr: ['Domain randomisation', 'Changing the simulator slightly on every practice run so the policy can’t rely on one exact setup.', 'Practising free throws in a different gym each day.', 'Listed as needed for a real robot: motor delays and board differences.', 'It’s the main way teams make simulator skills survive reality.']
+  };
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var screen = document.getElementById('screen');
+  var ladder = document.getElementById('ladder');
+  var passed = {};
+  var tapped = [];
+  var cur = 0;
+
+  CONCEPTS.forEach(function (c, i) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.className = 'rung'; b.type = 'button'; b.setAttribute('data-go', i);
+    var n = document.createElement('span'); n.className = 'n'; n.textContent = i === 0 ? '·' : i === 11 ? '✓' : i;
+    var tx = document.createElement('span');
+    var bb = document.createElement('b'); bb.textContent = c[0];
+    var sm = document.createElement('small'); sm.textContent = c[1] + (c[2] ? ' · builds on ' + c[2] : '');
+    tx.append(bb, sm); b.append(n, tx); li.appendChild(b); ladder.appendChild(li);
+  });
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.hidden = k !== cur; });
+    var c = +slides[cur].getAttribute('data-c');
+    var inC = slides.filter(function (s) { return +s.getAttribute('data-c') === c; });
+    var pos = inC.indexOf(slides[cur]) + 1;
+    document.getElementById('where-c').textContent = c === 0 ? 'Start' : c === 11 ? 'Wrap-up' : 'Idea ' + c + ' of 10 · ' + CONCEPTS[c][0];
+    document.getElementById('where-n').textContent = pos + ' / ' + inC.length;
+    document.getElementById('prog').style.width = ((cur + 1) / slides.length * 100) + '%';
+    document.getElementById('back').disabled = cur === 0;
+    var nx = document.getElementById('next');
+    nx.disabled = cur === slides.length - 1;
+    nx.textContent = cur === slides.length - 1 ? 'Done' : 'Next';
+    ladder.querySelectorAll('.rung').forEach(function (r, k) {
+      r.classList.toggle('on', k === c);
+      r.classList.toggle('done', !!passed[k]);
+      if (k === c) r.setAttribute('aria-current', 'step'); else r.removeAttribute('aria-current');
+    });
+    var on = ladder.querySelector('.rung.on');
+    if (on && window.matchMedia('(max-width: 820px)').matches) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    slides[cur].scrollTop = 0;
+    closeSheet();
+  }
+  document.getElementById('back').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+  ladder.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-go]'); if (!r) return;
+    var c = +r.getAttribute('data-go');
+    show(slides.findIndex(function (s) { return +s.getAttribute('data-c') === c; }));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.matches('input, textarea')) return;
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'Escape') closeSheet();
+  });
+
+  // checks
+  document.querySelectorAll('[data-check]').forEach(function (g) {
+    var v = g.parentElement.querySelector('.verdict');
+    g.addEventListener('click', function (e) {
+      var o = e.target.closest('.opt'); if (!o) return;
+      g.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('right', 'wrong'); });
+      var ok = o.getAttribute('data-ok') === '1';
+      o.classList.add(ok ? 'right' : 'wrong');
+      v.hidden = false; v.textContent = o.getAttribute('data-why');
+      v.classList.toggle('no', !ok);
+      if (ok) { passed[+g.getAttribute('data-check')] = true; show(cur); }
+    });
+  });
+
+  // sheet
+  screen.appendChild(document.getElementById('sheet-tpl').content.cloneNode(true));
+  var sheet = screen.querySelector('.sheet');
+  var lastW = null;
+  function closeSheet() {
+    if (!screen.classList.contains('open')) return;
+    screen.classList.remove('open');
+    screen.querySelectorAll('.w[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    if (lastW && !lastW.closest('[hidden]')) lastW.focus({ preventScroll: true });
+  }
+  screen.addEventListener('click', function (e) {
+    var w = e.target.closest('.w');
+    if (w) {
+      var k = w.getAttribute('data-t'), d = T[k]; if (!d) return;
+      screen.querySelectorAll('.w[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      w.setAttribute('aria-expanded', 'true'); lastW = w;
+      sheet.querySelector('#sheet-title').textContent = d[0];
+      sheet.querySelector('.def').textContent = d[1];
+      sheet.querySelector('.ex').textContent = d[2];
+      sheet.querySelector('.here').textContent = d[3];
+      sheet.querySelector('.pm').textContent = 'Why PMs care: ' + d[4];
+      if (tapped.indexOf(d[0]) < 0) tapped.push(d[0]);
+      var l = sheet.querySelector('.learnt'); l.hidden = false; l.textContent = 'Added to your words · ' + tapped.length + ' so far';
+      document.getElementById('learnt').textContent = tapped.join(', ');
+      screen.classList.add('open');
+      sheet.querySelector('.x').focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('[data-close]')) closeSheet();
+  });
+
+  // demo: decisions per trick
+  var secs = document.getElementById('secs');
+  function secsUpd() {
+    var s = +secs.value, d = Math.round(s * 50);
+    document.getElementById('secs-v').textContent = s.toFixed(1);
+    document.getElementById('secs-d').textContent = d.toLocaleString('en-US');
+    document.getElementById('secs-j').textContent = (d * 29).toLocaleString('en-US');
+    var t = document.getElementById('secs-t'); t.innerHTML = '';
+    for (var i = 0; i < 60; i++) { var b = document.createElement('i'); if (i < Math.round(d / 5)) b.className = 'd'; t.appendChild(b); }
+  }
+  secs.addEventListener('input', secsUpd); secsUpd();
+
+  // demo: robots dots
+  var dots = document.getElementById('dots');
+  for (var i = 0; i < 256; i++) dots.appendChild(document.createElement('i'));
+
+  // demo: crouch trial and error (illustration; best depth hidden at 62%)
+  var BEST = 62, cr = document.getElementById('crouch'), hist = document.getElementById('crouch-h'), timer = null;
+  function score(x) { return Math.max(0, 100 - Math.pow((x - BEST) / 2.6, 2)); }
+  function tryAt(x) {
+    var s = Math.round(score(x));
+    document.getElementById('crouch-m').style.width = s + '%';
+    document.getElementById('crouch-r').textContent = 'Crouch ' + Math.round(x) + '% scored ' + s + ' of 100' + (s >= 95 ? '. That’s about the best there is.' : s >= 60 ? '. Getting close.' : '.');
+    var d = document.createElement('i'); d.className = s >= 80 ? 'g' : s >= 40 ? 'm' : ''; hist.appendChild(d);
+    if (hist.children.length > 120) hist.removeChild(hist.firstChild);
+  }
+  cr.addEventListener('input', function () { document.getElementById('crouch-v').textContent = cr.value; });
+  document.getElementById('crouch-try').addEventListener('click', function () { tryAt(+cr.value); });
+  document.getElementById('crouch-auto').addEventListener('click', function () {
+    if (timer) return;
+    var x = +cr.value, best = score(x), n = 0, step = 18;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function tick() {
+      var cand = Math.max(0, Math.min(100, x + (Math.random() * 2 - 1) * step));
+      if (score(cand) >= best) { x = cand; best = score(cand); }
+      step = Math.max(1.5, step * 0.985); n++;
+      cr.value = Math.round(x); document.getElementById('crouch-v').textContent = cr.value;
+      if (!reduce || n % 40 === 0 || n === 200) tryAt(x);
+      if (n >= 200) { clearInterval(timer); timer = null; document.getElementById('crouch-r').textContent += ' After 200 tries it settled near ' + Math.round(x) + '%, found by trial and error alone.'; }
+    }
+    if (reduce) { while (n < 200) tick(); } else timer = setInterval(tick, 18);
+  });
+
+  // demo: scoring switch
+  var land = document.getElementById('sc-land'), stg = document.getElementById('sc-stage');
+  function scSet(staged) {
+    land.setAttribute('aria-pressed', String(!staged)); stg.setAttribute('aria-pressed', String(staged));
+    var spans = document.querySelectorAll('#sc-stg span');
+    spans.forEach(function (s, i) { s.className = staged ? (i < 3 ? 'hit' : i === 3 ? 'fail' : '') : (i === 4 ? 'fail' : ''); });
+    document.getElementById('sc-pts').textContent = staged ? '3 of 5 stages' : '0 points';
+    document.getElementById('sc-msg').textContent = staged ? 'Something to learn from: this crouch and pop were good, keep them. The air phase needs work.' : 'Nothing to learn from: this attempt looks the same as falling at the start.';
+  }
+  land.addEventListener('click', function () { scSet(false); });
+  stg.addEventListener('click', function () { scSet(true); });
+  scSet(false);
+
+  // demo: drift
+  var fix = document.getElementById('drift-fix');
+  fix.addEventListener('click', function () {
+    var on = fix.getAttribute('aria-pressed') !== 'true';
+    fix.setAttribute('aria-pressed', String(on));
+    var p = document.getElementById('drift-p'), l = document.getElementById('drift-l');
+    p.setAttribute('d', on ? 'M10 75 C 60 79, 90 70, 130 77 S 200 72, 240 76 S 280 74, 290 75' : 'M10 75 C 80 76, 140 70, 190 58 S 260 30, 290 18');
+    p.setAttribute('stroke', on ? 'oklch(48% 0.12 155)' : 'oklch(52% 0.18 25)');
+    l.setAttribute('fill', on ? 'oklch(48% 0.12 155)' : 'oklch(52% 0.18 25)');
+    l.setAttribute('y', on ? '96' : '24');
+    l.textContent = on ? 'copy, corrected' : 'copy, off course';
+    fix.textContent = on ? 'Remove corrections' : 'Add corrections (idea 7)';
+    document.getElementById('drift-n').textContent = on ? 'With corrections from the teacher in the spots it drifts into, the copy stays close. That’s idea 7. Illustration, not the paper’s data.' : 'Illustration of the idea, not the paper’s data.';
+  });
+
+  // demo: DAgger rounds
+  var rounds = document.getElementById('rounds');
+  [0.5, 0.25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].forEach(function (beta) {
+    var c = document.createElement('i'); c.style.height = '100%';
+    var b = document.createElement('b'); b.style.height = (beta * 100) + '%'; c.appendChild(b); rounds.appendChild(c);
+  });
+
+  // demo: history window, Table IV
+  var K = [2, 4, 8, 16, 32, 64];
+  var TR = [[28.0, 0.62], [29.4, 0.62], [35.9, 0.62], [40.6, 0.62], [40.0, 0.62], [42.1, 0.63]];
+  var ML = [[10.8, 0.34], [16.1, 0.50], [17.8, 0.84], [23.3, 1.50], [18.1, 2.84], [24.5, 5.51]];
+  var hs = document.getElementById('hist');
+  function hUpd() {
+    var i = +hs.value, k = K[i];
+    document.getElementById('hist-v').textContent = k + ' steps (' + (k * 0.02).toFixed(2) + ' s)';
+    document.getElementById('hist-tp').textContent = TR[i][0].toFixed(1) + '%';
+    document.getElementById('hist-mp').textContent = ML[i][0].toFixed(1) + '%';
+    document.getElementById('hist-tb').style.width = TR[i][0] + '%';
+    document.getElementById('hist-mb').style.width = ML[i][0] + '%';
+    document.getElementById('hist-ts').textContent = TR[i][1].toFixed(2) + 'M parameters';
+    document.getElementById('hist-ms').textContent = ML[i][1].toFixed(2) + 'M parameters';
+    var w = document.getElementById('hist-w'); w.innerHTML = '';
+    var cells = 32, lit = Math.round(k / 64 * (cells - 1));
+    for (var j = 0; j < cells; j++) { var c = document.createElement('i'); if (j === cells - 1) c.className = 'now'; else if (j >= cells - 1 - lit) c.className = 'on'; w.appendChild(c); }
+  }
+  hs.addEventListener('input', hUpd); hUpd();
+
+  // demo: compounding
+  var cp = document.getElementById('cp'), cn = document.getElementById('cn');
+  function cUpd() {
+    var p = +cp.value / 100, n = +cn.value, r = Math.pow(p, n);
+    document.getElementById('cp-v').textContent = cp.value + '%';
+    document.getElementById('cn-v').textContent = n;
+    var o = document.getElementById('cp-out');
+    o.firstChild.nodeValue = Math.round(r * 100) + '%';
+  }
+  cp.addEventListener('input', cUpd); cn.addEventListener('input', cUpd); cUpd();
+
+  // demo: domain randomisation (illustrative ranges)
+  document.getElementById('dr-go').addEventListener('click', function () {
+    var r = function (a, b) { return a + Math.random() * (b - a); };
+    document.getElementById('dr-m').textContent = r(1.8, 2.4).toFixed(2) + ' kg';
+    document.getElementById('dr-f').textContent = Math.round(r(80, 120)) + '%';
+    document.getElementById('dr-d').textContent = Math.round(r(0, 30)) + ' ms';
+    document.getElementById('dr-g').textContent = ['flat', 'slightly bumpy', 'slight slope', 'smooth concrete'][Math.floor(Math.random() * 4)];
+  });
+
+  show(0);
+})();
+</script>

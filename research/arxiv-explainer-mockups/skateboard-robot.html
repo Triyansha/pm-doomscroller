@@ -1,0 +1,425 @@
+<title>Skateboarding Robot Explainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif&display=swap">
+<style>
+/* Layout: a review sheet. Intro (where the paper came from), then the story as a strip of phone frames,
+   one per slide, where every underlined word opens its explainer in a sheet inside that phone, then notes.
+   Page tokens follow the viewer's theme, dark first like the app. Inside each phone: one story paper
+   (fixed light: cool concrete grey with a grip-tape orange accent), as the app renders it. */
+:root {
+  --bg: oklch(13% 0.02 275);
+  --fg: oklch(95% 0.01 260);
+  --muted: oklch(74% 0.03 270);
+  --rule: oklch(30% 0.04 275);
+  --mark: oklch(86% 0.14 198);
+  --frame: oklch(7% 0.01 275);
+  --shadow: oklch(4% 0.01 275 / 0.6);
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+
+  --p-paper: oklch(94% 0.006 250);
+  --p-ink: oklch(21% 0.02 260);
+  --p-muted: oklch(43% 0.02 255);
+  --p-rule: oklch(84% 0.01 250);
+  --p-card: oklch(98.5% 0.004 250);
+  --p-accent: oklch(52% 0.17 42);
+  --p-accent-soft: oklch(52% 0.17 42 / 0.12);
+  --p-on-accent: oklch(98% 0.01 60);
+  --p-cool: oklch(50% 0.1 205);
+  --p-scrim: oklch(20% 0.02 260 / 0.35);
+  --r-phone: 30px; --r-card: 14px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: oklch(97% 0.006 260); --fg: oklch(20% 0.03 270); --muted: oklch(44% 0.025 270);
+    --rule: oklch(87% 0.012 265); --mark: oklch(50% 0.1 205); --frame: oklch(22% 0.03 275);
+    --shadow: oklch(30% 0.02 275 / 0.25); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: oklch(97% 0.006 260); --fg: oklch(20% 0.03 270); --muted: oklch(44% 0.025 270);
+  --rule: oklch(87% 0.012 265); --mark: oklch(50% 0.1 205); --frame: oklch(22% 0.03 275);
+  --shadow: oklch(30% 0.02 275 / 0.25); color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; margin: 0; overflow-x: clip; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.intro { display: grid; gap: 18px; max-width: 72ch; }
+.intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 6.5vw, 60px); line-height: 1.02; }
+.intro p { color: var(--muted); font-size: 17px; }
+.src { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; padding-block: 14px; border-block: 1px solid var(--rule); font-size: 14px; }
+.src dt { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.src dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.how { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--muted); }
+.how b { color: var(--fg); font-weight: 600; }
+
+.strip { display: flex; gap: 20px; overflow-x: auto; padding: 8px 4px 22px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.shot { flex: none; display: grid; gap: 10px; scroll-snap-align: start; width: 300px; margin: 0; }
+.cap { font-size: 13px; color: var(--muted); }
+.cap b { color: var(--fg); font-weight: 600; }
+
+/* phone */
+.phone { position: relative; width: 300px; height: 620px; border-radius: var(--r-phone); background: var(--frame); padding: 8px; box-shadow: 0 18px 40px var(--shadow); }
+.screen { position: relative; height: 100%; border-radius: 23px; overflow: hidden; background: var(--p-paper); color: var(--p-ink); display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px; font-size: 12.5px; font-weight: 600; border-bottom: 1px solid var(--p-rule); background: color-mix(in oklch, var(--p-paper) 80%, white); }
+.bar .name { flex: 1; white-space: nowrap; }
+.streak { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; opacity: .8; }
+.burger { width: 18px; height: 12px; display: grid; gap: 3px; } .burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+.body { flex: 1; min-height: 0; padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 11px; overflow: hidden; }
+.kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-muted); }
+.h { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.04; }
+.h.sm { font-size: 23px; }
+.t { font-size: 14px; line-height: 1.5; }
+.t.muted, .note { color: var(--p-muted); }
+.note { font-size: 12px; line-height: 1.4; }
+.hook { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--p-rule); font-size: 13px; line-height: 1.4; }
+.hook b { color: var(--p-accent); font-weight: 600; }
+.dots { flex: none; display: flex; justify-content: center; gap: 4px; padding: 0 0 12px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--p-rule); }
+.dots i.on { width: 14px; border-radius: 3px; background: var(--p-accent); }
+
+/* tappable words */
+.w { display: inline; font-weight: 500; color: var(--p-ink); text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-style: dotted; padding: 0; line-height: inherit; }
+.w:hover, .w[aria-expanded="true"] { background: var(--p-accent-soft); border-radius: 3px; }
+.hint { display: inline-flex; gap: 6px; align-items: center; width: fit-content; font-size: 11.5px; color: var(--p-muted); }
+.hint i { display: inline-block; width: 18px; border-bottom: 2px dotted var(--p-accent); }
+
+/* the word sheet inside a phone */
+.sheet-scrim { position: absolute; inset: 0; background: var(--p-scrim); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--p-card); border-radius: 20px 20px 0 0; padding: 10px 16px 16px; display: grid; gap: 8px; transform: translateY(105%); transition: transform .24s cubic-bezier(.2,.7,.2,1); box-shadow: 0 -12px 28px oklch(20% 0.02 260 / 0.18); max-height: 78%; overflow: auto; }
+.screen.open .sheet { transform: none; }
+.screen.open .sheet-scrim { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet-scrim { transition: none; } }
+.grab { justify-self: center; width: 36px; height: 4px; border-radius: 2px; background: var(--p-rule); }
+.sheet-top { display: flex; align-items: baseline; gap: 8px; }
+.sheet-top b { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.05; flex: 1; }
+.x { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--p-paper); font-size: 16px; line-height: 1; flex: none; }
+.sheet p { font-size: 13.5px; line-height: 1.45; }
+.sheet .ex { padding: 8px 10px; border-radius: 10px; background: var(--p-paper); font-size: 12.5px; line-height: 1.4; }
+.sheet .ex::before { content: "Picture it: "; font-weight: 600; }
+.sheet .here { font-size: 12.5px; color: var(--p-muted); }
+.sheet .here::before { content: "In this paper: "; font-weight: 600; color: var(--p-ink); }
+.sheet .pm { font-size: 12.5px; color: var(--p-accent); font-weight: 600; }
+
+/* visuals */
+.stages { display: flex; gap: 3px; }
+.stages span { flex: 1; text-align: center; font-size: 10.5px; font-family: var(--mono); padding: 7px 0; border-radius: 6px; background: var(--p-card); border: 1px solid var(--p-rule); }
+.stages span:nth-child(3) { background: var(--p-accent); color: var(--p-on-accent); border-color: var(--p-accent); }
+.tricks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.trick { padding: 8px 9px; border-radius: 10px; background: var(--p-card); border: 1px solid var(--p-rule); font-size: 12px; line-height: 1.3; }
+.trick b { display: block; font-size: 13px; }
+.trick span { color: var(--p-muted); font-variant-numeric: tabular-nums; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.side { border-radius: 12px; padding: 10px; display: grid; gap: 4px; align-content: start; }
+.side.teach { background: var(--p-ink); color: var(--p-paper); }
+.side.stud { background: var(--p-card); border: 1px solid var(--p-rule); }
+.side .num { font-family: var(--serif); font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.side small { font-size: 11.5px; line-height: 1.35; opacity: .85; }
+.side ul { margin: 2px 0 0; padding-left: 14px; font-size: 11.5px; line-height: 1.4; }
+.flow { display: grid; gap: 6px; }
+.fstep { display: grid; grid-template-columns: 24px 1fr; gap: 9px; align-items: start; font-size: 12.5px; line-height: 1.4; }
+.fstep .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 11px; background: var(--p-ink); color: var(--p-paper); }
+.fstep.key .n { background: var(--p-accent); color: var(--p-on-accent); }
+.window { display: flex; gap: 2px; align-items: end; height: 40px; }
+.window i { flex: 1; border-radius: 2px; background: var(--p-rule); height: 30%; }
+.window i.on { background: var(--p-cool); }
+.window i.now { background: var(--p-accent); height: 100%; }
+.wlab { display: flex; justify-content: space-between; font-size: 10.5px; font-family: var(--mono); color: var(--p-muted); }
+.size { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12px; align-items: baseline; }
+.size b { font-family: var(--serif); font-weight: 400; font-size: 22px; font-variant-numeric: tabular-nums; }
+.bars { display: grid; gap: 9px; }
+.brow { display: grid; gap: 3px; }
+.brow .lab { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; line-height: 1.3; }
+.brow .lab b { font-variant-numeric: tabular-nums; flex: none; }
+.track { height: 12px; border-radius: 4px; background: color-mix(in oklch, var(--p-ink) 7%, transparent); overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 4px; background: var(--p-ink); }
+.brow.hero .track i { background: var(--p-accent); }
+.brow.hero .lab b { color: var(--p-accent); }
+.limits { display: grid; gap: 7px; }
+.lim { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 12.5px; line-height: 1.4; }
+.lim::before { content: ""; width: 10px; height: 10px; margin-top: 4px; border-radius: 2px; border: 2px solid var(--p-accent); }
+.chain { display: grid; gap: 0; }
+.link { display: grid; grid-template-columns: 20px 1fr; gap: 9px; padding-bottom: 9px; position: relative; font-size: 12.5px; line-height: 1.38; }
+.link::before { content: ""; position: absolute; left: 9px; top: 18px; bottom: 0; width: 2px; background: var(--p-rule); }
+.link:last-child::before { display: none; }
+.link .n { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--p-accent); background: var(--p-paper); }
+.link:last-child .n { background: var(--p-accent); }
+.link b { display: block; font-size: 13px; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--p-rule); background: var(--p-card); font-size: 13.5px; min-height: 44px; }
+.opt.right { border-color: var(--p-accent); box-shadow: inset 0 0 0 1px var(--p-accent); }
+.opt.dim { opacity: .55; }
+.why { font-size: 12.5px; color: var(--p-muted); line-height: 1.4; }
+
+/* notes */
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; border-top: 1px solid var(--rule); }
+.notes div { padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 4px; min-width: 0; }
+.notes b { font-weight: 600; }
+.notes span { color: var(--muted); font-size: 15px; }
+</style>
+
+<div class="wrap">
+
+<header class="intro">
+  <span class="eyebrow">PM Doomscroller · research papers · round 2</span>
+  <h1>The latest AlphaSignal paper, explained from zero</h1>
+  <p>Tap any word with an orange dotted underline. Its explainer slides up inside the phone: what it means, a picture of it, what it means in this paper, and why a PM should care. Swipe the strip sideways for all ten slides.</p>
+  <dl class="src">
+    <dt>Picked from</dt><dd><a href="https://alphasignal.ai/?sort=latest" target="_blank" rel="noreferrer">AlphaSignal, latest</a> · its newest research paper on 13 Dec 2026</dd>
+    <dt>Paper</dt><dd>Proprioceptive Generalist Humanoid Skateboarding Trick Lines Distilled from Reference-Free Specialist RL Trick Policies</dd>
+    <dt>Authors</dt><dd>William Thibault and William Melek (University of Waterloo), Katja Mombaur (Karlsruhe Institute of Technology and Waterloo)</dd>
+    <dt>Posted</dt><dd>8 Dec 2026 · <a href="https://arxiv.org/abs/2612.13867" target="_blank" rel="noreferrer">arXiv 2612.13867</a> · Robotics</dd>
+  </dl>
+  <p class="how"><span><b>Written from</b> the paper itself on arXiv.</span><span>AlphaSignal chose the paper; its own write-ups are paywalled and not used.</span></p>
+</header>
+
+<div class="strip" role="region" aria-label="The story, one phone per slide" tabindex="0">
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">Research paper · Waterloo + KIT · Dec 2026</span>
+      <h3 class="h">A robot learned four skateboard tricks in a row, without ever seeing the board</h3>
+      <p class="t">A <button class="w" data-t="humanoid">humanoid robot</button> lands an ollie, a kickflip, a manual and a pop shove-it back to back. For now it does this only inside a <button class="w" data-t="sim">simulator</button>.</p>
+      <span class="hint"><i></i> tap an underlined word</span>
+      <p class="hook"><b>So what:</b> teaching a robot one skill is getting easy. Chaining skills without a fall is what useful robots need.</p>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div></div><figcaption class="cap"><b>1 · Cover.</b> A curiosity opener, with the catch (simulation only) up front.</figcaption></figure>
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">The problem</span>
+      <h3 class="h sm">The board isn’t bolted on, and the robot can’t see it</h3>
+      <p class="t">The board only touches the robot when the robot pushes on it. It can roll away, flip or shoot out from under a foot.</p>
+      <p class="t">The robot in this paper, a <button class="w" data-t="g1">Unitree G1</button>, has no camera pointed at the board and no pressure sensors in its feet. It has to ride on <button class="w" data-t="proprio">proprioception</button> alone.</p>
+      <p class="hook"><b>So what:</b> picture skating with your eyes shut, wearing thick boots.</p>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div></div><figcaption class="cap"><b>2 · The problem in everyday words.</b> Two terms, both tappable.</figcaption></figure>
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">Step 1 · one coach per trick</span>
+      <h3 class="h sm">Each trick is learned on its own, by trial and error</h3>
+      <p class="t">Four <button class="w" data-t="specialist">specialists</button> each practise one trick using <button class="w" data-t="rl">reinforcement learning</button>. None of them copy a human skater: the method is <button class="w" data-t="reffree">reference-free</button>.</p>
+      <p class="note">An airborne trick earns its <button class="w" data-t="reward">reward</button> in five stages:</p>
+      <div class="stages" aria-label="Ride, crouch, pop, air, land"><span>ride</span><span>crouch</span><span>pop</span><span>air</span><span>land</span></div>
+      <div class="tricks">
+        <div class="trick"><b>Ollie</b><span>63 of 64 landed</span></div>
+        <div class="trick"><b>Pop shove-it</b><span>64 of 64 landed</span></div>
+        <div class="trick"><b>Kickflip</b><span>62 of 64 landed</span></div>
+        <div class="trick"><b>Manual</b><span>61 of 64 held</span></div>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div></div><figcaption class="cap"><b>3 · Method, part 1.</b> The five stages turn “land a kickflip” into small wins the robot can find. Landing counts from Table II.</figcaption></figure>
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">Step 2 · the coaches cheat</span>
+      <h3 class="h sm">In the simulator, the coaches can see everything</h3>
+      <div class="split">
+        <div class="side teach"><span class="num">349</span><small>numbers the coach sees each moment</small><ul><li>exact board position</li><li>board speed</li><li>every contact and force</li></ul></div>
+        <div class="side stud"><span class="num">147</span><small>numbers a real robot can measure</small><ul><li>joint angles</li><li>body tilt</li><li>its own last moves</li></ul></div>
+      </div>
+      <p class="t">The extra information is <button class="w" data-t="priv">privileged data</button>. A real robot will never have it, so the next step hands the skill to a <button class="w" data-t="ts">student</button> that works without it.</p>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div></div><figcaption class="cap"><b>4 · Method, part 2.</b> The paper’s key trick is the gap between what the coach and the student can see.</figcaption></figure>
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">Step 3 · one student learns all four</span>
+      <h3 class="h sm">Copy the coach, then let the coach correct you</h3>
+      <div class="flow">
+        <div class="fstep"><span class="n">1</span><span>The coaches skate about 7.4 million moments, and the student studies them: <button class="w" data-t="bc">behaviour cloning</button>.</span></div>
+        <div class="fstep key"><span class="n">2</span><span>The student skates whole lines itself, and the coaches mark what they would have done instead: <button class="w" data-t="dagger">DAgger</button>. 12 rounds.</span></div>
+        <div class="fstep"><span class="n">3</span><span>The result is one <button class="w" data-t="generalist">generalist</button> that rides the whole line.</span></div>
+      </div>
+      <p class="hook"><b>From the paper:</b> without at least one round of step 2, the student landed no full lines.</p>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div></div><figcaption class="cap"><b>5 · Method, part 3.</b> Moving skill from coach to student is called <i>distillation</i>; the sheet explains it.</figcaption></figure>
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">The student’s brain</span>
+      <h3 class="h sm">A tiny version of the tech inside chatbots</h3>
+      <p class="t">The student is a small <button class="w" data-t="transformer">transformer</button> that looks back over its last 0.64 seconds of movement, its <button class="w" data-t="history">history window</button>.</p>
+      <div aria-label="32 past moments feed the next move">
+        <div class="window" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i></div>
+        <div class="wlab"><span>0.64 s ago</span><span>now: next move</span></div>
+      </div>
+      <div class="size"><b>0.62M</b><span><button class="w" data-t="params">parameters</button> in the student</span><b>~1,000×</b><span>fewer than a small chatbot model (our comparison, not the paper’s)</span></div>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  </div></div><figcaption class="cap"><b>6 · Connects to what you know.</b> It links back to the attention paper from round 1.</figcaption></figure>
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">What they found · full lines landed</span>
+      <h3 class="h sm">The student lands all four tricks about 4 times in 10</h3>
+      <div class="bars">
+        <div class="brow"><div class="lab"><span>Coaches, seeing everything</span><b>85.5%</b></div><span class="track"><i style="width:85.5%"></i></span></div>
+        <div class="brow"><div class="lab"><span>Student, plus a motion sensor on the board</span><b>57.8%</b></div><span class="track"><i style="width:57.8%"></i></span></div>
+        <div class="brow hero"><div class="lab"><span>Student, transformer</span><b>42.1%</b></div><span class="track"><i style="width:42.1%"></i></span></div>
+        <div class="brow"><div class="lab"><span>Student, older design (<button class="w" data-t="mlp">MLP</button>)</span><b>24.5%</b></div><span class="track"><i style="width:24.5%"></i></span></div>
+      </div>
+      <p class="note">768 attempted lines per student (3 runs × 256), each one an ollie, kickflip, manual, then pop shove-it. Student rows use a 64-step history; the board-sensor row is from the paper’s discussion.</p>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  </div></div><figcaption class="cap"><b>7 · Results, drawn to scale.</b> From Table IV and Section VII-C. The gap to 85.5% is what not seeing the board costs.</figcaption></figure>
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">What it doesn’t show yet</span>
+      <h3 class="h sm">Every result is in simulation</h3>
+      <div class="limits">
+        <div class="lim"><span>No real robot has done this yet. Getting there needs <button class="w" data-t="dr">domain randomisation</button> and better estimates of the robot’s own speed, the authors say.</span></div>
+        <div class="lim"><span>Without eyes on the board or touch in the feet, the robot senses the board badly. Human skaters use both.</span></div>
+        <div class="lim"><span>Next, the authors want skatepark features, grinds and safe bails.</span></div>
+      </div>
+      <p class="hook"><b>So what:</b> going from <button class="w" data-t="s2r">sim to real</button> is where robot timelines slip. Treat “in simulation” as an early milestone, not a launch date.</p>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+  </div></div><figcaption class="cap"><b>8 · Limits.</b> The authors’ own list, from Sections VII-C and VIII.</figcaption></figure>
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">Why it matters</span>
+      <h3 class="h sm">The recipe is bigger than skateboards</h3>
+      <div class="chain">
+        <div class="link"><span class="n"></span><div><b>Specialists, then one generalist</b>Train skills one at a time where it’s cheap, then merge them. Robot makers like Figure AI and Physical Intelligence face the same problem.</div></div>
+        <div class="link"><span class="n"></span><div><b>Coach sees more than the student</b>Big systems with extra information teach small ones that run on the device. Chat AI uses the same <button class="w" data-t="distill">distillation</button> idea.</div></div>
+        <div class="link"><span class="n"></span><div><b>For PMs</b>Measure the whole job, not each step. Four steps at 80% each finish only 41% of the time.</div></div>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+  </div></div><figcaption class="cap"><b>9 · Implications.</b> From the method to companies on your list, ending on the PM lesson. The 41% is our illustration.</figcaption></figure>
+
+  <figure class="shot"><div class="phone"><div class="screen">
+    <div class="bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="body">
+      <span class="kicker">Call it</span>
+      <h3 class="h sm">Your warehouse robot gets each of its 4 steps right 90% of the time. How often does it finish the whole job?</h3>
+      <div class="opts">
+        <button class="opt dim">About 90% of the time</button>
+        <button class="opt right">About 66% of the time</button>
+        <button class="opt dim">About 36% of the time</button>
+      </div>
+      <p class="why">0.9 × 0.9 × 0.9 × 0.9 ≈ 0.66. Small misses at each step add up. That’s why the paper scores full lines, not single tricks.</p>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+  </div></div><figcaption class="cap"><b>10 · Quiz.</b> A PM decision built on the paper’s own idea.</figcaption></figure>
+
+</div>
+
+<section class="notes" aria-label="Notes">
+  <div><b>How tapping works</b><span>Any underlined word opens a sheet from the bottom of the slide. Tap outside it, press ×, or press Esc to close. Words used inside an explainer are tappable too.</span></div>
+  <div><b>What each explainer holds</b><span>What the word means in plain words, a picture of it, what it means in this paper, and why a PM should care. 20 words for this paper.</span></div>
+  <div><b>Where the facts come from</b><span>Numbers and limits come from the paper’s own text on arXiv. Anything that’s our own comparison is labelled as ours.</span></div>
+  <div><b>To check before building</b><span>Whether AlphaSignal’s terms let us read its listing each night to pick papers. If not, we use the same four signals from round 1.</span></div>
+</section>
+
+</div>
+
+<template id="sheet-tpl">
+  <div class="sheet-scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="false" aria-labelledby="">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="sheet-top"><b></b><button class="x" data-close aria-label="Close">×</button></div>
+    <p class="def"></p>
+    <p class="ex"></p>
+    <p class="here"></p>
+    <p class="pm"></p>
+  </div>
+</template>
+
+<script>
+(function () {
+  var T = {
+    humanoid: ['Humanoid robot', 'A robot built in a human shape: two legs, two arms, a body and a head.', 'Like a mannequin that can balance and move its joints on command.', 'A Unitree G1 with 29 motorised joints.', 'Human-shaped robots can use spaces, tools and stairs built for people, which is why so much money is going into them.'],
+    sim: ['Simulator', 'Software that recreates physics, so a robot can practise in a virtual world before trying the real one.', 'A flight simulator, but for a robot’s body. A fall costs nothing.', 'MuJoCo, running physics 1,600 times a second while the robot acts 50 times a second.', 'Practice in simulation is cheap and fast. The open question is always how much carries over to the real world.'],
+    g1: ['Unitree G1', 'A small humanoid robot sold by Unitree, a Chinese robot maker.', 'Roughly child-sized, about 33 kg in the paper’s model.', 'The robot every trick is tested on, in simulation.', 'Cheap, widely available robots like this let university labs do work that once needed a big company.'],
+    proprio: ['Proprioception', 'Your body’s sense of where its own parts are, without looking.', 'Shut your eyes and touch your nose. That’s proprioception.', 'The student only gets the robot’s joint angles, body tilt and its last moves. 147 numbers in all.', 'Robots that work from their own sensors are cheaper and more robust than ones that need extra cameras or markers.'],
+    specialist: ['Specialist', 'A model trained to do one narrow job very well.', 'A coach who only teaches kickflips.', 'Four specialists, one per trick: ollie, kickflip, manual, pop shove-it.', 'Specialists are easier to train. The hard part is combining them, which is this paper’s real contribution.'],
+    rl: ['Reinforcement learning', 'Learning by trial and error. The model tries things, gets a score, and drifts toward whatever scores higher.', 'Training a dog with treats, run millions of times.', 'Each specialist practised for 441 to 550 million steps, with 8,192 copies of the robot practising at once.', 'The same idea is used to make chatbots more helpful (rewarding the answers people prefer).'],
+    reffree: ['Reference-free', 'Learning a skill without a recording of a person doing it to copy.', 'Learning a dance from the rules of the moves rather than from a video.', 'No motion-capture of human skaters. The robot finds its own way to do each trick.', 'Recordings are expensive to collect. Skipping them makes it cheaper to add new skills.'],
+    reward: ['Reward', 'The score that tells a learning robot whether it did well.', 'Points in a game. The robot plays to get more of them.', 'Rewards for each stage: ride, crouch, pop, in the air, land.', 'What you reward is what you get. A badly set reward teaches the wrong behaviour, just like a bad team metric.'],
+    priv: ['Privileged data', 'Information available in the simulator that a real robot could never measure.', 'Exam answers the teacher has but the student doesn’t.', 'The coaches see the board’s exact position, speed and every force: 349 numbers versus the student’s 147.', 'It makes learning much faster, as long as you later teach a version that works without it.'],
+    ts: ['Teacher and student', 'A setup where a strong model (the teacher) trains a weaker or smaller one (the student) by example.', 'An apprentice watching a master, then working under their eye.', 'The four cheating coaches teach one student that only uses the robot’s own senses.', 'This is how big AI models get shrunk into small, cheap ones that run on a phone.'],
+    bc: ['Behaviour cloning', 'Learning by copying: watch what an expert does in each situation and learn to do the same.', 'Learning to cook by copying a chef’s every move.', 'The student studies about 7.4 million recorded moments from the coaches.', 'Fast to train, but the copy drifts when it meets situations the expert never showed it.'],
+    dagger: ['DAgger', 'Short for “dataset aggregation”. The student acts on its own, and the teacher labels what it should have done in the spots the student actually got into.', 'A driving instructor letting you drive, then telling you what to do in each mistake you made.', '12 rounds. Without at least one round, the student landed no full lines.', 'Learning from your own mistakes beats only studying perfect examples. The same holds for teams.'],
+    generalist: ['Generalist', 'One model that can do many jobs, instead of one per job.', 'One skater who can do every trick, instead of four who each know one.', 'One student that rides the whole line: ollie, kickflip, manual, pop shove-it.', 'One generalist is cheaper to run and update than a pile of specialists, which is why the industry is moving that way.'],
+    transformer: ['Transformer', 'The design inside chatbots like ChatGPT and Claude. Each input looks at the others and decides which matter most.', 'Reading a whole sentence at once and noticing which words relate, instead of word by word.', 'The student looks at its last 32 moments of movement this way to choose its next move.', 'The same building block now runs text, images and robots, so progress in one area helps the others.'],
+    history: ['History window', 'How far back a model looks at what just happened before deciding what to do next.', 'Remembering the last few seconds of a conversation, not the whole day.', '32 steps, 0.64 seconds. Longer windows helped a little: 64 steps gave the best score.', 'More memory costs more computing. Pick the shortest window that still works.'],
+    params: ['Parameters', 'The adjustable numbers inside a model. Training tunes them; more parameters usually means a bigger, costlier model.', 'The knobs on a giant mixing desk.', 'About 0.62 million in the student, tiny by AI standards.', 'Small models run on the robot itself, with no internet connection, quickly and cheaply.'],
+    mlp: ['MLP', 'Multilayer perceptron: an older, simpler kind of model that passes numbers through a few layers.', 'A basic calculator chain, versus a transformer’s “look at everything” approach.', 'The comparison model. It landed 24.5% of lines against the transformer’s 42.1%, and grew to 5.51M parameters doing it.', 'Newer designs can be both better and smaller. Worth checking when a team says “we need a bigger model”.'],
+    dr: ['Domain randomisation', 'Making the simulator slightly different on every practice run, so the robot can’t rely on any one exact setup.', 'Practising free throws in a different gym each day, so no court surprises you.', 'The authors list it as a need for moving to a real robot, to cover delays in the motors and differences in the board.', 'It’s the main way teams make simulator skills survive the real world.'],
+    s2r: ['Sim to real', 'Moving a skill learned in a simulator onto a physical robot.', 'A pilot moving from the simulator to a real plane.', 'Not done yet. Every result in this paper is in simulation.', 'This is the step where most robot projects slow down. Plan for it as its own milestone.'],
+    distill: ['Distillation', 'Moving a skill from a big or well-informed model into a smaller or less-informed one.', 'An expert writing a cheat sheet that a beginner can use.', 'The four coaches’ skills are distilled into one student.', 'It’s how companies ship AI that is cheap enough to run on a device or at scale.']
+  };
+  var tpl = document.getElementById('sheet-tpl');
+  var last = null;
+  document.querySelectorAll('.screen').forEach(function (scr, i) {
+    scr.appendChild(tpl.content.cloneNode(true));
+    var sheet = scr.querySelector('.sheet');
+    var title = sheet.querySelector('.sheet-top b');
+    title.id = 'sheet-t-' + i;
+    sheet.setAttribute('aria-labelledby', title.id);
+  });
+  function fill(sheet, key) {
+    var e = T[key]; if (!e) return;
+    sheet.querySelector('.sheet-top b').textContent = e[0];
+    sheet.querySelector('.def').textContent = e[1];
+    sheet.querySelector('.ex').textContent = e[2];
+    sheet.querySelector('.here').textContent = e[3];
+    sheet.querySelector('.pm').textContent = 'Why PMs care: ' + e[4];
+  }
+  function close(scr) {
+    scr.classList.remove('open');
+    scr.querySelectorAll('.w[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    if (last && scr.contains(last)) last.focus();
+  }
+  document.addEventListener('click', function (ev) {
+    var w = ev.target.closest('.w');
+    var scr = ev.target.closest('.screen');
+    if (w && scr) {
+      document.querySelectorAll('.screen.open').forEach(function (s) { if (s !== scr) close(s); });
+      scr.querySelectorAll('.w[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      w.setAttribute('aria-expanded', 'true');
+      last = w;
+      fill(scr.querySelector('.sheet'), w.getAttribute('data-t'));
+      scr.classList.add('open');
+      scr.querySelector('.sheet .x').focus({ preventScroll: true });
+      return;
+    }
+    if (ev.target.closest('[data-close]') && scr) close(scr);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') document.querySelectorAll('.screen.open').forEach(close);
+  });
+})();
+</script>

@@ -1,0 +1,669 @@
+<title>Paper Explainers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif&display=swap">
+<style>
+/* Layout: a review sheet. Intro and the paper, then how a paper gets picked, then one band per direction
+   (a horizontal strip of phone frames, one per slide, with short notes), then the open questions.
+   Page tokens follow the viewer's theme, dark first like the app. Inside each phone: the app's Midnight Volt
+   chrome (fixed dark) and one story paper (fixed light, cool blue-grey), as in the real app. */
+:root {
+  --bg: oklch(13% 0.02 275);
+  --panel: oklch(18% 0.03 275);
+  --fg: oklch(95% 0.01 260);
+  --muted: oklch(74% 0.03 270);
+  --rule: oklch(30% 0.04 275);
+  --mark: oklch(86% 0.14 198);
+  --frame: oklch(7% 0.01 275);
+  --shadow: oklch(4% 0.01 275 / 0.6);
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+
+  /* app chrome, Midnight Volt (prototype/src/styles.css) */
+  --c-chrome: oklch(13% 0.035 275);
+  --c-chrome-2: oklch(19% 0.042 275);
+  --c-ink: oklch(96% 0.01 260);
+  --c-muted: oklch(74% 0.035 270);
+  --c-rule: oklch(29% 0.045 275);
+  --c-signal: oklch(86% 0.14 198);
+  --c-flame: oklch(80% 0.16 70);
+  /* the paper for this story: cool blue-grey, light glass accent */
+  --p-paper: oklch(95.5% 0.014 235);
+  --p-ink: oklch(22% 0.04 260);
+  --p-muted: oklch(45% 0.03 255);
+  --p-rule: oklch(86% 0.02 240);
+  --p-accent: oklch(50% 0.1 205);
+  --p-on-accent: oklch(98% 0.006 200);
+  --p-card: oklch(99% 0.006 235);
+  --p-hi: oklch(50% 0.1 205);
+  --p-new: oklch(58% 0.16 60);
+
+  --r-phone: 30px; --r-card: 14px; --r-chip: 999px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: oklch(97% 0.006 260); --panel: oklch(99.5% 0.003 260); --fg: oklch(20% 0.03 270);
+    --muted: oklch(44% 0.025 270); --rule: oklch(87% 0.012 265); --mark: oklch(50% 0.1 205);
+    --frame: oklch(22% 0.03 275); --shadow: oklch(30% 0.02 275 / 0.25); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: oklch(97% 0.006 260); --panel: oklch(99.5% 0.003 260); --fg: oklch(20% 0.03 270);
+  --muted: oklch(44% 0.025 270); --rule: oklch(87% 0.012 265); --mark: oklch(50% 0.1 205);
+  --frame: oklch(22% 0.03 275); --shadow: oklch(30% 0.02 275 / 0.25); color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; margin: 0; overflow-x: clip; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 72px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* intro */
+.intro { display: grid; gap: 20px; max-width: 70ch; }
+.intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 7vw, 64px); line-height: 1; letter-spacing: -0.01em; }
+.intro p { color: var(--muted); font-size: 17px; }
+.paper-ref { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; padding-block: 14px; border-block: 1px solid var(--rule); font-size: 14px; }
+.paper-ref dt { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.paper-ref dd { margin: 0; min-width: 0; }
+
+/* section head */
+.sec { display: grid; gap: 24px; }
+.sec-head { display: grid; gap: 8px; max-width: 68ch; }
+.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 5vw, 42px); line-height: 1.05; }
+.sec-head p { color: var(--muted); }
+.tag { display: inline-flex; width: fit-content; gap: 6px; align-items: center; font-family: var(--mono); font-size: 12px; padding: 2px 10px; border-radius: var(--r-chip); border: 1px solid var(--mark); color: var(--mark); }
+
+/* signals */
+.signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.sig { display: grid; gap: 6px; padding: 16px 16px 18px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.sig h3 { font-size: 15px; font-weight: 600; }
+.sig p { font-size: 14px; color: var(--muted); }
+.sig .val { font-family: var(--mono); font-size: 13px; color: var(--fg); }
+.rule-note { font-size: 14px; color: var(--muted); max-width: 70ch; }
+
+/* direction band */
+.dir { display: grid; gap: 20px; }
+.dir-top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px 40px; align-items: end; }
+@media (max-width: 760px) { .dir-top { grid-template-columns: 1fr; } }
+.dir-top h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 5vw, 42px); line-height: 1.05; }
+.dir-top .lede { color: var(--muted); margin-top: 8px; }
+.tradeoff { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; }
+.tradeoff dt { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+.tradeoff dd { margin: 0; }
+.strip { display: flex; gap: 20px; overflow-x: auto; padding: 8px 4px 22px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.shot { flex: none; display: grid; gap: 10px; scroll-snap-align: start; width: 292px; }
+.cap { font-size: 13px; color: var(--muted); }
+.cap b { color: var(--fg); font-weight: 600; }
+
+/* phone */
+.phone { position: relative; width: 292px; height: 600px; border-radius: var(--r-phone); background: var(--frame); padding: 8px; box-shadow: 0 18px 40px var(--shadow); }
+.screen { position: relative; height: 100%; border-radius: 23px; overflow: hidden; background: var(--p-paper); color: var(--p-ink); display: flex; flex-direction: column; }
+.screen.chrome { background: var(--c-chrome); color: var(--c-ink); }
+.strip-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px; font-size: 12.5px; font-weight: 600; background: color-mix(in oklch, var(--p-paper) 70%, white 10%); border-bottom: 1px solid var(--p-rule); color: var(--p-ink); }
+.screen.chrome .strip-bar { background: var(--c-chrome-2); border-color: var(--c-rule); color: var(--c-ink); }
+.strip-bar .name { flex: 1; min-width: 0; white-space: nowrap; }
+.streak { display: inline-flex; gap: 4px; align-items: center; font-size: 11.5px; padding: 2px 8px; border-radius: var(--r-chip); border: 1px solid currentColor; opacity: 0.85; }
+.burger { width: 18px; height: 12px; display: grid; gap: 3px; }
+.burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+.body { flex: 1; min-height: 0; padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-muted); }
+.screen.chrome .kicker { color: var(--c-muted); }
+.h { font-family: var(--serif); font-weight: 400; font-size: 29px; line-height: 1.04; letter-spacing: -0.005em; }
+.h.sm { font-size: 24px; }
+.t { font-size: 14px; line-height: 1.45; }
+.t.muted { color: var(--p-muted); }
+.hook { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--p-rule); font-size: 13px; line-height: 1.4; }
+.hook b { color: var(--p-accent); font-weight: 600; }
+.dots { flex: none; display: flex; justify-content: center; gap: 4px; padding: 0 0 12px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--p-rule); }
+.dots i.on { background: var(--p-accent); width: 14px; border-radius: 3px; }
+.screen.chrome .dots i { background: var(--c-rule); }
+.screen.chrome .dots i.on { background: var(--c-signal); }
+.listen { display: inline-flex; width: fit-content; gap: 8px; align-items: center; padding: 6px 12px 6px 8px; border-radius: var(--r-chip); background: var(--p-ink); color: var(--p-paper); font-size: 12.5px; font-weight: 500; }
+.listen .play { width: 20px; height: 20px; border-radius: 50%; background: var(--p-paper); display: grid; place-items: center; }
+.listen .play::after { content: ""; border-left: 7px solid var(--p-ink); border-block: 4.5px solid transparent; margin-left: 2px; }
+.idea { font-family: var(--mono); font-size: 10px; color: var(--p-new); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* cover art: the word web */
+.web { position: relative; height: 190px; border-radius: var(--r-card); background: var(--p-ink); overflow: hidden; }
+.web svg { width: 100%; height: 100%; display: block; }
+
+/* terms */
+.terms { display: grid; gap: 8px; }
+.term { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; padding: 10px; border-radius: 12px; background: var(--p-card); border: 1px solid var(--p-rule); }
+.term .ic { width: 34px; height: 34px; border-radius: 9px; background: color-mix(in oklch, var(--p-accent) 14%, var(--p-card)); color: var(--p-accent); display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.term b { display: block; font-size: 13.5px; }
+.term span { font-size: 12.5px; color: var(--p-muted); line-height: 1.35; display: block; }
+
+/* attention demo */
+.sentence { display: flex; flex-wrap: wrap; gap: 6px 4px; font-size: 16px; line-height: 1.3; }
+.w { padding: 4px 6px; border-radius: 7px; border: 1px solid transparent; transition: background-color .2s; min-height: 32px; }
+.w.pick { border-color: var(--p-rule); }
+.w.src { background: var(--p-ink) !important; color: var(--p-paper); }
+.legend { display: flex; gap: 10px; align-items: center; font-size: 11.5px; color: var(--p-muted); }
+.legend .bar { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in oklch, var(--p-hi) 6%, transparent), var(--p-hi)); }
+
+/* conveyor */
+.rows { display: grid; gap: 14px; }
+.row-l { font-size: 12px; color: var(--p-muted); margin-bottom: 6px; }
+.lane { display: flex; gap: 4px; align-items: center; }
+.box { flex: 1; height: 30px; border-radius: 7px; border: 1px solid var(--p-rule); display: grid; place-items: center; font-size: 10.5px; font-family: var(--mono); color: var(--p-muted); background: var(--p-card); }
+.lane.seq .box:nth-child(1) { background: var(--p-ink); color: var(--p-paper); border-color: var(--p-ink); }
+.lane.par .box { background: var(--p-accent); color: var(--p-on-accent); border-color: var(--p-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .lane.seq .box { animation: walk 4s infinite; }
+  .lane.seq .box:nth-child(1) { animation-delay: 0s; } .lane.seq .box:nth-child(2) { animation-delay: .5s; }
+  .lane.seq .box:nth-child(3) { animation-delay: 1s; } .lane.seq .box:nth-child(4) { animation-delay: 1.5s; }
+  .lane.seq .box:nth-child(5) { animation-delay: 2s; } .lane.seq .box:nth-child(6) { animation-delay: 2.5s; }
+}
+@keyframes walk { 0%, 10% { background: var(--p-ink); color: var(--p-paper); } 14%, 100% { background: var(--p-card); color: var(--p-muted); } }
+
+/* metric */
+.big { font-family: var(--serif); font-size: 84px; line-height: 0.9; color: var(--p-accent); font-variant-numeric: tabular-nums; }
+.big small { font-family: var(--ui); font-size: 13px; color: var(--p-muted); display: block; margin-top: 6px; line-height: 1.35; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fact { padding: 10px; border-radius: 12px; background: var(--p-card); border: 1px solid var(--p-rule); }
+.fact b { font-family: var(--serif); font-weight: 400; font-size: 26px; display: block; line-height: 1; }
+.fact span { font-size: 11.5px; color: var(--p-muted); }
+
+/* so-what chain */
+.chain { display: grid; gap: 0; }
+.link { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding-bottom: 10px; position: relative; }
+.link::before { content: ""; position: absolute; left: 10px; top: 20px; bottom: 0; width: 2px; background: var(--p-rule); }
+.link:last-child::before { display: none; }
+.link .n { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--p-accent); background: var(--p-paper); }
+.link:last-child .n { background: var(--p-accent); }
+.link b { font-size: 13px; display: block; }
+.link span { font-size: 12px; color: var(--p-muted); line-height: 1.35; display: block; }
+
+/* quiz */
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--p-rule); background: var(--p-card); font-size: 13.5px; min-height: 44px; }
+.opt.right { border-color: var(--p-accent); box-shadow: inset 0 0 0 1px var(--p-accent); }
+.opt.wrong { opacity: 0.55; }
+.why { font-size: 12.5px; color: var(--p-muted); line-height: 1.4; }
+
+/* B: word chips and bank */
+.prose { font-size: 15px; line-height: 1.55; }
+.chip { display: inline; padding: 1px 6px; border-radius: 6px; border-bottom: 2px solid var(--p-new); background: color-mix(in oklch, var(--p-new) 12%, transparent); font-weight: 500; }
+.chip.known { border-bottom-color: var(--p-accent); background: color-mix(in oklch, var(--p-accent) 10%, transparent); }
+.lesson { margin-top: auto; border-radius: 18px 18px 0 0; background: var(--p-card); border: 1px solid var(--p-rule); border-bottom: 0; padding: 14px 14px 10px; display: grid; gap: 10px; box-shadow: 0 -10px 24px oklch(30% 0.04 260 / 0.12); margin-inline: -18px; margin-bottom: -14px; }
+.lesson .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--p-rule); justify-self: center; }
+.tokens { display: flex; flex-wrap: wrap; gap: 4px; }
+.tok { font-family: var(--mono); font-size: 12px; padding: 4px 7px; border-radius: 6px; background: color-mix(in oklch, var(--p-new) 16%, var(--p-card)); }
+.btnrow { display: flex; gap: 8px; }
+.btn { flex: 1; min-height: 40px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid var(--p-rule); }
+.btn.solid { background: var(--p-ink); color: var(--p-paper); border-color: var(--p-ink); }
+.bank { display: grid; gap: 0; }
+.bank li { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--c-rule); font-size: 13.5px; }
+.bank ul { padding: 0; margin: 0; }
+.bank small { display: block; font-size: 11.5px; color: var(--c-muted); }
+.meter { display: flex; gap: 2px; }
+.meter i { width: 7px; height: 14px; border-radius: 2px; background: var(--c-rule); }
+.meter i.on { background: var(--c-signal); }
+.prog { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: var(--c-chrome-2); border: 1px solid var(--c-rule); }
+.prog b { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; }
+.prog .track { height: 6px; border-radius: 3px; background: var(--c-rule); overflow: hidden; }
+.prog .track i { display: block; height: 100%; width: 38%; background: var(--c-signal); }
+.seen { display: flex; flex-wrap: wrap; gap: 6px; }
+.seen span { font-size: 12px; padding: 4px 9px; border-radius: var(--r-chip); border: 1px solid var(--p-rule); background: var(--p-card); }
+.seen span.k::before { content: "✓ "; color: var(--p-accent); font-weight: 700; }
+.seen span.n { border-color: var(--p-new); }
+.seen span.n::before { content: "new · "; color: var(--p-new); font-weight: 600; }
+
+/* C: the machine diagram */
+.machine { display: grid; gap: 6px; }
+.stage { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; text-align: left; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--p-rule); background: var(--p-card); min-height: 44px; font-size: 13px; }
+.stage .num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-family: var(--mono); font-size: 11.5px; background: color-mix(in oklch, var(--p-ink) 8%, var(--p-card)); }
+.stage.on { border-color: var(--p-ink); background: var(--p-ink); color: var(--p-paper); }
+.stage.on .num { background: var(--p-accent); color: var(--p-on-accent); }
+.stage .x6 { font-family: var(--mono); font-size: 10.5px; opacity: .7; margin-left: 4px; }
+.arrow { justify-self: center; width: 2px; height: 6px; background: var(--p-rule); }
+.explain { border-radius: 14px; padding: 12px; background: color-mix(in oklch, var(--p-accent) 9%, var(--p-card)); border: 1px solid color-mix(in oklch, var(--p-accent) 35%, var(--p-rule)); display: grid; gap: 6px; }
+.explain b { font-size: 13.5px; }
+.explain p { font-size: 12.5px; line-height: 1.4; }
+.explain .pm { font-size: 12px; color: var(--p-accent); font-weight: 600; }
+
+/* open questions */
+.qs { display: grid; gap: 0; max-width: 76ch; border-top: 1px solid var(--rule); }
+.qs li { list-style: none; padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 4px; }
+.qs ol { padding: 0; margin: 0; }
+.qs b { font-weight: 600; }
+.qs span { color: var(--muted); font-size: 15px; }
+</style>
+
+<div class="wrap">
+
+<header class="intro">
+  <span class="eyebrow">PM Doomscroller · research papers · storyboards, round 1</span>
+  <h1>One paper, explained three ways</h1>
+  <p>The paper is the one behind ChatGPT, Claude and Gemini. It plays the same part for chatbots that PageRank played for Google Search, so you can judge whether the explanation actually lands. Every direction starts from zero: the words you need, a picture of how it works, and why it matters for products.</p>
+  <dl class="paper-ref">
+    <dt>Paper</dt><dd>Attention Is All You Need</dd>
+    <dt>Authors</dt><dd>Vaswani and seven co-authors, Google Brain and Google Research</dd>
+    <dt>Posted</dt><dd>June 2017 · <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer">arXiv 1706.03762</a></dd>
+  </dl>
+</header>
+
+<section class="sec" aria-labelledby="pick">
+  <div class="sec-head">
+    <span class="tag">How a paper gets picked</span>
+    <h2 id="pick">Only papers with credible signals behind them</h2>
+    <p>arXiv posts hundreds of computer science papers a day and ranks none of them. Each night we would score new papers on these signals and keep only a few a week.</p>
+  </div>
+  <div class="signals">
+    <div class="sig"><h3>Researchers are citing it</h3><p>How often other papers cite it, from Semantic Scholar. For a new paper, how fast the count grows in its first weeks.</p><span class="val">This paper: over 150,000 citations (approx.)</span></div>
+    <div class="sig"><h3>The community voted it up</h3><p>Hugging Face Daily Papers, where researchers upvote the day’s best papers. It is the fastest signal for brand-new work.</p><span class="val">New papers: top 3 of the day</span></div>
+    <div class="sig"><h3>A company you follow wrote it or ships it</h3><p>Authors from a lab on your Companies list (Google DeepMind, OpenAI, Anthropic, Meta), or a product that says it uses the method.</p><span class="val">This paper: Google · used by every chatbot</span></div>
+    <div class="sig"><h3>Your sources are talking about it</h3><p>The blogs and newsletters the app already follows link to it, so we know it reached product people.</p><span class="val">This paper: Google Research blog, 2017</span></div>
+  </div>
+  <p class="rule-note">A paper needs at least two of the four to qualify. The story says which signals it met, so you know why it was chosen. We would also add a few classic papers like this one, the ones today’s products are built on.</p>
+</section>
+
+<!-- A -->
+<section class="dir" aria-labelledby="da">
+  <div class="dir-top">
+    <div>
+      <span class="tag">Direction A</span>
+      <h2 id="da">A story you swipe</h2>
+      <p class="lede">The same swipe deck as today’s stories, built for a beginner. Problem, words, a picture of how it works, results, why it matters, then a quiz. Eight slides.</p>
+    </div>
+    <dl class="tradeoff">
+      <dt>Good at</dt><dd>Closest to what you read every day. Fastest to build.</dd>
+      <dt>Weak at</dt><dd>Explains “token” again in every story, even once you know it.</dd>
+    </dl>
+  </div>
+  <div class="strip" role="region" aria-label="Direction A slides" tabindex="0">
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">Research paper · Google · 2017</span>
+          <h3 class="h">The 2017 paper every chatbot is built on</h3>
+          <div class="web" aria-hidden="true">
+            <svg viewBox="0 0 260 190">
+              <g stroke="oklch(86% 0.14 198)" fill="none" stroke-linecap="round">
+                <path d="M40 60 Q130 10 220 60" stroke-width="2.5" opacity=".9"/>
+                <path d="M40 60 Q100 120 160 130" stroke-width="1.2" opacity=".5"/>
+                <path d="M100 130 Q160 70 220 60" stroke-width="1.8" opacity=".7"/>
+                <path d="M160 130 Q190 100 220 60" stroke-width="1" opacity=".35"/>
+                <path d="M40 60 Q70 100 100 130" stroke-width="1" opacity=".35"/>
+                <path d="M100 130 Q130 160 160 130" stroke-width="2.2" opacity=".8"/>
+              </g>
+              <g font-family="Geist, sans-serif" font-size="12" fill="oklch(96% 0.01 260)" text-anchor="middle">
+                <rect x="14" y="48" width="52" height="24" rx="7" fill="oklch(28% 0.05 260)"/><text x="40" y="64">animal</text>
+                <rect x="198" y="48" width="44" height="24" rx="7" fill="oklch(50% 0.1 205)"/><text x="220" y="64">it</text>
+                <rect x="74" y="118" width="52" height="24" rx="7" fill="oklch(28% 0.05 260)"/><text x="100" y="134">street</text>
+                <rect x="134" y="118" width="52" height="24" rx="7" fill="oklch(28% 0.05 260)"/><text x="160" y="134">tired</text>
+              </g>
+            </svg>
+          </div>
+          <span class="listen"><span class="play" aria-hidden="true"></span>Listen · 3 min</span>
+          <span class="idea">Idea: a two-voice audio version, like NotebookLM</span>
+          <p class="hook"><b>So what:</b> once you know this one idea, words like context window, tokens and GPUs start to make sense.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>1 · Cover.</b> Heading is the curiosity opener; the art shows the idea before you read a word.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">The problem</span>
+          <h3 class="h sm">Computers used to read like you read through a straw</h3>
+          <p class="t">Before 2017, translation software read a sentence one word at a time, left to right. By the end of a long sentence it had mostly forgotten the start.</p>
+          <p class="t">And because each word waited for the one before it, you couldn’t speed it up by adding more computers.</p>
+          <p class="hook"><b>So what:</b> slow to train and forgetful meant AI language tools stayed small and clumsy.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>2 · The problem in everyday words.</b> No jargon yet, just the pain.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">Three words you need</span>
+          <div class="terms">
+            <div class="term"><span class="ic">Tk</span><div><b>Token</b><span>A chunk of text the model reads, often a word or part of one. “unbelievable” is 3 tokens: un · believ · able.</span></div></div>
+            <div class="term"><span class="ic">NN</span><div><b>Model</b><span>A huge maths formula that learned patterns from reading text. You give it words; it predicts the next one.</span></div></div>
+            <div class="term"><span class="ic">At</span><div><b>Attention</b><span>The model’s way of deciding which other words matter for understanding this one.</span></div></div>
+          </div>
+          <p class="hook"><b>So what:</b> AI products charge by the token. This is the unit behind every AI price list.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>3 · Words you need.</b> Three at most, each with a plain example.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">How it works · tap a word</span>
+          <h3 class="h sm">Every word looks at every other word</h3>
+          <div class="sentence" data-attn="a1">
+            <span class="w">The</span><button class="w pick" data-w="animal">animal</button><span class="w" data-w="didnt">didn’t</span><button class="w pick" data-w="cross">cross</button><span class="w">the</span><button class="w pick" data-w="street">street</button><span class="w">because</span><button class="w pick" data-w="it">it</button><span class="w">was</span><span class="w">too</span><button class="w pick" data-w="tired">tired</button>
+          </div>
+          <div class="legend"><span>ignored</span><span class="bar"></span><span>matters most</span></div>
+          <p class="t muted" data-attn-note="a1">“it” looks hardest at “animal”, so the model knows it was the animal that was tired, not the street.</p>
+          <p class="hook"><b>So what:</b> this is how a chatbot keeps track of what “it” or “that” means in your message.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>4 · The picture.</b> Live in this mockup: tap “animal”, “street”, “it” or “tired”. Example from Google’s 2017 blog post.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">Why it was fast</span>
+          <h3 class="h sm">All the words at once, instead of one by one</h3>
+          <div class="rows">
+            <div><div class="row-l">Before: one word waits for the last</div><div class="lane seq"><span class="box">The</span><span class="box">cat</span><span class="box">sat</span><span class="box">on</span><span class="box">the</span><span class="box">mat</span></div></div>
+            <div><div class="row-l">Transformer: every word in the same step</div><div class="lane par"><span class="box">The</span><span class="box">cat</span><span class="box">sat</span><span class="box">on</span><span class="box">the</span><span class="box">mat</span></div></div>
+          </div>
+          <p class="t">Doing everything in one step suits graphics chips (GPUs), which do thousands of small sums at the same time.</p>
+          <p class="hook"><b>So what:</b> this is a big reason Nvidia’s chips became the most wanted product in tech.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>5 · The method’s edge.</b> A moving picture, still under reduced motion.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">What they found</span>
+          <div class="big">3.5<small>days to train their best model on 8 graphics chips. Earlier leaders took far more computing.</small></div>
+          <div class="facts">
+            <div class="fact"><b>28.4</b><span>English→German translation score (BLEU), a new record</span></div>
+            <div class="fact"><b>41.8</b><span>English→French score, also a record for one model</span></div>
+          </div>
+          <p class="t muted">BLEU: how closely a translation matches a human one. Higher is better; a couple of points is a big jump.</p>
+          <p class="hook"><b>So what:</b> better and cheaper at once. That is when a technology takes over.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>6 · Results.</b> The one number that matters, then each score explained in a line.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">Why it matters</span>
+          <h3 class="h sm">From a translation paper to every AI product</h3>
+          <div class="chain">
+            <div class="link"><span class="n"></span><div><b>2017 · the Transformer</b><span>Built to translate languages.</span></div></div>
+            <div class="link"><span class="n"></span><div><b>2018 · GPT and BERT</b><span>The “T” in GPT is Transformer. BERT reached Google Search in 2019.</span></div></div>
+            <div class="link"><span class="n"></span><div><b>2022 · ChatGPT</b><span>The same design, made much bigger and trained to chat.</span></div></div>
+            <div class="link"><span class="n"></span><div><b>For PMs</b><span>Longer inputs cost much more: double the text and attention does about 4× the work. That is why context windows have limits and prices.</span></div></div>
+          </div>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>7 · Implications.</b> The chain from the method to products you use, ending on the PM consequence.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">Call it</span>
+          <h3 class="h sm">Your AI notes app lets people paste documents twice as long. What happens to attention work per request?</h3>
+          <div class="opts">
+            <button class="opt wrong">It doubles</button>
+            <button class="opt right">About four times</button>
+            <button class="opt wrong">Stays the same</button>
+          </div>
+          <p class="why">Every word looks at every other word, so twice the words means about 2 × 2 = 4 times the comparisons. Plan pricing and speed for it.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+      </div></div>
+      <figcaption class="cap"><b>8 · Quiz.</b> A PM decision that uses the idea, in the harder style you approved.</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- B -->
+<section class="dir" aria-labelledby="db">
+  <div class="dir-top">
+    <div>
+      <span class="tag">Direction B</span>
+      <h2 id="db">Learn the words once</h2>
+      <p class="lede">The same deck as A, but every term you learn goes into your own word bank. New words get a short lesson the first time; words you know shrink to a tap-to-recall chip. Papers get quicker to read as your bank grows.</p>
+    </div>
+    <dl class="tradeoff">
+      <dt>Good at</dt><dd>Builds real knowledge over weeks. Fits your streak and skill map.</dd>
+      <dt>Weak at</dt><dd>More to build: a word list, your progress on it, and a check for which words a paper uses.</dd>
+    </dl>
+  </div>
+  <div class="strip" role="region" aria-label="Direction B slides" tabindex="0">
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">Research paper · Google · 2017</span>
+          <h3 class="h sm">The 2017 paper every chatbot is built on</h3>
+          <div class="seen" aria-label="Words in this paper">
+            <span class="n">token</span><span class="n">attention</span><span class="n">GPU</span><span class="k">model</span>
+          </div>
+          <p class="t muted">This paper uses 4 key words. You know 1. We’ll teach the other 3 as they come up, about 2 extra minutes.</p>
+          <p class="hook"><b>So what:</b> learn these 3 and the next 20 AI papers get easier.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>1 · Cover with a word check.</b> Before you start, it shows which words in this paper are new to you.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">The problem</span>
+          <p class="prose">Before 2017, software read a sentence one <span class="chip">token</span> at a time, left to right, so by the end of a long one it had forgotten the start.</p>
+          <div class="lesson">
+            <span class="grab" aria-hidden="true"></span>
+            <span class="idea">New word · 1 of 3</span>
+            <b>Token</b>
+            <p class="t">The chunk of text a model reads. Often a whole word, sometimes a piece of one.</p>
+            <div class="tokens"><span class="tok">un</span><span class="tok">believ</span><span class="tok">able</span><span class="tok">␣is</span><span class="tok">␣3</span><span class="tok">␣tokens</span></div>
+            <p class="t muted">Why you’ll see it: AI tools charge per token, about ¾ of a word each.</p>
+            <div class="btnrow"><button class="btn">Remind me later</button><button class="btn solid">Got it</button></div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption class="cap"><b>2 · First time you meet a word.</b> A short lesson slides up: what it means, a picture and why it matters. “Got it” adds it to your bank.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">A later paper · 3 weeks on</span>
+          <h3 class="h sm">Why longer chatbot memory costs so much</h3>
+          <p class="prose">Every <span class="chip known">token</span> uses <span class="chip known">attention</span> on every other token, so the work grows fast as the <span class="chip">context window</span> gets longer.</p>
+          <div class="seen"><span class="k">token</span><span class="k">attention</span><span class="n">context window</span></div>
+          <p class="t muted">Words you know are underlined in blue: tap one for a 5-second reminder. Only “context window” gets a lesson.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>3 · Weeks later.</b> The same words cost you nothing now. The story is shorter because you know more.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen chrome">
+        <div class="strip-bar"><span class="name">Word bank</span><span class="streak" style="color: var(--c-flame)">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <div class="prog"><span class="kicker">AI basics</span><b>12 of 32 words</b><span class="track"><i></i></span><small style="font-size:12px;color:var(--c-muted)">Next up: fine-tuning, which 4 of your saved papers use</small></div>
+          <div class="bank"><ul>
+            <li><div>Token<small>From “Attention Is All You Need”</small></div><span class="meter" aria-label="Known well"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+            <li><div>Attention<small>Seen in 3 papers</small></div><span class="meter" aria-label="Getting there"><i class="on"></i><i class="on"></i><i></i></span></li>
+            <li><div>GPU<small>Seen in 2 papers</small></div><span class="meter" aria-label="Getting there"><i class="on"></i><i class="on"></i><i></i></span></li>
+            <li><div>Context window<small>New this week</small></div><span class="meter" aria-label="Just learned"><i class="on"></i><i></i><i></i></span></li>
+            <li><div>Embedding<small>New this week</small></div><span class="meter" aria-label="Just learned"><i class="on"></i><i></i><i></i></span></li>
+          </ul></div>
+        </div>
+      </div></div>
+      <figcaption class="cap"><b>4 · Your word bank.</b> A page in the menu. Each word shows where you learned it and how well you know it; a quick quiz refreshes the weak ones.</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- C -->
+<section class="dir" aria-labelledby="dc">
+  <div class="dir-top">
+    <div>
+      <span class="tag">Direction C</span>
+      <h2 id="dc">Take the machine apart</h2>
+      <p class="lede">One big diagram of how the technology works, which you explore by tapping. Each part opens its own plain explanation and its product consequence. It suits papers that describe a system, like this one or Google’s search engine.</p>
+    </div>
+    <dl class="tradeoff">
+      <dt>Good at</dt><dd>The most visual. You see the whole system, then each part.</dd>
+      <dt>Weak at</dt><dd>Needs a diagram drawn per paper, so it costs more. Papers about a single result (a benchmark, a survey) don’t fit.</dd>
+    </dl>
+  </div>
+  <div class="strip" role="region" aria-label="Direction C slides" tabindex="0">
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">Inside a chatbot · tap a part</span>
+          <div class="machine" data-machine>
+            <button class="stage" data-s="0"><span class="num">1</span>Cut your message into tokens</button>
+            <span class="arrow" aria-hidden="true"></span>
+            <button class="stage" data-s="1"><span class="num">2</span>Turn each token into numbers</button>
+            <span class="arrow" aria-hidden="true"></span>
+            <button class="stage" data-s="2"><span class="num">3</span>Tag each token’s position</button>
+            <span class="arrow" aria-hidden="true"></span>
+            <button class="stage on" data-s="3"><span class="num">4</span>Attention: words look at each other <span class="x6">× 6 layers</span></button>
+            <span class="arrow" aria-hidden="true"></span>
+            <button class="stage" data-s="4"><span class="num">5</span>Predict the next word</button>
+          </div>
+          <div class="explain" data-explain aria-live="polite">
+            <b>Attention</b>
+            <p>Each word checks every other word and decides which ones matter for its meaning. The paper stacks this 6 times, and each pass picks up subtler links.</p>
+            <span class="pm">For PMs: this step is where long inputs get expensive.</span>
+          </div>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>The diagram.</b> Live in this mockup: tap any of the 5 parts. The rest of the story (problem, results, quiz) is the same as A.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="phone"><div class="screen">
+        <div class="strip-bar"><span class="name">PM Doomscroller</span><span class="streak">🔥 3</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="kicker">Step 4, up close</span>
+          <h3 class="h sm">Every word looks at every other word</h3>
+          <div class="sentence" data-attn="c1">
+            <span class="w">The</span><button class="w pick" data-w="animal">animal</button><span class="w" data-w="didnt">didn’t</span><button class="w pick" data-w="cross">cross</button><span class="w">the</span><button class="w pick" data-w="street">street</button><span class="w">because</span><button class="w pick" data-w="it">it</button><span class="w">was</span><span class="w">too</span><button class="w pick" data-w="tired">tired</button>
+          </div>
+          <div class="legend"><span>ignored</span><span class="bar"></span><span>matters most</span></div>
+          <p class="t muted" data-attn-note="c1">“it” looks hardest at “animal”, so the model knows it was the animal that was tired, not the street.</p>
+          <p class="hook"><b>Where you are:</b> part 4 of 5 · tap Back to see the whole machine.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      </div></div>
+      <figcaption class="cap"><b>Zoom into a part.</b> The same live attention picture, reached from the diagram.</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="oq">
+  <div class="sec-head">
+    <span class="tag">To decide</span>
+    <h2 id="oq">Open questions</h2>
+  </div>
+  <ol class="qs">
+    <li><b>Which direction, or which mix?</b><span>My pick: A to start, with B’s word bank added second. C’s diagram works as a slide type inside A, used when a paper describes a system.</span></li>
+    <li><b>The audio version.</b><span>A 3-minute, two-voice audio explainer, like the NotebookLM podcast you made. It needs a text-to-speech service, which is a new cost. I would quote it separately.</span></li>
+    <li><b>How many papers a week?</b><span>A paper is 10 to 30 pages, so a story costs about two or three times an article. Three to five a week, plus a few classics, keeps it small.</span></li>
+  </ol>
+</section>
+
+</div>
+
+<script>
+(function () {
+  // Attention weights for the tappable words (illustrative, shaped like the example in Google's 2017 post).
+  var W = {
+    it:     { animal: 0.95, tired: 0.45, street: 0.18, cross: 0.12, didnt: 0.1 },
+    animal: { it: 0.7, tired: 0.55, cross: 0.4, didnt: 0.2 },
+    street: { cross: 0.75, it: 0.15, animal: 0.2 },
+    cross:  { street: 0.7, animal: 0.55, didnt: 0.45 },
+    tired:  { animal: 0.7, it: 0.75, cross: 0.1 }
+  };
+  var NOTES = {
+    it: '“it” looks hardest at “animal”, so the model knows it was the animal that was tired, not the street.',
+    animal: '“animal” links to “it” and “tired”: the model gathers everything said about the animal.',
+    street: '“street” mostly looks at “cross”: a street is a thing you cross.',
+    cross: '“cross” looks at who crossed (“animal”) and what (“street”).',
+    tired: '“tired” looks back at “it” and “animal” to find who was tired.'
+  };
+  function paint(box, src) {
+    var w = W[src] || {};
+    box.querySelectorAll('.w').forEach(function (el) {
+      var k = el.getAttribute('data-w');
+      el.classList.toggle('src', k === src);
+      var a = k && k !== src ? (w[k] || 0) : 0;
+      el.style.backgroundColor = a ? 'color-mix(in oklch, var(--p-hi) ' + Math.round(a * 70) + '%, transparent)' : '';
+      el.style.color = a > 0.6 ? 'var(--p-on-accent)' : '';
+      if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', k === src ? 'true' : 'false');
+    });
+    var note = document.querySelector('[data-attn-note="' + box.getAttribute('data-attn') + '"]');
+    if (note) note.textContent = NOTES[src];
+  }
+  document.querySelectorAll('[data-attn]').forEach(function (box) {
+    paint(box, 'it');
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button.w');
+      if (b) paint(box, b.getAttribute('data-w'));
+    });
+  });
+
+  var PARTS = [
+    { t: 'Tokens', p: 'Your message is cut into tokens, chunks of about ¾ of a word. “Unbelievable” becomes un · believ · able.', pm: 'For PMs: this count is what you pay for.' },
+    { t: 'Numbers', p: 'Each token becomes a long list of numbers, called an embedding. Words with similar meanings get similar numbers.', pm: 'For PMs: the same trick powers search by meaning.' },
+    { t: 'Position', p: 'Because every word is read at once, each one gets a tag saying where it sits, so “dog bites man” differs from “man bites dog”.', pm: 'For PMs: a cheap trick that made reading in parallel possible.' },
+    { t: 'Attention', p: 'Each word checks every other word and decides which ones matter for its meaning. The paper stacks this 6 times, and each pass picks up subtler links.', pm: 'For PMs: this step is where long inputs get expensive.' },
+    { t: 'Next word', p: 'The model scores every possible next word, picks one, adds it to the text and repeats. A whole answer is many of these steps.', pm: 'For PMs: why answers stream in word by word.' }
+  ];
+  document.querySelectorAll('[data-machine]').forEach(function (m) {
+    var ex = m.parentElement.querySelector('[data-explain]');
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('.stage');
+      if (!b) return;
+      m.querySelectorAll('.stage').forEach(function (s) { s.classList.toggle('on', s === b); s.setAttribute('aria-pressed', s === b ? 'true' : 'false'); });
+      var p = PARTS[+b.getAttribute('data-s')];
+      ex.innerHTML = '';
+      var h = document.createElement('b'); h.textContent = p.t;
+      var t = document.createElement('p'); t.textContent = p.p;
+      var s = document.createElement('span'); s.className = 'pm'; s.textContent = p.pm;
+      ex.append(h, t, s);
+    });
+  });
+})();
+</script>

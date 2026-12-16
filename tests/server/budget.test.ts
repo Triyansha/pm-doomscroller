@@ -5,7 +5,7 @@ import { decideBudget } from '../../server/budget';
 import { monthToDate, recordUsage } from '../../server/ledger';
 import { MODEL_HAIKU, MODEL_SONNET, PRICE_VERSION } from '../../shared/pricing';
 
-const base = { estimates: { l0: 1, l1: 0.6, l2: 0.3 }, remainingRuns: 9, medianRunCost: 1 };
+const base = { estimates: { l0: 1, l1: 0.6, l2: 0.3 }, remainingRuns: 9, medianRunCost: 1, cap: 100 };
 
 describe('decideBudget', () => {
   it('level 0 under cap', () => {
@@ -27,7 +27,7 @@ describe('decideBudget', () => {
     expect(d.reason).toMatch(/monthly forecast \$\d+\.\d+ over \$100/);
   });
   it('future runs are never scaled by level (TD 9 reviewer case)', () => {
-    const input = { mtd: 60, estimates: { l0: 2, l1: 1.5, l2: 1 }, remainingRuns: 30, medianRunCost: 2 };
+    const input = { mtd: 60, estimates: { l0: 2, l1: 1.5, l2: 1 }, remainingRuns: 30, medianRunCost: 2, cap: 100 };
     const d = decideBudget(input);
     expect(d).toMatchObject({ level: 3, stories: 0, generate: false });
     const fits = decideBudget({ ...input, cap: 122 });
@@ -36,14 +36,14 @@ describe('decideBudget', () => {
   });
   it('run estimate above $5 at every level forces generate=false, at any mtd', () => {
     for (const mtd of [0, 95]) {
-      const d = decideBudget({ mtd, estimates: { l0: 7, l1: 7, l2: 7 }, remainingRuns: 0, medianRunCost: 1 });
+      const d = decideBudget({ mtd, estimates: { l0: 7, l1: 7, l2: 7 }, remainingRuns: 0, medianRunCost: 1, cap: 100 });
       expect(d).toMatchObject({ level: 3, stories: 0, generate: false });
       expect(d.reason).toMatch(/run estimate \$7\.00 over \$5 per-run cap/);
     }
   });
   it('per-run cap is monotonic: a lower level is allowed only if its forecast fits too', () => {
     const estimates = { l0: 7, l1: 4.2, l2: 2 };
-    const run = (mtd: number) => decideBudget({ mtd, estimates, remainingRuns: 0, medianRunCost: 1 });
+    const run = (mtd: number) => decideBudget({ mtd, estimates, remainingRuns: 0, medianRunCost: 1, cap: 100 });
     expect(run(10)).toMatchObject({ level: 1, generate: true });
     expect(run(96)).toMatchObject({ level: 2, generate: true });
     expect(run(99)).toMatchObject({ level: 3, generate: false });

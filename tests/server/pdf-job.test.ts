@@ -312,11 +312,11 @@ const spend = (usd: number) => db.insert(costLedger).values({ provider: 'anthrop
 
 describe('monthly cap', () => {
   it('the note reads as the owner sees it', () => {
-    expect(MONTHLY_CAP_NOTE).toBe('Monthly budget reached ($100); try next month.');
+    expect(MONTHLY_CAP_NOTE).toBe('Monthly budget reached ($150); try next month.');
   });
 
   it('over the cap at triage: no LLM call, the job fails with the budget note', async () => {
-    await spend(99.9999);
+    await spend(149.9999);
     expect(await stepJob(ctx(), jobId)).toBe('failed');
     expect(llm.calls).toHaveLength(0);
     expect(Object.keys(llm.batches)).toHaveLength(0);
@@ -325,7 +325,7 @@ describe('monthly cap', () => {
 
   it('over the cap at the story batch: triage ran, no batch is submitted, the job fails with the budget note', async () => {
     expect(await stepJob(ctx(), jobId)).toBe('reading');
-    await spend(99.9);
+    await spend(149.9);
     expect(await stepJob(ctx(), jobId)).toBe('failed');
     expect(llm.calls).toHaveLength(1);
     expect(Object.keys(llm.batches)).toHaveLength(0);
@@ -459,7 +459,7 @@ describe('/api/pdf routes', () => {
   });
 
   it('intake and retry refuse with 409 and the budget note once the month reached the cap', async () => {
-    await spend(100);
+    await spend(150);
     await db.update(pdfJobs).set({ status: 'failed', error: 'x' }).where(eq(pdfJobs.id, jobId));
     const r1 = await makePdf(deps())(owner('/api/pdf', { method: 'POST', body: JSON.stringify({ hash: HASH, name: 'a.pdf' }) }));
     expect(r1.status).toBe(409);

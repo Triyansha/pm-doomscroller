@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import { costLedger, items, runs, sources } from '../../server/db/schema';
 import type { Db } from '../../server/db/client';
 import { makeRunCtx, type RunCtx } from '../../server/run';
-import { lengthFromTriage, rubric, GUIDE_PATH, triageItems, triagePending, triageUser, TRIAGE_ITEMS_PER_STEP, type Triage } from '../../server/pipeline/triage';
+import { lengthFromTriage, rubric, GUIDE_PATH, TriageSchema, triageItems, triagePending, triageUser, TRIAGE_ITEMS_PER_STEP, type Triage } from '../../server/pipeline/triage';
 import type { LlmResult } from '../../server/llm';
 import { makeTestDb } from '../helpers/db';
 import { fakeLlm } from '../helpers/fake-llm';
@@ -177,5 +177,15 @@ describe('rubric', () => {
     }
     const [run] = await db.select().from(runs).where(eq(runs.id, ctx.runId));
     expect(run!.log).toMatch(/guide §2 rubric not found/);
+  });
+});
+
+describe('triage output without companies', () => {
+  it('a report about no company parses with empty subjects and mentions (owner, 2026-12-16)', () => {
+    const out = { scores: { decision: 1, evidence: 1, alternative: 1, mechanism: 1, transferability: 1, recency: 1 }, decision: 'x', competencies: ['strategy'], length: 50, reason: 'r' };
+    const p = TriageSchema.safeParse(out);
+    expect(p.success).toBe(true);
+    expect(p.success && p.data.subjects).toEqual([]);
+    expect(p.success && p.data.mentions).toEqual([]);
   });
 });

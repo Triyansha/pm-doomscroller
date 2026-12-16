@@ -48,8 +48,8 @@ export const TriageSchema = z
       recency: score,
     }),
     decision: z.string(),
-    subjects: z.array(z.string()),
-    mentions: z.array(z.string()),
+    subjects: z.array(z.string()).default([]), // a paper or report may be about no company (owner, 2026-12-16)
+    mentions: z.array(z.string()).default([]),
     competencies: z.array(CompetencySchema),
     length: z.union([z.literal(10), z.literal(25), z.literal(50)]),
     reason: z.string(),

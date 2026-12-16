@@ -245,10 +245,10 @@ describe('real run (fake LLM, pglite)', () => {
     expect(again.runs.at(-1)).toMatchObject({ key: 'backfill-2027-02', status: 'left-for-owner' });
   });
 
-  it('the monthly cap holds: a month already at $100 gets no generation, only triage', async () => {
+  it('the monthly cap holds: a month already at the cap gets no generation, only triage', async () => {
     await seedTwoMonths();
     const [r] = await db.insert(runs).values({ runKey: '2027-07-01-08', trigger: 'cron', status: 'done', startedAt: NOW }).returning();
-    await db.insert(costLedger).values({ runId: r!.id, provider: 'anthropic', model: MODEL_SONNET, kind: 'story', batch: true, tokensIn: 1, tokensOut: 1, usd: '99.9900', priceVersion: 'x', at: NOW });
+    await db.insert(costLedger).values({ runId: r!.id, provider: 'anthropic', model: MODEL_SONNET, kind: 'story', batch: true, tokensIn: 1, tokensOut: 1, usd: '149.9900', priceVersion: 'x', at: NOW });
     const llm = backfillLlm();
     const res = await runBackfill(deps(llm), { from: FROM, to: '2027-02-28', cap: 300 });
     expect(res.generated).toBe(0);
@@ -355,7 +355,7 @@ describe('batch triage failures and reruns of empty months', () => {
   it('a month that finished with no stories (budget refusal) is not skipped forever: it runs again with a fresh decision', async () => {
     for (const d of ['2027-01-05', '2027-01-12']) await addItem(`${d}T00:00:00Z`);
     const [r] = await db.insert(runs).values({ runKey: '2027-07-01-08', trigger: 'cron', status: 'done', startedAt: NOW }).returning();
-    const [led] = await db.insert(costLedger).values({ runId: r!.id, provider: 'anthropic', model: MODEL_SONNET, kind: 'story', batch: true, tokensIn: 1, tokensOut: 1, usd: '99.9900', priceVersion: 'x', at: NOW }).returning();
+    const [led] = await db.insert(costLedger).values({ runId: r!.id, provider: 'anthropic', model: MODEL_SONNET, kind: 'story', batch: true, tokensIn: 1, tokensOut: 1, usd: '149.9900', priceVersion: 'x', at: NOW }).returning();
     const llm = backfillLlm();
     const first = await runBackfill(deps(llm), { from: FROM, to: '2027-01-31', cap: 10 });
     expect(first.generated).toBe(0);

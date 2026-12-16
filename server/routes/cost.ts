@@ -17,7 +17,7 @@ import { BACKFILL_KEY_PREFIX } from '../run.js';
 import { COST_LINES, type CostPayload } from '../../shared/cost.js';
 
 export const OVER_CAP_PLAN =
-  'The forecast is over $100, so the next run will cut back: fewer stories, a cheaper model, or no new stories, depending on how much is left.';
+  'The forecast is over the monthly budget, so the next run will cut back: fewer stories, a cheaper model, or no new stories, depending on how much is left.';
 
 /** The stored decision of the latest run, in plain words, as history rather than a promise. */
 export function lastRunLine(b: unknown): string | undefined {
@@ -60,7 +60,7 @@ export function makeCost(d: Partial<Deps> = {}) {
       .limit(MEDIAN_RUNS);
 
     const out: CostPayload = {
-      mtd, forecast, cap: 100, byLine,
+      mtd, forecast, cap: MONTHLY_CAP, byLine,
       runs: recent.map((r) => ({ id: r.id, runKey: r.runKey, usd: Number(r.usd), published: Number(r.published) })),
     };
     if (forecast > MONTHLY_CAP && left > 0) {

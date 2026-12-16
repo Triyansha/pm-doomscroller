@@ -48,7 +48,7 @@ describe('GET /api/cost', () => {
     const { body } = await get();
     expect(body.mtd).toBeCloseTo(1.58, 6);
     expect(body.byLine).toEqual({ story: 1, triage: 0.5, retry: 0, pdf: 0.08, backfill: 0, hosting: 0 });
-    expect(body.cap).toBe(100);
+    expect(body.cap).toBe(150);
     expect(body.nextRunPlan).toBeUndefined();
   });
 
@@ -67,23 +67,23 @@ describe('GET /api/cost', () => {
     await tenRuns();
     await db.insert(costLedger).values(row(1, 'hosting', '2026-12-02T10:00:00Z'));
     const { body } = await get();
-    expect(body.forecast).toBeLessThan(100);
+    expect(body.forecast).toBeLessThan(150);
     expect(body.nextRunPlan).toBeUndefined();
     expect(body.lastRunNote).toBeUndefined();
   });
 
   it('gives the generic level-free sentence when the forecast is over the cap', async () => {
     await tenRuns();
-    await db.insert(costLedger).values(row(10, 'hosting', '2026-12-02T10:00:00Z'));
+    await db.insert(costLedger).values(row(60, 'hosting', '2026-12-02T10:00:00Z'));
     const { body } = await get();
-    expect(body.forecast).toBeGreaterThan(100);
-    expect(body.nextRunPlan).toBe('The forecast is over $100, so the next run will cut back: fewer stories, a cheaper model, or no new stories, depending on how much is left.');
+    expect(body.forecast).toBeGreaterThan(150);
+    expect(body.nextRunPlan).toBe('The forecast is over the monthly budget, so the next run will cut back: fewer stories, a cheaper model, or no new stories, depending on how much is left.');
     expect(body.lastRunNote).toBeUndefined();
   });
 
   it('adds the latest run\'s stored decision as history', async () => {
     await tenRuns();
-    await db.insert(costLedger).values(row(10, 'hosting', '2026-12-02T10:00:00Z'));
+    await db.insert(costLedger).values(row(60, 'hosting', '2026-12-02T10:00:00Z'));
     await db.update(runs).set({ budget: { forecast: 99, level: 1, stories: 3, tenSlideModel: MODEL_SONNET, generate: true, reason: 'x' } }).where(eq(runs.runKey, 'nov-9'));
     const { body } = await get();
     expect(body.lastRunNote).toBe('Last run: wrote 3 stories instead of 5 (budget guard).');
@@ -91,7 +91,7 @@ describe('GET /api/cost', () => {
 
   it('the runs list and the last-run note ignore backfill runs, even newer ones', async () => {
     await tenRuns();
-    await db.insert(costLedger).values(row(10, 'hosting', '2026-12-02T10:00:00Z'));
+    await db.insert(costLedger).values(row(60, 'hosting', '2026-12-02T10:00:00Z'));
     await db.update(runs).set({ budget: { forecast: 99, level: 1, stories: 3, tenSlideModel: MODEL_SONNET, generate: true, reason: 'x' } }).where(eq(runs.runKey, 'nov-9'));
     await db.insert(runs).values({
       runKey: 'backfill-2026-01', trigger: 'manual', status: 'done', startedAt: new Date('2026-12-06T15:00:00Z'),

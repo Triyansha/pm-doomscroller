@@ -10,7 +10,7 @@ export type BudgetDecision = {
   reason: string;
 };
 
-export const MONTHLY_CAP = 100;
+export const MONTHLY_CAP = 150; // owner, 2026-12-16: OK to exceed the old $100 by $50
 export const PER_RUN_CAP = 5;
 
 type Level = { level: 0 | 1 | 2 | 3; stories: 5 | 3 | 0; model: BudgetDecision['tenSlideModel'] };

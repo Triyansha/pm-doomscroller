@@ -7,7 +7,7 @@ export interface CostPayload {
   mtd: number;
   /** mtd + remaining runs x median of the last 10 runs (TD section 9). */
   forecast: number;
-  cap: 100;
+  cap: number;
   byLine: Record<CostLine, number>;
   /** Latest runs first. `usd` is the run's ledger total; `published` its published stories. */
   runs: { id: string; runKey: string; usd: number; published: number }[];

@@ -243,7 +243,7 @@ describe('selectingStep', () => {
   });
   it('goes to done without a batch when the budget says no generation', async () => {
     await add(25, { status: 'triaged' });
-    await db.insert(costLedger).values({ provider: 'anthropic', model: MODEL_SONNET, kind: 'story', usd: '100.0000', at: NOW });
+    await db.insert(costLedger).values({ provider: 'anthropic', model: MODEL_SONNET, kind: 'story', usd: '150.0000', at: NOW });
     expect(await selectingStep(ctx)).toBe('done');
     const r = await run();
     expect(r.batchId).toBeNull();

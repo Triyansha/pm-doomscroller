@@ -2,6 +2,12 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-16 15:44 PST — 5cf4332
+- Merge origin/main (library updates) into build/v1
+- test: no-generation case uses the new $150 cap
+- budget: monthly cap $150; triage accepts reports about no company
+- docs: changelog for release 86a6b95
+
 ## 2026-12-15 11:35 PST — 86a6b95
 - merge main (library runs) into build/v1
 - business models for the 41 newly added companies (Block, Rivian, Slack, Waymo…), so every company page has revenue and overview; tools/run-now.ts starts a story run immediately

@@ -600,3 +600,5 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 | [paymentsdive.com](https://paymentsdive.com) | Not found | none | external | unknown | 2026-12-14 |
 | [claude.com](https://claude.com) | Not found | none | reader | unknown | 2026-12-15 |
 | [blog.google](https://blog.google) | Not found | none | iframe | unknown | 2026-12-15 |
+| [arstechnica.com](https://arstechnica.com) | Not found | none | reader | unknown | 2026-12-16 |
+| [reuters.com](https://reuters.com) | Not found | none | external | unknown | 2026-12-16 |

@@ -3487,6 +3487,13 @@ export const GENERATED: Company[] = [
     "url": "https://www.servethehome.com/jensen-is-back-at-nvidia/",
     "kind": "coverage",
     "publisher": "ServeTheHome"
+   },
+   {
+    "date": "2026-12-09",
+    "title": "HealDA v2: Scaling AI data assimilation until it outperforms its own training target",
+    "url": "https://arxiv.org/html/2612.15734",
+    "kind": "coverage",
+    "publisher": "Research papers"
    }
   ]
  },

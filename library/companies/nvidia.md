@@ -51,3 +51,4 @@ sectors: [semiconductors, ai-infrastructure, data-center, developer-platform]
 - SemiAnalysis, [Vera Rubin: Extreme Co-Design, An Evolution](https://newsletter.semianalysis.com/p/vera-rubin-extreme-co-design-an-evolution) and [Vera Rubin NVL72 agentic inference](https://newsletter.semianalysis.com/p/vera-rubin-nvl72-agentic-inference). Mostly paywalled. CSP frame-ancestors restricted to Substack.
 - Fortune, [What's at stake in Nvidia rehiring Jensen Huang](https://fortune.com/2026/11/24/whats-at-stake-nvidia-rehiring-jensen-huang/) (2026-11-24). Free/metered.
 - ServeTheHome, [Jensen is back at NVIDIA](https://www.servethehome.com/jensen-is-back-at-nvidia/). Free. XFO SAMEORIGIN.
+- Research papers, [HealDA v2: Scaling AI data assimilation until it outperforms its own training target](https://arxiv.org/html/2612.15734) (2026-12-09). Added from a submission.

@@ -65,7 +65,7 @@ export type SelfCheck = { explain: boolean; alternative: boolean; evidence: bool
  * The story fields materialize() reads: id, subjects, competencies and the slide ids. A full Story
  * satisfies it; the server loads only these (server/state.ts loadStories) instead of every story's JSON.
  */
-export type StoryFacts = Pick<Story, 'id' | 'subjects' | 'competencies'> & { slides: { id: string; kind?: string }[] };
+export type StoryFacts = Pick<Story, 'id' | 'subjects' | 'competencies'> & { slides: { id: string; kind?: string }[]; short?: { id: string; kind?: string }[] };
 
 /**
  * The slides a reader must have done for a story to count as finished: all of them except the final
@@ -197,7 +197,9 @@ export function materialize(events: UserEvent[], opts: MaterializeOpts): UserSta
         earn(xpFor(e), t);
         bump(sid, AFFINITY.slide, t);
         const story = byId.get(sid);
-        if (story && !st.finished[sid] && story.slides.length > 0 && slidesToFinish(story.slides).every((x) => done.includes(x.id))) {
+        // finishing either version counts: the short one or the deep dive (owner, 2026-12-16)
+        const all = (sl: StoryFacts['slides'] | undefined) => !!sl && sl.length > 0 && slidesToFinish(sl).every((x) => done.includes(x.id));
+        if (story && !st.finished[sid] && (all(story.slides) || all(story.short))) {
           st.finished[sid] = e.ts;
           finishDays.add(localDay(new Date(t), tz));
           earn(XP.finished, t);

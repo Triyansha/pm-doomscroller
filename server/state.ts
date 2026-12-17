@@ -83,6 +83,8 @@ export async function loadStories(db: Db): Promise<StoryFacts[]> {
       competencies: sql<StoryFacts['competencies'] | null>`${stories.json}->'competencies'`,
       slideIds: sql<string[] | null>`jsonb_path_query_array(${stories.json}, '$.slides[*].id')`,
       slideKinds: sql<string[] | null>`jsonb_path_query_array(${stories.json}, '$.slides[*].kind')`,
+      shortIds: sql<string[] | null>`jsonb_path_query_array(${stories.json}, '$.short[*].id')`,
+      shortKinds: sql<string[] | null>`jsonb_path_query_array(${stories.json}, '$.short[*].kind')`,
     })
     .from(stories);
   return rows.map((r) => ({
@@ -90,6 +92,7 @@ export async function loadStories(db: Db): Promise<StoryFacts[]> {
     subjects: r.subjects ?? [],
     competencies: r.competencies ?? [],
     slides: (r.slideIds ?? []).map((id, i) => ({ id, kind: r.slideKinds?.[i] })),
+    ...(r.shortIds?.length ? { short: r.shortIds.map((id, i) => ({ id, kind: r.shortKinds?.[i] })) } : {}),
   }));
 }
 

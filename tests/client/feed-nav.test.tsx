@@ -107,6 +107,14 @@ describe('slide bookmarks', () => {
       ['S', 0], // the first-slide bookmark and the old story bookmark are one row
     ]);
   });
+  it('a slide saved from the short version opens in the short version, at that slide', () => {
+    const withShort = { ...st, short: [{ ...st.slides[0]!, id: 's-a' }, { ...st.slides[1]!, id: 's-b' }] } as Story;
+    const rows = savedSlides(['S#s-b', `S#${s1}`], () => withShort);
+    expect(rows.map((r) => [r.key, r.index, !!r.short])).toEqual([
+      ['S#s-b', 1, true],
+      [`S#${s1}`, 1, false],
+    ]);
+  });
 });
 
 // ---- App: opening a story from a company page opens that story ----

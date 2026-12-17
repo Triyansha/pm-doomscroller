@@ -222,3 +222,12 @@ describe('a final round added later never takes a finish away (2026-12-12)', () 
     expect(skipped.finished).toEqual({});
   });
 });
+
+describe('short versions (owner, 2026-12-16)', () => {
+  it('finishing the short version finishes the story', () => {
+    const stories = [{ id: 'L', subjects: [], competencies: ['pricing' as const], slides: slides(6), short: [{ id: 's-a' }, { id: 's-b' }] }] as Parameters<typeof materialize>[1]['stories'];
+    const evs = ['s-a', 's-b'].map((id, i) => ev('slide_done', at(30 + i), { storyId: 'L', slideId: id }));
+    const st = materialize(evs, { tz: TZ, now: NOW, stories });
+    expect(st.finished.L).toBe(at(31));
+  });
+});

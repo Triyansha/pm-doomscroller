@@ -8,6 +8,7 @@ import { themeStyle } from '../theme';
 import { scrollBehavior } from '../motion';
 import { companyBySlug } from '../data/companies';
 import { savedKeyFor, tapTarget, toggleKeyFor } from '../feed-nav';
+import { getDepth, onDepth, setDepth } from '../depth';
 
 export interface StoryNav {
   next: () => void;
@@ -21,7 +22,7 @@ const fmtDate = (iso: string) =>
   new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 export function StoryView({
-  story,
+  story: full,
   active,
   initialSlide,
   onCompany,
@@ -40,8 +41,19 @@ export function StoryView({
   /** Looks a story up in everything the app has loaded (feed plus bundled); null when it is not loaded. */
   storyOf: (id: string) => Story | null;
 }) {
+  // the short version (story.short, at most 10 slides) opens first; the deep dive is story.slides (owner, 2026-12-16)
+  const hasShort = !!full.short?.length;
+  const [deep, setDeep] = useState(() => !hasShort || getDepth(full.id) === 'deep');
+  useEffect(() => onDepth((id, d) => id === full.id && setDeep(!hasShort || d === 'deep')), [full.id, hasShort]);
+  const story = useMemo(() => (deep || !full.short?.length ? full : { ...full, slides: full.short }), [deep, full]);
   const track = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(initialSlide);
+  // the button starts the other version from its first slide (a saved slide opens at its own index instead)
+  const switchDepth = () => {
+    setDepth(full.id, deep ? 'short' : 'deep');
+    track.current?.scrollTo({ left: 0, behavior: 'auto' });
+    setIdx(0);
+  };
   const [mapReturn, setMapReturn] = useState<number | null>(null);
   const { s, markSlide, setPosition, toggleBookmark } = useStore();
   const restored = useRef(false);
@@ -165,6 +177,16 @@ export function StoryView({
             <Check size={11} weight="bold" aria-hidden="true" />
             <span>Read</span>
           </span>
+        )}
+        {hasShort && (
+          <button
+            className={`depth-btn${deep ? ' on' : ''}`}
+            onClick={switchDepth}
+            aria-pressed={deep}
+            aria-label={deep ? `Back to the short version, ${full.short!.length} slides` : `Open the deep dive, ${full.slides.length} slides`}
+          >
+            {deep ? 'Short version' : `Deep dive, ${full.slides.length}`}
+          </button>
         )}
         <span className="count" aria-live="polite">
           {idx + 1}/{story.slides.length}

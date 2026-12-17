@@ -39,6 +39,7 @@ import type { CostPayload, CostLine } from '../../../shared/cost';
 import { SKILL_LABEL } from '../data/skills';
 import { Page } from './Chrome';
 import { savedSlides } from '../feed-nav';
+import { setDepth } from '../depth';
 
 const STEPS: { key: JobState; label: string }[] = [
   { key: 'queued', label: 'Sent' },
@@ -907,7 +908,7 @@ export function ProfileSheet({ stories, onClose, onOpenStory, onOpenCost, onOpen
         <ul className="rows">
           {saved.map((x) => (
             <li key={x.key}>
-              <button className="story-row saved-row" onClick={() => onOpenStory(x.story.id, x.index)}>
+              <button className="story-row saved-row" onClick={() => { if (x.story.short?.length) setDepth(x.story.id, x.short ? 'short' : 'deep'); onOpenStory(x.story.id, x.index); }}>
                 <BookmarkSimple size={14} weight="fill" aria-hidden="true" />
                 <span className="row-title">{x.story.slides[x.index]!.h}</span>
                 <span className="row-meta">

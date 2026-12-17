@@ -103,7 +103,8 @@ export function toggleKeyFor(bookmarks: string[], story: Pick<Story, 'id' | 'sli
 /** Has any slide of this story (or the story, in an old bookmark) been saved? */
 export const storySaved = (bookmarks: string[], storyId: string) => bookmarks.some((b) => b === storyId || b.startsWith(`${storyId}#`));
 
-export type SavedSlide = { key: string; story: Story; index: number };
+/** `short`: the saved slide is in the story's short version (story.short), so it opens there. */
+export type SavedSlide = { key: string; story: Story; index: number; short?: boolean };
 
 /** The saved list, newest first: one row per saved slide; a slide that no longer exists opens the story's first. */
 export function savedSlides(bookmarks: string[], storyOf: (id: string) => Story | undefined | null): SavedSlide[] {
@@ -114,11 +115,12 @@ export function savedSlides(bookmarks: string[], storyOf: (id: string) => Story 
     const story = storyOf(sid);
     if (!story) continue;
     const at = slideId ? story.slides.findIndex((x) => x.id === slideId) : 0;
-    const index = Math.max(0, at);
-    const dedupe = `${sid}#${index}`;
+    const inShort = at < 0 && slideId ? (story.short ?? []).findIndex((x) => x.id === slideId) : -1;
+    const index = inShort >= 0 ? inShort : Math.max(0, at);
+    const dedupe = `${sid}#${inShort >= 0 ? 's' : ''}${index}`;
     if (seen.has(dedupe)) continue; // an old story bookmark and a new first-slide bookmark are one row
     seen.add(dedupe);
-    out.push({ key, story, index });
+    out.push(inShort >= 0 ? { key, story, index, short: true } : { key, story, index });
   }
   return out;
 }

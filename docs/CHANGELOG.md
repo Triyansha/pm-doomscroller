@@ -2,6 +2,11 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-17 11:19 PST — 0cbbb92
+- Merge origin/main (library updates) into build/v1
+- stories: short version (10 slides max) with a Deep dive switch
+- docs: changelog for release 5cf4332
+
 ## 2026-12-16 15:44 PST — 5cf4332
 - Merge origin/main (library updates) into build/v1
 - test: no-generation case uses the new $150 cap

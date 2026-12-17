@@ -246,3 +246,18 @@ export const testers = pgTable('testers', {
   revokedAt: ts('revoked_at'),
   lastSeenAt: ts('last_seen_at'),
 });
+
+/** Short-version batches (owner, 2026-12-17: every new story gets a short version; server/short.ts).
+ *  One row per Message Batch; storyIds are stories.id values. */
+export const shortJobs = pgTable('short_jobs', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  batchId: text('batch_id').notNull(),
+  storyIds: text('story_ids').array().notNull(),
+  status: text('status').notNull().default('submitted'), // submitted | done | failed
+  /** Step lease while one invocation applies the results. */
+  leaseUntil: ts('lease_until'),
+  written: integer('written').notNull().default(0),
+  failed: integer('failed').notNull().default(0),
+  createdAt: ts('created_at').notNull().defaultNow(),
+  finishedAt: ts('finished_at'),
+});

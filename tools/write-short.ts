@@ -1,8 +1,8 @@
-// Writes the short version of the newest stories (owner, 2026-12-16: "the first version is everything
-// explained in 10 slides max", for the latest 50 stories only). One Sonnet request per story in a
-// single Message Batch; each answer is linted like a story (slide 1 text, slide 2 core-idea map, last
-// slide the opinion, word limits, banned phrases) and stored as story.json.short. Answers that fail
-// lint are left out; running again retries only the stories still without a short version.
+// Writes the short version of the newest stories by hand (owner, 2026-12-16: "the first version is
+// everything explained in 10 slides max", first for the latest 50 stories). New stories get theirs
+// automatically (server/short.ts shortTick); this tool is for older ones. One Sonnet request per story
+// in a single Message Batch; answers that fail lint are left out, and running again retries only the
+// stories still without a short version.
 //
 //   npx tsx --env-file=.env.tmp tools/write-short.ts --dry-run [--latest 50]
 //   npx tsx --env-file=.env.tmp tools/write-short.ts --yes [--latest 50] [--max-usd 8] [--batch <id>]
@@ -10,62 +10,14 @@
 // Prints counts, ids and costs only; never story text or secrets.
 import { pathToFileURL } from 'node:url';
 import { and, desc, eq, sql } from 'drizzle-orm';
-import { z } from 'zod';
-import { zodToJsonSchema } from 'zod-to-json-schema';
 import { getDb, type Db } from '../server/db/client.js';
 import { stories } from '../server/db/schema.js';
-import { anthropicLlm, type BatchEntry, type Llm, type LlmRequest } from '../server/llm.js';
-import { recordUsage } from '../server/ledger.js';
+import { anthropicLlm, type Llm, type LlmRequest } from '../server/llm.js';
 import { buildSystemPrompt } from '../server/pipeline/prompt.js';
-import { autoFix } from '../server/pipeline/repair.js';
-import { CHARS_PER_TOKEN } from '../server/pipeline/generate.js';
-import { lintStory } from '../shared/lint.js';
-import { SlideSchema, type Slide, type Story } from '../shared/schema.js';
-import { MODEL_SONNET, priceUsage } from '../shared/pricing.js';
+import { applyShortResults, shortCustomId, shortRequest, shortWorstUsd } from '../server/short.js';
+import type { Story } from '../shared/schema.js';
 
-export const SHORT_TOOL = 'emit_short_version';
-export const SHORT_MAX = 10;
-const MAX_TOKENS = 9_000;
-const ShortSchema = z.object({ slides: z.array(SlideSchema) }).strict();
-
-export const SHORT_RULES = [
-  'Write the SHORT VERSION of the story below: a standalone retelling in 8 to 10 slides for a reader who will read only these slides.',
-  'Same slide schema and the same writing rules as a full story. Structure:',
-  '- Slide 1: a text slide with the central idea (heading, hook, icon, a paragraph of at most 40 words).',
-  '- Slide 2: the core-idea mindmap with 5 to 7 branches; every branch `target` is the id of a later slide in THIS short version.',
-  '- The middle: the decision, what it rests on (the strongest evidence or number), the trade-off or the alternative not taken, and exactly one `callit` quiz slide.',
-  '- The last slide: the opinion slide (stance, why, what would change my mind, 3 or 4 debate prompts). Its stance must add a new insight, never restate slide 1.',
-  'Slide ids are short, unique and start with "s-". A hook never repeats its heading.',
-  'Use only facts, numbers, quotes and cited URLs that appear in the full story; keep each slide\'s `basis` and `cite` true to the slide it comes from. Add nothing new.',
-  'Write fresh connecting prose so each slide makes sense without the slides that were cut. Do not copy a slide whole when it leans on earlier slides.',
-  `Answer only by calling ${SHORT_TOOL} with { "slides": [...] }.`,
-].join('\n');
-
-export const shortInputSchema = () => zodToJsonSchema(ShortSchema, { $refStrategy: 'none', target: 'jsonSchema7' }) as object;
-
-export function shortRequest(system: string, story: Story): LlmRequest {
-  const full = { id: story.id, subjects: story.subjects, competencies: story.competencies, source: story.source, slides: story.slides };
-  return {
-    model: MODEL_SONNET,
-    system: [{ text: system, cache: true }],
-    user: `${SHORT_RULES}\n\n<full_story>\n${JSON.stringify(full)}\n</full_story>`,
-    maxTokens: MAX_TOKENS,
-    tool: { name: SHORT_TOOL, inputSchema: shortInputSchema() },
-  };
-}
-
-/** Parse, fix and lint a short version against its story. Returns the slides or the failing rules. */
-export function checkShort(story: Story, raw: unknown): { ok: true; slides: Slide[] } | { ok: false; why: string } {
-  const p = ShortSchema.safeParse(autoFix(raw));
-  if (!p.success) return { ok: false, why: `shape: ${p.error.issues.slice(0, 3).map((i) => i.path.join('.')).join(', ')}` };
-  const slides = p.data.slides;
-  if (slides.length > SHORT_MAX) return { ok: false, why: `${slides.length} slides` };
-  if (slides.some((s) => !s.id.startsWith('s-'))) return { ok: false, why: 'ids must start with s-' };
-  const urls = new Set<string>([story.source.url, ...JSON.stringify(story.slides).match(/https?:\/\/[^"\s]+/g) ?? []]);
-  const report = lintStory({ ...story, slides, related: undefined }, { allowedUrls: urls });
-  if (!report.ok) return { ok: false, why: [...new Set(report.errors.map((e) => e.rule))].join(', ') };
-  return { ok: true, slides };
-}
+export { checkShort, SHORT_TOOL, shortRequest } from '../server/short.js';
 
 type Row = { id: string; story: Story };
 
@@ -88,17 +40,13 @@ export async function writeShort(d: ShortDeps, o: ShortOpts) {
   sum.considered = rows.length;
   const system = buildSystemPrompt('.').text;
   const reqs: { customId: string; params: LlmRequest }[] = [];
-  const byId = new Map<string, Row>();
   for (const r of rows) {
     if (r.story.short?.length) { sum.already++; continue; }
     const params = shortRequest(system, r.story);
-    const worst = priceUsage(MODEL_SONNET, {
-      input_tokens: Math.ceil(params.user.length / CHARS_PER_TOKEN), cache_creation_input_tokens: Math.ceil(system.length / CHARS_PER_TOKEN), output_tokens: MAX_TOKENS,
-    }, { batch: true });
+    const worst = shortWorstUsd(params);
     if (sum.worstUsd + worst > o.maxUsd) { sum.skipped++; continue; }
     sum.worstUsd += worst;
-    reqs.push({ customId: `short-${r.id}`, params });
-    byId.set(`short-${r.id}`, r);
+    reqs.push({ customId: shortCustomId(r.id), params });
   }
   d.log(`short: ${rows.length} newest stories; ${sum.already} already have one; ${reqs.length} to write (worst case $${sum.worstUsd.toFixed(2)}); ${sum.skipped} over the cap`);
   if (o.dryRun || (!reqs.length && !o.batchId)) return sum;
@@ -110,27 +58,8 @@ export async function writeShort(d: ShortDeps, o: ShortOpts) {
   d.log(`short: batch ${batchId} with ${reqs.length} requests (resume with --batch ${batchId})`);
   const sleep = d.sleep ?? ((ms: number) => new Promise<void>((res) => setTimeout(res, ms)));
   while ((await d.llm.batchStatus(batchId)) !== 'ended') await sleep(30_000);
-  const entries: BatchEntry[] = await d.llm.batchResults(batchId);
-
-  for (const e of entries) {
-    const r = byId.get(e.customId);
-    if (!r) continue;
-    if (e.result) sum.usd += await recordUsage(d.db, { model: MODEL_SONNET, kind: 'story', batch: true, usage: e.result.usage, requestId: e.result.requestId });
-    if (!e.result || e.result.toolInput === undefined || e.result.stopReason === 'max_tokens') {
-      sum.failed++;
-      d.log(`short: no answer for ${r.id} (${e.error ?? e.result?.stopReason})`);
-      continue;
-    }
-    const c = checkShort(r.story, e.result.toolInput);
-    if (!c.ok) {
-      sum.failed++;
-      d.log(`short: lint failed ${r.id}: ${c.why}`);
-      continue;
-    }
-    // jsonb_set keeps the rest of the row as it is now
-    await d.db.update(stories).set({ json: sql`jsonb_set(${stories.json}, '{short}', ${JSON.stringify(c.slides)}::jsonb)` }).where(eq(stories.id, r.id));
-    sum.written++;
-  }
+  const r = await applyShortResults(d.db, await d.llm.batchResults(batchId), d.log);
+  Object.assign(sum, { written: r.written, failed: r.failed, usd: r.usd });
   d.log(`short: ${sum.written} written, ${sum.failed} failed, $${sum.usd.toFixed(2)} spent`);
   return sum;
 }

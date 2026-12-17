@@ -602,3 +602,5 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 | [blog.google](https://blog.google) | Not found | none | iframe | unknown | 2026-12-15 |
 | [arstechnica.com](https://arstechnica.com) | Not found | none | reader | unknown | 2026-12-16 |
 | [reuters.com](https://reuters.com) | Not found | none | external | unknown | 2026-12-16 |
+| [finextra.com](https://finextra.com) | Not found | none | external | unknown | 2026-12-17 |
+| [meta.ai](https://meta.ai) | Not found | none | iframe | unknown | 2026-12-17 |

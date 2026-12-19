@@ -604,3 +604,5 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 | [reuters.com](https://reuters.com) | Not found | none | external | unknown | 2026-12-16 |
 | [finextra.com](https://finextra.com) | Not found | none | external | unknown | 2026-12-17 |
 | [meta.ai](https://meta.ai) | Not found | none | iframe | unknown | 2026-12-17 |
+| [thinkingmachines.ai](https://thinkingmachines.ai) | Not found | none | iframe | unknown | 2026-12-19 |
+| [ieee.org](https://ieee.org) | Not found | none | reader | unknown | 2026-12-19 |

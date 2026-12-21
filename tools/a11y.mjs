@@ -196,6 +196,7 @@ const [DW, DH] = sizes[sizes.length - 1];
     { name: 'testers', open: async (p) => { await p.click('.strip-streak'); await p.click('.testers-link'); } }, // owner only, from inside Profile
     { name: 'profile', open: (p) => p.click('.strip-streak') },
     { name: 'submit', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-row.add'); } },
+    { name: 'ask', open: (p) => p.click('.strip-ask') }, // owner only: the mic in the strip (ask by voice)
     { name: 'shortcuts', open: async (p) => { await p.focus('.strip-menu'); await p.keyboard.press('?'); }, opener: '.strip-menu' },
     { name: 'reader', open: (p) => p.click('.feed-item[data-id] .slide:first-child button[aria-label="Read the full original"]') },
     { name: 'company page', open: (p) => p.click('.feed-item[data-id] .company-chip') },

@@ -544,6 +544,15 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .submit-form { display: flex; align-items: center; gap: 8px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--chrome-rule); background: var(--chrome); }
 .submit-form:focus-within { border-color: var(--signal); }
 .submit-form input { flex: 1; min-width: 0; background: none; border: 0; color: inherit; font: inherit; font-size: 16px; min-height: 44px; }
+.ask-form .pill-solid:disabled { opacity: 0.5; cursor: default; }
+.ask-mic.on { color: var(--signal); }
+.ask-note, .ask-status, .ask-found { font-size: 15px; line-height: 1.45; margin: 10px 0 0; }
+.ask-found { font-weight: 600; }
+.ask-job { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ask-job .pill, .ask-again { margin-top: 12px; min-height: 44px; height: auto; color: inherit; }
+.ask-also { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ask-also-row { width: 100%; min-height: 44px; text-align: left; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--chrome-rule); background: var(--chrome); color: inherit; font-size: 15px; line-height: 1.35; }
+.ask-also-row:hover { border-color: var(--signal); }
 .submit-result { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin: 10px 0 0; line-height: 1.4; }
 .st-queued { color: var(--ok); }
 .st-duplicate { color: var(--signal); }
@@ -981,6 +990,10 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .strip-menu { width: 44px; height: 44px; display: grid; place-items: center; flex: none; border-radius: 50%; color: inherit; transition: background-color 0.15s; }
 .strip-menu:hover { background: var(--g-press); }
 .strip-menu.open { background: var(--g-sel); }
+.strip-ask { width: 44px; height: 44px; display: grid; place-items: center; flex: none; border-radius: 50%; color: inherit; transition: background-color 0.15s; }
+.strip-ask:hover { background: var(--g-press); }
+/* the owner's mic is a fourth control: on a 360 px phone the strip drops its gaps so the menu stays on the first row */
+@media (max-width: 379px) { .strip:has(.strip-ask) { column-gap: 0; } }
 .strip button:active, .menu button:active, .gtag-x:active { transform: scale(0.96); }
 @media (min-width: 769px) {
   .strip { left: 50%; right: auto; width: 640px; margin-left: -320px; }

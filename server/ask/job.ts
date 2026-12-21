@@ -9,7 +9,8 @@
 //                       next candidate (stays writing; none left → failed). Readable → queue the full
 //                       story like a pasted link (submitUrl), write an 8–10 slide storytime story
 //                       (standard API, ASK_MAX_TOKENS), lint, and at most one slide repair in the
-//                       same call (controller ruling: ~150 s, under the 280 s lease). Pass → a private
+//                       same call (controller ruling: ~150 s, under the 280 s lease); more than 10
+//                       slides is a failure too, fixed by one whole rewrite instead. Pass → a private
 //                       published story (id `ask-<slug>`, generator_version ending '+ask'). Still
 //                       failing → failed with the article kept, so the app can link to it.
 //
@@ -37,7 +38,7 @@ import { safeErr } from '../pdf/safe-err.js';
 import { readArticle } from '../pipeline/extract.js';
 import { generatorVersion, prepareGeneration, requestWorstCase, STORY_EFFORT } from '../pipeline/generate.js';
 import { buildUserMessage, STORY_TOOL } from '../pipeline/prompt.js';
-import { rulesOf, sharedGrounding, validateResult, validationCtx, type Verdict } from '../pipeline/collect.js';
+import { rulesOf, sharedGrounding, validateResult, validationCtx, withReport, type Verdict } from '../pipeline/collect.js';
 import { applyFixes, buildRepairRequest, repairTargets } from '../pipeline/repair.js';
 import { themeFor } from '../pipeline/publish.js';
 import { matchStories } from './match.js';
@@ -186,6 +187,24 @@ async function uniqueAskId(db: Db, id: string): Promise<string> {
   return cand;
 }
 
+/** A quick version has at most this many slides (spec: 8–10; lint alone allows 8–60). */
+export const QUICK_MAX_SLIDES = 10;
+export const QUICK_LENGTH_RULE = 'quick-length';
+
+/** Adds a quick-length error to a verdict whose story has more than QUICK_MAX_SLIDES slides. */
+function quickLength(v: Verdict): Verdict {
+  const slides = (v.ok ? v.story : (v.json as { slides?: unknown } | null))?.slides;
+  const n = Array.isArray(slides) ? slides.length : 0;
+  if (n <= QUICK_MAX_SLIDES) return v;
+  const err = {
+    rule: QUICK_LENGTH_RULE,
+    text: `the quick version has ${n} slides; rewrite it in 8 to ${QUICK_MAX_SLIDES} slides (one storytime beat per slide or two), keeping slide 1, the mindmap and the closing opinion slide`,
+  };
+  return v.ok
+    ? { ok: false, json: v.story, report: { ok: false, errors: [err], warnings: v.report.warnings } }
+    : { ...v, report: { ...v.report, ok: false, errors: [...v.report.errors, err] } };
+}
+
 async function writeStep(d: AskCtx, job: AskJob, spend: (r: LlmResult) => Promise<void>): Promise<Outcome> {
   const { db } = d;
   const candidates = job.candidates?.length ? job.candidates : job.article ? [job.article] : [];
@@ -233,19 +252,27 @@ async function writeStep(d: AskCtx, job: AskJob, spend: (r: LlmResult) => Promis
 
   const first = await d.llm.create(req);
   await spend(first);
-  let v = validateResult({ result: first }, vctx);
+  let v = quickLength(validateResult({ result: first }, vctx));
   let attempts = 1;
   if (!v.ok) {
-    const targets = repairTargets(v.json, v.report);
-    console.log(JSON.stringify({ evt: 'ask_job', id: job.id, lint: rulesOf(v.report), repair: !!targets }));
-    if (targets) {
+    // Too many slides: a whole rewrite (emit_story again with the report), since cutting slides is not a
+    // slide-level fix. Otherwise a slide repair when every error points at a slide (repair.ts).
+    const rewrite = v.report.errors.some((e) => e.rule === QUICK_LENGTH_RULE);
+    const targets = rewrite ? null : repairTargets(v.json, v.report);
+    console.log(JSON.stringify({ evt: 'ask_job', id: job.id, lint: rulesOf(v.report), repair: rewrite ? 'rewrite' : targets ? 'slides' : 'none' }));
+    if (rewrite) {
+      attempts = 2;
+      const again = await d.llm.create({ ...req, user: withReport(req.user, v.report) });
+      await spend(again);
+      v = quickLength(validateResult({ result: again }, vctx));
+    } else if (targets) {
       attempts = 2;
       const fix = await d.llm.create(buildRepairRequest(req, v.json, v.report, targets));
       await spend(fix);
       const entry = fix.toolInput !== undefined && fix.stopReason !== 'max_tokens'
         ? { result: { ...fix, toolInput: applyFixes(v.json, fix.toolInput) } }
         : { result: fix };
-      v = validateResult(entry, vctx);
+      v = quickLength(validateResult(entry, vctx));
     }
   }
   if (!v.ok) {

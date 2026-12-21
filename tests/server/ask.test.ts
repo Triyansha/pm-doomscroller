@@ -280,6 +280,8 @@ describe('ask job', () => {
     expect(row!.generatorVersion).toMatch(/\+ask$/);
     expect(row!.json.private).toBe(true);
     expect(row!.json.slides.length).toBeLessThanOrEqual(10);
+    expect(row!.json.slides.map((x) => x.id)).toEqual(base.slides.map((x) => x.id)); // the reply as written, one write call
+    expect(llm.of('emit_story')).toHaveLength(1);
     expect(row!.json.source).toMatchObject({ url: art(1).url, publisher: 'Example News', title: 'Headline 1', date: '2027-06-30' });
     expect(row!.theme).toBeTruthy();
 
@@ -312,6 +314,45 @@ describe('ask job', () => {
     const r = await stepAsk(ctx, id);
     expect(r.status).toBe('ready');
     expect(r.storyId).toBe('ask-acme-checkout-2');
+  });
+
+  /** The valid story padded to `n` slides with copies of its third (text) slide, before the opinion slide. */
+  const padded = (n: number): Story => {
+    const s = structuredClone(base) as Story;
+    const extra = Array.from({ length: n - s.slides.length }, (_, k) => ({ ...structuredClone(s.slides[2]!), id: `${s.slides[2]!.id}-x${k}` }));
+    s.slides.splice(s.slides.length - 1, 0, ...extra);
+    return s;
+  };
+
+  it('an 11-slide reply gets one whole rewrite; 8 slides → ready', async () => {
+    const db = await makeTestDb();
+    expect(padded(11).slides).toHaveLength(11);
+    const llm = toolLlm({ pick_stories: [none], pick_articles: [picks([art(1)])], emit_story: [res(padded(11)), res(structuredClone(base))] });
+    const ctx = ctxOf(db, llm);
+    const id = await newJob(db, llm, ctx);
+    await stepAsk(ctx, id);
+    const r = await stepAsk(ctx, id);
+    expect(r.status).toBe('ready');
+    const writes = llm.of('emit_story');
+    expect(writes).toHaveLength(2);
+    expect(llm.of('emit_slide_fixes')).toHaveLength(0);
+    expect(writes[1]!.user).toContain('quick-length');
+    expect(writes[1]!.user).toContain('the quick version has 11 slides');
+    expect(writes[1]!.maxTokens).toBe(ASK_MAX_TOKENS);
+    const [row] = await db.select().from(stories).where(sql`${stories.json}->>'id' = ${r.storyId!}`);
+    expect(row!.json.slides).toHaveLength(8);
+    expect(row!.attempts).toBe(2);
+  });
+
+  it('still over 10 slides after the rewrite → failed with the article kept', async () => {
+    const db = await makeTestDb();
+    const llm = toolLlm({ pick_stories: [none], pick_articles: [picks([art(1)])], emit_story: [res(padded(11)), res(padded(12))] });
+    const ctx = ctxOf(db, llm);
+    const id = await newJob(db, llm, ctx);
+    await stepAsk(ctx, id);
+    expect(await stepAsk(ctx, id)).toMatchObject({ status: 'failed', reason: "couldn't write it; here is the article", article: art(1) });
+    expect(llm.of('emit_story')).toHaveLength(2);
+    expect(await db.select().from(stories)).toHaveLength(0);
   });
 
   it('an unreadable first article falls through to the second', async () => {

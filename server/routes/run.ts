@@ -11,7 +11,6 @@ import { runs } from '../db/schema.js';
 import type { Llm } from '../llm.js';
 import { resumeJobs } from '../pdf/job.js';
 import { shortTick } from '../short.js';
-import { reelTick } from '../reel.js';
 import {
   collectIfEnded, defaultSteps, makeRunCtx, resumableRun, startRun, tryAdvanceRun,
   type RunStatus, type StepRegistry,
@@ -69,7 +68,6 @@ export function makeRun(d: Partial<Deps> = {}, steps: StepRegistry = defaultStep
     const collected = await collectIfEnded({ db, getLlm: () => llm, fetcher: deps.fetcher, now, steps, waitUntil: deps.waitUntil });
     await resumeJobs({ db, getLlm: () => llm, now: deps.now });
     await shortTick({ db, getLlm: () => llm, now: deps.now() });
-    await reelTick({ db, getLlm: () => llm, now: deps.now() });
     return json({ runId, started: !!started, status, steps: n, busy, collected });
   };
 }

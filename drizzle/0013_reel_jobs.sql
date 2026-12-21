@@ -1,1 +1,0 @@
-ALTER TABLE "short_jobs" ADD COLUMN "kind" text DEFAULT 'short' NOT NULL;

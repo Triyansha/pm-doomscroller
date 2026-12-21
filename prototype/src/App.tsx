@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TestersSheet } from './components/TestersSheet';
 import { StoryView, type StoryNav } from './components/StoryView';
-import { ReelView } from './reel/ReelView';
-import { useMode } from './reel/mode';
 import { FeedbackButton, FeedbackSheet } from './components/Feedback';
 import { Welcome, markWelcomed, markMenuSeen } from './components/Welcome';
 import { CostSheet, ProfileSheet, ReaderSheet, ShortcutSheet, SubmitSheet } from './components/Sheets';
@@ -69,8 +67,6 @@ const FEED_WINDOW = 2;
 
 export default function App({ stories, offline = false, audit = false, stale, role = 'owner', welcome: showWelcome = false, viewerName }: { stories: Story[]; offline?: boolean; audit?: boolean; stale?: string; role?: 'owner' | 'tester'; welcome?: boolean; viewerName?: string }) {
   const owner = role === 'owner';
-  // Read | Watch (owner, 2026-12-20): Watch plays each story's reel where it has one with a voice
-  const mode = useMode();
   // beta welcome cover (components/Welcome.tsx); the feed waits behind it
   const [welcome, setWelcome] = useState(showWelcome && !audit);
   const store = useStore();
@@ -421,11 +417,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         {visible.map((st, i) => (
           <div className="feed-item" data-id={st.id} key={st.id}>
             {/* only the stories near the one on screen are drawn; the rest are empty, same-height placeholders */}
-            {Math.abs(i - activeIndex) <= FEED_WINDOW && mode === 'watch' && !audit && st.reel?.audio ? (
-              <ReelView story={st} active={active === st.id && !overlay && !welcome && !menuOpen} />
-            ) : Math.abs(i - activeIndex) <= FEED_WINDOW && <>
-            {mode === 'watch' && !audit && <span className="reel-soon">Reel coming soon</span>}
-            <StoryView
+            {Math.abs(i - activeIndex) <= FEED_WINDOW && <StoryView
               story={st}
               active={active === st.id && !overlay && !welcome && !menuOpen}
               initialSlide={s.slidePos[st.id] || 0}
@@ -434,8 +426,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
               registerNav={registerNav}
               openStory={(id) => openStory(id, 0)}
               storyOf={storyOf}
-            />
-            </>}
+            />}
           </div>
         ))}
         <div className="feed-end feed-item">

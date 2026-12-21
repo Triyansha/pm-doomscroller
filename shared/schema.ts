@@ -5,7 +5,6 @@
 //
 // Every claim-bearing slide can carry a `basis` so the reader always knows
 // whether a line is reported by the source, our interpretation, or a proposed test.
-import { ReelSchema } from './reel.js';
 import { z } from 'zod';
 import { zodToJsonSchema } from 'zod-to-json-schema';
 import type { JSONSchema7 } from 'json-schema';
@@ -234,9 +233,6 @@ export const StorySchema = obj({
   // The short version (owner, 2026-12-16): a standalone retelling in at most 10 slides, written
   // after the story (tools/write-short.ts). Its slide ids start with "s-". The deep dive is `slides`.
   short: z.array(SlideSchema).optional(),
-  // The reel (owner, 2026-12-20): a ~60 s narrated 3D short of the story (shared/reel.ts), written by
-  // server/reel.ts after the story; audio added later by the reel voice worker. Watch mode plays it.
-  reel: ReelSchema.optional(),
   simulated: z.string().optional(), // any note about simulated content
   status: z.enum(['published', 'private']).optional(),
   private: z.boolean().optional(), // written from your own uploaded PDF; never shared
@@ -274,8 +270,8 @@ export const SCHEMA_VERSION = '1';
 
 /** JSON Schema for a Story, inlined (no $refs), e.g. for the generator's emit_story tool. */
 export function storyJsonSchema(): JSONSchema7 {
-  // The generator writes the deep dive only; `short` and `reel` are written separately.
-  return zodToJsonSchema(StorySchema.omit({ short: true, reel: true }), { $refStrategy: 'none', target: 'jsonSchema7' }) as JSONSchema7;
+  // The generator writes the deep dive only; `short` is written separately.
+  return zodToJsonSchema(StorySchema.omit({ short: true }), { $refStrategy: 'none', target: 'jsonSchema7' }) as JSONSchema7;
 }
 
 export function parseStory(x: unknown): { ok: true; story: Story } | { ok: false; issues: string[] } {

@@ -1076,8 +1076,7 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 /* Reels (owner, 2026-12-20): Watch mode plays each story's narrated 3D reel (prototype/src/reel). The picture
    fills the feed item under the glass strip; controls sit below the strip, captions in the lower third. */
 .feed-item { position: relative; }
-/* top left, under the story's progress row, so it never covers the footer's buttons (2026-12-21 preview) */
-.reel-soon { position: absolute; z-index: 2; left: 14px; top: calc(var(--strip-bottom) + 34px + var(--under-h, 0px)); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: oklch(20% 0.03 275 / 0.78); color: oklch(96% 0.01 260); pointer-events: none; }
+.reel-soon { position: absolute; z-index: 2; right: 14px; bottom: calc(var(--foot-b, 16px) + 6px); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: oklch(20% 0.03 275 / 0.78); color: oklch(96% 0.01 260); pointer-events: none; }
 .reel { position: relative; height: 100%; overflow: hidden; background: var(--sky, #bfe0ea); color: #14161a; font-family: system-ui, -apple-system, sans-serif; }
 .reel.dark { color: #f6f3ea; }
 .reel-stage { position: absolute; inset: 0; cursor: pointer; }

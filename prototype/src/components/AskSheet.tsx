@@ -1,23 +1,18 @@
 // Ask by voice (research/voice-ask-plan.md), owner only: the sheet behind the mic in the strip. Say (the
 // browser's own speech recognition, live words) or type a topic or a headline. A story we already have opens
 // at once, the other matches listed under it; otherwise an ask job finds an article and writes a quick
-// version, polled every 3 s while it is finding or writing, and opened when it is ready. A job still running
-// is picked up again when the sheet opens. The question is sent only to our /api/ask and never logged here.
+// version. The job lives in the app (useAskJob.ts), not in the sheet: it is stepped every 3 s while it is finding
+// or writing whether or not the sheet is open, since the server only moves it on when we ask. A job still
+// running is picked up when the app loads and when the sheet opens. The question is sent only to our
+// /api/ask and never logged here.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowSquareOut, Microphone, MicrophoneSlash } from '@phosphor-icons/react';
 import { Sheet } from './Sheets';
 import { ApiError } from '../api';
-import { dictationSupported, openAsk, startAsk, stepAsk, type AskJob } from '../ask';
-import { useStore } from '../store';
+import { dictationSupported, startAsk, type AskJob } from '../ask';
+import { running, type TrackedAsk } from '../useAskJob';
 
-export const ASK_POLL_MS = 3000;
-
-type View =
-  | { k: 'idle'; note?: string }
-  | { k: 'looking' }
-  | { k: 'matches'; opened: string; also: string[] }
-  | { k: 'job'; job: AskJob }
-  | { k: 'replaced' };
+type View = { k: 'idle'; note?: string } | { k: 'looking' } | { k: 'matches'; opened: string; also: string[] } | { k: 'replaced' };
 
 // The Web Speech API is not in TypeScript's DOM types: the parts used here.
 type Recognition = {
@@ -37,17 +32,18 @@ const recognitionCtor = (): RecognitionCtor | undefined => {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition;
 };
 
-const running = (j: AskJob) => j.status === 'finding' || j.status === 'writing';
-
-export function AskSheet({ onClose, openStory, loadUser, titleOf }: {
+export function AskSheet({ onClose, openStory, loadUser, titleOf, job, track, clearJob }: {
   onClose: () => void;
   /** App.openStory: false when the story is not in the feed. */
   openStory: (id: string) => boolean;
   /** App.loadUser: merges stories published since the app loaded (incl. private ones). */
   loadUser: () => Promise<void>;
   titleOf: (id: string) => string | undefined;
+  /** useAskJob: the job the app follows, a new one to follow, and forgetting a finished one */
+  job: TrackedAsk | null;
+  track: (job: AskJob) => Promise<void>;
+  clearJob: () => void;
 }) {
-  const { notify } = useStore();
   const [view, setView] = useState<View>({ k: 'idle' });
   const [q, setQ] = useState('');
   const [canDictate, setCanDictate] = useState(dictationSupported);
@@ -56,8 +52,12 @@ export function AskSheet({ onClose, openStory, loadUser, titleOf }: {
   const alive = useRef(true);
   const input = useRef<HTMLInputElement>(null);
 
-  const stopListening = useCallback(() => {
-    rec.current?.stop();
+  /** Stop listening and drop anything the recognizer still says (a late final result). */
+  const quiet = useCallback(() => {
+    const r = rec.current;
+    rec.current = null;
+    r?.abort();
+    setListening(false);
   }, []);
   const listen = useCallback(() => {
     const Ctor = recognitionCtor();
@@ -68,6 +68,7 @@ export function AskSheet({ onClose, openStory, loadUser, titleOf }: {
       r.continuous = false;
       r.lang = navigator.language || 'en-US';
       r.onresult = (e) => {
+        if (rec.current !== r) return; // stopped or replaced: never overwrite what was typed since
         let t = '';
         for (let i = 0; i < e.results.length; i++) t += e.results[i]?.[0]?.transcript ?? '';
         setQ(t);
@@ -77,7 +78,8 @@ export function AskSheet({ onClose, openStory, loadUser, titleOf }: {
         if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') setCanDictate(false);
       };
       r.onend = () => {
-        if (rec.current === r) rec.current = null;
+        if (rec.current !== r) return;
+        rec.current = null;
         if (alive.current) setListening(false);
       };
       rec.current = r;
@@ -90,23 +92,33 @@ export function AskSheet({ onClose, openStory, loadUser, titleOf }: {
     }
   }, []);
 
-  // open: listen straight away (the mic was the tap), and pick up a job still running from before
+  // listen straight away (the mic was the tap), unless there is a job to show
   useEffect(() => {
     alive.current = true;
-    if (dictationSupported()) listen();
-    openAsk()
-      .then((job) => {
-        if (!job || !alive.current || !running(job)) return;
-        rec.current?.abort();
-        setView((v) => (v.k === 'idle' ? { k: 'job', job } : v));
-      })
-      .catch(() => {});
+    if (dictationSupported() && !job) listen();
     return () => {
       alive.current = false;
-      rec.current?.abort();
+      const r = rec.current;
       rec.current = null;
+      r?.abort();
     };
-  }, [listen]);
+    // once, on open (the job at that moment decides)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // a job picked up after opening (resume) stops the listening
+  useEffect(() => {
+    if (job && rec.current) quiet();
+  }, [job, quiet]);
+  // leaving a finished job's result forgets it
+  const jobNow = useRef(job);
+  jobNow.current = job;
+  useEffect(
+    () => () => {
+      const j = jobNow.current;
+      if (j && !running(j)) clearJob();
+    },
+    [clearJob],
+  );
 
   /** Open a story, fetching new ones first when it is not in the feed yet. */
   const open = useCallback(
@@ -118,31 +130,18 @@ export function AskSheet({ onClose, openStory, loadUser, titleOf }: {
     [openStory, loadUser],
   );
 
-  const take = useCallback(
-    async (job: AskJob) => {
-      if (job.status !== 'ready') return setView({ k: 'job', job });
-      await loadUser();
-      if (!alive.current) return;
-      if (job.storyId && openStory(job.storyId)) {
-        onClose();
-        notify('Quick version; the full story comes with the next run');
-      } else setView({ k: 'replaced' });
-    },
-    [loadUser, openStory, notify, onClose],
-  );
-  // the poll reads the latest `take` without restarting its 3 s wait whenever the app re-renders
-  const takeRef = useRef(take);
-  takeRef.current = take;
-
   const send = async () => {
     const text = q.trim();
     if (!text) return;
-    rec.current?.abort();
+    quiet();
     setView({ k: 'looking' });
     try {
       const r = await startAsk(text);
       if (!alive.current) return;
-      if ('job' in r) return void (await take(r.job));
+      if ('job' in r) {
+        setView({ k: 'idle' });
+        return void (await track(r.job));
+      }
       for (const id of r.match) {
         if (await open(id)) {
           if (!alive.current) return;
@@ -158,116 +157,127 @@ export function AskSheet({ onClose, openStory, loadUser, titleOf }: {
     }
   };
 
-  // poll while the job is finding or writing: one step every 3 s, the next only after the last one answered
-  useEffect(() => {
-    if (view.k !== 'job' || !running(view.job)) return;
-    const id = view.job.id;
-    let stopped = false;
-    const t = setTimeout(async () => {
-      try {
-        const job = await stepAsk(id);
-        if (!stopped) await takeRef.current(job);
-      } catch (e) {
-        if (stopped) return;
-        if (e instanceof ApiError && e.status === 404) setView({ k: 'idle', note: "That request is gone. Try again." });
-        else setView((v) => ({ ...v })); // a hiccup: try again in 3 s
-      }
-    }, ASK_POLL_MS);
-    return () => {
-      stopped = true;
-      clearTimeout(t);
-    };
-  }, [view]);
-
   const tryAgain = () => {
+    clearJob();
     setView({ k: 'idle' });
     requestAnimationFrame(() => input.current?.focus());
   };
+  const openReady = async (id: string) => {
+    if (await open(id)) {
+      clearJob();
+      onClose();
+    } else {
+      clearJob();
+      setView({ k: 'replaced' });
+    }
+  };
 
-  return (
-    <Sheet title="Ask for a story" onClose={onClose}>
-      {view.k === 'idle' && (
-        <>
-          <p className="sheet-lede">{listening ? 'Listening…' : 'Say a topic or a headline'}</p>
-          <form
-            className="submit-form ask-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void send();
-            }}
-          >
-            <label htmlFor="ask-in" className="sr-only">Topic or headline</label>
-            <input
-              id="ask-in"
-              ref={input}
-              type="text"
-              enterKeyHint="send"
-              placeholder="Type a topic or a headline"
-              value={q}
-              onChange={(e) => {
-                if (listening) stopListening();
-                setQ(e.target.value);
-              }}
-              autoComplete="off"
-            />
-            {canDictate && (
-              <button type="button" className={`icon-btn ask-mic${listening ? ' on' : ''}`} onClick={listening ? stopListening : listen} aria-label={listening ? 'Stop listening' : 'Speak'} aria-pressed={listening}>
-                {listening ? <MicrophoneSlash size={20} aria-hidden="true" /> : <Microphone size={20} aria-hidden="true" />}
-              </button>
-            )}
-            <button className="pill pill-solid" type="submit" disabled={!q.trim()}>
-              Ask
-            </button>
-          </form>
-          {view.note && (
-            <p className="ask-note" role="status">
-              {view.note}
-            </p>
-          )}
-        </>
-      )}
-      {view.k === 'looking' && (
+  const alsoTitled = view.k === 'matches' ? view.also.filter((id) => titleOf(id)) : [];
+
+  let body;
+  if (view.k === 'looking') {
+    body = (
+      <p className="ask-status" role="status">
+        Looking in your stories…
+      </p>
+    );
+  } else if (view.k === 'matches') {
+    body = (
+      <div className="ask-matches">
         <p className="ask-status" role="status">
-          Looking in your stories…
+          Opened <b>{titleOf(view.opened) ?? 'the story'}</b>
         </p>
-      )}
-      {view.k === 'matches' && (
-        <div className="ask-matches">
-          <p className="ask-status" role="status">
-            Opened <b>{titleOf(view.opened) ?? 'the story'}</b>
-          </p>
-          <h3 className="sh3">Also about this:</h3>
-          <ul className="ask-also">
-            {view.also.map((id) => {
-              const t = titleOf(id);
-              return t ? (
+        {alsoTitled.length > 0 && (
+          <>
+            <h3 className="sh3">Also about this:</h3>
+            <ul className="ask-also">
+              {alsoTitled.map((id) => (
                 <li key={id}>
                   <button type="button" className="ask-also-row" onClick={() => void open(id).then((ok) => ok && onClose())}>
-                    {t}
+                    {titleOf(id)}
                   </button>
                 </li>
-              ) : null;
-            })}
-          </ul>
-        </div>
-      )}
-      {view.k === 'job' && <JobStatus job={view.job} onRetry={tryAgain} />}
-      {view.k === 'replaced' && (
-        <>
-          <p className="ask-status" role="status">
-            That quick version was replaced by the full story
-          </p>
-          <button type="button" className="pill ask-again" onClick={tryAgain}>
-            Try other words
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    );
+  } else if (view.k === 'replaced' || job?.gone) {
+    body = (
+      <>
+        <p className="ask-status" role="status">
+          That quick version was replaced by the full story
+        </p>
+        <button type="button" className="pill ask-again" onClick={tryAgain}>
+          Try other words
+        </button>
+      </>
+    );
+  } else if (job) {
+    body = <JobStatus job={job} title={job.storyId ? titleOf(job.storyId) : undefined} onOpen={openReady} onRetry={tryAgain} />;
+  } else {
+    body = (
+      <>
+        <p className="sheet-lede">{listening ? 'Listening…' : 'Say a topic or a headline'}</p>
+        <form
+          className="submit-form ask-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void send();
+          }}
+        >
+          <label htmlFor="ask-in" className="sr-only">Topic or headline</label>
+          <input
+            id="ask-in"
+            ref={input}
+            type="text"
+            enterKeyHint="send"
+            placeholder="Type a topic or a headline"
+            value={q}
+            onChange={(e) => {
+              if (rec.current) quiet();
+              setQ(e.target.value);
+            }}
+            autoComplete="off"
+          />
+          {canDictate && (
+            <button type="button" className={`icon-btn ask-mic${listening ? ' on' : ''}`} onClick={listening ? quiet : listen} aria-label={listening ? 'Stop listening' : 'Speak'} aria-pressed={listening}>
+              {listening ? <MicrophoneSlash size={20} aria-hidden="true" /> : <Microphone size={20} aria-hidden="true" />}
+            </button>
+          )}
+          <button className="pill pill-solid" type="submit" disabled={!q.trim()}>
+            Ask
           </button>
-        </>
-      )}
+        </form>
+        {view.note && (
+          <p className="ask-note" role="status">
+            {view.note}
+          </p>
+        )}
+      </>
+    );
+  }
+  return (
+    <Sheet title="Ask for a story" onClose={onClose}>
+      {body}
     </Sheet>
   );
 }
 
-function JobStatus({ job, onRetry }: { job: AskJob; onRetry: () => void }) {
+function JobStatus({ job, title, onOpen, onRetry }: { job: AskJob; title?: string; onOpen: (id: string) => void; onRetry: () => void }) {
   const a = job.article;
+  if (job.status === 'ready' && job.storyId) {
+    const id = job.storyId;
+    return (
+      <div className="ask-job" role="status">
+        <p className="ask-found">Your quick story is ready{title ? `: ${title}` : ''}</p>
+        <button type="button" className="pill pill-solid ask-open" onClick={() => onOpen(id)}>
+          Open it
+        </button>
+      </div>
+    );
+  }
   return (
     <div className="ask-job" role="status">
       {a ? (

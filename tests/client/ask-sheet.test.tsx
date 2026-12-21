@@ -321,3 +321,143 @@ describe('asking', () => {
     expect(sheet()!.textContent).toContain('Found: X news — X');
   });
 });
+
+describe('the job after the sheet closes', () => {
+  const close = () => act(async () => fireEvent.click(sheet()!.querySelector('button[aria-label="Close"]')!));
+  const steps = () => calls.filter((c) => c.url === '/api/ask/j5/step').length;
+
+  it('keeps stepping after the sheet closes, toasts when ready without moving the feed, and the sheet offers Open it', async () => {
+    vi.useFakeTimers();
+    const askStory = titled('ask-0005', 'Nvidia halts China chip sales', '2026-11-10', { private: true } as Partial<Story>);
+    const queue = [{ id: 'j5', status: 'writing' }, { id: 'j5', status: 'ready', storyId: 'ask-0005' }];
+    let ready = false;
+    mockFetch((url, init) => {
+      if (url.startsWith('/api/feed')) return { stories: ready ? [askStory] : [] };
+      if (url === '/api/ask' && init.method === 'GET') return { job: null };
+      if (url === '/api/ask' && init.method === 'POST') return { job: { id: 'j5', status: 'finding' } };
+      if (url === '/api/ask/j5/step') {
+        const j = queue.shift()!;
+        if (j.status === 'ready') ready = true;
+        return { job: j };
+      }
+      return undefined;
+    });
+    await renderApp();
+    await act(async () => fireEvent.click(mic()!));
+    await tick(0);
+    await act(async () => fireEvent.change(box()!, { target: { value: 'nvidia china' } }));
+    await act(async () => fireEvent.submit(box()!.closest('form')!));
+    await tick(0);
+    await close();
+    expect(sheet()).toBeNull();
+    scrolls = [];
+    await tick(3000);
+    expect(steps()).toBe(1);
+    await tick(3000);
+    expect(steps()).toBe(2);
+    await tick(0);
+    expect(feedIndex('ask-0005')).toBeGreaterThanOrEqual(0);
+    expect(toasts()).toContain('Your quick story is ready: Nvidia halts China chip sales');
+    expect(toasts()).not.toContain('New story from your PDF');
+    // no jump to it while you are reading something else
+    expect(scrolls.filter((t) => t > 0)).toEqual([]);
+    // stepping stops at ready
+    await tick(9000);
+    expect(steps()).toBe(2);
+    // the sheet shows it with Open it, which opens it
+    await act(async () => fireEvent.click(mic()!));
+    await tick(0);
+    expect(sheet()!.textContent).toContain('Your quick story is ready: Nvidia halts China chip sales');
+    await act(async () => fireEvent.click(buttonNamed(/^Open it$/)!));
+    await tick(0);
+    expect(scrolls).toContain(feedIndex('ask-0005') * 1000);
+    expect(sheet()).toBeNull();
+  });
+
+  it('a failure while the sheet is closed is a toast, and the sheet shows why', async () => {
+    vi.useFakeTimers();
+    mockFetch((url, init) => {
+      if (url.startsWith('/api/feed')) return { stories: [] };
+      if (url === '/api/ask' && init.method === 'GET') return { job: null };
+      if (url === '/api/ask' && init.method === 'POST') return { job: { id: 'j5', status: 'finding' } };
+      if (url === '/api/ask/j5/step') return { job: { id: 'j5', status: 'failed', reason: "Couldn't find a solid article on that." } };
+      return undefined;
+    });
+    await renderApp();
+    await act(async () => fireEvent.click(mic()!));
+    await tick(0);
+    await act(async () => fireEvent.change(box()!, { target: { value: 'something obscure' } }));
+    await act(async () => fireEvent.submit(box()!.closest('form')!));
+    await tick(0);
+    await close();
+    await tick(3000);
+    await tick(0);
+    expect(toasts()).toContain("Couldn't make that story; open the mic to see why");
+    await tick(9000);
+    expect(steps()).toBe(1);
+    await act(async () => fireEvent.click(mic()!));
+    await tick(0);
+    expect(sheet()!.textContent).toContain("Couldn't find a solid article on that.");
+  });
+
+  it('a job running at load is stepped without opening the sheet', async () => {
+    vi.useFakeTimers();
+    mockFetch((url, init) => {
+      if (url.startsWith('/api/feed')) return { stories: [] };
+      if (url === '/api/ask' && init.method === 'GET') return { job: { id: 'j5', status: 'writing' } };
+      if (url === '/api/ask/j5/step') return { job: { id: 'j5', status: 'writing' } };
+      return undefined;
+    });
+    await renderApp();
+    await tick(3000);
+    expect(steps()).toBe(1);
+  });
+
+  it('testers never ask the server about a job', async () => {
+    mockFetch(feedOnly());
+    await renderApp({ role: 'tester' });
+    expect(calls.some((c) => c.url.startsWith('/api/ask'))).toBe(false);
+  });
+
+  it('the audit mode never asks the server about a job', async () => {
+    mockFetch(feedOnly());
+    await renderApp({ audit: true });
+    expect(calls.some((c) => c.url.startsWith('/api/ask'))).toBe(false);
+  });
+});
+
+describe('small things', () => {
+  it('typing while listening is not overwritten by a late speech result', async () => {
+    const recs: { onresult: ((e: unknown) => void) | null; abort: () => void }[] = [];
+    (window as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition = class {
+      interimResults = false;
+      onresult: ((e: unknown) => void) | null = null;
+      onerror = null;
+      onend = null;
+      start() {}
+      stop() {}
+      abort = vi.fn();
+      constructor() {
+        recs.push(this);
+      }
+    };
+    mockFetch(feedOnly());
+    await renderApp();
+    await act(async () => fireEvent.click(mic()!));
+    await flush();
+    const rec = recs[0]!;
+    await act(async () => rec.onresult!({ results: [Object.assign([{ transcript: 'nvidia' }], { isFinal: false })] }));
+    await act(async () => fireEvent.change(box()!, { target: { value: 'nvidia export rules' } }));
+    expect(rec.abort).toHaveBeenCalled();
+    await act(async () => rec.onresult!({ results: [Object.assign([{ transcript: 'nvidia china' }], { isFinal: true })] }));
+    expect(box()!.value).toBe('nvidia export rules');
+  });
+
+  it('"Also about this:" shows only when one of the other matches is in the feed', async () => {
+    mockFetch(feedOnly((url, init) => (url === '/api/ask' && init.method === 'POST' ? { match: ['older-story', 'not-loaded'] } : undefined)));
+    await renderApp();
+    await ask('figma branching');
+    expect(scrolls).toContain(feedIndex('older-story') * 1000);
+    expect(sheet()?.textContent ?? '').not.toContain('Also about this:');
+  });
+});

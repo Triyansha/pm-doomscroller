@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TestersSheet } from './components/TestersSheet';
 import { AskSheet } from './components/AskSheet';
+import { useAskJob } from './useAskJob';
 import { StoryView, type StoryNav } from './components/StoryView';
 import { FeedbackButton, FeedbackSheet } from './components/Feedback';
 import { Welcome, markWelcomed, markMenuSeen } from './components/Welcome';
@@ -324,6 +325,16 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const close = useCallback(() => setOverlay(null), []);
   const closeAsk = useCallback(() => setAsking(false), []);
   const openAsked = useCallback((id: string) => openStory(id, 0), [openStory]);
+  // the ask job is stepped here, so it keeps going (and says when it is done) after the sheet closes
+  const askJob = useAskJob({
+    enabled: canAsk,
+    sheetOpen: asking,
+    loadUser,
+    openStory: openAsked,
+    notify: store.notify,
+    titleOf: (id) => orderedRef.current.find((x) => x.id === id)?.slides[0]?.h,
+    closeSheet: closeAsk,
+  });
   // Feedback is saved with where the owner was: the story and slide on screen.
   const activeStory = visible.find((x) => x.id === active);
   const slideIndex = activeStory ? s.slidePos[activeStory.id] || 0 : undefined;
@@ -489,7 +500,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         />
       )}
       {overlay?.k === 'submit' && owner && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
-      {asking && canAsk && <AskSheet onClose={closeAsk} openStory={openAsked} loadUser={loadUser} titleOf={(id) => storyOf(id)?.slides[0]?.h} />}
+      {asking && canAsk && <AskSheet onClose={closeAsk} openStory={openAsked} loadUser={loadUser} titleOf={(id) => storyOf(id)?.slides[0]?.h} job={askJob.job} track={askJob.track} clearJob={askJob.clear} />}
       {overlay?.k === 'cost' && owner && <CostSheet onClose={close} />}
       {overlay?.k === 'testers' && owner && <TestersSheet onClose={close} />}
       {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={companyOverlay ? () => setOverlay(companyOverlay) : close} />}

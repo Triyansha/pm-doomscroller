@@ -549,7 +549,8 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .ask-note, .ask-status, .ask-found { font-size: 15px; line-height: 1.45; margin: 10px 0 0; }
 .ask-found { font-weight: 600; }
 .ask-job { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.ask-job .pill, .ask-again { margin-top: 12px; min-height: 44px; height: auto; color: inherit; }
+.ask-job .pill, .ask-again { margin-top: 12px; min-height: 44px; height: auto; }
+.ask-job .pill:not(.pill-solid), .ask-again { color: inherit; }
 .ask-also { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .ask-also-row { width: 100%; min-height: 44px; text-align: left; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--chrome-rule); background: var(--chrome); color: inherit; font-size: 15px; line-height: 1.35; }
 .ask-also-row:hover { border-color: var(--signal); }

@@ -703,7 +703,7 @@ export function CostSheet({ onClose }: { onClose: () => void }) {
               {(Object.keys(LINE_LABEL) as CostLine[]).map((k) => (
                 <tr key={k}>
                   <td>{LINE_LABEL[k]}</td>
-                  <td className="num">${cost.byLine[k].toFixed(2)}</td>
+                  <td className="num">${(cost.byLine[k] ?? 0).toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>

@@ -20,6 +20,7 @@ import { nextRunAt } from '../../shared/schedule.js';
 import type { Story } from '../../shared/schema.js';
 import { RESEARCH_CATEGORY } from '../../shared/research.js';
 import { shortTick } from '../short.js';
+import { reelTick } from '../reel.js';
 
 /** Not an owner's private story (json.private): what a beta tester may see. */
 export const publicOnly = sql`coalesce((${stories.json}->>'private')::boolean, false) = false`;
@@ -71,7 +72,9 @@ export function makeFeed(d: Partial<Deps> = {}) {
     deps.waitUntil(
       collectIfEnded({ db: deps.getDb(), getLlm: deps.getLlm, fetcher: deps.fetcher, now: deps.now(), waitUntil: deps.waitUntil }).catch((e: unknown) =>
         console.error('feed: collectIfEnded failed', e),
-      ).then(() => shortTick({ db: deps.getDb(), getLlm: deps.getLlm, now: deps.now() })),
+      )
+        .then(() => shortTick({ db: deps.getDb(), getLlm: deps.getLlm, now: deps.now() }))
+        .then(() => reelTick({ db: deps.getDb(), getLlm: deps.getLlm, now: deps.now() })),
     );
     const where = and(
       eq(stories.status, 'published'),

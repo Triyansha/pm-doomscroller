@@ -126,12 +126,15 @@ export async function shortTick(o: { db: Db; getLlm: () => Llm; now: Date; log?:
   }
 }
 
+// short_jobs also holds reel jobs (kind 'reel', server/reel.ts); this file only sees its own
+const isShort = eq(shortJobs.kind, 'short');
+
 async function collectShort(db: Db, getLlm: () => Llm, now: Date, log: (s: string) => void) {
   const leaseFree = or(isNull(shortJobs.leaseUntil), lt(shortJobs.leaseUntil, now));
   const claimed = await db
     .update(shortJobs)
     .set({ leaseUntil: new Date(now.getTime() + LEASE_MS) })
-    .where(and(eq(shortJobs.status, 'submitted'), leaseFree))
+    .where(and(isShort, eq(shortJobs.status, 'submitted'), leaseFree))
     .returning();
   if (!claimed.length) return;
   const llm = getLlm();
@@ -173,10 +176,10 @@ async function submitShort(db: Db, getLlm: () => Llm, now: Date, log: (s: string
   await db.transaction(async (tx) => {
     const res = (await tx.execute(sql`select pg_try_advisory_xact_lock(${SHORT_LOCK_KEY}) as locked`)) as unknown as { rows: { locked: boolean }[] };
     if (!res.rows[0]?.locked) return;
-    const [waiting] = await tx.select({ id: shortJobs.id }).from(shortJobs).where(eq(shortJobs.status, 'submitted')).limit(1);
+    const [waiting] = await tx.select({ id: shortJobs.id }).from(shortJobs).where(and(isShort, eq(shortJobs.status, 'submitted'))).limit(1);
     if (waiting) return; // one batch at a time
     const tries = new Map<string, number>();
-    const past = await tx.select({ ids: shortJobs.storyIds }).from(shortJobs).where(gte(shortJobs.createdAt, SHORT_SINCE));
+    const past = await tx.select({ ids: shortJobs.storyIds }).from(shortJobs).where(and(isShort, gte(shortJobs.createdAt, SHORT_SINCE)));
     for (const p of past) for (const id of p.ids) tries.set(id, (tries.get(id) ?? 0) + 1);
     const todo = cands.filter((c) => (tries.get(c.id) ?? 0) < SHORT_MAX_ATTEMPTS).slice(0, SHORT_PER_BATCH);
     if (!todo.length) return;

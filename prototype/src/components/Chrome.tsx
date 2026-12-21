@@ -3,7 +3,8 @@
 // that opens Profile and a menu button; the menu (a panel on a phone, a dropdown on a computer); the lane and
 // filter tags; and the full chrome pages (Companies, Profile) that share the strip with a Back button.
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowLeft, ArrowUp, CaretRight, Coins, Flame, Funnel, Lightning, List, MagnifyingGlass, Plus, SquaresFour, UsersThree, X, ArrowsDownUp } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowUp, BookOpenText, CaretRight, Coins, Flame, FilmStrip, Funnel, Lightning, List, MagnifyingGlass, Plus, SquaresFour, UsersThree, X, ArrowsDownUp } from '@phosphor-icons/react';
+import { setMode, useMode } from '../reel/mode';
 import { useDialog } from '../dialog';
 import { COMPANIES } from '../data/companies';
 import { Logo } from './Logo';
@@ -82,6 +83,48 @@ export function StreakChip({ onClick }: { onClick?: () => void }) {
 }
 
 /**
+ * Read | Watch (owner, 2026-12-20): slides or the story's reel, for the whole feed. Two icon buttons with
+ * their names for screen readers; the pressed one is filled. In the strip only where it fits beside the
+ * whole name (styles.css); the menu always has it as its first row (ModeRow).
+ */
+export function ModeSwitch() {
+  const mode = useMode();
+  return (
+    <div className="strip-mode" role="group" aria-label="How to show stories">
+      <button type="button" aria-pressed={mode === 'read'} onClick={() => setMode('read')} title="Read the slides">
+        <BookOpenText size={18} weight={mode === 'read' ? 'fill' : 'regular'} aria-hidden="true" />
+        <span className="sr-only">Read</span>
+      </button>
+      <button type="button" aria-pressed={mode === 'watch'} onClick={() => setMode('watch')} title="Watch the reel">
+        <FilmStrip size={18} weight={mode === 'watch' ? 'fill' : 'regular'} aria-hidden="true" />
+        <span className="sr-only">Watch</span>
+      </button>
+    </div>
+  );
+}
+
+/** The same switch as a menu row, with words: on a phone the strip has no room for it (the name never shrinks). */
+function ModeRow({ onPick }: { onPick: () => void }) {
+  const mode = useMode();
+  const pick = (m: 'read' | 'watch') => {
+    setMode(m);
+    onPick();
+  };
+  return (
+    <div className="menu-mode" role="group" aria-label="How to show stories">
+      <button type="button" aria-pressed={mode === 'read'} onClick={() => pick('read')}>
+        <BookOpenText size={20} weight={mode === 'read' ? 'fill' : 'regular'} aria-hidden="true" />
+        <span><b>Read</b><small>slides</small></span>
+      </button>
+      <button type="button" aria-pressed={mode === 'watch'} onClick={() => pick('watch')}>
+        <FilmStrip size={20} weight={mode === 'watch' ? 'fill' : 'regular'} aria-hidden="true" />
+        <span><b>Watch</b><small>60-second reels</small></span>
+      </button>
+    </div>
+  );
+}
+
+/**
  * The top strip. `back`: on a chrome page, Back replaces the mark at the left. `tags`: the lane and filter
  * tags, drawn inside the strip on a computer. `inert`: a picture of the strip (behind the welcome).
  */
@@ -100,6 +143,7 @@ export function Strip({ back, tint = CHROME_TINT, tags, inert, className = '' }:
       </button>
       {tags}
       <span className="strip-gap" />
+      {!back && <ModeSwitch />}
       <StreakChip />
       <button type="button" className={`strip-menu${menuOpen ? ' open' : ''}`} onClick={openMenu} aria-label={menuOpen ? 'Close the menu' : 'Menu'} aria-haspopup="dialog" aria-expanded={menuOpen}>
         {menuOpen ? <X size={20} weight="bold" aria-hidden="true" /> : <List size={22} aria-hidden="true" />}
@@ -208,6 +252,7 @@ export function Menu({ owner, lane, setLane, tint, wide, onClose, onFeed, onComp
             </button>
           </div>
         )}
+        <ModeRow onPick={onClose} />
         <button type="button" className="menu-prof" onClick={onProfile} aria-label={`Profile: ${streak} day streak, ${xp} xp, level ${level.name}`}>
           <span className="mp-stat">
             <Flame size={16} weight="fill" className="flame" aria-hidden="true" />

@@ -253,6 +253,8 @@ export const shortJobs = pgTable('short_jobs', {
   id: uuid('id').primaryKey().defaultRandom(),
   batchId: text('batch_id').notNull(),
   storyIds: text('story_ids').array().notNull(),
+  /** 'short' (short versions, server/short.ts) or 'reel' (reel scripts, server/reel.ts; owner, 2026-12-20). */
+  kind: text('kind').notNull().default('short'),
   status: text('status').notNull().default('submitted'), // submitted | done | failed
   /** Step lease while one invocation applies the results. */
   leaseUntil: ts('lease_until'),

@@ -1,0 +1,141 @@
+{
+  "stripe": {
+    "title": "Stripe wants robots to pay each other",
+    "article": "Stripe is building payments for machines",
+    "source": "Forrester, May 2026",
+    "world": "neon", "cast": "robot",
+    "sides": { "left": "Cloud giants", "right": "Stripe" },
+    "lines": [
+      ["Your AI agent just bought something. So who sent the money?", "hero", { "pose": "think" }],
+      ["At its Sessions conference, Stripe announced 288 products.", "big", { "value": "288", "label": "products at Sessions 2026" }],
+      ["Analysts at Forrester say they add up to one bet.", "hero", { "pose": "idle" }],
+      ["Payments built for machines, not people.", "wide", {}],
+      ["Agents buy in tiny pieces. A few tokens here. A tool call there.", "swarm", {}],
+      ["So Stripe builds the pipes for that.", "right", { "open": true }],
+      ["Metronome meters it. Tempo settles payments worth less than a cent. Privy gives agents their own wallets.", "list", { "items": ["Metronome: meters usage", "Tempo: sub-cent payments", "Privy: agent wallets"] }],
+      ["The stablecoins stay in the back, where most people never see them.", "hero", { "pose": "happy" }],
+      ["Its fraud tool, Radar, now works beyond Stripe, to catch stolen and abused tokens.", "right", { "open": true }],
+      ["But Forrester says Stripe's edge isn't the technology.", "hero", { "pose": "think" }],
+      ["It's distribution. Stripe already sits inside a huge developer ecosystem.", "right", {}],
+      ["And rivals can copy the idea. Cloud giants have reach. Banks have trust.", "left", {}],
+      ["Forrester's test: does a cloud giant launch a rival within 18 months?", "date", { "top": "NEXT 18 MONTHS", "body": "a rival\nstack?" }],
+      ["For now, the agent economy is still small.", "chart", { "shape": "up", "label": "agent payments" }],
+      ["Who would you trust with your robot's wallet?", "end", {}]
+    ]
+  },
+  "openevidence": {
+    "title": "A hospital tool just went free",
+    "article": "OpenEvidence gave EHR integration away",
+    "source": "OpenEvidence, Dec 3 2026",
+    "world": "snow", "cast": "blob",
+    "sides": { "left": "Hospital", "right": "OpenEvidence" },
+    "lines": [
+      ["Hospitals usually haggle for months to plug a new tool into their records.", "left", {}],
+      ["On December third, OpenEvidence made that free.", "date", { "top": "DECEMBER 3", "body": "$0 fees" }],
+      ["No license fee. No integration fee. Any certified health record system.", "list", { "items": ["no license fee", "no integration fee", "any certified EHR"] }],
+      ["It says it has already scaled to more than 500 health systems and provider groups.", "big", { "value": "500+", "label": "health systems and groups" }],
+      ["So why give it away?", "hero", { "pose": "think" }],
+      ["A doctor decides with one patient in front of them.", "hero", { "pose": "idle" }],
+      ["Years of blood pressure readings. A trial that only takes one cancer type.", "twin", { "a": "years of\nreadings", "b": "one trial,\none cancer" }],
+      ["Doctors carry that in their heads, then type it all again into a search box.", "hero", { "pose": "sad" }],
+      ["Plugged into the chart, the tool already knows.", "right", { "open": true }],
+      ["Our read: better questions get better answers, and the habit sticks.", "chart", { "shape": "up", "label": "daily use (our read)" }],
+      ["But here's the catch. Context cuts both ways.", "hero", { "pose": "shock" }],
+      ["If a note was copied forward from an old visit, the answer can be confidently wrong.", "list", { "items": ["old note", "copied forward", "confident, wrong answer"] }],
+      ["So doctors need to see which parts of the chart shaped the reply.", "big", { "value": "show sources", "label": "" }],
+      ["Would you trust a tool that has read your whole chart?", "end", {}]
+    ]
+  },
+  "ramp": {
+    "title": "Ramp's 1.5 million dollar week",
+    "article": "Ramp learned to bill its own AI",
+    "source": "Eric Glyman thread, Dec 2026",
+    "world": "desert", "cast": "penguin",
+    "sides": { "left": "Priciest models", "right": "The Router" },
+    "lines": [
+      ["Ramp's CEO gave everyone the best AI models. No limits.", "hero", { "pose": "happy" }],
+      ["One week later, the bill was one and a half million dollars.", "meter", { "to": 1500000, "prefix": "$", "label": "token bill, week one" }],
+      ["Finance asked three questions.", "hero", { "pose": "think" }],
+      ["Who spent it? What will next month cost? Was it worth it?", "list", { "items": ["Who spent it?", "Next month's bill?", "Was it worth it?"] }],
+      ["Nobody could answer.", "hero", { "pose": "shock" }],
+      ["So Ramp pulled Anthropic, OpenAI, Gemini and Cursor into one dashboard.", "list", { "items": ["Anthropic", "OpenAI", "Gemini", "Cursor"] }],
+      ["Then it spotted the waste. Routine jobs were running on the priciest models.", "left", {}],
+      ["So Ramp built a router that picks the right model for each job.", "right", { "open": true }],
+      ["Its CEO says the bill fell 30 percent overnight.", "bars", { "items": [["before", "100%", 1], ["after", "70%", 0.7]] }],
+      ["Then came Inspect, a coding agent for everyone.", "hero", { "pose": "happy" }],
+      ["He says it now writes 74 percent of Ramp's merged code changes.", "big", { "value": "74%", "label": "of merged pull requests" }],
+      ["But that's volume, not quality. He shares no data on bugs.", "hero", { "pose": "think" }],
+      ["Ramp's real yardstick is cost per piece of work. A ticket solved. A feature shipped.", "list", { "items": ["cost per ticket", "cost per feature", "cost per customer"] }],
+      ["Is your AI bill buying work, or just tokens?", "end", {}]
+    ]
+  },
+  "shopify": {
+    "title": "Shopify's robot focus group",
+    "article": "Shopify rented robots, then bought GPUs",
+    "source": "Shopify Engineering",
+    "world": "moon", "cast": "robot",
+    "sides": { "left": "Rented API", "right": "48 GPUs" },
+    "lines": [
+      ["Small shops can't run A/B tests.", "hero", { "pose": "sad" }],
+      ["They don't get enough visitors for the results to mean anything.", "chart", { "shape": "flat", "label": "test result" }],
+      ["So Shopify built SimGym: hundreds of AI shoppers that test a new store design in minutes.", "swarm", {}],
+      ["Each robot gets a persona, a budget and something to buy.", "list", { "items": ["a persona", "a budget", "a shopping goal"] }],
+      ["And a twin robot shops the other design.", "twin", { "a": "design A", "b": "design B" }],
+      ["But robots are pricey to run. 94 percent of what they process is input.", "big", { "value": "94%", "label": "of tokens are input" }],
+      ["Cutting the model's wait by about 20 percent cut the cost per run by about 10.", "bars", { "items": [["wait", "-20%", 0.8], ["cost", "-10%", 0.9]] }],
+      ["So Shopify stopped renting models by the token.", "left", { "block": true }],
+      ["It runs an open model on 48 dedicated GPUs.", "right", { "open": true }],
+      ["Sessions dropped from over 15 minutes to under 3.", "bars", { "items": [["before", "15+ min", 1], ["after", "<3 min", 0.2]] }],
+      ["One shortcut was rejected: lower effort made errors up to 20 times higher.", "hero", { "pose": "shock" }],
+      ["But here's the catch.", "hero", { "pose": "think" }],
+      ["Shopify hasn't shown that robot verdicts match what real shoppers do.", "twin", { "a": "robots say", "b": "people do\n?" }],
+      ["Would you trust a robot focus group?", "end", {}]
+    ]
+  },
+  "cloudflare": {
+    "title": "An AI deal that isn't about GPUs",
+    "article": "Cloudflare signs an $8.6 billion AI deal",
+    "source": "Reuters, Dec 2026",
+    "world": "paper", "cast": "blob",
+    "sides": { "left": "GPUs", "right": "CPUs" },
+    "lines": [
+      ["Everyone in AI is fighting over GPUs.", "left", {}],
+      ["So here's a strange deal.", "hero", { "pose": "think" }],
+      ["Cloudflare signed a seven-year, 8.6 billion dollar deal with an unnamed AI company.", "big", { "value": "$8.6B", "label": "over seven years" }],
+      ["And most of it isn't GPUs at all.", "hero", { "pose": "shock" }],
+      ["7.9 billion is for ordinary CPUs, dedicated to running AI agents.", "bars", { "items": [["CPUs", "$7.9B", 1], ["cloud", "$750M+", 0.12]] }],
+      ["Our guess why: agents do more than write text.", "hero", { "pose": "idle" }],
+      ["They run code, call tools, fetch pages, and wait.", "list", { "items": ["run code", "call tools", "fetch pages", "wait"] }],
+      ["Those jobs run on everyday processors.", "right", { "open": true }],
+      ["And for the first time, Cloudflare gave hardware to just one customer.", "big", { "value": "first", "label": "dedicated hardware for one customer" }],
+      ["Seven years locks in both sides.", "date", { "top": "7 YEARS", "body": "locked in" }],
+      ["The buyer gets supply. Cloudflare gets revenue to buy the machines.", "twin", { "a": "buyer:\nsupply", "b": "Cloudflare:\nrevenue" }],
+      ["But one customer is a big bet.", "hero", { "pose": "think" }],
+      ["If its plans change, dedicated machines are hard to resell.", "right", { "block": true }],
+      ["Are agents the next big buyer of plain old chips?", "end", {}]
+    ]
+  },
+  "gemini": {
+    "title": "Google's AI learned to say mm-hmm",
+    "article": "Google's voice AI stopped waiting its turn",
+    "source": "Google blog, Dec 17 2026",
+    "world": "toytown", "cast": "penguin",
+    "sides": { "left": "Old voice AI", "right": "Duplex" },
+    "lines": [
+      ["Say yeah while a voice AI is talking, and it stops dead.", "hero", { "pose": "shock" }],
+      ["It thinks you want a turn.", "left", { "block": true }],
+      ["Google calls it rigid turn-taking.", "hero", { "pose": "sad" }],
+      ["People don't talk like that. We overlap.", "twin", { "a": "AI: one\nat a time", "b": "people:\noverlap" }],
+      ["On December 17, Google launched Gemini Live Duplex.", "date", { "top": "DECEMBER 17", "body": "Duplex" }],
+      ["It listens and watches while it talks.", "right", { "open": true }],
+      ["So you can think out loud without breaking its train of thought.", "hero", { "pose": "happy" }],
+      ["It can say mm-hmm. It can jump in to catch a mistake.", "list", { "items": ["says mm-hmm", "jumps in on mistakes", "blends voice and video"] }],
+      ["Google says it debuts at number one on a speech-to-speech leaderboard.", "big", { "value": "#1", "label": "Artificial Analysis Speech-to-Speech" }],
+      ["And scores 88.4 percent on a full-duplex benchmark.", "bars", { "items": [["Duplex", "88.4%", 0.884]] }],
+      ["But a model that never stops listening needs new safety rules.", "hero", { "pose": "think" }],
+      ["A quick mm-hmm shouldn't sound like agreeing with something harmful.", "right", { "block": true }],
+      ["And Google shows no data yet on whether people keep coming back.", "chart", { "shape": "flat", "label": "retention: not shown" }],
+      ["Would you rather your AI interrupt you, or wait?", "end", {}]
+    ]
+  }
+}

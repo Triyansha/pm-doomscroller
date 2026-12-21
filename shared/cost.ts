@@ -1,5 +1,5 @@
 // GET /api/cost response (Task 31), shared by server/routes/cost.ts and the app.
-export const COST_LINES = ['story', 'triage', 'retry', 'pdf', 'backfill', 'hosting'] as const;
+export const COST_LINES = ['story', 'triage', 'retry', 'pdf', 'backfill', 'hosting', 'ask'] as const;
 export type CostLine = (typeof COST_LINES)[number];
 
 export interface CostPayload {

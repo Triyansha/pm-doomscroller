@@ -612,6 +612,7 @@ const LINE_LABEL: Record<CostLine, string> = {
   pdf: 'PDF stories',
   backfill: 'Backfill',
   hosting: 'Hosting',
+  ask: 'Ask by voice',
 };
 
 function RunDetailView({ id, runKey, onBack }: { id: string; runKey: string; onBack: () => void }) {

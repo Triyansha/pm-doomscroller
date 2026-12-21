@@ -2,6 +2,19 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-21 09:39 PST — d2ffe37
+- research: keep the reels plan and prototype while reels are on hold
+- Revert "reels: every new story gets a 60-second narrated 3D reel, with a Read | Watch switch"
+- Revert "reels: bar labels ride above the bars, clear of the captions"
+- Revert "reels: the 'Reel coming soon' chip sits top left, off the footer buttons"
+- reels: the 'Reel coming soon' chip sits top left, off the footer buttons
+- reels: bar labels ride above the bars, clear of the captions
+- Merge origin/main (library updates) into build/v1
+- reels: every new story gets a 60-second narrated 3D reel, with a Read | Watch switch
+- tools: write-short --since <date> to catch up stories published after a date
+- stories: every new story gets a short version
+- docs: changelog for release 0cbbb92
+
 ## 2026-12-17 11:19 PST — 0cbbb92
 - Merge origin/main (library updates) into build/v1
 - stories: short version (10 slides max) with a Deep dive switch

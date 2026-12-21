@@ -11,6 +11,10 @@ describe('write-short', () => {
     expect(r.user).toContain('<full_story>');
     expect(r.user).toContain(story.slides[0]!.h);
   });
+  it('adds the storytime arc only for a storytime story', () => {
+    expect(shortRequest('SYS', story, 'storytime').user).toContain('STORYTIME ARC');
+    expect(shortRequest('SYS', story).user).not.toContain('STORYTIME ARC');
+  });
   it('rejects more than 10 slides and ids without the s- prefix', () => {
     expect(checkShort(story, { slides: story.slides })).toMatchObject({ ok: false });
   });

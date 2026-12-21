@@ -53,6 +53,7 @@ import {
   buildStoryRequest, CHARS_PER_TOKEN, generatorVersion, parseTriage, prefixChars, prepareGeneration, sourceTextOf, type GenerationItem,
 } from './generate.js';
 import { persistCandidate, writeStoryRow } from './publish.js';
+import { STORYTIME_TAG } from './prompt.js';
 import { applyFixes, autoFix, buildRepairRequest, repairTargets } from './repair.js';
 
 export const MAX_TOKENS_CAP = 20_000;
@@ -368,17 +369,17 @@ async function collectBatchInto(ctx: RunCtx, out: CollectCounts): Promise<Collec
       out.discarded++;
       continue;
     }
-    const gv = generatorVersion(g.model, prep.system.version, prep.guideV);
+    const gv = generatorVersion(g.model, prep.system.version, prep.guideV) + (g.arc ? STORYTIME_TAG : '');
     // Slide-level repair when every error points at a slide; otherwise a whole rewrite (repair.ts).
     const targets = repairTargets(rows.get(id)!.json, report);
     if (targets) {
-      const req = buildRepairRequest(await buildStoryRequest(db, prep, item, triage, g.model, g.maxTokens), rows.get(id)!.json, report, targets);
+      const req = buildRepairRequest(await buildStoryRequest(db, prep, item, triage, g.model, g.maxTokens, g.arc), rows.get(id)!.json, report, targets);
       reqs.push({ customId: retryCustomId(id), params: req });
       retryItems[id] = { model: g.model, maxTokens: req.maxTokens, generatorVersion: gv, mode: 'repair' };
       continue;
     }
     const maxTokens = retryMaxTokens(g.maxTokens, report);
-    const req = await buildStoryRequest(db, prep, item, triage, g.model, maxTokens);
+    const req = await buildStoryRequest(db, prep, item, triage, g.model, maxTokens, g.arc);
     reqs.push({ customId: retryCustomId(id), params: { ...req, user: withReport(req.user, report) } });
     retryItems[id] = { model: g.model, maxTokens, generatorVersion: gv };
   }

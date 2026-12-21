@@ -45,7 +45,7 @@ import { MODEL_HAIKU, MODEL_SONNET, priceUsage, supportsEffort, type ModelId } f
 import { medianRunCost, remainingRuns } from '../forecast.js';
 import { SCHEMA_VERSION, storyJsonSchema } from '../../shared/schema.js';
 import { RESEARCH_CATEGORY } from '../../shared/research.js';
-import { buildSystemPrompt, buildUserMessage, lengthPlan, MAX_RELATED, readGuideVersion, STORY_TOOL, type PromptItem, type RelatedCandidate } from './prompt.js';
+import { buildSystemPrompt, buildUserMessage, lengthPlan, MAX_RELATED, readGuideVersion, STORY_TOOL, STORYTIME_TAG, STORYTIME_TRIAL, type PromptItem, type RelatedCandidate } from './prompt.js';
 import { selectItems } from './select.js';
 import { inWindow, type ItemWindow } from './window.js';
 import { StoredTriageSchema, type StoredTriage } from './triage.js';
@@ -257,9 +257,9 @@ export async function prepareGeneration(db: Db): Promise<GenerationPrep> {
  * Used by the batch submit and by Task 18's standard-API retry.
  */
 export async function buildStoryRequest(
-  db: Db, prep: GenerationPrep, row: ItemRow, triage: StoredTriage, model: ModelId, maxTokens: number,
+  db: Db, prep: GenerationPrep, row: ItemRow, triage: StoredTriage, model: ModelId, maxTokens: number, arc?: 'storytime',
 ): Promise<LlmRequest> {
-  const user = buildUserMessage(promptItem(row, prep.byId.get(row.sourceId)), triage, await relatedCandidates(db, triage));
+  const user = buildUserMessage({ ...promptItem(row, prep.byId.get(row.sourceId)), ...(arc ? { arc } : {}) }, triage, await relatedCandidates(db, triage));
   // No webSearch: a batch cannot continue a pause_turn.
   return {
     model, system: [{ text: prep.system.text, cache: true }], user, maxTokens, tool: { name: STORY_TOOL, inputSchema: prep.inputSchema },
@@ -270,7 +270,19 @@ export async function buildStoryRequest(
 /** Story effort on models that take it. */
 export const STORY_EFFORT = 'medium' as const;
 
-export type GenerationItem = { model: ModelId; maxTokens: number; generatorVersion: string };
+export type GenerationItem = { model: ModelId; maxTokens: number; generatorVersion: string; arc?: 'storytime' };
+
+/** Storytime trial slots left: STORYTIME_TRIAL minus the stories already written with the arc (any status). */
+export async function storytimeLeft(db: Db): Promise<number> {
+  const [r] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(stories)
+    .where(sql`${stories.generatorVersion} like ${'%' + STORYTIME_TAG}`);
+  return Math.max(0, STORYTIME_TRIAL - (r?.n ?? 0));
+}
+
+/** True for items that may take the storytime arc: feed stories, not research papers (those stay explainers). */
+const arcEligible = (src: SourceRow | undefined) => src?.category !== RESEARCH_CATEGORY;
 
 export const generatorVersion = (model: string, promptVersion: string, guideVersion: string) =>
   `${model}@${promptVersion}/guide@${guideVersion}/schema@${SCHEMA_VERSION}`;
@@ -304,6 +316,7 @@ export async function submitGeneration(
 
   const reqs: { customId: string; params: LlmRequest; usd: number }[] = [];
   const gen: Record<string, GenerationItem> = {};
+  let arcLeft = await storytimeLeft(ctx.db);
   for (const id of itemIds) {
     const row = rows.get(id);
     if (!row) throw new Error(`submitGeneration: item ${id} not found`);
@@ -311,10 +324,13 @@ export async function submitGeneration(
     if (!t) throw new Error(`submitGeneration: item ${id} has no valid triage`);
     const model: ModelId = t.length === 10 ? decision.tenSlideModel : MODEL_SONNET;
     const { maxTokens } = lengthPlan(t.length);
-    const params = await buildStoryRequest(ctx.db, prep, row, t, model, maxTokens);
+    const arc = arcLeft > 0 && arcEligible(prep.byId.get(row.sourceId)) ? ('storytime' as const) : undefined;
+    if (arc) arcLeft--;
+    const params = await buildStoryRequest(ctx.db, prep, row, t, model, maxTokens, arc);
     const usd = itemCost(model, { length: t.length, userChars: params.user.length }, prefix);
     reqs.push({ customId: id, usd, params });
-    gen[id] = { model, maxTokens, generatorVersion: generatorVersion(model, system.version, guideV) };
+    const gv = generatorVersion(model, system.version, guideV) + (arc ? STORYTIME_TAG : '');
+    gen[id] = { model, maxTokens, generatorVersion: gv, ...(arc ? { arc } : {}) };
   }
 
   // Per-run hard cap (TD §9) on the actual requests: drop the lowest-ranked items until it fits.

@@ -7,7 +7,7 @@ import type { BudgetDecision } from '../../server/budget';
 import {
   decideForRun, estimateLevels, itemCost, medianRunCost, prefixChars, relatedCandidates, remainingRuns, selectingStep, submitGeneration, STORY_TOOL,
 } from '../../server/pipeline/generate';
-import { buildSystemPrompt } from '../../server/pipeline/prompt';
+import { buildSystemPrompt, STORYTIME_BLOCK, STORYTIME_TRIAL } from '../../server/pipeline/prompt';
 import { withKnownCompanies } from '../../server/library/known-companies';
 import { MODEL_HAIKU, MODEL_SONNET, priceUsage } from '../../shared/pricing';
 import { SCHEMA_VERSION, storyJsonSchema } from '../../shared/schema';
@@ -88,13 +88,50 @@ describe('submitGeneration', () => {
     expect(r.batchId).toBe(batchId);
     const g = (r.counts as { generation: { items: Record<string, { generatorVersion: string; model: string; maxTokens: number }> } }).generation;
     const { version } = buildSystemPrompt('.', withKnownCompanies(['exa']));
-    expect(g.items[a]).toEqual({ model: MODEL_SONNET, maxTokens: 20000, generatorVersion: `${MODEL_SONNET}@${version}/guide@v0/schema@${SCHEMA_VERSION}` });
+    expect(g.items[a]).toEqual({ model: MODEL_SONNET, maxTokens: 20000, generatorVersion: `${MODEL_SONNET}@${version}/guide@v0/schema@${SCHEMA_VERSION}+storytime`, arc: 'storytime' });
   });
   it('is a no-op when the run already has a batch', async () => {
     const a = await add(25);
     await db.update(runs).set({ batchId: 'existing' }).where(eq(runs.id, runId));
     expect(await submitGeneration(ctx, [a], dec())).toBe('existing');
     expect(Object.keys(llm.batches)).toHaveLength(0);
+  });
+});
+
+describe('storytime trial', () => {
+  const storytimeRows = (k: number, tag = '+storytime') =>
+    Promise.all(Array.from({ length: k }, (_, i) => db.insert(stories).values({
+      json: { id: `st-${i}`, slides: [] } as never, subjects: [], competencies: [], status: 'published', generatorVersion: `m@p/guide@v0/schema@1${tag}`,
+    })));
+  const userOf = async (batchId: string) => llm.batches[batchId]!.map((r) => r.params.user);
+
+  it('the next stories get the storytime arc in the user message and a tagged generator_version', async () => {
+    const a = await add(25);
+    const batchId = (await submitGeneration(ctx, [a], dec()))!;
+    expect((await userOf(batchId))[0]).toContain(STORYTIME_BLOCK);
+    const g = ((await run()).counts as { generation: { items: Record<string, { generatorVersion: string }> } }).generation;
+    expect(g.items[a]!.generatorVersion).toMatch(/\+storytime$/);
+  });
+  it('stops after STORYTIME_TRIAL stories, counting the ones already written', async () => {
+    await storytimeRows(STORYTIME_TRIAL - 1);
+    await storytimeRows(3, ''); // plain stories do not count
+    const a = await add(25);
+    const b = await add(25);
+    const batchId = (await submitGeneration(ctx, [a, b], dec()))!;
+    const [ua, ub] = await userOf(batchId);
+    expect(ua).toContain(STORYTIME_BLOCK);
+    expect(ub).not.toContain('STORYTIME ARC');
+  });
+  it('research papers stay explainers and do not use a trial slot', async () => {
+    await storytimeRows(STORYTIME_TRIAL - 1);
+    const [rs] = await db.insert(sources).values({ slug: 'papers', name: 'Research papers', kind: 'company', category: 'research-papers' }).returning();
+    const p = await add(25);
+    await db.update(items).set({ sourceId: rs!.id }).where(eq(items.id, p));
+    const a = await add(25);
+    const batchId = (await submitGeneration(ctx, [p, a], dec()))!;
+    const [up, ua] = await userOf(batchId);
+    expect(up).not.toContain('STORYTIME ARC');
+    expect(ua).toContain(STORYTIME_BLOCK);
   });
 });
 

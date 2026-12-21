@@ -11,7 +11,7 @@ import { shortJobs, stories } from './db/schema.js';
 import type { BatchEntry, Llm, LlmRequest } from './llm.js';
 import { monthToDate, recordUsage } from './ledger.js';
 import { MONTHLY_CAP } from './budget.js';
-import { buildSystemPrompt } from './pipeline/prompt.js';
+import { buildSystemPrompt, STORYTIME_SHORT, STORYTIME_TAG } from './pipeline/prompt.js';
 import { autoFix } from './pipeline/repair.js';
 import { lintStory } from '../shared/lint.js';
 import { SlideSchema, type Slide, type Story } from '../shared/schema.js';
@@ -38,12 +38,16 @@ export const SHORT_RULES = [
 
 export const shortInputSchema = () => zodToJsonSchema(ShortSchema, { $refStrategy: 'none', target: 'jsonSchema7' }) as object;
 
-export function shortRequest(system: string, story: Story): LlmRequest {
+/** A story written in the storytime trial: its generator_version carries STORYTIME_TAG. */
+export const isStorytime = (generatorVersion: string | null | undefined) => !!generatorVersion?.endsWith(STORYTIME_TAG);
+
+export function shortRequest(system: string, story: Story, arc?: 'storytime'): LlmRequest {
   const full = { id: story.id, subjects: story.subjects, competencies: story.competencies, source: story.source, slides: story.slides };
+  const rules = arc ? `${SHORT_RULES}\n\n${STORYTIME_SHORT}` : SHORT_RULES;
   return {
     model: MODEL_SONNET,
     system: [{ text: system, cache: true }],
-    user: `${SHORT_RULES}\n\n<full_story>\n${JSON.stringify(full)}\n</full_story>`,
+    user: `${rules}\n\n<full_story>\n${JSON.stringify(full)}\n</full_story>`,
     maxTokens: SHORT_MAX_TOKENS,
     tool: { name: SHORT_TOOL, inputSchema: shortInputSchema() },
   };
@@ -157,7 +161,7 @@ async function collectShort(db: Db, getLlm: () => Llm, now: Date, log: (s: strin
 
 async function submitShort(db: Db, getLlm: () => Llm, now: Date, log: (s: string) => void) {
   const cands = await db
-    .select({ id: stories.id, json: stories.json, publishedAt: stories.publishedAt })
+    .select({ id: stories.id, json: stories.json, publishedAt: stories.publishedAt, gv: stories.generatorVersion })
     .from(stories)
     .where(and(
       eq(stories.status, 'published'),
@@ -181,7 +185,7 @@ async function submitShort(db: Db, getLlm: () => Llm, now: Date, log: (s: string
     const todo = cands.filter((c) => (tries.get(c.id) ?? 0) < SHORT_MAX_ATTEMPTS).slice(0, SHORT_PER_BATCH);
     if (!todo.length) return;
     const system = buildSystemPrompt('.').text;
-    const reqs = todo.map((c) => ({ customId: shortCustomId(c.id), params: shortRequest(system, c.json) }));
+    const reqs = todo.map((c) => ({ customId: shortCustomId(c.id), params: shortRequest(system, c.json, isStorytime(c.gv) ? 'storytime' : undefined) }));
     const worst = reqs.reduce((n, r) => n + shortWorstUsd(r.params), 0);
     const mtd = await monthToDate(tx as unknown as Db, now);
     if (mtd + worst > MONTHLY_CAP) {

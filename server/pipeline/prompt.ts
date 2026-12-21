@@ -217,7 +217,48 @@ export type PromptItem = {
   paywall?: string;
   /** The item's source is the research-papers source (shared/research.ts): add RESEARCH_BLOCK. */
   research?: boolean;
+  /** Storytime trial (owner, 2026-12-21): add STORYTIME_BLOCK. */
+  arc?: 'storytime';
 };
+
+/** How many new stories get the storytime arc (owner, 2026-12-21: "try this for the next 10 stories"). */
+export const STORYTIME_TRIAL = 10;
+/** Appended to generator_version, so the trial's stories can be found and counted. */
+export const STORYTIME_TAG = '+storytime';
+
+const STORYTIME_RULES = [
+  '- Tell it like juicy gossip told to a friend, not a summary, a lecture, a recap or an ad. Never open with "This article", "In this piece" or an announcement; start at a normal, relatable moment or straight at the problem.',
+  '- The drama comes from the ORDER and FRAMING of real facts, never from invented ones. Every fact, number, quote and name still comes from the source; never make up a feeling, a scene or a reaction someone had. If the source has no twist, the peak is the biggest real consequence or number.',
+  '- One idea per slide, short lines. Headings create curiosity ("Then the bill arrived"), not labels ("Pricing model").',
+  '- Keep alternating tension and release so every slide gives a reason to swipe to the next. Hold the biggest reveal back; never give it away on slide 1, slide 2 or in a mindmap gist.',
+  '- Release beats are where the reader joins in: a `callit` quiz, a "Try this:" test, or a relatable aside ("you know the feeling when ...").',
+  '- The slide schema and every lint rule stay exactly the same: slide 1 is a text slide, slide 2 is the core-idea mindmap (write its gists as the open questions the story will answer), the last slide is the opinion slide.',
+];
+
+/**
+ * The storytime arc (owner's brief, 2026-12-21, after @_mariyaps): tension and release over 7 beats.
+ * Added to the user message for the first STORYTIME_TRIAL new feed stories; the system prompt (cached) is unchanged.
+ */
+export const STORYTIME_BLOCK = [
+  'TELL THIS STORY WITH THE STORYTIME ARC. It is not a collection of facts: it is an emotional journey of tension and release. These instructions override the brief on order and voice wherever they differ.',
+  'Build the slides as seven beats, in this order, each beat a run of slides (roughly: 1 and 2 = about 10% of the slides, 3 = 10%, 4 = 25%, 5 = 10%, 6 = 20%, 7 = the last few slides):',
+  '1. Baseline: a normal, relatable starting moment for the company or the people in it, and the starting feeling.',
+  '2. Spike: the problem, surprise or tension arrives.',
+  '3. Release: lighten it briefly and make the feeling universal; every PM has been here.',
+  '4. Peak: just as the reader relaxes, hit harder: the twist, the stakes, the "it got worse" moment, the decision under pressure. The strongest number or evidence lives here.',
+  '5. Release: a small relief, a wry or relatable aside, a quiz.',
+  '6. Spike: one more hit: a new complication, a reveal, or the question still unanswered (the trade-off, the alternative not taken, the risk).',
+  '7. Close: what changed and what it teaches, for better or worse. The final opinion slide is the close: its stance is the lesson, and its debate prompts invite the reader to answer back.',
+  '- The practice slides the brief asks for (drills, principles, "final round" quizzes, evidence, metric) go INSIDE the beats where they fit, mostly the release beats and beat 6, each told as the next turn of the story. Never stack them as an appendix after the story has ended; every slide before the opinion still belongs to a beat.',
+  ...STORYTIME_RULES,
+].join('\n');
+
+/** The same arc squeezed into a short version of 8 to 10 slides (one beat per slide or two). */
+export const STORYTIME_SHORT = [
+  'This story uses the STORYTIME ARC: tell the short version as tension and release too, one beat per slide (two where the beat needs it):',
+  'slide 1 = Baseline or straight into the Spike; slide 2 = the mindmap (gists as open questions); then Spike, Release (the `callit` quiz goes here), Peak (the twist or stakes, with the strongest number), Release (a relatable aside), Spike (the new complication or unanswered question), and the last slide = Close (the opinion slide: what changed, the lesson).',
+  ...STORYTIME_RULES,
+].join('\n');
 
 /**
  * Extra instructions for a research paper (owner, 2026-12-15): an explainer for a reader with no
@@ -256,6 +297,7 @@ export function buildUserMessage(
     `Write this story in ${plan.band} slides: ${plan.note}.`,
     '',
     ...(item.research ? [RESEARCH_BLOCK, ''] : []),
+    ...(item.arc === 'storytime' ? [STORYTIME_BLOCK, ''] : []),
     'Source reference (for story.source; title is in the source below):',
     JSON.stringify(ref, null, 2),
     '',

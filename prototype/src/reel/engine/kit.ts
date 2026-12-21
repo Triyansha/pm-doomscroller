@@ -151,8 +151,9 @@ export function makeKit(W: THREE.Object3D, reduce: boolean) {
       const v = text(d.value, { w: 1.3, h: 0.5, bg: null, fg: '#14161a', parent: g });
       v.visible = false;
       const l = text(d.label, { w: 1.3, h: 0.36, bg: '#fffdf7', parent: g });
-      l.position.set(b.position.x, 0.25, 0.5);
-      return { b, v, h: Math.max(0.05, d.frac) * maxH, shown: 0 };
+      // the label rides above the value, clear of the captions at the bottom of the frame (2026-12-21 preview)
+      l.visible = false;
+      return { b, v, l, h: Math.max(0.05, d.frac) * maxH, shown: 0 };
     });
     const show: boolean[] = [];
     return {
@@ -164,6 +165,8 @@ export function makeKit(W: THREE.Object3D, reduce: boolean) {
           it.b.position.y = it.b.scale.y / 2;
           it.v.visible = it.shown > 0.2;
           it.v.position.set(it.b.position.x, it.b.scale.y + 0.35, 0);
+          it.l.visible = it.v.visible;
+          it.l.position.set(it.b.position.x, it.b.scale.y + 0.82, 0);
         });
       },
     };

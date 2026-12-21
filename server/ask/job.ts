@@ -9,52 +9,71 @@
 //                       next candidate (stays writing; none left → failed). Readable → queue the full
 //                       story like a pasted link (submitUrl), write an 8–10 slide storytime story
 //                       (standard API, ASK_MAX_TOKENS), lint, and at most one slide repair in the
-//                       same call (controller ruling: ~150 s, under the 280 s lease); more than 10
-//                       slides is a failure too, fixed by one whole rewrite instead. Pass → a private
-//                       published story (id `ask-<slug>`, generator_version ending '+ask'). Still
-//                       failing → failed with the article kept, so the app can link to it.
+//                       same call; more than 10 slides is a failure too, fixed by one whole rewrite
+//                       instead. No repair or rewrite once ASK_STEP_BUDGET_MS of the step have
+//                       passed. Pass → a private published story (id `ask-<slug>`, generator_version
+//                       ending '+ask'). Still failing → failed with the article kept, so the app can
+//                       link to it. Before any fetch, a candidate on Substack, Medium or Stratechery,
+//                       a paywalled host (submit.ts isPaywalled), or a known source with paywall
+//                       'full' or tos_automation 'restricted' counts as unreadable; a known source
+//                       gives the story its embed policy and paywall.
 //
-// Lease: the pdf job pattern (server/pdf/job.ts): claim lease_until with a compare-and-set on
-// (status, lease free), write the result with a compare-and-set on (status, lease). Two
-// concurrent calls advance once.
+// Lease: the pdf job pattern (server/pdf/job.ts): claim lease_until (ASK_LEASE_SECONDS, longer than
+// the function's maxDuration) with a compare-and-set on (status, lease free), write the result with
+// a compare-and-set on (status, lease). Two concurrent calls advance once. Every claim adds one to
+// `claims` (reset when the status moves on); a status claimed ASK_MAX_CLAIMS times already fails on
+// the next claim without a model call, so a step that crashes, times out or cannot write its result
+// is never re-billed without end. Every model call has a 120 s limit and no SDK retries (ASK_CALL).
+// A failing finding step throws (500): the next poll retries it, bounded by the same count. An open
+// job older than ASK_EXPIRE_MS fails without a model call.
 //
 // Ledger: every model call writes a cost_ledger row (kind 'ask') when it is made; the job's usd is
 // the sum of its calls (the match before the job is not part of it).
 //
 // retireAnswered (called from shortTick): a quick story is retired once the full public story from
-// the same article URL is published.
+// the same article URL is published. It reads only the published quick stories, then the public
+// stories at their URLs.
 //
 // Never log the question, the article or model text: ids, statuses, rule ids and USD only.
-import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm';
+import { and, desc, eq, gte, inArray, isNull, like, notLike, or, sql } from 'drizzle-orm';
 import type { Db } from '../db/client.js';
-import { askJobs, items, stories } from '../db/schema.js';
+import { askJobs, items, sources, stories } from '../db/schema.js';
 import type { Llm, LlmRequest, LlmResult } from '../llm.js';
 import type { LookupFn } from '../http.js';
 import { monthToDate, recordUsage } from '../ledger.js';
 import { MONTHLY_CAP } from '../budget.js';
-import { LEASE_SECONDS } from '../run.js';
-import { submitUrl } from '../submit.js';
+import { isPaywalled, submitUrl } from '../submit.js';
 import { safeErr } from '../pdf/safe-err.js';
 import { readArticle } from '../pipeline/extract.js';
-import { generatorVersion, prepareGeneration, requestWorstCase, STORY_EFFORT } from '../pipeline/generate.js';
+import { generatorVersion, PAYWALL, prepareGeneration, requestWorstCase, STORY_EFFORT } from '../pipeline/generate.js';
+import { platformOf } from '../pipeline/platform.js';
 import { buildUserMessage, STORY_TOOL } from '../pipeline/prompt.js';
 import { rulesOf, sharedGrounding, validateResult, validationCtx, withReport, type Verdict } from '../pipeline/collect.js';
 import { applyFixes, buildRepairRequest, repairTargets } from '../pipeline/repair.js';
 import { themeFor } from '../pipeline/publish.js';
 import { matchStories } from './match.js';
-import { findArticles, type AskArticle } from './find.js';
+import { ASK_CALL, findArticles, type AskArticle } from './find.js';
 import { MODEL_SONNET } from '../../shared/pricing.js';
 import { normalizeUrl } from '../../shared/url-normalize.js';
-import type { Story } from '../../shared/schema.js';
+import { registrableDomain } from '../../shared/url.js';
+import type { EmbedPolicy, Story } from '../../shared/schema.js';
 
 export const ASK_DAILY_LIMIT = 10;
-export const ASK_WORST_USD = 0.40;
+export const ASK_WORST_USD = 0.50;
 export const ASK_MAX_TOKENS = 9000;
 export const ASK_MAX_QUESTION = 300;
 /** A repeat of the same question within this window returns the open job instead of a new one. */
 export const ASK_REUSE_MS = 10 * 60_000;
 /** Marks quick stories in generator_version. */
 export const ASK_TAG = '+ask';
+/** The ask lease: longer than the step route's maxDuration (300 s), so a running step is never claimed twice. */
+export const ASK_LEASE_SECONDS = 310;
+/** Claims of one status before the next claim fails the job (a crash, a time-out or a lost write each use one). */
+export const ASK_MAX_CLAIMS = 3;
+/** No repair or rewrite once this much of the writing step has passed (each call may take 120 s). */
+export const ASK_STEP_BUDGET_MS = 150_000;
+/** An open job this old fails at its next step and is no longer picked up after a reload. */
+export const ASK_EXPIRE_MS = 3_600_000;
 
 export const ASK_REASONS = {
   notFound: "couldn't find a solid article on that",
@@ -63,12 +82,18 @@ export const ASK_REASONS = {
   daily: `already ${ASK_DAILY_LIMIT} new topics in the last 24 hours; try again later`,
   monthly: `monthly budget reached ($${MONTHLY_CAP}); try next month`,
   empty: 'say or type a question',
+  unfinished: "couldn't finish that; try again",
+  expired: 'that request expired; ask again',
 } as const;
 
 export type AskStatus = 'finding' | 'writing' | 'ready' | 'failed';
 const OPEN: AskStatus[] = ['finding', 'writing'];
 
-export type AskCtx = { db: Db; llm: Llm; now: Date; fetcher: typeof fetch; lookup?: LookupFn };
+export type AskCtx = {
+  db: Db; llm: Llm; now: Date; fetcher: typeof fetch; lookup?: LookupFn;
+  /** Milliseconds for the step's own time budget (ASK_STEP_BUDGET_MS); Date.now by default. */
+  clock?: () => number;
+};
 export type AskJobView = { id: string; status: string; article?: AskArticle; storyId?: string; reason?: string };
 type AskJob = typeof askJobs.$inferSelect;
 type ItemRow = typeof items.$inferSelect;
@@ -100,20 +125,22 @@ export async function getAsk(db: Db, id: string): Promise<AskJobView | null> {
   return j ? viewOf(j) : null;
 }
 
-/** The newest job still finding or writing, so the app can pick it up again after a reload. */
-export async function latestOpenAsk(db: Db): Promise<AskJobView | null> {
-  const [j] = await db.select().from(askJobs).where(inArray(askJobs.status, OPEN)).orderBy(desc(askJobs.createdAt)).limit(1);
+/** The newest job still finding or writing (and not expired), so the app can pick it up again after a reload. */
+export async function latestOpenAsk(db: Db, now: Date = new Date()): Promise<AskJobView | null> {
+  const [j] = await db
+    .select()
+    .from(askJobs)
+    .where(and(inArray(askJobs.status, OPEN), gte(askJobs.createdAt, new Date(now.getTime() - ASK_EXPIRE_MS))))
+    .orderBy(desc(askJobs.createdAt))
+    .limit(1);
   return j ? viewOf(j) : null;
 }
 
-/** Match first; else the open job for the same question (last 10 min); else the limits; else a new job. */
+/** The open job for the same question (last 10 min, no model call); else match; else the limits; else a new job. */
 export async function startAsk(d: AskCtx, question: string): Promise<StartResult> {
   const q = question.trim().slice(0, ASK_MAX_QUESTION);
   if (!q) return { kind: 'refused', reason: ASK_REASONS.empty };
   const { db, now } = d;
-
-  const m = await matchStories(db, d.llm, q);
-  if (m.ids.length) return { kind: 'match', ids: m.ids };
 
   const [open] = await db
     .select()
@@ -122,6 +149,9 @@ export async function startAsk(d: AskCtx, question: string): Promise<StartResult
     .orderBy(desc(askJobs.createdAt))
     .limit(1);
   if (open) return { kind: 'job', job: viewOf(open) };
+
+  const m = await matchStories(db, d.llm, q);
+  if (m.ids.length) return { kind: 'match', ids: m.ids };
 
   const [day] = await db
     .select({ n: sql<number>`count(*)::int` })
@@ -205,20 +235,62 @@ function quickLength(v: Verdict): Verdict {
     : { ...v, report: { ...v.report, ok: false, errors: [...v.report.errors, err] } };
 }
 
-async function writeStep(d: AskCtx, job: AskJob, spend: (r: LlmResult) => Promise<void>): Promise<Outcome> {
+type SourceRow = Pick<typeof sources.$inferSelect, 'domain' | 'homepageUrl' | 'feedUrl' | 'paywall' | 'tosAutomation' | 'embedPolicy'>;
+
+const hostOf = (u: string | null | undefined): string | null => {
+  if (!u) return null;
+  try {
+    return new URL(u.includes('://') ? u : `https://${u}`).hostname.toLowerCase().replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+};
+
+/** The known `sources` row for the article's host: same host first, else same registrable domain. */
+async function knownSource(db: Db, url: string): Promise<SourceRow | undefined> {
+  const host = hostOf(url);
+  if (!host) return undefined;
+  const reg = registrableDomain(url);
+  const rows = await db
+    .select({ domain: sources.domain, homepageUrl: sources.homepageUrl, feedUrl: sources.feedUrl, paywall: sources.paywall, tosAutomation: sources.tosAutomation, embedPolicy: sources.embedPolicy })
+    .from(sources)
+    .where(or(sql`${sources.domain} is not null`, sql`${sources.homepageUrl} is not null`));
+  const hosts = (r: SourceRow) => [hostOf(r.domain), hostOf(r.homepageUrl)].filter((h): h is string => !!h);
+  return rows.find((r) => hosts(r).includes(host)) ?? rows.find((r) => hosts(r).some((h) => registrableDomain(`https://${h}`) === reg));
+}
+
+/** Why the article may not be read (pasted-link rules), before any request to it; null when it may. */
+async function refusal(db: Db, url: string, src: SourceRow | undefined): Promise<string | null> {
+  const platform = platformOf(src ?? { feedUrl: null, domain: null, homepageUrl: null }, url);
+  if (platform !== 'company') return platform;
+  if (await isPaywalled(db, url)) return 'paywalled';
+  if (src?.paywall === 'full') return 'paywalled';
+  if (src?.tosAutomation === 'restricted') return 'restricted';
+  return null;
+}
+
+async function writeStep(d: AskCtx, job: AskJob, spend: (r: LlmResult) => Promise<void>, started: number): Promise<Outcome> {
   const { db } = d;
+  const clock = d.clock ?? Date.now;
   const candidates = job.candidates?.length ? job.candidates : job.article ? [job.article] : [];
   const article = job.article ?? candidates[0];
   if (!article) return failed(ASK_REASONS.unreadable);
 
-  const read = await readArticle({ runId: `ask:${job.id}`, fetcher: d.fetcher, lookup: d.lookup, log: async () => {} }, article.url);
-  const text = read.text?.trim();
-  if (!text) {
+  const unreadable = (why: string): Outcome => {
     const i = candidates.findIndex((c) => c.url === article.url);
     const next = candidates[i + 1];
-    console.log(JSON.stringify({ evt: 'ask_job', id: job.id, unreadable: read.reason ?? 'empty', next: !!next }));
+    console.log(JSON.stringify({ evt: 'ask_job', id: job.id, unreadable: why, next: !!next }));
     return next ? { next: 'writing', article: next } : failed(ASK_REASONS.unreadable, article);
-  }
+  };
+  const src = await knownSource(db, article.url);
+  const refused = await refusal(db, article.url, src);
+  if (refused) return unreadable(refused);
+
+  const read = await readArticle({ runId: `ask:${job.id}`, fetcher: d.fetcher, lookup: d.lookup, log: async () => {} }, article.url);
+  const text = read.text?.trim();
+  if (!text) return unreadable(read.reason ?? 'empty');
+  const embedPolicy = (src?.embedPolicy ?? 'external') as EmbedPolicy;
+  const paywall = src ? PAYWALL[src.paywall] ?? 'free' : 'free';
 
   // The full story follows at the next run, like a pasted link. Not an error for the job either way.
   try {
@@ -231,13 +303,13 @@ async function writeStep(d: AskCtx, job: AskJob, spend: (r: LlmResult) => Promis
   const date = article.date ?? read.publishedAt?.slice(0, 10) ?? d.now.toISOString().slice(0, 10);
   const prep = await prepareGeneration(db);
   const user = buildUserMessage(
-    { title: article.title, publisher: article.publisher, date, text, url: article.url, embedPolicy: 'external', paywall: 'free', arc: 'storytime', quick: true },
+    { title: article.title, publisher: article.publisher, date, text, url: article.url, embedPolicy, paywall, arc: 'storytime', quick: true },
     { length: 10, competencies: [] },
     [],
   );
   const req: LlmRequest = {
     model: MODEL_SONNET, system: [{ text: prep.system.text, cache: true }], user, maxTokens: ASK_MAX_TOKENS,
-    tool: { name: STORY_TOOL, inputSchema: prep.inputSchema }, effort: STORY_EFFORT,
+    tool: { name: STORY_TOOL, inputSchema: prep.inputSchema }, effort: STORY_EFFORT, ...ASK_CALL,
   };
   if ((await monthToDate(db, d.now)) + requestWorstCase(req, { batch: false }) > MONTHLY_CAP) return failed(ASK_REASONS.monthly, article);
 
@@ -246,7 +318,7 @@ async function writeStep(d: AskCtx, job: AskJob, spend: (r: LlmResult) => Promis
   const base = validationCtx(item, await sharedGrounding(db));
   const vctx = {
     ...base,
-    source: { url: article.url, publisher: article.publisher, date, title: article.title, embedPolicy: 'external' as const },
+    source: { url: article.url, publisher: article.publisher, date, title: article.title, embedPolicy },
     private: true,
   };
 
@@ -259,8 +331,11 @@ async function writeStep(d: AskCtx, job: AskJob, spend: (r: LlmResult) => Promis
     // slide-level fix. Otherwise a slide repair when every error points at a slide (repair.ts).
     const rewrite = v.report.errors.some((e) => e.rule === QUICK_LENGTH_RULE);
     const targets = rewrite ? null : repairTargets(v.json, v.report);
-    console.log(JSON.stringify({ evt: 'ask_job', id: job.id, lint: rulesOf(v.report), repair: rewrite ? 'rewrite' : targets ? 'slides' : 'none' }));
-    if (rewrite) {
+    const late = clock() - started > ASK_STEP_BUDGET_MS;
+    console.log(JSON.stringify({ evt: 'ask_job', id: job.id, lint: rulesOf(v.report), repair: late ? 'late' : rewrite ? 'rewrite' : targets ? 'slides' : 'none' }));
+    if (late) {
+      // no time left for a second call inside the function's 300 s
+    } else if (rewrite) {
       attempts = 2;
       const again = await d.llm.create({ ...req, user: withReport(req.user, v.report) });
       await spend(again);
@@ -287,7 +362,7 @@ async function writeStep(d: AskCtx, job: AskJob, spend: (r: LlmResult) => Promis
 // Runner
 
 const leaseFree = sql`(${askJobs.leaseUntil} is null or ${askJobs.leaseUntil} < now())`;
-const leaseExpiry = sql`date_trunc('milliseconds', now() + interval '${sql.raw(String(LEASE_SECONDS))} seconds')`;
+const leaseExpiry = sql`date_trunc('milliseconds', now() + interval '${sql.raw(String(ASK_LEASE_SECONDS))} seconds')`;
 
 export class AskJobNotFound extends Error {
   override name = 'AskJobNotFound';
@@ -303,14 +378,25 @@ export async function stepAsk(d: AskCtx, id: string): Promise<AskJobView> {
   if (!job0) throw new AskJobNotFound(id);
   const from = job0.status as AskStatus;
   if (!OPEN.includes(from)) return viewOf(job0);
+  const started = (d.clock ?? Date.now)();
   const [claimed] = await db
     .update(askJobs)
-    .set({ leaseUntil: leaseExpiry })
+    .set({ leaseUntil: leaseExpiry, claims: sql`${askJobs.claims} + 1` })
     .where(and(eq(askJobs.id, id), eq(askJobs.status, from), leaseFree))
     .returning();
   const current = async () => viewOf((await jobRow(db, id)) ?? job0);
   if (!claimed) return current();
   const at = and(eq(askJobs.id, id), eq(askJobs.status, from), eq(askJobs.leaseUntil, claimed.leaseUntil!));
+
+  // Too old, or this status claimed too often: failed without a model call (a plain update, not the
+  // publish transaction, so a database error there cannot keep the job open).
+  const stop = d.now.getTime() - claimed.createdAt.getTime() > ASK_EXPIRE_MS ? ASK_REASONS.expired
+    : claimed.claims > ASK_MAX_CLAIMS ? ASK_REASONS.unfinished : null;
+  if (stop) {
+    await db.update(askJobs).set({ status: 'failed', reason: stop, leaseUntil: null, finishedAt: d.now }).where(at);
+    console.log(JSON.stringify({ evt: 'ask_job', id, from, to: 'failed', stop: stop === ASK_REASONS.expired ? 'expired' : 'claims', claims: claimed.claims }));
+    return current();
+  }
 
   // Each call is a real spend: its ledger row is written now, whatever happens to the step.
   let usd = 0;
@@ -320,10 +406,16 @@ export async function stepAsk(d: AskCtx, id: string): Promise<AskJobView> {
 
   let out: Outcome;
   try {
-    out = from === 'finding' ? await findStep(d, claimed, spend) : await writeStep(d, claimed, spend);
+    out = from === 'finding' ? await findStep(d, claimed, spend) : await writeStep(d, claimed, spend, started);
   } catch (e) {
     console.error(`ask job ${id}: ${from} step failed: ${safeErr(e)}`);
-    out = from === 'finding' ? failed(ASK_REASONS.notFound) : failed(ASK_REASONS.unwritten, claimed.article ?? undefined);
+    if (from === 'finding') {
+      // An API error, overload or time-out is not "nothing found": release the lease and let the next
+      // poll try again (bounded by ASK_MAX_CLAIMS).
+      await db.update(askJobs).set({ leaseUntil: null, usd: sql`${askJobs.usd} + ${usd}` }).where(at).catch(() => {});
+      throw new Error(`ask job ${id}: finding failed (${safeErr(e)})`);
+    }
+    out = failed(ASK_REASONS.unwritten, claimed.article ?? undefined);
   }
 
   const done = out.next === 'ready' || out.next === 'failed';
@@ -337,6 +429,7 @@ export async function stepAsk(d: AskCtx, id: string): Promise<AskJobView> {
           status: out.next,
           leaseUntil: null,
           usd: sql`${askJobs.usd} + ${usd}`,
+          ...(out.next !== from ? { claims: 0 } : {}),
           ...(out.article ? { article: out.article } : {}),
           ...(out.candidates ? { candidates: out.candidates } : {}),
           ...(storyId ? { storyId } : {}),
@@ -376,18 +469,28 @@ async function publishStory(tx: Db, p: NonNullable<Outcome['publish']>, now: Dat
 
 /** Retires quick (+ask) stories whose article now has a public published story. Returns how many. */
 export async function retireAnswered(db: Db): Promise<number> {
-  const rows = await db
-    .select({
-      id: stories.id,
-      gv: stories.generatorVersion,
-      url: sql<string | null>`${stories.json}->'source'->>'url'`,
-      priv: sql<boolean>`coalesce((${stories.json}->>'private')::boolean, false)`,
-    })
+  const srcUrl = sql<string | null>`${stories.json}->'source'->>'url'`;
+  const quick = await db
+    .select({ id: stories.id, url: srcUrl })
     .from(stories)
-    .where(eq(stories.status, 'published'));
-  const isQuick = (r: (typeof rows)[number]) => !!r.gv?.endsWith(ASK_TAG);
-  const publicUrls = new Set(rows.filter((r) => !r.priv && !isQuick(r)).map((r) => (r.url ? normalizeUrl(r.url) : null)).filter((u): u is string => !!u));
-  const ids = rows.filter((r) => isQuick(r) && r.url && publicUrls.has(normalizeUrl(r.url) ?? '')).map((r) => r.id);
+    .where(and(eq(stories.status, 'published'), like(stories.generatorVersion, `%${ASK_TAG}`)));
+  if (!quick.length) return 0;
+  const raw = quick.map((r) => r.url).filter((u): u is string => !!u);
+  const norms = [...new Set(raw.map((u) => normalizeUrl(u)).filter((u): u is string => !!u))];
+  if (!norms.length) return 0;
+  // the public stories at those URLs: by their item's normalized URL, or by the story's own source URL
+  const pub = await db
+    .select({ n: items.normalizedUrl, url: srcUrl })
+    .from(stories)
+    .leftJoin(items, eq(stories.itemId, items.id))
+    .where(and(
+      eq(stories.status, 'published'),
+      sql`coalesce((${stories.json}->>'private')::boolean, false) = false`,
+      or(isNull(stories.generatorVersion), notLike(stories.generatorVersion, `%${ASK_TAG}`)),
+      or(inArray(items.normalizedUrl, norms), inArray(srcUrl, [...new Set([...raw, ...norms])])),
+    ));
+  const publicUrls = new Set(pub.flatMap((r) => [r.n, r.url ? normalizeUrl(r.url) : null]).filter((u): u is string => !!u));
+  const ids = quick.filter((r) => r.url && publicUrls.has(normalizeUrl(r.url) ?? '')).map((r) => r.id);
   if (!ids.length) return 0;
   const done = await db
     .update(stories)

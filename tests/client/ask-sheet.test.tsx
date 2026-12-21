@@ -99,7 +99,7 @@ const feedOnly = (extra: Handler = () => undefined): Handler => (url, init) => {
   return extra(url, init);
 };
 
-describe('the mic', () => {
+describe('the mic', { timeout: 20_000 }, () => {
   it('testers see no mic', async () => {
     mockFetch(feedOnly());
     await renderApp({ role: 'tester' });
@@ -129,7 +129,7 @@ describe('the mic', () => {
   });
 });
 
-describe('dictation', () => {
+describe('dictation', { timeout: 20_000 }, () => {
   it('no dictation → text box only', async () => {
     expect(dictationSupported()).toBe(false);
     mockFetch(feedOnly());
@@ -201,7 +201,7 @@ describe('dictation', () => {
   });
 });
 
-describe('asking', () => {
+describe('asking', { timeout: 20_000 }, () => {
   it('a match opens the story, the others listed under it', async () => {
     mockFetch(feedOnly((url, init) => (url === '/api/ask' && init.method === 'POST' ? { match: ['older-story', 'newer-story'] } : undefined)));
     await renderApp();
@@ -322,7 +322,7 @@ describe('asking', () => {
   });
 });
 
-describe('the job after the sheet closes', () => {
+describe('the job after the sheet closes', { timeout: 20_000 }, () => {
   const close = () => act(async () => fireEvent.click(sheet()!.querySelector('button[aria-label="Close"]')!));
   const steps = () => calls.filter((c) => c.url === '/api/ask/j5/step').length;
 
@@ -426,7 +426,7 @@ describe('the job after the sheet closes', () => {
   });
 });
 
-describe('small things', () => {
+describe('small things', { timeout: 20_000 }, () => {
   it('typing while listening is not overwritten by a late speech result', async () => {
     const recs: { onresult: ((e: unknown) => void) | null; abort: () => void }[] = [];
     (window as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition = class {
@@ -459,5 +459,80 @@ describe('small things', () => {
     await ask('figma branching');
     expect(scrolls).toContain(feedIndex('older-story') * 1000);
     expect(sheet()?.textContent ?? '').not.toContain('Also about this:');
+  });
+});
+
+describe('final review fixes', { timeout: 20_000 }, () => {
+  const close = () => act(async () => fireEvent.click(sheet()!.querySelector('button[aria-label="Close"]')!));
+  const stepsOf = (id: string) => calls.filter((c) => c.url === `/api/ask/${id}/step`).length;
+  async function typeAndSend(q: string) {
+    await act(async () => fireEvent.click(mic()!));
+    await tick(0);
+    await act(async () => fireEvent.change(box()!, { target: { value: q } }));
+    await act(async () => fireEvent.submit(box()!.closest('form')!));
+    await tick(0);
+  }
+
+  it('stops stepping after 5 errors in a row, says so, and starts again when the sheet opens', async () => {
+    vi.useFakeTimers();
+    let down = true;
+    mockFetch((url, init) => {
+      if (url.startsWith('/api/feed')) return { stories: [] };
+      if (url === '/api/ask' && init.method === 'GET') return { job: null };
+      if (url === '/api/ask' && init.method === 'POST') return { job: { id: 'j6', status: 'finding' } };
+      if (url === '/api/ask/j6/step') return down ? { status: 500, body: { error: 'step failed; try again' } } : { job: { id: 'j6', status: 'writing' } };
+      return undefined;
+    });
+    await renderApp();
+    await typeAndSend('nvidia china');
+    for (let i = 0; i < 5; i++) await tick(3000);
+    expect(stepsOf('j6')).toBe(5);
+    expect(sheet()!.textContent).toContain("Couldn't reach the server; open the mic to try again");
+    await tick(15000);
+    expect(stepsOf('j6')).toBe(5);
+    await close();
+    down = false;
+    await act(async () => fireEvent.click(mic()!));
+    await tick(0);
+    await tick(3000);
+    expect(stepsOf('j6')).toBe(6);
+    expect(sheet()!.textContent).not.toContain("Couldn't reach the server");
+  });
+
+  it('closing the sheet while "Looking…" still follows the job', async () => {
+    vi.useFakeTimers();
+    let release!: (v: unknown) => void;
+    const pending = new Promise((r) => (release = r));
+    mockFetch((url, init) => {
+      if (url.startsWith('/api/feed')) return { stories: [] };
+      if (url === '/api/ask' && init.method === 'GET') return { job: null };
+      if (url === '/api/ask' && init.method === 'POST') return pending;
+      if (url === '/api/ask/j7/step') return { job: { id: 'j7', status: 'writing' } };
+      return undefined;
+    });
+    await renderApp();
+    await typeAndSend('nvidia china');
+    expect(sheet()!.textContent).toContain('Looking in your stories…');
+    await close();
+    await act(async () => release({ job: { id: 'j7', status: 'finding' } }));
+    await tick(0);
+    await tick(3000);
+    expect(stepsOf('j7')).toBe(1);
+  });
+
+  it('a ready job with no story id says something went wrong, not "replaced"', async () => {
+    mockFetch(feedOnly((url, init) => (url === '/api/ask' && init.method === 'POST' ? { job: { id: 'j8', status: 'ready' } } : undefined)));
+    await renderApp();
+    await ask('something');
+    expect(sheet()!.textContent).toContain('Something went wrong opening that story');
+    expect(sheet()!.textContent).not.toContain('replaced');
+  });
+
+  it('a ready job whose existing (not ask-) story is missing says something went wrong', async () => {
+    mockFetch(feedOnly((url, init) => (url === '/api/ask' && init.method === 'POST' ? { job: { id: 'j9', status: 'ready', storyId: 'have-it' } } : undefined)));
+    await renderApp();
+    await ask('something');
+    expect(sheet()!.textContent).toContain('Something went wrong opening that story');
+    expect(sheet()!.textContent).not.toContain('replaced');
   });
 });

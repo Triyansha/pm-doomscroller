@@ -6,9 +6,14 @@ import { ApiError } from './api';
 import { openAsk, stepAsk, type AskJob } from './ask';
 
 export const ASK_POLL_MS = 3000;
+/** Step errors in a row before the app stops stepping (until the sheet opens again). */
+export const ASK_MAX_ERRORS = 5;
 
-/** The ask job the app follows. `gone`: it was ready but its quick story is no longer in the feed. */
-export type TrackedAsk = AskJob & { gone?: boolean };
+/**
+ * The ask job the app follows. `gone`: it was ready but its story is not in the feed. `unreachable`: the
+ * last ASK_MAX_ERRORS steps failed, so stepping stopped until the sheet opens again.
+ */
+export type TrackedAsk = AskJob & { gone?: boolean; unreachable?: boolean };
 
 export const running = (j: AskJob) => j.status === 'finding' || j.status === 'writing';
 
@@ -16,7 +21,8 @@ export const running = (j: AskJob) => j.status === 'finding' || j.status === 'wr
  * The owner's ask job, stepped every 3 s while it is finding or writing, open sheet or not. When it is ready:
  * with the sheet open, the new stories are loaded and the quick story opens; with the sheet closed, the
  * story joins the feed (no jump) and a toast names it, and the sheet shows it with "Open it" next time.
- * A failure with the sheet closed is a toast. Nothing runs when `enabled` is false (testers, audit mode).
+ * A failure with the sheet closed is a toast. After ASK_MAX_ERRORS step errors in a row stepping stops and
+ * the sheet says so; opening the sheet starts it again. Nothing runs when `enabled` is false (testers, audit mode).
  */
 export function useAskJob(o: {
   enabled: boolean;
@@ -33,9 +39,11 @@ export function useAskJob(o: {
   deps.current = o;
   const jobRef = useRef(job);
   jobRef.current = job;
+  const errors = useRef(0);
 
   const handle = useCallback(async (next: AskJob) => {
     const d = deps.current;
+    errors.current = 0;
     if (running(next)) return setJob(next);
     if (next.status === 'failed') {
       setJob(next);
@@ -71,12 +79,19 @@ export function useAskJob(o: {
     if (o.enabled) resume();
   }, [o.enabled, resume]);
   useEffect(() => {
-    if (o.enabled && o.sheetOpen && !jobRef.current) resume();
+    if (!o.enabled || !o.sheetOpen) return;
+    const j = jobRef.current;
+    if (!j) resume();
+    else if (j.unreachable) {
+      // stepping stopped after errors in a row: opening the sheet tries again
+      errors.current = 0;
+      setJob({ ...j, unreachable: false });
+    }
   }, [o.enabled, o.sheetOpen, resume]);
 
   // one step every 3 s, the next only after the last one answered; stops at ready or failed
   useEffect(() => {
-    if (!o.enabled || !job || !running(job)) return;
+    if (!o.enabled || !job || !running(job) || job.unreachable) return;
     const id = job.id;
     let stopped = false;
     const t = setTimeout(async () => {
@@ -85,8 +100,10 @@ export function useAskJob(o: {
         if (!stopped) await handle(next);
       } catch (e) {
         if (stopped) return;
-        if (e instanceof ApiError && e.status === 404) setJob(null);
-        else setJob((j) => (j ? { ...j } : j)); // a hiccup: try again in 3 s
+        if (e instanceof ApiError && e.status === 404) return setJob(null);
+        errors.current += 1;
+        // a hiccup: try again in 3 s; after ASK_MAX_ERRORS in a row, stop until the sheet opens again
+        setJob((j) => (j ? { ...j, ...(errors.current >= ASK_MAX_ERRORS ? { unreachable: true } : {}) } : j));
       }
     }, ASK_POLL_MS);
     return () => {

@@ -6,6 +6,8 @@ import { MODEL_SONNET, priceUsage, type Usage } from '../../shared/pricing.js';
 
 export const PICK_ARTICLES_TOOL = 'pick_articles';
 export const MAX_ARTICLES = 3;
+/** Every ask model call: a 120 s limit and no SDK retries (a retry would re-bill; the next poll retries instead). */
+export const ASK_CALL = { timeoutMs: 120_000, maxRetries: 0 } as const;
 
 export type AskArticle = { url: string; title: string; publisher: string; date?: string };
 
@@ -44,6 +46,7 @@ export async function findArticles(
     user: findUser(question, now),
     maxTokens: 1500,
     webSearch: { maxUses: 3 },
+    ...ASK_CALL,
     tool: {
       name: PICK_ARTICLES_TOOL,
       inputSchema: {

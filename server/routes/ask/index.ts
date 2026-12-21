@@ -19,7 +19,7 @@ export function makeAsk(d: Partial<Deps> = {}) {
     async GET(req: Request): Promise<Response> {
       const auth = await requireOwner(req);
       if (auth instanceof Response) return auth;
-      return json({ job: await latestOpenAsk(deps.getDb()) });
+      return json({ job: await latestOpenAsk(deps.getDb(), deps.now()) });
     },
     async POST(req: Request): Promise<Response> {
       const auth = await requireOwner(req);

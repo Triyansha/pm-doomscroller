@@ -275,6 +275,8 @@ export const askJobs = pgTable('ask_jobs', {
   reason: text('reason'),
   usd: real('usd').notNull().default(0),
   attempts: integer('attempts').notNull().default(0),
+  /** Claims of the current status (reset when it moves on); the 4th claim of one status fails the job. */
+  claims: integer('claims').notNull().default(0),
   leaseUntil: ts('lease_until'),
   createdAt: ts('created_at').notNull().defaultNow(),
   finishedAt: ts('finished_at'),

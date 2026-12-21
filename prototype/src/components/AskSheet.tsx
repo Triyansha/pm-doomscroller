@@ -12,7 +12,10 @@ import { ApiError } from '../api';
 import { dictationSupported, startAsk, type AskJob } from '../ask';
 import { running, type TrackedAsk } from '../useAskJob';
 
-type View = { k: 'idle'; note?: string } | { k: 'looking' } | { k: 'matches'; opened: string; also: string[] } | { k: 'replaced' };
+type View = { k: 'idle'; note?: string } | { k: 'looking' } | { k: 'matches'; opened: string; also: string[] } | { k: 'missing'; id?: string };
+
+/** A quick story (`ask-…`) missing from the feed was replaced by the full one; any other missing story is an error. */
+const replaced = (id?: string) => !!id && id.startsWith('ask-');
 
 // The Web Speech API is not in TypeScript's DOM types: the parts used here.
 type Recognition = {
@@ -137,11 +140,12 @@ export function AskSheet({ onClose, openStory, loadUser, titleOf, job, track, cl
     setView({ k: 'looking' });
     try {
       const r = await startAsk(text);
-      if (!alive.current) return;
+      // a job is followed even when the sheet closed while "Looking…" (the app steps it)
       if ('job' in r) {
-        setView({ k: 'idle' });
+        if (alive.current) setView({ k: 'idle' });
         return void (await track(r.job));
       }
+      if (!alive.current) return;
       for (const id of r.match) {
         if (await open(id)) {
           if (!alive.current) return;
@@ -168,7 +172,7 @@ export function AskSheet({ onClose, openStory, loadUser, titleOf, job, track, cl
       onClose();
     } else {
       clearJob();
-      setView({ k: 'replaced' });
+      setView({ k: 'missing', id });
     }
   };
 
@@ -203,11 +207,12 @@ export function AskSheet({ onClose, openStory, loadUser, titleOf, job, track, cl
         )}
       </div>
     );
-  } else if (view.k === 'replaced' || job?.gone) {
+  } else if (view.k === 'missing' || job?.gone) {
+    const id = view.k === 'missing' ? view.id : job?.storyId;
     body = (
       <>
         <p className="ask-status" role="status">
-          That quick version was replaced by the full story
+          {replaced(id) ? 'That quick version was replaced by the full story' : 'Something went wrong opening that story'}
         </p>
         <button type="button" className="pill ask-again" onClick={tryAgain}>
           Try other words
@@ -287,7 +292,11 @@ function JobStatus({ job, title, onOpen, onRetry }: { job: AskJob; title?: strin
       ) : job.status !== 'failed' ? (
         <p className="ask-status">No story on this yet. Looking for an article…</p>
       ) : null}
-      {job.status === 'writing' && <p className="ask-status">Writing a quick version…</p>}
+      {(job as TrackedAsk).unreachable ? (
+        <p className="ask-status">Couldn&apos;t reach the server; open the mic to try again</p>
+      ) : (
+        job.status === 'writing' && <p className="ask-status">Writing a quick version…</p>
+      )}
       {job.status === 'failed' && (
         <>
           <p className="ask-status">{job.reason || "Couldn't make a quick version."}</p>

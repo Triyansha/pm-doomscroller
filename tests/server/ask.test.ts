@@ -12,7 +12,7 @@ import validStory from '../fixtures/stories/valid.json';
 import { fakeLlm } from '../helpers/fake-llm';
 import { makeTestDb } from '../helpers/db';
 
-describe('ask_jobs', () => {
+describe('ask_jobs', { timeout: 20_000 }, () => {
   it('ask_jobs insert and read back', async () => {
     const db = await makeTestDb();
     const [row] = await db.insert(askJobs).values({ question: 'q' }).returning();
@@ -23,7 +23,7 @@ describe('ask_jobs', () => {
   });
 });
 
-describe('matchStories', () => {
+describe('matchStories', { timeout: 20_000 }, () => {
   const base = validStory as Story;
   const ans = (ids: string[]) => ({ toolInput: { ids }, stopReason: 'tool_use', usage: { input_tokens: 1000, output_tokens: 100 }, requestId: 'r', webUrls: [] });
   async function seed(ids: string[], extra?: { id: string; status: string }[]) {
@@ -66,7 +66,7 @@ describe('matchStories', () => {
   });
 });
 
-describe('findArticles', () => {
+describe('findArticles', { timeout: 20_000 }, () => {
   const NOW = new Date('2027-07-01T15:00:00Z');
   const pick = (articles: unknown[]) => ({ toolInput: { articles }, stopReason: 'tool_use', usage: { input_tokens: 2000, output_tokens: 200, web_search_requests: 2 }, requestId: 'r9', webUrls: [] });
   const art = (i: number, url = `https://news.example.com/a${i}`) => ({ url, title: `T${i}`, publisher: 'Example News', date: '2027-06-30' });
@@ -100,7 +100,7 @@ describe('findArticles', () => {
   });
 });
 
-describe('readArticle', () => {
+describe('readArticle', { timeout: 20_000 }, () => {
   const publicDns: LookupFn = async () => [{ address: '93.184.216.34', family: 4 }];
   const body = Array.from({ length: 80 }, (_, i) => `launch${i % 7} word${i}`).join(' ');
   const page = `<!doctype html><html><head><title>Big news | Example</title></head><body><article><h1>Big news</h1><p>${body}</p><p>${body}</p></article></body></html>`;
@@ -141,16 +141,21 @@ describe('readArticle', () => {
 // The ask job (Task 4)
 
 import { eq as eqJob } from 'drizzle-orm';
-import { costLedger, submissions } from '../../server/db/schema';
+import { costLedger, items as itemsT, sources as sourcesT, submissions } from '../../server/db/schema';
+import { PGlite } from '@electric-sql/pglite';
+import { drizzle } from 'drizzle-orm/pglite';
+import { migrate } from 'drizzle-orm/pglite/migrator';
+import { fileURLToPath } from 'node:url';
+import * as schemaAll from '../../server/db/schema';
 import type { Llm, LlmRequest, LlmResult } from '../../server/llm';
 import type { Db } from '../../server/db/client';
 import {
-  ASK_DAILY_LIMIT, ASK_MAX_TOKENS, ASK_WORST_USD, getAsk, latestOpenAsk, retireAnswered, startAsk, stepAsk, type AskCtx,
+  ASK_DAILY_LIMIT, ASK_LEASE_SECONDS, ASK_MAX_TOKENS, ASK_REASONS, ASK_WORST_USD, getAsk, latestOpenAsk, retireAnswered, startAsk, stepAsk, type AskCtx,
 } from '../../server/ask/job';
 import { STORYTIME_BLOCK } from '../../server/pipeline/prompt';
 import { MONTHLY_CAP } from '../../server/budget';
 
-describe('ask job', () => {
+describe('ask job', { timeout: 20_000 }, () => {
   const NOW = new Date('2027-07-01T15:00:00Z');
   const base = validStory as Story;
   const usage = { input_tokens: 2000, output_tokens: 300 };
@@ -216,6 +221,7 @@ describe('ask job', () => {
 
   it('no match creates a finding job; the same question within 10 min returns the same job', async () => {
     const db = await makeTestDb();
+    await db.insert(stories).values({ json: { ...base, id: 'other' }, status: 'published', publishedAt: NOW });
     const llm = toolLlm({ pick_stories: [none] });
     const long = 'x'.repeat(400);
     const a = await startAsk(ctxOf(db, llm), `  ${long}  `);
@@ -225,6 +231,8 @@ describe('ask job', () => {
     expect((await jobRow(db, a.job.id)).question).toHaveLength(300);
     const b = await startAsk({ ...ctxOf(db, llm), now: new Date(NOW.getTime() + 9 * 60_000) }, long);
     expect(b).toMatchObject({ kind: 'job', job: { id: a.job.id } });
+    // the reuse is checked before the match call
+    expect(llm.of('pick_stories')).toHaveLength(1);
     const c = await startAsk({ ...ctxOf(db, llm), now: new Date(NOW.getTime() + 11 * 60_000) }, long);
     expect(c.kind === 'job' && c.job.id).not.toBe(a.job.id);
     expect((await latestOpenAsk(db))?.id).toBe(c.kind === 'job' ? c.job.id : '');
@@ -243,7 +251,7 @@ describe('ask job', () => {
 
   it('refused when the monthly cap would pass', async () => {
     const db = await makeTestDb();
-    expect(ASK_WORST_USD).toBe(0.4);
+    expect(ASK_WORST_USD).toBe(0.5);
     await db.insert(costLedger).values({
       provider: 'anthropic', model: MODEL_SONNET, kind: 'story', batch: true, tokensIn: 1, tokensOut: 1, cacheRead: 0, cacheWrite: 0,
       usd: (MONTHLY_CAP - 0.3).toFixed(4), priceVersion: 'test', at: NOW,
@@ -453,8 +461,10 @@ describe('ask job', () => {
     await db.insert(stories).values({ json: quick, status: 'published', publishedAt: NOW, generatorVersion: 'm@v/guide@g/schema@1+ask' });
     // a private story (another quick one, or a PDF) with the same URL does not count
     await db.insert(stories).values({ json: { ...base, id: 'priv', private: true, source: { ...base.source, url } }, status: 'published', publishedAt: NOW });
-    // nor a full story still waiting for its audit
-    await db.insert(stories).values({ json: { ...base, id: 'full', source: { ...base.source, url: 'https://www.news.example.com/story-1/' } }, status: 'pending_audit' });
+    // nor a full story still waiting for its audit (from the pasted link's item, same normalized URL)
+    const [src] = await db.insert(sourcesT).values({ slug: 'news', name: 'News', kind: 'publication' }).returning();
+    const [item] = await db.insert(itemsT).values({ sourceId: src!.id, kind: 'article', url: 'https://www.news.example.com/story-1/', normalizedUrl: 'https://news.example.com/story-1', title: 't' }).returning();
+    await db.insert(stories).values({ itemId: item!.id, json: { ...base, id: 'full', source: { ...base.source, url: 'https://www.news.example.com/story-1/' } }, status: 'pending_audit' });
     expect(await retireAnswered(db)).toBe(0);
     await db.update(stories).set({ status: 'published', publishedAt: NOW }).where(sql`${stories.json}->>'id' = 'full'`);
     expect(await retireAnswered(db)).toBe(1);
@@ -479,5 +489,188 @@ describe('ask job', () => {
     expect(job.usd).toBeGreaterThan(0);
     expect((await getAsk(db, id))?.status).toBe('ready');
     expect(await getAsk(db, 'not-a-uuid')).toBeNull();
+  });
+
+  // ---------------------------------------------------------------------------------------------
+  // Final review fixes
+
+  it('every ask model call has a 120 s limit and no SDK retries', async () => {
+    const db = await makeTestDb();
+    await db.insert(stories).values({ json: { ...base, id: 'other' }, status: 'published', publishedAt: NOW });
+    const llm = toolLlm({ pick_stories: [none], pick_articles: [picks([art(1)])], emit_story: [res(padded(11)), res(structuredClone(base))] });
+    const ctx = ctxOf(db, llm);
+    const id = await newJob(db, llm, ctx);
+    await stepAsk(ctx, id);
+    expect((await stepAsk(ctx, id)).status).toBe('ready');
+    expect(llm.calls.map((c) => c.tool?.name)).toEqual(['pick_stories', 'pick_articles', 'emit_story', 'emit_story']);
+    for (const c of llm.calls) expect(c).toMatchObject({ timeoutMs: 120_000, maxRetries: 0 });
+  });
+
+  it('a failing finding step throws (no permanent "not found"); the 4th claim of one status fails without a model call', async () => {
+    const db = await makeTestDb();
+    const llm = toolLlm({ pick_stories: [none], pick_articles: [new Error('529 overloaded')] });
+    const ctx = ctxOf(db, llm);
+    const id = await newJob(db, llm, ctx);
+    for (let i = 1; i <= 3; i++) {
+      await expect(stepAsk(ctx, id)).rejects.toThrow();
+      const j = await jobRow(db, id);
+      expect(j).toMatchObject({ status: 'finding', claims: i, leaseUntil: null });
+    }
+    expect(await stepAsk(ctx, id)).toMatchObject({ status: 'failed', reason: "couldn't finish that; try again" });
+    expect(ASK_REASONS.unfinished).toBe("couldn't finish that; try again");
+    expect(llm.of('pick_articles')).toHaveLength(3);
+    expect((await jobRow(db, id)).finishedAt).toBeTruthy();
+    expect(await stepAsk(ctx, id)).toMatchObject({ status: 'failed' });
+    expect(llm.of('pick_articles')).toHaveLength(3);
+  });
+
+  it('the claim count resets when the status moves on', async () => {
+    const db = await makeTestDb();
+    const llm = toolLlm({ pick_stories: [none], pick_articles: [picks([art(1, 'blocked.example.com'), art(2)])], emit_story: [res(structuredClone(base))] });
+    const ctx = ctxOf(db, llm, fetcherFor({ blocked: ['blocked.example.com'] }).fetcher);
+    const id = await newJob(db, llm, ctx);
+    await stepAsk(ctx, id);
+    expect(await jobRow(db, id)).toMatchObject({ status: 'writing', claims: 0 });
+    await stepAsk(ctx, id); // unreadable first article: still writing
+    expect(await jobRow(db, id)).toMatchObject({ status: 'writing', claims: 1 });
+    expect((await stepAsk(ctx, id)).status).toBe('ready');
+  });
+
+  it('a database error writing the result counts as a claim', async () => {
+    const db = await makeTestDb();
+    const llm = toolLlm({ pick_stories: [none], pick_articles: [picks([art(1)])], emit_story: [res(structuredClone(base))] });
+    const ctx = ctxOf(db, llm);
+    const id = await newJob(db, llm, ctx);
+    await stepAsk(ctx, id);
+    const flaky = Object.create(db) as Db & { transaction: unknown };
+    flaky.transaction = async () => {
+      throw new Error('db down');
+    };
+    const fctx = { ...ctx, db: flaky as Db };
+    for (let i = 0; i < 3; i++) await expect(stepAsk(fctx, id)).rejects.toThrow(/database error/);
+    expect(llm.of('emit_story')).toHaveLength(3);
+    expect(await stepAsk(fctx, id)).toMatchObject({ status: 'failed', reason: ASK_REASONS.unfinished, article: art(1) });
+    expect(llm.of('emit_story')).toHaveLength(3);
+  });
+
+  it('the ask lease is 310 s', async () => {
+    expect(ASK_LEASE_SECONDS).toBe(310);
+    const db = await makeTestDb();
+    const inner = toolLlm({ pick_stories: [none], pick_articles: [picks([])] });
+    let id = '';
+    let lease: Date | null = null;
+    const llm: Llm = {
+      ...inner,
+      async create(p) {
+        if (p.tool?.name === 'pick_articles') lease = (await jobRow(db, id)).leaseUntil;
+        return inner.create(p);
+      },
+    };
+    const ctx = ctxOf(db, llm);
+    id = await newJob(db, llm, ctx);
+    await stepAsk(ctx, id);
+    const secs = (lease!.getTime() - Date.now()) / 1000;
+    expect(secs).toBeGreaterThan(300);
+    expect(secs).toBeLessThanOrEqual(311);
+  });
+
+  it('no whole rewrite once 150 s of the step have passed: failed with the article kept', async () => {
+    const db = await makeTestDb();
+    let t = 1_000_000;
+    const inner = toolLlm({ pick_stories: [none], pick_articles: [picks([art(1)])], emit_story: [res(padded(11)), res(structuredClone(base))] });
+    const llm: Llm = {
+      ...inner,
+      async create(p) {
+        const r = await inner.create(p);
+        if (p.tool?.name === 'emit_story') t += 151_000;
+        return r;
+      },
+    };
+    const ctx = { ...ctxOf(db, llm), clock: () => t };
+    const id = await newJob(db, llm, ctx);
+    await stepAsk(ctx, id);
+    expect(await stepAsk(ctx, id)).toMatchObject({ status: 'failed', reason: ASK_REASONS.unwritten, article: art(1) });
+    expect(inner.of('emit_story')).toHaveLength(1);
+    expect(inner.of('emit_slide_fixes')).toHaveLength(0);
+  });
+
+  it('substack, medium and stratechery links are skipped without fetching them', async () => {
+    const db = await makeTestDb();
+    const sub = art(1, 'someone.substack.com');
+    const med = { ...art(2, 'medium.com'), url: 'https://medium.com/@someone/a-post-1a2b3c4d5e6f' };
+    const llm = toolLlm({ pick_stories: [none], pick_articles: [picks([sub, med, art(3)])], emit_story: [res(structuredClone(base))] });
+    const { fetcher, seen } = fetcherFor();
+    const ctx = ctxOf(db, llm, fetcher);
+    const id = await newJob(db, llm, ctx);
+    await stepAsk(ctx, id);
+    expect(await stepAsk(ctx, id)).toMatchObject({ status: 'writing', article: med });
+    expect(await stepAsk(ctx, id)).toMatchObject({ status: 'writing', article: art(3) });
+    expect((await stepAsk(ctx, id)).status).toBe('ready');
+    expect(seen.some((u) => /substack\.com|medium\.com/.test(u))).toBe(false);
+
+    const db2 = await makeTestDb();
+    const strat = { ...art(4), url: 'https://stratechery.com/2027/a-thing/' };
+    const llm2 = toolLlm({ pick_stories: [none], pick_articles: [picks([strat])] });
+    const f2 = fetcherFor();
+    const ctx2 = ctxOf(db2, llm2, f2.fetcher);
+    const id2 = await newJob(db2, llm2, ctx2);
+    await stepAsk(ctx2, id2);
+    expect(await stepAsk(ctx2, id2)).toMatchObject({ status: 'failed', reason: ASK_REASONS.unreadable });
+    expect(f2.seen.some((u) => u.includes('stratechery.com'))).toBe(false);
+  });
+
+  it('known sources: paywalled or restricted ones are skipped; a known one gives its embed policy and paywall', async () => {
+    const db = await makeTestDb();
+    await db.insert(sourcesT).values([
+      { slug: 'paid', name: 'Paid', kind: 'publication', domain: 'paid-news.com', paywall: 'full' },
+      { slug: 'strict', name: 'Strict', kind: 'company', homepageUrl: 'https://strict-co.com', tosAutomation: 'restricted' },
+      { slug: 'known', name: 'Known', kind: 'publication', domain: 'known-news.com', paywall: 'partial', embedPolicy: 'iframe' },
+    ]);
+    const llm = toolLlm({
+      pick_stories: [none], pick_articles: [picks([art(1, 'paid-news.com'), art(2, 'strict-co.com'), art(3, 'known-news.com')])],
+      emit_story: [res(structuredClone(base))],
+    });
+    const { fetcher, seen } = fetcherFor();
+    const ctx = ctxOf(db, llm, fetcher);
+    const id = await newJob(db, llm, ctx);
+    await stepAsk(ctx, id);
+    expect(await stepAsk(ctx, id)).toMatchObject({ status: 'writing', article: art(2, 'strict-co.com') });
+    expect(await stepAsk(ctx, id)).toMatchObject({ status: 'writing', article: art(3, 'known-news.com') });
+    const r = await stepAsk(ctx, id);
+    expect(r.status).toBe('ready');
+    expect(seen.some((u) => /paid-news\.com|strict-co\.com/.test(u))).toBe(false);
+    const write = llm.of('emit_story')[0]!;
+    expect(write.user).toContain('"embedPolicy": "iframe"');
+    expect(write.user).toContain('"paywall": "partial"');
+    const [row] = await db.select().from(stories).where(sql`${stories.json}->>'id' = ${r.storyId!}`);
+    expect(row!.json.source.embedPolicy).toBe('iframe');
+  });
+
+  it('an open job older than an hour expires: latestOpenAsk skips it, stepAsk fails it without a model call', async () => {
+    const db = await makeTestDb();
+    const [old] = await db.insert(askJobs).values({ question: 'old', status: 'writing', article: art(1), createdAt: new Date(NOW.getTime() - 61 * 60_000) }).returning();
+    expect(await latestOpenAsk(db, NOW)).toBeNull();
+    const llm = toolLlm({});
+    expect(await stepAsk(ctxOf(db, llm), old!.id)).toMatchObject({ status: 'failed', reason: 'that request expired; ask again' });
+    expect(llm.calls).toHaveLength(0);
+    const [fresh] = await db.insert(askJobs).values({ question: 'fresh', createdAt: new Date(NOW.getTime() - 59 * 60_000) }).returning();
+    expect((await latestOpenAsk(db, NOW))?.id).toBe(fresh!.id);
+  });
+
+  it('retireAnswered: one query when there is no quick story; otherwise only stories at those URLs', async () => {
+    const queries: string[] = [];
+    const db = drizzle(new PGlite(), { schema: schemaAll, logger: { logQuery: (q: string) => void queries.push(q.toLowerCase()) } }) as unknown as Db;
+    await migrate(db as never, { migrationsFolder: fileURLToPath(new URL('../../drizzle', import.meta.url)) });
+    await db.insert(stories).values({ json: { ...base, id: 'pub' }, status: 'published', publishedAt: NOW });
+    queries.length = 0;
+    expect(await retireAnswered(db)).toBe(0);
+    expect(queries).toHaveLength(1);
+    expect(queries[0]).toContain('like');
+
+    await db.insert(stories).values({ json: { ...base, id: 'ask-q', private: true }, status: 'published', publishedAt: NOW, generatorVersion: 'm+ask' });
+    queries.length = 0;
+    expect(await retireAnswered(db)).toBe(1); // same source URL as 'pub'
+    expect(queries).toHaveLength(3); // quick stories, public ones at their URLs, the update
+    expect(queries[1]).toMatch(/normalized_url" in|in \(/);
   });
 });

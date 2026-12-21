@@ -6,6 +6,7 @@ import type { Db } from '../db/client.js';
 import type { Llm } from '../llm.js';
 import { recordUsage } from '../ledger.js';
 import { MODEL_HAIKU } from '../../shared/pricing.js';
+import { ASK_CALL } from './find.js';
 
 export const PICK_TOOL = 'pick_stories';
 export const MAX_MATCHES = 3;
@@ -45,6 +46,7 @@ export async function matchStories(db: Db, llm: Llm, question: string): Promise<
     system: [{ text: SYSTEM }],
     user: matchUser(question, rows),
     maxTokens: 300,
+    ...ASK_CALL,
     tool: {
       name: PICK_TOOL,
       inputSchema: { type: 'object', properties: { ids: { type: 'array', items: { type: 'string' } } }, required: ['ids'] },

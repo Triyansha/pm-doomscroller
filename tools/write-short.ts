@@ -5,11 +5,12 @@
 // stories still without a short version.
 //
 //   npx tsx --env-file=.env.tmp tools/write-short.ts --dry-run [--latest 50]
-//   npx tsx --env-file=.env.tmp tools/write-short.ts --yes [--latest 50] [--max-usd 8] [--batch <id>]
+//   npx tsx --env-file=.env.tmp tools/write-short.ts --yes [--latest 50] [--since 2026-12-17] [--max-usd 8] [--batch <id>]
+//   (--since: only stories published on or after that date, e.g. to catch up after missed ticks)
 //
 // Prints counts, ids and costs only; never story text or secrets.
 import { pathToFileURL } from 'node:url';
-import { and, desc, eq, sql } from 'drizzle-orm';
+import { and, desc, eq, gte, sql } from 'drizzle-orm';
 import { getDb, type Db } from '../server/db/client.js';
 import { stories } from '../server/db/schema.js';
 import { anthropicLlm, type Llm, type LlmRequest } from '../server/llm.js';
@@ -21,22 +22,26 @@ export { checkShort, SHORT_TOOL, shortRequest } from '../server/short.js';
 
 type Row = { id: string; story: Story };
 
-async function latest(db: Db, n: number): Promise<Row[]> {
+async function latest(db: Db, n: number, since?: Date): Promise<Row[]> {
   const rows = await db
     .select({ id: stories.id, json: stories.json })
     .from(stories)
-    .where(and(eq(stories.status, 'published'), sql`coalesce((${stories.json}->>'private')::boolean, false) = false`))
+    .where(and(
+      eq(stories.status, 'published'),
+      sql`coalesce((${stories.json}->>'private')::boolean, false) = false`,
+      since ? gte(stories.publishedAt, since) : undefined,
+    ))
     .orderBy(desc(sql`${stories.json}->'source'->>'date'`), desc(stories.publishedAt))
     .limit(n);
   return rows.map((r) => ({ id: r.id, story: r.json }));
 }
 
 export type ShortDeps = { db: Db; llm?: Llm; log: (s: string) => void; sleep?: (ms: number) => Promise<void> };
-export type ShortOpts = { dryRun: boolean; latest: number; maxUsd: number; batchId?: string };
+export type ShortOpts = { dryRun: boolean; latest: number; maxUsd: number; batchId?: string; since?: Date };
 
 export async function writeShort(d: ShortDeps, o: ShortOpts) {
   const sum = { considered: 0, already: 0, sent: 0, written: 0, failed: 0, skipped: 0, worstUsd: 0, usd: 0, batchId: undefined as string | undefined };
-  const rows = await latest(d.db, o.latest);
+  const rows = await latest(d.db, o.latest, o.since);
   sum.considered = rows.length;
   const system = buildSystemPrompt('.').text;
   const reqs: { customId: string; params: LlmRequest }[] = [];
@@ -78,7 +83,7 @@ async function main(argv: string[]): Promise<number> {
   if (!dryRun && !key) throw new Error('ANTHROPIC_API_KEY is not set');
   const res = await writeShort(
     { db: getDb(), llm: key ? anthropicLlm(key) : undefined, log: (s) => console.log(`${new Date().toISOString()} ${s}`) },
-    { dryRun, latest: latestN, maxUsd, batchId: arg('--batch') },
+    { dryRun, latest: latestN, maxUsd, batchId: arg('--batch'), since: arg('--since') ? new Date(arg('--since')!) : undefined },
   );
   console.log(JSON.stringify(res));
   return 0;

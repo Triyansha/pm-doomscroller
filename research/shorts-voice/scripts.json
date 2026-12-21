@@ -1,0 +1,80 @@
+{
+  "ladder": {
+    "title": "How you invented the Agent Gateway",
+    "formula": "Evolution ladder: second person, each rung is But / So / Except, ends on the title so it loops",
+    "lines": [
+      ["If you ask an AI which TV to buy, you've hired a shopping agent.", "couch"],
+      ["But your agent can't buy anything. It's stuck on the sidewalk.", "wide"],
+      ["So it knocks on the biggest door in retail. Amazon.", "amazon"],
+      ["Except Amazon doesn't let strange robots in. In September, it blocks Meta's agent, Muse.", "slam"],
+      ["So your agent rolls next door. Walmart.", "gate"],
+      ["And Walmart does something weird. It opens the door.", "gate"],
+      ["ChatGPT gets in. Gemini gets in. Muse gets in.", "queue"],
+      ["In October, even small startups get in. This is the Agent Gateway.", "queue"],
+      ["But a door that lets anyone in can lose the whole store.", "wide"],
+      ["So Walmart adds three locks.", "locks"],
+      ["Walmart keeps the money.", "lock1"],
+      ["Walmart keeps the data on how you shop.", "lock2"],
+      ["And Walmart stays the seller.", "lock3"],
+      ["That third lock isn't there by accident.", "locks"],
+      ["If your TV arrives cracked, you call Walmart, not the robot.", "parcel"],
+      ["Whoever fixes the bad moment wins the next order.", "parcel"],
+      ["And the robots are worth it. Walmart says AI shoppers buy more often than any shoppers it has seen.", "checkout"],
+      ["They show up with the research already done.", "checkout"],
+      ["Congratulations. You've built the Agent Gateway.", "endgate"]
+    ]
+  },
+  "coldopen": {
+    "title": "A robot walks into Walmart",
+    "formula": "True-story cold open: present tense, one sentence per shot, a twist two-thirds in",
+    "lines": [
+      ["A robot walks into Walmart and buys a TV.", "checkout"],
+      ["Walmart never sees the shopper's face.", "checkout"],
+      ["And Walmart is thrilled.", "gate"],
+      ["December second. An investor conference.", "wide"],
+      ["Walmart's growth chief says something strange.", "wide"],
+      ["Shoppers sent by AI buy more often than any shoppers Walmart has seen.", "checkout"],
+      ["He won't say how much more.", "checkout"],
+      ["The reason is simple. The AI already did the browsing.", "couch"],
+      ["By the time they arrive, they've decided.", "couch"],
+      ["So Walmart opens a door just for robots.", "gate"],
+      ["ChatGPT. Gemini. Meta's Muse.", "queue"],
+      ["In October, the door opens wider. Small startups too.", "queue"],
+      ["Meanwhile, next door, Amazon locks up.", "amazon"],
+      ["In September, it shuts Muse out.", "slam"],
+      ["Here's the twist. Walmart's growth chief used to work in advertising. At Amazon.", "amazon"],
+      ["And he thinks Amazon's locked door is Walmart's opening.", "gate"],
+      ["But Walmart isn't giving the store away.", "locks"],
+      ["It keeps the money. It keeps the data. And it stays the seller.", "locks3"],
+      ["So when that TV arrives cracked, you don't call the robot.", "parcel"],
+      ["You call Walmart.", "parcel"],
+      ["The robot got the first order.", "couch"],
+      ["Walmart wants the second.", "endgate"]
+    ]
+  },
+  "duel": {
+    "title": "Two stores, one robot",
+    "formula": "Duel: two rivals, one new customer, opposite bets, ends on an open question",
+    "lines": [
+      ["Two giant stores are fighting over a new kind of customer.", "wide"],
+      ["It isn't human. It's an AI, shopping for you.", "couch"],
+      ["And it cares most about where you buy.", "couch"],
+      ["In one survey, 48 percent of AI shoppers said the AI shaped where they bought.", "wide"],
+      ["Only 40 percent said it shaped what they bought.", "wide"],
+      ["So the robot's real power is picking the store.", "wide"],
+      ["Store one. Amazon.", "amazon"],
+      ["Amazon makes big money from ads, and robots skip the ads.", "amazon"],
+      ["In September, Amazon blocks Meta's robot, Muse, and pushes its own Alexa.", "slam"],
+      ["Store two. Walmart.", "gate"],
+      ["Walmart opens the door. ChatGPT, Gemini, Muse, and in October, small startups too.", "queue"],
+      ["But every robot passes three locks.", "locks"],
+      ["Walmart keeps the sale, keeps the data, and stays the seller.", "locks3"],
+      ["And Walmart has a trick. Its stores reach 95 percent of American homes within three hours.", "parcel"],
+      ["So your robot can promise that TV today.", "parcel"],
+      ["Amazon is betting outside robots cost more than they bring.", "amazon"],
+      ["Walmart is betting robots bring customers it can keep.", "gate"],
+      ["One of them is wrong.", "wide"],
+      ["Watch the second order.", "endgate"]
+    ]
+  }
+}

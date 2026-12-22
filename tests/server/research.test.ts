@@ -79,6 +79,24 @@ describe('research papers in triage and the generator prompt', () => {
     expect((await status(post.id)).status).toBe('skipped');
   });
 
+  it('triage never skips a link the owner pasted, whatever it scores (every link becomes a story)', async () => {
+    const [blog] = await db.insert(sources).values({ slug: 'blog', name: 'Blog', kind: 'publication' }).returning();
+    const add = async (n: number) =>
+      (await db.insert(items).values({ sourceId: blog!.id, kind: 'article', url: `https://x.test/${n}`, normalizedUrl: `https://x.test/${n}`, title: `P${n}`, text: `body ${n}`, extractMode: 'page' }).returning())[0]!;
+    const pasted = await add(1);
+    const feedPost = await add(2);
+    await db.insert(submissions).values({ rawUrl: pasted.url, normalizedUrl: pasted.normalizedUrl, kind: 'article', status: 'ingested', itemId: pasted.id });
+    const [r] = await db.insert(runs).values({ runKey: 't', trigger: 'manual', status: 'triaging', startedAt: NOW }).returning();
+    const llm = fakeLlm({
+      [triageUser(pasted, 'Blog')]: ok(tri([0, 2, 0, 3, 2, 3])),
+      [triageUser(feedPost, 'Blog')]: ok(tri([0, 2, 0, 3, 2, 3])),
+    });
+    await triageItems(makeRunCtx({ db, llm, fetcher: fetch, runId: r!.id, now: NOW }), [pasted, feedPost]);
+    const status = async (id: string) => (await db.select().from(items).where(eq(items.id, id)))[0]!;
+    expect(await status(pasted.id)).toMatchObject({ status: 'triaged', triage: { length: 50 } });
+    expect((await status(feedPost.id)).status).toBe('skipped');
+  });
+
   it('the user message carries the explainer block only for a research paper', () => {
     const item = { title: 'T', publisher: 'Research papers', text: 'abstract', url: 'https://arxiv.org/abs/1' };
     const t = { length: 50 as const, competencies: ['technical' as const] };

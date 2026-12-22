@@ -22,7 +22,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { zodToJsonSchema } from 'zod-to-json-schema';
-import { items, sources } from '../db/schema.js';
+import { items, sources, submissions } from '../db/schema.js';
 import { fenceSource } from './fence.js';
 import { recordUsage } from '../ledger.js';
 import type { LlmRequest, LlmResult } from '../llm.js';
@@ -151,6 +151,8 @@ export async function applyTriage(
   ctx: RunCtx, item: Item, answer: LlmResult | { error: string }, slugs: Set<string>, batch: boolean,
   /** The item's source is the research-papers source: never skipped for lacking a PM decision (owner, 2026-12-15). */
   research = false,
+  /** The item came from a link the owner pasted: never skipped either (owner rule 2026-12-13, every link becomes a story). */
+  submitted = false,
 ): Promise<void> {
   const prior = (item.triage as { attempts?: number } | null)?.attempts ?? 0;
   const set = async (status: string, triage: unknown) => {
@@ -164,7 +166,7 @@ export async function applyTriage(
     const parsed = TriageSchema.safeParse(res.toolInput);
     if (!parsed.success) return await set('triage_failed', failure(ctx.runId, prior + 1, parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')));
     const t = { ...parsed.data, subjects: parsed.data.subjects.filter((s) => slugs.has(s)), mentions: parsed.data.mentions.filter((s) => slugs.has(s)) };
-    const length = research ? 50 : lengthFromTriage(t);
+    const length = research ? 50 : lengthFromTriage(t) ?? (submitted ? 50 : null);
     const total = totalScore(t);
     if (length === null) {
       const skipReason = t.scores.decision === 0 ? 'no real decision' : t.scores.alternative === 0 ? 'no credible alternative' : `score ${total} below 10`;
@@ -177,27 +179,30 @@ export async function applyTriage(
   }
 }
 
-async function triageOne(ctx: RunCtx, item: Item, publisher: string, system: string, slugs: Set<string>, research: boolean): Promise<void> {
+async function triageOne(ctx: RunCtx, item: Item, publisher: string, system: string, slugs: Set<string>, research: boolean, submitted: boolean): Promise<void> {
   let answer: LlmResult | { error: string };
   try {
     answer = await ctx.llm.create(triageRequest(item, publisher, system));
   } catch (e) {
     answer = { error: e instanceof Error ? e.message : String(e) };
   }
-  await applyTriage(ctx, item, answer, slugs, false, research);
+  await applyTriage(ctx, item, answer, slugs, false, research, submitted);
 }
 
 /**
  * The system prompt and the source names and company slugs triage needs (read once per call), and
- * the ids of research-papers sources (shared/research.ts).
+ * the ids of research-papers sources (shared/research.ts), and the ids of items the owner pasted as links.
  */
-export async function triageContext(ctx: RunCtx): Promise<{ system: string; names: Map<string, string>; slugs: Set<string>; research: Set<string> }> {
+export async function triageContext(ctx: RunCtx): Promise<{ system: string; names: Map<string, string>; slugs: Set<string>; research: Set<string>; submitted: Set<string> }> {
   const srcRows = await ctx.db.select({ id: sources.id, name: sources.name, companySlug: sources.companySlug, category: sources.category }).from(sources);
   const names = new Map(srcRows.map((s) => [s.id, s.name]));
   const research = new Set(srcRows.filter((s) => s.category === RESEARCH_CATEGORY).map((s) => s.id));
+  const submitted = new Set(
+    (await ctx.db.select({ id: submissions.itemId }).from(submissions).where(isNotNull(submissions.itemId))).map((r) => r.id!),
+  );
   const slugList = withKnownCompanies(srcRows.map((s) => s.companySlug).filter((s): s is string => !!s));
   try {
-    return { system: systemText(slugList), names, slugs: new Set(slugList), research };
+    return { system: systemText(slugList), names, slugs: new Set(slugList), research, submitted };
   } catch (e) {
     await ctx.log(`triage: ${e instanceof Error ? e.message : String(e)}`);
     throw e;
@@ -207,12 +212,12 @@ export async function triageContext(ctx: RunCtx): Promise<{ system: string; name
 /** Triages the given items (6 at a time). Returns how many were handled. Never throws for one item's failure. */
 export async function triageItems(ctx: RunCtx, list: Item[]): Promise<number> {
   if (!list.length) return 0;
-  const { system, names, slugs, research } = await triageContext(ctx);
+  const { system, names, slugs, research, submitted } = await triageContext(ctx);
   let next = 0;
   const worker = async () => {
     while (next < list.length) {
       const item = list[next++]!;
-      await triageOne(ctx, item, names.get(item.sourceId) ?? 'unknown', system, slugs, research.has(item.sourceId));
+      await triageOne(ctx, item, names.get(item.sourceId) ?? 'unknown', system, slugs, research.has(item.sourceId), submitted.has(item.id));
     }
   };
   await Promise.all(Array.from({ length: Math.min(TRIAGE_CONCURRENCY, list.length) }, worker));

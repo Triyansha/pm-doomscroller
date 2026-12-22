@@ -70,10 +70,10 @@ export async function triageBatchStep(ctx: RunCtx, window: ItemWindow, perRunCap
     const entries = new Map((await ctx.llm.batchResults(st.batchId)).map((e) => [e.customId, e]));
     const ids = st.ids ?? [];
     const still = await ctx.db.select().from(items).where(and(inArray(items.id, ids), pendingWhere(ctx.runId, window)));
-    const { slugs, research } = await triageContext(ctx);
+    const { slugs, research, submitted } = await triageContext(ctx);
     for (const item of still) {
       const e = entries.get(item.id);
-      await applyTriage(ctx, item, e?.result ?? { error: e?.error ?? 'no result in the triage batch' }, slugs, true, research.has(item.sourceId));
+      await applyTriage(ctx, item, e?.result ?? { error: e?.error ?? 'no result in the triage batch' }, slugs, true, research.has(item.sourceId), submitted.has(item.id));
     }
     await bumpCounts(ctx, { triaged: still.length });
     await clearState(ctx);

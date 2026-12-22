@@ -2,6 +2,23 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-21 20:46 PST — c4349d4
+- Merge main (run library data) into build/v1
+- release: hold back ask-by-voice so only the storytime trial ships (tree = 374c4fb)
+- cost sheet: show $0.00 for a spend line the server did not send
+- research: ask-by-voice design and plan; storytime sample after repair
+- ask: bound re-billing, pasted-link rules, cheaper retire (final review fixes)
+- ask: keep stepping the job after the sheet closes
+- ask: mic button and sheet (owner only)
+- ask: routes
+- ask: a quick version over 10 slides gets one rewrite, then fails
+- ask: job that finds an article and writes a quick storytime story
+- ask: find an article for a question
+- ask: match a question to published stories
+- ask: ask_jobs table and ledger kind
+- stories: storytime arc (7 beats of tension and release) for the next 10 stories and their short versions
+- docs: changelog for release d2ffe37
+
 ## 2026-12-21 09:39 PST — d2ffe37
 - research: keep the reels plan and prototype while reels are on hold
 - Revert "reels: every new story gets a 60-second narrated 3D reel, with a Read | Watch switch"

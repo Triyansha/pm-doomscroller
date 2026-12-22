@@ -219,12 +219,7 @@ export type PromptItem = {
   research?: boolean;
   /** Storytime trial (owner, 2026-12-21): add STORYTIME_BLOCK. */
   arc?: 'storytime';
-  /** Ask by voice (server/ask/job.ts): a quick 8–10 slide version now; the full story follows at the next run. */
-  quick?: true;
 };
-
-/** The length line of a quick version (PromptItem.quick). */
-export const QUICK_LENGTH_LINE = 'Write this story in 8–10 slides: a quick version; a full story follows later.';
 
 /** How many new stories get the storytime arc (owner, 2026-12-21: "try this for the next 10 stories"). */
 export const STORYTIME_TRIAL = 10;
@@ -299,7 +294,7 @@ export function buildUserMessage(
   const rows = guideRows(triage.competencies, root);
   const rel = related.slice(0, MAX_RELATED);
   return [
-    item.quick ? QUICK_LENGTH_LINE : `Write this story in ${plan.band} slides: ${plan.note}.`,
+    `Write this story in ${plan.band} slides: ${plan.note}.`,
     '',
     ...(item.research ? [RESEARCH_BLOCK, ''] : []),
     ...(item.arc === 'storytime' ? [STORYTIME_BLOCK, ''] : []),

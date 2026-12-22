@@ -57,7 +57,7 @@ export const CHARS_PER_TOKEN = 3.5;
 /** Room for up to 10 related candidates in the estimate (about 150 chars each). */
 export const RELATED_ALLOWANCE = 1_500;
 
-export const PAYWALL: Record<string, 'free' | 'partial' | 'paid'> = { none: 'free', partial: 'partial', full: 'paid' };
+const PAYWALL: Record<string, 'free' | 'partial' | 'paid'> = { none: 'free', partial: 'partial', full: 'paid' };
 
 // ---------- budget inputs ----------
 

@@ -13,7 +13,6 @@ import { monthToDate, recordUsage } from './ledger.js';
 import { MONTHLY_CAP } from './budget.js';
 import { buildSystemPrompt, STORYTIME_SHORT, STORYTIME_TAG } from './pipeline/prompt.js';
 import { autoFix } from './pipeline/repair.js';
-import { retireAnswered } from './ask/job.js';
 import { lintStory } from '../shared/lint.js';
 import { SlideSchema, type Slide, type Story } from '../shared/schema.js';
 import { MODEL_SONNET, priceUsage } from '../shared/pricing.js';
@@ -126,8 +125,6 @@ export async function shortTick(o: { db: Db; getLlm: () => Llm; now: Date; log?:
   try {
     await collectShort(o.db, o.getLlm, o.now, log);
     await submitShort(o.db, o.getLlm, o.now, log);
-    // a quick "ask by voice" story gives way to the full public story from the same article
-    await retireAnswered(o.db);
   } catch (e) {
     console.error('short: tick failed', e instanceof Error ? e.message : e);
   }

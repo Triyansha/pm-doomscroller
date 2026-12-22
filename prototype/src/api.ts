@@ -26,12 +26,12 @@ async function fail(r: Response): Promise<never> {
   const msg = await r.json().then((b: { error?: string }) => b.error ?? '', () => '');
   throw new ApiError(r.status, msg || `${r.status}`);
 }
-export async function j<T>(url: string, init?: RequestInit): Promise<T> {
+async function j<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, { ...init, credentials: 'same-origin' });
   if (!r.ok) await fail(r);
   return r.json() as Promise<T>;
 }
-export const postJson = <T>(url: string, body: unknown) =>
+const postJson = <T>(url: string, body: unknown) =>
   j<T>(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
 /** Who is signed in (GET /api/feed): the owner, or a beta tester by invite link. */

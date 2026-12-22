@@ -26,16 +26,16 @@
   "slides": [
     {
       "id": "hook",
-      "h": "Nvidia stopped selling chips Washington allows",
-      "p": "For years Nvidia's China rule was simple: sell everything the law permits. Then, CNBC reports, it told customers to stop on several chips that are still legal. Something bigger than the law was now in the room.",
       "kind": "text",
       "icon": "warning",
-      "hook": "Permission to sell is not safety to ship"
+      "hook": "Permission to sell is not safety to ship",
+      "h": "Nvidia stopped selling chips Washington allows",
+      "p": "For years Nvidia's China rule was simple: sell everything the law permits. Then, CNBC reports, it told customers to stop on several chips that are still legal. Something bigger than the law was now in the room."
     },
     {
       "id": "map",
-      "h": "What you'll see in this deep dive",
       "kind": "mindmap",
+      "h": "What you'll see in this deep dive",
       "center": "Legal to sell no longer meant safe to ship",
       "branches": [
         {
@@ -90,91 +90,93 @@
     },
     {
       "id": "lane",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "fence",
+      "hook": "Follow the rules, keep the revenue",
       "h": "A quiet lane that worked for years",
       "p": "CNBC says Washington began restricting Nvidia's most advanced chips in 2022. Nvidia's answer was to sell lower-performance products that met U.S. rules. That became its China strategy, which CNBC calls a long-held effort at maximising sales to China.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "fence",
-      "hook": "Follow the rules, keep the revenue"
+      }
     },
     {
       "id": "customer",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "users",
+      "hook": "Shortage turns modest chips into precious ones",
       "h": "Who actually uses these chips?",
       "p": "CNBC says the lower-performance chips are mainly used in China to run AI models. Some Chinese companies have also used them to train smaller models, amid a severe shortage of more advanced AI hardware caused by U.S. export controls.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "users",
-      "hook": "Shortage turns modest chips into precious ones"
+      }
     },
     {
       "id": "safe-harbour",
-      "h": "Why the lane felt like solid ground",
-      "p": "My read: when the rule is written down and your product passes it, shipping feels like paperwork, not politics. Every quarter of sales makes the plan look more proven. That is the comfortable baseline the next few slides break.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "anchor",
-      "hook": "A compliance stamp feels like a permanent shield"
+      "hook": "A compliance stamp feels like a permanent shield",
+      "h": "Why the lane felt like solid ground",
+      "p": "My read: when the rule is written down and your product passes it, shipping feels like paperwork, not politics. Every quarter of sales makes the plan look more proven. That is the comfortable baseline the next few slides break."
     },
     {
       "id": "halt",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "x-circle",
+      "hook": "The shield was gone, with no announcement",
       "h": "Then customers got a message: stop",
       "p": "Two people familiar with the matter told CNBC that Nvidia has told Chinese customers it is suspending shipments of several AI chips that comply with U.S. export controls. CNBC calls it a major reversal. The suspension had not been previously reported.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "x-circle",
-      "hook": "The shield was gone, with no announcement"
+      }
     },
     {
       "id": "four",
-      "h": "Four products, three names you can check",
-      "p": "The people told CNBC the suspension covers four products, including the L20, RTX Pro 5000 and RTX Pro 6000D. CNBC notes the U.S. has allowed Nvidia to sell these lower-performance chips in China. The sources spoke anonymously.",
+      "kind": "text",
       "basis": "reported",
+      "icon": "stack",
+      "hook": "Not one SKU: a whole shelf",
+      "h": "Four products, three names you can check",
+      "big": "4",
+      "bigLabel": "products covered, per CNBC's two sources",
+      "p": "The people told CNBC the suspension covers four products, including the L20, RTX Pro 5000 and RTX Pro 6000D. CNBC notes the U.S. has allowed Nvidia to sell these lower-performance chips in China. The sources spoke anonymously.",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "stack",
-      "hook": "Not one SKU: a whole shelf"
+      }
     },
     {
       "id": "no-why",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "question",
+      "hook": "The missing sentence is the story",
       "h": "Nobody explained why",
       "p": "CNBC says the people did not say why Nvidia paused shipments or how long the halt would last. Nvidia did not respond immediately to a request for comment. So far, the headline arrives with the reason left blank.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "question",
-      "hook": "The missing sentence is the story"
+      }
     },
     {
       "id": "aside",
-      "h": "You know this feeling",
-      "p": "My read: you have probably been in the meeting where something is paused, the reason is above your pay grade, and customers ask you for a date. The honest answer is \"I don't know yet.\" Planning around that sentence is a real PM skill.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "chat",
-      "hook": "Every PM has pulled a feature without a memo"
+      "hook": "Every PM has pulled a feature without a memo",
+      "h": "You know this feeling",
+      "p": "My read: you have probably been in the meeting where something is paused, the reason is above your pay grade, and customers ask you for a date. The honest answer is \"I don't know yet.\" Planning around that sentence is a real PM skill."
     },
     {
       "id": "call-customer",
-      "h": "You're the PM at a Chinese cloud customer",
       "kind": "callit",
+      "h": "You're the PM at a Chinese cloud customer",
       "prompt": "Your product serves customers using one of the paused chips for inference. The supplier gives no reason and no end date. You have a launch next month. What do you do first?",
       "options": [
         {
@@ -196,59 +198,53 @@
     },
     {
       "id": "cancelled",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "trend-down",
+      "hook": "A product died before its first shipment",
       "h": "And a brand-new chip never shipped",
       "p": "CNBC says Nvidia told customers it cancelled planned December small-scale shipments of its newly developed RTX Pro 5500. The company had expected commercial deliveries to begin in the first quarter of 2027.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "trend-down",
-      "hook": "A product died before its first shipment"
+      }
     },
     {
       "id": "rack",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "gauge",
+      "hook": "Limits can bite on the total, not the part",
+      "big": "256",
+      "bigLabel": "RTX Pro 5500 cards linked in the planned rack system",
       "h": "The cards were fine. The rack was not.",
       "p": "CNBC reports Nvidia had planned rack-level systems linking 256 RTX Pro 5500 cards. One person said the system's aggregate computing power would have exceeded limits set by U.S. export restrictions, and customers were told the product was cancelled.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "big": "256",
-      "bigLabel": "RTX Pro 5500 cards linked in the planned rack system",
-      "icon": "gauge",
-      "hook": "Limits can bite on the total, not the part"
+      }
     },
     {
       "id": "orders",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "cart",
+      "hook": "Cancelled demand had a very large sticker",
+      "big": "$35B",
+      "bigLabel": "collective sticker price of RTX Pro 5500 orders, per Reuters in October",
       "h": "Those cards were already ordered",
       "p": "CNBC cites Reuters reporting from October: ByteDance, Alibaba and Tencent had ordered more than 3 million RTX Pro 5500 cards with a collective sticker price above $35 billion. The three companies did not immediately respond to requests for comment.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "big": "$35B",
-      "bigLabel": "collective sticker price of RTX Pro 5500 orders, per Reuters in October",
-      "icon": "cart",
-      "hook": "Cancelled demand had a very large sticker"
+      }
     },
     {
       "id": "growth",
-      "h": "Revenue from China nearly quadrupled, then this",
-      "p": "According to Nvidia's financial results cited by CNBC, revenue from customers headquartered in China and Hong Kong rose to $11.05 billion in the quarter ended October 25, 2026, from $2.97 billion a year earlier. Then the halt.",
-      "basis": "reported",
-      "cite": {
-        "label": "CNBC",
-        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
       "kind": "text",
+      "basis": "reported",
       "icon": "trend-up",
-      "hook": "The brake hit while the car was flooring it",
+      "hook": "The brake went on while the car was flooring it",
       "compare": {
         "a": {
           "value": "$2.97B",
@@ -258,12 +254,18 @@
           "value": "$11.05B",
           "label": "quarter ended October 25, 2026"
         }
+      },
+      "h": "Revenue from China nearly quadrupled, then this",
+      "p": "According to Nvidia's financial results cited by CNBC, revenue from customers headquartered in China and Hong Kong rose to $11.05 billion in the quarter ended October 25, 2026, from $2.97 billion a year earlier. Then the halt.",
+      "cite": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
       }
     },
     {
       "id": "call-growth",
-      "h": "A board member says this is irrational",
       "kind": "callit",
+      "h": "A board member says this is irrational",
       "prompt": "China and Hong Kong revenue grew from $2.97B to $11.05B in a year, and Nvidia pauses shipments. A board member calls it irrational. Which framing best answers her?",
       "options": [
         {
@@ -285,62 +287,62 @@
     },
     {
       "id": "scrutiny",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "eye",
+      "hook": "Scrutiny arrives from both parties at once",
       "h": "Washington was already staring at Nvidia",
       "p": "CNBC says Nvidia and CEO Jensen Huang face bipartisan U.S. scrutiny over the company's business practices and the alleged diversion of powerful AI chips to China. The halt comes amid that scrutiny, though the people did not link the two.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "eye",
-      "hook": "Scrutiny arrives from both parties at once"
+      }
     },
     {
       "id": "megaspeed",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "search",
+      "hook": "A personal story became a compliance story",
       "h": "A scandal reached the CEO's private life",
       "p": "CNBC reports fallout from disclosures about Jensen Huang's affair with Alice Huang, a former executive at Megaspeed. U.S. authorities have investigated Megaspeed over potential export control violations. Some U.S. officials accuse her of links to Chinese intelligence; China denies it. Megaspeed says it takes compliance \"extremely seriously\".",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "search",
-      "hook": "A personal story became a compliance story"
+      }
     },
     {
       "id": "resign",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "crown",
+      "hook": "Leadership itself was not stable",
+      "big": "11 days",
+      "bigLabel": "between Huang's resignation and reinstatement",
       "h": "The CEO resigned, then came back",
       "p": "CNBC says the scandal led to Jensen Huang's resignation last month before Nvidia's board reinstated him 11 days later. The China pause therefore lands at a company whose top job changed hands on paper and then changed back.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "big": "11 days",
-      "bigLabel": "between Huang's resignation and reinstatement",
-      "icon": "crown",
-      "hook": "Leadership itself was not stable"
+      }
     },
     {
       "id": "washington",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "buildings",
+      "hook": "Regulators started pointing at each other",
       "h": "Even Washington is blaming itself",
       "p": "CNBC says Commerce Secretary Howard Lutnick was due to testify before the Senate Banking Committee on December 17. Democrats say he could have stopped advanced chips reaching China. Treasury Secretary Scott Bessent blamed Commerce for no controls on Megaspeed. Lutnick largely blamed the Biden administration.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "buildings",
-      "hook": "Regulators started pointing at each other"
+      }
     },
     {
       "id": "timeline",
-      "h": "How the pressure stacked up",
       "kind": "timeline",
+      "h": "How the pressure stacked up",
       "events": [
         {
           "date": "2022",
@@ -412,26 +414,26 @@
     },
     {
       "id": "two-jobs",
-      "h": "Lawyers and senators grade different tests",
-      "p": "My read: legal compliance answers one question: did you break a rule? A hearing asks another: did you make this problem worse? Even a perfect answer to the first does little when the second is being asked loudly, in public, by both parties.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "scales",
-      "hook": "Lawyers ask can we; politicians ask should we"
+      "hook": "Lawyers ask can we; politicians ask should we",
+      "h": "Lawyers and senators grade different tests",
+      "p": "My read: legal compliance answers one question: did you break a rule? A hearing asks another: did you make this problem worse? Even a perfect answer to the first does little when the second is being asked loudly, in public, by both parties."
     },
     {
       "id": "tylenol",
-      "h": "A classic voluntary pull: Tylenol",
-      "p": "My read: this echoes Johnson & Johnson's decision in the 1982 Tylenol poisoning crisis to pull its capsules from shelves. It was not simply forced by a rule; trust was the bigger asset. Outside example only: nothing in CNBC says Nvidia's motive was similar.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "shield",
-      "hook": "Sometimes you pull a product to save the brand"
+      "hook": "Sometimes you pull a product to save the brand",
+      "h": "A classic voluntary pull: Tylenol",
+      "p": "My read: this echoes Johnson & Johnson's decision in the 1982 Tylenol poisoning crisis to pull its capsules from shelves. It was not simply forced by a rule; trust was the bigger asset. Outside example only: nothing in CNBC says Nvidia's motive was similar."
     },
     {
       "id": "call-legal",
-      "h": "Legal product, angry Congress",
       "kind": "callit",
+      "h": "Legal product, angry Congress",
       "prompt": "You run a payments product that regulators permit. Investigators are probing a partner of your CEO's circle and you cannot verify end users for one segment. Pausing that segment is reversible within a quarter. What do you do?",
       "options": [
         {
@@ -453,27 +455,23 @@
     },
     {
       "id": "unknowns",
+      "kind": "text",
+      "basis": "reported",
+      "icon": "lock",
+      "hook": "Two anonymous voices carry the whole claim",
       "h": "What we still can't confirm",
       "p": "The date and exact scope rest on two people who spoke anonymously. CNBC says they gave no reason or duration, and Nvidia did not respond immediately. Any story about why Nvidia paused is therefore interpretation, which the next slides label as such.",
-      "basis": "reported",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "lock",
-      "hook": "Two anonymous voices carry the whole claim"
+      }
     },
     {
       "id": "flow",
+      "kind": "flow",
+      "basis": "interpretation",
       "h": "Three theories for the pause",
       "p": "My read: none of these is confirmed. They are the causal chains a PM would test, from the context CNBC reports around the halt.",
-      "basis": "interpretation",
-      "cite": {
-        "label": "CNBC",
-        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "flow",
       "nodes": [
         {
           "id": "scrut",
@@ -536,17 +534,17 @@
           "dashed": true
         }
       ],
-      "caption": "Only the pause and the rack limit are reported; the reasons linking them are my reading."
-    },
-    {
-      "id": "paths",
-      "h": "Pause now, or keep shipping legal chips?",
-      "basis": "interpretation",
+      "caption": "Only the pause and the rack limit are reported; the reasons linking them are my reading.",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
+      }
+    },
+    {
+      "id": "paths",
       "kind": "paths",
+      "basis": "interpretation",
+      "h": "Pause now, or keep shipping legal chips?",
       "question": "How should Nvidia handle chips it is allowed to sell during scrutiny?",
       "a": {
         "title": "Pause the compliant lines",
@@ -586,48 +584,52 @@
           "Scrutiny is fading"
         ]
       },
-      "chose": "a"
+      "chose": "a",
+      "cite": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
+      }
     },
     {
       "id": "principles",
-      "h": "Filter the options with two principles",
-      "p": "My read: principle one, protect the right to sell anything at all. Principle two, never ship what you cannot trace. Options: keep shipping (struck, fails two), rack systems (struck, fails the limit), lobby only (struck, slow), pause and audit (survives). The runner-up is audited shipping.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "funnel",
-      "hook": "Rules that kill options beat slogans that decorate"
+      "hook": "Principles are filters, not slogans",
+      "h": "Filter the options with two principles",
+      "p": "My read: principle one, protect the right to sell anything at all. Principle two, never ship what you cannot trace. Options: keep shipping (struck, fails two), rack systems (struck, fails the limit), lobby only (struck, slow), pause and audit (survives). The runner-up is audited shipping."
     },
     {
       "id": "threat",
-      "h": "Nvidia's biggest threat, in three lines",
-      "p": "My read: the threat is losing political permission to sell advanced chips anywhere, not losing one China order. The response is a pause that buys credibility. The signal that proves me wrong: shipments resume quietly while scrutiny is still rising.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "target",
-      "hook": "Name the threat, the move, the tell"
+      "hook": "Name the threat, the move, the tell",
+      "h": "Nvidia's biggest threat, in three lines",
+      "p": "My read: the threat is losing political permission to sell advanced chips anywhere, not losing one China order. The response is a pause that buys credibility. The signal that proves me wrong: shipments resume quietly while scrutiny is still rising."
     },
     {
       "id": "drill",
-      "h": "Run the daily move drill",
-      "p": "My read. Before: sell all legal chips to China. Why now: scrutiny, a scandal, a rack that tripped limits. Winners: perhaps whoever supplies Chinese buyers next. Losers: Nvidia revenue, Chinese users. Testing: whether caution beats growth. Success in a year: a clean record and a resumed lane.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "compass",
-      "hook": "Five questions turn news into a view"
+      "hook": "Five questions turn news into a view",
+      "h": "Run the daily move drill",
+      "p": "My read. Before: sell all legal chips to China. Why now: scrutiny, a scandal, a rack that tripped limits. Winners: perhaps whoever supplies Chinese buyers next. Losers: Nvidia revenue, Chinese users. Testing: whether caution beats growth. Success in a year: a clean record and a resumed lane."
     },
     {
       "id": "losers",
-      "h": "Who pays for the pause?",
-      "p": "My read: CNBC says Chinese firms already face a severe shortage of more advanced hardware. Suspending the cards they can legally buy tightens it. Customers that planned around Nvidia feel it first, even though they broke no rule.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "users",
-      "hook": "The squeeze lands on people who did nothing"
+      "hook": "The squeeze lands on people who did nothing",
+      "h": "Who pays for the pause?",
+      "p": "My read: CNBC says Chinese firms already face a severe shortage of more advanced hardware. Suspending the cards they can legally buy tightens it. Customers that planned around Nvidia feel it first, even though they broke no rule."
     },
     {
       "id": "call-second",
-      "h": "Next quarter's second-order problem",
       "kind": "callit",
+      "h": "Next quarter's second-order problem",
       "prompt": "You are Nvidia's finance PM. China/HK revenue was $11.05B last quarter and shipments are paused with no end date. Besides lost sales, which second-order effect deserves your first forecast revision?",
       "options": [
         {
@@ -649,17 +651,17 @@
     },
     {
       "id": "reversal",
-      "h": "Write the reversal trigger now",
-      "p": "Try this: set the resume rule before anyone asks. For example, resume a product line when end-user tracing is verified, the hearing cycle ends, and no new diversion claim appears for a fixed window. Name the owner who can say yes.",
-      "basis": "test",
       "kind": "text",
+      "basis": "test",
       "icon": "clock",
-      "hook": "A pause without a trigger becomes a policy"
+      "hook": "A pause without a trigger becomes a policy",
+      "h": "Write the reversal trigger now",
+      "p": "Try this: set the resume rule before anyone asks. For example, resume a product line when end-user tracing is verified, the hearing cycle ends, and no new diversion claim appears for a fixed window. Name the owner who can say yes."
     },
     {
       "id": "evidence",
-      "h": "What the record supports",
       "kind": "evidence",
+      "h": "What the record supports",
       "items": [
         {
           "basis": "reported",
@@ -693,10 +695,10 @@
     },
     {
       "id": "metric",
+      "kind": "metric",
+      "basis": "interpretation",
       "h": "Revenue by region hides a dependency",
       "p": "My read: the number investors watch is not the number that explains this decision.",
-      "basis": "interpretation",
-      "kind": "metric",
       "metric": "China and Hong Kong revenue",
       "why": "Nvidia's results show it nearly quadrupled year on year, so it looks like the proof the strategy worked.",
       "challenge": "It fails the so-what test as a safety signal: rising revenue can mean rising exposure to a permission someone can revoke.",
@@ -704,26 +706,26 @@
     },
     {
       "id": "test",
-      "h": "A test that would shed light",
-      "p": "Try this: in the next earnings, compare China/HK revenue by product line, split paused versus unpaused. Guardrail: whether total revenue and non-China growth hold. If paused lines were most of the growth, the pause is a big strategic call.",
-      "basis": "test",
       "kind": "text",
+      "basis": "test",
       "icon": "flask",
-      "hook": "Check who the buyers really are"
+      "hook": "Check who the buyers really are",
+      "h": "A test that would shed light",
+      "p": "Try this: in the next earnings, compare China/HK revenue by product line, split paused versus unpaused. Guardrail: whether total revenue and non-China growth hold. If paused lines were most of the growth, the pause is a big strategic call."
     },
     {
       "id": "open",
-      "h": "What if it never resumes?",
-      "p": "My read: a short pause is a delay; a long one is a different company. Orders for 3 million cards can be redirected, and a new generation of domestic options can form while the lane is shut. The story is unfinished.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "question",
-      "hook": "The expensive part is not knowing the end"
+      "hook": "The expensive part is not knowing the end",
+      "h": "What if it never resumes?",
+      "p": "My read: a short pause is a delay; a long one is a different company. Orders for 3 million cards can be redirected, and a new generation of domestic options can form while the lane is shut. The story is unfinished."
     },
     {
       "id": "final1",
-      "h": "Final round: you're the PM, metric call",
       "kind": "callit",
+      "h": "Final round: you're the PM, metric call",
       "prompt": "Two weeks after the pause, your dashboard shows China/HK shipment units down sharply but net revenue only slightly down. What should you check first?",
       "options": [
         {
@@ -745,8 +747,8 @@
     },
     {
       "id": "final2",
-      "h": "Final round: the trade-off call",
       "kind": "callit",
+      "h": "Final round: the trade-off call",
       "prompt": "A senior exec wants to resume shipments of the paused lines this quarter because competitors may fill the gap. Verification of end users will take two more quarters. Which call is best?",
       "options": [
         {
@@ -768,8 +770,8 @@
     },
     {
       "id": "final3",
-      "h": "Final round: what do you do next?",
       "kind": "callit",
+      "h": "Final round: what do you do next?",
       "prompt": "You are Nvidia's strategy lead. Rack-level systems of 256 cards would have exceeded limits. For the next China product, what do you design for?",
       "options": [
         {
@@ -791,8 +793,8 @@
     },
     {
       "id": "opinion",
-      "h": "Treat legal permission as a revocable licence",
       "kind": "opinion",
+      "h": "Treat legal permission as a revocable licence",
       "stance": "Price the loss of permission into the plan before the headline does: show revenue from rule-dependent products separately, publish the trigger that restarts shipments, and design to system limits, not per-chip limits.",
       "mindChange": "Nvidia or its customers confirming the pause was a quick technical or logistical step, followed by shipments resuming as scrutiny continues.",
       "debate": [
@@ -1540,24 +1542,35 @@
   ],
   "short": [
     {
-      "id": "s-open",
-      "h": "Nvidia stopped selling chips Washington allows",
-      "p": "For years Nvidia's China rule was simple: sell whatever the law permits. Then, CNBC reports, it told Chinese customers to stop on several chips that are still legal. Something louder than the law was in the room.",
+      "id": "s-hook",
       "kind": "text",
+      "basis": "reported",
       "icon": "warning",
-      "hook": "Legal and safe turned out to be different tests"
+      "hook": "Permission to sell is not safety to ship",
+      "h": "Nvidia stopped selling chips Washington allows",
+      "p": "For years Nvidia's China rule was simple: sell whatever the law permits. Then, CNBC reports, it told customers to stop on several chips that are still legal. Why would a company stop selling something it's allowed to sell?",
+      "cite": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
+      }
     },
     {
       "id": "s-map",
-      "h": "What you'll see in this story",
       "kind": "mindmap",
+      "h": "What you'll see in this deep dive",
       "center": "Legal to sell no longer meant safe to ship",
       "branches": [
         {
-          "label": "The old rule",
-          "gist": "What was Nvidia's China plan, and what message ended it?",
+          "label": "The sudden stop",
+          "gist": "What exactly were customers told, and who is telling us?",
           "type": "decision",
           "target": "s-halt"
+        },
+        {
+          "label": "Your move",
+          "gist": "What would you do as a customer with no reason and no date?",
+          "type": "customer",
+          "target": "s-call"
         },
         {
           "label": "Rack math",
@@ -1572,63 +1585,58 @@
           "label": "The stakes",
           "gist": "How much money was riding on China when the brakes came on?",
           "type": "evidence",
-          "target": "s-orders"
+          "target": "s-stakes"
         },
         {
           "label": "The heat",
-          "gist": "What was happening around the company and Washington that month?",
+          "gist": "What was swirling around Nvidia and Washington at that moment?",
           "type": "evidence",
           "target": "s-heat",
           "links": [
-            4
+            5
           ]
-        },
-        {
-          "label": "Why pause?",
-          "gist": "Who is telling us this, and what did they leave out?",
-          "type": "tradeoff",
-          "target": "s-aside"
         },
         {
           "label": "Pause or push",
           "gist": "Which call survives the next hearing, and what would reverse it?",
-          "type": "decision",
+          "type": "tradeoff",
           "target": "s-paths"
         }
       ]
     },
     {
       "id": "s-halt",
-      "h": "Then customers got a message: stop",
-      "p": "CNBC says Washington began restricting Nvidia's top chips in 2022, so Nvidia sold compliant, lower-performance ones. Now two people familiar told CNBC it is suspending four products for Chinese customers, including the L20, RTX Pro 5000 and RTX Pro 6000D. They gave no reason or end date.",
+      "kind": "text",
       "basis": "reported",
+      "icon": "x-circle",
+      "hook": "The shield vanished without an announcement",
+      "big": "4",
+      "bigLabel": "products covered, per CNBC's two sources",
+      "h": "Then customers got a message: stop",
+      "p": "Two people familiar with the matter told CNBC that Nvidia told Chinese customers it is suspending shipments of several chips that comply with U.S. export controls, including the L20, RTX Pro 5000 and RTX Pro 6000D. They gave no reason and no end date.",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "icon": "x-circle",
-      "hook": "The shield vanished with no announcement"
+      }
     },
     {
       "id": "s-call",
-      "h": "You're the PM at a Chinese cloud customer",
-      "basis": "interpretation",
       "kind": "callit",
-      "prompt": "Your product runs inference on one of the paused chips. The supplier gives no reason and no end date, and you launch next month. What do you do first?",
+      "h": "You're the PM at a Chinese cloud customer",
+      "prompt": "Your product serves customers using one of the paused chips for inference. The supplier gives no reason and no end date. You have a launch next month. What do you do first?",
       "options": [
         {
-          "text": "Wait for the supplier to explain first",
+          "text": "Wait for the supplier to clarify",
           "correct": false,
-          "why": "Tempting because facts may change. But a launch next month cannot hang on an answer that may never come, and the supplier has already shown it will not explain itself."
+          "why": "Tempting because the facts may change. But a launch next month cannot hang on an answer that may never come, and the supplier has already shown it will not explain itself."
         },
         {
-          "text": "Rank workloads by pause tolerance, plan two scenarios",
+          "text": "Map workloads by pause tolerance and plan two scenarios",
           "correct": true,
-          "why": "You cannot know the date, so you size which workloads break first, which can move, and what each scenario costs. It keeps options open without betting on a guess about the reason."
+          "why": "Right: you cannot know the date, so you size which workloads break first, which can move, and what each scenario costs. It keeps options open without betting on a guess about the reason."
         },
         {
-          "text": "Commit to a full migration away right now",
+          "text": "Commit to a full migration away now",
           "correct": false,
           "why": "Bold, but irreversible and expensive on one anonymous report. If the halt is short, you pay migration cost and lose quality for a problem that disappears."
         }
@@ -1636,67 +1644,64 @@
     },
     {
       "id": "s-rack",
-      "h": "The cards were fine. The rack was not.",
-      "p": "CNBC says Nvidia also told customers it cancelled planned December small-scale shipments of the new RTX Pro 5500, with deliveries expected in the first quarter of 2027. Racks were to link 256 cards. One person said their combined computing power would have exceeded U.S. export limits.",
-      "basis": "reported",
-      "cite": {
-        "label": "CNBC",
-        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
       "kind": "text",
+      "basis": "reported",
+      "icon": "gauge",
+      "hook": "Limits can bite on the total, not the part",
       "big": "256",
       "bigLabel": "RTX Pro 5500 cards linked in the planned rack system",
-      "icon": "gauge",
-      "hook": "Limits can bite on the total, not the part"
-    },
-    {
-      "id": "s-orders",
-      "h": "Millions of those cards were already on order",
-      "p": "CNBC cites Reuters from October: ByteDance, Alibaba and Tencent ordered more than 3 million RTX Pro 5500 cards, sticker price above $35 billion. Nvidia's results, cited by CNBC, show China and Hong Kong revenue at $11.05 billion last quarter, from $2.97 billion a year earlier.",
-      "basis": "reported",
+      "h": "The cards were fine. The rack was not.",
+      "p": "CNBC reports Nvidia had planned rack-level systems linking 256 of its newly developed RTX Pro 5500 cards. One person said the system's aggregate computing power would have exceeded U.S. export limits. Customers were told the planned December shipments were cancelled.",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
+      }
+    },
+    {
+      "id": "s-stakes",
       "kind": "text",
+      "basis": "reported",
+      "icon": "cart",
+      "hook": "Cancelled demand had a very large sticker",
       "big": "$35B",
       "bigLabel": "collective sticker price of RTX Pro 5500 orders, per Reuters in October",
-      "icon": "cart",
-      "hook": "Faster growth meant bigger exposure, not more safety"
+      "h": "Then the order book came out",
+      "p": "CNBC cites Reuters reporting from October: ByteDance, Alibaba and Tencent had ordered more than 3 million RTX Pro 5500 cards, a collective sticker price above $35 billion. And Nvidia's results show China and Hong Kong revenue at $11.05 billion for the quarter ended October 25, 2026, from $2.97 billion a year earlier.",
+      "cite": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
+      }
     },
     {
       "id": "s-aside",
-      "h": "You know this meeting",
-      "p": "My read: you have probably sat in the meeting where something is paused, the reason is above your pay grade, and customers ask you for a date. The honest answer is \"I don't know yet.\" CNBC's sources said the same: no reason, no duration. Planning around that sentence is a real PM skill.",
-      "basis": "interpretation",
       "kind": "text",
+      "basis": "interpretation",
       "icon": "chat",
-      "hook": "Every PM has pulled a feature without a memo"
+      "hook": "Planning around \"I don't know yet\" is a skill",
+      "h": "Ever been told to pause, no reason given?",
+      "p": "My read: you have probably been in the meeting where something is paused, the reason is above your pay grade, and customers ask you for a date. The honest answer is \"I don't know yet.\" Nvidia's customers are living that sentence right now."
     },
     {
       "id": "s-heat",
-      "h": "Washington was already staring at Nvidia",
-      "p": "CNBC says Nvidia and Jensen Huang face bipartisan scrutiny over alleged diversion of powerful AI chips to China. A scandal involving a former Megaspeed executive led Huang to resign last month; the board reinstated him 11 days later. The sources did not link the pause to any of it.",
+      "kind": "text",
       "basis": "reported",
+      "icon": "eye",
+      "hook": "The rulebook was not the only audience",
+      "big": "11 days",
+      "bigLabel": "between Huang's resignation and reinstatement",
+      "h": "And Washington was already staring at Nvidia",
+      "p": "CNBC says Nvidia and CEO Jensen Huang face bipartisan U.S. scrutiny over business practices and the alleged diversion of powerful AI chips to China. It also says a scandal led to Huang's resignation last month, before the board reinstated him. The sources did not link the halt to the scrutiny.",
       "cite": {
         "label": "CNBC",
         "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
-      "kind": "text",
-      "big": "11 days",
-      "bigLabel": "between Huang's resignation and reinstatement",
-      "icon": "eye",
-      "hook": "Nobody confirms the link, everyone can see it"
+      }
     },
     {
       "id": "s-paths",
-      "h": "Pause now, or keep shipping legal chips?",
-      "basis": "interpretation",
-      "cite": {
-        "label": "CNBC",
-        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-      },
       "kind": "paths",
+      "basis": "interpretation",
+      "h": "Pause now, or keep shipping legal chips?",
+      "p": "My read: nobody has said why Nvidia paused, so treat both options as live. Here is the choice a PM would weigh.",
       "question": "How should Nvidia handle chips it is allowed to sell during scrutiny?",
       "a": {
         "title": "Pause the compliant lines",
@@ -1736,16 +1741,21 @@
           "Scrutiny is fading"
         ]
       },
-      "chose": "a"
+      "chose": "a",
+      "cite": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
+      }
     },
     {
       "id": "s-opinion",
-      "h": "Treat legal permission as a revocable licence",
       "kind": "opinion",
+      "h": "Treat legal permission as a revocable licence",
+      "p": "My read: a record number from China is also a record exposure. Growth that rests on a permission someone can revoke should be reported as exactly that.",
       "stance": "Price the loss of permission into the plan before the headline does: show revenue from rule-dependent products separately, publish the trigger that restarts shipments, and design to system limits, not per-chip limits.",
-      "mindChange": "Nvidia or its customers confirming the pause was a quick technical or logistical step, followed by shipments resuming while scrutiny continues.",
+      "mindChange": "Nvidia or its customers confirming the pause was a quick technical or logistical step, followed by shipments resuming as scrutiny continues.",
       "debate": [
-        "Which line would you resume first if only verified buyers could return?",
+        "Which would you ship first if only verified buyers could resume?",
         "Was pausing a legal product cautious or an admission? Defend one.",
         "What threshold would make you restart a paused line?",
         "How would you tell investors the revenue now depends on permission?"

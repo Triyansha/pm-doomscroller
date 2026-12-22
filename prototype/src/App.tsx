@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TestersSheet } from './components/TestersSheet';
-import { AskSheet } from './components/AskSheet';
-import { useAskJob } from './useAskJob';
 import { StoryView, type StoryNav } from './components/StoryView';
 import { FeedbackButton, FeedbackSheet } from './components/Feedback';
 import { Welcome, markWelcomed, markMenuSeen } from './components/Welcome';
@@ -88,8 +86,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
     const got = (await fetchNewStories(since.current)).filter((x) => !seenUser.current.has(x.id));
     if (!got.length) return;
     got.forEach((x) => seenUser.current.add(x.id));
-    // an ask story (id ask-…) is announced by the ask sheet itself
-    got.filter((x) => x.private === true && !x.id.startsWith('ask-')).forEach((x) => store.notify(`New story from your PDF: ${x.slides[0].h}`));
+    got.filter((x) => x.private === true).forEach((x) => store.notify(`New story from your PDF: ${x.slides[0].h}`));
     orderedRef.current = newestFirstMerged(orderedRef.current, got);
     setOrdered(orderedRef.current);
   }, [store]);
@@ -131,9 +128,6 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const beforeFilter = useRef<string | null>(null);
   // the glass menu (top right of the strip); it opens over the feed and over the chrome pages
   const [menuOpen, setMenuOpen] = useState(false);
-  // ask by voice (owner only, never in the audit mode): the sheet behind the mic in the strip
-  const [asking, setAsking] = useState(false);
-  const canAsk = owner && !audit;
   const wide = useWide();
   const [overlay, setOverlay] = useState<Overlay>(null);
   // Something new on top that you haven't seen: open there instead of where you left off (owner, 2026-12-12).
@@ -284,7 +278,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // not while a sheet or overlay is open (including a story's own self-check sheet), nor while typing
-      if (overlay || menuOpen || asking || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest('input, textarea, select') || document.querySelector('[role="dialog"]')) return;
+      if (overlay || menuOpen || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest('input, textarea, select') || document.querySelector('[role="dialog"]')) return;
       const i = visible.findIndex((x) => x.id === active);
       const k = e.key;
       if (k === 'ArrowDown' || k === 'j') {
@@ -316,25 +310,13 @@ export default function App({ stories, offline = false, audit = false, stale, ro
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [overlay, menuOpen, asking, visible, active, scrollToStory, toggleBookmark, bookmarks]);
+  }, [overlay, menuOpen, visible, active, scrollToStory, toggleBookmark, bookmarks]);
 
   const storyOf = useCallback((id: string) => allStories.find((x) => x.id === id) ?? null, [allStories]);
 
   const lv = levelOf(s.xp);
   const streak = s.streak;
   const close = useCallback(() => setOverlay(null), []);
-  const closeAsk = useCallback(() => setAsking(false), []);
-  const openAsked = useCallback((id: string) => openStory(id, 0), [openStory]);
-  // the ask job is stepped here, so it keeps going (and says when it is done) after the sheet closes
-  const askJob = useAskJob({
-    enabled: canAsk,
-    sheetOpen: asking,
-    loadUser,
-    openStory: openAsked,
-    notify: store.notify,
-    titleOf: (id) => orderedRef.current.find((x) => x.id === id)?.slides[0]?.h,
-    closeSheet: closeAsk,
-  });
   // Feedback is saved with where the owner was: the story and slide on screen.
   const activeStory = visible.find((x) => x.id === active);
   const slideIndex = activeStory ? s.slidePos[activeStory.id] || 0 : undefined;
@@ -425,7 +407,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
     <ChromeProvider value={chrome}>
     <div className="app" ref={app}>
       <a href="#feed" className="skip">Skip to feed</a>
-      <Strip tint={tint} tags={wide ? tags(true) : undefined} back={back && !audit ? { label: back.label, onClick: goBack } : undefined} onAsk={canAsk ? () => setAsking(true) : undefined} />
+      <Strip tint={tint} tags={wide ? tags(true) : undefined} back={back && !audit ? { label: back.label, onClick: goBack } : undefined} />
       <div className="under-strip" ref={under}>
         {!wide && tags(false)}
         {stale && !audit && <StaleBanner message={stale} className={`glass ${tintClass(tint)}`} style={tintStyle(tint)} />}
@@ -437,7 +419,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
             {/* only the stories near the one on screen are drawn; the rest are empty, same-height placeholders */}
             {Math.abs(i - activeIndex) <= FEED_WINDOW && <StoryView
               story={st}
-              active={active === st.id && !overlay && !welcome && !menuOpen && !asking}
+              active={active === st.id && !overlay && !welcome && !menuOpen}
               initialSlide={s.slidePos[st.id] || 0}
               onCompany={(slug) => setOverlay({ k: 'company', slug })}
               onRead={(story) => setOverlay({ k: 'reader', story })}
@@ -458,7 +440,7 @@ export default function App({ stories, offline = false, audit = false, stale, ro
       </main>
 
       {/* sits under every sheet (z-index), so the story's own self-check sheet covers it too; bottom left, in the footer row */}
-      <FeedbackButton hidden={!!overlay || welcome || menuOpen || asking} className={`fb-fab glass ${tintClass(tint)}`} style={tintStyle(tint)} onOpen={() => setOverlay({ k: 'feedback' })} />
+      <FeedbackButton hidden={!!overlay || welcome || menuOpen} className={`fb-fab glass ${tintClass(tint)}`} style={tintStyle(tint)} onOpen={() => setOverlay({ k: 'feedback' })} />
       {/* company pages get their own duckling, above the page (owner, 2026-12-12) */}
       {overlay?.k === 'company' && !menuOpen && <FeedbackButton hidden={false} className={`fb-fab on-page glass ${tintClass(CHROME_TINT)}`} style={tintStyle(CHROME_TINT)} onOpen={() => setOverlay({ k: 'feedback', from: overlay.slug, via: overlay.from, section: sectionInView(document.querySelector<HTMLElement>('.cpage-scroll')) })} />}
 
@@ -500,7 +482,6 @@ export default function App({ stories, offline = false, audit = false, stale, ro
         />
       )}
       {overlay?.k === 'submit' && owner && <SubmitSheet onClose={close} onOpenStory={(id) => loadUser().then(() => openStory(id, 0))} />}
-      {asking && canAsk && <AskSheet onClose={closeAsk} openStory={openAsked} loadUser={loadUser} titleOf={(id) => storyOf(id)?.slides[0]?.h} job={askJob.job} track={askJob.track} clearJob={askJob.clear} />}
       {overlay?.k === 'cost' && owner && <CostSheet onClose={close} />}
       {overlay?.k === 'testers' && owner && <TestersSheet onClose={close} />}
       {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={companyOverlay ? () => setOverlay(companyOverlay) : close} />}

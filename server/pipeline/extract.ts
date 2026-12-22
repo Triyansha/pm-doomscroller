@@ -23,7 +23,7 @@ import { decode, htmlToText } from './fetch.js';
 import { FEED_UA } from '../ua.js';
 import { MIN_FINGERPRINT_WORDS, TEXT_TTL_MS, refingerprintItem } from './dedupe.js';
 import { platformOf } from './platform.js';
-import { robotsAllows, type RobotsCtx } from './robots.js';
+import { robotsAllows } from './robots.js';
 import { triagePending } from './triage.js';
 import { inWindow, type ItemWindow } from './window.js';
 import { checkEmbedPolicy, EMBED_RECHECK_MS } from './embed-policy.js';
@@ -133,43 +133,38 @@ const fromFeed = (item: Item, reason: NoTextReason, page?: PageFetch): ExtractRe
 /** Link only: no full text at all (the item keeps its short feed excerpt). */
 const linkOnly = (reason: NoTextReason, page?: PageFetch): ExtractResult => ({ text: null, mode: 'none', reason, page });
 
-/**
- * One page fetch (robots.txt permitting), then Defuddle/Readability, for a bare URL. `failed` says
- * what a transient failure becomes (an item falls back to its feed text; a bare URL has none).
- */
-async function readPage(
-  ctx: RobotsCtx, url: string, deps: ExtractDeps, failed: (page?: PageFetch) => ExtractResult,
-): Promise<ExtractResult> {
+/** One page fetch (robots.txt permitting), then Defuddle/Readability. */
+async function fromPage(ctx: RunCtx, item: Item, deps: ExtractDeps): Promise<ExtractResult> {
   // robots.txt and bot walls are the publisher saying no: link only, never the feed's full text.
-  if (!(await robotsAllows(ctx, url))) return linkOnly('robots');
+  if (!(await robotsAllows(ctx, item.url))) return linkOnly('robots');
   let res: Response;
   try {
-    res = await safeFetch(url, {
+    res = await safeFetch(item.url, {
       fetcher: ctx.fetcher,
       lookup: ctx.lookup,
       headers: { 'user-agent': FEED_UA, accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5' },
     });
   } catch (e) {
-    await ctx.log(`extract ${url}: ${e instanceof Error ? e.message : String(e)}`);
-    return failed('failed');
+    await ctx.log(`extract ${item.url}: ${e instanceof Error ? e.message : String(e)}`);
+    return fromFeed(item, 'failed', 'failed');
   }
   const page: PageFetch = { status: res.status, headers: res.headers };
   // Bot walls (Medium-hosted 403, Uber's 406), auth and paywalls: no retries with other agents.
   if (res.status === 402) return linkOnly('paywalled', page);
   if (res.status === 401 || res.status === 403 || res.status === 406 || res.status === 429) return linkOnly('blocked', page);
   // Transient trouble (server error, not HTML, nothing parseable): the feed's own text if any.
-  if (!res.ok) return failed(page);
+  if (!res.ok) return fromFeed(item, 'failed', page);
   const type = res.headers.get('content-type') ?? '';
-  if (type && !/html/i.test(type)) return failed(page);
+  if (type && !/html/i.test(type)) return fromFeed(item, 'failed', page);
   let parsed: Parsed = null;
   try {
     const html = decode(new Uint8Array(await res.arrayBuffer()), type);
-    parsed = await parseArticle(html, res.url || url, deps);
+    parsed = await parseArticle(html, res.url || item.url, deps);
   } catch {
     parsed = null;
   }
   const text = parsed ? htmlToText(parsed.html).slice(0, MAX_TEXT_CHARS) : '';
-  if (!parsed || !text) return failed(page);
+  if (!parsed || !text) return fromFeed(item, 'failed', page);
   return {
     page,
     text,
@@ -179,13 +174,6 @@ async function readPage(
     publishedAt: iso(clean(parsed.published)),
   };
 }
-
-const fromPage = (ctx: RunCtx, item: Item, deps: ExtractDeps): Promise<ExtractResult> =>
-  readPage(ctx, item.url, deps, (page) => fromFeed(item, 'failed', page));
-
-/** Text of one article at a bare URL (no items row): robots check, safe fetch, Defuddle/Readability. Never throws for network trouble. */
-export const readArticle = (ctx: RobotsCtx, url: string, deps: ExtractDeps = {}): Promise<ExtractResult> =>
-  readPage(ctx, url, deps, (page) => linkOnly('failed', page));
 
 /**
  * Text for one item under its platform's terms (table at the top of this file). Never throws for

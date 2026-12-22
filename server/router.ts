@@ -51,8 +51,6 @@ export const ROUTES: Route[] = [
   { pattern: '/api/pdf/:hash/file', methods: ['GET'], load: () => import('./routes/pdf/file.js') },
   { pattern: '/api/pdf/:hash/retry', methods: ['POST'], load: () => import('./routes/pdf/retry.js') },
   { pattern: '/api/pdf/jobs/:id/step', methods: ['POST'], load: () => import('./routes/pdf/step.js') },
-  { pattern: '/api/ask', methods: ['GET', 'POST'], load: () => import('./routes/ask/index.js') },
-  { pattern: '/api/ask/:id/step', methods: ['POST'], load: () => import('./routes/ask/step.js') },
 ];
 
 /** The rewrite's query param carrying the original path after /api/. */

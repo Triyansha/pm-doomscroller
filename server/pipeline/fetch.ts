@@ -18,6 +18,7 @@ import { FEED_UA } from '../ua.js';
 import { platformOf } from './platform.js';
 import { dedupeItem, fingerprint, TEXT_TTL_MS, type DedupeResult, type ItemCandidate } from './dedupe.js';
 import { DIGEST_LOOKBACK_MS, digestTag, expandDigest } from './digest.js';
+import { queueDailyPapers } from './research-feed.js';
 
 export { FEED_UA };
 export const FEED_TIMEOUT_MS = 10_000;
@@ -385,6 +386,8 @@ export async function fetchFeeds(ctx: RunCtx, since: Date, opts: FetchOpts = {})
   const counts: FetchCounts = { ...ZERO, ...((run.counts as Partial<FetchCounts> | null) ?? {}) };
 
   const t: Tally = { newItems: 0, duplicates: 0, nearDuplicates: 0 };
+  // the run's first fetch step queues the day's research papers, so this step already takes them in
+  if (counts.fetchCursor === null && counts.feedsFetched === 0 && counts.feedsFailed === 0) await queueDailyPapers(ctx);
   const subs = await takeSubmissions(ctx, t);
 
   const batch = await ctx.db

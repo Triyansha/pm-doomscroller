@@ -170,3 +170,25 @@ describe('selectItems', () => {
     expect((await db.select().from(items).where(eq(items.id, a)))[0]!.selectedRunId).toBe(r!.id);
   });
 });
+
+describe('research papers are outside the story budget (owner, 2026-12-21: 5 a day)', () => {
+  it('papers are all taken and the feed still fills the run\'s 3 slots', async () => {
+    const [rs] = await db.insert(sources).values({ slug: 'research-papers', name: 'Research papers', kind: 'publication', category: 'research-papers' }).returning();
+    const papers: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      n++;
+      const [r] = await db.insert(items).values({
+        sourceId: rs!.id, kind: 'article', url: `https://arxiv.org/html/${n}`, normalizedUrl: `https://arxiv.org/html/${n}`, title: `paper ${n}`, status: 'triaged',
+        triage: { scores: scoresFor(8), decision: '', subjects: [], mentions: [], competencies: ['technical'], length: 50, reason: 'r' },
+      }).returning();
+      await db.insert(submissions).values({ kind: 'article', status: 'ingested', itemId: r!.id, sourceId: rs!.id });
+      papers.push(r!.id);
+    }
+    const feed = [await add(15), await add(14), await add(13), await add(12)];
+    const got = await selectItems(ctx, dec(3));
+    expect(new Set(got)).toEqual(new Set([...papers, ...feed.slice(0, 3)]));
+  });
+  it('no papers either when the budget allows no stories', async () => {
+    expect(await selectItems(ctx, dec(0))).toEqual([]);
+  });
+});

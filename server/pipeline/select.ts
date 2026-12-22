@@ -15,7 +15,8 @@
 //  5. Chosen items get status 'selected' and selected_run_id = this run. Unchosen items stay 'triaged'.
 //     A re-call for the same run returns the items it claimed (by selected_run_id, any status), in the original order (selected_rank).
 import { and, asc, eq, gt, isNotNull, lte } from 'drizzle-orm';
-import { items, stories, submissions } from '../db/schema.js';
+import { items, sources, stories, submissions } from '../db/schema.js';
+import { RESEARCH_CATEGORY } from '../../shared/research.js';
 import type { BudgetDecision } from '../budget.js';
 import type { RunCtx } from '../run.js';
 import { bumpCounts } from '../counts.js';
@@ -33,7 +34,7 @@ export function tooOld(publishedAt: Date | null, now: Date, maxAgeDays = MAX_ITE
   return !!publishedAt && publishedAt.getTime() < now.getTime() - maxAgeDays * 86_400_000;
 }
 
-type Cand = { id: string; total: number; score: number; subjects: string[]; submission: boolean; at: number };
+type Cand = { id: string; total: number; score: number; subjects: string[]; submission: boolean; research: boolean; at: number };
 
 /** `opts.window`: only items published in it are eligible (the backfill, one chunk at a time). */
 export async function selectItems(ctx: RunCtx, decision: BudgetDecision, opts: { window?: ItemWindow } = {}): Promise<string[]> {
@@ -59,18 +60,22 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision, opts: {
     (await db.select({ id: submissions.itemId }).from(submissions).where(isNotNull(submissions.itemId))).map((r) => r.id!),
   );
 
-  const toCand = (r: { id: string; triage: unknown; publishedAt: Date | null; fetchedAt: Date }): Cand | null => {
+  const researchSources = new Set(
+    (await db.select({ id: sources.id }).from(sources).where(eq(sources.category, RESEARCH_CATEGORY))).map((r) => r.id),
+  );
+
+  const toCand = (r: { id: string; sourceId: string; triage: unknown; publishedAt: Date | null; fetchedAt: Date }): Cand | null => {
     const t = tri(r.triage);
     if (!t) return null;
     const total = totalScore(t);
     const thin = t.competencies.some((c) => !covered.has(c));
     return {
       id: r.id, total, score: total + (thin ? THIN_BOOST : 0), subjects: [...new Set(t.subjects)],
-      submission: subs.has(r.id), at: (r.publishedAt ?? r.fetchedAt).getTime(),
+      submission: subs.has(r.id), research: researchSources.has(r.sourceId), at: (r.publishedAt ?? r.fetchedAt).getTime(),
     };
   };
 
-  const rows = await db.select({ id: items.id, triage: items.triage, publishedAt: items.publishedAt, fetchedAt: items.fetchedAt })
+  const rows = await db.select({ id: items.id, sourceId: items.sourceId, triage: items.triage, publishedAt: items.publishedAt, fetchedAt: items.fetchedAt })
     .from(items).where(and(eq(items.status, 'triaged'), opts.window ? inWindow(opts.window) : eq(items.backfill, false)));
   const fresh = opts.window ? rows : rows.filter((r) => subs.has(r.id) || !tooOld(r.publishedAt, ctx.now));
   if (fresh.length < rows.length) await ctx.log(`select: ${rows.length - fresh.length} triaged item(s) older than ${MAX_ITEM_AGE_DAYS} days left out`);
@@ -81,12 +86,14 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision, opts: {
   const picked: Cand[] = [];
 
   const must = cands.filter((c) => c.submission);
-  if (must.length > decision.stories) {
+  // research papers (research-feed.ts, owner 2026-12-21: 5 a day) are extra: they never use up the run's story slots
+  const papers = must.filter((c) => c.research).length;
+  if (must.length - papers > decision.stories) {
     await ctx.log(`select: submissions exceed budget (${must.length} > ${decision.stories}); taking all submissions, no feed items`);
   }
   for (const c of must) { picked.push(c); take(c); }
   for (const c of cands) {
-    if (picked.length >= decision.stories) break;
+    if (picked.length - papers >= decision.stories) break;
     if (picked.includes(c)) continue;
     if (c.subjects.some((s) => (used.get(s) ?? 0) >= MAX_PER_SUBJECT)) continue;
     picked.push(c); take(c);
@@ -100,6 +107,6 @@ export async function selectItems(ctx: RunCtx, decision: BudgetDecision, opts: {
     if (got.length) ids.push(c.id);
   }
   await bumpCounts(ctx, { selected: ids.length });
-  await ctx.log(`select: ${ids.length} of ${decision.stories} (${must.length} submissions)`);
+  await ctx.log(`select: ${ids.length} of ${decision.stories} (${must.length} submissions, ${papers} of them research papers, outside the budget)`);
   return ids;
 }

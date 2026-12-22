@@ -3,7 +3,7 @@
 // that opens Profile and a menu button; the menu (a panel on a phone, a dropdown on a computer); the lane and
 // filter tags; and the full chrome pages (Companies, Profile) that share the strip with a Back button.
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowLeft, ArrowUp, CaretRight, Coins, Flame, Funnel, Lightning, List, MagnifyingGlass, Plus, SquaresFour, UsersThree, X, ArrowsDownUp } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowUp, CaretRight, Coins, Flame, Funnel, Lightning, List, MagnifyingGlass, Microphone, Plus, SquaresFour, UsersThree, X, ArrowsDownUp } from '@phosphor-icons/react';
 import { useDialog } from '../dialog';
 import { COMPANIES } from '../data/companies';
 import { Logo } from './Logo';
@@ -84,8 +84,9 @@ export function StreakChip({ onClick }: { onClick?: () => void }) {
 /**
  * The top strip. `back`: on a chrome page, Back replaces the mark at the left. `tags`: the lane and filter
  * tags, drawn inside the strip on a computer. `inert`: a picture of the strip (behind the welcome).
+ * `onAsk`: the owner's mic, left of the menu (ask by voice, AskSheet.tsx); no mic without it.
  */
-export function Strip({ back, tint = CHROME_TINT, tags, inert, className = '' }: { back?: { label: string; onClick: () => void }; tint?: Tint; tags?: ReactNode; inert?: boolean; className?: string }) {
+export function Strip({ back, tint = CHROME_TINT, tags, inert, className = '', onAsk }: { back?: { label: string; onClick: () => void }; tint?: Tint; tags?: ReactNode; inert?: boolean; className?: string; onAsk?: () => void }) {
   const { menuOpen, openMenu, goHome } = useChrome();
   return (
     <header className={`strip glass ${tintClass(tint)} ${className}`} style={tintStyle(tint)} {...(inert ? { inert: '', 'aria-hidden': true } : {})}>
@@ -101,6 +102,11 @@ export function Strip({ back, tint = CHROME_TINT, tags, inert, className = '' }:
       {tags}
       <span className="strip-gap" />
       <StreakChip />
+      {onAsk && (
+        <button type="button" className="strip-ask" onClick={onAsk} aria-label="Ask for a story" aria-haspopup="dialog">
+          <Microphone size={20} aria-hidden="true" />
+        </button>
+      )}
       <button type="button" className={`strip-menu${menuOpen ? ' open' : ''}`} onClick={openMenu} aria-label={menuOpen ? 'Close the menu' : 'Menu'} aria-haspopup="dialog" aria-expanded={menuOpen}>
         {menuOpen ? <X size={20} weight="bold" aria-hidden="true" /> : <List size={22} aria-hidden="true" />}
       </button>

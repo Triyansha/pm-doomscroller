@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
-  bigint, boolean, index, integer, jsonb, numeric, pgTable, text,
+  bigint, boolean, index, integer, jsonb, numeric, pgTable, real, text,
   timestamp, uniqueIndex, uuid,
 } from 'drizzle-orm/pg-core';
 import type { Story } from '../../shared/schema.js';
@@ -167,7 +167,7 @@ export const costLedger = pgTable('cost_ledger', {
   at: ts('at').notNull().defaultNow(),
   provider: text('provider').notNull(),
   model: text('model').notNull(),
-  kind: text('kind').notNull(), // triage | story | retry | backfill | hosting
+  kind: text('kind').notNull(), // triage | story | retry | backfill | hosting | ask
   batch: boolean('batch').notNull().default(false),
   tokensIn: integer('tokens_in').notNull().default(0),
   tokensOut: integer('tokens_out').notNull().default(0),
@@ -258,6 +258,26 @@ export const shortJobs = pgTable('short_jobs', {
   leaseUntil: ts('lease_until'),
   written: integer('written').notNull().default(0),
   failed: integer('failed').notNull().default(0),
+  createdAt: ts('created_at').notNull().defaultNow(),
+  finishedAt: ts('finished_at'),
+});
+
+/** Owner-only "ask by voice" jobs (server/ask.ts): find an article for a question, then write a story from it. */
+export type AskArticle = { url: string; title: string; publisher: string; date?: string };
+export const askJobs = pgTable('ask_jobs', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  question: text('question').notNull(),
+  status: text('status').notNull().default('finding'), // finding | writing | ready | failed
+  article: jsonb('article').$type<AskArticle>(),
+  candidates: jsonb('candidates').$type<AskArticle[]>(),
+  /** Story json id once written. */
+  storyId: text('story_id'),
+  reason: text('reason'),
+  usd: real('usd').notNull().default(0),
+  attempts: integer('attempts').notNull().default(0),
+  /** Claims of the current status (reset when it moves on); the 4th claim of one status fails the job. */
+  claims: integer('claims').notNull().default(0),
+  leaseUntil: ts('lease_until'),
   createdAt: ts('created_at').notNull().defaultNow(),
   finishedAt: ts('finished_at'),
 });

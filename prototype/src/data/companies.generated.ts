@@ -4128,6 +4128,13 @@ export const GENERATED: Company[] = [
     "title": "Opened early access to Inspect,",
     "url": "https://ramp.com/blog/introducing-inspect",
     "kind": "decision"
+   },
+   {
+    "date": "2026-12-23",
+    "title": "Subscribe to Leading Indicators",
+    "url": "https://ramp.com/series/leading-indicators",
+    "kind": "coverage",
+    "publisher": "Ramp Builders (engineering)"
    }
   ]
  },

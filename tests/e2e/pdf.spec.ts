@@ -57,8 +57,8 @@ test('PDF tab: choose text.pdf → Send → Ready → Open the story shows slide
 
   await page.goto(`${server.url}/?key=${OWNER_KEY}`); // /api/unlock sets the owner cookie, then /
   // Add lives in the menu at the top right since the glass redesign (owner, 2026-12-12)
-  await page.waitForSelector('button.strip-menu[aria-label="Menu"]');
-  await page.click('button.strip-menu[aria-label="Menu"]');
+  await page.waitForSelector('button.strip-menu[aria-label^="Menu"]');
+  await page.click('button.strip-menu[aria-label^="Menu"]');
   await page.click('button:has-text("Add to library")');
   await page.click('role=tab[name="PDF"]');
   await page.setInputFiles('.drop input[type=file]', PDF);
@@ -91,7 +91,7 @@ test('PDF tab: choose text.pdf → Send → Ready → Open the story shows slide
   // Delete, confirmed inside the sheet (a window.confirm would fail this: dialogs are dismissed)
   let dialogs = 0;
   page.on('dialog', (d) => { dialogs++; void d.dismiss(); });
-  await page.click('button.strip-menu[aria-label="Menu"]');
+  await page.click('button.strip-menu[aria-label^="Menu"]');
   await page.click('button:has-text("Add to library")');
   await page.click('role=tab[name="PDF"]');
   await page.locator('.jobs > li button:has-text("Delete")').click();

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · Feed with lane bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#16707e}a:hover{color:#0d4c56}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f4eee3; color: #1c1a2b; font-family: Geist, system-ui, sans-serif;">
+  <header style="position: absolute; left: 10px; right: 10px; top: 12px; height: 50px; border-radius: 30px; display: flex; align-items: center; gap: 2px; padding: 0 4px 0 8px; background: rgba(252, 249, 243, 0.8); box-shadow: 0 8px 28px rgba(36, 30, 80, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.8);">
+    <span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 7px; background: #24205a; display: flex; align-items: center; justify-content: center;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #5fd8e6;"></span></span>
+    <b style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin-left: 8px;">PM Doomscroller</b>
+    <span style="flex-grow: 1;"></span>
+    <button type="button" aria-label="12 day streak" style="height: 44px; border: 0; background: transparent; display: flex; align-items: center; gap: 4px; padding: 0 8px; font-size: 14px; font-weight: 600; color: #1c1a2b;">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#c06a12"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 1-9z"/></svg>12
+    </button>
+    <button type="button" aria-label="All companies" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #e6f6f8; display: flex; align-items: center; justify-content: center; color: #16707e;">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </button>
+    <button type="button" aria-label="Menu" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #1c1a2b;">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <nav aria-label="Article type" style="position: absolute; left: 10px; right: 10px; top: 70px; height: 46px; border-radius: 23px; padding: 4px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: rgba(252, 249, 243, 0.8); box-shadow: 0 8px 28px rgba(36, 30, 80, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.8);">
+    <button type="button" aria-pressed="true" style="border: 0; border-radius: 19px; background: #24205a; color: #ffffff; font-size: 14px; font-weight: 600;">All</button>
+    <button type="button" aria-pressed="false" style="border: 0; border-radius: 19px; background: transparent; color: #3b3854; font-size: 14px; font-weight: 500;">Companies</button>
+    <button type="button" aria-pressed="false" style="border: 0; border-radius: 19px; background: transparent; color: #3b3854; font-size: 14px; font-weight: 500;">Blogs</button>
+    <button type="button" aria-pressed="false" style="border: 0; border-radius: 19px; background: transparent; color: #3b3854; font-size: 14px; font-weight: 500;">Research</button>
+  </nav>
+
+  <main style="position: absolute; left: 0; right: 0; top: 132px; bottom: 0; padding: 20px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+    <div role="group" aria-label="Story length" style="align-self: flex-start; display: flex; padding: 3px; gap: 2px; border-radius: 999px; background: #e9e1d2;">
+      <button type="button" aria-pressed="true" style="height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #ffffff; color: #1c1a2b; font-size: 13px; font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);">10 slides</button>
+      <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #55516b; font-size: 13px; font-weight: 500;">Deep dive · 46</button>
+    </div>
+    <p style="margin: 8px 0 0; font-size: 13px; color: #6b6680;">Subscription Insider · Dec 21 · Pricing</p>
+    <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 42px; line-height: 1.05; font-weight: 600; letter-spacing: -0.01em;">Duolingo deleted its top tier</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #3b3854;">The AI features that justified the premium plan got so cheap to run that a separate tier stopped making sense. What a PM does when the cost behind a price falls away.</p>
+    <span style="flex-grow: 1;"></span>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <span style="width: 22px; height: 4px; border-radius: 2px; background: #16707e;"></span>
+      <span style="width: 8px; height: 4px; border-radius: 2px; background: #d6ccba;"></span>
+      <span style="width: 8px; height: 4px; border-radius: 2px; background: #d6ccba;"></span>
+      <span style="width: 8px; height: 4px; border-radius: 2px; background: #d6ccba;"></span>
+      <span style="flex-grow: 1;"></span>
+      <span style="font-size: 13px; color: #6b6680;">1 / 10</span>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

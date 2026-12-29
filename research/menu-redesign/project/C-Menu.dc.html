@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · Menu tiles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7fe3f0}a:hover{color:#b8f2f9}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0e0d1d; color: #f2f1f8; font-family: Geist, system-ui, sans-serif; padding: 12px 10px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px;">
+  <div style="height: 50px; border-radius: 30px; display: flex; align-items: center; padding: 0 4px 0 8px; background: #27254a;">
+    <span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 7px; background: #5fd8e6; display: flex; align-items: center; justify-content: center;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #131226;"></span></span>
+    <b style="font-size: 16px; font-weight: 600; margin-left: 8px;">PM Doomscroller</b>
+    <span style="flex-grow: 1;"></span>
+    <button type="button" aria-label="Close the menu" style="width: 44px; height: 44px; border: 0; background: transparent; color: #f2f1f8; display: flex; align-items: center; justify-content: center;">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <button type="button" style="border: 0; border-radius: 24px; padding: 18px; background: #24205a; color: #f2f1f8; display: flex; align-items: center; gap: 16px; text-align: left;">
+    <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1;">
+      <small style="font-size: 13px; color: #c9c6e6;">Level</small>
+      <b style="font-size: 22px; font-weight: 600;">Analyst</b>
+    </span>
+    <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
+      <b style="font-size: 22px; font-weight: 600; color: #f6b24f;">12 days</b>
+      <small style="font-size: 13px; color: #c9c6e6;">340 xp</small>
+    </span>
+  </button>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+    <button type="button" style="height: 112px; border: 0; border-radius: 22px; padding: 16px; background: #5fd8e6; color: #131226; display: flex; flex-direction: column; justify-content: space-between; text-align: left; font-size: 16px; font-weight: 600;">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All companies
+    </button>
+    <button type="button" style="height: 112px; border: 0; border-radius: 22px; padding: 16px; background: #1d1b38; color: #f2f1f8; display: flex; flex-direction: column; justify-content: space-between; text-align: left; font-size: 16px; font-weight: 600;">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5fd8e6" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Newest story
+    </button>
+    <button type="button" style="height: 112px; border: 0; border-radius: 22px; padding: 16px; background: #1d1b38; color: #f2f1f8; display: flex; flex-direction: column; justify-content: space-between; text-align: left; font-size: 16px; font-weight: 600;">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5fd8e6" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Saved slides
+    </button>
+    <button type="button" style="height: 112px; border: 0; border-radius: 22px; padding: 16px; background: #1d1b38; color: #f2f1f8; display: flex; flex-direction: column; justify-content: space-between; text-align: left; font-size: 16px; font-weight: 600;">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5fd8e6" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>Send feedback
+    </button>
+  </div>
+
+  <p style="margin: 6px 8px 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9d99b8;">Owner</p>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+    <button type="button" style="height: 88px; border: 0; border-radius: 20px; background: #1d1b38; color: #f2f1f8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 13px;">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5fd8e6" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add link
+    </button>
+    <button type="button" style="height: 88px; border: 0; border-radius: 20px; background: #1d1b38; color: #f2f1f8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 13px;">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5fd8e6" stroke-width="2"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>Spending
+    </button>
+    <button type="button" style="height: 88px; border: 0; border-radius: 20px; background: #1d1b38; color: #f2f1f8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 13px;">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5fd8e6" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-3-1.6-5.2-4-5.8"/></svg>Testers
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

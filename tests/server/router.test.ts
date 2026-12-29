@@ -68,9 +68,6 @@ const TABLE: [string, string, string, Record<string, string>][] = [
   ['GET', `/api/pdf/${HASH}/file`, '/api/pdf/:hash/file', { hash: HASH }],
   ['POST', `/api/pdf/${HASH}/retry`, '/api/pdf/:hash/retry', { hash: HASH }],
   ['POST', `/api/pdf/jobs/${JOB}/step`, '/api/pdf/jobs/:id/step', { id: JOB }],
-  ['GET', '/api/ask', '/api/ask', {}],
-  ['POST', '/api/ask', '/api/ask', {}],
-  ['POST', `/api/ask/${JOB}/step`, '/api/ask/:id/step', { id: JOB }],
 ];
 
 describe('router table', () => {

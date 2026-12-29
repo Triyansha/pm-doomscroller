@@ -122,8 +122,7 @@ async function isKnown(db: Db, norm: string): Promise<boolean> {
   return rows.some((r) => [r.feedUrl, r.homepageUrl].some((u) => u && normalizeUrl(u) === norm));
 }
 
-/** Stratechery, or a source with paywall = full on the URL's registrable domain. Also used by the ask job (server/ask/job.ts). */
-export async function isPaywalled(db: Db, url: string): Promise<boolean> {
+async function isPaywalled(db: Db, url: string): Promise<boolean> {
   if (platformOf({ feedUrl: null, domain: null, homepageUrl: null }, url) === 'stratechery') return true;
   const reg = registrableDomain(url);
   const rows = await db.select({ domain: sources.domain, homepageUrl: sources.homepageUrl }).from(sources).where(eq(sources.paywall, 'full'));

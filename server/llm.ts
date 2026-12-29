@@ -10,10 +10,6 @@ export type LlmRequest = {
   webSearch?: { maxUses: number };
   /** output_config.effort. Only for models that take it (supportsEffort). */
   effort?: 'low' | 'medium' | 'high';
-  /** Per-call time limit (SDK `timeout`, ms). Unset: the SDK default. */
-  timeoutMs?: number;
-  /** SDK automatic retries for this call. Unset: the SDK default. */
-  maxRetries?: number;
 };
 
 export type LlmResult = {
@@ -131,24 +127,19 @@ export function anthropicLlm(apiKey: string): Llm {
   const batchTools = new Map<string, string | undefined>();
 
   // Streaming avoids the SDK's non-streaming timeout guard for large max_tokens.
-  const call = (params: Params, opts?: Anthropic.RequestOptions): Promise<Anthropic.Message> =>
-    params.max_tokens >= STREAM_THRESHOLD ? client.messages.stream(params, opts).finalMessage() : client.messages.create(params, opts);
-  const optsOf = (p: LlmRequest): Anthropic.RequestOptions | undefined =>
-    p.timeoutMs === undefined && p.maxRetries === undefined
-      ? undefined
-      : { ...(p.timeoutMs !== undefined ? { timeout: p.timeoutMs } : {}), ...(p.maxRetries !== undefined ? { maxRetries: p.maxRetries } : {}) };
+  const call = (params: Params): Promise<Anthropic.Message> =>
+    params.max_tokens >= STREAM_THRESHOLD ? client.messages.stream(params).finalMessage() : client.messages.create(params);
 
   return {
     async create(p) {
       const params = toParams(p);
-      const opts = optsOf(p);
-      let msg = await call(params, opts);
+      let msg = await call(params);
       let usage = mapUsage(msg);
       const webUrls = toResult(msg, p.tool?.name).webUrls;
       // pause_turn: send the assistant content back as-is to let the model continue.
       for (let i = 0; i < MAX_CONTINUATIONS && msg.stop_reason === 'pause_turn'; i++) {
         params.messages = [...params.messages, { role: 'assistant', content: msg.content as Anthropic.ContentBlockParam[] }];
-        msg = await call(params, opts);
+        msg = await call(params);
         usage = addUsage(usage, mapUsage(msg));
         webUrls.push(...toResult(msg, p.tool?.name).webUrls);
       }

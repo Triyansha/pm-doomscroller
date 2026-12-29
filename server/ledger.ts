@@ -3,7 +3,7 @@ import type { Db } from './db/client.js';
 import { costLedger } from './db/schema.js';
 import { PRICE_VERSION, priceUsage, type ModelId, type Usage } from '../shared/pricing.js';
 
-export type LedgerKind = 'triage' | 'story' | 'retry' | 'backfill' | 'pdf' | 'hosting' | 'ask';
+export type LedgerKind = 'triage' | 'story' | 'retry' | 'backfill' | 'pdf' | 'hosting';
 
 /** Price a call, write a cost_ledger row, and return the USD charged (rounded to 4 dp as stored). */
 export async function recordUsage(

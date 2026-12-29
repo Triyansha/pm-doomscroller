@@ -47,7 +47,7 @@ describe('GET /api/cost', () => {
     ]);
     const { body } = await get();
     expect(body.mtd).toBeCloseTo(1.58, 6);
-    expect(body.byLine).toEqual({ story: 1, triage: 0.5, retry: 0, pdf: 0.08, backfill: 0, hosting: 0, ask: 0 });
+    expect(body.byLine).toEqual({ story: 1, triage: 0.5, retry: 0, pdf: 0.08, backfill: 0, hosting: 0 });
     expect(body.cap).toBe(150);
     expect(body.nextRunPlan).toBeUndefined();
   });

@@ -207,19 +207,6 @@ describe('anthropicLlm', () => {
     expect(create).toHaveBeenCalledTimes(1);
   });
 
-  it('timeoutMs and maxRetries become per-call SDK options; unset, the SDK defaults are kept', async () => {
-    stream.mockReturnValue({ finalMessage: async () => message });
-    create.mockResolvedValue(message);
-    await anthropicLlm('k').create({ ...req, timeoutMs: 120_000, maxRetries: 0 });
-    expect(create.mock.calls[0][1]).toEqual({ timeout: 120_000, maxRetries: 0 });
-    expect(create.mock.calls[0][0]).not.toHaveProperty('timeoutMs');
-    expect(create.mock.calls[0][0]).not.toHaveProperty('maxRetries');
-    await anthropicLlm('k').create({ ...req, maxTokens: 16000, timeoutMs: 5000 });
-    expect(stream.mock.calls[0][1]).toEqual({ timeout: 5000 });
-    await anthropicLlm('k').create(req);
-    expect(create.mock.calls[1][1]).toBeUndefined();
-  });
-
   it('uses an empty requestId when the SDK gives none', async () => {
     create.mockResolvedValue({ ...message, _request_id: undefined });
     expect((await anthropicLlm('k').create(req)).requestId).toBe('');

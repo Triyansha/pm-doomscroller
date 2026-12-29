@@ -12,7 +12,7 @@ import { sectionInView } from './components/BusinessModel';
 import { fetchNewStories, isLane, laneOf, type Lane } from './api';
 import { matchesFilter, newestFirstMerged, planOpen, toggleKeyFor } from './feed-nav';
 import { companyBySlug } from './data/companies';
-import { levelOf, useStore } from './store';
+import { useStore } from './store';
 import { opensAtTop, shouldApplyRemotePosition } from './resume';
 import { scrollBehavior } from './motion';
 import type { Story } from './types';
@@ -314,7 +314,6 @@ export default function App({ stories, offline = false, audit = false, stale, ro
 
   const storyOf = useCallback((id: string) => allStories.find((x) => x.id === id) ?? null, [allStories]);
 
-  const lv = levelOf(s.xp);
   const streak = s.streak;
   const close = useCallback(() => setOverlay(null), []);
   // Feedback is saved with where the owner was: the story and slide on screen.
@@ -362,20 +361,22 @@ export default function App({ stories, offline = false, audit = false, stale, ro
     setMenuOpen(false);
     setOverlay(o);
   }, []);
+  const read = useMemo(() => Object.keys(s.finished).length, [s.finished]);
   const chrome: ChromeApi = useMemo(
     () => ({
       streak,
-      xp: s.xp,
-      level: lv,
+      read,
       menuOpen,
       openMenu: () => {
         markMenuSeen();
         setMenuOpen((o) => !o);
       },
-      openProfile: () => openFromMenu({ k: 'profile' }),
       goHome,
+      lane,
+      setLane,
+      openCompanies: () => openFromMenu({ k: 'companies' }),
     }),
-    [streak, s.xp, lv, menuOpen, openFromMenu, goHome],
+    [streak, read, menuOpen, openFromMenu, goHome, lane, setLane],
   );
   // What sits under the strip on a phone (the lane, filter and offline tags, the stale-run note): the story
   // starts below it, so it never covers the progress bar or the company chip.
@@ -392,8 +393,6 @@ export default function App({ stories, offline = false, audit = false, stale, ro
   const tags = (inStrip: boolean) =>
     audit ? null : (
       <Tags
-        lane={lane}
-        onClearLane={() => setLane(null)}
         filter={filter}
         filterName={filter ? companyBySlug(filter)?.name : undefined}
         onClearFilter={() => setFilter(null)}
@@ -487,27 +486,14 @@ export default function App({ stories, offline = false, audit = false, stale, ro
       {overlay?.k === 'feedback' && <FeedbackSheet context={feedbackContext} onClose={companyOverlay ? () => setOverlay(companyOverlay) : close} />}
       {overlay?.k === 'profile' && <ProfileSheet stories={allStories} onClose={close} onOpenStory={openStory} onOpenCost={owner ? () => setOverlay({ k: 'cost' }) : undefined} onOpenTesters={owner ? () => setOverlay({ k: 'testers' }) : undefined} />}
       {overlay?.k === 'companies' && (
-        <CompaniesPage
-          filter={filter}
-          setFilter={(slug) => {
-            setFilter(slug);
-            if (slug) setBack({ label: 'Back to Companies', to: { k: 'companies' }, clearFilter: true });
-          }}
-          onOpen={(slug) => setOverlay({ k: 'company', slug, from: 'companies' })}
-          onClose={close}
-        />
+        <CompaniesPage current={filter} onOpen={(slug) => setOverlay({ k: 'company', slug, from: 'companies' })} onClose={close} />
       )}
       {menuOpen && (
         <Menu
           owner={owner}
-          lane={lane}
-          setLane={setLane}
-          // over a chrome page the menu is chrome glass; over the feed it follows the story
-          tint={overlay ? CHROME_TINT : tint}
           wide={wide}
           onClose={() => setMenuOpen(false)}
           onFeed={goHome}
-          onCompanies={() => openFromMenu({ k: 'companies' })}
           onProfile={() => openFromMenu({ k: 'profile' })}
           onAdd={() => openFromMenu({ k: 'submit' })}
           onCost={() => openFromMenu({ k: 'cost' })}

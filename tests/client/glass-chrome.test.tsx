@@ -43,12 +43,15 @@ const esc = () => act(async () => { fireEvent.keyDown(document.body, { key: 'Esc
 const menu = () => document.querySelector('[role="dialog"][aria-label="Menu"]');
 const row = (text: string) => [...document.querySelectorAll('.menu-row')].find((b) => b.textContent?.startsWith(text));
 
-describe('the strip', () => {
-  it('shows the whole name, never cut, with the streak chip and the menu button; the old bar is gone', async () => {
+describe('the top bar (Quick, owner 2026-12-29)', () => {
+  it('shows the whole name, never cut, with the filter, All companies and menu buttons; no streak chip', async () => {
     const el = await renderApp();
     const strip = el.querySelector('.strip')!;
-    expect(strip.querySelector('.strip-brand')!.textContent).toBe('PM Doomscroller');
-    expect(strip.querySelector('.strip-streak')).not.toBeNull();
+    expect(strip.querySelector('.strip-brand')!.textContent).toBe('Quick');
+    expect(strip.querySelector('.strip-brand svg.strip-mark')).not.toBeNull();
+    expect(strip.querySelector('.strip-streak')).toBeNull();
+    expect(strip.querySelector('.strip-filter')!.getAttribute('aria-label')).toBe('Filter: everything');
+    expect(strip.querySelector('.strip-cos')!.getAttribute('aria-label')).toBe('All companies');
     expect(strip.querySelector('.strip-menu')!.getAttribute('aria-expanded')).toBe('false');
     expect(el.querySelector('.bar, .lanes, .lanes-btn')).toBeNull();
     // the name is never truncated: it does not shrink, wrap or ellipsize, and nothing hides it on narrow phones
@@ -60,16 +63,6 @@ describe('the strip', () => {
     expect(css).not.toMatch(/\.strip-brand[^{]*\{[^}]*display: none/);
   });
 
-  it('the streak chip opens Profile as a page with Back in its strip', async () => {
-    const el = await renderApp();
-    await click(el.querySelector('.strip-streak'));
-    const page = document.querySelector('.gpage[role="dialog"]')!;
-    expect(page.getAttribute('aria-label')).toBe('Your progress');
-    expect(page.querySelector('.strip button[aria-label="Back to the feed"]')).not.toBeNull();
-    await click(page.querySelector('button[aria-label="Back to the feed"]'));
-    expect(document.querySelector('.gpage')).toBeNull();
-  });
-
   it('tapping the name jumps to the newest story', async () => {
     const el = await renderApp();
     scrolls = [];
@@ -78,25 +71,75 @@ describe('the strip', () => {
   });
 });
 
+describe('the filter list', () => {
+  const list = () => document.querySelector('.filter-list');
+  const pick = async (el: Element, label: string) => {
+    await click(el.querySelector('.strip-filter'));
+    await click([...document.querySelectorAll('.filter-list button')].find((b) => b.textContent === label));
+  };
+
+  it('opens from the filter button with Everything, Companies, Blogs and Research; Esc closes it', async () => {
+    const el = await renderApp();
+    await click(el.querySelector('.strip-filter'));
+    expect([...list()!.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Everything', 'Companies', 'Blogs', 'Research']);
+    expect(list()!.querySelector('button.on')!.textContent).toBe('Everything');
+    await esc();
+    expect(list()).toBeNull();
+  });
+
+  it('a pick filters the feed, is remembered, closes the list and names itself on the button', async () => {
+    const el = await renderApp();
+    await pick(el, 'Blogs');
+    expect(list()).toBeNull();
+    expect([...el.querySelectorAll('.feed-item[data-id]')].map((x) => (x as HTMLElement).dataset.id)).toEqual(['blog-story']);
+    expect(localStorage.getItem('pmds:lane')).toBe('blog');
+    const btn = el.querySelector('.strip-filter')!;
+    expect(btn.classList.contains('on')).toBe(true);
+    expect(btn.textContent).toBe('Blogs');
+    expect(btn.getAttribute('aria-label')).toBe('Filter: Blogs only');
+    await pick(el, 'Everything');
+    expect(el.querySelectorAll('.feed-item[data-id]')).toHaveLength(2);
+    expect(localStorage.getItem('pmds:lane')).toBeNull();
+  });
+
+  it('Research shows only research stories', async () => {
+    const el = await renderApp();
+    await pick(el, 'Research');
+    expect(localStorage.getItem('pmds:lane')).toBe('research');
+    expect(el.querySelectorAll('.feed-item[data-id]')).toHaveLength(0);
+    expect(el.querySelector('.strip-filter')!.textContent).toBe('Research');
+  });
+});
+
 describe('the menu', () => {
-  it('owner: profile, the lane switch, Feed, Companies, Add, then Spending and Beta testers', async () => {
+  it('owner: the two tiles, then Add, Spending and Beta testers, with no icons', async () => {
     const el = await renderApp('owner');
     await click(el.querySelector('.strip-menu'));
     const m = menu()!;
-    expect(m).not.toBeNull();
-    expect([...m.querySelectorAll('.menu-seg button')].map((b) => b.textContent)).toEqual(['All', 'Companies', 'Blogs', 'Research']);
-    expect([...m.querySelectorAll('.menu-row')].map((b) => b.firstChild && (b.querySelector('.rt')!.firstChild!.textContent))).toEqual(['Feed', 'Companies', 'Add to library', 'Spending this month', 'Beta testers']);
-    expect(m.querySelector('.menu-prof')).not.toBeNull();
+    expect([...m.querySelectorAll('.menu-stat')].map((b) => b.textContent)).toEqual(['0day streak', '0stories read']);
+    expect([...m.querySelectorAll('.menu-row')].map((b) => b.textContent)).toEqual(['Add to library', 'Spending this month', 'Beta testers']);
+    expect(m.querySelector('.menu-stats svg, .menu-rows svg')).toBeNull();
+    expect(m.querySelector('.menu-seg')).toBeNull();
   });
 
-  it('tester: no Add and no owner rows', async () => {
+  it('tester: only the streak and stories read', async () => {
     const el = await renderApp('tester');
     await click(el.querySelector('.strip-menu'));
     const m = menu()!;
-    expect([...m.querySelectorAll('.menu-row .rt')].map((r) => r.firstChild!.textContent)).toEqual(['Feed', 'Companies']);
+    expect(m.querySelectorAll('.menu-stat')).toHaveLength(2);
+    expect(m.querySelectorAll('.menu-row')).toHaveLength(0);
     expect(m.textContent).not.toContain('Spending');
-    expect(m.textContent).not.toContain('Beta testers');
-    expect(m.textContent).not.toContain('Owner');
+  });
+
+  it('a tile opens your progress as a page with Back in its bar', async () => {
+    const el = await renderApp();
+    await click(el.querySelector('.strip-menu'));
+    await click(document.querySelector('.menu-stat'));
+    const page = document.querySelector('.gpage[role="dialog"]')!;
+    expect(page.getAttribute('aria-label')).toBe('Your progress');
+    expect(page.querySelector('.strip-filter, .strip-cos')).toBeNull();
+    await click(page.querySelector('button[aria-label="Back to the feed"]'));
+    expect(document.querySelector('.gpage')).toBeNull();
   });
 
   it('Esc closes it, and so does a tap outside it', async () => {
@@ -112,26 +155,7 @@ describe('the menu', () => {
     expect(menu()).toBeNull();
   });
 
-  it('the lane switch filters the feed and is remembered', async () => {
-    const el = await renderApp();
-    await click(el.querySelector('.strip-menu'));
-    await click([...document.querySelectorAll('.menu-seg button')].find((b) => b.textContent === 'Blogs'));
-    expect(document.querySelector('.menu-seg button.on')!.textContent).toBe('Blogs');
-    expect([...el.querySelectorAll('.feed-item[data-id]')].map((x) => (x as HTMLElement).dataset.id)).toEqual(['blog-story']);
-    expect(localStorage.getItem('pmds:lane')).toBe('blog');
-  });
-
-  it('the Research lane shows only research stories and its tag reads "Research only"', async () => {
-    const el = await renderApp();
-    await click(el.querySelector('.strip-menu'));
-    await click([...document.querySelectorAll('.menu-seg button')].find((b) => b.textContent === 'Research'));
-    expect(document.querySelector('.menu-seg button.on')!.textContent).toBe('Research');
-    expect(localStorage.getItem('pmds:lane')).toBe('research');
-    expect(el.querySelectorAll('.feed-item[data-id]')).toHaveLength(0);
-    expect(document.body.textContent).toContain('Research only');
-  });
-
-  it('opens Spending and Beta testers for the owner', async () => {
+  it('opens Spending for the owner', async () => {
     const el = await renderApp();
     await click(el.querySelector('.strip-menu'));
     await click(row('Spending'));
@@ -140,42 +164,17 @@ describe('the menu', () => {
   });
 });
 
-describe('the lane tag', () => {
-  it('reads "Companies only" under the strip, and its x clears the lane', async () => {
-    localStorage.setItem('pmds:lane', 'company');
+describe('All companies', () => {
+  it('opens from the 4-block button with search and logo tiles; a tile opens the company page', async () => {
     const el = await renderApp();
-    const tag = el.querySelector('.under-strip .gtag')!;
-    expect(tag.textContent).toContain('Companies only');
-    expect([...el.querySelectorAll('.feed-item[data-id]')]).toHaveLength(1);
-    await click(tag.querySelector('.gtag-x'));
-    expect(el.querySelector('.under-strip .gtag')).toBeNull();
-    expect([...el.querySelectorAll('.feed-item[data-id]')]).toHaveLength(2);
-    expect(localStorage.getItem('pmds:lane')).toBeNull();
-  });
-});
-
-describe('the Companies page', () => {
-  it('opens from the menu with search and tiles; the funnel filters the feed and shows a tag; the tile opens the company page', async () => {
-    const el = await renderApp();
-    await click(el.querySelector('.strip-menu'));
-    await click(row('Companies'));
+    await click(el.querySelector('.strip-cos'));
     const page = document.querySelector('.gpage.companies-page')!;
-    expect(page.getAttribute('aria-label')).toBe('Companies');
+    expect(page.getAttribute('aria-label')).toBe('All companies');
     expect(page.querySelector('.strip button[aria-label="Back to the feed"]')).not.toBeNull();
     const tiles = () => [...page.querySelectorAll('.co-tile')].map((b) => b.textContent);
-    expect(tiles()[0]).toBe('Everything');
     const input = page.querySelector<HTMLInputElement>('input[type="search"]')!;
     await act(async () => { fireEvent.change(input, { target: { value: 'figm' } }); });
     expect(tiles()).toEqual(['Figma']);
-    await click(page.querySelector('button[aria-label="Filter feed to Figma"]'));
-    expect(document.querySelector('.gpage')).toBeNull();
-    expect(el.querySelector('.under-strip .gtag')!.textContent).toContain('Figma only');
-    expect([...el.querySelectorAll('.feed-item[data-id]')].map((x) => (x as HTMLElement).dataset.id)).toEqual(['co-story']);
-    await click(el.querySelector('button[aria-label="Clear the Figma filter"]'));
-    expect([...el.querySelectorAll('.feed-item[data-id]')]).toHaveLength(2);
-    // the company page from its tile, with Back to the Companies page it came from
-    await click(el.querySelector('.strip-menu'));
-    await click(row('Companies'));
     await click(document.querySelector('.co-tile[aria-label="About Figma: its posts and coverage"]'));
     expect(document.querySelector('.cpage .strip button[aria-label="Back to Companies"]')).not.toBeNull();
   });

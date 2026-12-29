@@ -81,7 +81,7 @@ export function Welcome({ name, onStart }: { name?: string; onStart: () => void 
       <div className="welcome-inner">
         <p className="welcome-eyebrow">
           <img src="/favicon.svg" alt="" width={22} height={22} />
-          PM Doomscroller <span className="welcome-beta">Beta</span>
+          Quick <span className="welcome-beta">Beta</span>
         </p>
         <h1 id="welcome-title" className="welcome-h">
           {name ? <span className="welcome-hi">Welcome {name}!</span> : null}

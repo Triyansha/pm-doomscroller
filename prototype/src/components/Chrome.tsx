@@ -3,7 +3,7 @@
 // that opens Profile and a menu button; the menu (a panel on a phone, a dropdown on a computer); the lane and
 // filter tags; and the full chrome pages (Companies, Profile) that share the strip with a Back button.
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowLeft, ArrowUp, CaretRight, Coins, Flame, Funnel, Lightning, List, MagnifyingGlass, Plus, SquaresFour, UsersThree, X, ArrowsDownUp } from '@phosphor-icons/react';
+import { ArrowLeft, Check, List, MagnifyingGlass, Sliders, SquaresFour, X } from '@phosphor-icons/react';
 import { useDialog } from '../dialog';
 import { COMPANIES } from '../data/companies';
 import { Logo } from './Logo';
@@ -39,15 +39,19 @@ export const tintStyle = (t: Tint) => ({ ['--hb' as string]: String(t.hue) }) as
 /** What the strip and the menu need from the app; the pages read it so they draw the same strip. */
 export type ChromeApi = {
   streak: number;
-  xp: number;
-  level: { name: string; pct: number; next?: { name: string; xp: number } | null };
+  /** stories finished on this device or account */
+  read: number;
   menuOpen: boolean;
   openMenu: () => void;
-  openProfile: () => void;
   goHome: () => void;
+  lane: Lane | null;
+  setLane: (l: Lane | null) => void;
+  openCompanies: () => void;
+  /** a chrome page (Companies, Profile) is open: the bar drops the feed buttons */
+  page?: boolean;
 };
 const noop = () => {};
-const ChromeCtx = createContext<ChromeApi>({ streak: 0, xp: 0, level: { name: '', pct: 0 }, menuOpen: false, openMenu: noop, openProfile: noop, goHome: noop });
+const ChromeCtx = createContext<ChromeApi>({ streak: 0, read: 0, menuOpen: false, openMenu: noop, goHome: noop, lane: null, setLane: noop, openCompanies: noop });
 export const ChromeProvider = ChromeCtx.Provider;
 export const useChrome = () => useContext(ChromeCtx);
 
@@ -66,54 +70,114 @@ export function useWide(): boolean {
   return wide;
 }
 
-function Mark({ size = 22 }: { size?: number }) {
-  return <img className="strip-mark" src="/favicon.svg" alt="" width={size} height={size} />;
+/** Quick's mark: a smiling television in aqua (owner, 2026-12-29). Drawn inline so it takes no request. */
+export function Mark({ size = 30 }: { size?: number }) {
+  return (
+    <svg className="strip-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M12 8.5L9 3.5M20 8.5l3-5" stroke="var(--signal)" strokeWidth="2" strokeLinecap="round" fill="none" />
+      <circle cx="9" cy="3.2" r="1.7" fill="var(--signal)" />
+      <circle cx="23" cy="3.2" r="1.7" fill="var(--signal)" />
+      <rect x="3.5" y="8" width="25" height="18.5" rx="6.5" fill="var(--signal)" />
+      <rect x="7.5" y="11.5" width="17" height="11.5" rx="4" fill="var(--chrome)" />
+      <circle cx="13" cy="16.4" r="1.4" fill="var(--signal)" />
+      <circle cx="19" cy="16.4" r="1.4" fill="var(--signal)" />
+      <path d="M13.6 19.4c1.4 1.4 3.4 1.4 4.8 0" stroke="var(--signal)" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+      <rect x="8.5" y="26" width="3.5" height="2.8" rx="1.2" fill="var(--signal)" />
+      <rect x="20" y="26" width="3.5" height="2.8" rx="1.2" fill="var(--signal)" />
+    </svg>
+  );
 }
 
-export function StreakChip({ onClick }: { onClick?: () => void }) {
-  const { streak, xp, level, openProfile } = useChrome();
+export const APP_NAME = 'Quick';
+
+const LANE_NAME: Record<Lane, string> = { company: 'Companies', blog: 'Blogs', research: 'Research' };
+const LANES: [Lane | null, string][] = [
+  [null, 'Everything'],
+  ['company', 'Companies'],
+  ['blog', 'Blogs'],
+  ['research', 'Research'],
+];
+
+/** The filter list under the filter button: Everything, Companies, Blogs, Research (owner, 2026-12-29). */
+function FilterList({ lane, setLane, onClose }: { lane: Lane | null; setLane: (l: Lane | null) => void; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialog(ref, onClose);
   return (
-    <button type="button" className="strip-streak" onClick={onClick ?? openProfile} aria-label={`Progress: ${streak} day streak, ${xp} xp, level ${level.name}. Open your profile`}>
-      <Flame size={16} weight="fill" className="flame" aria-hidden="true" />
-      <span>{streak}</span>
-      <span className="ring" style={{ ['--p' as string]: level.pct }} aria-hidden="true" />
-    </button>
+    <div className="filter-scrim" onClick={onClose}>
+      <div className="filter-list" role="dialog" aria-modal="true" aria-label="Show" tabIndex={-1} ref={ref} onClick={(e) => e.stopPropagation()}>
+        {LANES.map(([l, label]) => (
+          <button
+            type="button"
+            key={label}
+            role="menuitemradio"
+            aria-checked={lane === l}
+            className={lane === l ? 'on' : ''}
+            onClick={() => {
+              setLane(l);
+              onClose();
+            }}
+          >
+            <span>{label}</span>
+            {lane === l && <Check size={18} weight="bold" aria-hidden="true" />}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
 /**
- * The top strip. `back`: on a chrome page, Back replaces the mark at the left. `tags`: the lane and filter
- * tags, drawn inside the strip on a computer. `inert`: a picture of the strip (behind the welcome).
+ * The top bar: the TV and "Quick", the filter button, the All companies button and the menu (owner, 2026-12-29:
+ * fewer icons on top). `back`: on a chrome page, Back replaces the mark at the left and the feed buttons go.
+ * `tags`: the company and offline tags, drawn inside the bar on a computer. `inert`: a picture of the bar.
  */
 export function Strip({ back, tint = CHROME_TINT, tags, inert, className = '' }: { back?: { label: string; onClick: () => void }; tint?: Tint; tags?: ReactNode; inert?: boolean; className?: string }) {
-  const { menuOpen, openMenu, goHome } = useChrome();
+  const { menuOpen, openMenu, goHome, lane, setLane, openCompanies, page } = useChrome();
+  const [filterOpen, setFilterOpen] = useState(false);
+  const feedButtons = !back && !page;
   return (
-    <header className={`strip glass ${tintClass(tint)} ${className}`} style={tintStyle(tint)} {...(inert ? { inert: '', 'aria-hidden': true } : {})}>
+    <header className={`strip ${tintClass(tint)} ${className}`} style={tintStyle(tint)} {...(inert ? { inert: '', 'aria-hidden': true } : {})}>
       {back ? (
         <button type="button" className="strip-back" onClick={back.onClick} aria-label={back.label}>
           <ArrowLeft size={18} weight="bold" aria-hidden="true" />
         </button>
       ) : null}
-      <button type="button" className="strip-brand" onClick={goHome} aria-label="PM Doomscroller: jump to the newest story">
+      <button type="button" className="strip-brand" onClick={goHome} aria-label={`${APP_NAME}: jump to the newest story`}>
         {!back && <Mark />}
-        <b>PM Doomscroller</b>
+        <b>{APP_NAME}</b>
       </button>
       {tags}
       <span className="strip-gap" />
-      <StreakChip />
-      <button type="button" className={`strip-menu${menuOpen ? ' open' : ''}`} onClick={openMenu} aria-label={menuOpen ? 'Close the menu' : 'Menu'} aria-haspopup="dialog" aria-expanded={menuOpen}>
+      {feedButtons && (
+        <>
+          <button
+            type="button"
+            className={`strip-filter${lane ? ' on' : ''}`}
+            onClick={() => setFilterOpen((o) => !o)}
+            aria-label={lane ? `Filter: ${LANE_NAME[lane]} only` : 'Filter: everything'}
+            aria-haspopup="dialog"
+            aria-expanded={filterOpen}
+          >
+            <Sliders size={20} weight="bold" aria-hidden="true" />
+            {lane && <span>{LANE_NAME[lane]}</span>}
+          </button>
+          <button type="button" className="strip-cos" onClick={openCompanies} aria-label="All companies">
+            <SquaresFour size={20} weight="bold" aria-hidden="true" />
+          </button>
+        </>
+      )}
+      <button type="button" className={`strip-menu${menuOpen ? ' open' : ''}`} onClick={openMenu} aria-label={menuOpen ? 'Close the menu' : 'Menu: streak and stories read'} aria-haspopup="dialog" aria-expanded={menuOpen}>
         {menuOpen ? <X size={20} weight="bold" aria-hidden="true" /> : <List size={22} aria-hidden="true" />}
       </button>
+      {filterOpen && !inert && <FilterList lane={lane} setLane={setLane} onClose={() => setFilterOpen(false)} />}
     </header>
   );
 }
 
-const LANE_NAME: Record<Lane, string> = { company: 'Companies', blog: 'Blogs', research: 'Research' };
-
-/** "Companies only ×", "Netflix only ×", "Offline": what is narrowing or feeding the feed, one tap to clear. */
-export function Tags({ lane, onClearLane, filter, filterName, onClearFilter, offline, inStrip, tint }: { lane: Lane | null; onClearLane: () => void; filter: string | null; filterName?: string; onClearFilter: () => void; offline: boolean; inStrip: boolean; tint: Tint }) {
-  if (!lane && !filter && !offline) return null;
-  const cls = inStrip ? 'gtag in' : `gtag glass ${tintClass(tint)}`;
+/** "Netflix only ×", "Offline": a company filter or the offline note, one tap to clear. The lane shows on the filter button. */
+export function Tags({ filter, filterName, onClearFilter, offline, inStrip, tint }: { filter: string | null; filterName?: string; onClearFilter: () => void; offline: boolean; inStrip: boolean; tint: Tint }) {
+  if (!filter && !offline) return null;
+  const cls = inStrip ? 'gtag in' : `gtag ${tintClass(tint)}`;
   const st = inStrip ? undefined : tintStyle(tint);
   const items = (
     <>
@@ -122,15 +186,6 @@ export function Tags({ lane, onClearLane, filter, filterName, onClearFilter, off
           <Logo slug={filter} size={14} />
           <span>{filterName ?? filter} only</span>
           <button type="button" className="gtag-x" onClick={onClearFilter} aria-label={`Clear the ${filterName ?? filter} filter`}>
-            <X size={12} weight="bold" aria-hidden="true" />
-          </button>
-        </span>
-      )}
-      {lane && (
-        <span className={cls} style={st}>
-          <span className="gtag-dot" aria-hidden="true" />
-          <span>{LANE_NAME[lane]} only</span>
-          <button type="button" className="gtag-x" onClick={onClearLane} aria-label={`Show everything, not just ${LANE_NAME[lane].toLowerCase()}`}>
             <X size={12} weight="bold" aria-hidden="true" />
           </button>
         </span>
@@ -147,143 +202,54 @@ export function Tags({ lane, onClearLane, filter, filterName, onClearFilter, off
 
 export type MenuProps = {
   owner: boolean;
-  lane: Lane | null;
-  setLane: (l: Lane | null) => void;
-  tint: Tint;
   wide: boolean;
   onClose: () => void;
   onFeed: () => void;
-  onCompanies: () => void;
   onProfile: () => void;
   onAdd: () => void;
   onCost: () => void;
   onTesters: () => void;
 };
 
-const LANES: [Lane | null, string][] = [
-  [null, 'All'],
-  ['company', 'Companies'],
-  ['blog', 'Blogs'],
-  ['research', 'Research'],
-];
-const KEYS: [string[], string][] = [
-  [['↑', '↓'], 'Previous or next story'],
-  [['←', '→'], 'Slides in a story'],
-  [['M'], 'Mind map'],
-  [['O'], 'Open the reader'],
-  [['B'], 'Save this slide'],
-  [['?'], 'All shortcuts'],
-  [['Esc'], 'Close this menu'],
-];
-// the full list stays in the ? sheet (Sheets.tsx SHORTCUTS); the dropdown names the everyday keys
-
-/** The menu: on a phone the strip grows down into this panel; on a computer it is a dropdown under the button. */
-export function Menu({ owner, lane, setLane, tint, wide, onClose, onFeed, onCompanies, onProfile, onAdd, onCost, onTesters }: MenuProps) {
+/**
+ * The menu: your day streak and stories read, nothing else (owner, 2026-12-28), and no icons (2026-12-29).
+ * The owner also gets Add to library, Spending and Beta testers under them.
+ */
+export function Menu({ owner, wide, onClose, onFeed, onProfile, onAdd, onCost, onTesters }: MenuProps) {
   const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, onClose);
-  const { streak, xp, level } = useChrome();
-  const companies = useMemo(() => COMPANIES.filter((c) => !c.links.some((l) => l.label === '_publisher')).length, []);
+  const { streak, read } = useChrome();
   return (
     <div className={`menu-scrim${wide ? ' wide' : ''}`} onClick={onClose}>
-      <div
-        className={`menu glass thick ${tintClass(tint)}${wide ? ' menu-drop' : ''}`}
-        style={tintStyle(tint)}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menu"
-        tabIndex={-1}
-        ref={ref}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className={`menu${wide ? ' menu-drop' : ''}`} role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1} ref={ref} onClick={(e) => e.stopPropagation()}>
         {!wide && (
           <div className="menu-head">
-            <button type="button" className="strip-brand" onClick={onFeed} aria-label="PM Doomscroller: jump to the newest story">
+            <button type="button" className="strip-brand" onClick={onFeed} aria-label={`${APP_NAME}: jump to the newest story`}>
               <Mark />
-              <b>PM Doomscroller</b>
+              <b>{APP_NAME}</b>
             </button>
             <span className="strip-gap" />
-            <StreakChip onClick={onProfile} />
             <button type="button" className="strip-menu open" onClick={onClose} aria-label="Close the menu">
               <X size={20} weight="bold" aria-hidden="true" />
             </button>
           </div>
         )}
-        <button type="button" className="menu-prof" onClick={onProfile} aria-label={`Profile: ${streak} day streak, ${xp} xp, level ${level.name}`}>
-          <span className="mp-stat">
-            <Flame size={16} weight="fill" className="flame" aria-hidden="true" />
+        <section className="menu-stats" aria-label="Your reading">
+          <button type="button" className="menu-stat streak" onClick={onProfile} aria-label={`${streak} day streak. Open your progress`}>
             <b>{streak}</b>
-            <small>day streak</small>
-          </span>
-          <span className="mp-stat">
-            <Lightning size={16} weight="fill" aria-hidden="true" />
-            <b>{xp}</b>
-            <small>xp</small>
-          </span>
-          <span className="mp-lv">
-            <b>{level.name}</b>
-            <span className="mp-meter" aria-hidden="true">
-              <i style={{ width: `${Math.round(level.pct * 100)}%` }} />
-            </span>
-            <small>Profile</small>
-          </span>
-          <CaretRight size={16} className="menu-chev" aria-hidden="true" />
-        </button>
-
-        <p className="menu-lbl" id="menu-show">Show</p>
-        <div className="menu-seg" role="group" aria-labelledby="menu-show">
-          {LANES.map(([l, label]) => (
-            <button type="button" key={label} className={lane === l ? 'on' : ''} aria-pressed={lane === l} onClick={() => setLane(l)}>
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <div className="menu-rows">
-          <button type="button" className="menu-row" onClick={onFeed}>
-            <span className="ri"><ArrowUp size={18} aria-hidden="true" /></span>
-            <span className="rt">Feed<small>Jump to the newest story</small></span>
+            <span>day streak</span>
           </button>
-          <button type="button" className="menu-row" onClick={onCompanies}>
-            <span className="ri"><SquaresFour size={18} aria-hidden="true" /></span>
-            <span className="rt">Companies<small>All {companies}, with search</small></span>
-            <CaretRight size={16} className="menu-chev" aria-hidden="true" />
+          <button type="button" className="menu-stat" onClick={onProfile} aria-label={`${read} stories read. Open your progress`}>
+            <b>{read}</b>
+            <span>{read === 1 ? 'story read' : 'stories read'}</span>
           </button>
-          {owner && (
-            <button type="button" className="menu-row add" onClick={onAdd}>
-              <span className="ri"><Plus size={18} weight="bold" aria-hidden="true" /></span>
-              <span className="rt">Add to library<small>A link or a PDF</small></span>
-            </button>
-          )}
-        </div>
+        </section>
         {owner && (
-          <>
-            <p className="menu-lbl">Owner</p>
-            <div className="menu-rows">
-              <button type="button" className="menu-row" onClick={onCost}>
-                <span className="ri"><Coins size={18} aria-hidden="true" /></span>
-                <span className="rt">Spending this month</span>
-                <CaretRight size={16} className="menu-chev" aria-hidden="true" />
-              </button>
-              <button type="button" className="menu-row" onClick={onTesters}>
-                <span className="ri"><UsersThree size={18} aria-hidden="true" /></span>
-                <span className="rt">Beta testers</span>
-                <CaretRight size={16} className="menu-chev" aria-hidden="true" />
-              </button>
-            </div>
-          </>
-        )}
-        {wide && (
-          <>
-            <p className="menu-lbl">Keyboard</p>
-            <dl className="menu-keys">
-              {KEYS.map(([k, d]) => (
-                <div key={d}>
-                  <dt>{k.map((x) => <kbd key={x}>{x}</kbd>)}</dt>
-                  <dd>{d}</dd>
-                </div>
-              ))}
-            </dl>
-          </>
+          <div className="menu-rows" aria-label="Owner">
+            <button type="button" className="menu-row" onClick={onAdd}>Add to library</button>
+            <button type="button" className="menu-row" onClick={onCost}>Spending this month</button>
+            <button type="button" className="menu-row" onClick={onTesters}>Beta testers</button>
+          </div>
         )}
       </div>
     </div>
@@ -294,9 +260,12 @@ export function Menu({ owner, lane, setLane, tint, wide, onClose, onFeed, onComp
 export function Page({ title, onClose, children, className = '' }: { title: string; onClose: () => void; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, onClose);
+  const chrome = useChrome();
   return (
     <div className={`gpage ${className}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
-      <Strip back={{ label: 'Back to the feed', onClick: onClose }} />
+      <ChromeCtx.Provider value={{ ...chrome, page: true }}>
+        <Strip back={{ label: 'Back to the feed', onClick: onClose }} />
+      </ChromeCtx.Provider>
       <div className="gpage-scroll">
         <h1 className="gpage-title">{title}</h1>
         {children}
@@ -305,37 +274,24 @@ export function Page({ title, onClose, children, className = '' }: { title: stri
   );
 }
 
-/** Companies, a full page from the menu: search, then a tile per company. A tap opens its page; the funnel filters the feed. */
-export function CompaniesPage({ filter, setFilter, onOpen, onClose }: { filter: string | null; setFilter: (s: string | null) => void; onOpen: (s: string) => void; onClose: () => void }) {
+/** All companies, a full page from the 4-block button: search, then a round logo tile per company; a tap opens its page. */
+export function CompaniesPage({ onOpen, onClose, current }: { onOpen: (s: string) => void; onClose: () => void; current?: string | null }) {
   const [q, setQ] = useState('');
   const all = useMemo(() => COMPANIES.filter((c) => !c.links.some((l) => l.label === '_publisher')), []);
   const shown = q.trim() ? all.filter((c) => c.name.toLowerCase().includes(q.trim().toLowerCase())) : all;
   return (
-    <Page title="Companies" onClose={onClose} className="companies-page">
+    <Page title="All companies" onClose={onClose} className="companies-page">
       <label className="gfield">
         <MagnifyingGlass size={18} aria-hidden="true" />
         <span className="sr-only">Search companies</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${all.length} companies`} autoComplete="off" />
       </label>
-      <p className="gpage-lede">Tap a company for its page. The funnel shows only its stories in the feed.</p>
       <ul className="co-grid">
-        {!q.trim() && (
-          <li>
-            <button className={`co-tile everything${filter === null ? ' on' : ''}`} onClick={() => (setFilter(null), onClose())} aria-pressed={filter === null}>
-              <span className="co-mark" aria-hidden="true"><ArrowsDownUp size={18} /></span>
-              <span>Everything</span>
-            </button>
-          </li>
-        )}
         {shown.map((c) => (
           <li key={c.slug}>
-            {/* the whole tile opens the company (owner, 2026-12-15); the small button narrows the feed */}
-            <button className={`co-tile${filter === c.slug ? ' on' : ''}`} onClick={() => onOpen(c.slug)} aria-label={`About ${c.name}: its posts and coverage`}>
-              <span className="co-mark" aria-hidden="true"><Logo slug={c.slug} size={20} /></span>
+            <button className={`co-tile${current === c.slug ? ' on' : ''}`} onClick={() => onOpen(c.slug)} aria-label={`About ${c.name}: its posts and coverage`}>
+              <span className="co-mark" aria-hidden="true"><Logo slug={c.slug} size={34} /></span>
               <span>{c.name}</span>
-            </button>
-            <button className="co-info co-filter" onClick={() => (setFilter(c.slug), onClose())} aria-pressed={filter === c.slug} aria-label={`Filter feed to ${c.name}`}>
-              <Funnel size={13} weight={filter === c.slug ? 'fill' : 'bold'} aria-hidden="true" />
             </button>
           </li>
         ))}

@@ -178,26 +178,19 @@ describe('opening a story from a company page', { timeout: 20_000 }, () => {
     expect(el.querySelector('.strip button[aria-label="Back to Figma"]')).not.toBeNull();
   });
 
-  it('a story the company filter hides clears the filter and opens; Back from a filtered feed returns to Companies', async () => {
+  it('a story the company filter hides clears the filter and opens; Back from a filtered feed returns to the company', async () => {
     const el = await renderApp([own, about, other]);
-    await click(el.querySelector('.strip-menu'));
-    await click([...document.querySelectorAll('.menu-row')].find((b) => b.textContent?.startsWith('Companies')));
-    // the whole tile opens the company page, whose Back goes to Companies
+    await click(el.querySelector('.strip-cos'));
+    // the whole tile opens the company page, whose Back goes to All companies
     await click(document.querySelector('.co-tile[aria-label^="About Figma"]'));
     expect(document.querySelector('.cpage .strip button[aria-label="Back to Companies"]')).not.toBeNull();
     await click(document.querySelector('.cpage .strip button[aria-label="Back to Companies"]'));
     expect(document.querySelector('.gpage.companies-page')).not.toBeNull();
-    // the funnel narrows the feed; Back in the strip returns to Companies and clears the filter
-    await click(document.querySelector('button[aria-label="Filter feed to Figma"]'));
-    expect(ids(el)).toEqual(['figma-own', 'about-figma']);
-    expect(await onScreen(el)).toBe('figma-own');
-    await click(el.querySelector('.strip button[aria-label="Back to Companies"]'));
-    expect(document.querySelector('.gpage.companies-page')).not.toBeNull();
-    expect(ids(el)).toEqual(['figma-own', 'other', 'about-figma']);
     // from the company page: only its stories in the feed, Back to the company page; opening a story it hides clears the filter
     await click(document.querySelector('.co-tile[aria-label^="About Figma"]'));
     await click(document.querySelector('.cpage-feed'));
     expect(ids(el)).toEqual(['figma-own', 'about-figma']);
+    expect(await onScreen(el)).toBe('figma-own');
     await click(el.querySelector('.strip button[aria-label="Back to Figma"]'));
     expect(document.querySelector('.cpage')).not.toBeNull();
     expect(ids(el)).toEqual(['figma-own', 'other', 'about-figma']);

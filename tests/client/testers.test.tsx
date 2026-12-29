@@ -40,7 +40,8 @@ describe('tester view', () => {
     await act(async () => fireEvent.click(el.querySelector('.strip-menu')!));
     expect(document.body.textContent).not.toContain('Add to library');
     await act(async () => fireEvent.keyDown(document.body, { key: 'Escape' }));
-    await act(async () => fireEvent.click(el.querySelector('.strip-streak')!));
+    await act(async () => fireEvent.click(el.querySelector('.strip-menu')!));
+    await act(async () => fireEvent.click(document.querySelector('.menu-stat')!));
     expect(document.body.textContent).not.toContain('Spending this month');
     expect(document.body.textContent).not.toContain('Beta testers');
   });
@@ -50,7 +51,8 @@ describe('tester view', () => {
     await act(async () => fireEvent.click(el.querySelector('.strip-menu')!));
     expect(document.body.textContent).toContain('Add to library');
     await act(async () => fireEvent.keyDown(document.body, { key: 'Escape' }));
-    await act(async () => fireEvent.click(el.querySelector('.strip-streak')!));
+    await act(async () => fireEvent.click(el.querySelector('.strip-menu')!));
+    await act(async () => fireEvent.click(document.querySelector('.menu-stat')!));
     expect(document.body.textContent).toContain('Spending this month');
     expect(document.body.textContent).toContain('Beta testers');
   });
@@ -145,9 +147,8 @@ describe('Companies | Blogs filter (owner, 2026-12-12; set from the glass menu s
     await act(async () => createRoot(el).render(<StoreProvider stories={[co, blog]}><App stories={[co, blog]} /></StoreProvider>));
     const ids = () => [...el.querySelectorAll('.feed-item[data-id]')].map((x) => (x as HTMLElement).dataset.id);
     const pick = async (label: string) => {
-      await act(async () => fireEvent.click(el.querySelector('.strip-menu')!));
-      await act(async () => fireEvent.click([...document.querySelectorAll('.menu-seg button')].find((b) => b.textContent === label)!));
-      await act(async () => fireEvent.keyDown(document.body, { key: 'Escape' }));
+      await act(async () => fireEvent.click(el.querySelector('.strip-filter')!));
+      await act(async () => fireEvent.click([...document.querySelectorAll('.filter-list button')].find((b) => b.textContent === label)!));
     };
     expect(ids()).toEqual(['co-story', 'blog-story']);
     await pick('Companies');
@@ -155,7 +156,7 @@ describe('Companies | Blogs filter (owner, 2026-12-12; set from the glass menu s
     expect(localStorage.getItem('pmds:lane')).toBe('company');
     await pick('Blogs');
     expect(ids()).toEqual(['blog-story']);
-    await pick('All');
+    await pick('Everything');
     expect(ids()).toHaveLength(2);
     expect(localStorage.getItem('pmds:lane')).toBeNull();
   });

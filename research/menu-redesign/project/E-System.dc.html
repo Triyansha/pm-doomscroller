@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>E · Paper design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,600;6..72,700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#b8361d}a:hover{color:#8a2614}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 760px; height: 844px; box-sizing: border-box; padding: 32px; background: #f7f2e8; color: #141414; font-family: Inter, system-ui, sans-serif; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px;">
+  <div style="display: flex; flex-direction: column; gap: 22px; min-width: 0;">
+    <div>
+      <p style="margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #6e675c;">Design system</p>
+      <h1 style="margin: 4px 0 0; font-family: Newsreader, Georgia, serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em;">Boom · Paper</h1>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 10px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #6e675c;">Colour</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{colors}}" as="c" hint-placeholder-count="8">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px #ebe3d3;">
+            <span style="width: 36px; height: 36px; border-radius: 8px; flex: none; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);"></span>
+            <span style="display: flex; flex-direction: column; min-width: 0;">
+              <b style="font-size: 13px; font-weight: 600;">{{c.name}}</b>
+              <small style="font-size: 11px; color: #5a544a;">{{c.hex}} · {{c.role}}</small>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #6e675c;">Type</h2>
+      <div style="display: flex; align-items: baseline; gap: 12px;"><b style="font-family: Newsreader, Georgia, serif; font-size: 27px; font-weight: 700; letter-spacing: -0.02em;">Boom</b><small style="font-size: 11px; color: #5a544a;">Wordmark · Newsreader 700 · 27</small></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: Newsreader, Georgia, serif; font-size: 32px; font-weight: 700; line-height: 1.05;">The product everyone wanted to kill</span><small style="font-size: 11px; color: #5a544a;">Story title · Newsreader 700 · 42 on a story</small></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; line-height: 1.55;">Positioning, told through one product and its team.</span><small style="font-size: 11px; color: #5a544a;">Body · Inter 400 · 17 / 1.55</small></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #6e675c;">Ramp · Leading Indicators</span><small style="font-size: 11px; color: #5a544a;">Source line · Inter 400 · 12 caps, 0.1 em</small></div>
+    </section>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 22px; min-width: 0;">
+    <section style="display: flex; flex-direction: column; gap: 10px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #6e675c;">Icons · 2 px stroke, ink</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+        <div style="padding: 10px 4px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px #ebe3d3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>All</div>
+        <div style="padding: 10px 4px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px #ebe3d3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><path d="M4 21V7l6-3v17M10 21h10V10l-10-3M7 9v1M7 13v1M14 13h2M14 17h2"/></svg>Companies</div>
+        <div style="padding: 10px 4px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px #ebe3d3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Blogs</div>
+        <div style="padding: 10px 4px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px #ebe3d3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 10h14l-5-10V3"/></svg>Research</div>
+        <div style="padding: 10px 4px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px #ebe3d3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All companies</div>
+        <div style="padding: 10px 4px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px #ebe3d3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#141414"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>10 slides</div>
+        <div style="padding: 10px 4px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px #ebe3d3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Deep dive</div>
+        <div style="padding: 10px 4px; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px #ebe3d3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#b8361d"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 1-9z"/></svg>Streak</div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #6e675c;">Controls</h2>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="display: flex; align-items: center;">
+          <button type="button" aria-pressed="true" style="height: 44px; border: 0; background: transparent; color: #b8361d; display: flex; align-items: center; gap: 5px; padding: 0 8px; font-size: 13px; font-weight: 600; box-shadow: inset 0 -2px 0 #b8361d;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>All</button>
+          <button type="button" aria-pressed="false" aria-label="Blogs" style="width: 40px; height: 44px; border: 0; background: transparent; color: #4a4540; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
+        </div>
+        <small style="font-size: 11px; color: #5a544a;">Type filter: on is red with its name and an underline</small>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="display: flex; gap: 8px;">
+          <button type="button" aria-pressed="true" aria-label="10-slide version" style="height: 44px; border: 0; border-radius: 22px; padding: 0 14px; background: #141414; color: #f7f2e8; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600;"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>10</button>
+          <button type="button" aria-pressed="false" aria-label="Deep dive" style="height: 44px; border: 0; border-radius: 22px; padding: 0 14px; background: transparent; color: #141414; display: flex; align-items: center; gap: 6px; font-size: 14px; box-shadow: inset 0 0 0 1px #cfc4ae;"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg>44</button>
+        </div>
+        <small style="font-size: 11px; color: #5a544a;">Story length: black when on, outlined when off</small>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="height: 52px; flex-grow: 1; border-bottom: 1px solid #e2d9c8; display: flex; align-items: center; padding: 0 4px; font-size: 13px; color: #3a3631;">Top bar: flat paper, one hairline</span>
+        <small style="font-size: 11px; color: #5a544a; width: 140px;">No glass, no shadow. The page is the surface.</small>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #6e675c;">Shape and spacing</h2>
+      <div style="display: flex; gap: 10px; align-items: flex-end;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;"><span style="width: 56px; height: 40px; border-radius: 22px; background: #e9e1d2;"></span><small style="font-size: 11px; color: #5a544a;">Pill 22</small></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;"><span style="width: 56px; height: 40px; border-radius: 16px; background: #e9e1d2;"></span><small style="font-size: 11px; color: #5a544a;">Card 16</small></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;"><span style="width: 56px; height: 40px; border-radius: 30px 30px 0 0; background: #e9e1d2;"></span><small style="font-size: 11px; color: #5a544a;">Sheet 30</small></div>
+        <span style="flex-grow: 1;"></span>
+        <small style="font-size: 11px; color: #5a544a; text-align: right;">Spacing 4 · 8 · 18 · 24<br>Tap targets 44 px</small>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { colors: [
+      { name: 'Paper', hex: '#F7F2E8', role: 'ground' },
+      { name: 'Card', hex: '#FFFFFF', role: 'tiles' },
+      { name: 'Ink', hex: '#141414', role: 'text, on' },
+      { name: 'Brick', hex: '#B8361D', role: 'accent, streak' },
+      { name: 'Graphite', hex: '#3A3631', role: 'body' },
+      { name: 'Pencil', hex: '#6E675C', role: 'quiet text' },
+      { name: 'Rule', hex: '#E2D9C8', role: 'hairlines' },
+      { name: 'Linen', hex: '#E9E1D2', role: 'off states' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

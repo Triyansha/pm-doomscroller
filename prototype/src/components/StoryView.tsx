@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
-import { BookmarkSimple, BookOpenText, CaretLeft, CaretRight, Check, TreeStructure } from '@phosphor-icons/react';
+import { BookmarkSimple, BookOpen, BookOpenText, CaretLeft, CaretRight, Check, Lightning, TreeStructure } from '@phosphor-icons/react';
 import type { Story } from '../types';
 import { SlideBody, type Where } from './Slides';
 import { CompanyChip, Logo } from './Logo';
@@ -179,14 +179,15 @@ export function StoryView({
           </span>
         )}
         {hasShort && (
-          <button
-            className={`depth-btn${deep ? ' on' : ''}`}
-            onClick={switchDepth}
-            aria-pressed={deep}
-            aria-label={deep ? `Back to the short version, ${full.short!.length} slides` : `Open the deep dive, ${full.slides.length} slides`}
-          >
-            {deep ? 'Short version' : `Deep dive, ${full.slides.length}`}
-          </button>
+          // two round icons: the bolt is the short version, the book the deep dive (owner, 2026-12-28)
+          <span className="depth" role="group" aria-label="Story length">
+            <button className={`depth-btn${!deep ? ' on' : ''}`} onClick={() => deep && switchDepth()} aria-pressed={!deep} aria-label={`Short version, ${full.short!.length} slides`} title="Short version">
+              <Lightning size={15} weight="fill" aria-hidden="true" />
+            </button>
+            <button className={`depth-btn${deep ? ' on' : ''}`} onClick={() => !deep && switchDepth()} aria-pressed={deep} aria-label={`Deep dive, ${full.slides.length} slides`} title="Deep dive">
+              <BookOpen size={15} weight="bold" aria-hidden="true" />
+            </button>
+          </span>
         )}
         <span className="count" aria-live="polite">
           {idx + 1}/{story.slides.length}

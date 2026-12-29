@@ -1,23 +1,25 @@
-/* PM Doomscroller prototype. Story surfaces wear Hallmark themes (see src/theme.ts); the app chrome is its own quiet layer. */
+/* Quick (was PM Doomscroller). Story surfaces wear Hallmark themes (see src/theme.ts); the app chrome is its own quiet layer. */
 :root {
   /* chrome palette: Midnight Volt (glass D1, owner 2026-12-12; research/liquid-glass-mockups/index.html .pal-volt) */
-  --chrome: oklch(13% 0.035 275);
-  --chrome-2: oklch(19% 0.042 275);
-  --chrome-ink: oklch(96% 0.01 260);
-  --chrome-muted: oklch(74% 0.035 270);
-  --chrome-rule: oklch(29% 0.045 275);
-  --card: oklch(18% 0.042 275);
-  --tile: oklch(25% 0.048 275);
-  --signal: oklch(86% 0.14 198); /* accent on dark glass and the chrome */
-  --on-signal: oklch(17% 0.035 275);
+  /* Quick, design system F in aqua (owner, 2026-12-29; research/menu-redesign, page "Round 3 · Aqua") */
+  --chrome: #0a0a0a;
+  --chrome-2: #171717;
+  --chrome-ink: #f4f4f0;
+  --chrome-muted: #a3a39b;
+  --chrome-rule: #262626;
+  --card: #171717;
+  --tile: #1c1c1c;
+  --signal: #3fe3d4; /* aqua: the accent on the chrome */
+  --signal-deep: #0f2624;
+  --on-signal: #0a0a0a;
   --signal-l: oklch(50% 0.1 205); /* accent on light glass (over a light story paper) */
   --on-signal-l: oklch(98% 0.006 200);
   --flame: oklch(80% 0.16 70);
   --flame-l: oklch(58% 0.16 60);
   --ok: oklch(76% 0.15 155);
   --bad: oklch(70% 0.17 25);
-  --focus: oklch(86% 0.14 198);
-  --scrim: oklch(8% 0.02 275 / 0.42);
+  --focus: #3fe3d4;
+  --scrim: rgb(0 0 0 / 0.55);
   --accent-fg: var(--signal); /* accent as text / marks; a story's theme overrides it (src/theme.ts) */
   --accent-2-fg: var(--signal);
   /* the glass strip: 50px, 8px under the top edge (or under the notch in the home-screen app) */
@@ -27,7 +29,7 @@
   --strip-bottom: calc(var(--strip-top) + var(--strip-h));
   /* the duckling and the slide footer share the bottom row */
   --foot-b: max(12px, env(safe-area-inset-bottom));
-  --ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ui: "Space Grotesk", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-glass: cubic-bezier(0.3, 1.2, 0.4, 1);
   /* glass material: one recipe; the band (light or dark, from the paper under it) sets tint and ink */
@@ -1058,3 +1060,63 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 .profile-page .cost-link { display: inline-flex; margin: 4px 8px 10px 0; background: oklch(100% 0 0 / 0.08); border-color: transparent; }
 .keep-going { display: flex; width: 100%; }
 .keep-going { margin-top: 20px; height: 52px; justify-content: center; font-size: 16px; font-weight: 600; }
+
+/* ================= Quick: design system F in aqua (owner, 2026-12-29) =================
+   Solid black bar and panels, aqua accent, round 44px buttons, Space Grotesk. Overrides the glass D1 rules above. */
+.strip, .menu, .filter-list { --g-ink: var(--chrome-ink); --g-ink-2: var(--chrome-muted); --g-press: var(--tile); --g-sel: #262626; --g-signal: var(--signal); --g-on-signal: var(--on-signal); }
+.strip { background: var(--chrome); color: var(--chrome-ink); box-shadow: 0 0 0 1px var(--chrome-rule); gap: 0 8px; padding: 0 4px 0 8px; font-family: var(--ui); }
+.strip-brand { gap: 6px; padding: 0 6px 0 2px; }
+.strip-brand b { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+.strip-mark { border-radius: 0; }
+.strip-back { background: var(--tile); }
+.strip-back::before { display: none; }
+.strip-filter, .strip-cos, .strip-menu { flex: none; height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 22px; color: var(--chrome-ink); transition: background-color 0.15s, box-shadow 0.15s; }
+.strip-filter { background: var(--tile); padding: 0 12px; }
+.strip-filter:hover { background: #262626; }
+.strip-filter.on { background: var(--signal-deep); color: var(--signal); box-shadow: inset 0 0 0 2px var(--signal); padding: 0 14px 0 12px; font-size: 14px; font-weight: 600; }
+.strip-cos { background: var(--signal); color: var(--on-signal); }
+.strip-cos:hover { background: #7aeee4; }
+.strip-menu { background: transparent; }
+.strip-menu.open { background: var(--tile); }
+.strip button:active { transform: scale(0.96); }
+
+/* the filter list: drops from the filter button */
+.filter-scrim { position: fixed; inset: 0; z-index: 22; background: var(--scrim); animation: scrim-in 0.18s both; }
+.filter-list { position: fixed; top: calc(var(--strip-bottom) + 8px); right: max(10px, calc(50% - 320px)); width: min(260px, calc(100vw - 20px)); padding: 8px; border-radius: 26px; background: var(--chrome-2); color: var(--chrome-ink); box-shadow: inset 0 0 0 1px var(--chrome-rule), 0 18px 40px -12px rgb(0 0 0 / 0.7); display: grid; gap: 4px; font-family: var(--ui); animation: menu-drop 0.2s var(--ease) both; }
+.filter-list button { min-height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 18px; font-size: 16px; font-weight: 500; text-align: left; }
+.filter-list button:hover { background: var(--tile); }
+.filter-list button.on { background: var(--signal-deep); color: var(--signal); box-shadow: inset 0 0 0 2px var(--signal); font-weight: 600; }
+
+/* the menu: two tiles, day streak and stories read */
+.menu { background: var(--chrome); color: var(--chrome-ink); box-shadow: inset 0 0 0 1px var(--chrome-rule); font-family: var(--ui); padding: 0 10px 12px; gap: 10px; }
+.menu.menu-drop { background: var(--chrome-2); padding: 10px; }
+.menu-head { padding: 0 0 0 0; }
+.menu-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.menu-stat { min-height: 132px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 18px; border-radius: 26px; background: var(--tile); color: var(--chrome-ink); box-shadow: inset 0 0 0 1px #2c2c2c; text-align: left; }
+.menu-stat.streak { background: var(--signal); color: var(--on-signal); box-shadow: none; }
+.menu-stat b { font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.menu-stat span { font-size: 14px; font-weight: 500; }
+.menu-stat:not(.streak) span { color: #c9c9c2; }
+.menu-rows { padding: 0; gap: 4px; }
+.menu-row { min-height: 50px; padding: 0 16px; border-radius: 18px; background: var(--chrome-2); font-size: 15px; }
+.menu-row:hover { background: var(--tile); }
+
+/* All companies: round logo tiles, three across on a phone */
+.companies-page .co-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; margin-top: 14px; }
+@media (min-width: 560px) { .companies-page .co-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.companies-page .co-tile { min-height: 0; background: transparent; box-shadow: none; padding: 4px 0; gap: 8px; font-size: 13px; font-weight: 500; }
+.companies-page .co-tile:hover { background: transparent; }
+.companies-page .co-mark { width: 76px; height: 76px; border-radius: 50%; background: var(--chrome-ink); box-shadow: 0 0 0 3px var(--chrome), 0 0 0 5px var(--chrome-rule); transition: box-shadow 0.15s; }
+.companies-page .co-tile:hover .co-mark, .companies-page .co-tile.on .co-mark { box-shadow: 0 0 0 3px var(--chrome), 0 0 0 5px var(--signal); }
+.companies-page .gfield { border-radius: 25px; background: var(--tile); }
+
+/* story length: the bolt (short) and the book (deep dive), round */
+.depth { flex: none; display: inline-flex; gap: 6px; }
+.depth .depth-btn { width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 0; background: color-mix(in oklch, var(--ink) 12%, transparent); color: var(--ink); position: relative; }
+.depth .depth-btn::after { content: ""; position: absolute; inset: -6px; } /* 44px tap area */
+.depth .depth-btn.on { background: var(--signal); color: var(--on-signal); }
+.depth .depth-btn:hover:not(.on) { background: color-mix(in oklch, var(--ink) 20%, transparent); }
+.companies-page .co-mark { color: var(--chrome); }
+.strip-back { margin-right: 0; }
+.gtag:not(.in) { background: var(--chrome); color: var(--chrome-ink); box-shadow: inset 0 0 0 1px var(--chrome-rule); }
+.gtag.offline-chip { color: var(--chrome-muted); }

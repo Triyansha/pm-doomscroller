@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aqua design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3fe3d4}a:hover{color:#9ff3ea}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 760px; height: 844px; box-sizing: border-box; padding: 32px; background: #0a0a0a; color: #f4f4f0; font-family: 'Space Grotesk', system-ui, sans-serif; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px;">
+  <div style="display: flex; flex-direction: column; gap: 22px; min-width: 0;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <svg role="img" aria-label="Aqua logo, a smiling television" width="64" height="64" viewBox="0 0 32 32"><path d="M12 8.5L9 3.5M20 8.5l3-5" stroke="#3fe3d4" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="9" cy="3.2" r="1.7" fill="#3fe3d4"/><circle cx="23" cy="3.2" r="1.7" fill="#3fe3d4"/><rect x="3.5" y="8" width="25" height="18.5" rx="6.5" fill="#3fe3d4"/><rect x="7.5" y="11.5" width="17" height="11.5" rx="4" fill="#0a0a0a"/><circle cx="13" cy="16.4" r="1.4" fill="#3fe3d4"/><circle cx="19" cy="16.4" r="1.4" fill="#3fe3d4"/><path d="M13.6 19.4c1.4 1.4 3.4 1.4 4.8 0" stroke="#3fe3d4" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="8.5" y="26" width="3.5" height="2.8" rx="1.2" fill="#3fe3d4"/><rect x="20" y="26" width="3.5" height="2.8" rx="1.2" fill="#3fe3d4"/></svg>
+      <div>
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #a3a39b;">Design system</p>
+        <h1 style="margin: 2px 0 0; font-size: 34px; font-weight: 700; letter-spacing: -0.03em;">Aqua</h1>
+      </div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 10px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #a3a39b;">Colour</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{colors}}" as="c" hint-placeholder-count="8">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 18px; background: #171717; box-shadow: inset 0 0 0 1px #262626;">
+            <span style="width: 36px; height: 36px; border-radius: 18px; flex: none; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);"></span>
+            <span style="display: flex; flex-direction: column; min-width: 0;">
+              <b style="font-size: 13px; font-weight: 600;">{{c.name}}</b>
+              <small style="font-size: 11px; color: #a3a39b;">{{c.hex}} · {{c.role}}</small>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #a3a39b;">Type · Space Grotesk only</h2>
+      <div style="display: flex; align-items: baseline; gap: 12px;"><b style="font-size: 22px; font-weight: 700; letter-spacing: -0.03em;">Aqua</b><small style="font-size: 11px; color: #a3a39b;">Name · 700 · 22, beside the TV</small></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 30px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em;">Duolingo deleted its top tier</span><small style="font-size: 11px; color: #a3a39b;">Story title · 700 · 38 on a cover, 30 inside</small></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 16px; line-height: 1.5; color: #d2d2cb;">The premium plan stopped paying for itself.</span><small style="font-size: 11px; color: #a3a39b;">Body · 400 · 16 / 1.5</small></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: #3fe3d4;">12</span><small style="font-size: 11px; color: #a3a39b;">Stat number · 700 · 46</small></div>
+    </section>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 22px; min-width: 0;">
+    <section style="display: flex; flex-direction: column; gap: 10px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #a3a39b;">Top bar · four things only</h2>
+      <div style="height: 56px; border-radius: 28px; background: #171717; box-shadow: inset 0 0 0 1px #262626; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 12px;">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32"><path d="M12 8.5L9 3.5M20 8.5l3-5" stroke="#3fe3d4" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="9" cy="3.2" r="1.7" fill="#3fe3d4"/><circle cx="23" cy="3.2" r="1.7" fill="#3fe3d4"/><rect x="3.5" y="8" width="25" height="18.5" rx="6.5" fill="#3fe3d4"/><rect x="7.5" y="11.5" width="17" height="11.5" rx="4" fill="#0a0a0a"/><circle cx="13" cy="16.4" r="1.4" fill="#3fe3d4"/><circle cx="19" cy="16.4" r="1.4" fill="#3fe3d4"/><path d="M13.6 19.4c1.4 1.4 3.4 1.4 4.8 0" stroke="#3fe3d4" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+        <b style="font-size: 18px; font-weight: 700;">Aqua</b>
+        <span style="flex-grow: 1;"></span>
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: #262626; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f4f4f0" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: #3fe3d4; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4f4f0" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+      </div>
+      <small style="font-size: 11px; color: #a3a39b;">Logo and name · Filter · All companies · Menu (streak and stories read)</small>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #a3a39b;">Icons · 2 px stroke, in 40–48 px circles</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #c9c9c2;"><span style="width: 40px; height: 40px; border-radius: 20px; background: #1c1c1c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c9c2" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Everything</div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #c9c9c2;"><span style="width: 40px; height: 40px; border-radius: 20px; background: #1c1c1c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c9c2" stroke-width="2"><path d="M4 21V7l6-3v17M10 21h10V10l-10-3M7 9v1M7 13v1M14 13h2M14 17h2"/></svg></span>Companies</div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #c9c9c2;"><span style="width: 40px; height: 40px; border-radius: 20px; background: #1c1c1c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c9c2" stroke-width="2" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span>Blogs</div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #c9c9c2;"><span style="width: 40px; height: 40px; border-radius: 20px; background: #1c1c1c; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px #3fe3d4;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3fe3d4" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 10h14l-5-10V3"/></svg></span>Research · on</div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #c9c9c2;"><span style="width: 40px; height: 40px; border-radius: 20px; background: #3fe3d4; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#0a0a0a"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>10 slides</div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #c9c9c2;"><span style="width: 40px; height: 40px; border-radius: 20px; background: #262626; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f4f4f0" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg></span>Deep dive</div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #c9c9c2;"><span style="width: 40px; height: 40px; border-radius: 20px; background: #1c1c1c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#3fe3d4"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 1-9z"/></svg></span>Streak</div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #c9c9c2;"><span style="width: 40px; height: 40px; border-radius: 20px; background: #1c1c1c; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9c9c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Chosen</div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px;">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #a3a39b;">States</h2>
+      <span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #d2d2cb;"><span style="width: 14px; height: 14px; border-radius: 7px; box-shadow: inset 0 0 0 2px #3fe3d4;"></span>On or filtered: a 2 px aqua ring, aqua icon and name</span>
+      <span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #d2d2cb;"><span style="width: 14px; height: 14px; border-radius: 7px; background: #3fe3d4;"></span>Main action: solid aqua, black icon</span>
+      <span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #d2d2cb;"><span style="width: 14px; height: 14px; border-radius: 7px; background: #262626;"></span>Off: dark circle, grey icon</span>
+      <small style="font-size: 11px; color: #a3a39b; margin-top: 6px;">Corners: circle, tile 26, card 30 · Spacing 4 · 10 · 14 · 22 · 44 px tap area</small>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { colors: [
+      { name: 'Black', hex: '#0A0A0A', role: 'ground' },
+      { name: 'Card', hex: '#171717', role: 'story card' },
+      { name: 'Button', hex: '#1C1C1C', role: 'circles, menus' },
+      { name: 'Edge', hex: '#262626', role: 'lines, off' },
+      { name: 'Aqua', hex: '#3FE3D4', role: 'accent, on, logo' },
+      { name: 'Deep aqua', hex: '#0F2624', role: 'term boxes' },
+      { name: 'Chalk', hex: '#F4F4F0', role: 'text, logo tiles' },
+      { name: 'Smoke', hex: '#A3A39B', role: 'quiet text' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

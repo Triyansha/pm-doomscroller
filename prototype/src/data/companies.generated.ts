@@ -1303,6 +1303,13 @@ export const GENERATED: Company[] = [
     "url": "https://www.lennysnewsletter.com/p/how-duolingo-builds-product",
     "kind": "coverage",
     "publisher": "Lenny's Podcast"
+   },
+   {
+    "date": "2026-12-29",
+    "title": "Duolingo Drops Premium Tier After AI Feature Costs Plunge",
+    "url": "https://www.subscriptioninsider.com/blog/duolingo-drops-premium-tier-after-ai-feature-costs-plunge",
+    "kind": "coverage",
+    "publisher": "subscriptioninsider.com"
    }
   ]
  },
@@ -4128,6 +4135,13 @@ export const GENERATED: Company[] = [
     "title": "Opened early access to Inspect,",
     "url": "https://ramp.com/blog/introducing-inspect",
     "kind": "decision"
+   },
+   {
+    "date": "2026-12-23",
+    "title": "Subscribe to Leading Indicators",
+    "url": "https://ramp.com/series/leading-indicators",
+    "kind": "coverage",
+    "publisher": "Ramp Builders (engineering)"
    }
   ]
  },

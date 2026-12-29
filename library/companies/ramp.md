@@ -48,3 +48,4 @@ The co-founders say they wrote that mission "on a Post-it" seven years ago. The 
 - TechCrunch on $1B annualized revenue (2025-09-09, via Yahoo Finance): https://finance.yahoo.com/news/ramp-says-hit-1b-annualized-172312880.html (free)
 - Channel Insider on the $60B valuation and AI spend management: https://www.channelinsider.com/channel-business/news-ramp-60-billion-valuation-ai-spending-management/ (free)
 - Sacra company page, with revenue estimates (partly paywalled): https://sacra.com/c/ramp/
+- Ramp Builders (engineering), [Subscribe to Leading Indicators](https://ramp.com/series/leading-indicators) (2026-12-23). Added from a submission.

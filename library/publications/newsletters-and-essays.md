@@ -608,3 +608,8 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 | [ieee.org](https://ieee.org) | Not found | none | reader | unknown | 2026-12-19 |
 | [threadreaderapp.com](https://threadreaderapp.com) | Not found | none | reader | unknown | 2026-12-21 |
 | [therobotreport.com](https://therobotreport.com) | Not found | none | reader | unknown | 2026-12-21 |
+| [tomshardware.com](https://tomshardware.com) | Not found | none | reader | unknown | 2026-12-24 |
+| [epoch.ai](https://epoch.ai) | Not found | none | reader | unknown | 2026-12-25 |
+| [testingcatalog.com](https://testingcatalog.com) | Not found | none | iframe | unknown | 2026-12-25 |
+| [axios.com](https://axios.com) | Not found | none | external | unknown | 2026-12-25 |
+| [lesswrong.com](https://lesswrong.com) | Not found | none | iframe | unknown | 2026-12-29 |

@@ -612,3 +612,4 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 | [epoch.ai](https://epoch.ai) | Not found | none | reader | unknown | 2026-12-25 |
 | [testingcatalog.com](https://testingcatalog.com) | Not found | none | iframe | unknown | 2026-12-25 |
 | [axios.com](https://axios.com) | Not found | none | external | unknown | 2026-12-25 |
+| [lesswrong.com](https://lesswrong.com) | Not found | none | iframe | unknown | 2026-12-29 |

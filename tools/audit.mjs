@@ -124,7 +124,7 @@ for (const [W, H] of sizes) {
         const strip = document.querySelector('.strip'), sr = strip.getBoundingClientRect();
         if (sr.left < -0.5 || sr.right > innerWidth + 0.5) out.push(`strip is ${Math.round(sr.left)}..${Math.round(sr.right)} on a ${innerWidth}px screen`);
         const name = strip.querySelector('.strip-brand b');
-        if (!name || name.textContent !== 'PM Doomscroller' || name.scrollWidth > name.clientWidth + 0.5 || getComputedStyle(name).display === 'none') out.push('the app name is cut or hidden');
+        if (!name || name.textContent !== 'Quick' || name.scrollWidth > name.clientWidth + 0.5 || getComputedStyle(name).display === 'none') out.push('the app name is cut or hidden');
         const parts = [...strip.querySelectorAll(':scope > button, :scope > .gtags-in')].map((e) => ({ e, r: e.getBoundingClientRect() }));
         for (let i = 0; i < parts.length; i++) {
           const a = parts[i].r;
@@ -143,11 +143,11 @@ for (const [W, H] of sizes) {
       for (const d of r) issues.push({ storyId: 'strip', slideIndex: -1, size: `${W}x${H}${big ? '@200%' : ''}`, kind: 'overlap', px: 0, detail: d });
     }
     // The pages and the sheet that hold real data: Profile (Time block, weekly metrics, skill map, badges) as a page
-    // under the strip, Cost as a sheet, and the menu panel. Profile opens from the streak chip; Cost from inside it.
+    // under the strip, Cost as a sheet, and the menu panel. Profile opens from a menu tile; Cost from the menu.
     if (!only) {
       for (const [name, opener, root, body, head] of [
-        ['profile', ['.strip-streak'], '.gpage', '.gpage-scroll', '.gpage .strip-back'],
-        ['cost', ['.strip-streak', '.cost-link:not(.testers-link)'], '.sheet', '.sheet-body', '.sheet-head'],
+        ['profile', ['.strip-menu', '.menu-stat'], '.gpage', '.gpage-scroll', '.gpage .strip-back'],
+        ['cost', ['.strip-menu', '.menu-row:has-text("Spending this month")'], '.sheet', '.sheet-body', '.sheet-head'],
         ['menu', ['.strip-menu'], '.menu', '.menu', '.menu-head .strip-menu'],
       ]) {
         await p.keyboard.press('Escape').catch(() => {});
@@ -182,8 +182,7 @@ for (const [W, H] of sizes) {
         await p.keyboard.press('Escape').catch(() => {});
         await p.evaluate(() => document.querySelector('.feed')?.scrollTo({ top: 0 }));
         // Companies is a page from the menu (glass D1); its i buttons open a company's page
-        await p.click('.strip-menu');
-        await p.click('.menu-row:has-text("Companies")');
+        await p.click('.strip-cos');
         await p.click(`button[aria-label="About ${name}: its posts and coverage"]`);
         await p.waitForSelector('.cpage .bm');
         await p.waitForTimeout(300);

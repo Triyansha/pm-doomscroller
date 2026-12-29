@@ -191,11 +191,11 @@ const [DW, DH] = sizes[sizes.length - 1];
   const dialogs = [
     // glass D1: the menu (top right of the strip) holds Companies, Add and the owner rows; the streak chip opens Profile
     { name: 'menu', open: (p) => p.click('.strip-menu') },
-    { name: 'companies', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-row:has-text("Companies")'); } },
+    { name: 'companies', open: (p) => p.click('.strip-cos') },
     { name: 'cost', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-row:has-text("Spending this month")'); } },
-    { name: 'testers', open: async (p) => { await p.click('.strip-streak'); await p.click('.testers-link'); } }, // owner only, from inside Profile
-    { name: 'profile', open: (p) => p.click('.strip-streak') },
-    { name: 'submit', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-row.add'); } },
+    { name: 'testers', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-stat'); await p.click('.testers-link'); } }, // owner only, from inside Profile
+    { name: 'profile', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-stat'); } },
+    { name: 'submit', open: async (p) => { await p.click('.strip-menu'); await p.click('.menu-row:has-text("Add to library")'); } },
     { name: 'shortcuts', open: async (p) => { await p.focus('.strip-menu'); await p.keyboard.press('?'); }, opener: '.strip-menu' },
     { name: 'reader', open: (p) => p.click('.feed-item[data-id] .slide:first-child button[aria-label="Read the full original"]') },
     { name: 'company page', open: (p) => p.click('.feed-item[data-id] .company-chip') },
@@ -258,8 +258,7 @@ const [DW, DH] = sizes[sizes.length - 1];
 // unobscured focus ring on every control, with the rows, folds and money-map groups open.
 async function openBusinessPage(p, slug = 'Amazon') {
   await p.evaluate(() => { document.querySelector('.feed')?.scrollTo({ top: 0 }); });
-  await p.click('.strip-menu');
-  await p.click('.menu-row:has-text("Companies")');
+  await p.click('.strip-cos');
   await p.click(`button[aria-label="About ${slug}: its posts and coverage"]`);
   await p.waitForSelector('.cpage .bm', { timeout: 5000 });
   await p.evaluate(() => document.querySelectorAll('.cpage .bm details').forEach((d) => (d.open = true)));

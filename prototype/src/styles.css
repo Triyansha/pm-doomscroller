@@ -29,7 +29,8 @@
   --strip-bottom: calc(var(--strip-top) + var(--strip-h));
   /* the duckling and the slide footer share the bottom row */
   --foot-b: max(12px, env(safe-area-inset-bottom));
-  --ui: "Space Grotesk", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --quick: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif; /* Quick chrome type; stories keep --ui */
+  --ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-glass: cubic-bezier(0.3, 1.2, 0.4, 1);
   /* glass material: one recipe; the band (light or dark, from the paper under it) sets tint and ink */
@@ -1064,7 +1065,7 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 /* ================= Quick: design system F in aqua (owner, 2026-12-29) =================
    Solid black bar and panels, aqua accent, round 44px buttons, Space Grotesk. Overrides the glass D1 rules above. */
 .strip, .menu, .filter-list { --g-ink: var(--chrome-ink); --g-ink-2: var(--chrome-muted); --g-press: var(--tile); --g-sel: #262626; --g-signal: var(--signal); --g-on-signal: var(--on-signal); }
-.strip { background: var(--chrome); color: var(--chrome-ink); box-shadow: 0 0 0 1px var(--chrome-rule); gap: 0 8px; padding: 0 4px 0 8px; font-family: var(--ui); }
+.strip { background: var(--chrome); color: var(--chrome-ink); box-shadow: 0 0 0 1px var(--chrome-rule); gap: 0 8px; padding: 0 4px 0 8px; font-family: var(--quick); }
 .strip-brand { gap: 6px; padding: 0 6px 0 2px; }
 .strip-brand b { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
 .strip-mark { border-radius: 0; }
@@ -1082,13 +1083,13 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 
 /* the filter list: drops from the filter button */
 .filter-scrim { position: fixed; inset: 0; z-index: 22; background: var(--scrim); animation: scrim-in 0.18s both; }
-.filter-list { position: fixed; top: calc(var(--strip-bottom) + 8px); right: max(10px, calc(50% - 320px)); width: min(260px, calc(100vw - 20px)); padding: 8px; border-radius: 26px; background: var(--chrome-2); color: var(--chrome-ink); box-shadow: inset 0 0 0 1px var(--chrome-rule), 0 18px 40px -12px rgb(0 0 0 / 0.7); display: grid; gap: 4px; font-family: var(--ui); animation: menu-drop 0.2s var(--ease) both; }
+.filter-list { position: fixed; top: calc(var(--strip-bottom) + 8px); right: max(10px, calc(50% - 320px)); width: min(260px, calc(100vw - 20px)); padding: 8px; border-radius: 26px; background: var(--chrome-2); color: var(--chrome-ink); box-shadow: inset 0 0 0 1px var(--chrome-rule), 0 18px 40px -12px rgb(0 0 0 / 0.7); display: grid; gap: 4px; font-family: var(--quick); animation: menu-drop 0.2s var(--ease) both; }
 .filter-list button { min-height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 18px; font-size: 16px; font-weight: 500; text-align: left; }
 .filter-list button:hover { background: var(--tile); }
 .filter-list button.on { background: var(--signal-deep); color: var(--signal); box-shadow: inset 0 0 0 2px var(--signal); font-weight: 600; }
 
 /* the menu: two tiles, day streak and stories read */
-.menu { background: var(--chrome); color: var(--chrome-ink); box-shadow: inset 0 0 0 1px var(--chrome-rule); font-family: var(--ui); padding: 0 10px 12px; gap: 10px; }
+.menu { background: var(--chrome); color: var(--chrome-ink); box-shadow: inset 0 0 0 1px var(--chrome-rule); font-family: var(--quick); padding: 0 10px 12px; gap: 10px; }
 .menu.menu-drop { background: var(--chrome-2); padding: 10px; }
 .menu-head { padding: 0 0 0 0; }
 .menu-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -1112,11 +1113,12 @@ button.dnode:active { transform: translate(-50%, -50%) scale(0.95); }
 
 /* story length: the bolt (short) and the book (deep dive), round */
 .depth { flex: none; display: inline-flex; gap: 6px; }
-.depth .depth-btn { width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 0; background: color-mix(in oklch, var(--ink) 12%, transparent); color: var(--ink); position: relative; }
-.depth .depth-btn::after { content: ""; position: absolute; inset: -6px; } /* 44px tap area */
+.depth .depth-btn { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 0; background: color-mix(in oklch, var(--ink) 12%, transparent); color: var(--ink); position: relative; }
+.depth .depth-btn::after { content: ""; position: absolute; inset: -8px; } /* 44px tap area */
 .depth .depth-btn.on { background: var(--signal); color: var(--on-signal); }
 .depth .depth-btn:hover:not(.on) { background: color-mix(in oklch, var(--ink) 20%, transparent); }
 .companies-page .co-mark { color: var(--chrome); }
 .strip-back { margin-right: 0; }
 .gtag:not(.in) { background: var(--chrome); color: var(--chrome-ink); box-shadow: inset 0 0 0 1px var(--chrome-rule); }
 .gtag.offline-chip { color: var(--chrome-muted); }
+.gpage, .cpage { font-family: var(--quick); }

@@ -39,3 +39,4 @@ sectors: [edtech, consumer-subscription, gamification, consumer-ai]
 - Lenny's Newsletter, [How Duolingo reignited user growth (Jorge Mazal)](https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth). Classic guest post on the leaderboard and streak growth model. Partly paywalled.
 - Lenny's Newsletter, [Behind the product: Duolingo streaks](https://www.lennysnewsletter.com/p/behind-the-product-duolingo-streaks) and [The secret to Duolingo's growth](https://www.lennysnewsletter.com/p/the-secret-to-duolingos-growth).
 - Lenny's Podcast, [How Duolingo builds product](https://www.lennysnewsletter.com/p/how-duolingo-builds-product). Free episode page.
+- subscriptioninsider.com, [Duolingo Drops Premium Tier After AI Feature Costs Plunge](https://www.subscriptioninsider.com/blog/duolingo-drops-premium-tier-after-ai-feature-costs-plunge) (2026-12-29). Added from a submission.

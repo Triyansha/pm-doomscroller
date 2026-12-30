@@ -2,6 +2,19 @@
 
 Releases of the live app, newest first. Written by `npm run ship`.
 
+## 2026-12-29 16:09 PST — 8793107
+- Merge main (library and company data from story runs) into build/v1
+- e2e: the menu button's label now starts with Menu (Quick top bar)
+- audit: follow the Quick top bar; keep Space Grotesk on the chrome only
+- app: rename to Quick with the TV logo and design system F in aqua
+- research: Boom round 2 directions (D midnight glass, E paper, F arcade) with company logo tiles
+- research: menu, article type filter and All companies directions (A lane bar, B bottom dock, C chip rail)
+- ask: remove ask-by-voice (owner, 2026-12-28: "I don't want the voice note feature")
+- research: 5 new papers a day from AlphaSignal, outside the story budget
+- triage: never skip a link the owner pasted (it always becomes a story)
+- ask: bring ask-by-voice back to build/v1 after the storytime release (reverts 4127a24)
+- docs: changelog for release c4349d4
+
 ## 2026-12-21 20:46 PST — c4349d4
 - Merge main (run library data) into build/v1
 - release: hold back ask-by-voice so only the storytime trial ships (tree = 374c4fb)

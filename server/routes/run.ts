@@ -1,4 +1,6 @@
-// GET /api/run: Vercel Cron, four UTC schedules (vercel.json), LA-hour guard in startRun (TD §3.1).
+// GET /api/run: Vercel Cron, once in every UTC hour (vercel.json, 24 once-a-day entries for Hobby); the
+// LA-hour guard in startRun (TD §3.1) starts a run only at LA 8 and 18, every other tick only resumes
+// and collects (owner, 2026-12-30: retry batches that ended after the last slot tick waited half a day).
 // Starts this slot's run (or resumes an unfinished earlier one), advances it one step at a time
 // until it reaches `submitted` or the 240 s budget is spent, then collects any run whose batch
 // has ended (TD §3.3). The DST twin starts nothing but still resumes and collects. Last, it steps

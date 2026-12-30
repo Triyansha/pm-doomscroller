@@ -1,5 +1,5 @@
-// Run schedule: 08:00 and 18:00 America/Los_Angeles (TD §3). Vercel Cron runs in UTC with two
-// crons per slot; laSlot() is the guard that decides which twin is real. Shared by the server
+// Run schedule: 08:00 and 18:00 America/Los_Angeles (TD §3). Vercel Cron runs in UTC every hour (so
+// unfinished runs are collected promptly); laSlot() is the guard that decides which tick starts a run. Shared by the server
 // (cron guard, feed nextRun) and the client (nextRunLabel), so there is one implementation.
 
 const fmt = new Intl.DateTimeFormat('en-US', {

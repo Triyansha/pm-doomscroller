@@ -217,3 +217,21 @@ describe('vercel.json security headers', () => {
     });
   });
 });
+
+describe('vercel.json run crons', () => {
+  it('calls /api/run once in every UTC hour, so a run whose batch ends between slots is collected within the hour', async () => {
+    const { readFileSync } = await import('node:fs');
+    const cfg = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')) as {
+      crons?: { path: string; schedule: string }[];
+    };
+    const crons = cfg.crons ?? [];
+    expect(crons.every((c) => c.path === '/api/run')).toBe(true);
+    // Hobby allows only once-a-day expressions, so one entry per hour, never `0 * * * *`.
+    const hours = crons.map((c) => {
+      const m = /^0 (\d{1,2}) \* \* \*$/.exec(c.schedule);
+      expect(m, c.schedule).not.toBeNull();
+      return Number(m![1]);
+    });
+    expect([...hours].sort((a, b) => a - b)).toEqual(Array.from({ length: 24 }, (_, h) => h));
+  });
+});

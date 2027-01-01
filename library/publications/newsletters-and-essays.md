@@ -613,3 +613,4 @@ The essays pages carry no machine-readable dates. The month shown is the one pri
 | [testingcatalog.com](https://testingcatalog.com) | Not found | none | iframe | unknown | 2026-12-25 |
 | [axios.com](https://axios.com) | Not found | none | external | unknown | 2026-12-25 |
 | [lesswrong.com](https://lesswrong.com) | Not found | none | iframe | unknown | 2026-12-29 |
+| [thenextweb.com](https://thenextweb.com) | Not found | none | iframe | unknown | 2027-01-01 |
